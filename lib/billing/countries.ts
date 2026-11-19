@@ -1,85 +1,95 @@
 // =============================================================================
-// PAYS D'EXERCICE DU KINÉ (2026-11-18) — source unique, sans dépendance, lisible
-// par le serveur comme par les écrans d'inscription.
+// PAYS D'EXERCICE DU KINÉ — source unique, sans dépendance, lisible par le
+// serveur comme par les écrans d'inscription.
 //
-// Le pays est choisi par le kiné à l'inscription et ne change plus ensuite
-// (migration 0101) : il décide
-//   - du pays de son compte Stripe Connect (accounts.create { country }) ;
-//   - de la monnaie des DEUX paiements de ses patients (accès EasyPhysio +
-//     programme du kiné), montants dans lib/billing/patientPlans.ts
-//     (COUNTRY_PRICES) ;
-//   - du numéro professionnel demandé (lib/instructor/professionalId.ts) ;
-//   - des mentions de la note d'honoraires et de TVA (messages/<langue>/
-//     billing.json → feeNoteCountry.<CODE>).
+// Depuis le 2026-11-19 (Philippe : « que des gens de partout puissent
+// s'inscrire », modèle « une seule monnaie, conversion automatique ») :
+//   - TOUS les pays du monde sont ouverts à l'inscription (WORLD_COUNTRIES,
+//     sauf pays sous sanctions). Le kiné n'est payé que là où Stripe ouvre des
+//     comptes Connect (STRIPE_CONNECT_COUNTRIES, vérifié le 2026-11-19 en
+//     créant un compte de test par pays) ; ailleurs son programme est offert ;
+//   - TOUT est facturé en EUROS, quel que soit le pays :
+//       · l'accès EasyPhysio (le patient voit le montant dans sa monnaie à la
+//         page de paiement grâce à l'« Adaptive Pricing » de Stripe) ;
+//       · le programme du kiné (tarif libre de 0 à 500 €), que Stripe convertit
+//         dans la monnaie du compte du kiné au moment de le payer.
+//   - le pays décide encore : du pays du compte Stripe Connect, du numéro
+//     professionnel demandé (lib/instructor/professionalId.ts) et des mentions
+//     de la note d'honoraires (messages/<langue>/billing.json →
+//     feeNoteCountry.<CODE>, brouillons hors France).
 //
-// Un pays n'est OUVERT (`enabled: true`) que si :
-//   1. Stripe Connect y est disponible pour un compte créé par une plateforme
-//      française ;
-//   2. le modèle « le patient paie à son kiné des honoraires hors assurance
-//      maladie, EasyPhysio ne prend rien dessus » paraît légal ;
-//   3. EasyPhysio n'y doit pas s'immatriculer à la TVA dès le premier euro.
-// Recherche, sources et raisons pays par pays : docs/international-billing.md.
-// Tout texte juridique ou de facturation hors France est un BROUILLON à faire
-// relire (juriste local) : ouvrir un pays ne vaut pas validation juridique.
+// Les obligations fiscales et juridiques propres à certains pays (TVA
+// britannique dès la 1re livre, HIPAA aux États-Unis, TPS au Canada…) ne
+// dépendent PAS de la monnaie : docs/international-billing.md les liste.
+// Philippe a choisi d'ouvrir quand même (2026-11-19).
 //
-// La France reste exactement comme avant : RPPS facultatif, « hors
-// nomenclature », art. R.4321-98 CSP, TVA art. 261-4-1° CGI.
+// Le pays est choisi à l'inscription et figé une fois le compte validé
+// (migration 0101). La France reste exactement comme avant.
 // =============================================================================
 
 export type CurrencyCode = "eur" | "chf" | "gbp" | "cad" | "usd" | "aud" | "nzd";
 
-/** Pourquoi un pays est fermé (affiché dans /admin et la doc). */
-/**
- * enabled             : ouvert, le modèle paraît légal (recherche du 2026-11-18).
- * enabled_conditions  : ouvert à la demande de Philippe (2026-11-18, « enable
- *                       canada, america, england ») MALGRÉ une condition
- *                       juridique ou fiscale à remplir avant de vrais patients
- *                       (voir `note` et docs/international-billing.md).
- */
-export type CountryStatus = "enabled" | "enabled_conditions" | "needs_lawyer" | "blocked_tax" | "blocked_stripe" | "blocked_data";
-
 export interface CountryConfig {
   /** Code ISO 3166-1 alpha-2 (aussi le `country` du compte Stripe Connect). */
   code: string;
+  /** Monnaie de facturation : l'euro partout (conversion par Stripe). */
   currency: CurrencyCode;
-  status: CountryStatus;
-  /** Ouvert à l'inscription et à la facturation. */
+  /** Ouvert à l'inscription (tous les pays de WORLD_COUNTRIES). */
   enabled: boolean;
-  /** Une phrase, en anglais : raison du statut (détail dans la doc). */
-  note: string;
+  /**
+   * Stripe peut payer un kiné de ce pays (compte Connect). Sinon le kiné
+   * utilise l'appli normalement, mais son programme est forcément offert (0) :
+   * ses patients ne paient que l'accès EasyPhysio.
+   */
+  kinePayouts: boolean;
 }
 
-const c = (code: string, currency: CurrencyCode, status: CountryStatus, note: string): CountryConfig => ({
-  code,
-  currency,
-  status,
-  enabled: status === "enabled" || status === "enabled_conditions",
-  note,
-});
+/**
+ * Pays où Stripe accepte un compte Connect créé par une plateforme française
+ * (testé le 2026-11-19). Inde exclue : Stripe ne l'ouvre que sur invitation en
+ * mode réel. Monaco, Maroc, Afrique… : refusés par Stripe.
+ */
+export const STRIPE_CONNECT_COUNTRIES: readonly string[] = [
+  "FR",
+  "AE", "AT", "AU", "BE", "BG", "BR", "CA", "CH", "CY", "CZ", "DE", "DK", "EE", "ES",
+  "FI", "GB", "GI", "GR", "HK", "HR", "HU", "IE", "IT", "JP", "LI", "LT", "LU", "LV",
+  "MT", "MX", "MY", "NL", "NO", "NZ", "PL", "PT", "RO", "SE", "SG", "SI", "SK", "TH", "US",
+];
 
 /**
- * Ordre = ordre d'affichage dans la liste de l'inscription (France d'abord,
- * puis les pays ouverts, puis les autres, grisés « bientôt »).
+ * Tous les pays du monde ouverts à l'inscription (Philippe, 2026-11-19 :
+ * « au moins autant que possible »). Retirés : codes anciens ou en double,
+ * territoires inhabités, et pays sous sanctions UE/US (Russie, Biélorussie,
+ * Iran, Corée du Nord, Syrie, Cuba) — Stripe les refuse et les servir
+ * mettrait en danger le compte Stripe d'EasyPhysio.
  */
-export const COUNTRIES: readonly CountryConfig[] = [
-  c("FR", "eur", "enabled", "Live model since 2026-11-04 (reports/Frais plateforme patient kiné légalité.md)."),
-  c("CH", "chf", "enabled", "Self-pay physio outside LAMal (no fixed tariff); Swiss VAT only above CHF 100k worldwide turnover; France adequate for data. CONDITIONAL: Stripe to confirm direct charges + card cloning for CH accounts, admin checks NAREG/cantonal licence, Swiss lawyer reviews texts."),
-  c("BE", "eur", "enabled_conditions", "Opened 2026-12-08 at Philippe's request (a Belgian kiné could not sign up). BEFORE CHARGING REAL PATIENTS (after the free pilot): a Belgian lawyer checks INAMI conventions / fee-supplement rules for a private remote follow-up fee. INAMI number reviewed by the admin."),
-  c("LU", "eur", "needs_lawyer", "Mandatory CNS conventioning: unclear whether an out-of-nomenclature remote fee is allowed."),
-  c("MC", "eur", "blocked_stripe", "Monaco is not a Stripe-supported country."),
-  c("DE", "eur", "needs_lawyer", "Physios need a prescription or a Heilpraktiker licence to treat; GKV rules."),
-  c("NL", "eur", "needs_lawyer", "NZa rules on billable services."),
-  c("ES", "eur", "needs_lawyer", "Colegio rules and invoicing not confirmed."),
-  c("IT", "eur", "needs_lawyer", "Mandatory e-invoicing / Tessera Sanitaria reporting."),
-  c("PT", "eur", "needs_lawyer", "Certified invoicing software required."),
-  c("AT", "eur", "needs_lawyer", "Physio treatment requires a medical referral."),
-  c("IE", "eur", "enabled", "Private physio fees unregulated, CORU registration, physio fees VAT-exempt; EU (OSS threshold €10k, GDPR). Draft wording, lawyer review before real patients."),
-  c("GB", "gbp", "enabled_conditions", "BEFORE REAL PATIENTS: EasyPhysio must register for UK VAT (non-established supplier of digital services, no threshold) and charge 20 % on platform access. HCPC physio fees are VAT-exempt."),
-  c("CA", "cad", "enabled_conditions", "BEFORE REAL PATIENTS: GST/HST (and QST) registration once C$30k of Canadian sales; provincial college rules; Quebec Law 25 privacy impact assessment for data hosted in France."),
-  c("US", "usd", "enabled_conditions", "BEFORE REAL PATIENTS: HIPAA business-associate agreements (Scalingo, Clerk, Stripe…), physio licence in the patient's state, state sales tax on SaaS (economic nexus) — needs US counsel."),
-  c("AU", "aud", "needs_lawyer", "AHPRA advertising/telehealth rules and APP 8 transfer need an Australian lawyer."),
-  c("NZ", "nzd", "needs_lawyer", "Promising, but Privacy Act transfer and Board rules not confirmed."),
+export const WORLD_COUNTRIES: readonly string[] = [
+  "AD", "AE", "AF", "AG", "AI", "AL", "AM", "AO", "AR", "AS", "AT", "AU", "AW", "AX", "AZ", "BA",
+  "BB", "BD", "BE", "BF", "BG", "BH", "BI", "BJ", "BL", "BM", "BN", "BO", "BQ", "BR", "BS", "BT",
+  "BW", "BZ", "CA", "CC", "CD", "CF", "CG", "CH", "CI", "CK", "CL", "CM", "CN", "CO", "CR", "CV",
+  "CW", "CX", "CY", "CZ", "DE", "DJ", "DK", "DM", "DO", "DZ", "EC", "EE", "EG", "EH", "ER", "ES",
+  "ET", "FI", "FJ", "FK", "FM", "FO", "FR", "GA", "GB", "GD", "GE", "GF", "GG", "GH", "GI", "GL",
+  "GM", "GN", "GP", "GQ", "GR", "GT", "GU", "GW", "GY", "HK", "HN", "HR", "HT", "HU", "ID", "IE",
+  "IL", "IM", "IN", "IQ", "IS", "IT", "JE", "JM", "JO", "JP", "KE", "KG", "KH", "KI", "KM", "KN",
+  "KR", "KW", "KY", "KZ", "LA", "LB", "LC", "LI", "LK", "LR", "LS", "LT", "LU", "LV", "LY", "MA",
+  "MC", "MD", "ME", "MF", "MG", "MH", "MK", "ML", "MM", "MN", "MO", "MP", "MQ", "MR", "MS", "MT",
+  "MU", "MV", "MW", "MX", "MY", "MZ", "NA", "NC", "NE", "NF", "NG", "NI", "NL", "NO", "NP", "NR",
+  "NU", "NZ", "OM", "PA", "PE", "PF", "PG", "PH", "PK", "PL", "PM", "PR", "PS", "PT", "PW", "PY",
+  "QA", "RE", "RO", "RS", "RW", "SA", "SB", "SC", "SD", "SE", "SG", "SH", "SI", "SJ", "SK", "SL",
+  "SM", "SN", "SO", "SR", "SS", "ST", "SV", "SX", "SZ", "TC", "TD", "TG", "TH", "TJ", "TK", "TL",
+  "TM", "TN", "TO", "TR", "TT", "TV", "TW", "TZ", "UA", "UG", "US", "UY", "UZ", "VA", "VC", "VE",
+  "VG", "VI", "VN", "VU", "WF", "WS", "YE", "YT", "ZA", "ZM", "ZW",
 ];
+
+const STRIPE_SET = new Set(STRIPE_CONNECT_COUNTRIES);
+
+/** France d'abord, puis les autres (l'écran les trie par nom dans la langue du visiteur). */
+export const COUNTRIES: readonly CountryConfig[] = ["FR", ...WORLD_COUNTRIES.filter((c) => c !== "FR")].map((code) => ({
+  code,
+  currency: "eur",
+  enabled: true,
+  kinePayouts: STRIPE_SET.has(code),
+}));
 
 export const DEFAULT_COUNTRY = "FR";
 
@@ -99,3 +109,8 @@ export function instructorCountry(code: string | null | undefined): string {
 }
 
 export const ENABLED_COUNTRY_CODES: readonly string[] = COUNTRIES.filter((x) => x.enabled).map((x) => x.code);
+
+/** Stripe peut-il payer un kiné de ce pays ? (vide = France = oui). */
+export function kinePayoutsAvailable(code: string | null | undefined): boolean {
+  return countryConfig(instructorCountry(code))?.kinePayouts ?? false;
+}

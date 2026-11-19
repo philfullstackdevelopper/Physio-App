@@ -63,7 +63,8 @@
     "patientPaysNoteFree": "You offer the programme: your patients only pay for app access. {days} days free for the patient.",
     "subtitlePilot": "Pilot phase: free access for your patients until {date}, no bank card.",
     "emptyTextPilot": "Pilot phase: your patients use the app for free until {date}, no bank card. They will choose their offer afterwards.",
-    "pricePilot": "Your price will apply after {date} (pilot phase: nothing is charged until then)."
+    "pricePilot": "Your price will apply after {date} (pilot phase: nothing is charged until then).",
+    "noPayoutsCountry": "Stripe can't pay out in your country yet: the programme is free for your patients, who only pay for app access."
   },
   "connect": {
     "verifyError": "Couldn't check your Stripe account right now. Reload this page in a few minutes."

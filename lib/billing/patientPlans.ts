@@ -28,8 +28,8 @@
 // =============================================================================
 
 import { INTL_TAGS, type Locale } from "../../i18n/locales.ts";
-import { countryConfig, instructorCountry, type CurrencyCode } from "./countries.ts";
 import { PATIENT_FREE_ACCESS_UNTIL } from "../launchFlags.ts";
+import { countryConfig, instructorCountry, kinePayoutsAvailable, type CurrencyCode } from "./countries.ts";
 
 /** Programme du kiné, centimes, par mois où il met à jour le programme (honoraires). */
 export const KINE_FOLLOW_UP_CENTS = 600;
@@ -170,10 +170,10 @@ export const CURRENCY_PRICES: Partial<Record<CurrencyCode, CurrencyPrices>> = {
     platform: { plan_1m: PLATFORM_OFFERS[0].platformCents, plan_3m: PLATFORM_OFFERS[1].platformCents, plan_6m: PLATFORM_OFFERS[2].platformCents },
     kineFollowUp: KINE_FOLLOW_UP_CENTS,
   },
-  chf: { platform: { plan_1m: 690, plan_3m: 390, plan_6m: 290 }, kineFollowUp: 600 },
-  gbp: { platform: { plan_1m: 599, plan_3m: 349, plan_6m: 249 }, kineFollowUp: 500 },
-  usd: { platform: { plan_1m: 749, plan_3m: 449, plan_6m: 349 }, kineFollowUp: 650 },
-  cad: { platform: { plan_1m: 999, plan_3m: 599, plan_6m: 449 }, kineFollowUp: 900 },
+  // Une seule monnaie depuis le 2026-11-19 (Philippe) : l'euro, partout. Le
+  // patient voit sa monnaie locale à la page de paiement (Adaptive Pricing de
+  // Stripe) ; le kiné est payé dans la monnaie de son compte (conversion par
+  // Stripe). Ajouter ici une monnaie la rendrait facturable telle quelle.
 };
 
 export type CountryPricing = CurrencyPrices & { currency: CurrencyCode; country: string };
@@ -214,7 +214,10 @@ export function kinePriceCents(reviewPriceCents: number | null | undefined, pric
 }
 
 /** Montants du pays avec le tarif de CE kiné à la place du tarif par défaut. */
-export function withKinePrice<T extends CurrencyPrices>(pricing: T, reviewPriceCents: number | null | undefined): T {
+export function withKinePrice<T extends CurrencyPrices & { country?: string }>(pricing: T, reviewPriceCents: number | null | undefined): T {
+  // Pays où Stripe ne peut pas payer le kiné (2026-11-19) : programme offert,
+  // quel que soit le tarif enregistré — rien ne peut lui être versé.
+  if (pricing.country && !kinePayoutsAvailable(pricing.country)) return { ...pricing, kineFollowUp: 0 };
   return { ...pricing, kineFollowUp: kinePriceCents(reviewPriceCents, pricing) };
 }
 
@@ -239,7 +242,7 @@ export function pricingForCountry(country: string | null | undefined): CountryPr
   if (!cfg?.enabled) return null;
   const prices = CURRENCY_PRICES[cfg.currency];
   if (!prices) return null;
-  return { ...prices, currency: cfg.currency, country: code };
+  return { ...prices, currency: cfg.currency, country: code, ...(cfg.kinePayouts ? {} : { kineFollowUp: 0 }) };
 }
 
 /** Montants France (euro) : valeur par défaut des écrans. */
@@ -267,26 +270,12 @@ export function monthlyTotalIn(offer: PlatformOffer, prices: CurrencyPrices): nu
 }
 
 /**
- * Mention TVA sur la facture d'accès d'EasyPhysio, selon le pays du kiné
- * (donc du patient). France et UE (sous le seuil de 10 000 € de ventes à
- * distance UE, règles françaises) : franchise en base, mention habituelle.
- * Suisse : BROUILLON à faire relire (service électronique à un client hors UE,
- * hors champ de la TVA française ; TVA suisse due seulement au-delà de
- * CHF 100 000 de chiffre d'affaires mondial) — docs/international-billing.md.
+ * Mention TVA sur la facture d'accès d'EasyPhysio. Facturée en euros par une
+ * micro-entreprise française en franchise de TVA : même mention partout
+ * (2026-11-19). Les obligations étrangères éventuelles (TVA britannique…) sont
+ * listées dans docs/international-billing.md.
  */
-export const PLATFORM_INVOICE_FOOTERS: Readonly<Record<string, string>> = {
-  FR: PLATFORM_INVOICE_FOOTER,
-  IE: PLATFORM_INVOICE_FOOTER,
-  // Belgique (UE, sous le seuil de 10 000 € de ventes à distance) : règles françaises.
-  BE: PLATFORM_INVOICE_FOOTER,
-  // Royaume-Uni : BROUILLON. Tant qu'EasyPhysio n'est pas immatriculé à la TVA
-  // britannique, il ne doit PAS facturer de vrais patients au Royaume-Uni
-  // (docs/international-billing.md). Mention à remplacer par le n° de TVA UK.
-  GB: "TVA non applicable, art. 293 B du CGI. [À COMPLÉTER : n° de TVA britannique avant tout patient réel]",
-  CA: "TVA non applicable, art. 293 B du CGI. Client établi au Canada : TPS/TVH non perçue (ventes canadiennes inférieures à 30 000 $ CA).",
-  US: "TVA non applicable, art. 293 B du CGI. Client établi aux États-Unis.",
-  CH: "TVA non applicable, art. 293 B du CGI. Client établi en Suisse : TVA suisse non due (chiffre d'affaires mondial du prestataire inférieur à CHF 100 000).",
-};
+export const PLATFORM_INVOICE_FOOTERS: Readonly<Record<string, string>> = { FR: PLATFORM_INVOICE_FOOTER };
 
 export function platformInvoiceFooter(country: string | null | undefined): string {
   return PLATFORM_INVOICE_FOOTERS[instructorCountry(country)] ?? PLATFORM_INVOICE_FOOTER;

@@ -8,7 +8,7 @@ import { getStripe } from "@/lib/billing/stripe";
 import { isMissingStripeObject } from "@/lib/billing/connectStatus";
 import { requestOrigin } from "@/lib/requestOrigin";
 import { getTranslations } from "next-intl/server";
-import { instructorCountry } from "@/lib/billing/countries";
+import { instructorCountry, kinePayoutsAvailable } from "@/lib/billing/countries";
 import { pricingForCountry } from "@/lib/billing/patientPlans";
 
 // Starts (or resumes) Stripe Connect onboarding for the kiné — this is the
@@ -31,7 +31,7 @@ export async function startConnectOnboarding() {
   // ses patients ne pourraient pas être facturés.
   const { data: kineRow } = await supabase.from("instructors").select("country").eq("id", user.id).maybeSingle();
   const country = instructorCountry((kineRow?.country as string | null) ?? null);
-  if (!pricingForCountry(country)) {
+  if (!pricingForCountry(country) || !kinePayoutsAvailable(country)) {
     const t = await getTranslations("dashboard.patientActions");
     redirect(`/dashboard/facturation?error=${encodeURIComponent(t("connectCountryClosed"))}`);
   }

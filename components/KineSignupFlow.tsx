@@ -94,6 +94,13 @@ export default function KineSignupFlow({ invite = null }: { invite?: InviteProp 
     }
   };
   const proIdRule = professionalIdRule(country);
+  // France d'abord, puis les autres pays par nom, dans la langue du visiteur.
+  const countryOptions = [
+    { code: "FR", name: regionName("FR") },
+    ...COUNTRIES.filter((x) => x.enabled && x.code !== "FR")
+      .map((x) => ({ code: x.code, name: regionName(x.code) }))
+      .sort((a, b) => a.name.localeCompare(b.name, locale)),
+  ];
 
   const set = (key: keyof typeof fields) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setFields((f) => ({ ...f, [key]: e.target.value }));
@@ -290,9 +297,9 @@ export default function KineSignupFlow({ invite = null }: { invite?: InviteProp 
           }}
           className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/10"
         >
-          {COUNTRIES.filter((x) => x.enabled).map((x) => (
+          {countryOptions.map((x) => (
             <option key={x.code} value={x.code}>
-              {regionName(x.code)}
+              {x.name}
             </option>
           ))}
           <option value={OTHER_COUNTRY}>{t("countryOther")}</option>

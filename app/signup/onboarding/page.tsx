@@ -70,7 +70,12 @@ export default async function SignupOnboardingPage({
         country: (instructor.country as string | null) ?? "FR",
         professional_id: (instructor.professional_id as string | null) ?? null,
       }}
-      countries={COUNTRIES.filter((c) => c.enabled).map((c) => ({ code: c.code, name: regionName(c.code, locale) }))}
+      countries={[
+        { code: "FR", name: regionName("FR", locale) },
+        ...COUNTRIES.filter((c) => c.enabled && c.code !== "FR")
+          .map((c) => ({ code: c.code, name: regionName(c.code, locale) }))
+          .sort((a, b) => a.name.localeCompare(b.name, locale)),
+      ]}
       action={saveInstructorOnboarding}
     />
   );

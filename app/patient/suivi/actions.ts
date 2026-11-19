@@ -200,6 +200,10 @@ export async function startPlan(formData: FormData) {
       // chez le kiné pour ses 6 € ; un mandat SEPA ou un moyen Link ne peut
       // pas l'être.
       payment_method_types: ["card"],
+      // Adaptive Pricing (Philippe, 2026-11-19) : prix en euros, mais le patient
+      // voit et paie le montant dans SA monnaie (conversion par Stripe) ;
+      // EasyPhysio reçoit des euros. Sans effet pour une carte en euros.
+      adaptive_pricing: { enabled: true },
       line_items: [
         {
           quantity: 1,

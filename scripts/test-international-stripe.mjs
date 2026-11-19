@@ -36,6 +36,7 @@ const countries = process.argv.slice(2).length ? process.argv.slice(2) : ["FR", 
 // Données de test pour un compte déjà complété, par pays (IBAN/numéros publiés par Stripe pour le mode test).
 const BANK = {
   FR: { country: "FR", currency: "eur", account_number: "FR1420041010050500013M02606" },
+  DE: { country: "DE", currency: "eur", account_number: "DE89370400440532013000" },
   CH: { country: "CH", currency: "chf", account_number: "CH9300762011623852957" },
   IE: { country: "IE", currency: "eur", account_number: "IE29AIBK93115212345678" },
   GB: { country: "GB", currency: "gbp", account_number: "00012345", routing_number: "108800" },
@@ -44,13 +45,14 @@ const BANK = {
 };
 const ADDRESS = {
   FR: { line1: "address_full_match", city: "Paris", postal_code: "75001" },
+  DE: { line1: "address_full_match", city: "Berlin", postal_code: "10115" },
   CH: { line1: "address_full_match", city: "Genève", postal_code: "1201" },
   IE: { line1: "address_full_match", city: "Dublin", postal_code: "D02 X285", state: "D" },
   GB: { line1: "address_full_match", city: "London", postal_code: "EC1A 1BB" },
   US: { line1: "address_full_match", city: "San Francisco", postal_code: "94103", state: "CA" },
   CA: { line1: "address_full_match", city: "Montréal", postal_code: "H2X 1Y4", state: "QC" },
 };
-const PHONE = { FR: "+33612345678", CH: "+41791234567", IE: "+353851234567", GB: "+447911123456", US: "+14155550123", CA: "+15145550123" };
+const PHONE = { DE: "+493090182000", FR: "+33612345678", CH: "+41791234567", IE: "+353851234567", GB: "+447911123456", US: "+14155550123", CA: "+15145550123" };
 
 const results = [];
 const cleanup = [];
@@ -61,7 +63,7 @@ async function runCountry(code) {
     out.steps.push({ name, ok, detail });
     console.log(`  ${ok ? "OK " : "ÉCHEC"} ${name}${detail ? " — " + detail : ""}`);
   };
-  console.log(`\n=== ${code} (${countryConfig(code)?.status ?? "inconnu"}) ===`);
+  console.log(`\n=== ${code} (${countryConfig(code)?.enabled ? "ouvert" : "fermé"}) ===`);
   const pricing = pricingForCountry(code);
   if (!pricing) {
     step("pays ouvert dans lib/billing/countries.ts", false, "pays fermé : l'appli refuse inscription et paiements");
@@ -173,15 +175,23 @@ async function runCountry(code) {
         off_session: true,
         confirm: true,
         description: `Test ${code} : suivi mensuel du programme`,
-        expand: ["latest_charge"],
+        expand: ["latest_charge.balance_transaction"],
       },
       { stripeAccount: acct.id },
     );
     const charge = pi.latest_charge;
+    // Ce que le kiné reçoit vraiment, converti dans la monnaie de SON compte.
+    // Stripe peut créer l'écriture de conversion un instant après le paiement.
+    let bt = null;
+    for (let i = 0; i < 10 && !bt && charge?.id; i++) {
+      const ch = await stripe.charges.retrieve(charge.id, { expand: ["balance_transaction"] }, { stripeAccount: acct.id });
+      bt = ch.balance_transaction && typeof ch.balance_transaction !== "string" ? ch.balance_transaction : null;
+      if (!bt) await new Promise((r) => setTimeout(r, 2000));
+    }
     step(
       "honoraires du kiné (compte du kiné, sans frais plateforme)",
       pi.status === "succeeded" && pi.currency === pricing.currency && pi.amount === pricing.kineFollowUp && !pi.application_fee_amount && !charge?.application_fee,
-      `${pi.status}, ${pi.amount} ${pi.currency}, application_fee=${pi.application_fee_amount ?? "aucun"}`,
+      `${pi.status}, ${pi.amount} ${pi.currency} payés → le kiné reçoit ${bt?.amount} ${bt?.currency} (${bt?.net} net) sur son compte en ${acct.default_currency}, application_fee=${pi.application_fee_amount ?? "aucun"}`,
     );
   } catch (e) {
     step("honoraires du kiné (compte du kiné, sans frais plateforme)", false, e.message);

@@ -62,7 +62,8 @@
     "patientPaysNoteFree": "Vous offrez le programme : vos patients ne paient que l'accès à l'appli. {days} jours offerts au patient.",
     "subtitlePilot": "Phase pilote : accès gratuit pour vos patients jusqu'au {date}, sans carte bancaire.",
     "emptyTextPilot": "Phase pilote : vos patients utilisent l'appli gratuitement jusqu'au {date}, sans carte bancaire. Ils choisiront ensuite leur offre.",
-    "pricePilot": "Votre prix s'appliquera après le {date} (phase pilote : rien n'est prélevé d'ici là)."
+    "pricePilot": "Votre prix s'appliquera après le {date} (phase pilote : rien n'est prélevé d'ici là).",
+    "noPayoutsCountry": "Stripe ne peut pas encore verser de paiements dans votre pays : le programme est offert à vos patients, qui ne paient que l'accès à l'appli."
   },
   "connect": {
     "verifyError": "Impossible de vérifier votre compte Stripe pour le moment. Rechargez cette page dans quelques minutes."

@@ -49,6 +49,7 @@ export default function FacturationView({
   pricing = FRANCE_PRICING,
   priceSaved = false,
   focusPrice = false,
+  payoutsAvailable = true,
   demo = false,
   pilotEnd = null,
 }: {
@@ -58,6 +59,8 @@ export default function FacturationView({
   focusPrice?: boolean;
   /** Démo (/demo/kine) : le tarif s'affiche, rien n'est enregistré. */
   demo?: boolean;
+  /** Stripe peut payer un kiné de ce pays ; sinon programme offert, pas de carte Stripe. */
+  payoutsAvailable?: boolean;
   /** Le tarif vient d'être enregistré (petite coche à côté de l'aide). */
   priceSaved?: boolean;
   connectStatus: ConnectStatus;
@@ -190,6 +193,9 @@ export default function FacturationView({
                       <label htmlFor="kine-price">{t("rowProgramme")}</label>
                     </td>
                     <td className="py-1 text-right">
+                      {!payoutsAvailable ? (
+                        <span className="pr-1 font-semibold text-ok">{t("priceFree")}</span>
+                      ) : (
                       <span className="inline-flex items-center gap-1">
                         <span className="relative">
                           <input
@@ -213,6 +219,7 @@ export default function FacturationView({
                           <Check className="h-4 w-4" strokeWidth={2.25} />
                         </SubmitButton>
                       </span>
+                      )}
                     </td>
                   </tr>
                   <tr>
@@ -237,7 +244,7 @@ export default function FacturationView({
                     {t("priceSaved")} ·
                   </span>
                 )}
-                {t("priceHelp", { max: wholeMoney(KINE_PRICE_MAX_CENTS) })}
+                {payoutsAvailable ? t("priceHelp", { max: wholeMoney(KINE_PRICE_MAX_CENTS) }) : t("noPayoutsCountry")}
               </p>
               <p className="mt-1 text-[11px] leading-snug text-muted">
                 {pilotEnd && <>{t("pricePilot", { date: pilotEnd })} </>}
@@ -250,7 +257,7 @@ export default function FacturationView({
 
           {/* ── Colonne 3 : encaissement ───────────────────────────── */}
           <div className="flex min-w-0 flex-col gap-3">
-            <ConnectCard status={connectStatus} />
+            {payoutsAvailable && <ConnectCard status={connectStatus} />}
           </div>
         </div>
       </div>

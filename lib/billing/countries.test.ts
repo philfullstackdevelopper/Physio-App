@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { COUNTRIES, ENABLED_COUNTRY_CODES, instructorCountry, isCountryEnabled } from "./countries.ts";
+import { COUNTRIES, ENABLED_COUNTRY_CODES, STRIPE_CONNECT_COUNTRIES, instructorCountry, isCountryEnabled, kinePayoutsAvailable } from "./countries.ts";
 import {
   CURRENCY_PRICES,
   FRANCE_PRICING,
@@ -37,21 +37,30 @@ test("chaque pays ouvert a une monnaie avec des montants", () => {
   for (const code of ENABLED_COUNTRY_CODES) {
     const p = pricingForCountry(code);
     assert.ok(p, code);
-    assert.ok(p!.kineFollowUp >= 100, code);
+    // Programme par défaut là où Stripe paie le kiné ; offert (0) ailleurs.
+    assert.equal(p!.kineFollowUp, kinePayoutsAvailable(code) ? 600 : 0, code);
     for (const v of Object.values(p!.platform)) assert.ok(v >= 100, code);
   }
 });
 
-test("Suisse en CHF, pays fermés refusés", () => {
-  assert.equal(pricingForCountry("CH")?.currency, "chf");
-  assert.equal(pricingForCountry("GB")?.currency, "gbp");
-  assert.equal(pricingForCountry("DE"), null);
-  assert.equal(pricingForCountry("XX"), null);
-  assert.equal(isCountryEnabled("BE"), true); // ouverte le 2026-12-08
-  assert.equal(isCountryEnabled("DE"), false);
+test("tous les pays ouverts (hors sanctions), en euros ; kiné payé là où Stripe le permet (2026-11-19)", () => {
+  assert.ok(ENABLED_COUNTRY_CODES.length > 200);
+  assert.equal(ENABLED_COUNTRY_CODES[0], "FR");
+  for (const code of ["CH", "GB", "US", "DE", "JP", "BR", "AU", "MA", "MC", "SN", "IN"]) assert.equal(pricingForCountry(code)?.currency, "eur", code);
+  assert.deepEqual(pricingForCountry("US")!.platform, FRANCE_PRICING.platform);
+  // Sanctions UE/US et codes inconnus : refusés.
+  for (const code of ["RU", "BY", "IR", "KP", "SY", "CU", "XX"]) assert.equal(pricingForCountry(code), null, code);
+  // Stripe paie le kiné : 44 pays (Inde : sur invitation seulement).
+  assert.equal(STRIPE_CONNECT_COUNTRIES.length, 44);
+  for (const code of ["FR", "US", "JP", "BR"]) assert.equal(kinePayoutsAvailable(code), true, code);
+  for (const code of ["MA", "MC", "SN", "IN"]) assert.equal(kinePayoutsAvailable(code), false, code);
+  // Sans versement possible, le programme est offert, même si le kiné a fixé un tarif.
+  assert.equal(pricingForCountry("MA")!.kineFollowUp, 0);
+  assert.equal(withKinePrice(pricingForCountry("MA")!, 2500).kineFollowUp, 0);
+  assert.equal(withKinePrice(pricingForCountry("US")!, 2500).kineFollowUp, 2500);
   assert.ok(COUNTRIES.every((c) => /^[A-Z]{2}$/.test(c.code)));
-  assert.ok(CURRENCY_PRICES.chf);
-  assert.match(formatMoney(690, "chf", "en"), /CHF\s?6\.90/);
+  assert.equal(new Set(COUNTRIES.map((c) => c.code)).size, COUNTRIES.length);
+  assert.deepEqual(Object.keys(CURRENCY_PRICES), ["eur"]);
 });
 
 test("GLN suisse : chiffre de contrôle GS1", () => {
@@ -79,6 +88,7 @@ test("validation d'office dans tous les pays ouverts dès que le numéro est acc
   assert.equal(professionalIdAutoApproves("BE", "5-12345-67-890"), true);
   assert.equal(professionalIdAutoApproves("BE", ""), false); // numéro obligatoire
   assert.equal(professionalIdAutoApproves("GB", "AB123"), false); // mauvais format
+  assert.equal(professionalIdAutoApproves("DE", ""), false); // numéro obligatoire hors France
 });
 
 test("cookie d'inscription : pays et numéro", () => {
@@ -92,7 +102,9 @@ test("cookie d'inscription : pays et numéro", () => {
   assert.equal(ch?.rppsNumber, null);
   assert.equal(ch?.siret, null);
   // Pays fermé, ou numéro manquant hors France : refusé.
-  assert.equal(parsePendingCabinet({ ...base, country: "DE", professionalId: "123456" }), null);
+  assert.equal(parsePendingCabinet({ ...base, country: "RU", professionalId: "123456" }), null);
+  assert.equal(parsePendingCabinet({ ...base, country: "MA", professionalId: "123456" })?.country, "MA");
+  assert.equal(parsePendingCabinet({ ...base, country: "DE", professionalId: "123456" })?.country, "DE");
   assert.equal(parsePendingCabinet({ ...base, country: "CH" }), null);
 });
 
@@ -108,31 +120,28 @@ import { professionalIdRule } from "../instructor/professionalId.ts";
 const json = (p: string) => JSON.parse(readFileSync(new URL(`../../messages/${p}`, import.meta.url), "utf8"));
 const msgs = { fr: { auth: json("fr/auth.json"), billing: json("fr/billing.json") }, en: { auth: json("en/auth.json"), billing: json("en/billing.json") } };
 
-test("chaque pays ouvert est complet (monnaie, montants, facture, numéro, note) en FR et EN", () => {
+test("chaque pays ouvert est complet (montants, facture, numéro, note) en FR et EN", () => {
   for (const code of ENABLED_COUNTRY_CODES) {
     const p = pricingForCountry(code)!;
     assert.equal(p.currency, countryConfig(code)!.currency, code);
-    assert.ok(PLATFORM_INVOICE_FOOTERS[code], `${code} : mention de facture`);
+    assert.ok(platformInvoiceFooter(code), `${code} : mention de facture`);
     if (code === "FR") continue;
     const key = professionalIdRule(code).key;
     for (const lang of ["fr", "en"] as const) {
       assert.ok(msgs[lang].auth.cabinet.proId[key]?.label, `${code}/${lang} : libellé du numéro`);
-      const note = msgs[lang].billing.feeNoteCountry[code];
+      const note = msgs[lang].billing.feeNoteCountry[code] ?? msgs[lang].billing.feeNoteCountry.default;
       assert.ok(note?.line && note?.legal && note?.id, `${code}/${lang} : mentions de la note`);
     }
   }
 });
 
-test("les montants d'un patient suivent le pays de son kiné, jamais un mélange", () => {
-  const ch = pricingForCountry("CH")!;
-  const gb = pricingForCountry("GB")!;
-  // Les trois offres et le programme du kiné sont tous dans la même monnaie.
-  for (const o of platformOffersIn(ch)) assert.equal(o.platformCents, ch.platform[o.key]);
-  assert.notDeepEqual(ch.platform, gb.platform);
-  assert.equal(platformInvoiceFooter("CH"), PLATFORM_INVOICE_FOOTERS.CH);
-  assert.equal(platformInvoiceFooter("GB"), PLATFORM_INVOICE_FOOTERS.GB);
-  // Kiné sans pays enregistré (anciennes fiches) : France, exactement comme avant.
+test("même prix et même mention partout que la France", () => {
+  for (const code of ENABLED_COUNTRY_CODES) {
+    assert.deepEqual(platformOffersIn(pricingForCountry(code)!), platformOffersIn(FRANCE_PRICING), code);
+    assert.equal(platformInvoiceFooter(code), PLATFORM_INVOICE_FOOTER, code);
+  }
   assert.equal(platformInvoiceFooter(null), PLATFORM_INVOICE_FOOTER);
+  assert.ok(PLATFORM_INVOICE_FOOTERS.FR);
 });
 
 // Tarif libre du kiné (2026-11-19).
@@ -152,12 +161,12 @@ test("tarif du kiné : 0 ou de 1,00 à 500,00, saisie souple", () => {
   assert.equal(kinePriceValid(99), false);
 });
 
-test("tarif du kiné : par défaut celui du pays, sinon le sien, dans la monnaie du pays", () => {
+test("tarif du kiné : 6 € par défaut, sinon le sien, toujours en euros", () => {
   const ch = pricingForCountry("CH")!;
   assert.equal(kinePriceCents(null, ch), 600);
   assert.equal(withKinePrice(ch, 2500).kineFollowUp, 2500);
   assert.equal(withKinePrice(ch, 0).kineFollowUp, 0);
-  assert.equal(withKinePrice(ch, 2500).currency, "chf");
+  assert.equal(withKinePrice(ch, 2500).currency, "eur");
   assert.equal(withKinePrice(FRANCE_PRICING, null).kineFollowUp, KINE_FOLLOW_UP_CENTS); // France inchangée
 });
 

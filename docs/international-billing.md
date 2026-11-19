@@ -362,3 +362,19 @@ For FR, CH, GB, IE, US, CA, every step passed:
 4. Off-session PaymentIntent on the physio's account in the local currency (6.00 CHF, 5.00 GBP, 6.50 USD, 9.00 CAD), **no application fee**.
 
 Still to confirm with Stripe support for live mode: direct charges on Standard accounts outside the EEA from a French platform at scale, and whether any country needs the platform's own business verification first.
+
+---
+
+## Appendix C — Model live from 2026-11-19 (replaces the per-currency approach of Appendix B)
+
+Philippe's decision (2026-11-19): « like most SaaS, one currency, automatic conversion, people from anywhere can sign up ».
+
+- **Signup:** every country in the world (`WORLD_COUNTRIES` in `lib/billing/countries.ts`, 235), except codes under EU/US sanctions (Russia, Belarus, Iran, North Korea, Syria, Cuba) and obsolete/uninhabited codes. Every kiné is approved immediately, like in France; the country, the registration number and a register link (when known) show in `/admin`.
+- **Currency:** everything is charged in **euros**.
+  - EasyPhysio access (6.99 / 3.99 / 2.99 €): Stripe **Adaptive Pricing** is on in Checkout (tested in test mode for subscriptions), so the patient sees and pays in their own currency; EasyPhysio receives euros.
+  - Kiné programme (0–500 €, set by the kiné): charged in euros on the kiné's Connect account; Stripe converts into the account's currency. Test mode, 6.00 € charged: US kiné receives $6.60, UK £5.02, Switzerland CHF 5.56 (before Stripe fees).
+- **Where Stripe can pay the kiné** (`STRIPE_CONNECT_COUNTRIES`, 44 countries, checked by creating a test account in each on 2026-11-19; India excluded because it is invite-only in live mode): the kiné sets their price and activates Stripe.
+- **Elsewhere** (Morocco, Monaco, most of Africa, Latin America outside Brazil/Mexico…): the kiné signs up and uses the app; the programme is automatically **free** (no Stripe payouts possible), patients pay only EasyPhysio access.
+- **Invoice mention:** the French one everywhere (« TVA non applicable, art. 293 B du CGI »).
+
+The country-specific tax/legal obligations listed above (UK VAT from the first pound, US HIPAA/sales tax, Canada GST/QST, local physio rules) do **not** depend on the currency and remain Philippe's business decision; a merchant of record (Paddle, Lemon Squeezy, or Stripe's own) is the usual way to have foreign VAT handled for the EasyPhysio subscription.

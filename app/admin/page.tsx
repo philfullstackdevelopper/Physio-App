@@ -1,5 +1,4 @@
 import { redirect } from "next/navigation";
-import { countryConfig } from "@/lib/billing/countries";
 import { professionalIdRule } from "@/lib/instructor/professionalId";
 import { UserCheck } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
@@ -307,7 +306,6 @@ export default async function AdminPage({
                       const c = countryOf.get(p.id as string);
                       if (!c || c.country === "FR") return null;
                       const rule = professionalIdRule(c.country);
-                      const cfg = countryConfig(c.country);
                       return (
                         <div className="mt-1 text-amber-700">
                           <p>
@@ -321,7 +319,6 @@ export default async function AdminPage({
                               </>
                             )}
                           </p>
-                          {cfg?.status === "enabled_conditions" && <p>{tCountry("conditions", { note: cfg.note })}</p>}
                         </div>
                       );
                     })()}
