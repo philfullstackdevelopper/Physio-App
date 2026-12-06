@@ -104,6 +104,13 @@ export default async function Home() {
             (Philippe, 2026-10-04 : « quand on tourne le téléphone, tout bugge »). */}
         <section className="flex flex-col gap-4 pb-4 pt-20 max-sm:order-[-4] sm:min-h-dvh lg:grid lg:grid-cols-[minmax(0,41rem)_18rem] lg:items-center lg:justify-center lg:gap-16 lg:pb-6 lg:pt-24 lg:short:pt-20 phone-land:grid phone-land:h-dvh phone-land:min-h-0 phone-land:grid-cols-[minmax(0,1fr)_10rem] phone-land:items-center phone-land:gap-6 phone-land:pb-2 phone-land:pt-16">
           <div className="relative">
+            {/* Ce qu'est EasyPhysio, en une ligne, avant l'accroche : c'est la
+                première phrase que lisent Google et les assistants IA (pack SEO
+                d'Esteban, 2026-12-06 : les IA reprennent la première phrase
+                visible). Petite ligne, pour ne pas changer la mise en page. */}
+            <p className="mb-2 text-sm font-semibold text-blue-600 animate-[fadeInUp_0.6s_ease-out_both] lg:short:mb-1 phone-land:mb-1 phone-land:text-xs">
+              {t("heroEyebrow")}
+            </p>
             <h1 className="font-display animate-[fadeInUp_0.6s_ease-out_both] text-3xl font-semibold leading-[1.1] tracking-tight text-slate-900 sm:text-[2.6rem] lg:text-[2.75rem] lg:short:text-[2.3rem] phone-land:text-[1.6rem]">
               {/* La réponse que tout kiné a entendue, puis ce que l'appli change. */}
               {t("heroTitle")}
