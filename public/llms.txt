@@ -28,6 +28,7 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [Appli kiné et données de santé : l'hébergement HDS](https://easyphysio.fr/guides/appli-kine-hebergement-hds)
 - [Programme d'exercices à domicile : 5 principes](https://easyphysio.fr/guides/programme-exercices-domicile-patient)
 - [Suivi entre les séances : être rémunéré comme kiné](https://easyphysio.fr/guides/suivi-entre-seances-kine-remuneration)
+- [Remboursement d'une séance de kiné et tiers payant](https://easyphysio.fr/guides/remboursement-seance-kine)
 - [Exercices de kiné à la maison](https://easyphysio.fr/guides/exercices-kine-a-la-maison)
 - [Mentions légales](https://easyphysio.fr/mentions-legales)
 - Contact : contact@easyphysio.fr

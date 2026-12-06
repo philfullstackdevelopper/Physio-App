@@ -490,7 +490,7 @@ export const GUIDES: Guide[] = [
     slug: "comparatif-logiciel-exercices-kine",
     audience: "kine",
     published: "2026-11-25",
-    updated: "2026-11-26",
+    updated: "2026-12-06",
     text: {
       fr: {
         title: "Logiciel d'exercices kiné : comparatif des prix",
@@ -515,6 +515,13 @@ export const GUIDES: Guide[] = [
               "Physitrack : 23,99 $ par praticien et par mois (formule mensuelle, moins de 20 praticiens), ou 259,09 $ par an ; 2 semaines d'essai ; application patient gratuite.",
               "Weasyo : gratuit pour les professionnels de santé selon sa page pro ; abonnements Premium proposés aux patients (prix non affiché sur la page lue).",
               "EasyPhysio : 0 € pour le kiné, sans abonnement, patients illimités. Le patient qui souscrit paie l'accès à l'application ({low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai) et le prix du programme fixé par son kiné ({kine} € par mois par défaut), versé au kiné sans commission.",
+            ],
+          },
+          {
+            heading: "Et les logiciels de gestion de cabinet (Vega, Topaze, Doctolib…) ?",
+            paragraphs: [
+              "Ce comparatif porte sur les logiciels d'exercices et de suivi du patient. Les logiciels de gestion de cabinet, comme Vega, Topaze, Kinépratik ou Doctolib Kiné, font un autre travail : facturation SESAM-Vitale, agenda, dossier du patient. Un logiciel d'exercices les complète, il ne les remplace pas.",
+              "EasyPhysio ne fait pas la facturation SESAM-Vitale : il gère le programme d'exercices à domicile, le suivi de l'assiduité et de la douleur entre les séances, et la note d'honoraires du suivi « hors nomenclature » que le patient paie au kiné.",
             ],
           },
           {
@@ -569,6 +576,13 @@ export const GUIDES: Guide[] = [
               "Physitrack: $23.99 per practitioner per month (monthly plan, under 20 practitioners), or $259.09 a year; 2-week trial; free patient app.",
               "Weasyo: free for health professionals according to its pro page; Premium subscriptions offered to patients (price not shown on the page read).",
               "EasyPhysio: €0 for the physio, no subscription, unlimited patients. A patient who subscribes pays for app access (€{low} to €{high} a month depending on commitment, after a {trial}-day trial) and the programme price their physio sets (€{kine} a month by default), paid to the physio with no commission.",
+            ],
+          },
+          {
+            heading: "What about practice-management software (Vega, Topaze, Doctolib…)?",
+            paragraphs: [
+              "This comparison covers exercise and patient follow-up software. Practice-management software used by French physios, such as Vega, Topaze, Kinépratik or Doctolib Kiné, does a different job: SESAM-Vitale billing, scheduling, patient records. Exercise software complements it; it does not replace it.",
+              "EasyPhysio does not do SESAM-Vitale billing: it handles the home exercise programme, adherence and pain follow-up between sessions, and the fee note for the out-of-schedule follow-up the patient pays to the physio.",
             ],
           },
           {
@@ -680,6 +694,110 @@ export const GUIDES: Guide[] = [
       },
     },
   },
+  // Guide patient « question précise » (2026-12-06) : Search Console montrait
+  // déjà easyphysio.fr en position 5 sur « remboursement seance kine » et 9 sur
+  // « kiné tiers payant ». Chiffres d'ameli.fr / service-public.gouv.fr, avec
+  // leur date ; à relire si les tarifs changent.
+  {
+    slug: "remboursement-seance-kine",
+    audience: "patient",
+    published: "2026-12-06",
+    updated: "2026-12-06",
+    text: {
+      fr: {
+        title: "Remboursement d'une séance de kiné et tiers payant",
+        description:
+          "Une séance de kiné est remboursée à 60 % par l'Assurance Maladie, le reste par votre mutuelle selon contrat. Tiers payant, 100 %, franchise : l'essentiel.",
+        sections: [
+          {
+            heading: "Combien rembourse l'Assurance Maladie ?",
+            paragraphs: [
+              "Une séance de kinésithérapie est remboursée à 60 % par l'Assurance Maladie (régime général), sur la base du tarif conventionnel. Exemple donné par ameli.fr : pour une séance de rééducation après une entorse à 16,58 €, l'Assurance Maladie prend en charge 9,95 €.",
+              "Les 40 % restants, le « ticket modérateur », peuvent être pris en charge par votre complémentaire santé (mutuelle), selon votre contrat.",
+            ],
+          },
+          {
+            heading: "Ce qui reste à votre charge",
+            bullets: [
+              "une franchise médicale de 1 € par acte paramédical, dans la limite de 4 € par jour et de 70 € par an ; la mutuelle ne peut pas la rembourser ;",
+              "un éventuel dépassement d'honoraires, qui n'est pas pris en charge par l'Assurance Maladie (votre mutuelle peut le couvrir selon votre contrat).",
+            ],
+            paragraphs: [],
+          },
+          {
+            heading: "Quand est-on remboursé à 100 % ?",
+            paragraphs: [
+              "Vous êtes dispensé du ticket modérateur, donc remboursé à 100 % dans la limite des tarifs conventionnels, notamment en cas d'affection de longue durée (ALD) ou si vous êtes enceinte. Vérifiez votre situation sur ameli.fr ou auprès de votre caisse.",
+            ],
+          },
+          {
+            heading: "Le tiers payant chez le kiné",
+            paragraphs: [
+              "Avec le tiers payant, l'Assurance Maladie paie directement le kiné : vous n'avancez pas sa part. Il s'applique d'office en cas d'accident du travail ou de maladie professionnelle, d'affection de longue durée (ALD) ou pendant l'assurance maternité. Dans les autres cas, le professionnel de santé peut vous le proposer sur la part obligatoire. Pensez à présenter votre carte Vitale.",
+            ],
+          },
+          {
+            heading: "Et le suivi des exercices entre les séances ?",
+            paragraphs: [
+              "Le suivi de vos exercices à la maison avec une application comme EasyPhysio n'est pas un acte remboursé : c'est un service « hors nomenclature », que vous choisissez de prendre ou non, et que vous pouvez arrêter à tout moment. Voir [faire ses exercices de kiné à la maison](/guides/exercices-kine-a-la-maison).",
+              "Ces informations sont générales : les montants et les conditions peuvent évoluer. Votre caisse d'Assurance Maladie et votre mutuelle restent les références pour votre situation.",
+            ],
+          },
+        ],
+        sources: [
+          { label: "ameli.fr : tableaux récapitulatifs des taux de remboursement (page du 30/09/2026, consultée le 06/12/2026)", url: "https://www.ameli.fr/assure/remboursements/rembourse/tableau-recapitulatif-taux-remboursement" },
+          { label: "service-public.gouv.fr : tiers payant (vérifié le 30/10/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F167" },
+          { label: "service-public.gouv.fr : ticket modérateur, forfait, franchises (vérifié le 01/10/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F165" },
+        ],
+      },
+      en: {
+        title: "Physio session reimbursement in France and tiers payant",
+        description:
+          "In France a physio session is reimbursed at 60% by health insurance, the rest by your top-up insurer per your contract. Tiers payant, 100%, deductible.",
+        sections: [
+          {
+            heading: "How much does the health insurance reimburse?",
+            paragraphs: [
+              "In France, a physiotherapy session is reimbursed at 60% by the national health insurance (general scheme), based on the agreed rate. Example given by ameli.fr: for a €16.58 rehab session after a sprain, the health insurance pays €9.95.",
+              "The remaining 40%, the \"ticket modérateur\", may be covered by your top-up health insurance (mutuelle), depending on your contract.",
+            ],
+          },
+          {
+            heading: "What you still pay",
+            bullets: [
+              "a €1 deductible per paramedical act, up to €4 a day and €70 a year; top-up insurance cannot reimburse it;",
+              "any extra fee above the agreed rate, which the health insurance does not cover (your top-up insurance may, depending on your contract).",
+            ],
+            paragraphs: [],
+          },
+          {
+            heading: "When are you covered at 100%?",
+            paragraphs: [
+              "You are exempt from the ticket modérateur, so covered at 100% within the agreed rates, in particular for a long-term condition (ALD) or if you are pregnant. Check your situation on ameli.fr or with your insurance fund.",
+            ],
+          },
+          {
+            heading: "Tiers payant at the physio",
+            paragraphs: [
+              "With tiers payant, the health insurance pays the physio directly: you don't advance its share. It applies automatically for a work accident or occupational disease, a long-term condition (ALD) or under maternity insurance. Otherwise, the health professional may offer it on the mandatory share. Remember to show your carte Vitale.",
+            ],
+          },
+          {
+            heading: "And follow-up of exercises between sessions?",
+            paragraphs: [
+              "Following your home exercises with an app such as EasyPhysio is not a reimbursed act: it is an out-of-schedule service that you choose to take or not, and can stop at any time. See [doing your physio exercises at home](/guides/exercices-kine-a-la-maison).",
+              "This is general information: amounts and conditions may change. Your health insurance fund and your top-up insurer remain the references for your situation.",
+            ],
+          },
+        ],
+        sources: [
+          { label: "ameli.fr: reimbursement rate tables (page of 30/09/2026, checked 06/12/2026)", url: "https://www.ameli.fr/assure/remboursements/rembourse/tableau-recapitulatif-taux-remboursement" },
+          { label: "service-public.gouv.fr: tiers payant (checked 30/10/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F167" },
+          { label: "service-public.gouv.fr: ticket modérateur, flat fees, deductibles (checked 01/10/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F165" },
+        ],
+      },
+    },
+  },
   {
     slug: "exercices-kine-a-la-maison",
     audience: "patient",
@@ -712,7 +830,7 @@ export const GUIDES: Guide[] = [
             heading: "Toujours avec votre kiné",
             paragraphs: [
               "EasyPhysio ne remplace pas votre kiné : c'est lui qui choisit vos exercices et les adapte. En cas de douleur vive ou inhabituelle, arrêtez l'exercice et parlez-en à votre kiné.",
-              "L'application s'utilise sur invitation de votre kiné. Après {trial} jours offerts, le suivi coûte de {low} € à {high} € par mois pour l'accès à l'application selon l'engagement, plus le prix du programme fixé par votre kiné ({kine} € par défaut, parfois offert), versé à votre kiné les mois où il met à jour votre programme. Ce suivi n'est pas remboursé par l'Assurance Maladie, et vous pouvez l'arrêter à tout moment.",
+              "L'application s'utilise sur invitation de votre kiné. Après {trial} jours offerts, le suivi coûte de {low} € à {high} € par mois pour l'accès à l'application selon l'engagement, plus le prix du programme fixé par votre kiné ({kine} € par défaut, parfois offert), versé à votre kiné les mois où il met à jour votre programme. Ce suivi n'est pas remboursé par l'Assurance Maladie (voir [ce qui est remboursé chez le kiné](/guides/remboursement-seance-kine)), et vous pouvez l'arrêter à tout moment.",
             ],
           },
         ],
@@ -743,7 +861,7 @@ export const GUIDES: Guide[] = [
             heading: "Always with your physio",
             paragraphs: [
               "EasyPhysio does not replace your physio: they choose your exercises and adapt them. If you feel sharp or unusual pain, stop the exercise and talk to your physio.",
-              "The app is used on your physio's invitation. After a {trial}-day free trial, follow-up costs €{low} to €{high} a month for app access depending on commitment, plus the programme price your physio sets (€{kine} by default, sometimes free), paid to your physio in months when they update your programme. In France it is not reimbursed by the national health insurance, and you can stop at any time.",
+              "The app is used on your physio's invitation. After a {trial}-day free trial, follow-up costs €{low} to €{high} a month for app access depending on commitment, plus the programme price your physio sets (€{kine} by default, sometimes free), paid to your physio in months when they update your programme. In France it is not reimbursed by the national health insurance (see [what is reimbursed at the physio](/guides/remboursement-seance-kine)), and you can stop at any time.",
             ],
           },
         ],
