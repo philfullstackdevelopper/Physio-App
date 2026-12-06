@@ -1,6 +1,6 @@
 # Faire connaître easyphysio.fr gratuitement : articles et inscriptions (06/12/2026)
 
-**Règle de Philippe (06/12) : rien de payant.** Tout ce qui suit est gratuit.
+**Règles de Philippe (06/12) : rien de payant, et Claude ne publie jamais rien sur ses pages personnelles.** Tout ce qui suit est gratuit ; c'est Philippe qui choisit de publier ou non, et où (profil perso, page LinkedIn EasyPhysio…).
 
 **Pourquoi :** Search Console montre 0 lien externe vers easyphysio.fr. Les guides montent (positions 6 à 10 sur plusieurs recherches), mais sans liens ni mentions venant d'autres sites, ils ne passeront pas les recherches importantes (« logiciel kiné », « application exercices kiné »). Les assistants IA (ChatGPT, Gemini) citent surtout des pages tierces : articles LinkedIn de personnes, comparatifs, médias.
 

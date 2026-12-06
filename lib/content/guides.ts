@@ -126,7 +126,7 @@ export const GUIDES: Guide[] = [
     slug: "programme-exercices-domicile-patient",
     audience: "kine",
     published: "2026-11-16",
-    updated: "2026-11-25",
+    updated: "2026-12-06",
     text: {
       fr: {
         title: "Programme d'exercices à domicile : 5 principes",
@@ -136,7 +136,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Le problème : ce qui se passe entre deux séances",
             paragraphs: [
-              "Tous les kinés le constatent : une partie des patients fait peu ses exercices à la maison, faute de temps, de motivation ou parce qu'ils ne se souviennent plus bien des mouvements. Or le kiné n'a souvent aucun moyen de le savoir avant de revoir son patient.",
+              "Tous les kinés le constatent : l'observance des exercices à domicile est souvent faible, et une partie des patients fait peu ses exercices à la maison, faute de temps, de motivation ou parce qu'ils ne se souviennent plus bien des mouvements. Or le kiné n'a souvent aucun moyen de le savoir avant de revoir son patient.",
             ],
           },
           {
@@ -343,7 +343,7 @@ export const GUIDES: Guide[] = [
     slug: "savoir-si-patient-fait-ses-exercices",
     audience: "kine",
     published: "2026-11-25",
-    updated: "2026-11-25",
+    updated: "2026-12-06",
     text: {
       fr: {
         title: "Savoir si votre patient fait ses exercices à la maison",
@@ -359,7 +359,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Ce qu'une appli de suivi change",
             paragraphs: [
-              "Quand le patient suit sa séance sur son téléphone, chaque séance terminée est enregistrée, avec la douleur notée sur 10 à la fin. Le kiné le voit sans rien demander :",
+              "C'est la question de l'observance des exercices à domicile. Quand le patient suit sa séance sur son téléphone, chaque séance terminée est enregistrée, avec la douleur notée sur 10 à la fin. Le kiné le voit sans rien demander :",
             ],
             bullets: [
               "les séances faites, et leur régularité par rapport au nombre de séances prévues par semaine ;",
@@ -391,7 +391,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "What a follow-up app changes",
             paragraphs: [
-              "When the patient follows their session on their phone, each completed session is recorded, with the pain noted out of 10 at the end. The physio sees it without asking:",
+              "This is the question of home exercise adherence. When the patient follows their session on their phone, each completed session is recorded, with the pain noted out of 10 at the end. The physio sees it without asking:",
             ],
             bullets: [
               "the sessions done, and how regular they are compared with the number planned per week;",
@@ -475,6 +475,84 @@ export const GUIDES: Guide[] = [
             heading: "And then?",
             paragraphs: [
               "You see who did their sessions and who had pain, and you adjust the programme remotely (see [how to know if your patient does their home exercises](/guides/savoir-si-patient-fait-ses-exercices)). EasyPhysio is [free exercise software for physios](/guides/logiciel-exercices-kine-gratuit), with no subscription and no patient limit; the [demo](/demo) works without signing up.",
+            ],
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: "fiche-exercices-kine-imprimer-pdf",
+    audience: "kine",
+    published: "2026-12-06",
+    updated: "2026-12-06",
+    text: {
+      fr: {
+        title: "Fiche d'exercices kiné à imprimer : papier, PDF ou appli",
+        description:
+          "Une fiche d'exercices kiné à imprimer reste utile, mais ne dit rien au kiné. Avec EasyPhysio, le programme s'imprime en PDF et se suit sur téléphone.",
+        sections: [
+          {
+            heading: "La fiche papier : simple, mais muette",
+            paragraphs: [
+              "La fiche d'exercices imprimée reste le moyen le plus courant de donner un programme à domicile : le patient l'emporte, la pose sur le frigo, la relit. Mais elle a deux limites. Un dessin figé montre mal le mouvement, et la fiche ne renvoie rien au kiné : impossible de savoir si le patient a fait ses séances, ni s'il a eu mal.",
+            ],
+          },
+          {
+            heading: "Le PDF envoyé par e-mail",
+            paragraphs: [
+              "Envoyer la fiche en PDF évite de la perdre, mais le problème reste le même : le patient a un document, pas une séance guidée, et le kiné n'a toujours aucun retour avant le rendez-vous suivant.",
+            ],
+          },
+          {
+            heading: "Le programme dans une appli, et imprimable",
+            paragraphs: ["Avec EasyPhysio, on n'a pas à choisir :"],
+            bullets: [
+              "le kiné compose le programme à partir d'exercices filmés ou animés ;",
+              "le patient suit sa séance pas à pas sur son téléphone, avec les répétitions et les temps de repos, puis note sa douleur ;",
+              "pour le patient qui préfère le papier, le kiné imprime la séance de la semaine ou l'enregistre en PDF : chaque exercice avec son dessin, sa dose et ses étapes ;",
+              "le patient est invité par e-mail ou en scannant le QR code du kiné.",
+            ],
+          },
+          {
+            heading: "Ce que le kiné y gagne",
+            paragraphs: [
+              "Le kiné voit les séances faites et la douleur notée, et peut ajuster le programme à distance (voir [savoir si votre patient fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices)). EasyPhysio est un [logiciel d'exercices gratuit pour le kiné](/guides/logiciel-exercices-kine-gratuit), sans abonnement ni limite de patients ; la [démo](/demo) s'essaie sans inscription.",
+            ],
+          },
+        ],
+      },
+      en: {
+        title: "Printable physio exercise sheets: paper, PDF or app",
+        description:
+          "A printable physio exercise sheet is useful but tells the physio nothing. With EasyPhysio the programme prints to PDF and runs on the patient's phone.",
+        sections: [
+          {
+            heading: "The paper sheet: simple, but silent",
+            paragraphs: [
+              "A printed exercise sheet is still the most common way to give a home programme: the patient takes it home, sticks it on the fridge, reads it again. But it has two limits. A still drawing shows the movement poorly, and the sheet sends nothing back to the physio: no way of knowing whether the patient did their sessions, or whether it hurt.",
+            ],
+          },
+          {
+            heading: "The PDF sent by e-mail",
+            paragraphs: [
+              "Sending the sheet as a PDF stops it getting lost, but the problem is the same: the patient has a document, not a guided session, and the physio still has no feedback before the next appointment.",
+            ],
+          },
+          {
+            heading: "The programme in an app, and printable",
+            paragraphs: ["With EasyPhysio, you don't have to choose:"],
+            bullets: [
+              "the physio builds the programme from filmed or animated exercises;",
+              "the patient follows the session step by step on their phone, with repetitions and rest times, then notes their pain;",
+              "for patients who prefer paper, the physio prints the week's session or saves it as a PDF: each exercise with its drawing, dose and steps;",
+              "the patient is invited by e-mail or by scanning the physio's QR code.",
+            ],
+          },
+          {
+            heading: "What the physio gains",
+            paragraphs: [
+              "The physio sees sessions done and pain noted, and can adjust the programme remotely (see [how to know if your patient does their home exercises](/guides/savoir-si-patient-fait-ses-exercices)). EasyPhysio is [free exercise software for physios](/guides/logiciel-exercices-kine-gratuit), with no subscription and no patient limit; the [demo](/demo) works without signing up.",
             ],
           },
         ],
