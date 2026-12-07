@@ -10,7 +10,8 @@ export type TrackedEvent =
   | "demo_ouverte" // { espace: "kine" | "patient" }
   | "seance_creee"
   | "seance_modifiee"
-  | "seance_ajustee_patient";
+  | "seance_ajustee_patient"
+  | "arrivee_par_lien"; // { ref: "app-patient" } — lib/analytics/referral.ts
 
 export function track(event: TrackedEvent, props: Record<string, string | number | boolean> = {}) {
   try {
