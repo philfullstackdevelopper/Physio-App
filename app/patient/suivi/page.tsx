@@ -149,7 +149,13 @@ export default async function SuiviPage({
       }
       canManageCard={!!row && isPlatformSubscription(row) && !!sub?.stripe_subscription_id}
       pricing={pricing}
-      pilotUntil={pilotFreeAccessActive() ? PATIENT_FREE_ACCESS_UNTIL : null}
+      // Date de gratuité propre au patient (compte de test : plus longue que le
+      // pilote). Kiné suspendu : pas d'écran pilote, le message habituel reste.
+      pilotUntil={
+        pilotFreeAccessActive() && kineReady
+          ? (patientFreeAccessUntil((patient?.trial_ends_at as string | null) ?? null) ?? PATIENT_FREE_ACCESS_UNTIL)
+          : null
+      }
       subscription={
         sub
           ? {

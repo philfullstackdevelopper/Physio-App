@@ -7,7 +7,7 @@ import { requireUser } from "@/lib/supabase/require-user";
 import { getStripe } from "@/lib/billing/stripe";
 import { requestOrigin } from "@/lib/requestOrigin";
 import {
-  BILLING_TERMS_VERSION,
+  billingTermsVersion,
   TRIAL_DAYS,
   cancellationMode,
   trialGranted,
@@ -179,7 +179,7 @@ export async function startPlan(formData: FormData) {
       locale,
       // Hors euro, la monnaie est notée avec la version (« 2026-11-08/CHF ») :
       // pas de colonne monnaie dans l'accord enregistré (migration 0089).
-      termsVersion: pricing!.currency === "eur" ? BILLING_TERMS_VERSION : `${BILLING_TERMS_VERSION}/${pricing!.currency.toUpperCase()}`,
+      termsVersion: pricing!.currency === "eur" ? billingTermsVersion() : `${billingTermsVersion()}/${pricing!.currency.toUpperCase()}`,
     });
     const paidStart = new Date(Date.now() + (firstTime ? TRIAL_DAYS * 86_400_000 : 0));
     const commitUntil = commitmentEnd(offer, paidStart);
@@ -497,7 +497,7 @@ export async function acceptKinePrice(formData: FormData) {
     kineCents: pricing.kineFollowUp,
     trialDays: 0,
     locale,
-    termsVersion: pricing.currency === "eur" ? BILLING_TERMS_VERSION : `${BILLING_TERMS_VERSION}/${pricing.currency.toUpperCase()}`,
+    termsVersion: pricing.currency === "eur" ? billingTermsVersion() : `${billingTermsVersion()}/${pricing.currency.toUpperCase()}`,
   });
   redirect("/patient/suivi?tarif=1");
 }

@@ -20,6 +20,7 @@ import {
   type PlatformOffer,
 } from "@/lib/billing/patientPlans";
 import { cancelPlan, changeCard, openInvoices, resumePlan } from "./actions";
+import { PATIENT_FREE_ACCESS_UNTIL } from "@/lib/launchFlags";
 
 // « Mon suivi » (patient) — modèle définitif (Philippe, 2026-11-04 ;
 // lib/billing/patientPlans.ts). Trois offres côte à côte (empilées sur
@@ -333,6 +334,8 @@ function PilotFreeView({ pilotUntil, pricing }: { pilotUntil: string; pricing: C
   const tPay = useTranslations("billing.paywall");
   const locale = useLocale() as Locale;
   const date = pilotEndLabel(locale, true, pilotUntil);
+  // Accès offert au-delà du pilote (compte de test) : pas d'offres « ensuite ».
+  const showOffers = new Date(pilotUntil).getTime() <= new Date(PATIENT_FREE_ACCESS_UNTIL).getTime();
   const money = (cents: number) => moneyLabel(cents, pricing.currency, locale, (amount) => tf("eur", { amount }));
   return (
     <main className="bg-app-bg p-4 pt-5 max-sm:bg-transparent max-sm:pt-2 sm:min-h-dvh sm:p-8 short:sm:py-5">
@@ -356,6 +359,7 @@ function PilotFreeView({ pilotUntil, pricing }: { pilotUntil: string; pricing: C
           <a href="/patient" className="mt-4 inline-flex rounded-full bg-brand px-5 py-2 text-sm font-semibold text-white hover:bg-brand-dark">
             {t("seeProgramme")}
           </a>
+          {showOffers && (
           <div className="mt-4 border-t border-line pt-4">
             <p className="text-sm font-medium text-ink">{tp("afterTitle", { date })}</p>
             <ul className="mt-2 divide-y divide-line rounded-xl bg-app-bg px-3">
@@ -371,6 +375,7 @@ function PilotFreeView({ pilotUntil, pricing }: { pilotUntil: string; pricing: C
             </ul>
             <p className="mt-2 text-xs leading-snug text-muted">{tp("afterNote")}</p>
           </div>
+          )}
         </section>
         <p className="mt-3 text-xs text-muted">
           <Link href="/patient/compte" className="underline">

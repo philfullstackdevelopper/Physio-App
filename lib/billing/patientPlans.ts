@@ -382,6 +382,17 @@ export function kineFollowUpChargeable(sub: SubscriptionRow | null, now: Date = 
 export const BILLING_TERMS_VERSION = "2026-12-07";
 
 /**
+ * Le 1er avril 2027, le paragraphe « Phase pilote » des CGU disparaît tout
+ * seul : les accords enregistrés à partir de là portent cette version-ci.
+ * Fonction (et non constante) pour que le serveur, s'il tourne encore le
+ * 31 mars au soir, change de version sans redémarrer.
+ */
+export const BILLING_TERMS_VERSION_AFTER_PILOT = "2027-04-01";
+export function billingTermsVersion(now: Date = new Date()): string {
+  return pilotFreeAccessActive(now) ? BILLING_TERMS_VERSION : BILLING_TERMS_VERSION_AFTER_PILOT;
+}
+
+/**
  * Essai gratuit : seulement à la toute première souscription — pas de ligne
  * d'abonnement, et l'e-mail n'a jamais eu d'essai (même après suppression puis
  * recréation du compte : empreinte gardée côté serveur, migration 0089).

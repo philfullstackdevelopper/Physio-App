@@ -11,6 +11,7 @@ import {
   monthlyTotalIn,
   pilotEndLabel,
   pilotFreeAccessActive,
+  patientFreeAccessUntil,
   platformOffer,
   platformOffersIn,
   pricingForCountry,
@@ -38,7 +39,7 @@ export default async function CompteePage({
   const user = await requireUser(supabase);
 
   const [{ data: patient }, { data: sub }] = await Promise.all([
-    supabase.from("patients").select("full_name, instructor_id").eq("id", user.id).maybeSingle(),
+    supabase.from("patients").select("full_name, instructor_id, trial_ends_at").eq("id", user.id).maybeSingle(),
     supabase.from("subscriptions").select("plan, status, current_period_end, cancel_at_period_end, stripe_account_id").eq("user_id", user.id).maybeSingle(),
   ]);
   // Monnaie et montants du pays de SON kiné (2026-11-18) ; France = comme avant.
@@ -59,10 +60,12 @@ export default async function CompteePage({
 
   // Phase pilote (2026-12-07) : accès gratuit jusqu'au 31 mars 2027, sans carte.
   const pilot = !live && !refused && pilotFreeAccessActive();
+  // Date propre au patient : un compte de test peut être gratuit plus longtemps.
+  const freeUntil = patientFreeAccessUntil((patient?.trial_ends_at as string | null) ?? null) ?? undefined;
   const summary: FollowUpSummary = {
     status: live ? "active" : refused ? "pending_card" : pilot ? "free" : "none",
     line: pilot
-      ? t("lineFree", { date: pilotEndLabel(locale) })
+      ? t("lineFree", { date: pilotEndLabel(locale, true, freeUntil) })
       : live
         ? sub!.cancel_at_period_end || legacy
           ? t("lineAccessUntil", { date })

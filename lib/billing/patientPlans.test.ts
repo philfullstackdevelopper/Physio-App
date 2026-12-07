@@ -2,6 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   BILLING_TERMS_VERSION,
+  BILLING_TERMS_VERSION_AFTER_PILOT,
+  billingTermsVersion,
   EARLY_ACCESS_PLAN_KEY,
   KINE_FOLLOW_UP_CENTS,
   KINE_NET_CENTS,
@@ -210,4 +212,9 @@ test("pilote : accès gratuit pour tous les patients jusqu'au 31 mars 2027 (heur
   assert.equal(pilotEndingNoticeFor({ ...p, trialEndsAt: "2027-06-01T00:00:00Z" }, march, pilot), false);
   assert.equal(pilotEndLabel("fr", true, pilot), "31 mars 2027");
   assert.equal(pilotEndLabel("en", false, pilot), "31 March");
+});
+
+test("billingTermsVersion : version du pilote jusqu'au 31 mars 2027, puis celle d'après", () => {
+  assert.equal(billingTermsVersion(new Date("2026-12-08T12:00:00Z")), BILLING_TERMS_VERSION);
+  assert.equal(billingTermsVersion(new Date("2027-04-01T08:00:00+02:00")), BILLING_TERMS_VERSION_AFTER_PILOT);
 });
