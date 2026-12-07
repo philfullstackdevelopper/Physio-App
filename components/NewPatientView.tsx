@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { CreditCard, Info } from "lucide-react";
+import { CreditCard, Gift, Info } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { FRANCE_PRICING, eurosFR, moneyLabel, type CountryPricing } from "@/lib/billing/patientPlans";
 import type { Locale } from "@/i18n/locales";
@@ -16,7 +16,10 @@ export default function NewPatientView({
   seanceGroups = [],
   connectMissing = false,
   pricing = FRANCE_PRICING,
+  pilotEnd = null,
 }: {
+  /** Phase pilote en cours : « 31 mars 2027 » (patients gratuits, rien à encaisser d'ici là). */
+  pilotEnd?: string | null;
   /** Monnaie et montant du pays du kiné (2026-11-18) ; défaut : France. */
   pricing?: CountryPricing;
   /** Paiements Stripe du kiné pas encore actifs : petit rappel, non bloquant. */
@@ -62,7 +65,25 @@ export default function NewPatientView({
           {/* Rappel sobre (audit du 2026-11-08) : vaut pour l'invitation par
               e-mail comme pour le QR code plus bas. N'empêche rien. */}
           {/* Programme offert (tarif 0) : rien à encaisser, pas de rappel Stripe. */}
-          {open && connectMissing && pricing.kineFollowUp > 0 && (
+          {/* Phase pilote (2026-12-07) : le patient invité ne paie rien jusqu'au
+              31 mars 2027 ; remplace le rappel Stripe, sans urgence d'ici là. */}
+          {open && pilotEnd && (
+            <p className="-mt-3 mb-3 flex items-start gap-2 rounded-lg bg-ok-soft px-3 py-2 text-xs text-ink">
+              <Gift className="mt-px h-3.5 w-3.5 shrink-0 text-ok" strokeWidth={1.75} />
+              <span>
+                {t("pilotNotice", { date: pilotEnd })}
+                {connectMissing && pricing.kineFollowUp > 0 && (
+                  <>
+                    {" "}
+                    <Link href="/dashboard/facturation" className="font-medium text-brand hover:underline">
+                      {t("connectLink")}
+                    </Link>
+                  </>
+                )}
+              </span>
+            </p>
+          )}
+          {open && !pilotEnd && connectMissing && pricing.kineFollowUp > 0 && (
             <p className="mb-4 flex items-start gap-2 rounded-lg bg-warn-soft p-3 text-sm text-ink">
               <CreditCard className="mt-0.5 h-4 w-4 shrink-0 text-warn" strokeWidth={1.75} />
               <span>

@@ -24,6 +24,7 @@ import {
   formatMoney,
   kineFeesAccepted,
   kineFollowUpChargeable,
+  pilotFreeAccessActive,
   chargeableKineCents,
   kinePriceCents,
   pricingForCountry,
@@ -54,6 +55,10 @@ export async function recordMonthlyReviewIfDue(p: {
   /** Ce que le kiné a fait, gardé dans le dossier (ex. « Séance ajustée : Genou, renforcement »). */
   note: string;
 }): Promise<void> {
+  // Phase pilote (Philippe, 2026-12-07) : gratuit pour les patients jusqu'au
+  // 31 mars 2027 — aucune note d'honoraires, aucun prélèvement du kiné, même
+  // pour un patient qui aurait un abonnement d'accès.
+  if (pilotFreeAccessActive()) return;
   try {
     const period = periodOf(new Date());
     // Déjà un mois facturé ce mois-ci : rien à faire (cas le plus fréquent, une seule lecture).

@@ -263,6 +263,7 @@ export default async function KineTelephonePrototype({
     screen = (
       <NewPatientView
         open
+        pilotEnd={pilot ? pilotEndLabel(i18n.locale) : null}
         addPatientAction={noopVoid}
         seanceGroups={[
           { condition: t("conditions.lowBack"), seances: [{ id: "d1", label: `${stageShort("subacute", tStageShort)} · ${t("seances.lowBackMorning")}` }, { id: "d2", label: `${stageShort("recovery", tStageShort)} · ${t("seances.lowBackCore")}` }] },

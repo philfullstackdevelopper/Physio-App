@@ -26,6 +26,9 @@ import type { Locale } from "@/i18n/locales";
 // d'accès à la plateforme (à EasyPhysio) et 6,00 € de programme (au kiné,
 // directement, seulement les mois où il le met à jour). Le kiné choisit un
 // nombre de patients et voit ce qu'il touche. Même langage visuel qu'avant.
+// Phase pilote (2026-12-07) : tant qu'elle dure, une ligne « accès gratuit pour
+// vos patients jusqu'au 31 mars 2027 » passe en tête, et le partage ci-dessous
+// est présenté comme ce qui s'applique ENSUITE.
 
 const PATIENT_CHOICES = [5, 10, 20, 40] as const;
 

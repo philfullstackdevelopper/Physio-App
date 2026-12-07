@@ -185,7 +185,8 @@
     "connectNotice": "Your Stripe payments aren’t activated yet: until then, you won’t receive your patients’ €{amount} for their programme (in months when you update it).",
     "connectLink": "Activate my payments",
     "connectNoticeAmount": "Your Stripe payments aren’t activated yet: until then, you won’t receive your patients’ {amount} for their programme (in months when you update it).",
-    "sentHint": "Invitation sent. If your patient can’t find it, they should check the “Promotions” tab (Gmail) or their spam folder. Otherwise, let them scan your QR code."
+    "sentHint": "Invitation sent. If your patient can’t find it, they should check the “Promotions” tab (Gmail) or their spam folder. Otherwise, let them scan your QR code.",
+    "pilotNotice": "Pilot phase: your patients use EasyPhysio for free until {date}, with no bank card. Your price will apply afterwards."
   },
   "patientActions": {
     "fillAll": "Please fill in all the fields.",

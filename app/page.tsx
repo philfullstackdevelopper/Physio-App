@@ -291,7 +291,9 @@ export default async function Home() {
         </Reveal>
 
         {/* ── Tarifs ───────────────────────────────────────────── */}
-        {/* Modèle définitif (Philippe, 2026-11-04) : l'appli est gratuite pour
+        {/* Phase pilote (2026-12-07) : accès gratuit pour les patients jusqu'au
+            31 mars 2027 (KinePlans l'annonce, puis le modèle ci-dessous).
+            Modèle définitif (Philippe, 2026-11-04) : l'appli est gratuite pour
             le kiné ; chaque patient paie 9,99 € par mois = 3,99 € d'accès à
             EasyPhysio + 6,00 € de programme versés au kiné. Un seul simulateur
             (KinePlans) sous la question d'accroche ; l'ancre #formules est

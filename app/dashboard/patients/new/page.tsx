@@ -7,8 +7,9 @@ import { PHASE_NUMBER, isStage } from "@/lib/exercise/phasePlan";
 import { addPatient } from "../actions";
 import JoinQrCard from "@/components/JoinQrCard";
 import NewPatientView from "@/components/NewPatientView";
-import { pricingForCountry, withKinePrice } from "@/lib/billing/patientPlans";
-import { getTranslations } from "next-intl/server";
+import { pilotEndLabel, pilotFreeAccessActive, pricingForCountry, withKinePrice } from "@/lib/billing/patientPlans";
+import { getLocale, getTranslations } from "next-intl/server";
+import type { Locale } from "@/i18n/locales";
 
 export default async function NewPatientPage({
   searchParams,
@@ -57,6 +58,7 @@ export default async function NewPatientPage({
   return (
     <NewPatientView
       connectMissing={connectMissing}
+      pilotEnd={pilotFreeAccessActive() ? pilotEndLabel((await getLocale()) as Locale) : null}
       pricing={(() => {
         const p = pricingForCountry((me?.country as string | null) ?? null);
         return p ? withKinePrice(p, (me?.review_price_cents as number | null) ?? null) : undefined;
