@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import SignOutOrExitDemo from "@/components/SignOutOrExitDemo";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import InstallAppButton from "@/components/InstallAppButton";
+import KineReferralLink from "@/components/KineReferralLink";
 import type { Locale } from "@/i18n/locales";
 import { deleteMyAccount } from "./actions";
 import { FRANCE_PRICING, eurosFR, moneyLabel, type CountryPricing } from "@/lib/billing/patientPlans";
@@ -173,6 +174,9 @@ export default function CompteView({
           </Link>
           <SignOutOrExitDemo className="hover:text-ink" />
         </div>
+
+        {/* « Vous êtes kiné ? » (2026-12-07) : une ligne discrète, tout en bas. */}
+        <KineReferralLink inApp={inApp} className="mt-3 short:sm:mt-2" />
       </div>
     </main>
   );
@@ -202,8 +206,13 @@ function PhoneSettings({
   const t = useTranslations("patient.compte");
   return (
     <div className="flex flex-1 flex-col gap-3 short:gap-2 sm:hidden">
+      {/* « Vous êtes kiné ? » (2026-12-07) à droite du titre : l'écran tient
+          déjà pile sur un téléphone, une ligne de plus en bas le ferait défiler. */}
       <div>
-        <h1 className="text-2xl font-semibold text-ink">{t("title")}</h1>
+        <div className="flex items-center justify-between gap-3">
+          <h1 className="text-2xl font-semibold text-ink">{t("title")}</h1>
+          <KineReferralLink inApp={inApp} variant="stacked" />
+        </div>
         <p className="mt-0.5 text-sm text-muted short:hidden">{t("subtitle")}</p>
       </div>
 
