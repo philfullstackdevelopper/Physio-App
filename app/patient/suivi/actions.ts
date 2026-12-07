@@ -14,6 +14,7 @@ import {
   commitmentEnd,
   commitmentEndOfSubscription,
   isPlatformOfferKey,
+  pilotFreeAccessActive,
   isPlatformSubscription,
   moneyLabel,
   platformInvoiceFooter,
@@ -82,6 +83,10 @@ async function context() {
 
 export async function startPlan(formData: FormData) {
   const t = await tr();
+  // Phase pilote (2026-12-07) : l'accès est gratuit jusqu'au 31 mars 2027,
+  // aucun abonnement ne s'ouvre avant (sinon l'essai puis le prélèvement
+  // commenceraient pendant la gratuité). L'écran des offres revient seul.
+  if (pilotFreeAccessActive()) redirect("/patient/suivi");
   const key = formData.get("plan");
   if (!isPlatformOfferKey(key)) fail(t("chooseOffer"));
   if (formData.get("consent") !== "on") fail(t("consentRequired"));

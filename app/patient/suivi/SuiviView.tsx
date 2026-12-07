@@ -3,7 +3,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { intlTag } from "@/lib/i18n/translator";
 import type { Locale } from "@/i18n/locales";
 import type { ReactNode } from "react";
-import { ArrowLeft, CalendarClock, CheckCircle2, Clock, CreditCard, FileText, RefreshCw } from "lucide-react";
+import { ArrowLeft, CalendarClock, CheckCircle2, Clock, CreditCard, FileText, Gift, RefreshCw } from "lucide-react";
 import PaywallVideo from "./PaywallVideo";
 import SubmitButton from "@/components/SubmitButton";
 import {
@@ -13,7 +13,9 @@ import {
   isPlatformOfferKey,
   moneyLabel,
   monthlyTotalIn,
+  pilotEndLabel,
   platformOfferIn,
+  platformOffersIn,
   type CountryPricing,
   type PlatformOffer,
 } from "@/lib/billing/patientPlans";
@@ -59,6 +61,8 @@ export type SuiviViewProps = {
   canManageCard?: boolean;
   /** Monnaie et montants du pays du kiné (2026-11-18) ; défaut : France. */
   pricing?: CountryPricing;
+  /** Phase pilote en cours (fin ISO, lib/launchFlags.ts) : accès gratuit, pas d'écran de paiement. */
+  pilotUntil?: string | null;
 };
 
 const card = "rounded-2xl border border-line bg-surface p-5 shadow-sm max-sm:border-0 max-sm:p-4 max-sm:shadow-soft short:p-4";
@@ -106,6 +110,7 @@ export default function SuiviView({
   paymentNotice = null,
   canManageCard = false,
   pricing = FRANCE_PRICING,
+  pilotUntil = null,
 }: SuiviViewProps) {
   const t = useTranslations("billing.suivi");
   const tf = useTranslations("billing.format");
@@ -146,6 +151,14 @@ export default function SuiviView({
         </div>
       </main>
     );
+  }
+
+  // Phase pilote (Philippe, 2026-12-07) : accès gratuit pour tous jusqu'au
+  // 31 mars 2027. Pas de carte ni de bouton de paiement : on dit que c'est
+  // gratuit, puis on montre les offres normales, pour information. Le
+  // 1er avril 2027, l'écran des offres ci-dessous revient seul.
+  if (pilotUntil && !live) {
+    return <PilotFreeView pilotUntil={pilotUntil} pricing={pricing} />;
   }
 
   if (!live && kineReady) {
@@ -306,6 +319,64 @@ export default function SuiviView({
             <p className="text-sm text-muted">{t("none")}</p>
           )}
         </section>
+      </div>
+    </main>
+  );
+}
+
+/** « Mon suivi » pendant la phase pilote : gratuit, puis les offres, pour information. Tient sur un écran. */
+function PilotFreeView({ pilotUntil, pricing }: { pilotUntil: string; pricing: CountryPricing }) {
+  const t = useTranslations("billing.suivi");
+  const tp = useTranslations("billing.pilot");
+  const tf = useTranslations("billing.format");
+  const tOffer = useTranslations("billing.offers");
+  const tPay = useTranslations("billing.paywall");
+  const locale = useLocale() as Locale;
+  const date = pilotEndLabel(locale, true, pilotUntil);
+  const money = (cents: number) => moneyLabel(cents, pricing.currency, locale, (amount) => tf("eur", { amount }));
+  return (
+    <main className="bg-app-bg p-4 pt-5 max-sm:bg-transparent max-sm:pt-2 sm:min-h-dvh sm:p-8 short:sm:py-5">
+      <div className="mx-auto max-w-3xl">
+        <Link href="/patient/compte" className="inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
+          <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
+          {t("back")}
+        </Link>
+        <h1 className="mt-1 text-2xl font-semibold text-ink">{t("title")}</h1>
+        <section className={`mt-4 ${card}`}>
+          <div className="flex items-start gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ok-soft text-ok">
+              <Gift className="h-5 w-5" strokeWidth={1.75} />
+            </span>
+            <div className="min-w-0">
+              <p className="text-lg font-semibold text-ink">{tp("freeTitle", { date })}</p>
+              <p className="mt-0.5 text-sm text-muted">{tp("freeBody")}</p>
+            </div>
+          </div>
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          <a href="/patient" className="mt-4 inline-flex rounded-full bg-brand px-5 py-2 text-sm font-semibold text-white hover:bg-brand-dark">
+            {t("seeProgramme")}
+          </a>
+          <div className="mt-4 border-t border-line pt-4">
+            <p className="text-sm font-medium text-ink">{tp("afterTitle", { date })}</p>
+            <ul className="mt-2 divide-y divide-line rounded-xl bg-app-bg px-3">
+              {platformOffersIn(pricing).map((o) => (
+                <li key={o.key} className="flex items-baseline justify-between gap-3 py-1.5 text-sm">
+                  <span className="text-ink">{tOffer(o.key)}</span>
+                  <span className="tabular-nums text-ink">
+                    <span className="font-semibold">{money(monthlyTotalIn(o, pricing))}</span>{" "}
+                    <span className="text-xs text-muted">{tPay("perMonth")}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-xs leading-snug text-muted">{tp("afterNote")}</p>
+          </div>
+        </section>
+        <p className="mt-3 text-xs text-muted">
+          <Link href="/patient/compte" className="underline">
+            {t("myData")}
+          </Link>
+        </p>
       </div>
     </main>
   );

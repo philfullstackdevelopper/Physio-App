@@ -17,7 +17,12 @@ import {
   trialGranted,
   monthlyTotalCents,
   offersSummaryFR,
+  patientFreeAccessUntil,
   patientMustSubscribe,
+  pilotEndLabel,
+  pilotEndingNoticeFor,
+  pilotEndingSoon,
+  pilotFreeAccessActive,
   platformNetCents,
   platformOffer,
   stripeFeeCents,
@@ -176,4 +181,33 @@ test("un seul abonnement : un abonnement en essai ou actif (même résilié) blo
   assert.equal(subscriptionGivesAccess({ ...base, status: "active", cancel_at_period_end: true }), true);
   assert.equal(subscriptionGivesAccess({ ...base, status: "past_due" }), false);
   assert.equal(subscriptionGivesAccess({ ...base, status: "canceled" }), false);
+});
+
+test("pilote : accès gratuit pour tous les patients jusqu'au 31 mars 2027 (heure de Paris), puis l'écran des offres revient", () => {
+  const pilot = "2027-03-31T23:59:59+02:00";
+  const before = new Date("2027-03-31T21:00:00Z"); // 23 h, heure de Paris
+  const after = new Date("2027-03-31T22:00:00Z"); // minuit le 1er avril, heure de Paris
+  const until = patientFreeAccessUntil(null, pilot);
+  const base = { kineSuspended: false, subscription: null };
+  assert.equal(patientMustSubscribe({ ...base, freeAccessUntil: until, now: new Date("2026-12-07T12:00:00Z") }), false);
+  assert.equal(patientMustSubscribe({ ...base, freeAccessUntil: until, now: before }), false);
+  assert.equal(patientMustSubscribe({ ...base, freeAccessUntil: until, now: after }), true);
+  // Un accès offert plus long (compte de test) l'emporte ; un plus court ne raccourcit pas le pilote.
+  assert.equal(patientFreeAccessUntil("2027-06-01T00:00:00Z", pilot), "2027-06-01T00:00:00Z");
+  assert.equal(patientFreeAccessUntil("2026-12-31T00:00:00Z", pilot), pilot);
+  assert.equal(patientMustSubscribe({ ...base, freeAccessUntil: patientFreeAccessUntil("2027-06-01T00:00:00Z", pilot), now: after }), false);
+  // Bandeau de fin : seulement à partir du 1er mars 2027, et plus après la fin.
+  assert.equal(pilotFreeAccessActive(before, pilot), true);
+  assert.equal(pilotFreeAccessActive(after, pilot), false);
+  assert.equal(pilotEndingSoon(new Date("2027-02-28T12:00:00Z"), pilot), false);
+  assert.equal(pilotEndingSoon(new Date("2027-03-01T12:00:00Z"), pilot), true);
+  assert.equal(pilotEndingSoon(after, pilot), false);
+  const march = new Date("2027-03-10T12:00:00Z");
+  const p = { kineSuspended: false, trialEndsAt: null, subscription: null };
+  assert.equal(pilotEndingNoticeFor(p, march, pilot), true);
+  assert.equal(pilotEndingNoticeFor(p, new Date("2027-02-10T12:00:00Z"), pilot), false);
+  assert.equal(pilotEndingNoticeFor({ ...p, kineSuspended: true }, march, pilot), false);
+  assert.equal(pilotEndingNoticeFor({ ...p, trialEndsAt: "2027-06-01T00:00:00Z" }, march, pilot), false);
+  assert.equal(pilotEndLabel("fr", true, pilot), "31 mars 2027");
+  assert.equal(pilotEndLabel("en", false, pilot), "31 March");
 });

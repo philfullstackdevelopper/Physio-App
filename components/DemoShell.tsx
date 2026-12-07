@@ -26,6 +26,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeftRight, Check, LogOut, Sparkles, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { track } from "@/lib/analytics/track";
+import { pilotFreeAccessActive } from "@/lib/billing/patientPlans";
 import { DemoHrefContext, DemoModeContext } from "@/components/DemoContext";
 
 type Side = "kine" | "patient";
@@ -157,7 +158,8 @@ export default function DemoShell({ side, children }: { side: Side; children: Re
   const steps = TOUR[side].map((ecran) => ({
     ecran,
     title: t(`tour.${side}.${ecran}.title`),
-    hint: t(`tour.${side}.${ecran}.hint`),
+    // Phase pilote (2026-12-07) : phrase d'aide « accès gratuit » quand elle existe.
+    hint: pilotFreeAccessActive() && t.has(`tour.${side}.${ecran}.hintPilot`) ? t(`tour.${side}.${ecran}.hintPilot`) : t(`tour.${side}.${ecran}.hint`),
   }));
   const stepIndex = steps.findIndex((s) => s.ecran === current);
   const timer = useRef<number | null>(null);

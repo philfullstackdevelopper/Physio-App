@@ -14,7 +14,8 @@ import { FRANCE_PRICING, eurosFR, moneyLabel, type CountryPricing } from "@/lib/
 // d'écran du 2026-10-10. Les formulaires gardent leurs vraies actions.
 
 export type FollowUpSummary = {
-  status: "none" | "pending_card" | "active";
+  /** "free" : phase pilote, accès gratuit sans carte (2026-12-07). */
+  status: "none" | "pending_card" | "active" | "free";
   /** Texte de la carte, calculé par page.tsx (modèle du 2026-11-04). */
   line: string;
 };
@@ -39,6 +40,7 @@ function followUpText(
   t: (key: string) => string,
 ): { title: string; line: string; badge: string; badgeClass: string; cta: string } {
   if (f.status === "active") return { title: t("fuTitle"), line: f.line, badge: t("fuActiveBadge"), badgeClass: "bg-ok-soft text-ok", cta: t("fuActiveCta") };
+  if (f.status === "free") return { title: t("fuTitle"), line: f.line, badge: t("fuFreeBadge"), badgeClass: "bg-ok-soft text-ok", cta: t("fuFreeCta") };
   if (f.status === "pending_card") return { title: t("fuTitle"), line: f.line, badge: t("fuRefusedBadge"), badgeClass: "bg-danger-soft text-danger", cta: t("fuRefusedCta") };
   return { title: t("fuTitle"), line: f.line, badge: t("fuNoneBadge"), badgeClass: "bg-app-bg text-muted", cta: t("fuNoneCta") };
 }
@@ -66,6 +68,8 @@ export default function CompteView({
           kine: moneyLabel(pricing.kineFollowUp, pricing.currency, locale, (a) => a),
         });
   const f = followUpText(followUp, t);
+  // Phase pilote : les deux paiements sont ceux d'APRÈS la gratuité.
+  const paymentsText = followUp.status === "free" ? `${t("afterPilot")} ${twoPayments.charAt(0).toLowerCase()}${twoPayments.slice(1)}` : twoPayments;
   return (
     // Téléphone (Philippe, 2026-10-04 : tout sur un écran, plus efficace) :
     // cartes resserrées, textes secondaires masqués. Dès sm : deux cartes.
@@ -99,7 +103,7 @@ export default function CompteView({
             {/* Modèle du 2026-11-04 : deux paiements distincts (l'ancienne phrase
                 « EasyPhysio ne prend rien » était fausse — Philippe, 2026-11-06). */}
             <p className="mt-2 text-sm text-muted">
-              {twoPayments}
+              {paymentsText}
             </p>
             <Link
               href="/patient/suivi"

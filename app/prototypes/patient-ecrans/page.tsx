@@ -9,6 +9,8 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/locales";
 import SuiviView from "@/app/patient/suivi/SuiviView";
+import { pilotEndLabel, pilotFreeAccessActive } from "@/lib/billing/patientPlans";
+import { PATIENT_FREE_ACCESS_UNTIL } from "@/lib/launchFlags";
 import PatientNav from "@/components/PatientNav";
 import ProgrammeView, { type ProgrammeWorkout } from "@/app/patient/programme/ProgrammeView";
 import WorkoutSession from "@/components/WorkoutSession";
@@ -95,6 +97,7 @@ export default async function PatientEcransPrototype({ searchParams }: { searchP
   const locale = (await getLocale()) as Locale;
   const tHistory = await getTranslations("patient.history");
   const tCommon = await getTranslations("patient.common");
+  const tCompte = await getTranslations("patient.compte");
   const historyLabels = { weekOf: (date: string) => tHistory("weekOf", { date }), session: tCommon("session") };
   const EXERCISES = exercisesFor(t);
 
@@ -160,11 +163,16 @@ export default async function PatientEcransPrototype({ searchParams }: { searchP
           />
         ) : ecran === "suivi" ? (
           // Formules patient (2026-11-02) : la démo montre le choix des trois formules.
-          <SuiviView sp={{}} kineName="Julien Roux" kineReady subscription={null} programmeReady demo />
+          // Phase pilote (2026-12-07) : accès gratuit, puis les offres pour information.
+          <SuiviView sp={{}} kineName="Julien Roux" kineReady subscription={null} programmeReady demo pilotUntil={pilotFreeAccessActive() ? PATIENT_FREE_ACCESS_UNTIL : null} />
         ) : ecran === "compte" ? (
           <CompteView
             fullName="Léa Martin"
-            followUp={{ status: "active", line: t("followUpLine") }}
+            followUp={
+              pilotFreeAccessActive()
+                ? { status: "free", line: tCompte("lineFree", { date: pilotEndLabel(locale) }) }
+                : { status: "active", line: t("followUpLine") }
+            }
           />
         ) : ecran === "informations" ? (
           <InformationsView

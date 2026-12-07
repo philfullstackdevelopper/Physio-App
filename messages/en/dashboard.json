@@ -86,7 +86,8 @@
       "pay1": "You set the price of your follow-up, from 0 to {max}, in “Follow-up & billing”.",
       "pay2": "It's paid straight into your Stripe account, with the fee note in your name. EasyPhysio takes no commission.",
       "pay3": "The patient is only charged in months when you update their programme, never during their {days}-day trial.",
-      "pay4": "The patient pays for app access separately, to EasyPhysio. If you raise your price, each patient has to accept it first."
+      "pay4": "The patient pays for app access separately, to EasyPhysio. If you raise your price, each patient has to accept it first.",
+      "payPilot": "Pilot phase: free access for your patients until {date}, no card. Your price applies afterwards; nothing is charged until then."
     }
   },
   "layout": {

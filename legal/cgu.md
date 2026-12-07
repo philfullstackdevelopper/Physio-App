@@ -75,6 +75,13 @@ rétractation dans les 14 jours, seule la période déjà utilisée est due. Ré
 cours, puis plus aucun prélèvement). Les montants font foi dans
 `lib/billing/patientPlans.ts`.
 
+**Phase pilote (2026-12-07) :** jusqu'au 31 mars 2027 inclus, l'accès à la
+plateforme est gratuit pour tous les patients, sans carte bancaire ; aucun des
+deux paiements ci-dessus n'est prélevé pendant cette période. À son terme,
+l'accès se poursuit seulement si le patient choisit l'une des offres ; rien
+n'est prélevé sans ce choix. (Date dans `lib/launchFlags.ts`,
+`PATIENT_FREE_ACCESS_UNTIL`.)
+
 ## 7. Relation commerciale avec le kinésithérapeute
 
 L'usage d'EasyPhysio est gratuit pour le kinésithérapeute. **EasyPhysio

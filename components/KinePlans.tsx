@@ -13,6 +13,8 @@ import {
   LOWEST_MONTHLY_TOTAL_CENTS,
   LOWEST_PLATFORM_CENTS,
   TRIAL_DAYS,
+  pilotEndLabel,
+  pilotFreeAccessActive,
 } from "@/lib/billing/patientPlans";
 import { SIGNUPS_OPEN } from "@/lib/launchFlags";
 import { intlTag } from "@/lib/i18n/translator";
@@ -65,7 +67,10 @@ function Choice<T extends string | number>({
 // Textes : messages/<langue>/home.json (home.plans).
 export default function KinePlans() {
   const t = useTranslations("home.plans");
-  const tag = intlTag(useLocale() as Locale);
+  const locale = useLocale() as Locale;
+  const tag = intlTag(locale);
+  // Phase pilote (2026-12-07) : accès gratuit pour les patients jusqu'au 31 mars 2027.
+  const pilot = pilotFreeAccessActive();
   // fr-FR : identique à eurosFR de patientPlans.
   const euros = (cents: number) =>
     (cents / 100).toLocaleString(tag, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -79,8 +84,11 @@ export default function KinePlans() {
         <div className="flex flex-col justify-center gap-5 rounded-2xl bg-blue-50/60 p-6 max-sm:gap-4 max-sm:p-4 sm:short:gap-4 sm:short:p-5">
           <Choice label={t("patientsFollowed")} options={PATIENT_CHOICES} value={patients} onChange={setPatients} render={(n) => String(n)} />
           <div className="text-sm leading-snug text-slate-600">
+            {pilot && (
+              <p className="mb-2 rounded-xl bg-white px-3 py-2 font-medium text-slate-900 shadow-sm">{t("pilot", { date: pilotEndLabel(locale) })}</p>
+            )}
             <p>
-              {t("patientPays", {
+              {t(pilot ? "patientPaysAfterPilot" : "patientPays", {
                 low: euros(LOWEST_MONTHLY_TOTAL_CENTS),
                 high: euros(HIGHEST_MONTHLY_TOTAL_CENTS),
                 trialDays: TRIAL_DAYS,

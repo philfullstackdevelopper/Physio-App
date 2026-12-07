@@ -49,7 +49,8 @@
         },
         "revenus": {
           "title": "Follow-up & billing",
-          "hint": "Your subscribed patients and your fees: €6 per patient per month."
+          "hint": "Your subscribed patients and your fees: €6 per patient per month.",
+          "hintPilot": "Pilot phase: free access for your patients; your price applies afterwards."
         },
         "seances": {
           "title": "My sessions",
@@ -83,7 +84,8 @@
         },
         "suivi": {
           "title": "The subscription",
-          "hint": "A 10-day trial, then access to the app and the programme from your physio."
+          "hint": "A 10-day trial, then access to the app and the programme from your physio.",
+          "hintPilot": "Free access during the pilot phase, then the normal offers."
         }
       }
     }

@@ -86,7 +86,8 @@
       "pay1": "Vous fixez le prix de votre suivi, de 0 à {max}, dans « Suivi & facturation ».",
       "pay2": "Il est versé directement sur votre compte Stripe, avec la note d'honoraires à votre nom. EasyPhysio ne prend aucune commission.",
       "pay3": "Le patient n'est prélevé que les mois où vous mettez à jour son programme, jamais pendant ses {days} jours d'essai.",
-      "pay4": "Le patient paie l'accès à l'appli à part, à EasyPhysio. Si vous augmentez votre prix, chaque patient doit d'abord l'accepter."
+      "pay4": "Le patient paie l'accès à l'appli à part, à EasyPhysio. Si vous augmentez votre prix, chaque patient doit d'abord l'accepter.",
+      "payPilot": "Phase pilote : accès gratuit pour vos patients jusqu'au {date}, sans carte. Votre prix s'applique ensuite ; rien n'est prélevé d'ici là."
     }
   },
   "layout": {

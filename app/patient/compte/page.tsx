@@ -9,6 +9,8 @@ import {
   isPlatformSubscription,
   moneyLabel,
   monthlyTotalIn,
+  pilotEndLabel,
+  pilotFreeAccessActive,
   platformOffer,
   platformOffersIn,
   pricingForCountry,
@@ -55,9 +57,13 @@ export default async function CompteePage({
     ? new Date(sub.current_period_end as string).toLocaleDateString(intlTag(locale), { day: "numeric", month: "long" })
     : "";
 
+  // Phase pilote (2026-12-07) : accès gratuit jusqu'au 31 mars 2027, sans carte.
+  const pilot = !live && !refused && pilotFreeAccessActive();
   const summary: FollowUpSummary = {
-    status: live ? "active" : refused ? "pending_card" : "none",
-    line: live
+    status: live ? "active" : refused ? "pending_card" : pilot ? "free" : "none",
+    line: pilot
+      ? t("lineFree", { date: pilotEndLabel(locale) })
+      : live
         ? sub!.cancel_at_period_end || legacy
           ? t("lineAccessUntil", { date })
           : sub!.status === "trialing"

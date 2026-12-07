@@ -29,6 +29,7 @@
 
 import { INTL_TAGS, type Locale } from "../../i18n/locales.ts";
 import { countryConfig, instructorCountry, type CurrencyCode } from "./countries.ts";
+import { PATIENT_FREE_ACCESS_UNTIL } from "../launchFlags.ts";
 
 /** Programme du kiné, centimes, par mois où il met à jour le programme (honoraires). */
 export const KINE_FOLLOW_UP_CENTS = 600;
@@ -378,7 +379,7 @@ export function kineFollowUpChargeable(sub: SubscriptionRow | null, now: Date = 
  * les deux montants). Enregistrée avec son accord (migration 0089). À changer
  * à chaque modification des CGU ou du texte de la case.
  */
-export const BILLING_TERMS_VERSION = "2026-11-08";
+export const BILLING_TERMS_VERSION = "2026-12-07";
 
 /**
  * Essai gratuit : seulement à la toute première souscription — pas de ligne
@@ -470,4 +471,60 @@ export function patientMustSubscribe(p: {
   if (p.kineSuspended) return false;
   if (p.freeAccessUntil && new Date(p.freeAccessUntil) > now) return false;
   return !subscriptionGivesAccess(p.subscription, now);
+}
+
+// ---------------------------------------------------------------------------
+// Phase pilote : accès gratuit pour tous les patients (Philippe, 2026-12-07).
+// Date de fin dans lib/launchFlags.ts (PATIENT_FREE_ACCESS_UNTIL).
+// ---------------------------------------------------------------------------
+
+/** À partir de quand le patient voit « Votre accès gratuit se termine le 31 mars ». */
+export const PILOT_END_NOTICE_FROM = "2027-03-01T00:00:00+01:00";
+
+/**
+ * Date jusqu'à laquelle CE patient a l'accès gratuit : la plus tardive entre
+ * la fin du pilote et son propre accès offert (patients.trial_ends_at, comptes
+ * de test de l'administrateur). À passer à patientMustSubscribe.
+ */
+export function patientFreeAccessUntil(trialEndsAt: string | null | undefined, pilotUntil: string = PATIENT_FREE_ACCESS_UNTIL): string | null {
+  const own = trialEndsAt ? new Date(trialEndsAt).getTime() : NaN;
+  const pilot = pilotUntil ? new Date(pilotUntil).getTime() : NaN;
+  if (Number.isNaN(own)) return Number.isNaN(pilot) ? null : pilotUntil;
+  if (Number.isNaN(pilot)) return trialEndsAt!;
+  return own > pilot ? trialEndsAt! : pilotUntil;
+}
+
+/** Le pilote gratuit est-il en cours ? */
+export function pilotFreeAccessActive(now: Date = new Date(), pilotUntil: string = PATIENT_FREE_ACCESS_UNTIL): boolean {
+  return now.getTime() <= new Date(pilotUntil).getTime();
+}
+
+/** Dernier mois du pilote : on prévient le patient (bandeau sobre). */
+export function pilotEndingSoon(now: Date = new Date(), pilotUntil: string = PATIENT_FREE_ACCESS_UNTIL): boolean {
+  return pilotFreeAccessActive(now, pilotUntil) && now.getTime() >= new Date(PILOT_END_NOTICE_FROM).getTime();
+}
+
+/** « 31 mars 2027 » / « 31 March 2027 » (sans l'année : « 31 mars »), heure de Paris. */
+export function pilotEndLabel(locale: Locale = "fr", withYear = true, pilotUntil: string = PATIENT_FREE_ACCESS_UNTIL): string {
+  return new Date(pilotUntil).toLocaleDateString(INTL_TAGS[locale], {
+    day: "numeric",
+    month: "long",
+    ...(withYear ? { year: "numeric" } : {}),
+    timeZone: "Europe/Paris",
+  });
+}
+
+/**
+ * Faut-il prévenir ce patient que la gratuité se termine ? Dernier mois du
+ * pilote, et seulement s'il devrait choisir une offre juste après (pas
+ * d'abonnement qui donne accès, pas d'accès offert plus long, kiné actif).
+ */
+export function pilotEndingNoticeFor(
+  p: { kineSuspended: boolean; trialEndsAt: string | null; subscription: SubscriptionRow | null },
+  now: Date = new Date(),
+  pilotUntil: string = PATIENT_FREE_ACCESS_UNTIL,
+): boolean {
+  if (!pilotEndingSoon(now, pilotUntil)) return false;
+  const afterPilot = new Date(new Date(pilotUntil).getTime() + 1000);
+  return patientMustSubscribe({ kineSuspended: p.kineSuspended, freeAccessUntil: p.trialEndsAt, subscription: p.subscription, now: afterPilot });
 }

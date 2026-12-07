@@ -11,7 +11,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import FirstSteps, { FIRST_STEPS_COOKIE, type FirstStep } from "@/components/FirstSteps";
 import { cabinetView } from "@/lib/db/cabinets";
 import { canInvitePatients } from "@/lib/launch";
-import { FRANCE_PRICING, KINE_PRICE_MAX_CENTS, TRIAL_DAYS, moneyLabel, pricingForCountry, withKinePrice } from "@/lib/billing/patientPlans";
+import { FRANCE_PRICING, KINE_PRICE_MAX_CENTS, TRIAL_DAYS, moneyLabel, pilotEndLabel, pilotFreeAccessActive, pricingForCountry, withKinePrice } from "@/lib/billing/patientPlans";
 import type { Locale } from "@/i18n/locales";
 import { intlTag } from "@/lib/i18n/translator";
 
@@ -97,5 +97,5 @@ async function firstStepsFor(supabase: Awaited<ReturnType<typeof createClient>>,
   ];
   if (steps.every((s) => s.done)) return null;
   const maxPrice = new Intl.NumberFormat(intlTag(locale), { style: "currency", currency: pricing.currency.toUpperCase(), maximumFractionDigits: 0 }).format(KINE_PRICE_MAX_CENTS / 100);
-  return <FirstSteps steps={steps} maxPrice={maxPrice} trialDays={TRIAL_DAYS} />;
+  return <FirstSteps steps={steps} maxPrice={maxPrice} trialDays={TRIAL_DAYS} pilotEnd={pilotFreeAccessActive() ? pilotEndLabel(locale) : null} />;
 }

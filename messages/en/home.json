@@ -86,7 +86,9 @@
     "calc": "At the default price: {patients} patients × €{net} (€{fee} minus card fees). You set your price, from €0 to €500. EasyPhysio takes nothing from your fees.",
     "createFreeAccount": "Create my free account",
     "joinWaitlist": "Join the waiting list",
-    "footnote": "Free sign-up, no commitment, unlimited patients. You never pay EasyPhysio."
+    "footnote": "Free sign-up, no commitment, unlimited patients. You never pay EasyPhysio.",
+    "pilot": "Pilot phase: free access for your patients until {date}, no bank card. Your fees start afterwards.",
+    "patientPaysAfterPilot": "After that, each patient pays €{low} to €{high} a month depending on commitment, in two parts:"
   },
   "faq": {
     "_review": "Draft translation — needs review by lawyer (billing wording) and partner physio (safety wording) before launch",
@@ -108,7 +110,8 @@
     "offersJoin": "{head} or {last}",
     "q7": "I'm a practitioner: how can I try it with my patients?",
     "a7Open": "Create your practitioner account, build a first programme from the exercise library, connect your Stripe account to be paid directly by your patients, then invite them. They'll get access without installing anything other than the app on their phone.",
-    "a7Waitlist": "EasyPhysio is in testing: join the waiting list at the bottom of this page and we'll write to you when we open. Then create your practitioner account, build a first programme from the exercise library, connect your Stripe account to be paid directly by your patients, then invite them. They'll get access without installing anything other than the app on their phone."
+    "a7Waitlist": "EasyPhysio is in testing: join the waiting list at the bottom of this page and we'll write to you when we open. Then create your practitioner account, build a first programme from the exercise library, connect your Stripe account to be paid directly by your patients, then invite them. They'll get access without installing anything other than the app on their phone.",
+    "a6Pilot": "Free access for patients until {date}: nothing to pay, no bank card asked. After that:"
   },
   "testimonials": {
     "julien": {

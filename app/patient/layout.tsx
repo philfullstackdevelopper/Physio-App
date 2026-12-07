@@ -1,7 +1,10 @@
 import { redirect } from "next/navigation";
-import { Info } from "lucide-react";
+import Link from "next/link";
+import { CalendarClock, Info } from "lucide-react";
 import { headers } from "next/headers";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { pilotEndLabel } from "@/lib/billing/patientPlans";
+import type { Locale } from "@/i18n/locales";
 import PatientNav from "@/components/PatientNav";
 import PatientAppOpening from "@/components/PatientAppOpening";
 import PatientWelcomeGate from "@/components/PatientWelcomeGate";
@@ -108,6 +111,8 @@ async function PatientLayoutInner({ children }: { children: React.ReactNode }) {
   // du téléphone (Philippe, 2026-10-07). Même test que PatientNav.
   const inGuidedSession = pathname.endsWith("/seance");
   const t = await getTranslations("patient");
+  const tPilot = await getTranslations("billing.pilot");
+  const locale = (await getLocale()) as Locale;
 
   return (
     <div className="flex min-h-screen flex-col bg-app-bg text-ink max-sm:bg-phone-bg sm:flex-row">
@@ -125,6 +130,17 @@ async function PatientLayoutInner({ children }: { children: React.ReactNode }) {
           <p className="m-4 mb-0 flex items-start gap-2 rounded-2xl border border-warn/30 bg-warn-soft p-3 text-sm text-warn sm:mx-8 sm:mt-6">
             <Info className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={2} />
             <span>{t("layout.kineSuspended", { name: gate.kineName ?? t("common.yourKineCap") })}</span>
+          </p>
+        )}
+        {/* Dernier mois du pilote gratuit (Philippe, 2026-12-07) : une ligne
+            sobre, à partir du 1er mars 2027, avec un lien vers les offres. */}
+        {gate.pilotEndingNotice && !inGuidedSession && !onSuiviPath && (
+          <p className="mx-4 mt-2 flex items-center gap-2 rounded-xl bg-brand-soft px-3 py-1.5 text-xs text-ink sm:mx-8 sm:mt-3">
+            <CalendarClock className="h-3.5 w-3.5 shrink-0 text-brand" strokeWidth={2} />
+            <span className="min-w-0 flex-1">{tPilot("bannerText", { date: pilotEndLabel(locale, false) })}</span>
+            <Link href={SUIVI_PATH} className="shrink-0 font-semibold text-brand underline-offset-2 hover:underline">
+              {tPilot("bannerLink")}
+            </Link>
           </p>
         )}
         {children}

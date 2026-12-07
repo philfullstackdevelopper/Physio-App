@@ -5,6 +5,8 @@ import {
   PLATFORM_OFFERS,
   TRIAL_DAYS,
   monthlyTotalCents,
+  pilotEndLabel,
+  pilotFreeAccessActive,
 } from "@/lib/billing/patientPlans";
 import { SIGNUPS_OPEN } from "@/lib/launchFlags";
 
@@ -25,6 +27,11 @@ export function buildFaq(t: Translate, intlTag: string): { question: string; ans
       ? t("offerCommitmentFirst", { total, months: o.commitmentMonths })
       : t("offerCommitment", { total, months: o.commitmentMonths });
   });
+  // Phase pilote (2026-12-07) : « Accès gratuit … Ensuite : après 10 jours offerts… ».
+  const withPilot = (answer: string) =>
+    pilotFreeAccessActive()
+      ? `${t("a6Pilot", { date: pilotEndLabel(intlTag.startsWith("en") ? "en" : "fr") })} ${answer.charAt(0).toLowerCase()}${answer.slice(1)}`
+      : answer;
   const offers = t("offersJoin", { head: parts.slice(0, -1).join(", "), last: parts[parts.length - 1] });
   return [
     { question: t("q1"), answer: t("a1") },
@@ -34,13 +41,14 @@ export function buildFaq(t: Translate, intlTag: string): { question: string; ans
     { question: t("q5"), answer: t("a5") },
     {
       question: t("q6"),
-      answer: t("a6", {
+      // Phase pilote (2026-12-07) : la réponse commence par la gratuité.
+      answer: withPilot(t("a6", {
         trialDays: TRIAL_DAYS,
         offers,
         low: euros(LOWEST_PLATFORM_CENTS),
         high: euros(HIGHEST_PLATFORM_CENTS),
         kine: euros(KINE_FOLLOW_UP_CENTS),
-      }),
+      })),
     },
     {
       question: t("q7"),

@@ -29,7 +29,8 @@
     "s6Title": "6. Droit applicable",
     "s6": "Les présentes conditions sont soumises au droit français.",
     "s7Title": "7. Contact",
-    "s7": "Pour toute question, contactez-nous depuis votre compte."
+    "s7": "Pour toute question, contactez-nous depuis votre compte.",
+    "s3Pilot": "<b>Phase pilote :</b> jusqu'au {date} inclus, l'accès à la plateforme est gratuit pour tous les patients, sans carte bancaire ; aucun des deux paiements ci-dessus n'est prélevé pendant cette période. À son terme, l'accès se poursuit seulement si le patient choisit l'une des offres ; rien n'est prélevé sans ce choix."
   },
   "privacy": {
     "draft": "<b>Brouillon.</b> Ce document est en cours de rédaction et n'a pas encore été validé par un avocat. Il ne constitue pas encore un engagement juridique définitif d'EasyPhysio.",

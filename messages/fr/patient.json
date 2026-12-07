@@ -58,7 +58,11 @@
     "deleteKineAccount": "Ce compte est aussi un compte kinésithérapeute : il ne peut pas être supprimé d'ici. Demandez la suppression depuis votre espace kiné (Mes informations).",
     "twoPaymentsAmounts": "Deux paiements séparés : l'accès à l'appli, payé à EasyPhysio (dès {platform} par mois), et le programme de votre kiné ({kine}), payé directement à lui le mois où il le met à jour.",
     "lineNoneAmount": "{days} jours offerts, puis dès {price} par mois (non remboursé)",
-    "twoPaymentsFree": "Vous ne payez que l'accès à l'appli, à EasyPhysio (dès {platform} par mois). Votre kiné vous offre le suivi de votre programme."
+    "twoPaymentsFree": "Vous ne payez que l'accès à l'appli, à EasyPhysio (dès {platform} par mois). Votre kiné vous offre le suivi de votre programme.",
+    "fuFreeBadge": "Gratuit",
+    "fuFreeCta": "Voir",
+    "lineFree": "Accès gratuit jusqu'au {date}, sans carte bancaire",
+    "afterPilot": "Ensuite,"
   },
   "informations": {
     "back": "Retour aux paramètres",

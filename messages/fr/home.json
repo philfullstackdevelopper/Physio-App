@@ -85,7 +85,9 @@
     "calc": "Au prix par défaut : {patients} patients × {net} € ({fee} € moins les frais de carte). Vous fixez votre prix, de 0 à 500 €. EasyPhysio ne prend rien sur vos honoraires.",
     "createFreeAccount": "Créer mon compte gratuit",
     "joinWaitlist": "Rejoindre la liste d'attente",
-    "footnote": "Inscription gratuite, sans engagement, patients illimités. Vous ne payez jamais EasyPhysio."
+    "footnote": "Inscription gratuite, sans engagement, patients illimités. Vous ne payez jamais EasyPhysio.",
+    "pilot": "Phase pilote : accès gratuit pour vos patients jusqu'au {date}, sans carte bancaire. Vos honoraires démarrent ensuite.",
+    "patientPaysAfterPilot": "Ensuite, chaque patient paie de {low} à {high} € par mois selon son engagement, en deux parts :"
   },
   "faq": {
     "q1": "Comment reprendre le sport sans risquer une rechute ?",
@@ -106,7 +108,8 @@
     "offersJoin": "{head} ou {last}",
     "q7": "Je suis praticien : comment essayer avec mes patients ?",
     "a7Open": "Créez votre compte praticien, composez un premier programme depuis la bibliothèque d'exercices, connectez votre compte Stripe pour être payé directement par vos patients, puis invitez-les. Ils recevront leur accès sans rien installer d'autre que l'app sur leur téléphone.",
-    "a7Waitlist": "EasyPhysio est en phase de test : inscrivez-vous sur la liste d'attente en bas de cette page, nous vous écrivons à l'ouverture. Ensuite, créez votre compte praticien, composez un premier programme depuis la bibliothèque d'exercices, connectez votre compte Stripe pour être payé directement par vos patients, puis invitez-les. Ils recevront leur accès sans rien installer d'autre que l'app sur leur téléphone."
+    "a7Waitlist": "EasyPhysio est en phase de test : inscrivez-vous sur la liste d'attente en bas de cette page, nous vous écrivons à l'ouverture. Ensuite, créez votre compte praticien, composez un premier programme depuis la bibliothèque d'exercices, connectez votre compte Stripe pour être payé directement par vos patients, puis invitez-les. Ils recevront leur accès sans rien installer d'autre que l'app sur leur téléphone.",
+    "a6Pilot": "Accès gratuit pour les patients jusqu'au {date} : rien à payer, aucune carte bancaire demandée. Ensuite :"
   },
   "testimonials": {
     "julien": {

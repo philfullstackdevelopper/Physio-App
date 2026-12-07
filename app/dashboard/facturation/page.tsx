@@ -2,9 +2,10 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
 import { isMissingStripeObject, refreshConnectStatus } from "@/lib/billing/connectStatus";
 import { upsertConnectAccount } from "@/lib/db/admin";
-import { FRANCE_PRICING, pricingForCountry, withKinePrice, isLegacySubscription, isPlatformOfferKey, isPlatformSubscription, platformOffer, type SubscriptionRow } from "@/lib/billing/patientPlans";
+import { FRANCE_PRICING, pricingForCountry, withKinePrice, isLegacySubscription, isPlatformOfferKey, isPlatformSubscription, pilotEndLabel, pilotFreeAccessActive, platformOffer, type SubscriptionRow } from "@/lib/billing/patientPlans";
 import FacturationView, { type ConnectStatus, type SubscriberRow } from "./FacturationView";
 import { requireApprovedInstructor } from "@/lib/dashboard/requireApprovedInstructor";
+import type { Locale } from "@/i18n/locales";
 
 // « Suivi & facturation » du kiné (modèle définitif du 2026-11-04,
 // lib/billing/patientPlans.ts) : ses patients abonnés, ce qu'il touche
@@ -98,6 +99,7 @@ export default async function FacturationPage({
       error={error}
       priceSaved={tarif === "ok"}
       focusPrice={prix === "1"}
+      pilotEnd={pilotFreeAccessActive() ? pilotEndLabel(locale as Locale) : null}
     />
   );
 }

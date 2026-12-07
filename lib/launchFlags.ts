@@ -40,3 +40,16 @@ export const ONLY_FILMED_EXERCISES = true;
 // KINE_SUBSCRIPTION_BILLING, la facturation mensuelle (cron du 1er) et le
 // bouton « Lancer la facturation » de /admin ont été retirés
 // (Philippe, 2026-11-06 : audit, on allège).
+
+// Accès GRATUIT pour tous les patients pendant la phase pilote (Philippe,
+// 2026-12-07) : jusqu'au 31 mars 2027 à 23 h 59, heure de Paris (heure d'été
+// depuis le 28 mars 2027, d'où +02:00). Les kinés hésitaient à demander une
+// carte bancaire à leurs patients : pendant le pilote, aucun écran de
+// paiement, aucune carte demandée. Les honoraires du kiné (6 € par défaut)
+// sont en pause d'eux-mêmes : ils ne sont prélevés qu'avec un abonnement
+// d'accès actif (kineFollowUpChargeable). Dès le 1er mars 2027, un bandeau
+// prévient le patient ; le 1er avril 2027, l'écran des offres revient TOUT
+// SEUL (rien à changer ici). Personne n'est prélevé sans avoir choisi une offre.
+// Pour prolonger le pilote : changer cette date (et PILOT_END_NOTICE_FROM
+// dans lib/billing/patientPlans.ts, et la ligne des CGU).
+export const PATIENT_FREE_ACCESS_UNTIL = "2027-03-31T23:59:59+02:00";

@@ -3,7 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import DotCanvas from "@/components/DotCanvas";
-import { HIGHEST_MONTHLY_TOTAL_CENTS, HIGHEST_PLATFORM_CENTS, LOWEST_MONTHLY_TOTAL_CENTS, LOWEST_PLATFORM_CENTS, KINE_FOLLOW_UP_CENTS, PLATFORM_OFFERS, TRIAL_DAYS, eurosFR } from "@/lib/billing/patientPlans";
+import { HIGHEST_MONTHLY_TOTAL_CENTS, HIGHEST_PLATFORM_CENTS, LOWEST_MONTHLY_TOTAL_CENTS, LOWEST_PLATFORM_CENTS, KINE_FOLLOW_UP_CENTS, PLATFORM_OFFERS, TRIAL_DAYS, eurosFR, pilotEndLabel, pilotFreeAccessActive } from "@/lib/billing/patientPlans";
 import { intlTag } from "@/lib/i18n/translator";
 import type { Locale } from "@/i18n/locales";
 // Titre et description propres à la page (audit du 2026-11-10 : toutes les
@@ -77,6 +77,8 @@ export default async function CguPage() {
                 ).join(", "),
               })}
             </p>
+            {/* Phase pilote (Philippe, 2026-12-07) : affichée tant qu'elle dure. */}
+            {pilotFreeAccessActive() && <p className="mt-2">{t.rich("s3Pilot", { b, date: pilotEndLabel(locale) })}</p>}
           </section>
 
           <section>

@@ -28,7 +28,7 @@ import NewPatientView from "@/components/NewPatientView";
 import LibraryTabs from "@/components/LibraryTabs";
 import JoinQrCard from "@/components/JoinQrCard";
 import { contributorRanking } from "@/lib/exercise/kineExercises";
-import { KINE_FOLLOW_UP_CENTS } from "@/lib/billing/patientPlans";
+import { KINE_FOLLOW_UP_CENTS, pilotEndLabel, pilotFreeAccessActive } from "@/lib/billing/patientPlans";
 
 const inDays = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString();
 import { STAGE_LABELS, stageLabel, stageShort, type InjuryStage } from "@/lib/exercise/prescription";
@@ -89,6 +89,7 @@ export default async function KineTelephonePrototype({
   const tStage = await getTranslations("exercise.stage");
   const tStageShort = await getTranslations("exercise.stageShort");
   const i18n = await getLibI18n();
+  const pilot = pilotFreeAccessActive();
   const d = mockData(t, new Date(), i18n);
   const DEMO_BODY_PARTS = demoBodyParts(t);
   const stages = (Object.keys(STAGE_LABELS) as InjuryStage[]).map((k) => [k, stageLabel(k, tStage)] as [InjuryStage, string]);
@@ -130,12 +131,15 @@ export default async function KineTelephonePrototype({
       // Modèle actuel (lib/billing/patientPlans.ts) : mêmes patients que le
       // reste de la démo, mêmes libellés et même calcul que la vraie page
       // (6 € par patient abonné hors essai et hors résiliation).
+      // Phase pilote (2026-12-07) : comme la vraie page, aucun patient abonné et
+      // la mention « accès gratuit jusqu'au 31 mars 2027 ».
       <FacturationView
         demo
         connectStatus="active"
         patientCount={d.rows.length}
-        monthlyCents={3 * KINE_FOLLOW_UP_CENTS}
-        subscribers={[
+        pilotEnd={pilot ? pilotEndLabel(i18n.locale) : null}
+        monthlyCents={pilot ? 0 : 3 * KINE_FOLLOW_UP_CENTS}
+        subscribers={pilot ? [] : [
           { patientId: "p1", name: "Léa Martin", planLabel: t("plans.plan_3m"), status: "active", periodEnd: inDays(18) },
           { patientId: "p2", name: "Thomas Bernard", planLabel: t("plans.plan_1m"), status: "active", periodEnd: inDays(9) },
           { patientId: "p3", name: "Camille Dubois", planLabel: t("plans.plan_6m"), status: "active", periodEnd: inDays(26) },

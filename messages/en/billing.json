@@ -60,7 +60,10 @@
     "priceInvalid": "Enter 0 or an amount between {min} and {max}.",
     "priceFree": "Free",
     "patientPaysSummaryFree": "Programme free",
-    "patientPaysNoteFree": "You offer the programme: your patients only pay for app access. {days} days free for the patient."
+    "patientPaysNoteFree": "You offer the programme: your patients only pay for app access. {days} days free for the patient.",
+    "subtitlePilot": "Pilot phase: free access for your patients until {date}, no bank card.",
+    "emptyTextPilot": "Pilot phase: your patients use the app for free until {date}, no bank card. They will choose their offer afterwards.",
+    "pricePilot": "Your price will apply after {date} (pilot phase: nothing is charged until then)."
   },
   "connect": {
     "verifyError": "Couldn't check your Stripe account right now. Reload this page in a few minutes."
@@ -310,5 +313,14 @@
       "legal": "Price accepted in writing by the patient beforehand; not billed to insurance.",
       "vat": ""
     }
+  },
+  "pilot": {
+    "title": "Free access for patients until {date}",
+    "freeTitle": "Your access is free until {date}",
+    "freeBody": "EasyPhysio is in its pilot phase: nothing to pay, no bank card asked. Your programme, your sessions and messaging are open.",
+    "afterTitle": "After {date}, access continues with one of these offers:",
+    "afterNote": "You will choose your offer yourself; nothing is charged without your choice. The two payments (app access and your physio's programme) will be shown in detail at that point.",
+    "bannerText": "Your free access ends on {date}.",
+    "bannerLink": "See the offers"
   }
 }
