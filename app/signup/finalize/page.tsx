@@ -172,9 +172,10 @@ async function destination(): Promise<string> {
     if (!pendingCabinet) await alertKineSignup("compte_cree", { name: fullName });
     // Badge « RPPS vérifié » : écrit par le serveur (migration 0063).
     if (rppsVerified && verification?.status === "verified") await setInstructorRppsVerified(appId, verification.verifiedAt);
-    // Hors France, numéro sans règle publique de format, ou pays à revue
-    // imposée (lib/instructor/professionalId.ts) : le compte attend la validation de Philippe dans
-    // /admin, le cabinet est quand même enregistré.
+    // Numéro refusé (cas qui ne devrait plus arriver : le cookie l'a déjà
+    // vérifié) : cabinet enregistré, /dashboard valide le compte à la visite.
+    // Depuis le 2026-12-08, tous les pays ouverts sont validés d'office
+    // (lib/instructor/professionalId.ts).
     if (pendingCabinet && !autoApprovable(pendingCabinet)) {
       await applyCabinetChoice(appId, pendingCabinet);
       await alertKineSignup("compte_cree", { name: fullName });

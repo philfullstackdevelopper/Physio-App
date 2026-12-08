@@ -322,7 +322,6 @@ export default function KineSignupFlow({ invite = null }: { invite?: InviteProp 
         placeholder={t(`proId.${proIdRule.key}.placeholder`)}
         className={fieldClass}
       />
-      {!proIdRule.validate && <span className="mt-1 block text-xs text-slate-500">{t("proIdReviewHelp")}</span>}
     </label>
   );
 

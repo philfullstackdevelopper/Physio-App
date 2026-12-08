@@ -61,8 +61,9 @@ test("GLN suisse : chiffre de contrôle GS1", () => {
   assert.deepEqual(ok, { ok: true, value: "7601003000382", formatChecked: true });
   assert.deepEqual(checkProfessionalId("CH", "123"), { ok: false, reason: "format" });
   assert.deepEqual(checkProfessionalId("CH", ""), { ok: false, reason: "required" });
-  // Suisse : format vérifié, mais validation par l'admin (NAREG + autorisation cantonale).
-  assert.equal(professionalIdAutoApproves("CH", "7601003000382"), false);
+  // Suisse : validée d'office depuis le 2026-12-08 (vérification NAREG après coup, dans /admin).
+  assert.equal(professionalIdAutoApproves("CH", "7601003000382"), true);
+  assert.equal(professionalIdAutoApproves("CH", "123"), false);
 });
 
 test("France : RPPS facultatif, validation d'office comme avant", () => {
@@ -70,11 +71,14 @@ test("France : RPPS facultatif, validation d'office comme avant", () => {
   assert.equal(professionalIdAutoApproves("FR", null), true);
 });
 
-test("Royaume-Uni HCPC (règle publique) ; Irlande sans règle sûre → revue admin", () => {
+test("validation d'office dans tous les pays ouverts dès que le numéro est accepté", () => {
   assert.equal(professionalIdAutoApproves("GB", "PH123456"), true);
   assert.deepEqual(checkProfessionalId("GB", "AB123"), { ok: false, reason: "format" });
   assert.deepEqual(checkProfessionalId("IE", "PT012345"), { ok: true, value: "PT012345", formatChecked: false });
-  assert.equal(professionalIdAutoApproves("IE", "PT012345"), false);
+  assert.equal(professionalIdAutoApproves("IE", "PT012345"), true);
+  assert.equal(professionalIdAutoApproves("BE", "5-12345-67-890"), true);
+  assert.equal(professionalIdAutoApproves("BE", ""), false); // numéro obligatoire
+  assert.equal(professionalIdAutoApproves("GB", "AB123"), false); // mauvais format
 });
 
 test("cookie d'inscription : pays et numéro", () => {
