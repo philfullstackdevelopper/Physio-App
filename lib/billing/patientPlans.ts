@@ -277,6 +277,8 @@ export function monthlyTotalIn(offer: PlatformOffer, prices: CurrencyPrices): nu
 export const PLATFORM_INVOICE_FOOTERS: Readonly<Record<string, string>> = {
   FR: PLATFORM_INVOICE_FOOTER,
   IE: PLATFORM_INVOICE_FOOTER,
+  // Belgique (UE, sous le seuil de 10 000 € de ventes à distance) : règles françaises.
+  BE: PLATFORM_INVOICE_FOOTER,
   // Royaume-Uni : BROUILLON. Tant qu'EasyPhysio n'est pas immatriculé à la TVA
   // britannique, il ne doit PAS facturer de vrais patients au Royaume-Uni
   // (docs/international-billing.md). Mention à remplacer par le n° de TVA UK.

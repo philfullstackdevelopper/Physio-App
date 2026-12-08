@@ -273,6 +273,14 @@
       "legal": "Not billed to compulsory health insurance (LAMal/KVG); price accepted in writing by the patient beforehand.",
       "vat": "Excluded from VAT (art. 21 para. 2 no. 3 VAT Act — healthcare services)."
     },
+    "BE": {
+      "profession": "Physiotherapist",
+      "id": "INAMI/RIZIV no.: {id}",
+      "line": "Monthly home-exercise programme follow-up, {period}",
+      "lineDetail": "Review of sessions and feedback, programme adjustment. Private service outside the INAMI/RIZIV nomenclature, paid directly by the patient.",
+      "legal": "Price accepted in writing by the patient beforehand.",
+      "vat": "VAT exempt (healthcare, art. 44 § 1 of the Belgian VAT Code)."
+    },
     "IE": {
       "profession": "Physiotherapist",
       "id": "CORU no.: {id}",

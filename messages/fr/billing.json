@@ -267,6 +267,14 @@
       "legal": "Prestation non facturée à l'assurance obligatoire des soins (LAMal) ; prix accepté par écrit par le patient avant la prestation.",
       "vat": "Exclu du champ de la TVA (art. 21, al. 2, ch. 3 LTVA — prestations de soins)."
     },
+    "BE": {
+      "profession": "Kinésithérapeute",
+      "id": "N° INAMI : {id}",
+      "line": "Suivi mensuel du programme d'exercices à domicile, {period}",
+      "lineDetail": "Analyse des séances et ressentis, ajustement du programme. Prestation privée hors nomenclature INAMI, payée directement par le patient.",
+      "legal": "Prix accepté par écrit par le patient avant la prestation.",
+      "vat": "Exonéré de TVA (soins de santé, art. 44, § 1er, du Code de la TVA belge)."
+    },
     "IE": {
       "profession": "Physiothérapeute",
       "id": "N° CORU : {id}",

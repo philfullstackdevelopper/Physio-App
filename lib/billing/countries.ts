@@ -64,7 +64,7 @@ const c = (code: string, currency: CurrencyCode, status: CountryStatus, note: st
 export const COUNTRIES: readonly CountryConfig[] = [
   c("FR", "eur", "enabled", "Live model since 2026-11-04 (reports/Frais plateforme patient kiné légalité.md)."),
   c("CH", "chf", "enabled", "Self-pay physio outside LAMal (no fixed tariff); Swiss VAT only above CHF 100k worldwide turnover; France adequate for data. CONDITIONAL: Stripe to confirm direct charges + card cloning for CH accounts, admin checks NAREG/cantonal licence, Swiss lawyer reviews texts."),
-  c("BE", "eur", "needs_lawyer", "INAMI conventions and the fee-supplement rules for remote follow-up need a Belgian lawyer."),
+  c("BE", "eur", "enabled_conditions", "Opened 2026-12-08 at Philippe's request (a Belgian kiné could not sign up). BEFORE CHARGING REAL PATIENTS (after the free pilot): a Belgian lawyer checks INAMI conventions / fee-supplement rules for a private remote follow-up fee. INAMI number reviewed by the admin."),
   c("LU", "eur", "needs_lawyer", "Mandatory CNS conventioning: unclear whether an out-of-nomenclature remote fee is allowed."),
   c("MC", "eur", "blocked_stripe", "Monaco is not a Stripe-supported country."),
   c("DE", "eur", "needs_lawyer", "Physios need a prescription or a Heilpraktiker licence to treat; GKV rules."),

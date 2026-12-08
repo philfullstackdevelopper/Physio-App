@@ -47,7 +47,8 @@ test("Suisse en CHF, pays fermés refusés", () => {
   assert.equal(pricingForCountry("GB")?.currency, "gbp");
   assert.equal(pricingForCountry("DE"), null);
   assert.equal(pricingForCountry("XX"), null);
-  assert.equal(isCountryEnabled("BE"), false);
+  assert.equal(isCountryEnabled("BE"), true); // ouverte le 2026-12-08
+  assert.equal(isCountryEnabled("DE"), false);
   assert.ok(COUNTRIES.every((c) => /^[A-Z]{2}$/.test(c.code)));
   assert.ok(CURRENCY_PRICES.chf);
   assert.match(formatMoney(690, "chf", "en"), /CHF\s?6\.90/);
