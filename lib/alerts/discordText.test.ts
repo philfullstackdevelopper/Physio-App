@@ -26,3 +26,12 @@ test("alertes d'argent : montant lisible, préfixe en mode test", async () => {
   assert.match(moneyAlertText("access_paid", { cents: 699, currency: "eur" }), /6,99 €/);
   assert.match(moneyAlertText("kine_paid", { cents: 600 }, false), /^\[test\] /);
 });
+
+test("alertes patients : nom du kiné seulement", async () => {
+  const { patientAlertText } = await import("./discordText.ts");
+  assert.equal(patientAlertText("invite_email", "Marie Dupont"), "📨 **Marie Dupont** a invité un patient (e-mail envoyé)");
+  assert.match(patientAlertText("invite_lien", "Marie"), /lien \/ QR code/);
+  assert.equal(patientAlertText("inscrit", "Marie Dupont"), "🙋 Un patient de **Marie Dupont** a créé son compte");
+  assert.match(patientAlertText("inscrit", null), /un kiné/);
+  assert.match(patientAlertText("inscrit", "**x** @everyone"), /\\*\\*x/);
+});

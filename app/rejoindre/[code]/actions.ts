@@ -10,6 +10,7 @@ import { instructorIdFromJoinCode } from "@/lib/patient/joinLink";
 import { invitePatient } from "@/lib/patient/invitation";
 import { clientIp, createRateLimiter } from "@/lib/rateLimit";
 import { JOIN_EMAIL_COOKIE, JOIN_HONEYPOT_FIELD } from "./shared";
+import { alertPatient } from "@/lib/alerts/discord";
 
 // Le patient a scanné le QR code de son kiné (Philippe, 2026-11-04). Même
 // chemin qu'une invitation envoyée par le kiné (app/dashboard/patients/
@@ -117,5 +118,6 @@ export async function joinViaLink(code: string, formData: FormData) {
     back(outcome === "duplicate" ? t("emailTaken") : t("unavailable"));
   }
 
+  await alertPatient("invite_lien", kine!.full_name);
   await done(email);
 }

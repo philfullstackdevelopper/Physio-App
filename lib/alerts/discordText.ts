@@ -63,3 +63,19 @@ export function moneyAlertText(
   };
   return live ? text[event] : `[test] ${text[event]}`;
 }
+
+/** Patients d'un kiné (Philippe, 2026-12-09 : « savoir quand il invite des
+ *  patients et quand de vrais patients s'inscrivent »). Seul le nom du kiné
+ *  apparaît : jamais le nom ni l'e-mail du patient (donnée de santé
+ *  indirecte : on saurait qui est suivi par quel kiné). */
+export type PatientEvent = "invite_email" | "invite_lien" | "inscrit";
+
+export function patientAlertText(event: PatientEvent, kineName: string | null | undefined): string {
+  const kine = plain(kineName || "") || "un kiné";
+  const text: Record<PatientEvent, string> = {
+    invite_email: `📨 **${kine}** a invité un patient (e-mail envoyé)`,
+    invite_lien: `📨 Un patient a demandé à rejoindre **${kine}** (lien / QR code, e-mail envoyé)`,
+    inscrit: `🙋 Un patient de **${kine}** a créé son compte`,
+  };
+  return text[event];
+}

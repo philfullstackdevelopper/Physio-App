@@ -1,5 +1,5 @@
 import "server-only";
-import { kineSignupText, moneyAlertText, whoLine, type MoneyEvent } from "./discordText";
+import { kineSignupText, moneyAlertText, patientAlertText, whoLine, type MoneyEvent, type PatientEvent } from "./discordText";
 
 // Alerte instantanée pour Philippe sur Discord (2026-11-16 : « une alerte
 // tout de suite quand un kiné s'inscrit, pas par e-mail »). Le serveur poste
@@ -50,4 +50,10 @@ export function alertMoney(
   live = true,
 ): Promise<boolean> {
   return alertDiscord(moneyAlertText(event, amount, live));
+}
+
+/** Invitation d'un patient, ou patient qui crée son compte (texte :
+ *  discordText.ts). Nom du kiné seulement, jamais celui du patient. */
+export function alertPatient(event: PatientEvent, kineName: string | null | undefined): Promise<boolean> {
+  return alertDiscord(patientAlertText(event, kineName));
 }

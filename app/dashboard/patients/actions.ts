@@ -16,6 +16,7 @@ import { notifyNewMessage } from "@/lib/push/notify";
 import { getTranslations } from "next-intl/server";
 import { getLibI18n } from "@/lib/dashboard/libI18n";
 import { createRateLimiter } from "@/lib/rateLimit";
+import { alertPatient } from "@/lib/alerts/discord";
 
 // Frein par kiné (audit du 2026-11-10, C4) : 30 invitations par heure. En
 // mémoire du serveur (voir les limites assumées dans lib/rateLimit.ts) ; la
@@ -142,6 +143,10 @@ export async function addPatient(formData: FormData) {
       if (recError) console.error("addPatient: première séance non attribuée", recError);
     }
   }
+
+  // Alerte Discord pour Philippe (nom du kiné seulement, lib/alerts/discord.ts).
+  const { data: me } = await supabase.from("instructors").select("full_name").eq("id", user.id).maybeSingle();
+  await alertPatient("invite_email", (me?.full_name as string | null) ?? null);
 
   revalidatePath("/dashboard/patients");
   // ?invitation=envoyee : bandeau « regardez dans Promotions / spams » (2026-11-19).

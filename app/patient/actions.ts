@@ -8,6 +8,7 @@ import { friendlyDbError } from "@/lib/format/dbError";
 import { notifyNewMessage } from "@/lib/push/notify";
 import { currentPatientAccess } from "@/lib/patient/patientGate";
 import { getTranslations } from "next-intl/server";
+import { alertPatient } from "@/lib/alerts/discord";
 
 // First step of patient onboarding, gated in app/patient/layout.tsx.
 // patients_update_by_instructor is the only ordinary UPDATE policy on
@@ -30,10 +31,23 @@ export async function acceptTerms(): Promise<{ error: string | null; accepted?: 
   const supabase = await createClient();
   const user = await requireUser(supabase);
 
+  // Avant : pour savoir si c'est la PREMIÈRE acceptation (= le patient vient
+  // de créer son compte) et le nom de son kiné, pour l'alerte Discord.
+  const { data: before } = await supabase
+    .from("patients")
+    .select("terms_accepted_at, instructors ( full_name )")
+    .eq("id", user.id)
+    .maybeSingle();
+
   const { error } = await supabase.rpc("accept_patient_terms", { p_patient_id: user.id });
   if (error) {
     const t = await getTranslations("patient.actions");
     return { error: t("acceptFailed") };
+  }
+
+  if (before && !before.terms_accepted_at) {
+    const kine = before.instructors as unknown as { full_name: string | null } | null;
+    await alertPatient("inscrit", kine?.full_name ?? null);
   }
 
   return { error: null, accepted: true };
