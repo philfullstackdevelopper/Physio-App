@@ -24,6 +24,7 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [Logiciel d'exercices kiné : comparatif des prix](https://easyphysio.fr/guides/comparatif-logiciel-exercices-kine)
 - [Alternative gratuite à Physitrack pour les kinés](https://easyphysio.fr/guides/alternative-physitrack)
 - [Alternative gratuite à MedBridge pour les kinés](https://easyphysio.fr/guides/alternative-medbridge)
+- [Forfait FAMI kiné : indicateurs, montants et logiciels](https://easyphysio.fr/guides/forfait-fami-kine)
 - [Kiné du sport : suivre le retour au sport à distance](https://easyphysio.fr/guides/kine-du-sport-suivi-retour-au-sport)
 - [Savoir si votre patient fait ses exercices à la maison](https://easyphysio.fr/guides/savoir-si-patient-fait-ses-exercices)
 - [Envoyer des exercices en vidéo à vos patients](https://easyphysio.fr/guides/envoyer-exercices-video-patient)

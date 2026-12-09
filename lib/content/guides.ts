@@ -616,7 +616,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "À savoir",
             paragraphs: [
-              "Plusieurs éditeurs affichent un prix « après FAMI » : le forfait d'aide à la modernisation et à l'informatisation de l'Assurance Maladie peut rembourser une partie du logiciel, selon l'éligibilité du kiné.",
+              "Plusieurs éditeurs affichent un prix « après FAMI » : le forfait d'aide à la modernisation et à l'informatisation de l'Assurance Maladie est une aide annuelle versée si le kiné remplit des indicateurs, qui peut compenser une partie du coût. Détails : [le forfait FAMI du kiné](/guides/forfait-fami-kine).",
               "Cette page est publiée par EasyPhysio. Les prix des autres logiciels peuvent changer : vérifiez-les sur le site de chaque éditeur, dont les liens figurent ci-dessous. Vous utilisez Physitrack ou MedBridge ? Voir [l'alternative gratuite à Physitrack](/guides/alternative-physitrack) et [l'alternative gratuite à MedBridge](/guides/alternative-medbridge). Pour voir EasyPhysio avant de créer un compte, la [démo](/demo) s'essaie sans inscription.",
             ],
           },
@@ -677,7 +677,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Good to know",
             paragraphs: [
-              "Several French vendors show a price \"after FAMI\": this French health-insurance digitisation allowance can reimburse part of the software, depending on the physio's eligibility.",
+              "Several French vendors show a price \"after FAMI\": this yearly French health-insurance allowance, paid when the physio meets set indicators, can offset part of the cost. Details: [the FAMI allowance for physios](/guides/forfait-fami-kine).",
               "This page is published by EasyPhysio. Other vendors' prices may change: check them on each vendor's website, linked below. Using Physitrack or MedBridge? See [the free Physitrack alternative](/guides/alternative-physitrack) and [the free MedBridge alternative](/guides/alternative-medbridge). To see EasyPhysio before creating an account, the [demo](/demo) works without signing up.",
             ],
           },
@@ -901,6 +901,119 @@ export const GUIDES: Guide[] = [
         ],
         sources: [
           { label: "MedBridge: pricing for practices (official page, checked 09/12/2026)", url: "https://www.medbridge.com/pricing/business" },
+        ],
+      },
+    },
+  },
+  {
+    // Recherche « FAMI kiné » (SEO, 2026-12-09) : des concurrents affichent un
+    // prix « après FAMI ». Chiffres relevés sur la page officielle ameli.fr
+    // le 09/12/2026 ; ne rien ajouter qui n'y figure pas.
+    slug: "forfait-fami-kine",
+    audience: "kine",
+    published: "2026-12-09",
+    updated: "2026-12-09",
+    text: {
+      fr: {
+        title: "Forfait FAMI kiné : indicateurs, montants et logiciels",
+        description:
+          "Le FAMI du kiné : 490 € si les 5 indicateurs obligatoires sont remplis, + 100 € (exercice coordonné), + 175 € et 350 € (télésanté). Et les logiciels ?",
+        sections: [
+          {
+            heading: "Le FAMI, c'est quoi ?",
+            paragraphs: [
+              "Le forfait d'aide à la modernisation et à l'informatisation du cabinet (FAMI) est une aide annuelle de l'Assurance Maladie aux masseurs-kinésithérapeutes libéraux conventionnés. Elle est calculée sur des indicateurs à déclarer chaque année sur amelipro, et versée l'année suivante.",
+            ],
+          },
+          {
+            heading: "Les 5 indicateurs obligatoires : 490 €",
+            paragraphs: ["Pour toucher l'aide de base de 490 €, il faut remplir les cinq indicateurs « prérequis » :"],
+            bullets: [
+              "disposer d'un logiciel métier compatible DMP (justificatif : facture ou attestation de l'éditeur, la première année ou après un changement) ;",
+              "disposer d'une version à jour du cahier des charges SESAM-Vitale au 31 décembre de l'année précédente ;",
+              "utiliser la solution SCOR (pièces justificatives numérisées) ;",
+              "atteindre au moins 70 % de feuilles de soins électroniques SESAM-Vitale ;",
+              "disposer d'une messagerie sécurisée de santé.",
+            ],
+          },
+          {
+            heading: "Les indicateurs facultatifs",
+            bullets: [
+              "exercice coordonné (participation à une ESP, une CPTS, une MSP…) : 100 € ;",
+              "équipement en appareils médicaux connectés (par exemple podomètre, dynamomètre, plateforme de stabilométrie, oxymètre de pouls, tensiomètre) : 175 € ;",
+              "équipement en vidéotransmission (télésoin) : 350 €.",
+            ],
+            paragraphs: [
+              "En additionnant les montants affichés par l'Assurance Maladie, l'aide peut donc atteindre 1 115 € par an.",
+            ],
+          },
+          {
+            heading: "Le FAMI rembourse-t-il un logiciel d'exercices ?",
+            paragraphs: [
+              "Pas directement. Le FAMI n'est pas le remboursement d'un logiciel précis : c'est une aide forfaitaire versée si le kiné remplit les indicateurs. Le seul indicateur lié à un logiciel concerne le logiciel métier compatible DMP (facturation, dossier), pas les logiciels de programmes d'exercices. Quand un éditeur affiche un prix « après FAMI », il compte sur cette aide pour réduire le coût de son abonnement.",
+              "Un logiciel d'exercices gratuit pour le kiné, comme EasyPhysio, n'a pas besoin du FAMI pour être rentable : le kiné garde son aide pour le reste de l'équipement du cabinet. Voir le [comparatif des prix des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine).",
+            ],
+          },
+          {
+            heading: "Comment le déclarer",
+            paragraphs: [
+              "La déclaration se fait chaque année sur amelipro, pendant la période de saisie indiquée par l'Assurance Maladie. Le guide méthodologique et le formulaire des indicateurs déclaratifs sont en lien ci-dessous. Ces informations sont générales : la page ameli.fr et votre caisse restent les références.",
+            ],
+          },
+        ],
+        sources: [
+          { label: "ameli.fr : forfait d'aide à la modernisation et à l'informatisation du cabinet (masseur-kinésithérapeute), consulté le 09/12/2026", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/vie-cabinet/forfait-d-aide-la-modernisation-et-l-informatisation-du-cabinet" },
+          { label: "ameli.fr : guide méthodologique FAMI 2026 (PDF)", url: "https://www.ameli.fr/sites/default/files/Documents/Guide_Methodologique_FAMI_2026%20MK.pdf" },
+        ],
+      },
+      en: {
+        title: "FAMI allowance for French physios: indicators and amounts",
+        description:
+          "France's FAMI for physios: €490 if the 5 mandatory indicators are met, +€100 (coordinated care), +€175 and €350 (telehealth). And exercise software?",
+        sections: [
+          {
+            heading: "What is FAMI?",
+            paragraphs: [
+              "The FAMI (forfait d'aide à la modernisation et à l'informatisation du cabinet) is a yearly allowance from French health insurance (Assurance Maladie) to self-employed, contracted physiotherapists. It is based on indicators declared every year on amelipro, and paid the following year.",
+            ],
+          },
+          {
+            heading: "The 5 mandatory indicators: €490",
+            paragraphs: ["To receive the €490 base amount, all five prerequisite indicators must be met:"],
+            bullets: [
+              "practice software compatible with the DMP (shared medical record), with an invoice or vendor certificate the first year or after a change;",
+              "an up-to-date SESAM-Vitale specification version at 31 December of the previous year;",
+              "using SCOR (digitised supporting documents);",
+              "at least 70% electronic SESAM-Vitale claims;",
+              "a secure health messaging service.",
+            ],
+          },
+          {
+            heading: "Optional indicators",
+            bullets: [
+              "coordinated care (taking part in an ESP, CPTS, MSP…): €100;",
+              "connected medical devices (e.g. pedometer, dynamometer, stabilometry platform, pulse oximeter, blood-pressure monitor): €175;",
+              "video-transmission equipment (telehealth): €350.",
+            ],
+            paragraphs: ["Adding up the amounts published by Assurance Maladie, the allowance can reach €1,115 a year."],
+          },
+          {
+            heading: "Does FAMI pay for exercise software?",
+            paragraphs: [
+              "Not directly. FAMI does not reimburse a specific piece of software: it is a flat allowance paid when the physio meets the indicators. The only software indicator concerns DMP-compatible practice software (billing, records), not home exercise programme software. When a French vendor shows a price \"after FAMI\", it counts on this allowance to offset its subscription.",
+              "Exercise software that is free for the physio, such as EasyPhysio, doesn't need FAMI to pay off: the physio keeps the allowance for the rest of the practice's equipment. See the [exercise software price comparison](/guides/comparatif-logiciel-exercices-kine).",
+            ],
+          },
+          {
+            heading: "How to declare it",
+            paragraphs: [
+              "The declaration is made every year on amelipro, during the entry period set by Assurance Maladie. The methodological guide is linked below. This is general information: the ameli.fr page and your local fund remain the reference.",
+            ],
+          },
+        ],
+        sources: [
+          { label: "ameli.fr: FAMI for physiotherapists (official page, checked 09/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/vie-cabinet/forfait-d-aide-la-modernisation-et-l-informatisation-du-cabinet" },
+          { label: "ameli.fr: FAMI 2026 methodological guide (PDF)", url: "https://www.ameli.fr/sites/default/files/Documents/Guide_Methodologique_FAMI_2026%20MK.pdf" },
         ],
       },
     },
