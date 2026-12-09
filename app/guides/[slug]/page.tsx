@@ -4,6 +4,7 @@ import { ArrowRight, ChevronRight } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import GuidesShell, { GuideCta } from "@/components/GuidesShell";
 import Reveal from "@/components/Reveal";
+import GuideTool from "@/components/GuideTools";
 import JsonLd from "@/components/JsonLd";
 import { GUIDES, findGuide } from "@/lib/content/guides";
 import { guideText } from "@/lib/content/guideText";
@@ -110,6 +111,8 @@ export default async function GuidePage({ params }: Props) {
               {t("byline", { name: AUTHOR })} · {t("updated", { date: updated })}
             </p>
           </header>
+
+          {guide.tool && <GuideTool tool={guide.tool} />}
 
           <div className="mt-10 border-t border-slate-200/70 pt-2">
             {text.sections.map((s) => (

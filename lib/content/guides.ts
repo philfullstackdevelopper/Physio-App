@@ -32,6 +32,8 @@ export interface Guide {
   audience: "kine" | "patient";
   published: string;
   updated: string;
+  /** Calculateur affiché sous l'en-tête du guide (components/GuideTools.tsx). */
+  tool?: "fami" | "refund";
   text: Record<GuideLocale, GuideText>;
 }
 
@@ -40,10 +42,10 @@ export const GUIDES: Guide[] = [
     slug: "logiciel-exercices-kine-gratuit",
     audience: "kine",
     published: "2026-11-16",
-    updated: "2026-11-25",
+    updated: "2026-12-09",
     text: {
       fr: {
-        title: "Logiciel d'exercices kiné gratuit : programmes à domicile",
+        title: "Logiciel kiné gratuit pour les exercices à domicile (sans abonnement)",
         description:
           "Logiciel et application d'exercices gratuits pour le kiné, sans abonnement ni limite de patients : exercices filmés, suivi de la douleur et des séances.",
         sections: [
@@ -568,13 +570,19 @@ export const GUIDES: Guide[] = [
     slug: "comparatif-logiciel-exercices-kine",
     audience: "kine",
     published: "2026-11-25",
-    updated: "2026-12-06",
+    updated: "2026-12-09",
     text: {
       fr: {
-        title: "Logiciel d'exercices kiné : comparatif des prix",
+        title: "Meilleur logiciel d'exercices kiné ? Comparatif des prix 2026",
         description:
           "Prix de 8 logiciels d'exercices pour kiné (Andrew, Axomove, Weasyo, KineHub, Physitrack…), relevés en novembre 2026. Qui paie, et combien.",
         sections: [
+          {
+            heading: "Logiciel de cabinet ou logiciel d'exercices ?",
+            paragraphs: [
+              "Quand on cherche « logiciel kiné », on tombe sur deux familles d'outils. Le logiciel de gestion de cabinet (comme Vega) sert à facturer, télétransmettre les feuilles de soins et tenir le dossier : c'est lui qui compte pour le [forfait FAMI](/guides/forfait-fami-kine). Le logiciel d'exercices sert à envoyer au patient son programme à faire à la maison et à suivre s'il le fait. Les deux se complètent : ce comparatif porte uniquement sur le second.",
+            ],
+          },
           {
             heading: "Qui paie : le kiné ou le patient ?",
             paragraphs: [
@@ -617,7 +625,7 @@ export const GUIDES: Guide[] = [
             heading: "À savoir",
             paragraphs: [
               "Plusieurs éditeurs affichent un prix « après FAMI » : le forfait d'aide à la modernisation et à l'informatisation de l'Assurance Maladie est une aide annuelle versée si le kiné remplit des indicateurs, qui peut compenser une partie du coût. Détails : [le forfait FAMI du kiné](/guides/forfait-fami-kine).",
-              "Cette page est publiée par EasyPhysio. Les prix des autres logiciels peuvent changer : vérifiez-les sur le site de chaque éditeur, dont les liens figurent ci-dessous. Vous utilisez Physitrack ou MedBridge ? Voir [l'alternative gratuite à Physitrack](/guides/alternative-physitrack) et [l'alternative gratuite à MedBridge](/guides/alternative-medbridge). Pour voir EasyPhysio avant de créer un compte, la [démo](/demo) s'essaie sans inscription.",
+              "Cette page est publiée par EasyPhysio. Les prix des autres logiciels peuvent changer : vérifiez-les sur le site de chaque éditeur, dont les liens figurent ci-dessous. Vous utilisez un autre logiciel ? Voir les alternatives gratuites à [Physitrack](/guides/alternative-physitrack), [MedBridge](/guides/alternative-medbridge), [Wibbi (ex-Physiotec)](/guides/alternative-wibbi-physiotec), [SimpleSet](/guides/alternative-simpleset) et [Rehab My Patient](/guides/alternative-rehab-my-patient). Pour voir EasyPhysio avant de créer un compte, la [démo](/demo) s'essaie sans inscription.",
             ],
           },
         ],
@@ -632,11 +640,16 @@ export const GUIDES: Guide[] = [
         ],
       },
       en: {
-        title: "Physio exercise software: price comparison",
+        title: "Best home exercise program software for physios: 2026 price comparison",
         description:
           "Prices of 8 exercise apps for physios (Andrew, Axomove, Weasyo, KineHub, Physitrack…), checked in November 2026. Who pays, and how much.",
         sections: [
           {
+            heading: "Practice software or exercise software?",
+            paragraphs: [
+              "\"Physio software\" covers two kinds of tools. Practice-management software handles billing, claims and records. Home exercise programme (HEP) software sends patients their programme to do at home and shows whether they do it. The two complement each other: this comparison covers only the second.",
+            ],
+          },          {
             heading: "Who pays: the physio or the patient?",
             paragraphs: [
               "Most exercise software for physiotherapists is paid by the physio, through a monthly subscription, often between €19 and €50 a month. A few are free for the physio, such as Weasyo and EasyPhysio. EasyPhysio also lets the physio be paid for follow-up between sessions, directly by the patient who subscribes, with no commission.",
@@ -678,7 +691,7 @@ export const GUIDES: Guide[] = [
             heading: "Good to know",
             paragraphs: [
               "Several French vendors show a price \"after FAMI\": this yearly French health-insurance allowance, paid when the physio meets set indicators, can offset part of the cost. Details: [the FAMI allowance for physios](/guides/forfait-fami-kine).",
-              "This page is published by EasyPhysio. Other vendors' prices may change: check them on each vendor's website, linked below. Using Physitrack or MedBridge? See [the free Physitrack alternative](/guides/alternative-physitrack) and [the free MedBridge alternative](/guides/alternative-medbridge). To see EasyPhysio before creating an account, the [demo](/demo) works without signing up.",
+              "This page is published by EasyPhysio. Other vendors' prices may change: check them on each vendor's website, linked below. Using another tool? See the free alternatives to [Physitrack](/guides/alternative-physitrack), [MedBridge](/guides/alternative-medbridge), [Wibbi (formerly Physiotec)](/guides/alternative-wibbi-physiotec), [SimpleSet](/guides/alternative-simpleset) and [Rehab My Patient](/guides/alternative-rehab-my-patient). To see EasyPhysio before creating an account, the [demo](/demo) works without signing up.",
             ],
           },
         ],
@@ -905,12 +918,354 @@ export const GUIDES: Guide[] = [
       },
     },
   },
+  // Recherche « alternative à … » (SEO, 2026-12-09) : prix relevés sur la page officielle de l'éditeur.
+  {
+    "slug": "alternative-rehab-my-patient",
+    "audience": "kine",
+    "published": "2026-12-09",
+    "updated": "2026-12-09",
+    "text": {
+      "fr": {
+        "title": "Alternative gratuite à Rehab My Patient pour les kinés",
+        "description": "Rehab My Patient coûte 11,42 £ par mois pour un praticien (123,34 £ par an). EasyPhysio est gratuit pour le kiné, sans limite de patients. Les différences.",
+        "sections": [
+          {
+            "heading": "Rehab My Patient, en bref",
+            "paragraphs": [
+              "Rehab My Patient est un logiciel britannique de programmes d'exercices pour kinés, avec plus de 5 500 exercices et fiches de conseils selon l'éditeur (vidéos HD, photos, dessins), la télé-rééducation incluse et des liens avec des logiciels de cabinet anglo-saxons (Cliniko, Nookal…).",
+              "Sur sa page de prix, relevée le 9 décembre 2026 : formule Individual (1 praticien) à 11,42 £ par mois ou 123,34 £ par an ; formule Clinic (2 praticiens ou plus) à partir de 14,42 £ par mois ; formule Multi-Clinic (4 praticiens ou plus) à partir de 20,42 £ par mois. Essai de 14 jours sans carte, pas de formule gratuite."
+            ]
+          },
+          {
+            "heading": "EasyPhysio, en bref",
+            "paragraphs": [
+              "EasyPhysio est une application de programmes d'exercices à domicile, faite en France :"
+            ],
+            "bullets": [
+              "gratuit pour le kiné : sans abonnement, sans limite de patients ni de programmes ;",
+              "exercices filmés, consignes en français et en anglais, et vos propres exercices avec leur vidéo ;",
+              "séance guidée pas à pas sur le téléphone du patient, douleur notée à la fin ;",
+              "suivi de l'assiduité et de la douleur, messagerie avec le patient ;",
+              "données de santé hébergées en France chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds)."
+            ]
+          },
+          {
+            "heading": "Qui paie, avec chaque outil",
+            "paragraphs": [
+              "Avec Rehab My Patient, c'est le kiné ou le cabinet qui paie l'abonnement.",
+              "Avec EasyPhysio, le kiné ne paie rien. Le patient qui souscrit au suivi paie l'accès à l'application ({low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai) et, à son kiné, le prix du programme fixé par celui-ci ({kine} € par mois par défaut), versé sur le compte du kiné sans commission."
+            ]
+          },
+          {
+            "heading": "Ce que Rehab My Patient fait mieux",
+            "paragraphs": [
+              "Sa bibliothèque est bien plus vaste, la télé-rééducation est incluse, il propose des modèles partagés par la communauté et se connecte à plusieurs logiciels de cabinet. EasyPhysio a une bibliothèque plus courte, centrée sur des exercices filmés, et ne propose pas de téléconsultation. Rehab My Patient indique héberger ses données à Londres ; EasyPhysio les héberge en France, chez un hébergeur certifié pour les données de santé."
+            ]
+          },
+          {
+            "heading": "Essayer EasyPhysio",
+            "paragraphs": [
+              "La [démo](/demo) s'essaie sans inscription, avec des patients fictifs. Voir aussi [l'alternative gratuite à Physitrack](/guides/alternative-physitrack) et le [comparatif des prix des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine)."
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "label": "Rehab My Patient : tarifs (page officielle, consultée le 09/12/2026)",
+            "url": "https://www.rehabmypatient.com/pricing"
+          },
+          {
+            "label": "Rehab My Patient : RGPD (page officielle, consultée le 09/12/2026)",
+            "url": "https://www.rehabmypatient.com/gdpr"
+          }
+        ]
+      },
+      "en": {
+        "title": "A free Rehab My Patient alternative for physios",
+        "description": "Rehab My Patient costs £11.42 a month for one practitioner (£123.34 a year). EasyPhysio is free for the physio, with unlimited patients. What's different.",
+        "sections": [
+          {
+            "heading": "Rehab My Patient in short",
+            "paragraphs": [
+              "Rehab My Patient is a UK home exercise software for physios, with 5,500+ exercises and advice sheets according to the vendor (HD videos, photos, line drawings), telerehab included and integrations with practice software such as Cliniko and Nookal.",
+              "On its pricing page, checked on 9 December 2026: Individual plan (1 practitioner) at £11.42 a month or £123.34 a year; Clinic (2+ practitioners) from £14.42 a month; Multi-Clinic (4+ practitioners) from £20.42 a month. 14-day trial with no card, no free plan."
+            ]
+          },
+          {
+            "heading": "EasyPhysio in short",
+            "paragraphs": [
+              "EasyPhysio is a home exercise program app built in France:"
+            ],
+            "bullets": [
+              "free for the physio: no subscription, no limit on patients or programs;",
+              "filmed exercises with instructions in English and French, plus your own exercises with their video;",
+              "step-by-step guided sessions on the patient's phone, with pain rated at the end;",
+              "adherence and pain tracking, and messaging with the patient;",
+              "health data hosted in France with a [certified health-data host (HDS)](/guides/appli-kine-hebergement-hds), in the EU under GDPR."
+            ]
+          },
+          {
+            "heading": "Who pays, with each tool",
+            "paragraphs": [
+              "With Rehab My Patient, the physio or the clinic pays the subscription.",
+              "With EasyPhysio, the physio pays nothing. A patient who subscribes to follow-up pays for app access (€{low} to €{high} a month depending on commitment, after a {trial}-day trial) and, to their physio, the program price the physio sets (€{kine} a month by default), paid into the physio's own account with no commission."
+            ]
+          },
+          {
+            "heading": "What Rehab My Patient does better",
+            "paragraphs": [
+              "Its library is far larger, telerehab is included, it offers community-shared templates and connects to several practice-management tools. EasyPhysio has a shorter library focused on filmed exercises, and offers no telehealth. Rehab My Patient says it stores data in London; EasyPhysio stores it in France with a certified health-data host."
+            ]
+          },
+          {
+            "heading": "Try EasyPhysio",
+            "paragraphs": [
+              "The [demo](/demo) works without signing up, with fictional patients. See also [the free Physitrack alternative](/guides/alternative-physitrack) and the [exercise software price comparison](/guides/comparatif-logiciel-exercices-kine)."
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "label": "Rehab My Patient: pricing (official page, checked 09/12/2026)",
+            "url": "https://www.rehabmypatient.com/pricing"
+          },
+          {
+            "label": "Rehab My Patient: GDPR (official page, checked 09/12/2026)",
+            "url": "https://www.rehabmypatient.com/gdpr"
+          }
+        ]
+      }
+    }
+  },
+  // Recherche « alternative à … » (SEO, 2026-12-09) : prix relevés sur la page officielle de l'éditeur.
+  {
+    "slug": "alternative-simpleset",
+    "audience": "kine",
+    "published": "2026-12-09",
+    "updated": "2026-12-09",
+    "text": {
+      "fr": {
+        "title": "Alternative gratuite à SimpleSet pour les kinés",
+        "description": "SimpleSet coûte 14,24 $ US par praticien et par mois. EasyPhysio est gratuit pour le kiné, sans limite de patients. Les différences, honnêtement.",
+        "sections": [
+          {
+            "heading": "SimpleSet, en bref",
+            "paragraphs": [
+              "SimpleSet est un logiciel canadien de programmes d'exercices, disponible en 12 langues dont le français. Selon l'éditeur : mesures de résultats, vos propres photos et exercices, partage au sein de l'équipe, bibliothèques spécialisées (pédiatrie, périnatalité, amputés, yoga…) et synchronisation avec le logiciel Jane.",
+              "Sur sa page de prix, relevée le 9 décembre 2026 : formule Standard (1 à 15 praticiens) à 14,24 $ US par praticien et par mois, 10 % de remise en annuel ; au-delà de 15 praticiens, sur devis. Essai de 14 jours avec carte bancaire ; gratuit pour les étudiants, pas de formule gratuite pour les kinés en exercice."
+            ]
+          },
+          {
+            "heading": "EasyPhysio, en bref",
+            "paragraphs": [
+              "EasyPhysio est une application de programmes d'exercices à domicile, faite en France :"
+            ],
+            "bullets": [
+              "gratuit pour le kiné : sans abonnement, sans limite de patients ni de programmes ;",
+              "exercices filmés, consignes en français et en anglais, et vos propres exercices avec leur vidéo ;",
+              "séance guidée pas à pas sur le téléphone du patient, douleur notée à la fin ;",
+              "suivi de l'assiduité et de la douleur, messagerie avec le patient ;",
+              "données de santé hébergées en France chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds)."
+            ]
+          },
+          {
+            "heading": "Qui paie, avec chaque outil",
+            "paragraphs": [
+              "Avec SimpleSet, c'est le cabinet qui paie, par praticien.",
+              "Avec EasyPhysio, le kiné ne paie rien. Le patient qui souscrit au suivi paie l'accès à l'application ({low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai) et, à son kiné, le prix du programme fixé par celui-ci ({kine} € par mois par défaut), versé sur le compte du kiné sans commission."
+            ]
+          },
+          {
+            "heading": "Ce que SimpleSet fait mieux",
+            "paragraphs": [
+              "SimpleSet propose des bibliothèques spécialisées que nous n'avons pas, des mesures de résultats intégrées, 12 langues et la synchronisation avec Jane, très utilisé au Canada. EasyPhysio a une bibliothèque plus courte, centrée sur des exercices filmés, en français et en anglais seulement. Pour un cabinet canadien déjà sur Jane, SimpleSet est un choix cohérent."
+            ]
+          },
+          {
+            "heading": "Essayer EasyPhysio",
+            "paragraphs": [
+              "La [démo](/demo) s'essaie sans inscription, avec des patients fictifs. Voir aussi [l'alternative gratuite à Physitrack](/guides/alternative-physitrack) et le [comparatif des prix des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine)."
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "label": "SimpleSet : tarifs (page officielle, consultée le 09/12/2026)",
+            "url": "https://www.simpleset.net/pricing"
+          }
+        ]
+      },
+      "en": {
+        "title": "A free SimpleSet alternative for physiotherapists",
+        "description": "SimpleSet costs US$14.24 per clinician per month. EasyPhysio is free for the physio, with unlimited patients. The differences, honestly.",
+        "sections": [
+          {
+            "heading": "SimpleSet in short",
+            "paragraphs": [
+              "SimpleSet is a Canadian home exercise program software, available in 12 languages. According to the vendor: outcome measures, your own photos and exercises, team sharing, specialty libraries (paediatric, perinatal, amputee, yoga…) and sync with Jane.",
+              "On its pricing page, checked on 9 December 2026: Standard plan (1–15 clinicians) at US$14.24 per seat per month, 10% off when paid yearly; over 15 clinicians, custom quote. 14-day trial with a card; free for students, no free plan for practising clinicians."
+            ]
+          },
+          {
+            "heading": "EasyPhysio in short",
+            "paragraphs": [
+              "EasyPhysio is a home exercise program app built in France:"
+            ],
+            "bullets": [
+              "free for the physio: no subscription, no limit on patients or programs;",
+              "filmed exercises with instructions in English and French, plus your own exercises with their video;",
+              "step-by-step guided sessions on the patient's phone, with pain rated at the end;",
+              "adherence and pain tracking, and messaging with the patient;",
+              "health data hosted in France with a [certified health-data host (HDS)](/guides/appli-kine-hebergement-hds), in the EU under GDPR."
+            ]
+          },
+          {
+            "heading": "Who pays, with each tool",
+            "paragraphs": [
+              "With SimpleSet, the clinic pays per clinician.",
+              "With EasyPhysio, the physio pays nothing. A patient who subscribes to follow-up pays for app access (€{low} to €{high} a month depending on commitment, after a {trial}-day trial) and, to their physio, the program price the physio sets (€{kine} a month by default), paid into the physio's own account with no commission."
+            ]
+          },
+          {
+            "heading": "What SimpleSet does better",
+            "paragraphs": [
+              "SimpleSet has specialty libraries we don't have, built-in outcome measures, 12 languages and sync with Jane, widely used in Canada. EasyPhysio has a shorter library focused on filmed exercises, in English and French only. For a Canadian clinic already on Jane, SimpleSet makes sense."
+            ]
+          },
+          {
+            "heading": "Try EasyPhysio",
+            "paragraphs": [
+              "The [demo](/demo) works without signing up, with fictional patients. See also [the free Physitrack alternative](/guides/alternative-physitrack) and the [exercise software price comparison](/guides/comparatif-logiciel-exercices-kine)."
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "label": "SimpleSet: pricing (official page, checked 09/12/2026)",
+            "url": "https://www.simpleset.net/pricing"
+          }
+        ]
+      }
+    }
+  },
+  // Recherche « alternative à … » (SEO, 2026-12-09) : prix relevés sur la page officielle de l'éditeur.
+  {
+    "slug": "alternative-wibbi-physiotec",
+    "audience": "kine",
+    "published": "2026-12-09",
+    "updated": "2026-12-09",
+    "text": {
+      "fr": {
+        "title": "Alternative gratuite à Wibbi (ex-Physiotec) pour les kinés",
+        "description": "Physiotec est devenu Wibbi, dont les prix sont sur devis. EasyPhysio est gratuit pour le kiné, sans limite de patients. Les différences.",
+        "sections": [
+          {
+            "heading": "Wibbi (ex-Physiotec), en bref",
+            "paragraphs": [
+              "Physiotec, logiciel d'exercices connu de nombreux kinés francophones, s'appelle désormais Wibbi : l'adresse physiotec.ca renvoie vers wibbi.com. Selon l'éditeur : plus de 20 000 vidéos d'exercices dans plus de 18 spécialités, plus de 300 modèles de programmes, l'application patient Wibbi Vive (iOS et Android) et plus de 70 intégrations avec des logiciels de cabinet. Interface en français, en anglais et en allemand.",
+              "Sur sa page de prix, relevée le 9 décembre 2026, aucun montant n'est affiché : les formules (Wibbi Professional notamment) sont sur devis, avec des options payantes (application à vos couleurs, sécurité renforcée…). Essai gratuit de 30 jours."
+            ]
+          },
+          {
+            "heading": "EasyPhysio, en bref",
+            "paragraphs": [
+              "EasyPhysio est une application de programmes d'exercices à domicile, faite en France :"
+            ],
+            "bullets": [
+              "gratuit pour le kiné : sans abonnement, sans limite de patients ni de programmes ;",
+              "exercices filmés, consignes en français et en anglais, et vos propres exercices avec leur vidéo ;",
+              "séance guidée pas à pas sur le téléphone du patient, douleur notée à la fin ;",
+              "suivi de l'assiduité et de la douleur, messagerie avec le patient ;",
+              "données de santé hébergées en France chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds)."
+            ]
+          },
+          {
+            "heading": "Qui paie, avec chaque outil",
+            "paragraphs": [
+              "Avec Wibbi, c'est le kiné ou le cabinet qui paie, selon un devis.",
+              "Avec EasyPhysio, le kiné ne paie rien. Le patient qui souscrit au suivi paie l'accès à l'application ({low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai) et, à son kiné, le prix du programme fixé par celui-ci ({kine} € par mois par défaut), versé sur le compte du kiné sans commission."
+            ]
+          },
+          {
+            "heading": "Ce que Wibbi fait mieux",
+            "paragraphs": [
+              "Wibbi a l'une des plus grandes bibliothèques du marché, de nombreux modèles, des questionnaires de résultats, une application à la marque du cabinet en option et beaucoup d'intégrations. EasyPhysio a une bibliothèque plus courte, centrée sur des exercices filmés, et pas d'application en marque blanche. En revanche, son prix est affiché : gratuit pour le kiné."
+            ]
+          },
+          {
+            "heading": "Essayer EasyPhysio",
+            "paragraphs": [
+              "La [démo](/demo) s'essaie sans inscription, avec des patients fictifs. Voir aussi [l'alternative gratuite à Physitrack](/guides/alternative-physitrack) et le [comparatif des prix des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine)."
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "label": "Wibbi : tarifs (page officielle, consultée le 09/12/2026)",
+            "url": "https://wibbi.com/pricing/"
+          }
+        ]
+      },
+      "en": {
+        "title": "A free Wibbi (formerly Physiotec) alternative for physios",
+        "description": "Physiotec is now Wibbi, with quote-only pricing. EasyPhysio is free for the physio, with unlimited patients. What's different.",
+        "sections": [
+          {
+            "heading": "Wibbi (formerly Physiotec) in short",
+            "paragraphs": [
+              "Physiotec, a well-known exercise software, is now called Wibbi: physiotec.ca redirects to wibbi.com. According to the vendor: 20,000+ exercise videos across 18+ specialties, 300+ program templates, the Wibbi Vive patient app (iOS and Android) and 70+ integrations with practice software. Available in English, French and German.",
+              "On its pricing page, checked on 9 December 2026, no amount is shown: plans (including Wibbi Professional) are quote-only, with paid add-ons (custom-branded app, enhanced security…). 30-day free trial."
+            ]
+          },
+          {
+            "heading": "EasyPhysio in short",
+            "paragraphs": [
+              "EasyPhysio is a home exercise program app built in France:"
+            ],
+            "bullets": [
+              "free for the physio: no subscription, no limit on patients or programs;",
+              "filmed exercises with instructions in English and French, plus your own exercises with their video;",
+              "step-by-step guided sessions on the patient's phone, with pain rated at the end;",
+              "adherence and pain tracking, and messaging with the patient;",
+              "health data hosted in France with a [certified health-data host (HDS)](/guides/appli-kine-hebergement-hds), in the EU under GDPR."
+            ]
+          },
+          {
+            "heading": "Who pays, with each tool",
+            "paragraphs": [
+              "With Wibbi, the physio or the clinic pays, on a quote.",
+              "With EasyPhysio, the physio pays nothing. A patient who subscribes to follow-up pays for app access (€{low} to €{high} a month depending on commitment, after a {trial}-day trial) and, to their physio, the program price the physio sets (€{kine} a month by default), paid into the physio's own account with no commission."
+            ]
+          },
+          {
+            "heading": "What Wibbi does better",
+            "paragraphs": [
+              "Wibbi has one of the largest libraries on the market, many templates, outcome questionnaires, an optional clinic-branded app and many integrations. EasyPhysio has a shorter library focused on filmed exercises, and no white-label app. On the other hand, its price is public: free for the physio."
+            ]
+          },
+          {
+            "heading": "Try EasyPhysio",
+            "paragraphs": [
+              "The [demo](/demo) works without signing up, with fictional patients. See also [the free Physitrack alternative](/guides/alternative-physitrack) and the [exercise software price comparison](/guides/comparatif-logiciel-exercices-kine)."
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "label": "Wibbi: pricing (official page, checked 09/12/2026)",
+            "url": "https://wibbi.com/pricing/"
+          }
+        ]
+      }
+    }
+  },
   {
     // Recherche « FAMI kiné » (SEO, 2026-12-09) : des concurrents affichent un
     // prix « après FAMI ». Chiffres relevés sur la page officielle ameli.fr
     // le 09/12/2026 ; ne rien ajouter qui n'y figure pas.
     slug: "forfait-fami-kine",
     audience: "kine",
+    tool: "fami",
     published: "2026-12-09",
     updated: "2026-12-09",
     text: {
@@ -1103,6 +1458,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "remboursement-seance-kine",
     audience: "patient",
+    tool: "refund",
     published: "2026-12-06",
     updated: "2026-12-09",
     text: {

@@ -233,6 +233,44 @@
     "heading": "Following exercises between physio sessions, explained simply",
     "breadcrumb": "Breadcrumb",
     "patientCtaTitle": "Has your physio invited you?",
-    "patientCtaBody": "Sign in to find your programme and do today's session."
+    "patientCtaBody": "Sign in to find your programme and do today's session.",
+    "tools": {
+      "fami": {
+        "title": "Work out your FAMI",
+        "intro": "Tick what your practice meets: the amount shows based on the scale published by French health insurance.",
+        "required": "The 5 mandatory indicators ({amount})",
+        "req": {
+          "dmp": "DMP-compatible practice software",
+          "sesam": "SESAM-Vitale specification up to date at 31/12",
+          "scor": "Using SCOR",
+          "fse": "At least 70% electronic claims",
+          "mss": "Secure health messaging"
+        },
+        "optional": "Optional indicators",
+        "opt": {
+          "coord": "Coordinated care (ESP, CPTS, MSP…)",
+          "devices": "Connected medical devices",
+          "video": "Video-transmission equipment"
+        },
+        "total": "Your estimated FAMI per year",
+        "missing": "The 5 mandatory indicators are prerequisites: without them, the allowance is not paid.",
+        "disclaimer": "Indicative estimate based on ameli.fr (checked 09/12/2026). Your local fund remains the reference."
+      },
+      "refund": {
+        "title": "Work out what you pay",
+        "intro": "Enter the price of your sessions: the tool estimates what health insurance, your top-up insurer and you pay.",
+        "price": "Session rate (€)",
+        "extra": "Extra fee per session (€)",
+        "sessions": "Number of sessions",
+        "full": "I'm covered at 100% (long-term condition, maternity, work accident…)",
+        "mutuelle": "My top-up insurance (mutuelle) covers the remaining 40%",
+        "paid": "Total paid to the physio",
+        "insurance": "Reimbursed by Assurance Maladie",
+        "topUp": "Reimbursed by your mutuelle",
+        "left": "What you pay",
+        "franchise": "Including {amount} of medical deductible (€1 per session, €70 a year at most), which the mutuelle can't cover.",
+        "disclaimer": "Indicative estimate (60% rate, one session per day, extra fees not covered by the mutuelle). Your fund and your mutuelle remain the reference."
+      }
+    }
   }
 }

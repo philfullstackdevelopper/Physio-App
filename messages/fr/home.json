@@ -229,6 +229,44 @@
     "heading": "Le suivi des exercices entre deux séances, expliqué simplement",
     "breadcrumb": "Fil d'Ariane",
     "patientCtaTitle": "Votre kiné vous a invité ?",
-    "patientCtaBody": "Connectez-vous pour retrouver votre programme et faire votre séance du jour."
+    "patientCtaBody": "Connectez-vous pour retrouver votre programme et faire votre séance du jour.",
+    "tools": {
+      "fami": {
+        "title": "Calculez votre FAMI",
+        "intro": "Cochez ce que votre cabinet remplit : le montant s'affiche selon les barèmes publiés par l'Assurance Maladie.",
+        "required": "Les 5 indicateurs obligatoires ({amount})",
+        "req": {
+          "dmp": "Logiciel métier compatible DMP",
+          "sesam": "Cahier des charges SESAM-Vitale à jour au 31/12",
+          "scor": "Utilisation de SCOR",
+          "fse": "Au moins 70 % de feuilles de soins électroniques",
+          "mss": "Messagerie sécurisée de santé"
+        },
+        "optional": "Indicateurs facultatifs",
+        "opt": {
+          "coord": "Exercice coordonné (ESP, CPTS, MSP…)",
+          "devices": "Appareils médicaux connectés",
+          "video": "Équipement de vidéotransmission"
+        },
+        "total": "Votre FAMI estimé par an",
+        "missing": "Les 5 indicateurs obligatoires sont des prérequis : sans eux, l'aide n'est pas versée.",
+        "disclaimer": "Estimation indicative d'après ameli.fr (consulté le 09/12/2026). Votre caisse reste la référence."
+      },
+      "refund": {
+        "title": "Calculez votre reste à charge",
+        "intro": "Entrez le prix de vos séances : l'outil estime ce que paient l'Assurance Maladie, votre mutuelle et vous.",
+        "price": "Tarif de la séance (€)",
+        "extra": "Dépassement par séance (€)",
+        "sessions": "Nombre de séances",
+        "full": "Je suis pris en charge à 100 % (ALD, maternité, accident du travail…)",
+        "mutuelle": "Ma mutuelle rembourse le ticket modérateur",
+        "paid": "Total payé au kiné",
+        "insurance": "Remboursé par l'Assurance Maladie",
+        "topUp": "Remboursé par la mutuelle",
+        "left": "Reste à votre charge",
+        "franchise": "Dont {amount} de franchise médicale (1 € par séance, 70 € par an au plus), que la mutuelle ne rembourse pas.",
+        "disclaimer": "Estimation indicative (taux de 60 %, une séance par jour, dépassement non couvert par la mutuelle). Votre caisse et votre mutuelle restent les références."
+      }
+    }
   }
 }
