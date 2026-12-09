@@ -2,7 +2,8 @@
   "site": {
     "homeTitle": "EasyPhysio: home exercise app, free for physios",
     "tagline": "Rehab that continues between appointments",
-    "description": "Free for physiotherapists, with no subscription and no patient limit: filmed exercise programmes, guided sessions on the phone, pain tracking."
+    "description": "Free for physiotherapists, with no subscription and no patient limit: filmed exercise programmes, guided sessions on the phone, pain tracking.",
+    "descriptionPilot": "Free for physiotherapists, with no subscription or patient limit, and free for their patients until {date}: filmed exercises, guided sessions, pain tracking."
   },
   "language": {
     "label": "Language",

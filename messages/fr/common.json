@@ -2,7 +2,8 @@
   "site": {
     "homeTitle": "EasyPhysio : exercices à domicile, gratuit pour le kiné",
     "tagline": "La rééducation continue entre deux séances",
-    "description": "Gratuit pour le kiné, sans abonnement ni limite de patients : programmes d'exercices filmés, séances guidées sur téléphone, suivi de la douleur."
+    "description": "Gratuit pour le kiné, sans abonnement ni limite de patients : programmes d'exercices filmés, séances guidées sur téléphone, suivi de la douleur.",
+    "descriptionPilot": "Gratuit pour le kiné, sans abonnement ni limite de patients, et pour ses patients jusqu'au {date} : exercices filmés, séances guidées, suivi de la douleur."
   },
   "language": {
     "label": "Langue",

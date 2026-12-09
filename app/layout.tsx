@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, Plus_Jakarta_Sans } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
+import { pilotEndLabel, pilotFreeAccessActive } from "@/lib/billing/patientPlans";
 import { getLocale, getTranslations } from "next-intl/server";
 import CookieBanner from "@/components/CookieBanner";
 import InstallPromptCatcher from "@/components/InstallPromptCatcher";
@@ -34,7 +35,11 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations("common.site");
   const tagline = t("tagline");
-  const description = t("description");
+  // Phase pilote : la description Google dit aussi que c'est gratuit pour les
+  // patients (le résumé IA de Google annonçait des prix patients, 2026-12-09).
+  const description = pilotFreeAccessActive()
+    ? t("descriptionPilot", { date: pilotEndLabel(locale === "en" ? "en" : "fr") })
+    : t("description");
   return {
     metadataBase: new URL(siteConfig.url),
     title: {
