@@ -76,9 +76,13 @@ export default async function GuidePage({ params }: Props) {
   const url = bilingualAlternates(`/guides/${slug}`, locale).canonical;
   const guidesHref = localizedHref("/guides", locale);
   const updated = new Date(guide.updated).toLocaleDateString(intlTag(locale), { day: "numeric", month: "long", year: "numeric" });
-  // « À lire aussi » : 3 guides, ceux du même public d'abord.
-  const others = GUIDES.filter((g) => g.slug !== slug)
-    .sort((a, b) => Number(b.audience === guide.audience) - Number(a.audience === guide.audience))
+  // « À lire aussi » : 3 guides du même public, en commençant juste après
+  // celui-ci dans la liste (en boucle) : chaque guide est ainsi cité par ses
+  // voisins, aucun ne reste sans lien (audit SEO du 2026-12-09).
+  const same = GUIDES.filter((g) => g.audience === guide.audience);
+  const start = same.findIndex((g) => g.slug === slug);
+  const rotated = [...same.slice(start + 1), ...same.slice(0, start)];
+  const others = [...rotated, ...GUIDES.filter((g) => g.audience !== guide.audience)]
     .slice(0, 3)
     .map((g) => ({ slug: g.slug, ...guideText(g, locale) }));
 

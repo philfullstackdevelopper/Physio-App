@@ -45,7 +45,7 @@ export const GUIDES: Guide[] = [
     updated: "2026-12-09",
     text: {
       fr: {
-        title: "Logiciel kiné gratuit pour les exercices à domicile (sans abonnement)",
+        title: "Logiciel kiné gratuit : exercices à domicile sans abonnement",
         description:
           "Logiciel et application d'exercices gratuits pour le kiné, sans abonnement ni limite de patients : exercices filmés, suivi de la douleur et des séances.",
         sections: [
@@ -78,7 +78,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Comment démarrer",
             paragraphs: [
-              "Créez votre compte praticien, composez un premier programme à partir des exercices filmés, puis invitez un patient avec un lien ou un QR code. Le patient installe l'application sur son téléphone et retrouve son programme. Pour voir l'outil avant de créer un compte, la [démo](/demo) s'essaie sans inscription, avec des patients fictifs.",
+              "Créez votre compte praticien, composez un premier programme à partir des exercices filmés, puis invitez un patient avec un lien ou un QR code. Le patient installe l'application sur son téléphone et retrouve son programme. Pour voir l'outil avant de créer un compte, la [démo](/demo) s'essaie sans inscription, avec des patients fictifs Vous suivez des sportifs ? Voir [le suivi du retour au sport pour les kinés du sport](/guides/kine-du-sport-suivi-retour-au-sport).",
             ],
           },
         ],
@@ -117,7 +117,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "How to get started",
             paragraphs: [
-              "Create your practitioner account, build a first programme from the filmed exercises, then invite a patient with a link or QR code. The patient installs the app and finds their programme. To see the tool before creating an account, the [demo](/demo) works without signing up, with fictional patients.",
+              "Create your practitioner account, build a first programme from the filmed exercises, then invite a patient with a link or QR code. The patient installs the app and finds their programme. To see the tool before creating an account, the [demo](/demo) works without signing up, with fictional patients Working with athletes? See [return-to-sport follow-up for sports physios](/guides/kine-du-sport-suivi-retour-au-sport).",
             ],
           },
         ],
@@ -445,7 +445,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Et ensuite ?",
             paragraphs: [
-              "Vous voyez qui a fait ses séances et qui a eu mal, et vous ajustez le programme à distance (voir [savoir si votre patient fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices)). EasyPhysio est un [logiciel d'exercices gratuit pour le kiné](/guides/logiciel-exercices-kine-gratuit), sans abonnement ni limite de patients ; la [démo](/demo) s'essaie sans inscription.",
+              "Vous voyez qui a fait ses séances et qui a eu mal, et vous ajustez le programme à distance (voir [savoir si votre patient fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices)). EasyPhysio est un [logiciel d'exercices gratuit pour le kiné](/guides/logiciel-exercices-kine-gratuit), sans abonnement ni limite de patients ; la [démo](/demo) s'essaie sans inscription Pour un patient qui préfère le papier, voir [la fiche d'exercices à imprimer en PDF](/guides/fiche-exercices-kine-imprimer-pdf).",
             ],
           },
         ],
@@ -476,7 +476,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "And then?",
             paragraphs: [
-              "You see who did their sessions and who had pain, and you adjust the programme remotely (see [how to know if your patient does their home exercises](/guides/savoir-si-patient-fait-ses-exercices)). EasyPhysio is [free exercise software for physios](/guides/logiciel-exercices-kine-gratuit), with no subscription and no patient limit; the [demo](/demo) works without signing up.",
+              "You see who did their sessions and who had pain, and you adjust the programme remotely (see [how to know if your patient does their home exercises](/guides/savoir-si-patient-fait-ses-exercices)). EasyPhysio is [free exercise software for physios](/guides/logiciel-exercices-kine-gratuit), with no subscription and no patient limit; the [demo](/demo) works without signing up For a patient who prefers paper, see [printable exercise sheets as PDF](/guides/fiche-exercices-kine-imprimer-pdf).",
             ],
           },
         ],
@@ -573,7 +573,7 @@ export const GUIDES: Guide[] = [
     updated: "2026-12-09",
     text: {
       fr: {
-        title: "Meilleur logiciel d'exercices kiné ? Comparatif des prix 2026",
+        title: "Meilleur logiciel d'exercices kiné ? Comparatif 2026",
         description:
           "Prix de 8 logiciels d'exercices pour kiné (Andrew, Axomove, Weasyo, KineHub, Physitrack…), relevés en novembre 2026. Qui paie, et combien.",
         sections: [
@@ -640,7 +640,7 @@ export const GUIDES: Guide[] = [
         ],
       },
       en: {
-        title: "Best home exercise program software for physios: 2026 price comparison",
+        title: "Best HEP software for physios: 2026 price comparison",
         description:
           "Prices of 8 exercise apps for physios (Andrew, Axomove, Weasyo, KineHub, Physitrack…), checked in November 2026. Who pays, and how much.",
         sections: [
@@ -1465,7 +1465,7 @@ export const GUIDES: Guide[] = [
       fr: {
         // Titre revu le 2026-12-09 : 5e sur « remboursement seance kine » mais
         // aucun clic ; on promet la réponse chiffrée dès le titre.
-        title: "Séance de kiné : quel remboursement ? (60 %, mutuelle, tiers payant)",
+        title: "Remboursement séance kiné : 60 %, mutuelle, tiers payant",
         description:
           "Une séance de kiné est remboursée à 60 % par l'Assurance Maladie (ex. 9,95 € sur 16,58 €), le reste par la mutuelle. Tiers payant, 100 %, franchise.",
         sections: [
