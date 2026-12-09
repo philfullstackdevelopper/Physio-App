@@ -1420,6 +1420,561 @@ export const GUIDES: Guide[] = [
       }
     }
   },
+  // Guide de recherche fréquente (2026-12-09), faits officiels relevés le jour même (sources citées).
+  {
+    "slug": "kine-sans-ordonnance-acces-direct",
+    "audience": "patient",
+    "published": "2026-12-09",
+    "updated": "2026-12-09",
+    "text": {
+      "fr": {
+        "title": "Kiné sans ordonnance : l'accès direct en 2026",
+        "description": "Depuis 2023, on peut consulter un kiné sans ordonnance dans certaines structures : jusqu'à 8 séances sans diagnostic médical. Où, combien, et le compte-rendu.",
+        "summary": "Oui, on peut aller chez le kiné sans ordonnance dans certains cas : en établissement de santé, en maison ou centre de santé, en équipe de soins coordonnés, et dans les CPTS des départements de l'expérimentation. Sans diagnostic médical préalable, c'est 8 séances au plus, avec un compte-rendu au médecin traitant.",
+        "faq": [
+          {
+            "q": "Peut-on aller chez le kiné sans ordonnance ?",
+            "a": "Oui, en accès direct, quand le kiné exerce en établissement de santé ou médico-social, en maison ou centre de santé, en équipe de soins primaires ou spécialisés, ou dans une CPTS participant à l'expérimentation. Ailleurs, le kiné intervient sur prescription médicale."
+          },
+          {
+            "q": "Combien de séances sans ordonnance ?",
+            "a": "Sans diagnostic médical préalable, 8 séances au plus par patient, selon l'article L.4321-1 du Code de la santé publique."
+          },
+          {
+            "q": "Le médecin traitant est-il prévenu ?",
+            "a": "Oui : le kiné adresse un bilan initial et un compte-rendu des soins au médecin traitant et au patient, et les reporte dans le dossier médical partagé (DMP)."
+          }
+        ],
+        "sections": [
+          {
+            "heading": "Ce que dit la loi",
+            "paragraphs": [
+              "Depuis la loi du 19 mai 2023 (dite loi Rist), un kinésithérapeute peut, dans certains lieux d'exercice, prendre en charge un patient sans prescription médicale. La règle figure à l'article L.4321-1 du Code de la santé publique."
+            ]
+          },
+          {
+            "heading": "Où l'accès direct est possible",
+            "paragraphs": [
+              "L'accès direct concerne les kinés qui exercent :"
+            ],
+            "bullets": [
+              "dans un établissement de santé, ou un établissement social ou médico-social ;",
+              "dans une maison de santé ou un centre de santé ;",
+              "au sein d'une équipe de soins primaires ou spécialisés (exercice coordonné) ;",
+              "dans une CPTS participant à l'expérimentation lancée en 2024 (décret du 27 juin 2024), dans 20 départements fixés par un arrêté du 6 juin 2025, dont le Nord, le Rhône, l'Isère, le Var, les Yvelines et La Réunion."
+            ]
+          },
+          {
+            "heading": "Combien de séances, et avec quel suivi",
+            "paragraphs": [
+              "Sans diagnostic médical préalable, le kiné peut réaliser au plus 8 séances par patient. Il établit un bilan initial et un compte-rendu des soins, qu'il adresse au médecin traitant et au patient et reporte dans le dossier médical partagé (DMP). Si votre situation le demande, il vous oriente vers un médecin.",
+              "Selon l'avenant 7 à la convention des kinés, avec un diagnostic médical déjà posé, il n'y a pas de plafond de séances, dans le respect des recommandations de la HAS."
+            ]
+          },
+          {
+            "heading": "Et en dehors de ces cas ?",
+            "paragraphs": [
+              "En dehors de ces lieux d'exercice, la prise en charge se fait sur prescription médicale. Pour savoir ce qui est remboursé, voir [le remboursement d'une séance de kiné](/guides/remboursement-seance-kine). Entre les séances, votre kiné peut vous confier vos [exercices à faire à la maison](/guides/exercices-kine-a-la-maison).",
+              "Ces informations sont générales et datées : la loi a encore été modifiée en 2026. Votre kiné, votre caisse ou ameli.fr restent les références."
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "label": "Légifrance : article L.4321-1 du Code de la santé publique (consulté le 09/12/2026)",
+            "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054527102"
+          },
+          {
+            "label": "ameli.fr : avenants à la convention des kinés (consulté le 09/12/2026)",
+            "url": "https://www.ameli.fr/masseur-kinesitherapeute/textes-reference/convention/avenants"
+          },
+          {
+            "label": "Légifrance : décret n° 2024-618 du 27 juin 2024 (expérimentation en CPTS)",
+            "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049797957"
+          },
+          {
+            "label": "Légifrance : arrêté du 6 juin 2025 (départements de l'expérimentation)",
+            "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051700427"
+          }
+        ]
+      },
+      "en": {
+        "title": "Seeing a physio without a prescription in France (2026)",
+        "description": "Since 2023, you can see a physio without a prescription in some settings in France: up to 8 sessions without a medical diagnosis. Where, how many, and the report.",
+        "summary": "Yes, in France you can see a physio without a prescription in some cases: in a health facility, a health centre or multi-professional practice, a coordinated care team, and in CPTS networks of the pilot départements. Without a prior medical diagnosis, it's 8 sessions at most, with a report to your GP.",
+        "faq": [
+          {
+            "q": "Can I see a physio without a prescription in France?",
+            "a": "Yes, through direct access, when the physio works in a health or medico-social facility, a health centre or multi-professional practice, a primary or specialised care team, or a CPTS in the pilot. Elsewhere, the physio works on medical prescription."
+          },
+          {
+            "q": "How many sessions without a prescription?",
+            "a": "Without a prior medical diagnosis, 8 sessions at most per patient, under article L.4321-1 of the Public Health Code."
+          },
+          {
+            "q": "Is my GP informed?",
+            "a": "Yes: the physio sends an initial assessment and a care report to your GP and to you, and records them in your shared medical record (DMP)."
+          }
+        ],
+        "sections": [
+          {
+            "heading": "What the law says",
+            "paragraphs": [
+              "Since the law of 19 May 2023 (the \"Rist law\"), a physiotherapist in France can, in some settings, treat a patient without a medical prescription. The rule is in article L.4321-1 of the Public Health Code."
+            ]
+          },
+          {
+            "heading": "Where direct access applies",
+            "paragraphs": [
+              "Direct access concerns physios who work:"
+            ],
+            "bullets": [
+              "in a health facility, or a social or medico-social facility;",
+              "in a multi-professional practice (maison de santé) or a health centre;",
+              "within a primary or specialised care team (coordinated care);",
+              "in a CPTS taking part in the pilot launched in 2024 (decree of 27 June 2024), in 20 départements set by an order of 6 June 2025, including Nord, Rhône, Isère, Var, Yvelines and La Réunion."
+            ]
+          },
+          {
+            "heading": "How many sessions, with what follow-up",
+            "paragraphs": [
+              "Without a prior medical diagnosis, the physio can give at most 8 sessions per patient. They write an initial assessment and a care report, sent to your GP and to you, and recorded in your shared medical record (DMP). If needed, they refer you to a doctor.",
+              "According to amendment 7 of the physios' national agreement, when a medical diagnosis already exists there is no cap on sessions, within HAS guidelines."
+            ]
+          },
+          {
+            "heading": "And outside these settings?",
+            "paragraphs": [
+              "Outside these settings, care is on medical prescription. For what is reimbursed, see [physio session reimbursement](/guides/remboursement-seance-kine). Between sessions, your physio can give you [exercises to do at home](/guides/exercices-kine-a-la-maison).",
+              "This is general, dated information: the law was amended again in 2026. Your physio, your local fund or ameli.fr remain the reference."
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "label": "Légifrance: article L.4321-1, Public Health Code (checked 09/12/2026)",
+            "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054527102"
+          },
+          {
+            "label": "ameli.fr: amendments to the physios' agreement (checked 09/12/2026)",
+            "url": "https://www.ameli.fr/masseur-kinesitherapeute/textes-reference/convention/avenants"
+          },
+          {
+            "label": "Légifrance: decree no. 2024-618 of 27 June 2024 (CPTS pilot)",
+            "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049797957"
+          },
+          {
+            "label": "Légifrance: order of 6 June 2025 (pilot départements)",
+            "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051700427"
+          }
+        ]
+      }
+    }
+  },
+  // Guide de recherche fréquente (2026-12-09), faits officiels relevés le jour même (sources citées).
+  {
+    "slug": "ordonnance-kine-validite-nombre-seances",
+    "audience": "patient",
+    "published": "2026-12-09",
+    "updated": "2026-12-09",
+    "text": {
+      "fr": {
+        "title": "Ordonnance de kiné : validité et nombre de séances",
+        "description": "Une ordonnance de kiné n'a pas de durée de validité réglementaire ; c'est le kiné qui fixe le nombre de séances après son bilan, et il peut renouveler l'ordonnance.",
+        "summary": "Une ordonnance de kiné n'a pas de durée de validité fixée par la réglementation, mais il est conseillé de ne pas commencer les soins sur une ordonnance de plus d'un an. Le nombre de séances remboursables est fixé par le kiné après son bilan, et il peut renouveler une ordonnance de moins d'un an.",
+        "faq": [
+          {
+            "q": "Combien de temps une ordonnance de kiné est-elle valable ?",
+            "a": "Il n'y a pas de limite réglementaire. Le guide de l'Assurance Maladie conseille seulement de ne pas débuter des soins sur une ordonnance de plus d'un an."
+          },
+          {
+            "q": "Qui décide du nombre de séances de kiné ?",
+            "a": "Le kiné, à partir de son bilan-diagnostic kinésithérapique, sauf si le médecin a précisé sa prescription : elle s'impose alors au kiné."
+          },
+          {
+            "q": "Le kiné peut-il renouveler mon ordonnance ?",
+            "a": "Oui : il peut adapter et renouveler une prescription initiale de moins d'un an, sauf si le médecin s'y est opposé, et il en informe le prescripteur."
+          }
+        ],
+        "sections": [
+          {
+            "heading": "Une ordonnance sans date limite… mais pas trop ancienne",
+            "paragraphs": [
+              "La réglementation ne fixe pas de durée de validité à une ordonnance de kinésithérapie. Le guide pratique de l'Assurance Maladie sur la nomenclature des kinés (commission paritaire Auvergne-Rhône-Alpes) conseille toutefois de ne pas commencer un traitement sur une ordonnance de plus d'un an."
+            ]
+          },
+          {
+            "heading": "C'est le kiné qui fixe le nombre de séances",
+            "paragraphs": [
+              "Au début de chaque traitement, le kiné réalise un bilan-diagnostic kinésithérapique. Sauf si le médecin a précisé sa prescription, c'est le kiné qui fixe le nombre de séances remboursables. Pour un traitement de 10 séances ou plus, une fiche de synthèse du bilan est envoyée au médecin prescripteur au début et à la fin."
+            ]
+          },
+          {
+            "heading": "Quand faut-il un accord préalable ?",
+            "paragraphs": [
+              "Pour certaines situations, au-delà d'un nombre de séances, la poursuite des soins demande un accord préalable de l'Assurance Maladie. Exemples donnés par le guide de l'Assurance Maladie :"
+            ],
+            "bullets": [
+              "lombalgie commune : à partir de la 16e séance ;",
+              "entorse récente de la cheville : à partir de la 11e séance ;",
+              "après une prothèse totale de genou : à partir de la 26e séance ;",
+              "après une ligamentoplastie du croisé antérieur (LCA) : à partir de la 41e séance."
+            ]
+          },
+          {
+            "heading": "Le renouvellement par le kiné",
+            "paragraphs": [
+              "Le kiné peut adapter et renouveler une prescription initiale de moins d'un an, sauf si le médecin s'y est opposé (article L.4321-1 du Code de la santé publique). Il peut modifier le nombre ou le type de séances, pour la même pathologie, et en informe le prescripteur.",
+              "Pour savoir ce qui est remboursé, voir [le remboursement d'une séance de kiné](/guides/remboursement-seance-kine) ; sans ordonnance, voir [l'accès direct au kiné](/guides/kine-sans-ordonnance-acces-direct). Ces informations sont générales : votre kiné et votre caisse restent les références."
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "label": "ameli.fr : guide pratique de la NGAP en masso-kinésithérapie, V8 du 28/05/2026 (consulté le 09/12/2026)",
+            "url": "https://www.ameli.fr/content/kine-guide-ngap"
+          },
+          {
+            "label": "Légifrance : article L.4321-1 du Code de la santé publique (consulté le 09/12/2026)",
+            "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054527102"
+          }
+        ]
+      },
+      "en": {
+        "title": "Physio prescription in France: validity and sessions",
+        "description": "In France, a physio prescription has no regulatory expiry date; the physio sets the number of sessions after their assessment, and can renew the prescription.",
+        "summary": "In France, a physio prescription has no regulatory expiry date, but it's advised not to start care on a prescription over a year old. The number of reimbursable sessions is set by the physio after their assessment, and they can renew a prescription less than a year old.",
+        "faq": [
+          {
+            "q": "How long is a physio prescription valid in France?",
+            "a": "There is no regulatory limit. Health insurance guidance only advises not to start care on a prescription over a year old."
+          },
+          {
+            "q": "Who decides the number of physio sessions?",
+            "a": "The physio, based on their physiotherapy assessment, unless the doctor specified the prescription, in which case it binds the physio."
+          },
+          {
+            "q": "Can the physio renew my prescription?",
+            "a": "Yes: they can adapt and renew an initial prescription less than a year old, unless the doctor objected, and they inform the prescriber."
+          }
+        ],
+        "sections": [
+          {
+            "heading": "No expiry date, but not too old",
+            "paragraphs": [
+              "French regulations set no validity period for a physiotherapy prescription. The health insurance's practical guide to the physio fee schedule (Auvergne-Rhône-Alpes joint committee) still advises not to start treatment on a prescription over a year old."
+            ]
+          },
+          {
+            "heading": "The physio sets the number of sessions",
+            "paragraphs": [
+              "At the start of each treatment, the physio carries out a physiotherapy diagnostic assessment. Unless the doctor specified the prescription, the physio sets the number of reimbursable sessions. For 10 sessions or more, a summary is sent to the prescribing doctor at the start and at the end."
+            ]
+          },
+          {
+            "heading": "When is prior approval needed?",
+            "paragraphs": [
+              "In some situations, beyond a number of sessions, continuing care needs prior approval from health insurance. Examples from the health insurance guide:"
+            ],
+            "bullets": [
+              "common low back pain: from the 16th session;",
+              "recent ankle sprain: from the 11th session;",
+              "after total knee replacement: from the 26th session;",
+              "after ACL reconstruction: from the 41st session."
+            ]
+          },
+          {
+            "heading": "Renewal by the physio",
+            "paragraphs": [
+              "The physio can adapt and renew an initial prescription less than a year old, unless the doctor objected (article L.4321-1 of the Public Health Code). They may change the number or type of sessions, for the same condition, and inform the prescriber.",
+              "For reimbursement, see [physio session reimbursement](/guides/remboursement-seance-kine); without a prescription, see [direct access to a physio](/guides/kine-sans-ordonnance-acces-direct). This is general information: your physio and your local fund remain the reference."
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "label": "ameli.fr: practical guide to the physio fee schedule (NGAP), V8 of 28/05/2026 (checked 09/12/2026)",
+            "url": "https://www.ameli.fr/content/kine-guide-ngap"
+          },
+          {
+            "label": "Légifrance: article L.4321-1, Public Health Code (checked 09/12/2026)",
+            "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054527102"
+          }
+        ]
+      }
+    }
+  },
+  // Guide de recherche fréquente (2026-12-09), faits officiels relevés le jour même (sources citées).
+  {
+    "slug": "tarif-seance-kine-2026",
+    "audience": "patient",
+    "published": "2026-12-09",
+    "updated": "2026-12-09",
+    "tool": "refund",
+    "text": {
+      "fr": {
+        "title": "Tarif d'une séance de kiné en 2026 : combien ça coûte ?",
+        "description": "En 2026, la lettre-clé des kinés vaut 2,21 € : une séance pour lombalgie (RAM 8,09) revient à environ 17,88 €, remboursée à 60 %. Calcul et exemples.",
+        "summary": "En 2026, le tarif conventionnel d'une séance de kiné se calcule en multipliant un coefficient par la lettre-clé, qui vaut 2,21 € en métropole depuis le 22 février 2024. Une séance pour lombalgie commune (coefficient 8,09) revient ainsi à environ 17,88 €, remboursés à 60 % par l'Assurance Maladie.",
+        "faq": [
+          {
+            "q": "Combien coûte une séance de kiné en 2026 ?",
+            "a": "Au tarif conventionnel, environ 18 € pour les rééducations courantes : par exemple 8,09 × 2,21 € ≈ 17,88 € pour une lombalgie commune. Un kiné non conventionné ou avec dépassement peut demander plus."
+          },
+          {
+            "q": "Combien vaut la lettre-clé AMK ?",
+            "a": "2,21 € en métropole et 2,43 € dans les DOM, depuis le 22 février 2024, selon ameli.fr. Toutes les lettres-clés des kinés (AMK, RAM, RIM, RIC…) ont la même valeur."
+          },
+          {
+            "q": "Combien reste-t-il à payer ?",
+            "a": "L'Assurance Maladie rembourse 60 % du tarif conventionnel, moins 1 € de franchise ; la mutuelle peut couvrir le reste. Le calculateur ci-dessus fait le calcul."
+          }
+        ],
+        "sections": [
+          {
+            "heading": "Comment se calcule le prix d'une séance",
+            "paragraphs": [
+              "Chaque acte de kinésithérapie a un coefficient dans la nomenclature (NGAP), et ce coefficient est multiplié par une lettre-clé. Depuis le 22 février 2024 (avenant 7 à la convention des kinés), toutes les lettres-clés (AMK, RAM, RIM, RIC, RSM…) valent 2,21 € en métropole et 2,43 € dans les départements d'outre-mer."
+            ]
+          },
+          {
+            "heading": "Quelques exemples",
+            "paragraphs": [
+              "Coefficients relevés dans le guide de l'Assurance Maladie (mis à jour au 23/02/2026) ; les montants en euros sont notre calcul (coefficient × 2,21 €), arrondi au centime :"
+            ],
+            "bullets": [
+              "lombalgie commune (RAM 8,09) : environ 17,88 € ;",
+              "entorse récente de la cheville (RIM 8,10) : environ 17,90 € ;",
+              "rééducation après prothèse totale de genou (RIC 8,12) : environ 17,95 €."
+            ]
+          },
+          {
+            "heading": "Ce qui peut s'ajouter",
+            "paragraphs": [
+              "Le bilan-diagnostic kinésithérapique est facturé une fois par traitement. À domicile, une indemnité de déplacement s'ajoute (2,50 €, plus des indemnités kilométriques le cas échéant), et des majorations existent la nuit et le dimanche. Un kiné peut aussi pratiquer des dépassements d'honoraires, non remboursés par l'Assurance Maladie."
+            ]
+          },
+          {
+            "heading": "Et le remboursement ?",
+            "paragraphs": [
+              "L'Assurance Maladie rembourse 60 % du tarif conventionnel, moins une franchise de 1 € par séance ; la mutuelle peut couvrir tout ou partie du reste. Le calculateur ci-dessus estime votre reste à charge ; le détail est dans [le remboursement d'une séance de kiné](/guides/remboursement-seance-kine). Ces informations sont générales : les tarifs évoluent, ameli.fr reste la référence."
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "label": "ameli.fr : tarifs conventionnels des masseurs-kinésithérapeutes (consulté le 09/12/2026)",
+            "url": "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs"
+          },
+          {
+            "label": "ameli.fr : guide pratique de la NGAP en masso-kinésithérapie, V8 du 28/05/2026 (consulté le 09/12/2026)",
+            "url": "https://www.ameli.fr/content/kine-guide-ngap"
+          }
+        ]
+      },
+      "en": {
+        "title": "Physio session price in France in 2026",
+        "description": "In 2026, the French physio key letter is worth €2.21: a session for low back pain (RAM 8.09) costs about €17.88, reimbursed at 60%. How it's calculated.",
+        "summary": "In 2026, the contracted price of a physio session in France is a coefficient multiplied by the key letter, worth €2.21 in mainland France since 22 February 2024. A session for common low back pain (coefficient 8.09) thus costs about €17.88, reimbursed at 60% by health insurance.",
+        "faq": [
+          {
+            "q": "How much does a physio session cost in France in 2026?",
+            "a": "At the contracted rate, around €18 for common rehab: e.g. 8.09 × €2.21 ≈ €17.88 for common low back pain. A physio outside the agreement or charging extra fees may ask more."
+          },
+          {
+            "q": "What is the AMK key letter worth?",
+            "a": "€2.21 in mainland France and €2.43 overseas, since 22 February 2024, according to ameli.fr. All physio key letters (AMK, RAM, RIM, RIC…) have the same value."
+          },
+          {
+            "q": "How much do I pay in the end?",
+            "a": "Health insurance reimburses 60% of the contracted rate, minus a €1 deductible; a top-up insurer may cover the rest. The calculator above does the maths."
+          }
+        ],
+        "sections": [
+          {
+            "heading": "How the price is calculated",
+            "paragraphs": [
+              "Each physiotherapy act has a coefficient in the French fee schedule (NGAP), multiplied by a key letter. Since 22 February 2024 (amendment 7 of the physios' agreement), all key letters (AMK, RAM, RIM, RIC, RSM…) are worth €2.21 in mainland France and €2.43 in overseas départements."
+            ]
+          },
+          {
+            "heading": "Examples",
+            "paragraphs": [
+              "Coefficients from the health insurance guide (updated 23/02/2026); euro amounts are our calculation (coefficient × €2.21), rounded to the cent:"
+            ],
+            "bullets": [
+              "common low back pain (RAM 8.09): about €17.88;",
+              "recent ankle sprain (RIM 8.10): about €17.90;",
+              "rehab after total knee replacement (RIC 8.12): about €17.95."
+            ]
+          },
+          {
+            "heading": "What can be added",
+            "paragraphs": [
+              "The physiotherapy assessment is billed once per treatment. At home, a travel fee is added (€2.50, plus mileage where applicable), and surcharges apply at night and on Sundays. A physio may also charge extra fees, not reimbursed by health insurance."
+            ]
+          },
+          {
+            "heading": "And reimbursement?",
+            "paragraphs": [
+              "Health insurance reimburses 60% of the contracted rate, minus a €1 deductible per session; a top-up insurer may cover the rest. The calculator above estimates what you pay; details in [physio session reimbursement](/guides/remboursement-seance-kine). This is general information: rates change, ameli.fr remains the reference."
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "label": "ameli.fr: physiotherapists' contracted rates (checked 09/12/2026)",
+            "url": "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs"
+          },
+          {
+            "label": "ameli.fr: practical guide to the physio fee schedule (NGAP), V8 of 28/05/2026 (checked 09/12/2026)",
+            "url": "https://www.ameli.fr/content/kine-guide-ngap"
+          }
+        ]
+      }
+    }
+  },
+  // Guide de recherche fréquente (2026-12-09), faits officiels relevés le jour même (sources citées).
+  {
+    "slug": "acte-hors-nomenclature-kine",
+    "audience": "kine",
+    "published": "2026-12-09",
+    "updated": "2026-12-09",
+    "text": {
+      "fr": {
+        "title": "Acte hors nomenclature kiné : ce que dit la règle",
+        "description": "Un acte hors nomenclature n'est pas remboursé et ne figure pas sur la feuille de soins. Information préalable, tact et mesure, note d'honoraires : les règles.",
+        "summary": "Un kiné peut réaliser des actes hors nomenclature s'ils relèvent de sa compétence et sont fondés sur les données actuelles de la science. Ils ne sont pas remboursés, ne figurent pas sur la feuille de soins, et le patient doit en être informé avant ; les honoraires sont fixés avec tact et mesure.",
+        "faq": [
+          {
+            "q": "Un kiné peut-il facturer un acte hors nomenclature ?",
+            "a": "Oui, si l'acte relève de sa compétence et est fondé sur les données actuelles de la science. Il n'est pas remboursé par l'Assurance Maladie et ne figure pas sur la feuille de soins."
+          },
+          {
+            "q": "Faut-il prévenir le patient ?",
+            "a": "Oui : le kiné informe le patient, avant, qu'une prestation n'est pas remboursée. L'information doit être écrite dès que les dépassements atteignent 70 € (arrêté du 30 mai 2018)."
+          },
+          {
+            "q": "Peut-on demander un forfait ou un acompte ?",
+            "a": "Non : le code de déontologie (article R.4321-98) interdit le forfait pour un traitement et la demande d'acompte, et impose de fixer les honoraires avec tact et mesure."
+          }
+        ],
+        "sections": [
+          {
+            "heading": "Ce qu'est un acte hors nomenclature",
+            "paragraphs": [
+              "Un acte hors nomenclature est un acte qui ne figure pas dans la nomenclature générale des actes professionnels (NGAP). Selon le guide de l'Assurance Maladie sur la NGAP des kinés, le kiné peut le réaliser s'il relève de sa compétence et s'il est fondé sur les données actuelles de la science. Il n'est pas remboursé par l'Assurance Maladie, et les honoraires non remboursables ne doivent pas figurer sur la feuille de soins."
+            ]
+          },
+          {
+            "heading": "Les règles sur les honoraires",
+            "paragraphs": [
+              "L'article R.4321-98 du Code de la santé publique (code de déontologie des kinés) prévoit notamment :"
+            ],
+            "bullets": [
+              "des honoraires fixés avec tact et mesure ;",
+              "l'obligation de répondre à toute demande d'information préalable sur les honoraires ;",
+              "pas de refus de délivrer une note d'honoraires, pas de mode de paiement imposé ;",
+              "l'interdiction du forfait pour un traitement et de l'acompte."
+            ]
+          },
+          {
+            "heading": "L'information préalable du patient",
+            "paragraphs": [
+              "L'arrêté du 30 mai 2018 (article 7) impose au kiné d'informer le patient, avant, qu'une prestation n'est pas remboursée par la Sécurité sociale. L'information doit être donnée par écrit lorsque les dépassements d'honoraires atteignent 70 €. Pour une prestation non remboursable, une note est due à partir de 25 €."
+            ]
+          },
+          {
+            "heading": "Le cas du suivi entre les séances",
+            "paragraphs": [
+              "Le suivi d'un programme d'exercices à distance n'est pas un acte de la nomenclature. Avec EasyPhysio, le patient accepte par écrit le prix du programme fixé par son kiné avant tout paiement, et le kiné reçoit une note d'honoraires à son nom, sans commission (voir [être rémunéré pour le suivi entre les séances](/guides/suivi-entre-seances-kine-remuneration)).",
+              "Cet article résume des textes publics à une date donnée ; ce n'est pas un conseil juridique. En cas de doute, votre conseil départemental de l'Ordre reste l'interlocuteur."
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "label": "ameli.fr : guide pratique de la NGAP en masso-kinésithérapie, V8 du 28/05/2026 (consulté le 09/12/2026)",
+            "url": "https://www.ameli.fr/content/kine-guide-ngap"
+          },
+          {
+            "label": "Ordre des masseurs-kinésithérapeutes : article R.4321-98 commenté (consulté le 09/12/2026)",
+            "url": "https://deontologie.ordremk.fr/devoirs-envers-les-patients/r-4321-98-fixation-des-honoraires-avec-tact-et-mesure/"
+          },
+          {
+            "label": "Légifrance : arrêté du 30 mai 2018, article 7 (consulté le 09/12/2026)",
+            "url": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000037033183"
+          }
+        ]
+      },
+      "en": {
+        "title": "Non-reimbursed physio services in France: the rules",
+        "description": "In France, an act outside the physio fee schedule isn't reimbursed and isn't on the care form. Prior information, fair fees, receipts: the rules.",
+        "summary": "In France, a physio may provide services outside the fee schedule (hors nomenclature) if they fall within their competence and rest on current scientific evidence. They aren't reimbursed, don't go on the care form, and the patient must be told beforehand; fees must be set with moderation.",
+        "faq": [
+          {
+            "q": "Can a French physio bill a service outside the fee schedule?",
+            "a": "Yes, if it falls within their competence and rests on current scientific evidence. It isn't reimbursed by health insurance and doesn't go on the care form."
+          },
+          {
+            "q": "Must the patient be told?",
+            "a": "Yes: the physio tells the patient beforehand that a service isn't reimbursed. It must be in writing once extra fees reach €70 (order of 30 May 2018)."
+          },
+          {
+            "q": "Can a physio ask for a package price or deposit?",
+            "a": "No: the code of ethics (article R.4321-98) forbids package prices for a treatment and deposits, and requires fees set with moderation."
+          }
+        ],
+        "sections": [
+          {
+            "heading": "What a non-scheduled act is",
+            "paragraphs": [
+              "A hors nomenclature act is one not listed in the French fee schedule (NGAP). According to the health insurance guide to the physio NGAP, the physio may provide it if it falls within their competence and rests on current scientific evidence. It isn't reimbursed by health insurance, and non-reimbursable fees must not appear on the care form."
+            ]
+          },
+          {
+            "heading": "Fee rules",
+            "paragraphs": [
+              "Article R.4321-98 of the Public Health Code (physios' code of ethics) provides in particular:"
+            ],
+            "bullets": [
+              "fees set with moderation (tact et mesure);",
+              "a duty to answer any request for prior information about fees;",
+              "no refusal to issue a receipt, no imposed payment method;",
+              "no package price for a treatment and no deposit."
+            ]
+          },
+          {
+            "heading": "Informing the patient beforehand",
+            "paragraphs": [
+              "The order of 30 May 2018 (article 7) requires the physio to tell the patient beforehand that a service isn't reimbursed by social security. It must be in writing once extra fees reach €70. For a non-reimbursable service, a receipt is due from €25."
+            ]
+          },
+          {
+            "heading": "Follow-up between sessions",
+            "paragraphs": [
+              "Remote follow-up of an exercise program isn't a scheduled act. With EasyPhysio, the patient accepts in writing the program price set by their physio before any payment, and the physio receives a fee note in their own name, with no commission (see [getting paid for follow-up between sessions](/guides/suivi-entre-seances-kine-remuneration)).",
+              "This article summarises public texts at a given date; it isn't legal advice. If in doubt, your regional council of the Order remains the contact."
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "label": "ameli.fr: practical guide to the physio fee schedule (NGAP), V8 of 28/05/2026 (checked 09/12/2026)",
+            "url": "https://www.ameli.fr/content/kine-guide-ngap"
+          },
+          {
+            "label": "Order of physiotherapists: article R.4321-98 with commentary (checked 09/12/2026)",
+            "url": "https://deontologie.ordremk.fr/devoirs-envers-les-patients/r-4321-98-fixation-des-honoraires-avec-tact-et-mesure/"
+          },
+          {
+            "label": "Légifrance: order of 30 May 2018, article 7 (checked 09/12/2026)",
+            "url": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000037033183"
+          }
+        ]
+      }
+    }
+  },
   {
     // Recherche « FAMI kiné » (SEO, 2026-12-09) : des concurrents affichent un
     // prix « après FAMI ». Chiffres relevés sur la page officielle ameli.fr

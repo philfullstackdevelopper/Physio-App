@@ -88,7 +88,7 @@ export function FamiCalculator() {
 export function RefundCalculator() {
   const t = useTranslations("home.guides.tools.refund");
   const euro = useEuro();
-  const [price, setPrice] = useState("16.58");
+  const [price, setPrice] = useState("17.88");
   const [extra, setExtra] = useState("0");
   const [sessions, setSessions] = useState("10");
   const [full, setFull] = useState(false);
