@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { startTransition, useCallback, useMemo, useState } from "react";
 import Link from "next/link";
 import LibraryTabs from "@/components/LibraryTabs";
 import { useTranslations } from "next-intl";
@@ -42,7 +42,11 @@ type ListItem = {
 function runAction(action: (formData: FormData) => void, field: string, value: string) {
   const fd = new FormData();
   fd.set(field, value);
-  action(fd);
+  // Dans une transition : le redirect() de l'action est alors géré par React
+  // (sinon l'erreur NEXT_REDIRECT remonte comme une erreur non gérée).
+  startTransition(() => {
+    action(fd);
+  });
 }
 
 // Masquer / réafficher une séance modèle dans la liste de CE kiné seulement.
