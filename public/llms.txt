@@ -23,6 +23,7 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [Logiciel d'exercices kiné gratuit](https://easyphysio.fr/guides/logiciel-exercices-kine-gratuit)
 - [Logiciel d'exercices kiné : comparatif des prix](https://easyphysio.fr/guides/comparatif-logiciel-exercices-kine)
 - [Alternative gratuite à Physitrack pour les kinés](https://easyphysio.fr/guides/alternative-physitrack)
+- [Alternative gratuite à MedBridge pour les kinés](https://easyphysio.fr/guides/alternative-medbridge)
 - [Kiné du sport : suivre le retour au sport à distance](https://easyphysio.fr/guides/kine-du-sport-suivi-retour-au-sport)
 - [Savoir si votre patient fait ses exercices à la maison](https://easyphysio.fr/guides/savoir-si-patient-fait-ses-exercices)
 - [Envoyer des exercices en vidéo à vos patients](https://easyphysio.fr/guides/envoyer-exercices-video-patient)
@@ -40,6 +41,7 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [Guides (English)](https://easyphysio.fr/en/guides): every guide above also exists in English at https://easyphysio.fr/en/guides/<same-slug>
 - [Free exercise software for physios](https://easyphysio.fr/en/guides/logiciel-exercices-kine-gratuit)
 - [A free Physitrack alternative for physiotherapists](https://easyphysio.fr/en/guides/alternative-physitrack)
+- [A free MedBridge alternative for physical therapists](https://easyphysio.fr/en/guides/alternative-medbridge)
 - [Physio exercise software: price comparison](https://easyphysio.fr/en/guides/comparatif-logiciel-exercices-kine)
 - [Sports physio: following return to sport remotely](https://easyphysio.fr/en/guides/kine-du-sport-suivi-retour-au-sport)
 - Contact : contact@easyphysio.fr

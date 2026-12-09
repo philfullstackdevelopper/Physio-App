@@ -617,7 +617,7 @@ export const GUIDES: Guide[] = [
             heading: "À savoir",
             paragraphs: [
               "Plusieurs éditeurs affichent un prix « après FAMI » : le forfait d'aide à la modernisation et à l'informatisation de l'Assurance Maladie peut rembourser une partie du logiciel, selon l'éligibilité du kiné.",
-              "Cette page est publiée par EasyPhysio. Les prix des autres logiciels peuvent changer : vérifiez-les sur le site de chaque éditeur, dont les liens figurent ci-dessous. Vous utilisez Physitrack ? Voir [l'alternative gratuite à Physitrack](/guides/alternative-physitrack). Pour voir EasyPhysio avant de créer un compte, la [démo](/demo) s'essaie sans inscription.",
+              "Cette page est publiée par EasyPhysio. Les prix des autres logiciels peuvent changer : vérifiez-les sur le site de chaque éditeur, dont les liens figurent ci-dessous. Vous utilisez Physitrack ou MedBridge ? Voir [l'alternative gratuite à Physitrack](/guides/alternative-physitrack) et [l'alternative gratuite à MedBridge](/guides/alternative-medbridge). Pour voir EasyPhysio avant de créer un compte, la [démo](/demo) s'essaie sans inscription.",
             ],
           },
         ],
@@ -678,7 +678,7 @@ export const GUIDES: Guide[] = [
             heading: "Good to know",
             paragraphs: [
               "Several French vendors show a price \"after FAMI\": this French health-insurance digitisation allowance can reimburse part of the software, depending on the physio's eligibility.",
-              "This page is published by EasyPhysio. Other vendors' prices may change: check them on each vendor's website, linked below. Using Physitrack? See [the free Physitrack alternative](/guides/alternative-physitrack). To see EasyPhysio before creating an account, the [demo](/demo) works without signing up.",
+              "This page is published by EasyPhysio. Other vendors' prices may change: check them on each vendor's website, linked below. Using Physitrack or MedBridge? See [the free Physitrack alternative](/guides/alternative-physitrack) and [the free MedBridge alternative](/guides/alternative-medbridge). To see EasyPhysio before creating an account, the [demo](/demo) works without signing up.",
             ],
           },
         ],
@@ -801,6 +801,111 @@ export const GUIDES: Guide[] = [
     },
   },
   {
+    // « MedBridge alternative » (SEO anglais, 2026-12-09) : MedBridge est le
+    // logiciel d'exercices le plus connu des kinés américains. Prix relevés sur
+    // sa page officielle le 09/12/2026 ; rester factuel et honnête.
+    slug: "alternative-medbridge",
+    audience: "kine",
+    published: "2026-12-09",
+    updated: "2026-12-09",
+    text: {
+      fr: {
+        title: "Alternative gratuite à MedBridge pour les kinés",
+        description:
+          "MedBridge coûte 329 $ par praticien et par an, avec 100 programmes inclus. EasyPhysio est gratuit pour le kiné, sans limite de patients. Les différences.",
+        sections: [
+          {
+            heading: "MedBridge, en bref",
+            paragraphs: [
+              "MedBridge est une plateforme américaine très répandue auprès des kinésithérapeutes aux États-Unis : programmes d'exercices à domicile (plus de 8 000 exercices dans 20 spécialités selon l'éditeur), formation continue et suivi à distance des patients.",
+              "Sur sa page de prix pour les cabinets (2 praticiens ou plus), relevée le 9 décembre 2026, chaque formule coûte 329 $ par praticien et par an. La formule Care Essentials inclut 100 programmes d'exercices par praticien et par an, mis en commun dans le cabinet, puis 1,50 $ par programme supplémentaire ; la formule Care Elite donne des programmes illimités. Aucune formule gratuite n'est affichée.",
+            ],
+          },
+          {
+            heading: "EasyPhysio, en bref",
+            paragraphs: ["EasyPhysio est une application de programmes d'exercices à domicile, faite en France :"],
+            bullets: [
+              "gratuit pour le kiné : sans abonnement, sans limite de patients ni de programmes ;",
+              "exercices filmés, consignes en français et en anglais, et vos propres exercices avec leur vidéo ;",
+              "séance guidée pas à pas sur le téléphone du patient, douleur notée à la fin ;",
+              "suivi de l'assiduité et de la douleur, messagerie avec le patient ;",
+              "données de santé hébergées en France chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds).",
+            ],
+          },
+          {
+            heading: "Qui paie, avec chaque outil",
+            paragraphs: [
+              "Avec MedBridge, c'est le cabinet qui paie, par praticien.",
+              "Avec EasyPhysio, le kiné ne paie rien. Le patient qui souscrit au suivi paie l'accès à l'application ({low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai) et, à son kiné, le prix du programme fixé par celui-ci ({kine} € par mois par défaut), versé sur le compte du kiné sans commission.",
+            ],
+          },
+          {
+            heading: "Ce que MedBridge fait mieux",
+            paragraphs: [
+              "MedBridge a une bibliothèque d'exercices bien plus vaste, des cours de formation continue, des parcours de soins guidés et le suivi à distance facturable aux États-Unis (RTM). EasyPhysio a une bibliothèque plus courte, centrée sur des exercices filmés, et ne propose ni formation ni téléconsultation. Pour un grand cabinet américain qui facture le suivi à distance, MedBridge reste un choix solide.",
+            ],
+          },
+          {
+            heading: "Essayer EasyPhysio",
+            paragraphs: [
+              "La [démo](/demo) s'essaie sans inscription, avec des patients fictifs. Voir aussi [l'alternative gratuite à Physitrack](/guides/alternative-physitrack) et le [comparatif des prix des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine).",
+            ],
+          },
+        ],
+        sources: [
+          { label: "MedBridge : prix pour les cabinets (page officielle, consultée le 09/12/2026)", url: "https://www.medbridge.com/pricing/business" },
+        ],
+      },
+      en: {
+        title: "A free MedBridge alternative for physical therapists",
+        description:
+          "MedBridge costs $329 per seat per year, with 100 HEP episodes included. EasyPhysio is free for the physio, with unlimited patients. What's different.",
+        sections: [
+          {
+            heading: "MedBridge in short",
+            paragraphs: [
+              "MedBridge is one of the most widely used platforms among physical therapists in the US: home exercise programs (8,000+ exercises across 20 specialties, according to the vendor), continuing education and remote patient monitoring.",
+              "On its pricing page for practices (2+ seats), checked on 9 December 2026, each plan costs $329 per seat per year. Care Essentials includes 100 HEP episodes per seat per year, pooled across the organisation, then $1.50 per extra episode; Care Elite includes unlimited HEP episodes. No free plan is shown.",
+            ],
+          },
+          {
+            heading: "EasyPhysio in short",
+            paragraphs: ["EasyPhysio is a home exercise program app built in France:"],
+            bullets: [
+              "free for the physio: no subscription, no limit on patients or programs;",
+              "filmed exercises with instructions in English and French, plus your own exercises with their video;",
+              "step-by-step guided sessions on the patient's phone, with pain rated at the end;",
+              "adherence and pain tracking, and messaging with the patient;",
+              "health data hosted in France with a [certified health-data host (HDS)](/guides/appli-kine-hebergement-hds), in the EU under GDPR.",
+            ],
+          },
+          {
+            heading: "Who pays, with each tool",
+            paragraphs: [
+              "With MedBridge, the practice pays per seat.",
+              "With EasyPhysio, the physio pays nothing. A patient who subscribes to follow-up pays for app access (€{low} to €{high} a month depending on commitment, after a {trial}-day trial) and, to their physio, the program price the physio sets (€{kine} a month by default), paid into the physio's own account with no commission.",
+            ],
+          },
+          {
+            heading: "What MedBridge does better",
+            paragraphs: [
+              "MedBridge has a far larger exercise library, continuing-education courses, guided care pathways and billable remote therapeutic monitoring (RTM) in the US. EasyPhysio has a shorter library focused on filmed exercises, and offers no courses or telehealth. For a large US practice that bills RTM, MedBridge remains a solid choice. EasyPhysio does not handle US billing codes.",
+            ],
+          },
+          {
+            heading: "Try EasyPhysio",
+            paragraphs: [
+              "The [demo](/demo) works without signing up, with fictional patients. See also [the free Physitrack alternative](/guides/alternative-physitrack) and the [exercise software price comparison](/guides/comparatif-logiciel-exercices-kine).",
+            ],
+          },
+        ],
+        sources: [
+          { label: "MedBridge: pricing for practices (official page, checked 09/12/2026)", url: "https://www.medbridge.com/pricing/business" },
+        ],
+      },
+    },
+  },
+  {
     slug: "appli-kine-hebergement-hds",
     audience: "kine",
     published: "2026-11-25",
@@ -886,12 +991,14 @@ export const GUIDES: Guide[] = [
     slug: "remboursement-seance-kine",
     audience: "patient",
     published: "2026-12-06",
-    updated: "2026-12-06",
+    updated: "2026-12-09",
     text: {
       fr: {
-        title: "Remboursement d'une séance de kiné et tiers payant",
+        // Titre revu le 2026-12-09 : 5e sur « remboursement seance kine » mais
+        // aucun clic ; on promet la réponse chiffrée dès le titre.
+        title: "Séance de kiné : quel remboursement ? (60 %, mutuelle, tiers payant)",
         description:
-          "Une séance de kiné est remboursée à 60 % par l'Assurance Maladie, le reste par votre mutuelle selon contrat. Tiers payant, 100 %, franchise : l'essentiel.",
+          "Une séance de kiné est remboursée à 60 % par l'Assurance Maladie (ex. 9,95 € sur 16,58 €), le reste par la mutuelle. Tiers payant, 100 %, franchise.",
         sections: [
           {
             heading: "Combien rembourse l'Assurance Maladie ?",
