@@ -15,6 +15,7 @@ import { useEffect, useRef } from "react";
 // Dans un bandeau qui défile (data-loop-group), on surveille le bandeau
 // entier : toutes ses vidéos tournent dès qu'il est à l'écran, sinon chacune
 // ne commençait à charger qu'en entrant et passait en image fixe.
+// Elles ne démarrent qu'après le chargement de la page (voir plus bas).
 export default function LoopVideo({ src, poster, className, label }: { src: string; poster: string; className?: string; label: string }) {
   const ref = useRef<HTMLVideoElement>(null);
 
@@ -49,8 +50,20 @@ export default function LoopVideo({ src, poster, className, label }: { src: stri
       },
       { threshold: 0 },
     );
-    io.observe(v.closest("[data-loop-group]") ?? v);
+    // Vitesse (audit du 2026-12-09, Lighthouse téléphone 39/100) : le bandeau
+    // est dans le premier écran, ses 6 vidéos (≈ 5 Mo) se chargeaient en même
+    // temps que la page et la ralentissaient (affichage du contenu à 6,6 s).
+    // On attend la fin du chargement de la page, plus un court délai, avant de
+    // les lancer : le visiteur voit d'abord l'image fixe (poster), identique.
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const start = () => {
+      timer = setTimeout(() => io.observe(v.closest("[data-loop-group]") ?? v), 1200);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
     return () => {
+      clearTimeout(timer);
+      window.removeEventListener("load", start);
       io.disconnect();
       document.removeEventListener("touchend", retry);
       document.removeEventListener("pointerdown", retry);
