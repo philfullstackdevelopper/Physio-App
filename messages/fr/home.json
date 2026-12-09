@@ -267,6 +267,8 @@
         "franchise": "Dont {amount} de franchise médicale (1 € par séance, 70 € par an au plus), que la mutuelle ne rembourse pas.",
         "disclaimer": "Estimation indicative (taux de 60 %, une séance par jour, dépassement non couvert par la mutuelle). Votre caisse et votre mutuelle restent les références."
       }
-    }
+    },
+    "summary": "En bref",
+    "faq": "Questions fréquentes"
   }
 }

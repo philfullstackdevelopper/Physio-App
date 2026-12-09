@@ -271,6 +271,8 @@
         "franchise": "Including {amount} of medical deductible (€1 per session, €70 a year at most), which the mutuelle can't cover.",
         "disclaimer": "Indicative estimate (60% rate, one session per day, extra fees not covered by the mutuelle). Your fund and your mutuelle remain the reference."
       }
-    }
+    },
+    "summary": "In short",
+    "faq": "Frequently asked questions"
   }
 }

@@ -25,6 +25,11 @@ export interface GuideText {
   sections: GuideSection[];
   /** Sources citées (pages officielles, avec la date de relevé dans le texte). */
   sources?: { label: string; url: string }[];
+  /** « En bref » : la réponse directe en 1 à 2 phrases, affichée sous le titre
+   *  (extrait mis en avant par Google, phrase reprise par les assistants IA). */
+  summary?: string;
+  /** Questions fréquentes (formulées comme les recherches), avec données FAQPage. */
+  faq?: { q: string; a: string }[];
 }
 
 export interface Guide {
@@ -46,6 +51,12 @@ export const GUIDES: Guide[] = [
     text: {
       fr: {
         title: "Logiciel kiné gratuit : exercices à domicile sans abonnement",
+        summary: "Oui, il existe un logiciel d'exercices gratuit pour le kiné : EasyPhysio s'utilise sans abonnement et sans limite de patients. Le kiné compose des programmes à partir d'exercices filmés, le patient les suit sur son téléphone, et le kiné voit les séances faites et la douleur notée.",
+        faq: [
+          { q: "Existe-t-il un logiciel kiné vraiment gratuit ?", a: "Oui. EasyPhysio est gratuit pour le kiné : pas d'abonnement, pas de limite de patients ni de programmes. C'est le patient qui choisit de souscrire au suivi entre les séances." },
+          { q: "Comment un logiciel peut-il être gratuit pour le kiné ?", a: "Le patient qui souscrit paie l'accès à l'application ({low} € à {high} € par mois selon l'engagement) et, à son kiné, le prix du programme fixé par celui-ci, versé sans commission. Le kiné ne paie rien." },
+          { q: "Faut-il installer quelque chose au cabinet ?", a: "Non. Le kiné utilise EasyPhysio depuis un navigateur ; le patient installe l'application sur son téléphone et la rejoint avec un lien ou un QR code. La [démo](/demo) s'essaie sans inscription." },
+        ],
         description:
           "Logiciel et application d'exercices gratuits pour le kiné, sans abonnement ni limite de patients : exercices filmés, suivi de la douleur et des séances.",
         sections: [
@@ -78,13 +89,19 @@ export const GUIDES: Guide[] = [
           {
             heading: "Comment démarrer",
             paragraphs: [
-              "Créez votre compte praticien, composez un premier programme à partir des exercices filmés, puis invitez un patient avec un lien ou un QR code. Le patient installe l'application sur son téléphone et retrouve son programme. Pour voir l'outil avant de créer un compte, la [démo](/demo) s'essaie sans inscription, avec des patients fictifs Vous suivez des sportifs ? Voir [le suivi du retour au sport pour les kinés du sport](/guides/kine-du-sport-suivi-retour-au-sport).",
+              "Créez votre compte praticien, composez un premier programme à partir des exercices filmés, puis invitez un patient avec un lien ou un QR code. Le patient installe l'application sur son téléphone et retrouve son programme. Pour voir l'outil avant de créer un compte, la [démo](/demo) s'essaie sans inscription, avec des patients fictifs. Vous suivez des sportifs ? Voir [le suivi du retour au sport pour les kinés du sport](/guides/kine-du-sport-suivi-retour-au-sport).",
             ],
           },
         ],
       },
       en: {
         title: "Free exercise software for physios: home programmes",
+        summary: "Yes, there is free exercise software for physios: EasyPhysio has no subscription and no patient limit. The physio builds programs from filmed exercises, the patient follows them on their phone, and the physio sees sessions done and pain rated.",
+        faq: [
+          { q: "Is there truly free physio exercise software?", a: "Yes. EasyPhysio is free for the physio: no subscription, no limit on patients or programs. The patient chooses whether to subscribe to follow-up between sessions." },
+          { q: "How can software be free for the physio?", a: "A patient who subscribes pays for app access (€{low} to €{high} a month depending on commitment) and, to their physio, the program price the physio sets, paid with no commission. The physio pays nothing." },
+          { q: "Do I need to install anything at the practice?", a: "No. The physio uses EasyPhysio in a web browser; the patient installs the app on their phone and joins with a link or QR code. The [demo](/demo) works without signing up." },
+        ],
         description:
           "EasyPhysio is free exercise software for physiotherapists, with no subscription and no patient limit: filmed exercises, pain and adherence tracking.",
         sections: [
@@ -117,7 +134,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "How to get started",
             paragraphs: [
-              "Create your practitioner account, build a first programme from the filmed exercises, then invite a patient with a link or QR code. The patient installs the app and finds their programme. To see the tool before creating an account, the [demo](/demo) works without signing up, with fictional patients Working with athletes? See [return-to-sport follow-up for sports physios](/guides/kine-du-sport-suivi-retour-au-sport).",
+              "Create your practitioner account, build a first programme from the filmed exercises, then invite a patient with a link or QR code. The patient installs the app and finds their programme. To see the tool before creating an account, the [demo](/demo) works without signing up, with fictional patients. Working with athletes? See [return-to-sport follow-up for sports physios](/guides/kine-du-sport-suivi-retour-au-sport).",
             ],
           },
         ],
@@ -132,6 +149,12 @@ export const GUIDES: Guide[] = [
     text: {
       fr: {
         title: "Programme d'exercices à domicile : 5 principes",
+        summary: "Un programme d'exercices à domicile est mieux suivi quand il est court, montré en vidéo ou en dessin, guidé séance par séance, et quand le patient sait que son kiné voit s'il l'a fait.",
+        faq: [
+          { q: "Pourquoi les patients ne font-ils pas leurs exercices à domicile ?", a: "Le plus souvent par manque de temps ou de motivation, ou parce qu'ils ne se souviennent plus bien des mouvements. Une feuille ne les aide pas sur ces points." },
+          { q: "Combien d'exercices mettre dans un programme à domicile ?", a: "Peu, et bien choisis : un programme court est plus facile à tenir qu'une longue liste. Le nombre exact reste la décision du kiné, selon son patient." },
+          { q: "Comment le kiné peut-il savoir si le programme est suivi ?", a: "Avec une application de suivi, chaque séance faite est enregistrée avec la douleur notée. Voir [savoir si votre patient fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices)." },
+        ],
         description:
           "Un programme d'exercices à domicile est mieux suivi s'il est court, montré en vidéo, guidé pas à pas, avec un retour simple au kiné. Les 5 principes.",
         sections: [
@@ -163,6 +186,12 @@ export const GUIDES: Guide[] = [
       },
       en: {
         title: "Home exercise programmes: 5 principles",
+        summary: "A home exercise program is followed better when it is short, shown on video or animation, guided session by session, and when the patient knows their physio can see whether they did it.",
+        faq: [
+          { q: "Why don't patients do their home exercises?", a: "Most often lack of time or motivation, or because they no longer remember the movements well. A paper sheet doesn't help with any of these." },
+          { q: "How many exercises should a home program have?", a: "Few, well chosen: a short program is easier to stick to than a long list. The exact number remains the physio's decision for each patient." },
+          { q: "How can the physio know whether the program is followed?", a: "With a follow-up app, every completed session is recorded with the pain rated. See [how to know if your patient does their exercises](/guides/savoir-si-patient-fait-ses-exercices)." },
+        ],
         description:
           "A home exercise programme is followed better when it is short, shown on video, guided step by step, with simple feedback to the physio. The 5 principles.",
         sections: [
@@ -202,6 +231,12 @@ export const GUIDES: Guide[] = [
     text: {
       fr: {
         title: "Suivi entre les séances : être rémunéré comme kiné",
+        summary: "Avec EasyPhysio, le kiné peut être rémunéré pour le suivi entre les séances : le patient qui souscrit lui verse le prix du programme qu'il fixe ({kine} € par mois par défaut), sans commission, les mois où le kiné met à jour son programme.",
+        faq: [
+          { q: "Le suivi à distance entre les séances est-il remboursé ?", a: "Non. Ce suivi n'entre pas dans les actes remboursés par l'Assurance Maladie ; le patient choisit d'y souscrire et peut l'arrêter à tout moment." },
+          { q: "EasyPhysio prend-il une commission sur ce que touche le kiné ?", a: "Non. Les deux paiements sont séparés, avec deux factures : l'accès à l'application pour EasyPhysio, le programme pour le kiné, versé sur son compte Stripe sans commission." },
+          { q: "Le kiné paie-t-il un abonnement ?", a: "Non. EasyPhysio est gratuit pour le kiné, sans abonnement ni limite de patients." },
+        ],
         description:
           "Avec EasyPhysio, le patient qui souscrit au suivi paie à son kiné le prix qu'il fixe ({kine} € par mois par défaut), sans commission. Le fonctionnement.",
         sections: [
@@ -230,6 +265,12 @@ export const GUIDES: Guide[] = [
       },
       en: {
         title: "Follow-up between sessions: getting paid as a physio",
+        summary: "With EasyPhysio, the physio can be paid for follow-up between sessions: a subscribing patient pays them the program price they set (€{kine} a month by default), with no commission, in months when the physio updates the program.",
+        faq: [
+          { q: "Is remote follow-up between sessions reimbursed?", a: "No. In France, this follow-up isn't one of the acts reimbursed by health insurance; the patient chooses to subscribe and can stop at any time." },
+          { q: "Does EasyPhysio take a commission on what the physio earns?", a: "No. The two payments are separate, with two invoices: app access for EasyPhysio, the program for the physio, paid into their Stripe account with no commission." },
+          { q: "Does the physio pay a subscription?", a: "No. EasyPhysio is free for the physio, with no subscription and no patient limit." },
+        ],
         description:
           "With EasyPhysio, a patient who subscribes pays their physio the price the physio sets (€{kine} a month by default), with no commission. How it works.",
         sections: [
@@ -269,6 +310,12 @@ export const GUIDES: Guide[] = [
     text: {
       fr: {
         title: "Kiné du sport : suivre le retour au sport à distance",
+        summary: "Pour suivre un sportif entre les séances, le kiné du sport a besoin de voir les séances faites et la douleur ressentie. Avec EasyPhysio, il le voit sur son tableau de bord, ajuste le programme à distance, et la progression ralentit d'elle-même quand le patient signale de la douleur.",
+        faq: [
+          { q: "Comment suivre le retour au sport d'un patient à distance ?", a: "En lui donnant son programme sur son téléphone : chaque séance faite est enregistrée avec la douleur notée sur 10, et le kiné voit qui est en retard ou a mal avant le rendez-vous suivant." },
+          { q: "L'application fait-elle progresser le patient toute seule ?", a: "Non. Le programme avance par étapes définies par le kiné ; une douleur signalée ralentit la progression, elle ne l'accélère jamais. C'est le kiné qui décide." },
+          { q: "Peut-on adapter les exercices au matériel du sportif ?", a: "Oui. Le patient déclare son matériel (élastique, haltères…) et le kiné en tient compte pour choisir les exercices de sa séance." },
+        ],
         description:
           "Un kiné du sport peut suivre à distance le retour au sport avec EasyPhysio : programme par étapes, douleur notée après chaque séance, messages.",
         sections: [
@@ -305,6 +352,12 @@ export const GUIDES: Guide[] = [
       },
       en: {
         title: "Sports physio: following return to sport remotely",
+        summary: "To follow an athlete between sessions, a sports physio needs to see sessions done and pain felt. With EasyPhysio, they see it on their dashboard, adjust the program remotely, and progression slows by itself when the patient reports pain.",
+        faq: [
+          { q: "How do you follow a patient's return to sport remotely?", a: "Give them their program on their phone: each completed session is recorded with pain rated out of 10, and the physio sees who is behind or in pain before the next appointment." },
+          { q: "Does the app progress the patient on its own?", a: "No. The program moves through stages set by the physio; reported pain slows progression, it never speeds it up. The physio decides." },
+          { q: "Can exercises be matched to the athlete's equipment?", a: "Yes. The patient declares their equipment (band, dumbbells…) and the physio takes it into account when choosing exercises." },
+        ],
         description:
           "A sports physio can follow their patients' return to sport remotely with EasyPhysio: a step-by-step programme, pain noted after each session, messages.",
         sections: [
@@ -349,6 +402,12 @@ export const GUIDES: Guide[] = [
     text: {
       fr: {
         title: "Savoir si votre patient fait ses exercices à la maison",
+        summary: "Pour savoir si un patient fait ses exercices à la maison, il faut qu'il les suive sur une application : chaque séance terminée est enregistrée avec la douleur notée sur 10, et le kiné voit sa régularité sans avoir à demander.",
+        faq: [
+          { q: "Comment savoir si mon patient fait ses exercices ?", a: "Avec une feuille, on ne le sait que par ce qu'il dit. Avec une appli de suivi, chaque séance faite est enregistrée, avec la douleur notée, et apparaît sur le tableau de bord du kiné." },
+          { q: "Faut-il une montre connectée ou une caméra ?", a: "Non. Un téléphone suffit : le patient suit sa séance guidée et indique sa douleur à la fin." },
+          { q: "Est-ce que cela améliore l'observance ?", a: "Savoir que son kiné voit son suivi motive davantage le patient, et la séance guidée l'aide à faire les exercices correctement. Voir les [5 principes d'un programme à domicile](/guides/programme-exercices-domicile-patient)." },
+        ],
         description:
           "Pour savoir si un patient fait ses exercices à la maison, il faut un retour après chaque séance : avec EasyPhysio, le kiné voit séances faites et douleur.",
         sections: [
@@ -381,6 +440,12 @@ export const GUIDES: Guide[] = [
       },
       en: {
         title: "How to know if your patient does their home exercises",
+        summary: "To know whether a patient does their home exercises, they need to follow them in an app: every completed session is recorded with pain rated out of 10, and the physio sees their regularity without asking.",
+        faq: [
+          { q: "How can I know if my patient does their exercises?", a: "With a sheet, only from what they say. With a follow-up app, each session done is recorded with the pain rated and shows on the physio's dashboard." },
+          { q: "Is a smartwatch or camera needed?", a: "No. A phone is enough: the patient follows the guided session and rates their pain at the end." },
+          { q: "Does it improve adherence?", a: "Knowing their physio sees their follow-up motivates patients more, and the guided session helps them do the exercises correctly. See the [5 principles of a home program](/guides/programme-exercices-domicile-patient)." },
+        ],
         description:
           "To know whether a patient does their home exercises, you need feedback after each session: with EasyPhysio, the physio sees sessions done and pain.",
         sections: [
@@ -421,6 +486,12 @@ export const GUIDES: Guide[] = [
     text: {
       fr: {
         title: "Envoyer des exercices en vidéo à vos patients",
+        summary: "Le plus efficace pour envoyer des exercices en vidéo à un patient est de les lui donner dans un programme sur son téléphone, avec les répétitions et les temps de repos, plutôt qu'une vidéo par message qui se perd et ne renvoie aucune information.",
+        faq: [
+          { q: "Puis-je envoyer une vidéo d'exercice par WhatsApp ou SMS ?", a: "C'est possible, mais la vidéo se perd dans la conversation, ne donne ni répétitions ni ordre, et une messagerie grand public n'est pas un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds) pour des données de santé." },
+          { q: "Puis-je utiliser mes propres vidéos ?", a: "Oui. Avec EasyPhysio, le kiné peut ajouter ses propres exercices avec leur vidéo (MP4 ou MOV), en plus des exercices filmés de la bibliothèque." },
+          { q: "Et si le patient préfère le papier ?", a: "Le programme peut être imprimé ou enregistré en PDF. Voir [la fiche d'exercices à imprimer](/guides/fiche-exercices-kine-imprimer-pdf)." },
+        ],
         description:
           "Envoyer des exercices en vidéo à un patient : un programme dans une appli vaut mieux qu'une vidéo par message. Il la retrouve, vous voyez ce qu'il fait.",
         sections: [
@@ -445,13 +516,19 @@ export const GUIDES: Guide[] = [
           {
             heading: "Et ensuite ?",
             paragraphs: [
-              "Vous voyez qui a fait ses séances et qui a eu mal, et vous ajustez le programme à distance (voir [savoir si votre patient fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices)). EasyPhysio est un [logiciel d'exercices gratuit pour le kiné](/guides/logiciel-exercices-kine-gratuit), sans abonnement ni limite de patients ; la [démo](/demo) s'essaie sans inscription Pour un patient qui préfère le papier, voir [la fiche d'exercices à imprimer en PDF](/guides/fiche-exercices-kine-imprimer-pdf).",
+              "Vous voyez qui a fait ses séances et qui a eu mal, et vous ajustez le programme à distance (voir [savoir si votre patient fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices)). EasyPhysio est un [logiciel d'exercices gratuit pour le kiné](/guides/logiciel-exercices-kine-gratuit), sans abonnement ni limite de patients ; la [démo](/demo) s'essaie sans inscription. Pour un patient qui préfère le papier, voir [la fiche d'exercices à imprimer en PDF](/guides/fiche-exercices-kine-imprimer-pdf).",
             ],
           },
         ],
       },
       en: {
         title: "Sending exercise videos to your patients",
+        summary: "The most effective way to send exercise videos to a patient is in a program on their phone, with reps and rest times, rather than a video by message that gets lost and sends nothing back.",
+        faq: [
+          { q: "Can I send an exercise video by WhatsApp or text?", a: "You can, but it gets lost in the conversation, gives no reps or order, and a consumer messaging app is not a [certified health-data host](/guides/appli-kine-hebergement-hds)." },
+          { q: "Can I use my own videos?", a: "Yes. With EasyPhysio, the physio can add their own exercises with their video (MP4 or MOV), on top of the filmed library." },
+          { q: "What if the patient prefers paper?", a: "The program can be printed or saved as PDF. See [printable exercise sheets](/guides/fiche-exercices-kine-imprimer-pdf)." },
+        ],
         description:
           "To send exercise videos to a patient, a programme in an app beats a video sent by message: the patient finds it again, and you see what they do.",
         sections: [
@@ -476,7 +553,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "And then?",
             paragraphs: [
-              "You see who did their sessions and who had pain, and you adjust the programme remotely (see [how to know if your patient does their home exercises](/guides/savoir-si-patient-fait-ses-exercices)). EasyPhysio is [free exercise software for physios](/guides/logiciel-exercices-kine-gratuit), with no subscription and no patient limit; the [demo](/demo) works without signing up For a patient who prefers paper, see [printable exercise sheets as PDF](/guides/fiche-exercices-kine-imprimer-pdf).",
+              "You see who did their sessions and who had pain, and you adjust the programme remotely (see [how to know if your patient does their home exercises](/guides/savoir-si-patient-fait-ses-exercices)). EasyPhysio is [free exercise software for physios](/guides/logiciel-exercices-kine-gratuit), with no subscription and no patient limit; the [demo](/demo) works without signing up. For a patient who prefers paper, see [printable exercise sheets as PDF](/guides/fiche-exercices-kine-imprimer-pdf).",
             ],
           },
         ],
@@ -491,6 +568,12 @@ export const GUIDES: Guide[] = [
     text: {
       fr: {
         title: "Fiche d'exercices kiné à imprimer : papier, PDF ou appli",
+        summary: "Une fiche d'exercices imprimée ou en PDF est simple, mais elle ne montre pas bien le mouvement et ne dit rien au kiné. Avec EasyPhysio, le patient suit sa séance sur son téléphone, et le kiné peut quand même imprimer la séance de la semaine pour celui qui préfère le papier.",
+        faq: [
+          { q: "Comment faire une fiche d'exercices pour un patient ?", a: "Le kiné compose le programme dans EasyPhysio à partir d'exercices filmés ou animés, puis l'imprime ou l'enregistre en PDF : chaque exercice avec son dessin, sa dose et ses étapes." },
+          { q: "Quelle est la limite d'une fiche papier ?", a: "Un dessin figé montre mal le mouvement, et la fiche ne renvoie rien : le kiné ne sait pas si les séances ont été faites ni si le patient a eu mal." },
+          { q: "Le patient doit-il avoir un smartphone ?", a: "Pour la séance guidée et le suivi, oui. Sinon, la version imprimée reste possible." },
+        ],
         description:
           "Une fiche d'exercices kiné à imprimer reste utile, mais ne dit rien au kiné. Avec EasyPhysio, le programme s'imprime en PDF et se suit sur téléphone.",
         sections: [
@@ -526,6 +609,12 @@ export const GUIDES: Guide[] = [
       },
       en: {
         title: "Printable physio exercise sheets: paper, PDF or app",
+        summary: "A printed or PDF exercise sheet is simple, but it shows movement poorly and tells the physio nothing. With EasyPhysio, the patient follows their session on their phone, and the physio can still print the week's session for those who prefer paper.",
+        faq: [
+          { q: "How do I make an exercise sheet for a patient?", a: "Build the program in EasyPhysio from filmed or animated exercises, then print it or save it as PDF: each exercise with its drawing, dose and steps." },
+          { q: "What's the limit of a paper sheet?", a: "A still drawing shows movement poorly, and the sheet sends nothing back: the physio doesn't know whether sessions were done or whether the patient had pain." },
+          { q: "Does the patient need a smartphone?", a: "For the guided session and tracking, yes. Otherwise, the printed version is still available." },
+        ],
         description:
           "A printable physio exercise sheet is useful but tells the physio nothing. With EasyPhysio the programme prints to PDF and runs on the patient's phone.",
         sections: [
@@ -574,6 +663,12 @@ export const GUIDES: Guide[] = [
     text: {
       fr: {
         title: "Meilleur logiciel d'exercices kiné ? Comparatif 2026",
+        summary: "La plupart des logiciels d'exercices pour kiné se paient par abonnement mensuel du kiné. EasyPhysio est gratuit pour le kiné : c'est le patient qui choisit de souscrire au suivi. Le tableau ci-dessous compare les prix affichés par chaque éditeur.",
+        faq: [
+          { q: "Quel est le meilleur logiciel d'exercices pour kiné ?", a: "Cela dépend de ce que vous cherchez : la taille de la bibliothèque, le prix, l'hébergement des données. Ce comparatif donne les prix affichés par chaque éditeur pour vous aider à choisir." },
+          { q: "Quelle différence avec un logiciel de cabinet comme Vega ?", a: "Le logiciel de cabinet sert à facturer et télétransmettre ; le logiciel d'exercices sert à envoyer le programme à domicile et suivre le patient. Les deux se complètent." },
+          { q: "Le FAMI rembourse-t-il un logiciel d'exercices ?", a: "Pas directement : c'est une aide forfaitaire versée si le kiné remplit des indicateurs. Voir [le forfait FAMI](/guides/forfait-fami-kine)." },
+        ],
         description:
           "Prix de 8 logiciels d'exercices pour kiné (Andrew, Axomove, Weasyo, KineHub, Physitrack…), relevés en novembre 2026. Qui paie, et combien.",
         sections: [
@@ -641,6 +736,12 @@ export const GUIDES: Guide[] = [
       },
       en: {
         title: "Best HEP software for physios: 2026 price comparison",
+        summary: "Most exercise software for physios is paid by the physio through a monthly subscription. EasyPhysio is free for the physio: the patient chooses to subscribe to follow-up. The table below compares the prices each vendor shows.",
+        faq: [
+          { q: "What is the best exercise software for physios?", a: "It depends on what matters to you: library size, price, where data is hosted. This comparison gives each vendor's published prices to help you choose." },
+          { q: "How is it different from practice-management software?", a: "Practice software handles billing and claims; exercise software sends the home program and tracks the patient. They complement each other." },
+          { q: "Does France's FAMI allowance pay for exercise software?", a: "Not directly: it's a flat allowance paid when the physio meets indicators. See [the FAMI allowance](/guides/forfait-fami-kine)." },
+        ],
         description:
           "Prices of 8 exercise apps for physios (Andrew, Axomove, Weasyo, KineHub, Physitrack…), checked in November 2026. Who pays, and how much.",
         sections: [
@@ -719,6 +820,12 @@ export const GUIDES: Guide[] = [
     text: {
       fr: {
         title: "Alternative gratuite à Physitrack pour les kinés",
+        summary: "EasyPhysio est une alternative gratuite à Physitrack pour le kiné : pas d'abonnement, pas de limite de patients, exercices filmés et suivi de la douleur, données hébergées en France (HDS).",
+        faq: [
+          { q: "Combien coûte Physitrack ?", a: "Selon sa page de prix relevée le 25/11/2026, 23,99 $ par praticien et par mois, ou 259,09 $ par an. Les prix peuvent changer : vérifiez sur le site de l'éditeur." },
+          { q: "Existe-t-il une alternative gratuite à Physitrack ?", a: "Oui : EasyPhysio est gratuit pour le kiné, sans abonnement ni limite de patients." },
+          { q: "Peut-on passer de Physitrack à EasyPhysio progressivement ?", a: "Oui : commencez avec vos nouveaux patients sur EasyPhysio et gardez Physitrack pour les patients en cours le temps de comparer." },
+        ],
         description:
           "Physitrack coûte 23,99 $ par praticien et par mois. EasyPhysio est gratuit pour le kiné, en français, hébergé HDS en France. Ce qui change, honnêtement.",
         sections: [
@@ -766,6 +873,12 @@ export const GUIDES: Guide[] = [
       },
       en: {
         title: "A free Physitrack alternative for physiotherapists",
+        summary: "EasyPhysio is a free Physitrack alternative for physios: no subscription, no patient limit, filmed exercises and pain tracking, data hosted in France (HDS).",
+        faq: [
+          { q: "How much does Physitrack cost?", a: "According to its pricing page checked on 25/11/2026, $23.99 per practitioner per month, or $259.09 a year. Prices may change: check the vendor's site." },
+          { q: "Is there a free alternative to Physitrack?", a: "Yes: EasyPhysio is free for the physio, with no subscription and no patient limit." },
+          { q: "Can I switch from Physitrack gradually?", a: "Yes: start new patients on EasyPhysio and keep Physitrack for current patients while you compare." },
+        ],
         description:
           "Physitrack costs $23.99 per practitioner per month. EasyPhysio is free for the physio, with unlimited patients and filmed exercises. What changes, honestly.",
         sections: [
@@ -824,6 +937,12 @@ export const GUIDES: Guide[] = [
     text: {
       fr: {
         title: "Alternative gratuite à MedBridge pour les kinés",
+        summary: "EasyPhysio est une alternative gratuite à MedBridge : là où MedBridge coûte 329 $ par praticien et par an, EasyPhysio ne coûte rien au kiné, sans limite de patients ni de programmes.",
+        faq: [
+          { q: "Combien coûte MedBridge ?", a: "Selon sa page de prix pour les cabinets relevée le 09/12/2026, 329 $ par praticien et par an ; la formule Care Essentials inclut 100 programmes par praticien et par an, puis 1,50 $ par programme." },
+          { q: "MedBridge a-t-il une formule gratuite ?", a: "Aucune formule gratuite n'est affichée sur sa page de prix. EasyPhysio, lui, est gratuit pour le kiné." },
+          { q: "MedBridge est-il adapté à un kiné en France ?", a: "MedBridge est pensé pour les États-Unis (formation continue, facturation du suivi à distance RTM). EasyPhysio est fait en France, en français et en anglais, avec des données hébergées en France." },
+        ],
         description:
           "MedBridge coûte 329 $ par praticien et par an, avec 100 programmes inclus. EasyPhysio est gratuit pour le kiné, sans limite de patients. Les différences.",
         sections: [
@@ -871,6 +990,12 @@ export const GUIDES: Guide[] = [
       },
       en: {
         title: "A free MedBridge alternative for physical therapists",
+        summary: "EasyPhysio is a free MedBridge alternative: where MedBridge costs $329 per seat per year, EasyPhysio costs the physio nothing, with no limit on patients or programs.",
+        faq: [
+          { q: "How much does MedBridge cost?", a: "According to its practice pricing page checked on 09/12/2026, $329 per seat per year; Care Essentials includes 100 HEP episodes per seat per year, then $1.50 each." },
+          { q: "Does MedBridge have a free plan?", a: "No free plan is shown on its pricing page. EasyPhysio is free for the physio." },
+          { q: "Is MedBridge suited to physios outside the US?", a: "MedBridge is built around the US (continuing education, billable RTM). EasyPhysio is made in France, in English and French, with data hosted in the EU." },
+        ],
         description:
           "MedBridge costs $329 per seat per year, with 100 HEP episodes included. EasyPhysio is free for the physio, with unlimited patients. What's different.",
         sections: [
@@ -927,6 +1052,12 @@ export const GUIDES: Guide[] = [
     "text": {
       "fr": {
         "title": "Alternative gratuite à Rehab My Patient pour les kinés",
+        summary: "EasyPhysio est une alternative gratuite à Rehab My Patient : Rehab My Patient coûte 11,42 £ par mois pour un praticien, EasyPhysio ne coûte rien au kiné et héberge les données en France.",
+        faq: [
+          { q: "Combien coûte Rehab My Patient ?", a: "Selon sa page de prix relevée le 09/12/2026 : 11,42 £ par mois ou 123,34 £ par an pour un praticien, à partir de 14,42 £ par mois pour un cabinet." },
+          { q: "Rehab My Patient a-t-il une version gratuite ?", a: "Non, mais un essai de 14 jours sans carte. EasyPhysio est gratuit pour le kiné, sans limite de durée." },
+          { q: "Où sont hébergées les données ?", a: "Rehab My Patient indique héberger ses données à Londres. EasyPhysio les héberge en France chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds)." },
+        ],
         "description": "Rehab My Patient coûte 11,42 £ par mois pour un praticien (123,34 £ par an). EasyPhysio est gratuit pour le kiné, sans limite de patients. Les différences.",
         "sections": [
           {
@@ -982,6 +1113,12 @@ export const GUIDES: Guide[] = [
       },
       "en": {
         "title": "A free Rehab My Patient alternative for physios",
+        summary: "EasyPhysio is a free Rehab My Patient alternative: Rehab My Patient costs £11.42 a month for one practitioner, EasyPhysio costs the physio nothing and hosts data in France.",
+        faq: [
+          { q: "How much does Rehab My Patient cost?", a: "According to its pricing page checked on 09/12/2026: £11.42 a month or £123.34 a year for one practitioner, from £14.42 a month for a clinic." },
+          { q: "Does Rehab My Patient have a free version?", a: "No, but a 14-day trial with no card. EasyPhysio is free for the physio, with no time limit." },
+          { q: "Where is the data hosted?", a: "Rehab My Patient says it stores data in London. EasyPhysio stores it in France with a [certified health-data host](/guides/appli-kine-hebergement-hds)." },
+        ],
         "description": "Rehab My Patient costs £11.42 a month for one practitioner (£123.34 a year). EasyPhysio is free for the physio, with unlimited patients. What's different.",
         "sections": [
           {
@@ -1046,6 +1183,12 @@ export const GUIDES: Guide[] = [
     "text": {
       "fr": {
         "title": "Alternative gratuite à SimpleSet pour les kinés",
+        summary: "EasyPhysio est une alternative gratuite à SimpleSet : SimpleSet coûte 14,24 $ US par praticien et par mois, EasyPhysio ne coûte rien au kiné, sans limite de patients.",
+        faq: [
+          { q: "Combien coûte SimpleSet ?", a: "Selon sa page de prix relevée le 09/12/2026 : 14,24 $ US par praticien et par mois (formule Standard, 1 à 15 praticiens), 10 % de remise en annuel." },
+          { q: "SimpleSet est-il gratuit ?", a: "Seulement pour les étudiants. Pour les kinés en exercice, il y a un essai de 14 jours avec carte bancaire. EasyPhysio est gratuit pour le kiné." },
+          { q: "SimpleSet est-il en français ?", a: "Oui, SimpleSet est disponible en 12 langues dont le français. EasyPhysio est en français et en anglais." },
+        ],
         "description": "SimpleSet coûte 14,24 $ US par praticien et par mois. EasyPhysio est gratuit pour le kiné, sans limite de patients. Les différences, honnêtement.",
         "sections": [
           {
@@ -1097,6 +1240,12 @@ export const GUIDES: Guide[] = [
       },
       "en": {
         "title": "A free SimpleSet alternative for physiotherapists",
+        summary: "EasyPhysio is a free SimpleSet alternative: SimpleSet costs US$14.24 per clinician per month, EasyPhysio costs the physio nothing, with no patient limit.",
+        faq: [
+          { q: "How much does SimpleSet cost?", a: "According to its pricing page checked on 09/12/2026: US$14.24 per seat per month (Standard, 1–15 clinicians), 10% off yearly." },
+          { q: "Is SimpleSet free?", a: "Only for students. Practising clinicians get a 14-day trial with a card. EasyPhysio is free for the physio." },
+          { q: "What languages does SimpleSet support?", a: "12 languages according to the vendor. EasyPhysio is in English and French." },
+        ],
         "description": "SimpleSet costs US$14.24 per clinician per month. EasyPhysio is free for the physio, with unlimited patients. The differences, honestly.",
         "sections": [
           {
@@ -1157,6 +1306,12 @@ export const GUIDES: Guide[] = [
     "text": {
       "fr": {
         "title": "Alternative gratuite à Wibbi (ex-Physiotec) pour les kinés",
+        summary: "Physiotec s'appelle désormais Wibbi, et ses prix sont sur devis. EasyPhysio est une alternative gratuite pour le kiné, au prix affiché : sans abonnement ni limite de patients.",
+        faq: [
+          { q: "Physiotec existe-t-il encore ?", a: "Physiotec est devenu Wibbi : l'adresse physiotec.ca renvoie vers wibbi.com (vérifié le 09/12/2026)." },
+          { q: "Combien coûte Wibbi ?", a: "Aucun prix n'est affiché sur sa page de prix : les formules sont sur devis, avec un essai gratuit de 30 jours." },
+          { q: "Quelle alternative gratuite à Physiotec ?", a: "EasyPhysio est gratuit pour le kiné, en français et en anglais, avec des exercices filmés et des données hébergées en France." },
+        ],
         "description": "Physiotec est devenu Wibbi, dont les prix sont sur devis. EasyPhysio est gratuit pour le kiné, sans limite de patients. Les différences.",
         "sections": [
           {
@@ -1208,6 +1363,12 @@ export const GUIDES: Guide[] = [
       },
       "en": {
         "title": "A free Wibbi (formerly Physiotec) alternative for physios",
+        summary: "Physiotec is now called Wibbi, with quote-only pricing. EasyPhysio is a free alternative with a public price: no subscription and no patient limit for the physio.",
+        faq: [
+          { q: "Does Physiotec still exist?", a: "Physiotec became Wibbi: physiotec.ca redirects to wibbi.com (checked 09/12/2026)." },
+          { q: "How much does Wibbi cost?", a: "No price is shown on its pricing page: plans are quote-only, with a 30-day free trial." },
+          { q: "What is a free alternative to Physiotec?", a: "EasyPhysio is free for the physio, in English and French, with filmed exercises and data hosted in France." },
+        ],
         "description": "Physiotec is now Wibbi, with quote-only pricing. EasyPhysio is free for the physio, with unlimited patients. What's different.",
         "sections": [
           {
@@ -1271,6 +1432,12 @@ export const GUIDES: Guide[] = [
     text: {
       fr: {
         title: "Forfait FAMI kiné : indicateurs, montants et logiciels",
+        summary: "Le FAMI du kiné verse 490 € par an si les 5 indicateurs obligatoires sont remplis, plus 100 € pour l'exercice coordonné, 175 € pour des appareils connectés et 350 € pour la vidéotransmission, soit jusqu'à 1 115 € selon les montants publiés par ameli.fr.",
+        faq: [
+          { q: "Quel est le montant du FAMI pour un kiné ?", a: "490 € pour les 5 indicateurs obligatoires, et jusqu'à 1 115 € par an avec les indicateurs facultatifs (100 €, 175 € et 350 €), selon ameli.fr." },
+          { q: "Quand le FAMI est-il versé ?", a: "L'année suivant l'année de référence, après la déclaration des indicateurs sur amelipro pendant la période de saisie." },
+          { q: "Le FAMI finance-t-il un logiciel d'exercices ?", a: "Pas directement : le seul indicateur lié à un logiciel concerne le logiciel métier compatible DMP. Un logiciel d'exercices gratuit comme EasyPhysio n'en a pas besoin." },
+        ],
         description:
           "Le FAMI du kiné : 490 € si les 5 indicateurs obligatoires sont remplis, + 100 € (exercice coordonné), + 175 € et 350 € (télésanté). Et les logiciels ?",
         sections: [
@@ -1323,6 +1490,12 @@ export const GUIDES: Guide[] = [
       },
       en: {
         title: "FAMI allowance for French physios: indicators and amounts",
+        summary: "France's FAMI pays physios €490 a year if the 5 mandatory indicators are met, plus €100 for coordinated care, €175 for connected devices and €350 for video equipment: up to €1,115 according to ameli.fr.",
+        faq: [
+          { q: "How much is the FAMI for a physio?", a: "€490 for the 5 mandatory indicators, and up to €1,115 a year with the optional ones (€100, €175 and €350), according to ameli.fr." },
+          { q: "When is the FAMI paid?", a: "The year after the reference year, once the indicators are declared on amelipro during the entry period." },
+          { q: "Does FAMI pay for exercise software?", a: "Not directly: the only software indicator concerns DMP-compatible practice software. Free exercise software like EasyPhysio doesn't need it." },
+        ],
         description:
           "France's FAMI for physios: €490 if the 5 mandatory indicators are met, +€100 (coordinated care), +€175 and €350 (telehealth). And exercise software?",
         sections: [
@@ -1381,6 +1554,12 @@ export const GUIDES: Guide[] = [
     text: {
       fr: {
         title: "Appli kiné et données de santé : l'hébergement HDS",
+        summary: "En France, une appli kiné qui conserve des données de santé doit les héberger chez un hébergeur certifié HDS (article L.1111-8 du Code de la santé publique). EasyPhysio les héberge en France chez Scalingo, certifié HDS.",
+        faq: [
+          { q: "Une appli d'exercices kiné doit-elle être HDS ?", a: "Oui, dès qu'elle confie des données de santé à un prestataire (douleur notée, séances, messages) : c'est l'article L.1111-8 du Code de la santé publique." },
+          { q: "Où sont hébergées les données d'EasyPhysio ?", a: "En France, chez Scalingo, hébergeur certifié HDS." },
+          { q: "Un autre kiné peut-il voir mes patients ?", a: "Non. La base de données elle-même empêche un kiné de voir les patients d'un autre kiné ; le patient ne voit que ses propres données." },
+        ],
         description:
           "Une appli de suivi kiné doit héberger les données de santé chez un hébergeur certifié HDS. EasyPhysio les héberge en France chez Scalingo, certifié HDS.",
         sections: [
@@ -1416,6 +1595,12 @@ export const GUIDES: Guide[] = [
       },
       en: {
         title: "Physio apps and health data: HDS hosting",
+        summary: "In France, a physio app that stores health data must host it with a certified health-data host (HDS, article L.1111-8 of the Public Health Code). EasyPhysio hosts it in France with Scalingo, HDS-certified.",
+        faq: [
+          { q: "Must a physio exercise app be HDS-hosted?", a: "In France, yes, as soon as health data (pain ratings, sessions, messages) is entrusted to a provider: article L.1111-8 of the Public Health Code." },
+          { q: "Where is EasyPhysio's data hosted?", a: "In France, with Scalingo, an HDS-certified host." },
+          { q: "Can another physio see my patients?", a: "No. The database itself prevents a physio from seeing another physio's patients; a patient only sees their own data." },
+        ],
         description:
           "In France, a physio follow-up app must host health data with a certified HDS host. EasyPhysio hosts it in France with Scalingo, an HDS-certified host.",
         sections: [
@@ -1466,6 +1651,12 @@ export const GUIDES: Guide[] = [
         // Titre revu le 2026-12-09 : 5e sur « remboursement seance kine » mais
         // aucun clic ; on promet la réponse chiffrée dès le titre.
         title: "Remboursement séance kiné : 60 %, mutuelle, tiers payant",
+        summary: "Une séance de kiné est remboursée à 60 % par l'Assurance Maladie sur la base du tarif conventionnel (ex. 9,95 € sur 16,58 €), moins 1 € de franchise ; le reste peut être pris en charge par la mutuelle. Le calculateur ci-dessous estime votre reste à charge.",
+        faq: [
+          { q: "Combien rembourse la Sécu pour une séance de kiné ?", a: "60 % du tarif conventionnel : par exemple 9,95 € pour une séance à 16,58 €, selon ameli.fr. Une franchise de 1 € par séance est retenue." },
+          { q: "La mutuelle rembourse-t-elle le reste ?", a: "Elle peut prendre en charge les 40 % restants (ticket modérateur), selon votre contrat. Elle ne rembourse pas la franchise médicale." },
+          { q: "Peut-on ne rien avancer chez le kiné ?", a: "Avec le tiers payant, l'Assurance Maladie paie directement le kiné. Il s'applique d'office notamment en ALD, en accident du travail ou pendant l'assurance maternité." },
+        ],
         description:
           "Une séance de kiné est remboursée à 60 % par l'Assurance Maladie (ex. 9,95 € sur 16,58 €), le reste par la mutuelle. Tiers payant, 100 %, franchise.",
         sections: [
@@ -1512,6 +1703,12 @@ export const GUIDES: Guide[] = [
       },
       en: {
         title: "Physio session reimbursement in France and tiers payant",
+        summary: "In France, a physio session is reimbursed at 60% by Assurance Maladie on the contracted rate (e.g. €9.95 of €16.58), minus a €1 deductible; your top-up insurer may cover the rest. The calculator below estimates what you pay.",
+        faq: [
+          { q: "How much does French health insurance reimburse for a physio session?", a: "60% of the contracted rate: e.g. €9.95 for a €16.58 session, according to ameli.fr. A €1 deductible per session is withheld." },
+          { q: "Does the mutuelle cover the rest?", a: "It may cover the remaining 40% (ticket modérateur), depending on your contract. It can't cover the medical deductible." },
+          { q: "Can I avoid paying upfront?", a: "With tiers payant, health insurance pays the physio directly. It applies automatically for long-term conditions (ALD), work accidents or maternity insurance." },
+        ],
         description:
           "In France a physio session is reimbursed at 60% by health insurance, the rest by your top-up insurer per your contract. Tiers payant, 100%, deductible.",
         sections: [
@@ -1566,6 +1763,12 @@ export const GUIDES: Guide[] = [
     text: {
       fr: {
         title: "Exercices de kiné à la maison : l'appli qui vous guide",
+        summary: "Pour faire ses exercices de kiné à la maison, le plus simple est de suivre le programme préparé par son kiné sur son téléphone : chaque exercice est montré en vidéo, la séance est guidée pas à pas, et le kiné voit la douleur notée.",
+        faq: [
+          { q: "Comment bien faire ses exercices de kiné à la maison ?", a: "En suivant le programme donné par votre kiné, régulièrement, avec les consignes sous les yeux. En cas de douleur vive ou inhabituelle, arrêtez et parlez-en à votre kiné." },
+          { q: "L'application remplace-t-elle le kiné ?", a: "Non. C'est votre kiné qui choisit vos exercices et les adapte ; l'application vous guide entre les séances." },
+          { q: "Le suivi par application est-il remboursé ?", a: "Non, c'est un service hors nomenclature que vous choisissez et pouvez arrêter à tout moment. Voir [ce qui est remboursé chez le kiné](/guides/remboursement-seance-kine)." },
+        ],
         description:
           "Pour faire vos exercices de kiné à la maison, EasyPhysio vous guide séance par séance sur votre téléphone, et votre kiné suit vos progrès et votre douleur.",
         sections: [
@@ -1597,6 +1800,12 @@ export const GUIDES: Guide[] = [
       },
       en: {
         title: "Physio exercises at home: the app that guides you",
+        summary: "The easiest way to do your physio exercises at home is to follow the program your physio prepared on your phone: each exercise is shown on video, the session is guided step by step, and your physio sees the pain you rate.",
+        faq: [
+          { q: "How do I do my physio exercises properly at home?", a: "Follow the program your physio gave you, regularly, with the instructions in front of you. If you feel sharp or unusual pain, stop and tell your physio." },
+          { q: "Does the app replace my physio?", a: "No. Your physio chooses and adapts your exercises; the app guides you between sessions." },
+          { q: "Is app follow-up reimbursed?", a: "In France, no: it's an optional service you can stop at any time. See [what's reimbursed at the physio](/guides/remboursement-seance-kine)." },
+        ],
         description:
           "To do your physio exercises at home, EasyPhysio guides you session by session on your phone, and your physio follows your progress and your pain.",
         sections: [

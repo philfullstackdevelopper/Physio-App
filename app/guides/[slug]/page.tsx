@@ -8,7 +8,7 @@ import GuideTool from "@/components/GuideTools";
 import JsonLd from "@/components/JsonLd";
 import { GUIDES, findGuide } from "@/lib/content/guides";
 import { guideText } from "@/lib/content/guideText";
-import { articleLd, breadcrumbLd, graph } from "@/lib/seo/structuredData";
+import { articleLd, breadcrumbLd, faqLd, graph } from "@/lib/seo/structuredData";
 import { siteConfig } from "@/lib/site";
 import { intlTag } from "@/lib/i18n/translator";
 import type { Locale } from "@/i18n/locales";
@@ -96,6 +96,8 @@ export default async function GuidePage({ params }: Props) {
             { name: t("title"), url: `${siteConfig.url}${guidesHref}` },
             { name: text.title, url },
           ]),
+          // Liens « [texte](/adresse) » réduits à leur texte dans les données.
+          ...(text.faq?.length ? [faqLd(text.faq.map((f) => ({ question: f.q, answer: f.a.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1") })))] : []),
         )}
       />
       <main className="mx-auto max-w-5xl px-6 pt-32 sm:pt-40">
@@ -115,6 +117,13 @@ export default async function GuidePage({ params }: Props) {
               {t("byline", { name: AUTHOR })} · {t("updated", { date: updated })}
             </p>
           </header>
+
+          {text.summary && (
+            <div className="mt-8 rounded-2xl border-l-4 border-blue-500 bg-blue-50/60 px-5 py-4">
+              <p className="text-xs font-semibold uppercase tracking-wide text-blue-700">{t("summary")}</p>
+              <p className="mt-1.5 text-[1.0625rem] leading-relaxed text-slate-800"><RichText text={text.summary} locale={locale} /></p>
+            </div>
+          )}
 
           {guide.tool && <GuideTool tool={guide.tool} />}
 
@@ -137,6 +146,17 @@ export default async function GuidePage({ params }: Props) {
                 )}
               </section>
             ))}
+            {text.faq && text.faq.length > 0 && (
+              <section className="mt-10">
+                <h2 className="font-display text-xl font-semibold leading-snug text-slate-900 sm:text-2xl">{t("faq")}</h2>
+                {text.faq.map((f) => (
+                  <div key={f.q} className="mt-5">
+                    <h3 className="font-semibold text-slate-900">{f.q}</h3>
+                    <p className="mt-1.5 text-[1.0625rem] leading-relaxed text-slate-700"><RichText text={f.a} locale={locale} /></p>
+                  </div>
+                ))}
+              </section>
+            )}
             {text.sources && text.sources.length > 0 && (
               <section className="mt-10">
                 <h2 className="font-display text-lg font-semibold text-slate-900">{t("sources")}</h2>

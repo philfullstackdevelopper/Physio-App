@@ -41,5 +41,7 @@ export function guideText(guide: Guide, locale: string): GuideText {
       bullets: s.bullets?.map(fill),
     })),
     sources: src.sources,
+    summary: src.summary ? fill(src.summary) : undefined,
+    faq: src.faq?.map((f) => ({ q: fill(f.q), a: fill(f.a) })),
   };
 }
