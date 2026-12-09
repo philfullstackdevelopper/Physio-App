@@ -23,6 +23,7 @@ import Reveal from "@/components/Reveal";
 import IntroSplash from "@/components/IntroSplash";
 import WaitlistForm from "@/components/WaitlistForm";
 import { SIGNUPS_OPEN } from "@/lib/launchFlags";
+import { bilingualAlternates } from "@/lib/i18n/localizedPaths";
 
 // Textes de la landing réécrits le 2026-10-10 (Philippe : le site faisait
 // trop « IA ») : des phrases qu'un kiné dirait, des faits vérifiables, plus de
@@ -46,6 +47,12 @@ function PrimaryCta({
       <ArrowRight className="h-4 w-4" strokeWidth={2} />
     </Link>
   );
+}
+
+// Adresse française « / », anglaise « /en » (lib/i18n/localizedPaths.ts) : sans
+// ces balises, Google ne voyait que la version française de l'accueil.
+export async function generateMetadata() {
+  return { alternates: bilingualAlternates("/", await getLocale()) };
 }
 
 export default async function Home() {

@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { localizedHref } from "@/lib/i18n/localizedPaths";
 import { LogOut } from "lucide-react";
 import { LogoLockup } from "@/components/Logo";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
@@ -26,6 +27,8 @@ const NAV_LINKS = [
 // 2026-11-25).
 export default function SiteHeaderClient({ signedIn }: { signedIn: boolean }) {
   const t = useTranslations("home.header");
+  // En anglais, l'accueil et les guides ont leur adresse /en (lib/i18n/localizedPaths.ts).
+  const locale = useLocale();
   const [scrolled, setScrolled] = useState(false);
   // The main header itself: visible only while actively scrolling down.
   // Scrolling up hides it immediately, and so does pausing — it's an
@@ -118,7 +121,7 @@ export default function SiteHeaderClient({ signedIn }: { signedIn: boolean }) {
             contenu », pour que le passage pleine largeur → pastille reste un
             glissement fluide et non un saut brutal. */}
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
-          <Link href="/" className="flex shrink-0 items-center gap-2.5">
+          <Link href={localizedHref("/", locale)} className="flex shrink-0 items-center gap-2.5">
             {/* Logo et mot « EasyPhysio » sur une ligne, à l'échelle du menu
                 (Philippe, 2026-10-07 : le nom était trop grand par rapport
                 au reste, comme sur aurascan.app). */}
@@ -127,7 +130,7 @@ export default function SiteHeaderClient({ signedIn }: { signedIn: boolean }) {
 
           <nav className="hidden items-center gap-7 text-[15px] font-medium text-slate-600 lg:flex">
             {NAV_LINKS.map((l) => (
-              <a key={l.href} href={l.href} className="whitespace-nowrap transition hover:text-blue-700">
+              <a key={l.href} href={localizedHref(l.href, locale)} className="whitespace-nowrap transition hover:text-blue-700">
                 {t(`nav.${l.key}`)}
               </a>
             ))}

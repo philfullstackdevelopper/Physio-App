@@ -11,6 +11,7 @@ import { articleLd, breadcrumbLd, graph } from "@/lib/seo/structuredData";
 import { siteConfig } from "@/lib/site";
 import { intlTag } from "@/lib/i18n/translator";
 import type { Locale } from "@/i18n/locales";
+import { bilingualAlternates, localizedHref } from "@/lib/i18n/localizedPaths";
 
 // Un guide public (contenu : lib/content/guides.ts ; textes d'interface :
 // home.json, home.guides). Même habillage que l'accueil.
@@ -25,7 +26,7 @@ const AUTHOR = "Philippe Maupain";
  * devient un vrai lien. Les liens internes entre guides aident Google à trouver
  * les pages et à comprendre de quoi elles parlent (texte du lien = sujet visé).
  */
-function RichText({ text }: { text: string }) {
+function RichText({ text, locale }: { text: string; locale: Locale }) {
   const parts = text.split(/(\[[^\]]+\]\([^)\s]+\))/g);
   return (
     <>
@@ -33,7 +34,7 @@ function RichText({ text }: { text: string }) {
         const m = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
         if (!m) return part;
         return (
-          <Link key={i} href={m[2]} className="font-medium text-blue-600 underline underline-offset-4 hover:text-blue-700">
+          <Link key={i} href={localizedHref(m[2], locale)} className="font-medium text-blue-600 underline underline-offset-4 hover:text-blue-700">
             {m[1]}
           </Link>
         );
@@ -50,13 +51,17 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const guide = findGuide(slug);
   if (!guide) return {};
-  const text = guideText(guide, await getLocale());
+  const locale = await getLocale();
+  const text = guideText(guide, locale);
+  const alternates = bilingualAlternates(`/guides/${slug}`, locale);
   return {
     // Titre Google = titre affiché (H1), sans « · EasyPhysio » ajouté : les
     // titres des guides font déjà ~50 caractères, et Google coupe vers 60.
     title: { absolute: text.title },
     description: text.description,
-    openGraph: { type: "article", title: text.title, description: text.description, url: `${siteConfig.url}/guides/${slug}` },
+    // Adresse française /guides/<slug>, anglaise /en/guides/<slug> (lib/i18n/localizedPaths.ts).
+    alternates,
+    openGraph: { type: "article", title: text.title, description: text.description, url: alternates.canonical },
   };
 }
 
@@ -67,7 +72,8 @@ export default async function GuidePage({ params }: Props) {
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations("home.guides");
   const text = guideText(guide, locale);
-  const url = `${siteConfig.url}/guides/${slug}`;
+  const url = bilingualAlternates(`/guides/${slug}`, locale).canonical;
+  const guidesHref = localizedHref("/guides", locale);
   const updated = new Date(guide.updated).toLocaleDateString(intlTag(locale), { day: "numeric", month: "long", year: "numeric" });
   // « À lire aussi » : 3 guides, ceux du même public d'abord.
   const others = GUIDES.filter((g) => g.slug !== slug)
@@ -81,8 +87,8 @@ export default async function GuidePage({ params }: Props) {
         data={graph(
           articleLd({ url, title: text.title, description: text.description, published: guide.published, updated: guide.updated, locale: locale === "en" ? "en" : "fr" }),
           breadcrumbLd([
-            { name: siteConfig.name, url: siteConfig.url },
-            { name: t("title"), url: `${siteConfig.url}/guides` },
+            { name: siteConfig.name, url: `${siteConfig.url}${localizedHref("/", locale)}` },
+            { name: t("title"), url: `${siteConfig.url}${guidesHref}` },
             { name: text.title, url },
           ]),
         )}
@@ -91,7 +97,7 @@ export default async function GuidePage({ params }: Props) {
         <article className="mx-auto max-w-2xl">
           <header className="animate-[fadeInUp_0.6s_ease-out_both]">
             <nav aria-label={t("breadcrumb")} className="flex items-center gap-1 text-sm text-slate-500">
-              <Link href="/guides" className="font-medium text-blue-600 hover:underline">{t("title")}</Link>
+              <Link href={guidesHref} className="font-medium text-blue-600 hover:underline">{t("title")}</Link>
               <ChevronRight className="h-3.5 w-3.5" strokeWidth={2} />
               <span>{guide.audience === "kine" ? t("forKine") : t("forPatient")}</span>
             </nav>
@@ -110,14 +116,14 @@ export default async function GuidePage({ params }: Props) {
               <section key={s.heading} className="mt-10">
                 <h2 className="font-display text-xl font-semibold leading-snug text-slate-900 sm:text-2xl">{s.heading}</h2>
                 {s.paragraphs.map((p) => (
-                  <p key={p} className="mt-4 text-[1.0625rem] leading-relaxed text-slate-700"><RichText text={p} /></p>
+                  <p key={p} className="mt-4 text-[1.0625rem] leading-relaxed text-slate-700"><RichText text={p} locale={locale} /></p>
                 ))}
                 {s.bullets && (
                   <ul className="mt-4 space-y-2.5">
                     {s.bullets.map((b) => (
                       <li key={b} className="flex gap-3 text-[1.0625rem] leading-relaxed text-slate-700">
                         <span aria-hidden className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500" />
-                        <span><RichText text={b} /></span>
+                        <span><RichText text={b} locale={locale} /></span>
                       </li>
                     ))}
                   </ul>
@@ -159,7 +165,7 @@ export default async function GuidePage({ params }: Props) {
               {others.map((o) => (
                 <li key={o.slug}>
                   <Link
-                    href={`/guides/${o.slug}`}
+                    href={localizedHref(`/guides/${o.slug}`, locale)}
                     className="group flex h-full flex-col rounded-2xl border border-slate-200/70 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md"
                   >
                     <span className="font-display flex-1 font-semibold leading-snug text-slate-900">{o.title}</span>

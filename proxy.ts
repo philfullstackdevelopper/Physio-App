@@ -2,6 +2,7 @@ import { clerkMiddleware } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 import { isAppPath, nativePlatformFromUserAgent } from "@/lib/app/nativeApp";
 import { LOCALE_COOKIE, LOCALE_GUESSED_COOKIE, localeFromAcceptLanguage } from "@/i18n/locales";
+import { FORCED_LOCALE_HEADER, stripEnPrefix } from "@/lib/i18n/localizedPaths";
 
 // Next.js 16 renamed Middleware → Proxy (same job: runs before each request).
 // clerkMiddleware() makes the Clerk session available to Server Components and
@@ -65,6 +66,27 @@ export default clerkMiddleware(async (auth, req) => {
   // tell it was already on /patient/onboarding.
   const requestHeaders = new Headers(req.headers);
   requestHeaders.set("x-pathname", req.nextUrl.pathname);
+
+  // Adresses anglaises de l'accueil et des guides (/en, /en/guides/…, voir
+  // lib/i18n/localizedPaths.ts) : la page normale, affichée en anglais quel
+  // que soit le cookie, pour que les moteurs de recherche voient l'anglais.
+  // Un visiteur dont la langue n'était que devinée passe en anglais pour la
+  // suite de sa visite (il a choisi une adresse anglaise).
+  const enInner = stripEnPrefix(req.nextUrl.pathname);
+  if (enInner) {
+    requestHeaders.set(FORCED_LOCALE_HEADER, "en");
+    const url = req.nextUrl.clone();
+    url.pathname = enInner;
+    const res = NextResponse.rewrite(url, { request: { headers: requestHeaders } });
+    const current = req.cookies.get(LOCALE_COOKIE)?.value;
+    if (!current || (req.cookies.get(LOCALE_GUESSED_COOKIE) && current !== "en")) {
+      res.cookies.set(LOCALE_COOKIE, "en", { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
+      res.cookies.set(LOCALE_GUESSED_COOKIE, "1", { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
+    }
+    return withHostRules(res, host);
+  }
+  // Personne ne doit pouvoir forcer la langue depuis l'extérieur.
+  requestHeaders.delete(FORCED_LOCALE_HEADER);
 
   // Première visite (pas encore de cookie de langue) : langue devinée depuis
   // le navigateur (i18n/locales.ts). Le cookie est posé sur la réponse pour

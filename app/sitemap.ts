@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site";
 import { GUIDES } from "@/lib/content/guides";
+import { bilingualAlternates } from "@/lib/i18n/localizedPaths";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url;
@@ -10,19 +11,35 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date("2026-11-16");
   // Accueil, liste des guides et démo : titre/description revus le 2026-11-25.
   const seoPass = new Date("2026-11-25");
+  // Mise en ligne des adresses anglaises /en/….
+  const englishPages = new Date("2026-12-09");
+
+  // Accueil et guides existent en français (adresse normale) et en anglais
+  // (/en/…, lib/i18n/localizedPaths.ts, 2026-12-09) : deux entrées liées par
+  // « hreflang », pour que Google montre la bonne langue à chaque kiné.
+  const bilingual = (
+    frPath: string,
+    lastModified: Date,
+    changeFrequency: "weekly" | "monthly",
+    priority: number,
+  ): MetadataRoute.Sitemap => {
+    const { languages } = bilingualAlternates(frPath, "fr");
+    const alternates = { languages: { fr: languages.fr, en: languages.en } };
+    return [
+      { url: languages.fr, lastModified, changeFrequency, priority, alternates },
+      { url: languages.en, lastModified: lastModified > englishPages ? lastModified : englishPages, changeFrequency, priority: Math.round(priority * 0.9 * 10) / 10, alternates },
+    ];
+  };
 
   return [
-    { url: `${base}/`, lastModified: seoPass, changeFrequency: "monthly", priority: 1 },
-    { url: `${base}/guides`, lastModified: seoPass, changeFrequency: "weekly", priority: 0.8 },
+    ...bilingual("/", seoPass, "monthly", 1),
+    ...bilingual("/guides", seoPass, "weekly", 0.8),
     // Démo publique, sans compte : la page « essayer gratuitement » du site.
     { url: `${base}/demo`, lastModified: seoPass, changeFrequency: "monthly", priority: 0.7 },
     // Guides publics (lib/content/guides.ts) : date de leur dernière mise à jour.
-    ...GUIDES.map((g) => ({
-      url: `${base}/guides/${g.slug}`,
-      lastModified: new Date(g.updated),
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    })),
+    ...GUIDES.flatMap((g) => {
+      return bilingual(`/guides/${g.slug}`, new Date(g.updated), "monthly", 0.7);
+    }),
     { url: `${base}/signup`, lastModified: now, changeFrequency: "yearly", priority: 0.6 },
     { url: `${base}/cgu`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${base}/confidentialite`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },

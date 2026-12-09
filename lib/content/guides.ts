@@ -617,7 +617,7 @@ export const GUIDES: Guide[] = [
             heading: "À savoir",
             paragraphs: [
               "Plusieurs éditeurs affichent un prix « après FAMI » : le forfait d'aide à la modernisation et à l'informatisation de l'Assurance Maladie peut rembourser une partie du logiciel, selon l'éligibilité du kiné.",
-              "Cette page est publiée par EasyPhysio. Les prix des autres logiciels peuvent changer : vérifiez-les sur le site de chaque éditeur, dont les liens figurent ci-dessous. Pour voir EasyPhysio avant de créer un compte, la [démo](/demo) s'essaie sans inscription.",
+              "Cette page est publiée par EasyPhysio. Les prix des autres logiciels peuvent changer : vérifiez-les sur le site de chaque éditeur, dont les liens figurent ci-dessous. Vous utilisez Physitrack ? Voir [l'alternative gratuite à Physitrack](/guides/alternative-physitrack). Pour voir EasyPhysio avant de créer un compte, la [démo](/demo) s'essaie sans inscription.",
             ],
           },
         ],
@@ -678,7 +678,7 @@ export const GUIDES: Guide[] = [
             heading: "Good to know",
             paragraphs: [
               "Several French vendors show a price \"after FAMI\": this French health-insurance digitisation allowance can reimburse part of the software, depending on the physio's eligibility.",
-              "This page is published by EasyPhysio. Other vendors' prices may change: check them on each vendor's website, linked below. To see EasyPhysio before creating an account, the [demo](/demo) works without signing up.",
+              "This page is published by EasyPhysio. Other vendors' prices may change: check them on each vendor's website, linked below. Using Physitrack? See [the free Physitrack alternative](/guides/alternative-physitrack). To see EasyPhysio before creating an account, the [demo](/demo) works without signing up.",
             ],
           },
         ],
@@ -690,6 +690,112 @@ export const GUIDES: Guide[] = [
           { label: "Physiom: pricing (official page, checked 25/11/2026)", url: "https://physiom.tech/#tarifs" },
           { label: "Physitrack: pricing (official page, checked 25/11/2026)", url: "https://www.physitrack.com/physitrack-pricing" },
           { label: "Weasyo: professional page (official page, checked 26/11/2026)", url: "https://weasyo.com/pro/" },
+        ],
+      },
+    },
+  },
+  {
+    // Recherche « alternative à Physitrack » / « free Physitrack alternative »
+    // (SEO, 2026-12-09) : les pages « alternative à… » sont celles que Google
+    // et les assistants IA citent le plus pour un logiciel. Rester factuel et
+    // honnête sur ce que Physitrack fait mieux ; prix relevés sur sa page.
+    slug: "alternative-physitrack",
+    audience: "kine",
+    published: "2026-12-09",
+    updated: "2026-12-09",
+    text: {
+      fr: {
+        title: "Alternative gratuite à Physitrack pour les kinés",
+        description:
+          "Physitrack coûte 23,99 $ par praticien et par mois. EasyPhysio est gratuit pour le kiné, en français, hébergé HDS en France. Ce qui change, honnêtement.",
+        sections: [
+          {
+            heading: "Pourquoi chercher une alternative à Physitrack ?",
+            paragraphs: [
+              "Physitrack est l'un des logiciels de programmes d'exercices les plus connus des kinés : une très grande bibliothèque d'exercices, une application patient, la téléconsultation et des questionnaires de suivi. Son prix affiché était de 23,99 $ par praticien et par mois en formule mensuelle (moins de 20 praticiens), ou 259,09 $ par an, relevé le 25 novembre 2026.",
+              "Les kinés qui cherchent une alternative citent surtout trois raisons : payer chaque mois même avec peu de patients actifs, un outil pensé d'abord pour l'anglais, et la question de l'hébergement des données de santé en France.",
+            ],
+          },
+          {
+            heading: "EasyPhysio en bref",
+            paragraphs: ["EasyPhysio est une application de programmes d'exercices à domicile, faite en France :"],
+            bullets: [
+              "gratuit pour le kiné : sans abonnement, sans limite de patients ;",
+              "exercices filmés en vidéo, consignes en français (et en anglais), et vos propres exercices avec leur vidéo ;",
+              "séance guidée pas à pas sur le téléphone du patient, douleur notée à la fin ;",
+              "suivi de l'assiduité et de la douleur entre les séances, messagerie avec le patient ([savoir si votre patient fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices)) ;",
+              "données de santé hébergées en France chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds).",
+            ],
+          },
+          {
+            heading: "Qui paie, avec chaque outil",
+            paragraphs: [
+              "Avec Physitrack, c'est le praticien qui paie son abonnement ; l'application patient est gratuite.",
+              "Avec EasyPhysio, le kiné ne paie rien. Le patient qui souscrit au suivi paie l'accès à l'application ({low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai) et, à son kiné, le prix du programme fixé par celui-ci ({kine} € par mois par défaut), versé sur le compte du kiné sans commission. Le kiné peut donc être [rémunéré pour son suivi entre les séances](/guides/suivi-entre-seances-kine-remuneration).",
+            ],
+          },
+          {
+            heading: "Ce que Physitrack fait mieux aujourd'hui",
+            paragraphs: [
+              "Pour être juste : Physitrack existe depuis bien plus longtemps, sa bibliothèque d'exercices est beaucoup plus vaste, il est traduit dans de nombreuses langues et propose la téléconsultation vidéo. EasyPhysio a une bibliothèque plus courte, centrée sur des exercices filmés, et ne fait pas de téléconsultation. Si vous avez besoin de ces fonctions, Physitrack reste un bon choix.",
+            ],
+          },
+          {
+            heading: "Passer de Physitrack à EasyPhysio",
+            paragraphs: [
+              "Rien à migrer d'un coup : créez votre compte, composez un premier programme pour un nouveau patient, et gardez votre outil actuel pour les patients en cours le temps de comparer. La [démo](/demo) s'essaie sans inscription, avec des patients fictifs. Le [comparatif des prix des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine) détaille les autres options (Andrew, Axomove, Hexfit, KineHub, Physiom, Weasyo).",
+            ],
+          },
+        ],
+        sources: [
+          { label: "Physitrack : tarifs (page officielle, consultée le 25/11/2026)", url: "https://www.physitrack.com/fr/physitrack-pricing" },
+        ],
+      },
+      en: {
+        title: "A free Physitrack alternative for physiotherapists",
+        description:
+          "Physitrack costs $23.99 per practitioner per month. EasyPhysio is free for the physio, with unlimited patients and filmed exercises. What changes, honestly.",
+        sections: [
+          {
+            heading: "Why look for a Physitrack alternative?",
+            paragraphs: [
+              "Physitrack is one of the best-known home exercise programme tools for physiotherapists: a very large exercise library, a patient app, telehealth and outcome questionnaires. Its listed price was $23.99 per practitioner per month on the monthly plan (under 20 practitioners), or $259.09 a year, checked on 25 November 2026.",
+              "Physios looking for an alternative mostly give three reasons: paying every month even with few active patients, paying per practitioner as the clinic grows, and wanting to be paid for the time spent following patients between sessions.",
+            ],
+          },
+          {
+            heading: "EasyPhysio in short",
+            paragraphs: ["EasyPhysio is a home exercise programme app built in France:"],
+            bullets: [
+              "free for the physio: no subscription, no patient limit;",
+              "filmed exercises with instructions in English and French, plus your own exercises with their video;",
+              "step-by-step guided sessions on the patient's phone, with pain rated at the end;",
+              "adherence and pain tracking between sessions, and messaging with the patient ([how to know if your patient does their exercises](/guides/savoir-si-patient-fait-ses-exercices));",
+              "health data hosted in France with a [certified health-data host (HDS)](/guides/appli-kine-hebergement-hds), in the EU under GDPR.",
+            ],
+          },
+          {
+            heading: "Who pays, with each tool",
+            paragraphs: [
+              "With Physitrack, the practitioner pays the subscription; the patient app is free.",
+              "With EasyPhysio, the physio pays nothing. A patient who subscribes to follow-up pays for app access (€{low} to €{high} a month depending on commitment, after a {trial}-day trial) and, to their physio, the programme price the physio sets (€{kine} a month by default), paid into the physio's own account with no commission. The physio can therefore be [paid for follow-up between sessions](/guides/suivi-entre-seances-kine-remuneration).",
+            ],
+          },
+          {
+            heading: "What Physitrack does better today",
+            paragraphs: [
+              "To be fair: Physitrack has been around much longer, its exercise library is far larger, it is translated into many languages and it offers video telehealth. EasyPhysio has a shorter library focused on filmed exercises, and no telehealth. If you need those features, Physitrack remains a good choice.",
+            ],
+          },
+          {
+            heading: "Switching from Physitrack to EasyPhysio",
+            paragraphs: [
+              "Nothing to migrate in one go: create your account, build a first programme for a new patient, and keep your current tool for ongoing patients while you compare. The [demo](/demo) works without signing up, with fictional patients. The [exercise software price comparison](/guides/comparatif-logiciel-exercices-kine) covers other options.",
+            ],
+          },
+        ],
+        sources: [
+          { label: "Physitrack: pricing (official page, checked 25/11/2026)", url: "https://www.physitrack.com/physitrack-pricing" },
         ],
       },
     },

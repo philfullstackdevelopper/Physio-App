@@ -8,12 +8,15 @@ import { GUIDES } from "@/lib/content/guides";
 import { guideText } from "@/lib/content/guideText";
 import { breadcrumbLd, graph } from "@/lib/seo/structuredData";
 import { siteConfig } from "@/lib/site";
+import { bilingualAlternates, localizedHref } from "@/lib/i18n/localizedPaths";
 
 // Liste des guides publics (contenu : lib/content/guides.ts ; textes
 // d'interface : home.json, home.guides). Même habillage que l'accueil.
 export async function generateMetadata() {
   const t = await getTranslations("home.guides");
-  return { title: t("metaTitle"), description: t("metaDescription") };
+  const locale = await getLocale();
+  // Adresse française /guides, anglaise /en/guides (lib/i18n/localizedPaths.ts).
+  return { title: t("metaTitle"), description: t("metaDescription"), alternates: bilingualAlternates("/guides", locale) };
 }
 
 export default async function GuidesPage() {
@@ -28,8 +31,8 @@ export default async function GuidesPage() {
       <JsonLd
         data={graph(
           breadcrumbLd([
-            { name: siteConfig.name, url: siteConfig.url },
-            { name: t("title"), url: `${siteConfig.url}/guides` },
+            { name: siteConfig.name, url: `${siteConfig.url}${localizedHref("/", locale)}` },
+            { name: t("title"), url: `${siteConfig.url}${localizedHref("/guides", locale)}` },
           ]),
         )}
       />
@@ -52,7 +55,7 @@ export default async function GuidesPage() {
                 {group.items.map((g) => (
                   <li key={g.slug}>
                     <Link
-                      href={`/guides/${g.slug}`}
+                      href={localizedHref(`/guides/${g.slug}`, locale)}
                       className="group flex h-full flex-col rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md"
                     >
                       <span className="font-display text-lg font-semibold leading-snug text-slate-900">{g.title}</span>

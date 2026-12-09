@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { localizedHref } from "@/lib/i18n/localizedPaths";
 import { LogoLockup } from "@/components/Logo";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { SIGNUPS_OPEN, WAITLIST_HREF } from "@/lib/launchFlags";
@@ -40,11 +41,12 @@ const COLUMNS = [
 
 export default function SiteFooter() {
   const t = useTranslations("home.footer");
+  const locale = useLocale();
   return (
     <footer className="border-t border-slate-200/70 bg-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Link href="/" className="flex items-center gap-2.5">
+          <Link href={localizedHref("/", locale)} className="flex items-center gap-2.5">
             <LogoLockup height={40} />
           </Link>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-slate-500">
@@ -72,7 +74,7 @@ export default function SiteFooter() {
               {col.links.map((l) => (
                 <li key={l.label}>
                   <Link
-                    href={l.href}
+                    href={localizedHref(l.href, locale)}
                     className="text-sm text-slate-600 transition hover:text-blue-700"
                   >
                     {t(`links.${l.label}`)}

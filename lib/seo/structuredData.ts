@@ -27,9 +27,20 @@ export function organizationLd() {
     logo: `${siteConfig.url}/app-icons/icon-512.png`,
     description:
       "Application de suivi d'exercices pour les kinésithérapeutes et leurs patients : programmes d'exercices, séances guidées en vidéo et suivi entre deux rendez-vous.",
+    // Une recherche « easyphysio » montrait un cabinet de kiné allemand du
+    // même nom (2026-12-09) : on dit clairement qui est cette entreprise —
+    // éditeur de logiciel français, identifié par son SIREN (déjà publié dans
+    // les mentions légales), et pas un cabinet de kinésithérapie.
+    legalName: "Philippe Maupain Moran (EI), nom commercial EasyPhysio",
+    disambiguatingDescription:
+      "Éditeur français de l'application EasyPhysio (logiciel d'exercices pour kinésithérapeutes). Ce n'est pas un cabinet de kinésithérapie.",
+    identifier: { "@type": "PropertyValue", propertyID: "SIREN", value: "132628306" },
+    address: { "@type": "PostalAddress", addressLocality: "Cergy", postalCode: "95000", addressCountry: "FR" },
     email: "contact@easyphysio.fr",
+    contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: "contact@easyphysio.fr", availableLanguage: ["fr", "en"] },
     founder: { "@type": "Person", name: "Philippe Maupain" },
     foundingDate: "2026",
+    knowsAbout: ["kinésithérapie", "rééducation", "programme d'exercices à domicile", "home exercise programme"],
     areaServed: "FR",
     ...(SAME_AS.length ? { sameAs: SAME_AS } : {}),
   };

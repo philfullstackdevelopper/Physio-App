@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Languages } from "lucide-react";
 import { LOCALES, LOCALE_LABELS, type Locale } from "@/i18n/locales";
 import { changeLocale } from "@/lib/i18n/actions";
+import { switchLocalePath } from "@/lib/i18n/localizedPaths";
 
 // Sélecteur de langue (Philippe, 2026-11-06).
 // - variant « compact » : petite pastille « FR · EN » (accueil, inscription,
@@ -32,7 +33,12 @@ export default function LanguageSwitcher({
     if (locale === current || pending) return;
     start(async () => {
       await changeLocale(locale);
-      router.refresh();
+      // Accueil et guides : chaque langue a sa propre adresse (/en/…), on y va.
+      const target = switchLocalePath(window.location.pathname, locale);
+      // Chargement complet : une navigation « douce » gardait la page déjà
+      // rendue dans l'ancienne langue.
+      if (target && target !== window.location.pathname) window.location.assign(target + window.location.hash);
+      else router.refresh();
     });
   }
 

@@ -1,4 +1,5 @@
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
+import { FORCED_LOCALE_HEADER } from "@/lib/i18n/localizedPaths";
 import { getRequestConfig } from "next-intl/server";
 import { DEFAULT_LOCALE, LOCALE_COOKIE, isLocale, type Locale } from "./locales";
 
@@ -38,8 +39,17 @@ export default getRequestConfig(async ({ locale: explicit }) => {
   // écrire un message automatique ou une notification dans la langue du
   // PATIENT, quelle que soit celle de la personne qui déclenche l'envoi.
   // Sinon : le cookie de l'appareil.
+  // Sinon, une adresse anglaise /en/… (proxy.ts, lib/i18n/localizedPaths.ts)
+  // impose l'anglais. Sinon : le cookie de l'appareil.
+  const forced = (await headers()).get(FORCED_LOCALE_HEADER) ?? undefined;
   const fromCookie = (await cookies()).get(LOCALE_COOKIE)?.value;
-  const locale: Locale = isLocale(explicit) ? explicit : isLocale(fromCookie) ? fromCookie : DEFAULT_LOCALE;
+  const locale: Locale = isLocale(explicit)
+    ? explicit
+    : isLocale(forced)
+      ? forced
+      : isLocale(fromCookie)
+        ? fromCookie
+        : DEFAULT_LOCALE;
   const fr = await load("fr");
   const messages = locale === "fr" ? fr : deepMerge(fr, await load(locale));
   return {
