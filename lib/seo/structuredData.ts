@@ -15,6 +15,7 @@ const APP_ID = `${siteConfig.url}/#application`;
 export const SAME_AS: string[] = [
   "https://www.linkedin.com/company/easyphysio-fr/", // créée le 2026-11-16
   "https://www.instagram.com/easyphysio.fr/", // créé le 2026-11-16 (compte pro, contact@easyphysio.fr)
+  "https://www.facebook.com/profile.php?id=61597183929976", // Page « EasyPhysio », créée le 2026-12-09
 ];
 
 export function organizationLd() {
