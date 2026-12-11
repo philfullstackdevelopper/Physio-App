@@ -2239,7 +2239,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Le tiers payant chez le kiné",
             paragraphs: [
-              "Avec le tiers payant, l'Assurance Maladie paie directement le kiné : vous n'avancez pas sa part. Il s'applique d'office en cas d'accident du travail ou de maladie professionnelle, d'affection de longue durée (ALD) ou pendant l'assurance maternité. Dans les autres cas, le professionnel de santé peut vous le proposer sur la part obligatoire. Pensez à présenter votre carte Vitale.",
+              "Avec le tiers payant, l'Assurance Maladie paie directement le kiné : vous n'avancez pas sa part. Il s'applique d'office en cas d'accident du travail ou de maladie professionnelle, d'affection de longue durée (ALD) ou pendant l'assurance maternité. Dans les autres cas, le professionnel de santé peut vous le proposer sur la part obligatoire. Pensez à présenter votre carte Vitale. Détails : [kiné et tiers payant](/guides/kine-tiers-payant).",
             ],
           },
           {
@@ -2291,7 +2291,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Tiers payant at the physio",
             paragraphs: [
-              "With tiers payant, the health insurance pays the physio directly: you don't advance its share. It applies automatically for a work accident or occupational disease, a long-term condition (ALD) or under maternity insurance. Otherwise, the health professional may offer it on the mandatory share. Remember to show your carte Vitale.",
+              "With tiers payant, the health insurance pays the physio directly: you don't advance its share. It applies automatically for a work accident or occupational disease, a long-term condition (ALD) or under maternity insurance. Otherwise, the health professional may offer it on the mandatory share. Remember to show your carte Vitale. Details: [physio and tiers payant](/guides/kine-tiers-payant).",
             ],
           },
           {
@@ -2305,6 +2305,134 @@ export const GUIDES: Guide[] = [
         sources: [
           { label: "ameli.fr: reimbursement rate tables (page of 30/09/2026, checked 06/12/2026)", url: "https://www.ameli.fr/assure/remboursements/rembourse/tableau-recapitulatif-taux-remboursement" },
           { label: "service-public.gouv.fr: tiers payant (checked 30/10/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F167" },
+          { label: "service-public.gouv.fr: ticket modérateur, flat fees, deductibles (checked 01/10/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F165" },
+        ],
+      },
+    },
+  },
+  {
+    // Ajouté le 2026-12-11 : « kiné tiers payant » vu dans la Search Console
+    // sans page dédiée. Faits : service-public.gouv.fr F167 (vérifié le 30/10/2026).
+    slug: "kine-tiers-payant",
+    audience: "patient",
+    published: "2026-12-11",
+    updated: "2026-12-11",
+    text: {
+      fr: {
+        title: "Kiné et tiers payant : quand ne rien avancer ?",
+        summary: "Avec le tiers payant, l'Assurance Maladie paie directement le kiné : vous n'avancez pas sa part (60 % du tarif conventionnel). Il est automatique en ALD, accident du travail, maladie professionnelle, grossesse, CSS ou AME ; sinon le kiné peut vous le proposer.",
+        faq: [
+          { q: "Le kiné fait-il le tiers payant ?", a: "Il l'applique d'office dans certaines situations (ALD, accident du travail ou maladie professionnelle, assurance maternité, complémentaire santé solidaire, AME). Dans les autres cas, il peut vous le proposer sur la part de l'Assurance Maladie, quelle que soit votre situation." },
+          { q: "Que reste-t-il à payer avec le tiers payant ?", a: "En tiers payant partiel, la part non remboursée par l'Assurance Maladie (le ticket modérateur, souvent repris par la mutuelle). Les franchises médicales restent dues, sauf exonération (mineurs, femmes enceintes, CSS, AME…)." },
+          { q: "Faut-il sa carte Vitale ?", a: "Oui : présentez une carte Vitale à jour. Mettez-la à jour au moins une fois par an et à chaque changement de situation (ALD, grossesse…)." },
+        ],
+        description:
+          "Tiers payant chez le kiné : quand il est automatique (ALD, accident du travail, grossesse, CSS, AME), ce qui reste à payer, et la carte Vitale.",
+        sections: [
+          {
+            heading: "Le tiers payant, c'est quoi ?",
+            paragraphs: [
+              "Le tiers payant, c'est l'Assurance Maladie qui paie directement le professionnel de santé. Chez le kiné, vous n'avancez donc pas la part de la séance remboursée par l'Assurance Maladie, soit 60 % du tarif conventionnel dans le cas général (voir [le remboursement d'une séance de kiné](/guides/remboursement-seance-kine)).",
+              "Il existe deux formes : le tiers payant total, où vous n'avez rien à régler sur le moment, et le tiers payant partiel, où vous payez seulement la part que l'Assurance Maladie ne prend pas en charge.",
+            ],
+          },
+          {
+            heading: "Quand il s'applique d'office",
+            paragraphs: ["Selon service-public.gouv.fr, le tiers payant s'applique automatiquement notamment si :"],
+            bullets: [
+              "vous êtes en affection de longue durée (ALD) ;",
+              "vos séances font suite à un accident du travail ou à une maladie professionnelle ;",
+              "vous êtes enceinte et relevez de l'assurance maternité ;",
+              "vous avez la complémentaire santé solidaire (CSS) : le tiers payant porte alors aussi sur la part complémentaire ;",
+              "vous bénéficiez de l'aide médicale de l'État (AME).",
+            ],
+          },
+          {
+            heading: "Dans les autres cas : demandez à votre kiné",
+            paragraphs: [
+              "En dehors de ces situations, un professionnel de santé de ville peut vous proposer le tiers payant sur la part obligatoire, quelle que soit votre situation. Beaucoup de cabinets le pratiquent : le plus simple est de poser la question au moment de prendre rendez-vous.",
+              "Pour la part de la mutuelle, cela dépend du cabinet et de votre contrat : renseignez-vous auprès des deux.",
+            ],
+          },
+          {
+            heading: "Ce qui reste à votre charge",
+            bullets: [
+              "la part non remboursée par l'Assurance Maladie en tiers payant partiel, que votre mutuelle peut prendre en charge selon votre contrat ;",
+              "les franchises médicales (1 € par acte paramédical, plafonnées), sauf si vous en êtes exonéré : mineurs, femmes enceintes, bénéficiaires de la CSS ou de l'AME notamment ;",
+              "un éventuel dépassement d'honoraires, que l'Assurance Maladie ne rembourse pas.",
+            ],
+            paragraphs: [],
+          },
+          {
+            heading: "La carte Vitale, indispensable",
+            paragraphs: [
+              "Pour bénéficier du tiers payant, présentez votre carte Vitale. Mettez-la à jour au moins une fois par an, et à chaque changement de situation (reconnaissance d'une ALD, déclaration de grossesse…), en pharmacie ou sur une borne de l'Assurance Maladie.",
+              "Le suivi de vos exercices à la maison avec une application comme EasyPhysio n'entre pas dans le tiers payant : c'est un service hors nomenclature, facultatif (voir [faire ses exercices de kiné à la maison](/guides/exercices-kine-a-la-maison)).",
+              "Ces informations sont générales et peuvent évoluer : votre caisse d'Assurance Maladie reste la référence pour votre situation.",
+            ],
+          },
+        ],
+        sources: [
+          { label: "service-public.gouv.fr : tiers payant (vérifié le 30/10/2026, consulté le 11/12/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F167" },
+          { label: "service-public.gouv.fr : ticket modérateur, forfait, franchises (vérifié le 01/10/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F165" },
+        ],
+      },
+      en: {
+        title: "Physio and tiers payant in France: when you pay nothing",
+        summary: "With tiers payant, French health insurance pays the physio directly: you don't advance its share (60% of the contracted rate). It's automatic for long-term conditions (ALD), work accidents, occupational disease, pregnancy, CSS or AME; otherwise your physio may offer it.",
+        faq: [
+          { q: "Do physios in France offer tiers payant?", a: "They apply it automatically in some situations (ALD, work accident or occupational disease, maternity insurance, CSS, AME). Otherwise they may offer it on the health-insurance share, whatever your situation." },
+          { q: "What do I still pay with tiers payant?", a: "With partial tiers payant, the share health insurance doesn't cover (the ticket modérateur, often covered by your mutuelle). Medical deductibles still apply unless you're exempt (minors, pregnant women, CSS, AME…)." },
+          { q: "Do I need my carte Vitale?", a: "Yes: show an up-to-date carte Vitale. Update it at least once a year and whenever your situation changes (ALD, pregnancy…)." },
+        ],
+        description:
+          "Tiers payant at a French physio: when it's automatic (ALD, work accident, pregnancy, CSS, AME), what you still pay, and the carte Vitale.",
+        sections: [
+          {
+            heading: "What is tiers payant?",
+            paragraphs: [
+              "Tiers payant means the French health insurance pays the health professional directly. At the physio, you don't advance the share of the session it reimburses, 60% of the contracted rate in the general case (see [physio session reimbursement](/guides/remboursement-seance-kine)).",
+              "There are two forms: full tiers payant, where you pay nothing at the time, and partial tiers payant, where you only pay the share the health insurance doesn't cover.",
+            ],
+          },
+          {
+            heading: "When it applies automatically",
+            paragraphs: ["According to service-public.gouv.fr, tiers payant applies automatically in particular if:"],
+            bullets: [
+              "you have a long-term condition (ALD);",
+              "your sessions follow a work accident or an occupational disease;",
+              "you are pregnant and covered by maternity insurance;",
+              "you have the complémentaire santé solidaire (CSS): tiers payant then also covers the top-up share;",
+              "you receive state medical aid (AME).",
+            ],
+          },
+          {
+            heading: "Otherwise: ask your physio",
+            paragraphs: [
+              "Outside these situations, a community health professional may offer tiers payant on the mandatory share, whatever your situation. Many practices do: the easiest is to ask when booking.",
+              "For the mutuelle share, it depends on the practice and your contract: check with both.",
+            ],
+          },
+          {
+            heading: "What you still pay",
+            bullets: [
+              "with partial tiers payant, the share not reimbursed by the health insurance, which your mutuelle may cover depending on your contract;",
+              "medical deductibles (€1 per paramedical act, capped), unless you're exempt: minors, pregnant women, CSS or AME beneficiaries in particular;",
+              "any extra fee above the agreed rate, which the health insurance doesn't reimburse.",
+            ],
+            paragraphs: [],
+          },
+          {
+            heading: "The carte Vitale is essential",
+            paragraphs: [
+              "To get tiers payant, show your carte Vitale. Update it at least once a year and whenever your situation changes (ALD recognised, pregnancy declared…), at a pharmacy or a health-insurance terminal.",
+              "Following your home exercises with an app such as EasyPhysio is not covered by tiers payant: it's an optional out-of-schedule service (see [doing your physio exercises at home](/guides/exercices-kine-a-la-maison)).",
+              "This is general information and may change: your health insurance fund remains the reference for your situation.",
+            ],
+          },
+        ],
+        sources: [
+          { label: "service-public.gouv.fr: tiers payant (checked 30/10/2026, read 11/12/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F167" },
           { label: "service-public.gouv.fr: ticket modérateur, flat fees, deductibles (checked 01/10/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F165" },
         ],
       },
