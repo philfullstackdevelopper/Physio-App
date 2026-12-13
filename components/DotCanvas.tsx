@@ -80,18 +80,31 @@ export default function DotCanvas() {
     }
 
     const mouse = { x: -9999, y: -9999 };
+    // 0 = rien ne tourne. La grille n'est redessinée que tant que des points
+    // bougent : avant (vitesse, 2026-12-13), elle l'était 60 fois par seconde
+    // en permanence, même sur un téléphone où il n'y a pas de souris.
     let rafId = 0;
 
+    function wake() {
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    }
     function onMouseMove(e: MouseEvent) {
       mouse.x = e.clientX;
       mouse.y = e.clientY;
+      wake();
     }
     function onMouseLeave() {
       mouse.x = -9999;
       mouse.y = -9999;
+      wake();
+    }
+    function onResize() {
+      resize();
+      wake();
     }
 
     function tick() {
+      let moving = false;
       ctx!.clearRect(0, 0, width, height);
       for (const dot of dots) {
         const dx = dot.ox - mouse.x;
@@ -111,6 +124,7 @@ export default function DotCanvas() {
 
         dot.x += (targetX - dot.x) * EASE;
         dot.y += (targetY - dot.y) * EASE;
+        if (Math.abs(targetX - dot.x) > 0.05 || Math.abs(targetY - dot.y) > 0.05) moving = true;
 
         const radius = DOT_RADIUS + proximity * 1.6;
         const alpha = BASE_ALPHA + proximity * (PEAK_ALPHA - BASE_ALPHA);
@@ -119,18 +133,18 @@ export default function DotCanvas() {
         ctx!.arc(dot.x, dot.y, radius, 0, Math.PI * 2);
         ctx!.fill();
       }
-      rafId = requestAnimationFrame(tick);
+      rafId = moving ? requestAnimationFrame(tick) : 0;
     }
 
     resize();
-    window.addEventListener("resize", resize);
+    window.addEventListener("resize", onResize);
     window.addEventListener("mousemove", onMouseMove);
     window.addEventListener("mouseleave", onMouseLeave);
-    rafId = requestAnimationFrame(tick);
+    wake();
 
     return () => {
       cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", onResize);
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("mouseleave", onMouseLeave);
     };
