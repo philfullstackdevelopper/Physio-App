@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import ExerciseIllustration from "@/components/ExerciseIllustration";
 
@@ -125,8 +126,19 @@ function MarqueeColumn({
 }
 
 export default function LoginExerciseShowcase() {
+  const ref = useRef<HTMLDivElement>(null);
+  // Le navigateur anime les colonnes sans recalculer la page : il remarque donc
+  // trop tard qu'un dessin en attente (loading="lazy") arrive à l'écran, et la
+  // carte passait vide. Panneau visible → tous les dessins tout de suite (8
+  // exercices, répétés). Caché (téléphone) → rien n'est téléchargé.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || el.getClientRects().length === 0) return;
+    for (const img of el.querySelectorAll("img")) img.loading = "eager";
+  }, []);
   return (
     <div
+      ref={ref}
       aria-hidden="true"
       className="grid h-full min-h-0 grid-cols-3 gap-4 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_88%,transparent)]"
     >

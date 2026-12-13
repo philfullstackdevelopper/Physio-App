@@ -20,6 +20,7 @@ import ExerciseShowcase from "@/components/ExerciseShowcase";
 import Testimonials from "@/components/Testimonials";
 import { HandNote, Underlined } from "@/components/HandDrawn";
 import Reveal from "@/components/Reveal";
+import SkipOnPhone from "@/components/SkipOnPhone";
 import IntroSplash from "@/components/IntroSplash";
 import HashAnchor from "@/components/HashAnchor";
 import WaitlistForm from "@/components/WaitlistForm";
@@ -200,7 +201,9 @@ export default async function Home() {
             height={620}
             className="min-h-0 flex-1 max-sm:hidden phone-land:block phone-land:h-full phone-land:self-stretch animate-[fadeInUp_0.7s_ease-out_both] [animation-delay:250ms] lg:h-full lg:self-stretch"
           >
-            <PhoneMockup />
+            <SkipOnPhone>
+              <PhoneMockup />
+            </SkipOnPhone>
           </FitToBox>
 
         </section>
@@ -221,7 +224,9 @@ export default async function Home() {
               Entre 1024 et 1240 px (iPad paysage) elle ne sort que de la marge
               de la page, sinon elle dépassait de l'écran (audit 2026-10-10). */}
           <FitToViewport stable className="mx-auto mt-4 max-w-7xl max-sm:hidden sm:mt-12 sm:short:mt-4 lg:-mx-6 min-[1240px]:-mx-16 phone-land:mt-2 phone-land:block phone-land:max-w-[calc((100dvh-10.5rem)*1.65)]">
-            <KineJourneyDemo />
+            <SkipOnPhone>
+              <KineJourneyDemo />
+            </SkipOnPhone>
           </FitToViewport>
           {/* Téléphone : le vrai accueil kiné version téléphone, dans un
               téléphone (2026-10-26). PC et tablette : la démo ci-dessus. */}
