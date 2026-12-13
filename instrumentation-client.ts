@@ -39,6 +39,9 @@ if (key) {
       // Erreurs du navigateur (pages mesurées seulement — même filtre) : lues
       // par la routine de correction des bugs (docs/routine-bugs.md).
       capture_exceptions: true,
+      // Clics qui ne font rien (bouton muet, page bloquée) : remplace
+      // l'enregistrement d'écran, texte masqué comme pour autocapture.
+      capture_dead_clicks: true,
       advanced_disable_flags: true,
       respect_dnt: true,
       before_send: (event) => scrubEvent(event, window.location.pathname),

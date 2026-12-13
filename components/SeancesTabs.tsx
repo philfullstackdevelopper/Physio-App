@@ -4,6 +4,7 @@ import { useCallback, useMemo, useState } from "react";
 import Link from "next/link";
 import LibraryTabs from "@/components/LibraryTabs";
 import { useTranslations } from "next-intl";
+import { ignoreRedirect } from "@/lib/ignoreRedirect";
 import { Search, Dumbbell, Trash2, Pencil, EyeOff, Eye, Plus } from "lucide-react";
 import ExerciseIllustration from "@/components/ExerciseIllustration";
 import BodyPartIllustration from "@/components/BodyPartIllustration";
@@ -39,10 +40,10 @@ type ListItem = {
 // Helper matching ExerciseLibraryGrid's runAction — calls a server action
 // with a small FormData built from a single field, without needing a real
 // <form> submit.
-function runAction(action: (formData: FormData) => void, field: string, value: string) {
+function runAction(action: (formData: FormData) => void | Promise<void>, field: string, value: string) {
   const fd = new FormData();
   fd.set(field, value);
-  action(fd);
+  void ignoreRedirect(action(fd));
 }
 
 // Masquer / réafficher une séance modèle dans la liste de CE kiné seulement.

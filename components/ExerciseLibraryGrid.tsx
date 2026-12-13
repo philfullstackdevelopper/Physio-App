@@ -12,6 +12,7 @@
 import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { ignoreRedirect } from "@/lib/ignoreRedirect";
 import { MoreVertical, EyeOff, Eye, Info, Search, Globe } from "lucide-react";
 import ExerciseInfoModal from "@/components/ExerciseInfoModal";
 import ExerciseIllustration from "@/components/ExerciseIllustration";
@@ -167,7 +168,7 @@ export default function ExerciseLibraryGrid({
   const runAction = (action: (formData: FormData) => void | Promise<void>, exerciseId: string) => {
     const fd = new FormData();
     fd.set("exercise_id", exerciseId);
-    action(fd);
+    void ignoreRedirect(action(fd));
   };
 
   const hiddenCount = useMemo(() => exercises.filter((ex) => ex.hidden).length, [exercises]);
