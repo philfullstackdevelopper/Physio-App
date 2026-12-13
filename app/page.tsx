@@ -41,6 +41,7 @@ function PrimaryCta({
   return (
     <Link
       href={href}
+      prefetch={!href.startsWith("#")}
       className="inline-flex items-center justify-center gap-1.5 rounded-full bg-blue-600 px-6 py-3 font-medium text-white shadow-sm transition hover:bg-blue-700 active:scale-95"
     >
       {children}
@@ -135,6 +136,7 @@ export default async function Home() {
             <div className="mt-3 flex items-center gap-4 sm:hidden">
               <Link
                 href="/demo"
+                prefetch
                 className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm active:scale-95"
               >
                 {t("tryDemo")}
@@ -144,6 +146,7 @@ export default async function Home() {
                   2026-11-06 : audit, on allège — plus de « Être prévenu »). */}
               <Link
                 href={SIGNUPS_OPEN ? "/signup/kine" : "#liste-attente"}
+                prefetch={SIGNUPS_OPEN}
                 className="inline-flex items-center gap-1 text-sm font-medium text-blue-700 underline-offset-4 hover:underline"
               >
                 {SIGNUPS_OPEN ? t("createAccount") : t("notifyMe")}
@@ -162,12 +165,14 @@ export default async function Home() {
               {/* Démo dans le navigateur, sans compte (2026-10-16). */}
               <Link
                 href="/demo"
+                prefetch
                 className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-3 font-medium text-slate-800 transition hover:border-blue-600 hover:text-blue-700"
               >
                 {t("tryDemo")}
               </Link>
               <Link
                 href="/login"
+                prefetch
                 className="inline-flex items-center justify-center font-medium text-slate-600 underline-offset-4 transition hover:text-blue-700 hover:underline"
               >
                 {t("haveProgramme")}
@@ -356,6 +361,7 @@ export default async function Home() {
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:short:mt-5 phone-land:mt-4">
               <Link
                 href="/signup/kine"
+                prefetch
                 className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white px-6 py-3 font-medium text-slate-900 shadow-sm transition hover:bg-slate-100 active:scale-95"
               >
                 {t("createKineAccount")}
@@ -363,6 +369,7 @@ export default async function Home() {
               </Link>
               <Link
                 href="/login"
+                prefetch
                 className="inline-flex items-center justify-center font-medium text-slate-300 underline-offset-4 transition hover:text-white hover:underline"
               >
                 {t("signIn")}

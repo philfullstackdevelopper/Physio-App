@@ -36,7 +36,13 @@ import { localizingFetch } from "@/lib/i18n/dbContent";
 // expired » (Philippe, 2026-10-01, crash dans resolveAppUserId). S'il reste
 // moins de MIN_TOKEN_LIFETIME_S, on en demande un neuf à Clerk — un appel
 // réseau seulement dans ce cas rare, donc sans risque pour le rate limit.
-const MIN_TOKEN_LIFETIME_S = 30;
+//
+// Ce cas n'était pas rare (vitesse, 2026-12-13) : le navigateur ne renouvelle
+// son jeton que vers la fin de ses 60 s, donc avec un seuil de 30 s presque une
+// page sur deux attendait un appel à Clerk avant sa première lecture. En ligne,
+// une page lit la base en bien moins d'une seconde : 10 s suffisent. En
+// développement (pages compilées à la demande), on garde 30 s.
+const MIN_TOKEN_LIFETIME_S = process.env.NODE_ENV === "production" ? 10 : 30;
 
 function secondsLeft(jwt: string): number {
   try {

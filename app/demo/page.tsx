@@ -23,13 +23,14 @@ export default async function DemoPage() {
   const t = await getTranslations("demo.entry");
   return (
     <main className="relative min-h-dvh bg-slate-950">
-      <Link href="/" aria-label={t("homeAria")} className="absolute left-4 top-4 z-10 flex items-center gap-2.5 lg:left-8 lg:top-8">
+      <Link href="/" prefetch aria-label={t("homeAria")} className="absolute left-4 top-4 z-10 flex items-center gap-2.5 lg:left-8 lg:top-8">
         <LogoLockup height={40} tone="light" />
       </Link>
 
       <div className="flex min-h-dvh flex-col lg:flex-row phone-land:flex-row">
         <Link
           href="/demo/kine"
+          prefetch
           className="group relative flex flex-1 flex-col items-center justify-center gap-5 overflow-hidden bg-gradient-to-br from-blue-950 via-blue-900 to-slate-900 px-8 py-24 text-center transition-[flex-grow] duration-500 ease-out hover:flex-[1.08] max-lg:gap-3 max-lg:pb-4 max-lg:pt-16 phone-land:gap-2 phone-land:py-4"
         >
           <div
@@ -54,6 +55,7 @@ export default async function DemoPage() {
 
         <Link
           href="/demo/patient"
+          prefetch
           className="group relative flex flex-1 flex-col items-center justify-center gap-5 overflow-hidden bg-gradient-to-bl from-emerald-950 via-emerald-900 to-slate-900 px-8 py-24 text-center transition-[flex-grow] duration-500 ease-out hover:flex-[1.08] max-lg:gap-3 max-lg:pb-16 max-lg:pt-4 phone-land:gap-2 phone-land:py-4"
         >
           <div

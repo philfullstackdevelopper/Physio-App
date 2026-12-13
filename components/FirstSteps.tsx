@@ -40,7 +40,7 @@ export default function FirstSteps({
   return (
     <section
       aria-labelledby="first-steps"
-      className="animate-[fadeInUp_0.6s_ease-out_both] mt-4 rounded-xl border border-line bg-surface p-4 max-sm:rounded-2xl max-sm:border-0 max-sm:shadow-soft"
+      className="animate-[pageIn_0.22s_ease-out_both] mt-4 rounded-xl border border-line bg-surface p-4 max-sm:rounded-2xl max-sm:border-0 max-sm:shadow-soft"
     >
       <div className="flex items-center justify-between gap-2">
         <h2 id="first-steps" className="text-sm font-semibold text-ink">

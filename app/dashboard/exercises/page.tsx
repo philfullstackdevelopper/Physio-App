@@ -25,21 +25,22 @@ export default async function ExercisesPage({
   // layout ne se ré-exécute pas à chaque navigation (doc Next.js 16).
   const { user } = await requireApprovedInstructor(supabase);
 
-  const { data: bodyParts } = await supabase
-    .from("body_parts")
-    .select("id, slug, label, position")
-    .order("position");
-
-  const { data: allExercises } = await supabase
-    .from("exercises")
-    .select(
-      "id, name, instructions, media_url, media_start_seconds, created_by, search_keywords, equipment, publication_status, patient_id, review_note, author_label, exercise_body_parts(body_part_id)",
-    )
-    .order("name");
-
-  // Cabinet (migration 0085) : exercices partagés et noms des collègues. Tant
-  // que la migration n'est pas appliquée, pas de cabinet → rien de plus n'est lu.
-  const cabinet = await cabinetView(user.id).catch(() => null);
+  // Lectures indépendantes en parallèle (vitesse, 2026-12-13).
+  const [{ data: bodyParts }, { data: allExercises }, cabinet, { data: hiddenRows }, { data: patientRows }] = await Promise.all([
+    supabase.from("body_parts").select("id, slug, label, position").order("position"),
+    supabase
+      .from("exercises")
+      .select(
+        "id, name, instructions, media_url, media_start_seconds, created_by, search_keywords, equipment, publication_status, patient_id, review_note, author_label, exercise_body_parts(body_part_id)",
+      )
+      .order("name"),
+    // Cabinet (migration 0085) : exercices partagés et noms des collègues. Tant
+    // que la migration n'est pas appliquée, pas de cabinet → rien de plus n'est lu.
+    cabinetView(user.id).catch(() => null),
+    supabase.from("instructor_hidden_exercises").select("exercise_id").eq("instructor_id", user.id),
+    // Créer un exercice (migration 0081) : ses patients (exercice sur mesure).
+    supabase.from("patients").select("id, full_name").eq("instructor_id", user.id).order("full_name"),
+  ]);
   const inCabinet = cabinet?.me.status === "active";
   const colleagueName = new Map((cabinet?.members ?? []).map((m) => [m.id, m.name ?? ""]));
   const sharedIds = new Set<string>();
@@ -48,15 +49,9 @@ export default async function ExercisesPage({
     for (const r of shared ?? []) sharedIds.add(r.id as string);
   }
 
-  const { data: hiddenRows } = await supabase
-    .from("instructor_hidden_exercises")
-    .select("exercise_id")
-    .eq("instructor_id", user.id);
   const hiddenIds = new Set((hiddenRows ?? []).map((r) => r.exercise_id as string));
 
-  // Créer un exercice (migration 0081) : ses patients (exercice sur mesure),
-  // ses exercices déjà publiés et sa récompense éventuelle.
-  const { data: patientRows } = await supabase.from("patients").select("id, full_name").eq("instructor_id", user.id).order("full_name");
+  // Ses exercices déjà publiés et sa récompense éventuelle (migration 0081).
   const publishedCount = (allExercises ?? []).filter((ex) => ex.created_by === user.id && ex.publication_status === "published").length;
   const pendingCount = (allExercises ?? []).filter((ex) => ex.created_by === user.id && ex.publication_status === "pending").length;
   // Contributeurs de la bibliothèque (exercices de kinés publiés), du plus prolifique au moins.
@@ -94,10 +89,10 @@ export default async function ExercisesPage({
     <main className="flex h-dvh min-h-0 flex-col max-sm:h-[calc(100dvh-var(--phone-chrome))]">
       <div className="mx-auto flex min-h-0 w-full flex-1 flex-col px-4 pb-4 pt-2 sm:px-8 sm:py-6 short:sm:py-4">
         {/* Onglets « Mes exercices | Mes séances » à la place du titre (Philippe, 2026-11-17). */}
-        <div className="animate-[fadeInUp_0.6s_ease-out_both]">
+        <div className="animate-[pageIn_0.22s_ease-out_both]">
           <LibraryTabs active="exercises" />
         </div>
-        <div className="animate-[fadeInUp_0.6s_ease-out_both] mt-3 flex flex-wrap items-center justify-between gap-4 max-sm:mt-2">
+        <div className="animate-[pageIn_0.22s_ease-out_both] mt-3 flex flex-wrap items-center justify-between gap-4 max-sm:mt-2">
           <div className="flex min-w-0 flex-col gap-1">
             <ContributionSummary contributors={contributors} published={publishedCount} pending={pendingCount} />
           </div>
@@ -107,7 +102,7 @@ export default async function ExercisesPage({
           <p className="mt-4 rounded-lg bg-danger-soft p-3 text-sm text-danger">{error}</p>
         )}
 
-        <div className="flex min-h-0 flex-1 flex-col animate-[fadeInUp_0.6s_ease-out_both] [animation-delay:120ms]">
+        <div className="flex min-h-0 flex-1 flex-col animate-[pageIn_0.22s_ease-out_both]">
           <ExerciseLibraryGrid
             bodyParts={bodyParts ?? []}
             exercises={libraryExercises}

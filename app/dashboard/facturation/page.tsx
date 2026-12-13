@@ -1,3 +1,4 @@
+import { after } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
 import { isMissingStripeObject, refreshConnectStatus } from "@/lib/billing/connectStatus";
@@ -73,21 +74,30 @@ export default async function FacturationPage({
   // Le statut stocké peut être en retard sur Stripe (webhook manqué), ou
   // viser un compte de test qui n'existe pas en mode réel : on le relit.
   const accountId = (connect?.stripe_connect_account_id as string | null) ?? null;
-  if (accountId) {
+  const resync = async (accountId: string): Promise<ConnectStatus> => {
+    const stored = connectStatus;
     try {
-      connectStatus = await refreshConnectStatus(user.id, accountId);
+      return await refreshConnectStatus(user.id, accountId);
     } catch (err) {
       if (isMissingStripeObject(err)) {
-        connectStatus = "not_started";
         try {
           await upsertConnectAccount({ instructorId: user.id, stripeConnectAccountId: accountId, status: "not_started" });
         } catch (dbErr) {
           console.error("[facturation] statut Stripe non remis à zéro :", dbErr);
         }
-      } else {
-        console.error("[facturation] resynchronisation du compte Stripe impossible :", err);
+        return "not_started";
       }
+      console.error("[facturation] resynchronisation du compte Stripe impossible :", err);
+      return stored;
     }
+  };
+  // Paiements déjà actifs (le cas courant) : on affiche tout de suite et on
+  // vérifie auprès de Stripe APRÈS l'envoi de la page (vitesse, 2026-12-13) ;
+  // un changement, rare, se voit à l'ouverture suivante. Tant que l'activation
+  // n'est pas finie, le kiné attend une réponse exacte : on vérifie avant.
+  if (accountId) {
+    if (connectStatus === "active") after(() => resync(accountId).then(() => undefined));
+    else connectStatus = await resync(accountId);
   }
 
   return (

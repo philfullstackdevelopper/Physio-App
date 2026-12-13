@@ -29,9 +29,26 @@ const HOLD_MS = 2600;
 /** Durée du fondu vers la page (même valeur que la transition CSS ci-dessous). */
 const FADE_MS = 800;
 
+/**
+ * La visite a-t-elle commencé sur l'accueil ? L'ouverture n'est jouée que là.
+ * Arrivé par un guide, la connexion ou la démo, on clique « EasyPhysio » ou
+ * « FAQ » pour aller à la page, pas pour attendre 3,4 s (2026-12-13).
+ */
+function startedOnHome(): boolean {
+  const nav = performance.getEntriesByType("navigation")[0];
+  if (!nav) return true;
+  try {
+    return ["/", "/en"].includes(new URL(nav.name).pathname);
+  } catch {
+    return true;
+  }
+}
+
 export default function IntroSplash() {
   const t = useTranslations("home.intro");
-  const [gone, setGone] = useState(false);
+  // Au premier affichage d'une page chargée directement, `played` est faux et
+  // startedOnHome() est vrai : même rendu que sur le serveur.
+  const [gone, setGone] = useState(() => typeof window !== "undefined" && (played || !startedOnHome()));
   const [leaving, setLeaving] = useState(false);
   // Vrai dès que CE montage a lancé l'ouverture : en développement React
   // rejoue l'effet une 2e fois, qui lirait sinon « déjà jouée » et couperait
@@ -39,7 +56,7 @@ export default function IntroSplash() {
   const started = useRef(false);
 
   useEffect(() => {
-    if (played && !started.current) {
+    if (!startedOnHome() || (played && !started.current)) {
       setGone(true);
       return;
     }

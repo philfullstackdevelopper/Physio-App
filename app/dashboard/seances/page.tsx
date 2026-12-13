@@ -57,14 +57,41 @@ export default async function SeancesPage({
   // layout ne se ré-exécute pas à chaque navigation (doc Next.js 16).
   const { user } = await requireApprovedInstructor(supabase);
 
-  const { data: conditions } = await supabase.from("conditions").select("id, name").order("name");
-
+  // Toutes les lectures indépendantes partent ENSEMBLE (vitesse, 2026-12-13) :
+  // à la suite, la page attendait 9 allers-retours avec la base.
   // Bibliothèque pour la fenêtre « Nouvelle séance » (même source que
   // l'éditeur de séance), sans les exercices que ce kiné a masqués.
-  const [{ data: bodyParts }, { data: exerciseRows }, { data: hiddenExerciseRows }] = await Promise.all([
+  const [
+    { data: conditions },
+    { data: bodyParts },
+    { data: exerciseRows },
+    { data: hiddenExerciseRows },
+    recentIds,
+    { data: mine },
+    { data: templatesData },
+    { data: hiddenRows },
+  ] = await Promise.all([
+    supabase.from("conditions").select("id, name").order("name"),
     supabase.from("body_parts").select("id, slug, label, position").order("position"),
     supabase.from("exercises").select("id, name, created_by, equipment, search_keywords, patient_id, instructions, exercise_body_parts(body_part_id)").order("name"),
     supabase.from("instructor_hidden_exercises").select("exercise_id").eq("instructor_id", user.id),
+    loadRecentExercises(supabase, user.id),
+    // Séances created by this instructor.
+    supabase
+      .from("workouts")
+      .select("id, name, stage, condition_id, workout_exercises(position, exercise:exercises(id, name))")
+      .eq("created_by", user.id)
+      .is("patient_id", null)
+      .order("created_at", { ascending: false }),
+    // Platform séances the instructor can duplicate as a starting point.
+    supabase
+      .from("workouts")
+      .select("id, name, stage, condition_id, workout_exercises(position, exercise:exercises(id, name))")
+      .is("created_by", null)
+      .order("name"),
+    // Templates this instructor has personally hidden from their own list —
+    // a filter on the shared library, never a deletion (migration 0046).
+    supabase.from("instructor_hidden_workouts").select("workout_id").eq("instructor_id", user.id),
   ]);
   const hiddenExerciseIds = new Set((hiddenExerciseRows ?? []).map((r) => r.exercise_id as string));
   const pickerExercises = (exerciseRows ?? [])
@@ -77,7 +104,6 @@ export default async function SeancesPage({
       bodyPartIds: ((ex.exercise_body_parts as { body_part_id: string }[] | null) ?? []).map((t) => t.body_part_id),
       doseKind: doseKindOf(ex.instructions as string | null),
     }));
-  const recentIds = await loadRecentExercises(supabase, user.id);
   const conditionName = (cid: string | null) => conditions?.find((c) => c.id === cid)?.name;
 
   // Zones du corps d'une séance (Philippe, 2026-10-10 : filtrer « Mes séances »
@@ -105,13 +131,6 @@ export default async function SeancesPage({
     return [...counts].filter(([, n]) => n * 2 >= total || n === max).map(([id]) => id);
   }
 
-  // Séances created by this instructor.
-  const { data: mine } = await supabase
-    .from("workouts")
-    .select("id, name, stage, condition_id, workout_exercises(position, exercise:exercises(id, name))")
-    .eq("created_by", user.id)
-    .is("patient_id", null)
-    .order("created_at", { ascending: false });
   const seances = (mine ?? []) as unknown as OwnSeance[];
   const seanceIds = seances.map((s) => s.id);
 
@@ -144,20 +163,7 @@ export default async function SeancesPage({
     return parts.length ? parts.join(", ") : undefined;
   }
 
-  // Platform séances the instructor can duplicate as a starting point.
-  const { data: templatesData } = await supabase
-    .from("workouts")
-    .select("id, name, stage, condition_id, workout_exercises(position, exercise:exercises(id, name))")
-    .is("created_by", null)
-    .order("name");
   const rawTemplates = ((templatesData ?? []) as unknown as OwnSeance[]).filter((t) => isPickableSeance(t));
-
-  // Templates this instructor has personally hidden from their own list —
-  // a filter on the shared library, never a deletion (migration 0046).
-  const { data: hiddenRows } = await supabase
-    .from("instructor_hidden_workouts")
-    .select("workout_id")
-    .eq("instructor_id", user.id);
   const hiddenIds = new Set((hiddenRows ?? []).map((r) => r.workout_id as string));
 
   // Group by condition (what a kiné actually scans for), then by phase order
@@ -179,7 +185,7 @@ export default async function SeancesPage({
     // Une page = un écran : seule la liste des séances défile (2026-10-10).
     <main className="flex h-dvh min-h-0 flex-col max-sm:h-[calc(100dvh-var(--phone-chrome))]">
       <div className="mx-auto flex min-h-0 w-full flex-1 flex-col px-4 pb-4 pt-2 sm:px-8 sm:py-6 short:sm:py-4">
-        <div className="flex min-h-0 flex-1 flex-col animate-[fadeInUp_0.6s_ease-out_both] [animation-delay:120ms]">
+        <div className="flex min-h-0 flex-1 flex-col animate-[pageIn_0.22s_ease-out_both]">
           <SeancesTabs
             openNewSeance={nouvelle === "1"}
             exercises={pickerExercises}

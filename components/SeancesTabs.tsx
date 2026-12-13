@@ -472,7 +472,7 @@ export default function SeancesTabs({
       {/* Onglets « Mes exercices | Mes séances » à la place du titre (Philippe, 2026-11-17). */}
       {/* « Nouvelle séance » sur la ligne des onglets ; plus de lien « Gérer
           mes exercices » (l'onglet le remplace) — une ligne d'écran gagnée. */}
-      <div className="animate-[fadeInUp_0.6s_ease-out_both]">
+      <div className="animate-[pageIn_0.22s_ease-out_both]">
         <LibraryTabs
           active="seances"
           action={
@@ -493,7 +493,7 @@ export default function SeancesTabs({
       </div>
 
       {error && (
-        <p className="animate-[fadeInUp_0.6s_ease-out_both] mt-4 rounded-lg bg-danger-soft p-3 text-sm text-danger">
+        <p className="animate-[pageIn_0.22s_ease-out_both] mt-4 rounded-lg bg-danger-soft p-3 text-sm text-danger">
           {error}
         </p>
       )}

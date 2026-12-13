@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { localizedHref } from "@/lib/i18n/localizedPaths";
 import { LogOut } from "lucide-react";
@@ -29,6 +30,7 @@ export default function SiteHeaderClient({ signedIn }: { signedIn: boolean }) {
   const t = useTranslations("home.header");
   // En anglais, l'accueil et les guides ont leur adresse /en (lib/i18n/localizedPaths.ts).
   const locale = useLocale();
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   // The main header itself: visible only while actively scrolling down.
   // Scrolling up hides it immediately, and so does pausing — it's an
@@ -121,7 +123,7 @@ export default function SiteHeaderClient({ signedIn }: { signedIn: boolean }) {
             contenu », pour que le passage pleine largeur → pastille reste un
             glissement fluide et non un saut brutal. */}
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
-          <Link href={localizedHref("/", locale)} className="flex shrink-0 items-center gap-2.5">
+          <Link href={localizedHref("/", locale)} prefetch={localizedHref("/", locale) !== pathname} className="flex shrink-0 items-center gap-2.5">
             {/* Logo et mot « EasyPhysio » sur une ligne, à l'échelle du menu
                 (Philippe, 2026-10-07 : le nom était trop grand par rapport
                 au reste, comme sur aurascan.app). */}
@@ -130,9 +132,18 @@ export default function SiteHeaderClient({ signedIn }: { signedIn: boolean }) {
 
           <nav className="hidden items-center gap-7 text-[15px] font-medium text-slate-600 lg:flex">
             {NAV_LINKS.map((l) => (
-              <a key={l.href} href={localizedHref(l.href, locale)} className="whitespace-nowrap transition hover:text-blue-700">
+              // <Link prefetch> et pas <a> : avec <a>, chaque clic rechargeait tout
+              // le site (et rejouait l'ouverture de l'accueil). La page est prête
+              // avant le clic (vitesse, 2026-12-13). Les liens vers une section de
+              // la page où l'on est déjà n'ont rien à préparer.
+              <Link
+                key={l.href}
+                href={localizedHref(l.href, locale)}
+                prefetch={localizedHref(l.href, locale).split("#")[0] !== pathname}
+                className="whitespace-nowrap transition hover:text-blue-700"
+              >
                 {t(`nav.${l.key}`)}
-              </a>
+              </Link>
             ))}
           </nav>
 
@@ -153,6 +164,9 @@ export default function SiteHeaderClient({ signedIn }: { signedIn: boolean }) {
             {!scrolled && <LanguageSwitcher className="max-sm:hidden" />}
             <Link
               href={isSignedIn ? "/dashboard" : "/login"}
+              // Connexion : préparée d'avance. L'espace privé (données de santé) :
+              // jamais chargé depuis une page publique, seulement au clic.
+              prefetch={isSignedIn ? null : true}
               className={`shrink-0 items-center justify-center whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition active:scale-[0.97] ${
                 isSignedIn
                   ? "inline-flex bg-blue-600 text-white shadow-sm hover:bg-blue-700"
@@ -165,6 +179,7 @@ export default function SiteHeaderClient({ signedIn }: { signedIn: boolean }) {
             {!isSignedIn && (
               <Link
                 href={SIGNUPS_OPEN ? "/signup/kine" : WAITLIST_HREF}
+                prefetch={SIGNUPS_OPEN}
                 className="hidden shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition active:scale-[0.97] hover:bg-blue-700 sm:inline-flex"
               >
                 {SIGNUPS_OPEN ? t("createAccount") : t("waitlist")}

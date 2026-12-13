@@ -28,7 +28,15 @@ export default async function MessagesPage({
   const user = await requireUser(supabase);
   if (!(await requirePatientAccess())) return null;
 
-  const { data: patient } = await supabase.from("patients").select("instructors ( full_name, status )").eq("id", user.id).maybeSingle();
+  const [{ data: patient }, { data: messages }] = await Promise.all([
+    supabase.from("patients").select("instructors ( full_name, status )").eq("id", user.id).maybeSingle(),
+    supabase
+      .from("patient_messages")
+      .select("id, body, created_at, read_at, read_by_instructor_at, sender")
+      .eq("patient_id", user.id)
+      .order("created_at", { ascending: false })
+      .limit(50),
+  ]);
   // Jointure plusieurs-vers-un (patients → instructors) : PostgREST renvoie un
   // OBJET, pas un tableau — lu comme un tableau, le nom du kiné tombait
   // toujours sur « votre kiné » (Philippe, 2026-10-07 ; même lecture que
@@ -40,12 +48,6 @@ export default async function MessagesPage({
   const tc = await getTranslations("patient.common");
   const instructorName = instructorFullName ?? tc("yourKine");
 
-  const { data: messages } = await supabase
-    .from("patient_messages")
-    .select("id, body, created_at, read_at, read_by_instructor_at, sender")
-    .eq("patient_id", user.id)
-    .order("created_at", { ascending: false })
-    .limit(50);
   const rows = [...(messages ?? [])].reverse();
   // Pour mes messages (patient), « lu » = ouvert par le kiné.
   const thread: ThreadMessage[] = rows.map((m) => ({

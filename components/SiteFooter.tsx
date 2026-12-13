@@ -75,6 +75,9 @@ export default function SiteFooter() {
                 <li key={l.label}>
                   <Link
                     href={localizedHref(l.href, locale)}
+                    // Pages préparées dès que le pied de page est visible
+                    // (les textes légaux, rarement ouverts : au clic).
+                    prefetch={col.title === "legal" ? null : true}
                     className="text-sm text-slate-600 transition hover:text-blue-700"
                   >
                     {t(`links.${l.label}`)}

@@ -1,6 +1,5 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
 import ExerciseIllustration from "@/components/ExerciseIllustration";
 
@@ -87,20 +86,6 @@ function MarqueeColumn({
   direction: "down" | "up";
   duration: number;
 }) {
-  const reduceMotion = useReducedMotion();
-
-  if (reduceMotion) {
-    // The scrolling is the one thing being asked not to see — a plain static
-    // column of the same real cards instead of a moving filmstrip.
-    return (
-      <div className="flex flex-col gap-4 self-start">
-        {items.map((name, i) => (
-          <FilmCard key={`${name}-${i}`} name={name} />
-        ))}
-      </div>
-    );
-  }
-
   // Every column must reach the same total card count, whatever its number
   // of *unique* items — the 3/3/2 split (only 8 real French exercises exist
   // to share out, see COLUMNS above) otherwise gives the 2-item column a
@@ -113,25 +98,29 @@ function MarqueeColumn({
   // fixed for earlier, since it's still only ever this column's cards.
   const loopUnit = Array.from({ length: Math.ceil(MIN_LOOP_LENGTH / items.length) }, () => items).flat();
   const track = [...loopUnit, ...loopUnit];
-  const from = direction === "up" ? "0%" : "-50%";
-  const to = direction === "up" ? "-50%" : "0%";
 
   return (
-    <motion.div
+    <div
       // self-start: a CSS grid item stretches to match its tallest sibling by
       // default, which is exactly what produced the visible gap in the first
       // place — the 2-item column's own content ended well before the
       // stretched box did, leaving blank space at the bottom regardless of
       // how many cards it had. Sizing to its own content removes that
       // mismatch outright, on top of the loopUnit balancing above.
-      className="flex flex-col gap-4 self-start"
-      animate={{ y: [from, to] }}
-      transition={{ duration, ease: "linear", repeat: Infinity }}
+      // Défilement en CSS (app/globals.css, film-defile) : le navigateur
+      // l'anime seul. Avec la bibliothèque motion, la page recalculait la
+      // position à chaque image et la saisie du mot de passe en pâtissait
+      // (vitesse, 2026-12-13).
+      className="film-defile flex flex-col gap-4 self-start"
+      style={{ animationDuration: `${duration}s`, animationDirection: direction === "up" ? "normal" : "reverse" }}
     >
       {track.map((name, i) => (
-        <FilmCard key={`${name}-${i}`} name={name} />
+        // « Réduire les animations » : colonne fixe, chaque exercice une fois.
+        <div key={`${name}-${i}`} className={`w-full shrink-0 ${i >= items.length ? "motion-reduce:hidden" : ""}`}>
+          <FilmCard name={name} />
+        </div>
       ))}
-    </motion.div>
+    </div>
   );
 }
 

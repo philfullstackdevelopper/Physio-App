@@ -102,9 +102,9 @@ export default async function GuidePage({ params }: Props) {
       />
       <main className="mx-auto max-w-5xl px-6 pt-32 sm:pt-40">
         <article className="mx-auto max-w-2xl">
-          <header className="animate-[fadeInUp_0.6s_ease-out_both]">
+          <header className="animate-[pageIn_0.22s_ease-out_both]">
             <nav aria-label={t("breadcrumb")} className="flex items-center gap-1 text-sm text-slate-500">
-              <Link href={guidesHref} className="font-medium text-blue-600 hover:underline">{t("title")}</Link>
+              <Link href={guidesHref} prefetch className="font-medium text-blue-600 hover:underline">{t("title")}</Link>
               <ChevronRight className="h-3.5 w-3.5" strokeWidth={2} />
               <span>{guide.audience === "kine" ? t("forKine") : t("forPatient")}</span>
             </nav>
@@ -193,6 +193,7 @@ export default async function GuidePage({ params }: Props) {
                 <li key={o.slug}>
                   <Link
                     href={localizedHref(`/guides/${o.slug}`, locale)}
+                    prefetch
                     className="group flex h-full flex-col rounded-2xl border border-slate-200/70 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md"
                   >
                     <span className="font-display flex-1 font-semibold leading-snug text-slate-900">{o.title}</span>

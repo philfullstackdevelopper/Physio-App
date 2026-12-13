@@ -3,7 +3,7 @@
 // décoratif : aucun texte, donc rien à traduire.
 export default function DashboardLoading() {
   return (
-    <main className="min-w-0 flex-1 p-6 sm:p-8" aria-busy="true">
+    <main className="skeleton-late min-w-0 flex-1 p-6 sm:p-8" aria-busy="true">
       <div className="mx-auto w-full motion-safe:animate-pulse">
         <div className="h-8 w-56 rounded-lg bg-line" />
         <div className="mt-3 h-4 w-80 max-w-full rounded bg-line" />

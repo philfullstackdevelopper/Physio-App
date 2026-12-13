@@ -48,6 +48,7 @@ export async function GuideCta({ audience }: { audience: "kine" | "patient" }) {
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
             href={patient ? "/login" : "/signup/kine"}
+            prefetch
             className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white px-6 py-3 font-medium text-slate-900 shadow-sm transition hover:bg-slate-100 active:scale-95"
           >
             {patient ? t("signIn") : t("createKineAccount")}

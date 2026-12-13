@@ -37,7 +37,7 @@ export default async function GuidesPage() {
         )}
       />
       <main className="mx-auto max-w-5xl px-6 pt-32 sm:pt-40">
-        <header className="max-w-2xl animate-[fadeInUp_0.6s_ease-out_both]">
+        <header className="max-w-2xl animate-[pageIn_0.22s_ease-out_both]">
           <p className="text-sm font-semibold text-blue-600">{t("title")}</p>
           <h1 className="font-display mt-2 text-3xl font-semibold leading-[1.1] tracking-tight text-slate-900 sm:text-[2.6rem]">
             {t("heading")}
@@ -56,6 +56,7 @@ export default async function GuidesPage() {
                   <li key={g.slug}>
                     <Link
                       href={localizedHref(`/guides/${g.slug}`, locale)}
+                      prefetch
                       className="group flex h-full flex-col rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md"
                     >
                       <span className="font-display text-lg font-semibold leading-snug text-slate-900">{g.title}</span>

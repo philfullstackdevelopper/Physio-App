@@ -93,6 +93,11 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
+      // Défilement doux (app/globals.css) seulement À L'INTÉRIEUR d'une page :
+      // sans cet attribut, Next 16 le garde aussi en changeant de page, et la
+      // nouvelle page remontait en glissant depuis l'endroit où l'on était
+      // (vitesse, 2026-12-13).
+      data-scroll-behavior="smooth"
       className={`${instrumentSans.variable} ${brandFont.variable} h-full antialiased`}
       // Browser extensions (e.g. LanguageTool) add attributes to <html> before React loads.
       suppressHydrationWarning

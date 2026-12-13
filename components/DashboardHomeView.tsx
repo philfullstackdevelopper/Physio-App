@@ -114,7 +114,7 @@ export default function DashboardHomeView({
   return (
     <main className="min-h-screen max-sm:min-h-0">
       <div className="mx-auto w-full px-4 pb-4 pt-2 sm:px-8 sm:py-6">
-        <div className="animate-[fadeInUp_0.6s_ease-out_both] flex flex-wrap items-baseline justify-between gap-2 max-sm:flex-col max-sm:gap-0.5">
+        <div className="animate-[pageIn_0.22s_ease-out_both] flex flex-wrap items-baseline justify-between gap-2 max-sm:flex-col max-sm:gap-0.5">
           <h1 className="text-2xl font-semibold text-ink">{t("hello", { name: h.firstName })}</h1>
           <p className="text-sm text-muted first-letter:uppercase sm:first-letter:normal-case">{h.todayLabel}</p>
         </div>
@@ -125,7 +125,7 @@ export default function DashboardHomeView({
             2026-10-02). La 4e case résume les patients à suivre et ouvre la
             liste filtrée ; la barre et les listes ci-dessous sont réservées
             aux écrans plus larges. */}
-        <section aria-label={t("today")} className="animate-[fadeInUp_0.6s_ease-out_both] [animation-delay:120ms] mt-4 grid grid-cols-2 gap-3 sm:hidden">
+        <section aria-label={t("today")} className="animate-[pageIn_0.22s_ease-out_both] mt-4 grid grid-cols-2 gap-3 sm:hidden">
           <PhoneSquare value={h.sessionsToday.value} label={t("sessionsToday")} tone="ok" tile={h.sessionsToday} />
           <PhoneSquare value={h.painToday.value} label={t("painReports")} tone="danger" tile={h.painToday} />
           <PhoneSquare value={h.patientCount} label={t("patientsFollowed")} tone="ink" href="/dashboard/patients" />
@@ -156,7 +156,7 @@ export default function DashboardHomeView({
             4e case mène déjà à la liste, et l'écran ne doit pas défiler. */}
         <section
           aria-label={t("toTreat")}
-          className="animate-[fadeInUp_0.6s_ease-out_both] [animation-delay:200ms] mt-5 hidden max-sm:[@media(min-height:760px)]:block"
+          className="animate-[pageIn_0.22s_ease-out_both] mt-5 hidden max-sm:[@media(min-height:760px)]:block"
         >
           {h.toTreat.length > 0 ? (
             <>
@@ -216,7 +216,7 @@ export default function DashboardHomeView({
         {/* 1 — Aujourd'hui : les chiffres du jour, en une barre fine. */}
         <section
           aria-label={t("today")}
-          className="animate-[fadeInUp_0.6s_ease-out_both] [animation-delay:120ms] mt-4 hidden divide-line rounded-xl border border-line bg-surface sm:grid sm:grid-cols-3 sm:divide-x"
+          className="animate-[pageIn_0.22s_ease-out_both] mt-4 hidden divide-line rounded-xl border border-line bg-surface sm:grid sm:grid-cols-3 sm:divide-x"
         >
           <StatTile value={h.sessionsToday.value} label={t("sessionsToday")} tone="ok" tile={h.sessionsToday} />
           <StatTile value={h.painToday.value} label={t("painReports")} tone="danger" tile={h.painToday} />
@@ -225,7 +225,7 @@ export default function DashboardHomeView({
 
         {/* 2 — Patients à suivre : ce qui demande une action, priorité clinique
             d'abord. « À traiter » et « Messages non lus » côte à côte dès lg. */}
-        <section className="animate-[fadeInUp_0.6s_ease-out_both] [animation-delay:200ms] mt-4 hidden rounded-xl border border-line bg-surface p-5 sm:block">
+        <section className="animate-[pageIn_0.22s_ease-out_both] mt-4 hidden rounded-xl border border-line bg-surface p-5 sm:block">
           <h2 className="text-lg font-semibold text-ink">{t("toFollow")}</h2>
 
           {nothingToFollow ? (

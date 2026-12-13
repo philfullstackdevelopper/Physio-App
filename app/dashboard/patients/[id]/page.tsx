@@ -69,9 +69,6 @@ export default async function PatientDetailPage({ params, searchParams }: { para
   const EQUIPMENT_LABELS = equipmentLabels(await getTranslations("exercise.equipment"));
   const tBodyParts = await getTranslations("exercise.bodyParts");
 
-  const { data: patient } = await supabase.from("patients").select("id, full_name, email, condition_id, created_at").eq("id", id).maybeSingle();
-  if (!patient) redirect("/dashboard/patients");
-  const firstName = ((patient.full_name as string | null) ?? "").split(" ")[0] || t("thisPatient");
 
   const WORKOUT_FIELDS =
     "id, name, description, duration_minutes, times_per_week, stage, created_by, condition_id, patient_id, created_at, workout_exercises ( position, sets, reps, hold_seconds, exercises ( id, name, equipment, exercise_body_parts ( body_part_id ) ) )";
@@ -81,6 +78,7 @@ export default async function PatientDetailPage({ params, searchParams }: { para
   // la frise (KineWeekProgramme) navigue entre les semaines côté client sans
   // refaire de requête — plus de filtre par mois ni de `?month=` dans l'URL.
   const [
+    { data: patient },
     { data: conditions }, { data: profile }, { data: allLogs }, { data: recentFeedback },
     { data: allFeedback }, { data: ownWorkouts }, { data: platformWorkouts }, { data: recRows }, { data: allExercises }, { data: hiddenRows },
     { data: bodyParts },
@@ -88,6 +86,9 @@ export default async function PatientDetailPage({ params, searchParams }: { para
     { data: resultRows },
     { data: seenRow },
   ] = await Promise.all([
+    // La fiche part avec le reste (vitesse, 2026-12-13) ; patient introuvable
+    // ou d'un autre kiné (RLS) : redirection juste après, rien n'est affiché.
+    supabase.from("patients").select("id, full_name, email, condition_id, created_at").eq("id", id).maybeSingle(),
     supabase.from("conditions").select("id, name").order("name"),
     supabase.from("patient_profiles").select("declared_body_part_ids, injury_stage, rehab_progress, history, date_of_birth, height_cm, weight_kg, activity_level, equipment, updated_at").eq("id", id).maybeSingle(),
     supabase.from("workout_logs").select("id, completed_at, workout_id, workouts ( name, duration_minutes )").eq("patient_id", id),
@@ -105,6 +106,8 @@ export default async function PatientDetailPage({ params, searchParams }: { para
     supabase.from("exercise_results").select("workout_log_id, exercise_name, position, status, pain, difficulty, created_at").eq("patient_id", id),
     supabase.from("patients").select("feedback_seen_at").eq("id", id).maybeSingle(),
   ]);
+  if (!patient) redirect("/dashboard/patients");
+  const firstName = ((patient.full_name as string | null) ?? "").split(" ")[0] || t("thisPatient");
 
   const conditionName = (cid: string | null) => conditions?.find((c) => c.id === cid)?.name;
   // Répétitions, maintien ou durée (lu dans la consigne) : seuls les exercices

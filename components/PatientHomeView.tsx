@@ -138,7 +138,7 @@ export default function PatientHomeView({
                 )}
                 <Link
                   href={programmeCard.href ?? "/patient/programme"}
-                  className={`flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-semibold max-sm:justify-center max-sm:whitespace-nowrap max-sm:py-3 max-sm:text-base max-sm:short:py-2.5 shadow-sm transition hover:bg-white/90 motion-safe:animate-[ctaPulse_2.4s_ease-out_infinite] motion-safe:group-hover:animate-none ${
+                  className={`flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-semibold max-sm:justify-center max-sm:whitespace-nowrap max-sm:py-3 max-sm:text-base max-sm:short:py-2.5 shadow-sm transition hover:bg-white/90 cta-pulse ${
                     programmeCard.done ? "text-ok" : "text-brand"
                   }`}
                 >

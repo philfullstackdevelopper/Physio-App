@@ -13,7 +13,7 @@ export default function PatientsPageView({ children, notice }: { children: React
   return (
     <main className="flex h-dvh min-h-0 flex-col max-sm:h-[calc(100dvh-var(--phone-chrome))]">
       <div className="mx-auto flex min-h-0 w-full flex-1 flex-col p-6 max-sm:px-4 max-sm:pb-3 max-sm:pt-2 sm:p-8 short:sm:py-5">
-        <div className="animate-[fadeInUp_0.6s_ease-out_both] flex flex-wrap items-center justify-between gap-4 max-sm:flex-nowrap">
+        <div className="animate-[pageIn_0.22s_ease-out_both] flex flex-wrap items-center justify-between gap-4 max-sm:flex-nowrap">
           {/* Sous-titre de remplissage retiré (Philippe, 2026-11-06 : audit, on allège). */}
           <h1 className="text-2xl font-semibold text-ink">{t("title")}</h1>
           <Link
@@ -31,7 +31,7 @@ export default function PatientsPageView({ children, notice }: { children: React
             {notice}
           </p>
         )}
-        <div className="animate-[fadeInUp_0.6s_ease-out_both] [animation-delay:120ms] mt-6 flex min-h-0 flex-1 flex-col max-sm:mt-3 short:sm:mt-4">
+        <div className="animate-[pageIn_0.22s_ease-out_both] mt-6 flex min-h-0 flex-1 flex-col max-sm:mt-3 short:sm:mt-4">
           {children}
         </div>
       </div>

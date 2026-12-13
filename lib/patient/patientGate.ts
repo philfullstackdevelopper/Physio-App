@@ -65,11 +65,27 @@ export const loadPatientGate = cache(async (): Promise<PatientGate> => {
     pilotEndingNotice: false,
   };
 
-  const { data: patient, error: patientError } = await supabase
-    .from("patients")
-    .select("full_name, instructor_id, terms_accepted_at, trial_ends_at, instructors ( full_name, status )")
-    .eq("id", user.id)
-    .maybeSingle();
+  const loadSub = () =>
+    supabase
+      .from("subscriptions")
+      .select("plan, status, current_period_end, cancel_at_period_end, stripe_subscription_id, stripe_account_id")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+  // Ces lectures ne dépendent pas l'une de l'autre : toutes en parallèle, la
+  // fiche comprise (audit du 2026-10-08, vitesse du 2026-12-13 — chaque
+  // aller-retour vers PostgREST sur Scalingo se paie, et cette barrière est
+  // refaite à chaque page). Chacun ne lit que ses propres lignes (RLS).
+  const [{ data: patient, error: patientError }, profileRes, subRead, programmeRes] = await Promise.all([
+    supabase
+      .from("patients")
+      .select("full_name, instructor_id, terms_accepted_at, trial_ends_at, instructors ( full_name, status )")
+      .eq("id", user.id)
+      .maybeSingle(),
+    supabase.from("patient_profiles").select("health_data_consent_at").eq("id", user.id).maybeSingle(),
+    loadSub(),
+    supabase.from("patient_recommended_workouts").select("workout_id", { count: "exact", head: true }).eq("patient_id", user.id),
+  ]);
   if (patientError) {
     console.error("[barrière patient] lecture de la fiche patient impossible", patientError.code ?? "", patientError.message);
     return { ...gate, readFailed: true };
@@ -92,21 +108,8 @@ export const loadPatientGate = cache(async (): Promise<PatientGate> => {
   gate.kineSuspended = kine?.status === "suspended" || kine?.status === "rejected";
   if (!gate.termsAccepted) return gate;
 
-  const loadSub = () =>
-    supabase
-      .from("subscriptions")
-      .select("plan, status, current_period_end, cancel_at_period_end, stripe_subscription_id, stripe_account_id")
-      .eq("user_id", user.id)
-      .maybeSingle();
-
-  // Ces lectures ne dépendent pas l'une de l'autre : en parallèle plutôt qu'à
-  // la suite (audit du 2026-10-08 — chaque aller-retour vers PostgREST sur
-  // Scalingo se paie).
-  const [profileRes, subRes, programmeRes] = await Promise.all([
-    supabase.from("patient_profiles").select("health_data_consent_at").eq("id", user.id).maybeSingle(),
-    gate.kineSuspended ? Promise.resolve(null) : loadSub(),
-    supabase.from("patient_recommended_workouts").select("workout_id", { count: "exact", head: true }).eq("patient_id", user.id),
-  ]);
+  // Kiné suspendu : l'abonnement ne compte pas, une erreur de lecture non plus.
+  const subRes = gate.kineSuspended ? null : subRead;
   if (profileRes.error || subRes?.error || programmeRes.error) {
     const err = profileRes.error ?? subRes?.error ?? programmeRes.error;
     console.error("[barrière patient] lecture du profil, de l'abonnement ou du programme impossible", err?.code ?? "", err?.message);

@@ -25,6 +25,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeftRight, Check, LogOut, Sparkles, X } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { prefetchFull } from "@/lib/navigation/prefetchFull";
 import { track } from "@/lib/analytics/track";
 import { pilotFreeAccessActive } from "@/lib/billing/patientPlans";
 import { DemoHrefContext, DemoModeContext } from "@/components/DemoContext";
@@ -215,6 +216,32 @@ export default function DemoShell({ side, children }: { side: Side; children: Re
       window.removeEventListener("submit", onSubmit, true);
     };
   }, [router, t]);
+
+  // Écrans de la démo préparés d'avance (vitesse, 2026-12-13) : ceux de la
+  // visite guidée une fois la page au calme, les autres dès que le doigt ou la
+  // souris arrive sur leur lien. Les données sont fictives.
+  useEffect(() => {
+    const idle = window.setTimeout(() => {
+      // Dans le petit téléphone de l'accueil : seulement au toucher, pour ne
+      // pas télécharger toute la démo à qui ne fait que passer.
+      if (window.self !== window.top) return;
+      for (const ecran of TOUR[side]) prefetchFull(router, `/demo/${side}?ecran=${ecran}`);
+    }, 1500);
+    const onIntent = (e: Event) => {
+      const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!a) return;
+      const url = new URL(a.href, window.location.href);
+      const target = url.origin === window.location.origin ? demoHref(url) : null;
+      if (target) prefetchFull(router, target);
+    };
+    window.addEventListener("pointerover", onIntent, { passive: true });
+    window.addEventListener("touchstart", onIntent, { passive: true });
+    return () => {
+      window.clearTimeout(idle);
+      window.removeEventListener("pointerover", onIntent);
+      window.removeEventListener("touchstart", onIntent);
+    };
+  }, [router, side]);
 
   const other: Side = side === "kine" ? "patient" : "kine";
 

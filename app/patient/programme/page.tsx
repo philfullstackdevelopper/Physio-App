@@ -45,8 +45,6 @@ export default async function ProgrammePage() {
   // Barrières du patient (CGU, accès payé, consentement) refaites ici : le
   // layout ne se rejoue pas à chaque navigation (audit du 2026-11-10, B4).
   if (!(await requirePatientAccess())) return null;
-  const home = await loadPatientHome(supabase, user.id);
-
   // Les doses (séries, répétitions, maintien) viennent de la migration 0080 ;
   // tant qu'elle n'est pas passée, on relit sans elles (code Postgres 42703).
   // Colonnes de l'exercice — aussi celles du remplaçant « faute de matériel ».
@@ -57,18 +55,21 @@ export default async function ProgrammePage() {
         workout_exercises ( position${withDose ? ", sets, reps, hold_seconds" : ""}, exercises ( ${EXERCISE_COLUMNS} ) )
       )`;
   type RecRow = { week_start_date: string; week_count: number | null; workouts: unknown };
-  const firstRec = await supabase.from("patient_recommended_workouts").select(recSelect(true)).eq("patient_id", user.id);
+  // Lectures indépendantes en parallèle (vitesse, 2026-12-13).
+  const [home, firstRec, { data: bodyPartRows }, patientEquipment] = await Promise.all([
+    loadPatientHome(supabase, user.id),
+    supabase.from("patient_recommended_workouts").select(recSelect(true)).eq("patient_id", user.id),
+    supabase.from("body_parts").select("id, slug, label, position").order("position"),
+    // Matériel du patient : les exercices qu'il ne peut pas faire sont remplacés
+    // (séances de la plateforme seulement, lib/exercise/equipmentSwaps.ts).
+    loadPatientEquipment(supabase, user.id),
+  ]);
   let recRows = firstRec.data as unknown as RecRow[] | null;
   if (firstRec.error?.code === "42703") {
     const retry = await supabase.from("patient_recommended_workouts").select(recSelect(false)).eq("patient_id", user.id);
     recRows = retry.data as unknown as RecRow[] | null;
   }
-  const { data: bodyPartRows } = await supabase.from("body_parts").select("id, slug, label, position").order("position");
   const bodyParts = (bodyPartRows ?? []) as BodyPart[];
-
-  // Matériel du patient : les exercices qu'il ne peut pas faire sont remplacés
-  // (séances de la plateforme seulement, lib/exercise/equipmentSwaps.ts).
-  const patientEquipment = await loadPatientEquipment(supabase, user.id);
 
   const allAssignments = (
     await Promise.all(

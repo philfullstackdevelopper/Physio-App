@@ -42,13 +42,13 @@ export default function NewPatientView({
       <div className="mx-auto max-w-sm md:max-w-none">
         <Link
           href="/dashboard/patients"
-          className="animate-[fadeInUp_0.6s_ease-out_both] text-sm text-muted hover:underline max-sm:hidden"
+          className="animate-[pageIn_0.22s_ease-out_both] text-sm text-muted hover:underline max-sm:hidden"
         >
           {t("back")}
         </Link>
 
         <div className="md:grid md:grid-cols-2 md:gap-4">
-        <div className="animate-[fadeInUp_0.6s_ease-out_both] [animation-delay:120ms] mt-4 rounded-xl border border-line bg-surface p-8 max-sm:mt-1 max-sm:rounded-2xl max-sm:border-0 max-sm:p-5 max-sm:shadow-soft">
+        <div className="animate-[pageIn_0.22s_ease-out_both] mt-4 rounded-xl border border-line bg-surface p-8 max-sm:mt-1 max-sm:rounded-2xl max-sm:border-0 max-sm:p-5 max-sm:shadow-soft">
           <h1 className="mb-1 text-2xl font-semibold text-ink">
             {t("title")}
           </h1>

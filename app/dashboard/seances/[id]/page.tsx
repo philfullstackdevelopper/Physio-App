@@ -30,27 +30,36 @@ export default async function SeanceEditorPage({
   // layout ne se ré-exécute pas à chaque navigation (doc Next.js 16).
   const { user } = await requireApprovedInstructor(supabase);
 
-  const { data: workout } = await supabase
-    .from("workouts")
-    .select("id, name, condition_id, stage, duration_minutes, times_per_week, created_by")
-    .eq("id", id)
-    .maybeSingle();
+  // Lectures indépendantes en parallèle (vitesse, 2026-12-13). La séance d'un
+  // autre kiné reste refusée juste après, avant tout affichage.
+  const [
+    { data: workout },
+    { data: conditions },
+    { data: bodyParts },
+    { data: exercises },
+    { data: current },
+    { data: hiddenRows },
+    recentIds,
+  ] = await Promise.all([
+    supabase
+      .from("workouts")
+      .select("id, name, condition_id, stage, duration_minutes, times_per_week, created_by")
+      .eq("id", id)
+      .maybeSingle(),
+    supabase.from("conditions").select("id, name").order("name"),
+    supabase.from("body_parts").select("id, slug, label, position").order("position"),
+    supabase
+      .from("exercises")
+      .select("id, name, created_by, instructions, equipment, search_keywords, patient_id, exercise_body_parts(body_part_id)")
+      .order("name"),
+    // select("*") : inclut les doses (migration 0080) quand elles existent.
+    supabase.from("workout_exercises").select("*").eq("workout_id", id).order("position"),
+    supabase.from("instructor_hidden_exercises").select("exercise_id").eq("instructor_id", user.id),
+    loadRecentExercises(supabase, user.id),
+  ]);
   // Only the owner can edit; platform séances aren't editable here.
   if (!workout || workout.created_by !== user.id) redirect("/dashboard/seances");
 
-  const { data: conditions } = await supabase.from("conditions").select("id, name").order("name");
-  const { data: bodyParts } = await supabase.from("body_parts").select("id, slug, label, position").order("position");
-  const { data: exercises } = await supabase
-    .from("exercises")
-    .select("id, name, created_by, instructions, equipment, search_keywords, patient_id, exercise_body_parts(body_part_id)")
-    .order("name");
-
-  // select("*") : inclut les doses (migration 0080) quand elles existent.
-  const { data: current } = await supabase
-    .from("workout_exercises")
-    .select("*")
-    .eq("workout_id", id)
-    .order("position");
   const doses = Object.fromEntries((current ?? []).map((r) => [r.exercise_id as string, doseFromRow(r)]));
   // Dans l'ordre de la séance : c'est l'ordre affiché, et celui qui sera ré-enregistré.
   const selectedIds = (current ?? []).map((r) => r.exercise_id as string);
@@ -59,10 +68,6 @@ export default async function SeanceEditorPage({
   // Exercises this instructor hid from their own search (migration 0037) drop
   // out of the picker — UNLESS this workout already includes them, so hiding
   // an exercise later never silently removes it from an existing séance.
-  const { data: hiddenRows } = await supabase
-    .from("instructor_hidden_exercises")
-    .select("exercise_id")
-    .eq("instructor_id", user.id);
   const hiddenIds = new Set((hiddenRows ?? []).map((r) => r.exercise_id as string));
   const pickerExercises = (exercises ?? [])
     .filter((ex) => (!hiddenIds.has(ex.id) && isPickableExercise(ex) && fitsPatient(ex, null)) || selected.has(ex.id))
@@ -74,7 +79,6 @@ export default async function SeanceEditorPage({
       bodyPartIds: (ex.exercise_body_parts ?? []).map((t) => t.body_part_id as string),
       doseKind: doseKindOf(ex.instructions as string | null),
     }));
-  const recentIds = await loadRecentExercises(supabase, user.id);
 
   // Même fenêtre que « Nouvelle séance » et « Ajuster la séance » (Philippe,
   // 2026-10-12) — l'ancienne page en liste de cases à cocher est remplacée.

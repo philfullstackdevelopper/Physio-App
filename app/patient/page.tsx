@@ -29,10 +29,29 @@ export default async function PatientDashboard() {
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations("patient.home");
 
-  // En parallèle (audit du 2026-10-08) : ces trois lectures sont indépendantes.
-  const [home, { data: patientRow }, unpaid, native] = await Promise.all([
+  // La frise des semaines : date de début du suivi, puis séances faites, puis
+  // ressentis. Ces trois lectures dépendent l'une de l'autre, mais pas du
+  // reste de la page (vitesse, 2026-12-13).
+  const loadTimeline = async () => {
+    const { data: patientRow } = await supabase.from("patients").select("created_at").eq("id", user.id).maybeSingle();
+    const weeks = buildWeeks((patientRow?.created_at as string | undefined) ?? new Date().toISOString(), new Date(), locale);
+    const { data: rangeLogs } = await supabase
+      .from("workout_logs")
+      .select("id, completed_at, workouts ( name, duration_minutes )")
+      .eq("patient_id", user.id)
+      .gte("completed_at", weeks[0].startISO)
+      .lt("completed_at", weeks[weeks.length - 1].endISO);
+    const rangeLogIds = (rangeLogs ?? []).map((l) => l.id as string);
+    const { data: rangeFeedback } = rangeLogIds.length
+      ? await supabase.from("patient_feedback").select("workout_log_id, pain_score, difficulty, notes").in("workout_log_id", rangeLogIds)
+      : { data: [] };
+    return { weeks, rangeLogs, rangeFeedback };
+  };
+
+  // En parallèle (audit du 2026-10-08) : ces lectures sont indépendantes.
+  const [home, { weeks, rangeLogs, rangeFeedback }, unpaid, native] = await Promise.all([
     loadPatientHome(supabase, user.id),
-    supabase.from("patients").select("created_at").eq("id", user.id).maybeSingle(),
+    loadTimeline(),
     // Honoraires du kiné refusés / à confirmer (audit Stripe du 2026-11-08) :
     // bandeau « Payer » au-dessus de l'accueil, seulement s'il y en a. Jamais
     // dans l'appli mobile (pas de paiement dans l'appli : règles des stores).
@@ -47,21 +66,6 @@ export default async function PatientDashboard() {
     timeZone: "Europe/Paris",
   }).format(new Date());
 
-  const weeks = buildWeeks((patientRow?.created_at as string | undefined) ?? new Date().toISOString(), new Date(), locale);
-  const rangeStartISO = weeks[0].startISO;
-  const rangeEndISO = weeks[weeks.length - 1].endISO;
-
-  const { data: rangeLogs } = await supabase
-    .from("workout_logs")
-    .select("id, completed_at, workouts ( name, duration_minutes )")
-    .eq("patient_id", user.id)
-    .gte("completed_at", rangeStartISO)
-    .lt("completed_at", rangeEndISO);
-
-  const rangeLogIds = (rangeLogs ?? []).map((l) => l.id as string);
-  const { data: rangeFeedback } = rangeLogIds.length
-    ? await supabase.from("patient_feedback").select("workout_log_id, pain_score, difficulty, notes").in("workout_log_id", rangeLogIds)
-    : { data: [] };
   const feedbackByLogId = new Map((rangeFeedback ?? []).filter((f) => f.workout_log_id).map((f) => [f.workout_log_id as string, f]));
 
   const dayDetails: Record<string, SessionDetail[]> = {};

@@ -69,20 +69,41 @@ function VendoredIllustration({
   // 8 dessins anim-1..8.svg (animation aller-retour, lib/exercise/illustrationFrames.ts)
   // ou les 3 dessins d'origine frame-1..3.svg en fondu.
   const eight = EIGHT_FRAME_SLUGS.has(slug);
-  const frames = eight ? [1, 2, 3, 4, 5, 6, 7, 8] : [1, 2, 3];
-  const file = eight ? "anim" : "frame";
-  const cls = eight ? (EIGHT_FRAME_LOOP_SLUGS.has(slug) ? "ei8l" : EIGHT_FRAME_SLOW_SLUGS.has(slug) ? "ei8s" : "ei8") : "ei-frame";
+  if (eight) {
+    // Les 8 dessins côte à côte, dans une fenêtre qui n'en montre qu'un : une
+    // seule animation par exercice au lieu de 8 (.ei8-strip, app/globals.css).
+    const strip = EIGHT_FRAME_LOOP_SLUGS.has(slug) ? "ei8l-strip" : EIGHT_FRAME_SLOW_SLUGS.has(slug) ? "ei8s-strip" : "ei8-strip";
+    return (
+      <div className={`relative ${className}`} role="img" aria-label={t("aria", { name })}>
+        <div className="absolute inset-0 overflow-hidden">
+          <div className={`${strip} flex h-full w-full`}>
+            {[1, 2, 3, 4, 5, 6, 7, 8].map((frame) => (
+              // eslint-disable-next-line @next/next/no-img-element -- static local SVG, no next/image benefit
+              <img
+                key={frame}
+                src={`/exercise-illustrations/${slug}/anim-${frame}.svg`}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full max-w-none shrink-0 object-contain"
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className={`relative ${className}`} role="img" aria-label={t("aria", { name })}>
-      {frames.map((frame) => (
+      {[1, 2, 3].map((frame) => (
         // eslint-disable-next-line @next/next/no-img-element -- static local SVG, no next/image benefit
         <img
           key={frame}
-          src={`/exercise-illustrations/${slug}/${file}-${frame}.svg`}
+          src={`/exercise-illustrations/${slug}/frame-${frame}.svg`}
           alt=""
           loading="lazy"
           decoding="async"
-          className={`${cls}-${frame} absolute inset-0 h-full w-full object-contain`}
+          className={`ei-frame-${frame} absolute inset-0 h-full w-full object-contain`}
         />
       ))}
     </div>

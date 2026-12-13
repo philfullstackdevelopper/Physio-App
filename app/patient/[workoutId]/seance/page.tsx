@@ -41,11 +41,29 @@ export default async function SeancePage({
   // layout ne se rejoue pas à chaque navigation (audit du 2026-11-10, B4).
   if (!(await requirePatientAccess())) return null;
 
-  const { data: profile } = await supabase
-    .from("patient_profiles")
-    .select("condition_id, injury_stage, date_of_birth, height_cm, weight_kg, activity_level, equipment")
-    .eq("id", user.id)
-    .maybeSingle();
+  // Lectures indépendantes en parallèle (vitesse, 2026-12-13). Les contrôles
+  // (profil complet, séance bien à CE patient) restent faits avant l'affichage.
+  const [{ data: profile }, firstTry, { data: meta }, { data: patientRow }, { count: assignedCount }] = await Promise.all([
+    supabase
+      .from("patient_profiles")
+      .select("condition_id, injury_stage, date_of_birth, height_cm, weight_kg, activity_level, equipment")
+      .eq("id", user.id)
+      .maybeSingle(),
+    supabase
+      .from("workouts")
+      .select(
+        `id, name, created_by, patient_id, workout_exercises ( position, sets, reps, hold_seconds, exercises ( ${EXERCISE_COLUMNS} ) )`,
+      )
+      .eq("id", workoutId)
+      .maybeSingle(),
+    supabase.from("workouts").select("patient_id, condition_id").eq("id", workoutId).maybeSingle(),
+    supabase.from("patients").select("condition_id").eq("id", user.id).maybeSingle(),
+    supabase
+      .from("patient_recommended_workouts")
+      .select("id", { count: "exact", head: true })
+      .eq("patient_id", user.id)
+      .eq("workout_id", workoutId),
+  ]);
   if (!isProfileComplete(profile)) redirect("/patient/onboarding");
 
   // media_start_seconds needs migration 0022. Until it's run by hand in
@@ -55,13 +73,6 @@ export default async function SeancePage({
   // undefined_column) — a workoutId that's just wrong or not this patient's
   // must not pay for a second, doomed round trip that would find nothing
   // either way.
-  const firstTry = await supabase
-    .from("workouts")
-    .select(
-      `id, name, created_by, patient_id, workout_exercises ( position, sets, reps, hold_seconds, exercises ( ${EXERCISE_COLUMNS} ) )`,
-    )
-    .eq("id", workoutId)
-    .maybeSingle();
   let workoutData = firstTry.data;
   if (firstTry.error?.code === "42703") {
     ({ data: workoutData } = await supabase
@@ -78,15 +89,6 @@ export default async function SeancePage({
   // Autorisée si elle lui a été attribuée, si c'est sa copie personnelle
   // (« Ajuster la séance »), ou si elle fait partie de la condition que son
   // kiné lui a donnée (les séances alternatives, CLAUDE.md §4).
-  const [{ data: meta }, { data: patientRow }, { count: assignedCount }] = await Promise.all([
-    supabase.from("workouts").select("patient_id, condition_id").eq("id", workoutId).maybeSingle(),
-    supabase.from("patients").select("condition_id").eq("id", user.id).maybeSingle(),
-    supabase
-      .from("patient_recommended_workouts")
-      .select("id", { count: "exact", head: true })
-      .eq("patient_id", user.id)
-      .eq("workout_id", workoutId),
-  ]);
   const isMine =
     meta?.patient_id === user.id ||
     (assignedCount ?? 0) > 0 ||
