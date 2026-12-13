@@ -3,10 +3,11 @@ import { createClient } from "@/lib/supabase/server";
 import { isPickableExercise, isPickableSeance } from "@/lib/exercise/filmedExercises";
 import { fitsPatient } from "@/lib/exercise/kineExercises";
 import { STAGE_LABELS, stageLabel, type InjuryStage } from "@/lib/exercise/prescription";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import SeancesTabs from "@/components/SeancesTabs";
 import { type BodyPart } from "@/lib/exercise/category";
 import { createSeance, duplicateSeance, deleteSeance, hideTemplateWorkout, unhideTemplateWorkout } from "./actions";
+import { loadPlatformSeances } from "@/lib/dashboard/loadPlatformSeances";
 import { requireApprovedInstructor } from "@/lib/dashboard/requireApprovedInstructor";
 
 const STAGE_IDS = Object.keys(STAGE_LABELS) as InjuryStage[];
@@ -16,6 +17,9 @@ type WorkoutExerciseRow = {
   exercise: { id: string; name: string } | null;
 };
 
+type PlatformSeance = Omit<OwnSeance, "workout_exercises"> & {
+  workout_exercises: { position: number; exercises: { id: string; name: string } | null }[];
+};
 type OwnSeance = {
   id: string;
   name: string;
@@ -68,7 +72,7 @@ export default async function SeancesPage({
     { data: hiddenExerciseRows },
     recentIds,
     { data: mine },
-    { data: templatesData },
+    templatesData,
     { data: hiddenRows },
   ] = await Promise.all([
     supabase.from("conditions").select("id, name").order("name"),
@@ -84,11 +88,7 @@ export default async function SeancesPage({
       .is("patient_id", null)
       .order("created_at", { ascending: false }),
     // Platform séances the instructor can duplicate as a starting point.
-    supabase
-      .from("workouts")
-      .select("id, name, stage, condition_id, workout_exercises(position, exercise:exercises(id, name))")
-      .is("created_by", null)
-      .order("name"),
+    loadPlatformSeances<PlatformSeance>(supabase, await getLocale()),
     // Templates this instructor has personally hidden from their own list —
     // a filter on the shared library, never a deletion (migration 0046).
     supabase.from("instructor_hidden_workouts").select("workout_id").eq("instructor_id", user.id),
@@ -163,7 +163,18 @@ export default async function SeancesPage({
     return parts.length ? parts.join(", ") : undefined;
   }
 
-  const rawTemplates = ((templatesData ?? []) as unknown as OwnSeance[]).filter((t) => isPickableSeance(t));
+  const rawTemplates = templatesData
+    .map((w): OwnSeance => ({
+      id: w.id,
+      name: w.name,
+      stage: w.stage,
+      condition_id: w.condition_id,
+      workout_exercises: w.workout_exercises.map((we) => ({
+        position: we.position,
+        exercise: we.exercises && { id: we.exercises.id, name: we.exercises.name },
+      })),
+    }))
+    .filter((t) => isPickableSeance(t));
   const hiddenIds = new Set((hiddenRows ?? []).map((r) => r.workout_id as string));
 
   // Group by condition (what a kiné actually scans for), then by phase order

@@ -289,6 +289,9 @@ export default function PatientsTable({
                   // faisait rien). onClick + cursor-pointer sur <tr> plutôt
                   // qu'un <Link> englobant, invalide en HTML autour de <td>. */}
                   <tr
+                    // Au survol, prépare l'écran d'attente de la fiche (jamais ses
+                    // données) : le clic répond tout de suite, comme un <Link>.
+                    onMouseEnter={() => router.prefetch(appHref(`/dashboard/patients/${r.id}`))}
                     onClick={() => router.push(appHref(`/dashboard/patients/${r.id}`))}
                     className={`group cursor-pointer border-b border-line last:border-b-0 hover:bg-app-bg ${r.onboardingStage ? "bg-app-bg/60" : ""}`}
                   >

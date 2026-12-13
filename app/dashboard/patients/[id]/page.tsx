@@ -37,6 +37,7 @@ import {
 } from "./actions";
 import { getPatientThread, sendPatientMessage } from "../actions";
 import { duplicateSeance } from "../../seances/actions";
+import { loadPlatformSeances } from "@/lib/dashboard/loadPlatformSeances";
 import { requireApprovedInstructor } from "@/lib/dashboard/requireApprovedInstructor";
 
 type WorkoutExercise = {
@@ -80,7 +81,7 @@ export default async function PatientDetailPage({ params, searchParams }: { para
   const [
     { data: patient },
     { data: conditions }, { data: profile }, { data: allLogs }, { data: recentFeedback },
-    { data: allFeedback }, { data: ownWorkouts }, { data: platformWorkouts }, { data: recRows }, { data: allExercises }, { data: hiddenRows },
+    { data: allFeedback }, { data: ownWorkouts }, platformWorkouts, { data: recRows }, { data: allExercises }, { data: hiddenRows },
     { data: bodyParts },
     { count: unreadCount },
     { data: resultRows },
@@ -95,7 +96,7 @@ export default async function PatientDetailPage({ params, searchParams }: { para
     supabase.from("patient_feedback").select("pain_score, created_at").eq("patient_id", id).gte("created_at", since30),
     supabase.from("patient_feedback").select("workout_log_id, pain_score, difficulty, notes").eq("patient_id", id),
     supabase.from("workouts").select(WORKOUT_FIELDS).eq("created_by", user.id),
-    supabase.from("workouts").select(WORKOUT_FIELDS).is("created_by", null),
+    loadPlatformSeances<Workout>(supabase, locale),
     supabase.from("patient_recommended_workouts").select("id, week_start_date, week_count, workout_id, created_at").eq("patient_id", id).order("week_start_date", { ascending: false }),
     supabase.from("exercises").select("id, name, created_by, equipment, patient_id, search_keywords, instructions, exercise_body_parts(body_part_id)").order("name"),
     supabase.from("instructor_hidden_exercises").select("exercise_id").eq("instructor_id", user.id),
@@ -117,7 +118,7 @@ export default async function PatientDetailPage({ params, searchParams }: { para
 
   // Séances : les miennes (hors copies d'autres patients), la plateforme, et les copies de CE patient.
   const own = (ownWorkouts ?? []) as unknown as Workout[];
-  const pool = [...own.filter((w) => w.patient_id === null), ...((platformWorkouts ?? []) as unknown as Workout[])];
+  const pool = [...own.filter((w) => w.patient_id === null), ...platformWorkouts];
   const copies = own.filter((w) => w.patient_id === id);
   const workoutById = new Map([...pool, ...copies].map((w) => [w.id, w]));
 
