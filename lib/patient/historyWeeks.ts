@@ -40,9 +40,25 @@ export type HistoryWeek = {
 /** Nombre maximum de semaines affichées (les plus récentes). */
 export const HISTORY_MAX_WEEKS = 12;
 
+// Formateurs gardés par langue : en recréer un par séance est lent sur téléphone.
+const FORMATS = new Map<string, Record<"dayMonth" | "weekday" | "month" | "time", Intl.DateTimeFormat>>();
+function formats(tag: string) {
+  let f = FORMATS.get(tag);
+  if (!f) {
+    f = {
+      dayMonth: new Intl.DateTimeFormat(tag, { day: "numeric", month: "short" }),
+      weekday: new Intl.DateTimeFormat(tag, { weekday: "short" }),
+      month: new Intl.DateTimeFormat(tag, { month: "short" }),
+      time: new Intl.DateTimeFormat(tag, { hour: "2-digit", minute: "2-digit" }),
+    };
+    FORMATS.set(tag, f);
+  }
+  return f;
+}
+
 function weekLabel(key: string, labels: HistoryLabels, tag: string): string {
   const d = new Date(`${key}T12:00:00`);
-  return labels.weekOf(d.toLocaleDateString(tag, { day: "numeric", month: "short" }));
+  return labels.weekOf(formats(tag).dayMonth.format(d));
 }
 
 function session(log: HistoryLog, labels: HistoryLabels, tag: string): HistorySession {
@@ -50,10 +66,10 @@ function session(log: HistoryLog, labels: HistoryLabels, tag: string): HistorySe
   return {
     id: log.id,
     name: log.workout?.name ?? labels.session,
-    weekday: d.toLocaleDateString(tag, { weekday: "short" }).replace(".", ""),
+    weekday: formats(tag).weekday.format(d).replace(".", ""),
     day: String(d.getDate()),
-    month: d.toLocaleDateString(tag, { month: "short" }),
-    time: d.toLocaleTimeString(tag, { hour: "2-digit", minute: "2-digit" }),
+    month: formats(tag).month.format(d),
+    time: formats(tag).time.format(d),
   };
 }
 

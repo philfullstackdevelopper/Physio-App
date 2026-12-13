@@ -42,6 +42,7 @@ export default function LoopVideo({ src, poster, className, label }: { src: stri
       });
     };
 
+    const group = v.closest("[data-loop-group]");
     const io = new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting;
@@ -50,6 +51,22 @@ export default function LoopVideo({ src, poster, className, label }: { src: stri
       },
       { threshold: 0 },
     );
+
+    // Dans un bandeau, les 12 vidéos tournaient en même temps alors qu'on en
+    // voit 2 ou 3 : un téléphone y passait un tiers de son processeur (vitesse,
+    // 2026-12-13). Une vidéo ENTIÈREMENT chargée est mise en pause hors de
+    // l'écran et repart dès qu'elle entre (sous le bord fondu du bandeau). Tant
+    // qu'elle charge, on la laisse tourner : jamais d'image figée à l'entrée.
+    let onScreen = true;
+    const loaded = () => v.duration > 0 && v.buffered.length > 0 && v.buffered.end(v.buffered.length - 1) >= v.duration - 0.1;
+    const rest = () => {
+      if (!onScreen && loaded()) v.pause();
+    };
+    const own = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      if (!onScreen) rest();
+      else if (visible && v.paused) tryPlay();
+    });
     // Vitesse (audit du 2026-12-09, Lighthouse téléphone 39/100) : le bandeau
     // est dans le premier écran, ses 6 vidéos (≈ 5 Mo) se chargeaient en même
     // temps que la page et la ralentissaient (affichage du contenu à 6,6 s).
@@ -57,7 +74,13 @@ export default function LoopVideo({ src, poster, className, label }: { src: stri
     // les lancer : le visiteur voit d'abord l'image fixe (poster), identique.
     let timer: ReturnType<typeof setTimeout> | undefined;
     const start = () => {
-      timer = setTimeout(() => io.observe(v.closest("[data-loop-group]") ?? v), 1200);
+      timer = setTimeout(() => {
+        io.observe(group ?? v);
+        if (!group) return;
+        own.observe(v);
+        v.addEventListener("progress", rest);
+        v.addEventListener("timeupdate", rest);
+      }, 1200);
     };
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });
@@ -65,6 +88,9 @@ export default function LoopVideo({ src, poster, className, label }: { src: stri
       clearTimeout(timer);
       window.removeEventListener("load", start);
       io.disconnect();
+      own.disconnect();
+      v.removeEventListener("progress", rest);
+      v.removeEventListener("timeupdate", rest);
       document.removeEventListener("touchend", retry);
       document.removeEventListener("pointerdown", retry);
     };

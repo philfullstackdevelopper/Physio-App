@@ -19,8 +19,12 @@ function mondayOf(d: Date): Date {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate() - dow);
 }
 
+// Un seul formateur par langue : toLocaleDateString() en recrée un à chaque
+// appel, et la frise l'appelle pour chaque jour — plus d'une demi-seconde de
+// blocage à l'ouverture d'une fiche sur téléphone (vitesse, 2026-12-13).
+const SHORT_DATE: Partial<Record<Locale, Intl.DateTimeFormat>> = {};
 function fmt(d: Date, locale: Locale = "fr"): string {
-  return d.toLocaleDateString(INTL_TAGS[locale], { day: "numeric", month: "short" });
+  return (SHORT_DATE[locale] ??= new Intl.DateTimeFormat(INTL_TAGS[locale], { day: "numeric", month: "short" })).format(d);
 }
 
 /** Local (not UTC) calendar-date key, e.g. "2026-09-17" — used to match a

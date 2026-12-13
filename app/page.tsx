@@ -21,6 +21,7 @@ import Testimonials from "@/components/Testimonials";
 import { HandNote, Underlined } from "@/components/HandDrawn";
 import Reveal from "@/components/Reveal";
 import IntroSplash from "@/components/IntroSplash";
+import HashAnchor from "@/components/HashAnchor";
 import WaitlistForm from "@/components/WaitlistForm";
 import { SIGNUPS_OPEN } from "@/lib/launchFlags";
 import { bilingualAlternates } from "@/lib/i18n/localizedPaths";
@@ -74,6 +75,7 @@ export default async function Home() {
       <JsonLd data={seo} />
       {/* Ouverture façon Aurascan (2026-10-07) : à chaque chargement de la page. */}
       <IntroSplash />
+      <HashAnchor />
       {/* Ambient background: a soft blue glow behind the hero (echoes the
           dashboard's own corner glow, in the site's accent instead of its
           warm amber, so the marketing site and the product read as one
