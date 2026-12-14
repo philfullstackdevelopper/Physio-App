@@ -1,0 +1,101 @@
+﻿code,departement,region,kines_2017,kines_2026,population_2026,densite_2026_pour_100000_hab,densite_liberaux_et_mixtes_2026
+01,Ain,Auvergne-Rhône-Alpes,545,698,698810,99.9,82.7
+02,Aisne,Hauts-de-France,356,380,515993,73.6,60.7
+03,Allier,Auvergne-Rhône-Alpes,416,476,330281,144.1,122.3
+04,Alpes-de-Haute-Provence,Provence-Alpes-Côte d'Azur,297,339,170438,198.9,150.8
+05,Hautes-Alpes,Provence-Alpes-Côte d'Azur,352,532,145889,364.7,313.3
+06,Alpes-Maritimes,Provence-Alpes-Côte d'Azur,2029,2581,1154619,223.5,187.5
+07,Ardèche,Auvergne-Rhône-Alpes,319,524,338154,155.0,131.6
+08,Ardennes,Grand Est,288,355,261420,135.8,119.3
+09,Ariège,Occitanie,244,346,157151,220.2,183.3
+10,Aube,Grand Est,303,337,307946,109.4,89.3
+11,Aude,Occitanie,516,682,381829,178.6,158.2
+12,Aveyron,Occitanie,379,520,278384,186.8,159.1
+13,Bouches-du-Rhône,Provence-Alpes-Côte d'Azur,3830,4895,2119367,231.0,203.4
+14,Calvados,Normandie,654,973,718525,135.4,110.9
+15,Cantal,Auvergne-Rhône-Alpes,158,177,143807,123.1,112.7
+16,Charente,Nouvelle-Aquitaine,254,338,352694,95.8,77.1
+17,Charente-Maritime,Nouvelle-Aquitaine,866,1203,686414,175.3,148.7
+18,Cher,Centre-Val de Loire,215,245,295279,83.0,72.5
+19,Corrèze,Nouvelle-Aquitaine,226,359,241707,148.5,136.1
+20,Corse (2A et 2B),Corse,563,849,365636,232.2,205.1
+21,Côte-d'Or,Bourgogne-Franche-Comté,783,1033,542484,190.4,154.8
+22,Côtes-d'Armor,Bretagne,674,787,617550,127.4,98.8
+23,Creuse,Nouvelle-Aquitaine,117,135,114943,117.4,100.9
+24,Dordogne,Nouvelle-Aquitaine,345,457,421332,108.5,94.5
+25,Doubs,Bourgogne-Franche-Comté,561,765,546618,140.0,118.9
+26,Drôme,Auvergne-Rhône-Alpes,644,853,528418,161.4,139.1
+27,Eure,Normandie,411,517,603667,85.6,69.7
+28,Eure-et-Loir,Centre-Val de Loire,273,307,433197,70.9,60.0
+29,Finistère,Bretagne,1363,1735,945340,183.5,148.2
+30,Gard,Occitanie,986,1480,786657,188.1,153.4
+31,Haute-Garonne,Occitanie,2458,3387,1519613,222.9,192.1
+32,Gers,Occitanie,236,329,192488,170.9,139.2
+33,Gironde,Nouvelle-Aquitaine,2469,3419,1735915,197.0,174.4
+34,Hérault,Occitanie,2577,3632,1264791,287.2,244.5
+35,Ille-et-Vilaine,Bretagne,1470,2064,1148210,179.8,142.0
+36,Indre,Centre-Val de Loire,169,198,212712,93.1,76.6
+37,Indre-et-Loire,Centre-Val de Loire,675,848,624278,135.8,110.7
+38,Isère,Auvergne-Rhône-Alpes,2074,2601,1316321,197.6,161.7
+39,Jura,Bourgogne-Franche-Comté,245,336,256448,131.0,104.1
+40,Landes,Nouvelle-Aquitaine,743,1175,446475,263.2,215.5
+41,Loir-et-Cher,Centre-Val de Loire,242,313,326899,95.7,78.3
+42,Loire,Auvergne-Rhône-Alpes,984,1221,777397,157.1,128.1
+43,Haute-Loire,Auvergne-Rhône-Alpes,218,307,229372,133.8,119.0
+44,Loire-Atlantique,Pays de la Loire,1906,2533,1522543,166.4,136.8
+45,Loiret,Centre-Val de Loire,635,800,696921,114.8,97.0
+46,Lot,Occitanie,224,273,177544,153.8,124.5
+47,Lot-et-Garonne,Nouvelle-Aquitaine,310,414,335539,123.4,107.3
+48,Lozère,Occitanie,97,129,76442,168.8,154.4
+49,Maine-et-Loire,Pays de la Loire,850,1098,843530,130.2,109.7
+50,Manche,Normandie,465,614,498153,123.3,88.1
+51,Marne,Grand Est,563,715,556991,128.4,108.6
+52,Haute-Marne,Grand Est,126,129,164723,78.3,60.1
+53,Mayenne,Pays de la Loire,212,263,303649,86.6,76.1
+54,Meurthe-et-Moselle,Grand Est,953,1094,729051,150.1,109.2
+55,Meuse,Grand Est,138,156,177105,88.1,72.8
+56,Morbihan,Bretagne,1057,1465,798958,183.4,153.2
+57,Moselle,Grand Est,1012,1298,1049746,123.6,99.9
+58,Nièvre,Bourgogne-Franche-Comté,206,202,199498,101.3,74.7
+59,Nord,Hauts-de-France,3835,4744,2613295,181.5,152.0
+60,Oise,Hauts-de-France,611,600,826785,72.6,59.9
+61,Orne,Normandie,223,268,271549,98.7,69.6
+62,Pas-de-Calais,Hauts-de-France,1806,2169,1448930,149.7,127.9
+63,Puy-de-Dôme,Auvergne-Rhône-Alpes,903,1187,664282,178.7,149.3
+64,Pyrénées-Atlantiques,Nouvelle-Aquitaine,1350,2253,723077,311.6,273.0
+65,Hautes-Pyrénées,Occitanie,364,589,232323,253.5,189.8
+66,Pyrénées-Orientales,Occitanie,1069,1651,509332,324.2,268.6
+67,Bas-Rhin,Grand Est,1728,2690,1174367,229.1,200.9
+68,Haut-Rhin,Grand Est,809,1064,771128,138.0,112.2
+69,Rhône,Auvergne-Rhône-Alpes,2880,3589,1937017,185.3,150.9
+70,Haute-Saône,Bourgogne-Franche-Comté,175,258,231130,111.6,83.9
+71,Saône-et-Loire,Bourgogne-Franche-Comté,554,648,547965,118.3,93.6
+72,Sarthe,Pays de la Loire,477,534,565033,94.5,72.2
+73,Savoie,Auvergne-Rhône-Alpes,815,1201,455152,263.9,217.1
+74,Haute-Savoie,Auvergne-Rhône-Alpes,1309,1767,884180,199.8,169.2
+75,Paris,Île-de-France,3796,4919,2047602,240.2,186.6
+76,Seine-Maritime,Normandie,1113,1455,1261832,115.3,96.4
+77,Seine-et-Marne,Île-de-France,1071,1318,1502094,87.7,72.4
+78,Yvelines,Île-de-France,1287,1645,1514418,108.6,90.4
+79,Deux-Sèvres,Nouvelle-Aquitaine,279,306,374788,81.6,64.8
+80,Somme,Hauts-de-France,529,679,560761,121.1,104.3
+81,Tarn,Occitanie,497,684,402529,169.9,151.3
+82,Tarn-et-Garonne,Occitanie,310,426,267905,159.0,145.6
+83,Var,Provence-Alpes-Côte d'Azur,1896,2673,1148634,232.7,202.2
+84,Vaucluse,Provence-Alpes-Côte d'Azur,797,944,579423,162.9,141.7
+85,Vendée,Pays de la Loire,701,930,730471,127.3,109.2
+86,Vienne,Nouvelle-Aquitaine,356,484,436529,110.9,89.1
+87,Haute-Vienne,Nouvelle-Aquitaine,468,634,372371,170.3,138.0
+88,Vosges,Grand Est,334,405,351794,115.1,96.4
+89,Yonne,Bourgogne-Franche-Comté,241,311,329814,94.3,74.3
+90,Territoire de Belfort,Bourgogne-Franche-Comté,111,129,140086,92.1,72.1
+91,Essonne,Île-de-France,1118,1185,1364840,86.8,70.9
+92,Hauts-de-Seine,Île-de-France,1929,2439,1675904,145.5,117.3
+93,Seine-Saint-Denis,Île-de-France,1043,1214,1745657,69.5,52.2
+94,Val-de-Marne,Île-de-France,1468,1682,1439001,116.9,91.5
+95,Val-d'Oise,Île-de-France,1108,1182,1304986,90.6,74.0
+971,Guadeloupe,Guadeloupe,536,966,382586,252.5,233.4
+972,Martinique,Martinique,504,974,358818,271.4,243.0
+973,Guyane,Guyane,136,168,298554,56.3,42.9
+974,La Réunion,La Réunion,1625,2446,910985,268.5,231.4
+976,Mayotte,Mayotte,4,76,338208,22.5,21.0

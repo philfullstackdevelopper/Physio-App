@@ -27,6 +27,7 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [Alternative gratuite à Rehab My Patient pour les kinés](https://easyphysio.fr/guides/alternative-rehab-my-patient)
 - [Alternative gratuite à SimpleSet pour les kinés](https://easyphysio.fr/guides/alternative-simpleset)
 - [Alternative gratuite à Wibbi (ex-Physiotec) pour les kinés](https://easyphysio.fr/guides/alternative-wibbi-physiotec)
+- [Nombre de kinés en France en 2026, par département (carte, tableau, données CSV)](https://easyphysio.fr/chiffres-kinesitherapeutes)
 - [Forfait FAMI kiné : indicateurs, montants et logiciels](https://easyphysio.fr/guides/forfait-fami-kine)
 - [Kiné sans ordonnance : l'accès direct en 2026](https://easyphysio.fr/guides/kine-sans-ordonnance-acces-direct)
 - [Ordonnance de kiné : validité et nombre de séances](https://easyphysio.fr/guides/ordonnance-kine-validite-nombre-seances)

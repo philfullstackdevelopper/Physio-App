@@ -18,7 +18,7 @@ export const FORCED_LOCALE_HEADER = "x-forced-locale";
 
 /** Pages qui existent aussi à une adresse /en/… */
 export function isLocalizablePath(path: string): boolean {
-  return path === "/" || path === "/guides" || path.startsWith("/guides/");
+  return path === "/" || path === "/guides" || path.startsWith("/guides/") || path === "/chiffres-kinesitherapeutes";
 }
 
 /** « /en/guides/x » → « /guides/x » ; null si l'adresse n'est pas une adresse anglaise connue. */

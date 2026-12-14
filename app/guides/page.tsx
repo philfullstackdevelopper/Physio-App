@@ -21,6 +21,7 @@ export async function generateMetadata() {
 
 export default async function GuidesPage() {
   const t = await getTranslations("home.guides");
+  const ts = await getTranslations("home.kineStats");
   const locale = await getLocale();
   const groups = (["kine", "patient"] as const).map((audience) => ({
     audience,
@@ -43,6 +44,10 @@ export default async function GuidesPage() {
             {t("heading")}
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-slate-600">{t("intro")}</p>
+          <Link href={localizedHref("/chiffres-kinesitherapeutes", locale)} className="mt-5 inline-flex items-center gap-1.5 font-medium text-blue-700 underline-offset-4 hover:underline">
+            {ts("guidesTeaser")}
+            <ArrowRight className="h-4 w-4" strokeWidth={2} />
+          </Link>
         </header>
 
         {groups.map((group) => (
