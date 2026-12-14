@@ -37,3 +37,6 @@ EN alternative Wibbi 0 / 24 / 11,6. Premier clic hors accueil : EN kiné sans or
 3. Vérifier que les deux demandes du jour ont été prises en compte.
 4. À partir du 30/12 : si « aide à la télétransmission » reste affichée, ajouter une section
    au guide FAMI (qui n'en parle pas), chiffres et faits lus sur ameli.fr.
+5. Page `/chiffres-kinesitherapeutes` (mise en ligne le 14/12) : demander l'indexation FR puis EN.
+6. Liens : lire `docs/liens/suivi.csv`, chercher dans Gmail les réponses des contacts « envoyé »,
+   noter les liens obtenus. Une seule relance par contact, 7 jours après l'envoi, en brouillon.
