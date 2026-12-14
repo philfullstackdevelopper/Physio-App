@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { GUIDES_MESSAGES, HOME_MESSAGES, LOGIN_MESSAGES, ROOT_MESSAGES, SIGNUP_MESSAGES, pickMessages } from "./clientMessages.ts";
+import { GUIDES_MESSAGES, HOME_MESSAGES, LOGIN_MESSAGES, ROOT_MESSAGES, SIGNUP_MESSAGES, STATS_MESSAGES, pickMessages } from "./clientMessages.ts";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const read = (f: string) => readFileSync(f, "utf8");
@@ -57,13 +57,14 @@ test("cadre général et pages sans cadre propre", () =>
   ));
 test("accueil", () => assertCovered(["app/page.tsx"], HOME_MESSAGES));
 test("guides", () => assertCovered(pagesUnder("app/guides"), GUIDES_MESSAGES));
+test("chiffres", () => assertCovered(pagesUnder("app/chiffres-kinesitherapeutes"), STATS_MESSAGES));
 test("connexion", () => assertCovered(pagesUnder("app/login"), LOGIN_MESSAGES));
 test("inscription", () => assertCovered(pagesUnder("app/signup"), SIGNUP_MESSAGES));
 
 // Toute autre partie du site doit recevoir tous les textes : par ClerkShell ou
 // par <ClientMessages> dans son cadre.
 test("chaque partie du site a ses textes", () => {
-  const handled = new Set(["cgu", "confidentialite", "mentions-legales", "praticiens", "forgot-password", "guides"]);
+  const handled = new Set(["chiffres-kinesitherapeutes", "cgu", "confidentialite", "mentions-legales", "praticiens", "forgot-password", "guides"]);
   for (const d of readdirSync(join(ROOT, "app"), { withFileTypes: true })) {
     if (!d.isDirectory() || handled.has(d.name) || !pagesUnder(`app/${d.name}`).some((f) => f.endsWith("page.tsx"))) continue;
     const layout = join(ROOT, "app", d.name, "layout.tsx");

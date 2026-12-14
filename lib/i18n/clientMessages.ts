@@ -29,6 +29,7 @@ export const HOME_MESSAGES = withRoot(
   "exercise.illustration",
 );
 export const GUIDES_MESSAGES = withRoot("home.waitlist", "home.guides.tools");
+export const STATS_MESSAGES = withRoot("home.kineStats", "home.waitlist");
 export const LOGIN_MESSAGES = withRoot("auth.login.form", "auth.showcase", "exercise.illustration");
 export const SIGNUP_MESSAGES = withRoot(
   "home.waitlist",
