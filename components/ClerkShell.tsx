@@ -2,6 +2,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 import { getLocale } from "next-intl/server";
 import { easyPhysioEN, easyPhysioFR } from "@/lib/clerk/localization";
 import type { Locale } from "@/i18n/locales";
+import ClientMessages from "@/components/ClientMessages";
 import AppBridge from "@/components/AppBridge";
 import WebPushPrompt from "@/components/WebPushPrompt";
 
@@ -24,16 +25,21 @@ const CLERK_LOCALIZATION = { fr: easyPhysioFR, en: easyPhysioEN } satisfies Reco
  * Toute nouvelle partie de l'appli qui utilise un composant ou un hook de
  * Clerk (SignIn, SignOutButton, useUser, useAuth…) doit avoir ce cadre dans
  * son layout, sinon la page plante (« must be used within ClerkProvider »).
+ *
+ * Il apporte aussi les textes des composants « use client » : tous, ou
+ * seulement `messages` (pages publiques, lib/i18n/clientMessages.ts).
  */
-export default async function ClerkShell({ children }: { children: React.ReactNode }) {
+export default async function ClerkShell({ children, messages }: { children: React.ReactNode; messages?: readonly string[] }) {
   const locale = (await getLocale()) as Locale;
   return (
     <ClerkProvider localization={CLERK_LOCALIZATION[locale] ?? easyPhysioFR}>
-      {children}
-      {/* Appli mobile : notifications (ne fait rien dans un navigateur). */}
-      <AppBridge />
-      {/* Site installé sur l'écran d'accueil : notifications (rien ailleurs). */}
-      <WebPushPrompt />
+      <ClientMessages only={messages}>
+        {children}
+        {/* Appli mobile : notifications (ne fait rien dans un navigateur). */}
+        <AppBridge />
+        {/* Site installé sur l'écran d'accueil : notifications (rien ailleurs). */}
+        <WebPushPrompt />
+      </ClientMessages>
     </ClerkProvider>
   );
 }

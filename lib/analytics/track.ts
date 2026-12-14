@@ -3,7 +3,7 @@
 // d'e-mail ni d'identifiant dans les propriétés : seulement des catégories.
 // Sans clé PostHog (posthog non chargé), ne fait rien.
 
-import posthog from "posthog-js";
+import { withPosthog } from "./posthogClient";
 
 export type TrackedEvent =
   | "liste_attente_inscription" // { role: "kine" | "patient" }
@@ -13,10 +13,6 @@ export type TrackedEvent =
   | "seance_ajustee_patient";
 
 export function track(event: TrackedEvent, props: Record<string, string | number | boolean> = {}) {
-  try {
-    if (!posthog.__loaded) return;
-    posthog.capture(event, { ...props, demo: window.location.pathname.startsWith("/demo") });
-  } catch {
-    // La mesure ne doit jamais gêner l'utilisateur.
-  }
+  const demo = window.location.pathname.startsWith("/demo");
+  withPosthog((posthog) => posthog.capture(event, { ...props, demo }));
 }

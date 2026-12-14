@@ -20,6 +20,8 @@ import ExerciseShowcase from "@/components/ExerciseShowcase";
 import Testimonials from "@/components/Testimonials";
 import { HandNote, Underlined } from "@/components/HandDrawn";
 import Reveal from "@/components/Reveal";
+import ClientMessages from "@/components/ClientMessages";
+import { HOME_MESSAGES } from "@/lib/i18n/clientMessages";
 import SkipOnPhone from "@/components/SkipOnPhone";
 import IntroSplash from "@/components/IntroSplash";
 import HashAnchor from "@/components/HashAnchor";
@@ -72,6 +74,7 @@ export default async function Home() {
     faqLd(buildFaq(tFaq as unknown as Parameters<typeof buildFaq>[0], intlTag(locale))),
   );
   return (
+    <ClientMessages only={HOME_MESSAGES}>
     <div className="relative min-h-screen bg-[#f6f8fd] text-slate-800">
       <JsonLd data={seo} />
       {/* Ouverture façon Aurascan (2026-10-07) : à chaque chargement de la page. */}
@@ -407,5 +410,6 @@ export default async function Home() {
       <SiteFooter />
       </div>
     </div>
+    </ClientMessages>
   );
 }

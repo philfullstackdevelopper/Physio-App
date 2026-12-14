@@ -13,40 +13,62 @@
 // transmise directement à PostHog, et les bloqueurs de pub ne coupent pas la
 // mesure.
 
-import posthog from "posthog-js";
+//
+// Chargé APRÈS la page (2026-12-14) : c'est un gros script, qui occupait un
+// téléphone lent avant même que la page réponde. Les erreurs survenues entre
+// temps sont gardées puis envoyées.
+
+import { posthogReady } from "@/lib/analytics/posthogClient";
 import { scrubEvent } from "@/lib/analytics/privacy";
 
 const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
 
 if (key) {
-  try {
-    posthog.init(key, {
-      api_host: "/ingest",
-      ui_host: "https://eu.posthog.com",
-      defaults: "2026-08-30",
-      persistence: "memory",
-      person_profiles: "never",
-      capture_pageview: "history_change",
-      capture_pageleave: true,
-      autocapture: true,
-      mask_all_text: true,
-      mask_all_element_attributes: true,
-      disable_session_recording: true,
-      disable_surveys: true,
-      disable_product_tours: true,
-      disable_conversations: true,
-      disable_web_experiments: true,
-      // Erreurs du navigateur (pages mesurées seulement — même filtre) : lues
-      // par la routine de correction des bugs (docs/routine-bugs.md).
-      capture_exceptions: true,
-      // Clics qui ne font rien (bouton muet, page bloquée) : remplace
-      // l'enregistrement d'écran, texte masqué comme pour autocapture.
-      capture_dead_clicks: true,
-      advanced_disable_flags: true,
-      respect_dnt: true,
-      before_send: (event) => scrubEvent(event, window.location.pathname),
-    });
-  } catch {
-    // La mesure d'audience ne doit jamais casser le site.
-  }
+  const early: unknown[] = [];
+  const onError = (e: ErrorEvent) => early.push(e.error ?? e.message);
+  const onRejection = (e: PromiseRejectionEvent) => early.push(e.reason);
+  window.addEventListener("error", onError);
+  window.addEventListener("unhandledrejection", onRejection);
+
+  const start = async () => {
+    try {
+      const { default: posthog } = await import("posthog-js");
+      posthog.init(key, {
+        api_host: "/ingest",
+        ui_host: "https://eu.posthog.com",
+        defaults: "2026-08-30",
+        persistence: "memory",
+        person_profiles: "never",
+        capture_pageview: "history_change",
+        capture_pageleave: true,
+        autocapture: true,
+        mask_all_text: true,
+        mask_all_element_attributes: true,
+        disable_session_recording: true,
+        disable_surveys: true,
+        disable_product_tours: true,
+        disable_conversations: true,
+        disable_web_experiments: true,
+        // Erreurs du navigateur (pages mesurées seulement — même filtre) : lues
+        // par la routine de correction des bugs (docs/routine-bugs.md).
+        capture_exceptions: true,
+        // Clics qui ne font rien (bouton muet, page bloquée) : remplace
+        // l'enregistrement d'écran, texte masqué comme pour autocapture.
+        capture_dead_clicks: true,
+        advanced_disable_flags: true,
+        respect_dnt: true,
+        before_send: (event) => scrubEvent(event, window.location.pathname),
+      });
+      window.removeEventListener("error", onError);
+      window.removeEventListener("unhandledrejection", onRejection);
+      for (const error of early.slice(0, 5)) posthog.captureException(error);
+      posthogReady(posthog);
+    } catch {
+      // La mesure d'audience ne doit jamais casser le site.
+    }
+  };
+  const whenIdle = () =>
+    "requestIdleCallback" in window ? window.requestIdleCallback(start, { timeout: 4000 }) : setTimeout(start, 1500);
+  if (document.readyState === "complete") whenIdle();
+  else window.addEventListener("load", whenIdle, { once: true });
 }

@@ -21,7 +21,29 @@ function withAppName<T>(value: T): T {
 const FR_CODE_HINT = "Entrez le code reçu par e-mail. Pas reçu ? Regardez dans « Promotions » ou les spams.";
 const EN_CODE_HINT = "Enter the code we emailed you. Nothing? Check the Promotions tab or spam.";
 
-const fr = withAppName(frFR);
+// Écrans de Clerk que l'appli n'affiche jamais (profil, organisations,
+// facturation, clés d'API…) : leurs textes partaient dans le HTML de chaque
+// page, la moitié du pack (vitesse, 2026-12-14). Si l'un de ces écrans est
+// ajouté un jour, le retirer d'ici, sinon il s'affichera en anglais.
+const UNUSED = [
+  "apiKeys",
+  "billing",
+  "configureSSO",
+  "createOrganization",
+  "organizationList",
+  "organizationProfile",
+  "organizationSwitcher",
+  "reverification",
+  "taskChooseOrganization",
+  "userProfile",
+  "waitlist",
+];
+
+function usedScreens(pack: Loc): Loc {
+  return Object.fromEntries(Object.entries(pack).filter(([key]) => !UNUSED.includes(key))) as Loc;
+}
+
+const fr = withAppName(usedScreens(frFR));
 export const easyPhysioFR: Loc = {
   ...fr,
   formFieldInputPlaceholder__signUpPassword: "Créez un mot de passe",
@@ -31,7 +53,7 @@ export const easyPhysioFR: Loc = {
 
 // Même chose en anglais (interface en anglais, 2026-11-06) : pack officiel
 // enGB, nom d'application remplacé par « EasyPhysio », et le même complément.
-const en = withAppName(enGB);
+const en = withAppName(usedScreens(enGB));
 export const easyPhysioEN: typeof enGB = {
   ...en,
   formFieldInputPlaceholder__signUpPassword: "Create a password",

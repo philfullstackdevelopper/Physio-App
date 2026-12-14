@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { SignIn } from "@clerk/nextjs";
 import { brandedHeaderTitle } from "@/lib/clerk/brandedTitle";
+import LoginForm from "@/components/LoginForm";
 import LoginExerciseShowcase from "@/components/LoginExerciseShowcase";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { getTranslations } from "next-intl/server";
@@ -12,7 +13,17 @@ export async function generateMetadata() {
   return { title: t("loginTitle"), description: t("loginDescription") };
 }
 
-export default async function LoginPage() {
+type Props = {
+  params: Promise<{ rest?: string[] }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+
+export default async function LoginPage({ params, searchParams }: Props) {
+  // /login : notre formulaire, affiché tout de suite. Les étapes de Clerk
+  // (/login/factor-one, /login/sso-callback…) et ses liens (?__clerk_…) : ses
+  // propres écrans.
+  const { rest } = await params;
+  const clerkStep = !!rest?.length || Object.keys(await searchParams).some((k) => k.startsWith("__clerk"));
   const tShared = await getTranslations("auth.shared");
   const tLogin = await getTranslations("auth.login");
   // Doit tenir sur un seul écran, sans scroll, y compris sur le PC de Philippe
@@ -41,28 +52,29 @@ export default async function LoginPage() {
         {/* Left: login form */}
         <div className="flex flex-1 items-center justify-center px-4 pb-6 pt-16 lg:px-16 lg:py-4">
           <div className="w-full max-w-sm">
-            {/* Clerk sign-in component (localized in French via ClerkProvider).
-                Handles e-mail + password, "mot de passe oublié", and error
-                messages natively — no custom form code needed anymore. */}
-            <SignIn
-              fallbackRedirectUrl="/apres-connexion"
-              signUpUrl="/signup/kine"
-              appearance={{
-                elements: {
-                  rootBox: "w-full",
-                  cardBox: "w-full",
-                  // « pour continuer vers My Application » : nom d'appli Clerk
-                  // par défaut, en anglais, et une ligne de hauteur en moins.
-                  headerTitle: brandedHeaderTitle,
-                  headerSubtitle: "hidden",
-                  // Espacements Clerk resserrés (32px partout par défaut) pour
-                  // que la carte, champ mot de passe compris, tienne en 549px.
-                  card: { paddingTop: "1.5rem", paddingBottom: "1.5rem", gap: "1.25rem" },
-                  main: { gap: "1rem" },
-                  form: { gap: "1.25rem" },
-                },
-              }}
-            />
+            {clerkStep ? (
+              <SignIn
+                fallbackRedirectUrl="/apres-connexion"
+                signUpUrl="/signup/kine"
+                appearance={{
+                  elements: {
+                    rootBox: "w-full",
+                    cardBox: "w-full",
+                    // « pour continuer vers My Application » : nom d'appli Clerk
+                    // par défaut, en anglais, et une ligne de hauteur en moins.
+                    headerTitle: brandedHeaderTitle,
+                    headerSubtitle: "hidden",
+                    // Espacements Clerk resserrés (32px partout par défaut) pour
+                    // que la carte, champ mot de passe compris, tienne en 549px.
+                    card: { paddingTop: "1.5rem", paddingBottom: "1.5rem", gap: "1.25rem" },
+                    main: { gap: "1rem" },
+                    form: { gap: "1.25rem" },
+                  },
+                }}
+              />
+            ) : (
+              <LoginForm />
+            )}
             {/* Patient sans compte (audit du 2026-11-16) : il ne s'inscrit pas
                 ici, son kiné l'invite. Une ligne, pour ne pas chercher. */}
             <p className="mt-1.5 text-center text-xs leading-snug text-slate-500">

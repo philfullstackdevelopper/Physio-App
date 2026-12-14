@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, Plus_Jakarta_Sans } from "next/font/google";
-import { NextIntlClientProvider } from "next-intl";
+import ClientMessages from "@/components/ClientMessages";
+import { ROOT_MESSAGES } from "@/lib/i18n/clientMessages";
 import { pilotEndLabel, pilotFreeAccessActive } from "@/lib/billing/patientPlans";
 import { getLocale, getTranslations } from "next-intl/server";
 import CookieBanner from "@/components/CookieBanner";
@@ -106,7 +107,9 @@ export default async function RootLayout({
           data-new-gr-c-s-check-loaded. N'agit que sur les attributs de
           <body> lui-même, pas sur ses enfants. */}
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
-        <NextIntlClientProvider>
+        {/* Seulement les textes communs : chaque partie du site ajoute les siens
+            (lib/i18n/clientMessages.ts). */}
+        <ClientMessages only={ROOT_MESSAGES}>
           {/* Pas de <ClerkProvider> ici (audit vitesse du 2026-11-25) : il est
               posé seulement dans les parties qui utilisent Clerk
               (components/ClerkShell.tsx), pour que les pages publiques ne
@@ -117,7 +120,7 @@ export default async function RootLayout({
           <CookieBanner />
           {/* Garde l'offre « Installer » d'Android pour le bouton (lib/pwa/installPrompt.ts). */}
           <InstallPromptCatcher />
-        </NextIntlClientProvider>
+        </ClientMessages>
       </body>
     </html>
   );
