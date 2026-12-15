@@ -1996,6 +1996,7 @@ export const GUIDES: Guide[] = [
         title: "Forfait FAMI kiné : indicateurs, montants et logiciels",
         summary: "Le FAMI du kiné verse 490 € par an si les 5 indicateurs obligatoires sont remplis, plus 100 € pour l'exercice coordonné, 175 € pour des appareils connectés et 350 € pour la vidéotransmission, soit jusqu'à 1 115 € selon les montants publiés par ameli.fr.",
         faq: [
+          { q: "Combien vaut une séance de kiné en 2026 ?", a: "Le coefficient de l'acte multiplié par 2,21 € (2,43 € dans les DOM) : 17,88 € pour une lombalgie par exemple. Notre [calculateur de cotation kiné](/guides/cotation-kine-ngap-2026) donne le montant de chaque acte, avec déplacements et majorations." },
           { q: "Quel est le montant du FAMI pour un kiné ?", a: "490 € pour les 5 indicateurs obligatoires, et jusqu'à 1 115 € par an avec les indicateurs facultatifs (100 €, 175 € et 350 €), selon ameli.fr." },
           { q: "Quand le FAMI est-il versé ?", a: "L'année suivant l'année de référence, après la déclaration des indicateurs sur amelipro pendant la période de saisie." },
           { q: "Le FAMI finance-t-il un logiciel d'exercices ?", a: "Pas directement : le seul indicateur lié à un logiciel concerne le logiciel métier compatible DMP. Un logiciel d'exercices gratuit comme EasyPhysio n'en a pas besoin." },
@@ -2054,6 +2055,7 @@ export const GUIDES: Guide[] = [
         title: "FAMI allowance for French physios: indicators and amounts",
         summary: "France's FAMI pays physios €490 a year if the 5 mandatory indicators are met, plus €100 for coordinated care, €175 for connected devices and €350 for video equipment: up to €1,115 according to ameli.fr.",
         faq: [
+          { q: "How much is a physio session worth in 2026?", a: "The act's coefficient multiplied by €2.21 (€2.43 overseas): €17.88 for low back pain, for example. Our [physio billing code calculator](/guides/cotation-kine-ngap-2026) gives each act's amount, with travel and surcharges." },
           { q: "How much is the FAMI for a physio?", a: "€490 for the 5 mandatory indicators, and up to €1,115 a year with the optional ones (€100, €175 and €350), according to ameli.fr." },
           { q: "When is the FAMI paid?", a: "The year after the reference year, once the indicators are declared on amelipro during the entry period." },
           { q: "Does FAMI pay for exercise software?", a: "Not directly: the only software indicator concerns DMP-compatible practice software. Free exercise software like EasyPhysio doesn't need it." },
@@ -2207,25 +2209,26 @@ export const GUIDES: Guide[] = [
     audience: "patient",
     tool: "refund",
     published: "2026-12-06",
-    updated: "2026-12-09",
+    updated: "2026-12-15",
     text: {
       fr: {
         // Titre revu le 2026-12-09 : 5e sur « remboursement seance kine » mais
         // aucun clic ; on promet la réponse chiffrée dès le titre.
         title: "Remboursement séance kiné : 60 %, mutuelle, tiers payant",
-        summary: "Une séance de kiné est remboursée à 60 % par l'Assurance Maladie sur la base du tarif conventionnel (ex. 9,95 € sur 16,58 €), moins 1 € de franchise ; le reste peut être pris en charge par la mutuelle. Le calculateur ci-dessous estime votre reste à charge.",
+        summary: "Une séance de kiné est remboursée à 60 % par l'Assurance Maladie sur la base du tarif conventionnel (ex. 10,74 € sur 17,90 € en 2026), moins 1 € de franchise ; le reste peut être pris en charge par la mutuelle. Le calculateur ci-dessous estime votre reste à charge.",
         faq: [
-          { q: "Combien rembourse la Sécu pour une séance de kiné ?", a: "60 % du tarif conventionnel : par exemple 9,95 € pour une séance à 16,58 €, selon ameli.fr. Une franchise de 1 € par séance est retenue." },
+          { q: "Combien rembourse la Sécu pour une séance de kiné ?", a: "60 % du tarif conventionnel : par exemple 10,74 € pour une séance à 17,90 € (entorse de la cheville, NGAP en vigueur au 06/11/2026). Une franchise de 1 € par séance est retenue." },
+          { q: "Quel est le prix d'une séance de kiné ?", a: "La plupart des séances valent entre 17,66 € et 17,97 € au tarif conventionnel en 2026. Le détail : [prix d'une séance de kiné en 2026](/guides/prix-seance-kine)." },
           { q: "La mutuelle rembourse-t-elle le reste ?", a: "Elle peut prendre en charge les 40 % restants (ticket modérateur), selon votre contrat. Elle ne rembourse pas la franchise médicale." },
           { q: "Peut-on ne rien avancer chez le kiné ?", a: "Avec le tiers payant, l'Assurance Maladie paie directement le kiné. Il s'applique d'office notamment en ALD, en accident du travail ou pendant l'assurance maternité." },
         ],
         description:
-          "Une séance de kiné est remboursée à 60 % par l'Assurance Maladie (ex. 9,95 € sur 16,58 €), le reste par la mutuelle. Tiers payant, 100 %, franchise.",
+          "Une séance de kiné est remboursée à 60 % par l'Assurance Maladie (ex. 10,74 € sur 17,90 €), le reste par la mutuelle. Tiers payant, 100 %, franchise.",
         sections: [
           {
             heading: "Combien rembourse l'Assurance Maladie ?",
             paragraphs: [
-              "Une séance de kinésithérapie est remboursée à 60 % par l'Assurance Maladie (régime général), sur la base du tarif conventionnel. Exemple donné par ameli.fr : pour une séance de rééducation après une entorse à 16,58 €, l'Assurance Maladie prend en charge 9,95 €.",
+              "Une séance de kinésithérapie est remboursée à 60 % par l'Assurance Maladie (régime général), sur la base du tarif conventionnel. Exemple, d'après la NGAP publiée par ameli.fr (en vigueur au 6 novembre 2026) : pour une séance de rééducation d'une entorse de la cheville à 17,90 €, l'Assurance Maladie prend en charge 10,74 €, moins 1 € de franchise. Voir aussi [le prix d'une séance de kiné en 2026](/guides/prix-seance-kine).",
               "Les 40 % restants, le « ticket modérateur », peuvent être pris en charge par votre complémentaire santé (mutuelle), selon votre contrat.",
             ],
           },
@@ -2265,9 +2268,10 @@ export const GUIDES: Guide[] = [
       },
       en: {
         title: "Physio session reimbursement in France and tiers payant",
-        summary: "In France, a physio session is reimbursed at 60% by Assurance Maladie on the contracted rate (e.g. €9.95 of €16.58), minus a €1 deductible; your top-up insurer may cover the rest. The calculator below estimates what you pay.",
+        summary: "In France, a physio session is reimbursed at 60% by Assurance Maladie on the contracted rate (e.g. €10.74 of €17.90 in 2026), minus a €1 deductible; your top-up insurer may cover the rest. The calculator below estimates what you pay.",
         faq: [
-          { q: "How much does French health insurance reimburse for a physio session?", a: "60% of the contracted rate: e.g. €9.95 for a €16.58 session, according to ameli.fr. A €1 deductible per session is withheld." },
+          { q: "How much does French health insurance reimburse for a physio session?", a: "60% of the contracted rate: e.g. €10.74 for a €17.90 session (ankle sprain, NGAP in force on 06/11/2026). A €1 deductible per session is withheld." },
+          { q: "How much is a physio session in France?", a: "Most sessions cost €17.66 to €17.97 at the agreed rate in 2026. Details: [cost of a physio session in 2026](/guides/prix-seance-kine)." },
           { q: "Does the mutuelle cover the rest?", a: "It may cover the remaining 40% (ticket modérateur), depending on your contract. It can't cover the medical deductible." },
           { q: "Can I avoid paying upfront?", a: "With tiers payant, health insurance pays the physio directly. It applies automatically for long-term conditions (ALD), work accidents or maternity insurance." },
         ],
@@ -2277,7 +2281,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "How much does the health insurance reimburse?",
             paragraphs: [
-              "In France, a physiotherapy session is reimbursed at 60% by the national health insurance (general scheme), based on the agreed rate. Example given by ameli.fr: for a €16.58 rehab session after a sprain, the health insurance pays €9.95.",
+              "In France, a physiotherapy session is reimbursed at 60% by the national health insurance (general scheme), based on the agreed rate. Example, based on the NGAP published by ameli.fr (in force on 6 November 2026): for a €17.90 rehab session for an ankle sprain, the health insurance pays €10.74, minus the €1 deductible. See also [the cost of a physio session in 2026](/guides/prix-seance-kine).",
               "The remaining 40%, the \"ticket modérateur\", may be covered by your top-up health insurance (mutuelle), depending on your contract.",
             ],
           },
@@ -2860,6 +2864,163 @@ export const GUIDES: Guide[] = [
           { label: "Ameli: agreed rates for physiotherapists (checked 15/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs" },
           { label: "Assurance Maladie Auvergne-Rhône-Alpes: practical NGAP guide for physiotherapy (28/05/2026)", url: "https://local.pastel.cpam-isere.fr/wp-content/uploads/2026/08/GUIDE-PRATIQUE-DE-LA-NGAP-MASSO-KINESITHERAPIE_Assurance-Maladie-AURA_28-mai_2-2026.pdf" },
           { label: "Ameli: amendments to the physiotherapists' agreement (checked 15/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/textes-reference/convention/avenants" },
+          { label: "Ameli: medical deductible (checked 15/12/2026)", url: "https://www.ameli.fr/assure/remboursements/reste-charge/franchise-medicale" },
+        ],
+      },
+    },
+  },
+  {
+    // « prix séance kiné » / « tarif kiné » / « physio prix » (SEO, 2026-12-15) :
+    // une quinzaine de recherches de ce type en Search Console, positions 40-70.
+    // Chiffres : NGAP ameli.fr en vigueur au 06/11/2026, tarifs conventionnels
+    // ameli.fr, taux de remboursement et franchise ameli.fr. Rien de clinique.
+    slug: "prix-seance-kine",
+    audience: "patient",
+    published: "2026-12-15",
+    updated: "2026-12-15",
+    tool: "refund",
+    text: {
+      fr: {
+        title: "Prix d'une séance de kiné en 2026 : tarif, remboursement et reste à charge",
+        summary: "En 2026, une séance de kiné coûte le plus souvent entre 17,66 € et 17,97 € au tarif conventionnel (17,88 € pour une lombalgie, par exemple). L'Assurance Maladie en rembourse 60 %, moins 1 € de franchise, et la mutuelle peut prendre le reste : il vous reste en général 1 € par séance.",
+        faq: [
+          { q: "Quel est le prix d'une séance de kiné en 2026 ?", a: "Au tarif conventionnel, la plupart des séances valent entre 17,66 € et 17,97 € en métropole (par exemple 17,88 € pour une lombalgie, 17,90 € pour une entorse de la cheville), selon la NGAP publiée par ameli.fr. Un bilan-diagnostic vaut 23,65 €." },
+          { q: "Combien coûte une séance de kiné à domicile ?", a: "Le même tarif que la séance, plus une indemnité de déplacement de 2,50 € (4 € pour certaines rééducations), et des indemnités kilométriques hors agglomération. La visite à domicile doit être justifiée médicalement." },
+          { q: "Combien me reste-t-il à payer pour une séance de kiné ?", a: "Pour une séance à 17,88 €, l'Assurance Maladie verse 9,73 € (60 % moins 1 € de franchise) et une mutuelle qui rembourse le ticket modérateur verse 7,15 € : il vous reste 1 €, la franchise, que la mutuelle ne peut pas rembourser." },
+          { q: "Le kiné peut-il demander plus que le tarif ?", a: "Un kiné conventionné doit appliquer les tarifs de l'Assurance Maladie. Seul un dépassement exceptionnel est permis, à votre demande particulière (horaire ou lieu) ; il n'est pas remboursé et doit vous être annoncé." },
+          { q: "Ces prix valent-ils en Belgique, en Suisse ou au Québec ?", a: "Non : cette page concerne la France. En Belgique, en Suisse et au Québec, les tarifs de physiothérapie et leur remboursement suivent d'autres règles ; renseignez-vous auprès de votre mutualité, de votre assurance ou de votre physiothérapeute." },
+        ],
+        description:
+          "Prix d'une séance de kiné en 2026 : 17,66 € à 17,97 € au tarif conventionnel, 60 % remboursés, à domicile, bilan, dépassements. Ce qu'il vous reste à payer.",
+        sections: [
+          {
+            heading: "Le tarif d'une séance de kiné en 2026",
+            paragraphs: [
+              "En France, le prix d'une séance chez un kiné conventionné est fixé par l'Assurance Maladie : c'est un coefficient, propre à chaque type de rééducation, multiplié par la valeur de la lettre clé, 2,21 € en métropole et 2,43 € dans les DOM. D'après la NGAP publiée par ameli.fr (version en vigueur au 6 novembre 2026) :",
+            ],
+            bullets: [
+              "la plupart des séances valent entre 17,66 € et 17,97 € : 17,88 € pour une lombalgie ou une tendinopathie de l'épaule, 17,90 € pour une entorse de la cheville, 17,86 € après une ligamentoplastie du genou (LCA) ;",
+              "le bilan-diagnostic du kiné, en début de traitement puis à intervalles réguliers, vaut 23,65 € ;",
+              "les rééducations plus lourdes valent davantage : 21,64 € quand plusieurs régions du corps sont touchées, 19,89 € après un AVC (hémiplégie), jusqu'à 26,54 € pour une paraplégie ;",
+              "dans les DOM, comptez environ 10 % de plus (19,66 € pour une lombalgie).",
+            ],
+          },
+          {
+            heading: "Ce que vous payez vraiment",
+            paragraphs: [
+              "L'Assurance Maladie rembourse 60 % du tarif, moins une franchise de 1 € par séance (au plus 4 € par jour et 70 € par an). La mutuelle rembourse en général le reste du tarif, appelé ticket modérateur. Exemple pour une séance à 17,88 € :",
+            ],
+            bullets: [
+              "Assurance Maladie : 10,73 €, moins 1 € de franchise, soit 9,73 € ;",
+              "mutuelle : 7,15 € (le ticket modérateur) ;",
+              "reste pour vous : 1 €, la franchise, qu'aucune mutuelle ne peut rembourser.",
+            ],
+          },
+          {
+            heading: "Quand c'est remboursé à 100 %",
+            paragraphs: [
+              "L'Assurance Maladie prend en charge 100 % du tarif pour la rééducation liée à une affection de longue durée (ALD), à un accident du travail ou à une maladie professionnelle, et pendant la grossesse à partir du 6e mois (assurance maternité). Dans ces cas, le kiné applique le tiers payant : vous n'avancez pas les frais. Les mineurs, les bénéficiaires de la complémentaire santé solidaire ou de l'AME et les femmes enceintes à partir du 6e mois ne paient pas de franchise. Voir [le tiers payant chez le kiné](/guides/kine-tiers-payant).",
+            ],
+          },
+          {
+            heading: "À domicile, la nuit ou le dimanche",
+            paragraphs: ["Le prix de la séance ne change pas, mais s'y ajoutent, quand c'est médicalement justifié :"],
+            bullets: [
+              "une indemnité de déplacement de 2,50 € (4 € pour certaines rééducations, neurologiques ou respiratoires notamment) ;",
+              "hors agglomération, des indemnités kilométriques (0,38 € par kilomètre en plaine, 0,61 € en montagne, après un abattement) ;",
+              "une majoration de 9,15 € la nuit ou de 7,62 € le dimanche et les jours fériés.",
+            ],
+          },
+          {
+            heading: "Dépassements et soins non remboursés",
+            paragraphs: [
+              "Un kiné conventionné ne peut pas fixer librement le prix d'une séance remboursable. Seul un dépassement exceptionnel est permis, si vous demandez un horaire ou un lieu particulier pour votre confort ; il n'est pas remboursé. Certains services ne figurent pas dans la nomenclature (programme d'exercices suivi entre les séances, par exemple) : ils ne sont pas remboursés et leur prix doit vous être annoncé avant.",
+              "Les kinés eux-mêmes trouvent le détail des codes dans notre [calculateur de cotation kiné](/guides/cotation-kine-ngap-2026).",
+            ],
+          },
+          {
+            heading: "Tirer le meilleur de vos séances",
+            paragraphs: [
+              "La rééducation se joue aussi entre les rendez-vous : demandez à votre kiné quels exercices faire chez vous et à quel rythme. Voir [les exercices de kiné à la maison](/guides/exercices-kine-a-la-maison).",
+            ],
+          },
+        ],
+        sources: [
+          { label: "Ameli : NGAP, version en vigueur au 06/11/2026 (Titre XIV, consultée le 15/12/2026)", url: "https://www.ameli.fr/sites/default/files/Documents/NGAP%2006.11.2026%20VF.pdf" },
+          { label: "Ameli : tarifs conventionnels des masseurs-kinésithérapeutes (consultée le 15/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs" },
+          { label: "Ameli : tableaux des taux de remboursement (consultée le 15/12/2026)", url: "https://www.ameli.fr/assure/remboursements/rembourse/tableau-recapitulatif-taux-remboursement" },
+          { label: "Ameli : franchise médicale (consultée le 15/12/2026)", url: "https://www.ameli.fr/assure/remboursements/reste-charge/franchise-medicale" },
+        ],
+      },
+      en: {
+        title: "Cost of a physio session in France in 2026: price, reimbursement and what you pay",
+        summary: "In 2026, a physio session in France usually costs €17.66 to €17.97 at the agreed rate (€17.88 for low back pain, for example). French health insurance reimburses 60%, minus a €1 deductible, and a top-up insurer can cover the rest: you usually pay €1 per session.",
+        faq: [
+          { q: "How much is a physio session in France in 2026?", a: "At the agreed rate, most sessions cost €17.66 to €17.97 in mainland France (e.g. €17.88 for low back pain, €17.90 for an ankle sprain), according to the NGAP published by ameli.fr. A diagnostic assessment costs €23.65." },
+          { q: "How much does a home physio visit cost?", a: "The same rate as the session, plus a travel allowance of €2.50 (€4 for some types of rehabilitation) and mileage outside the town. The home visit must be medically justified." },
+          { q: "How much do I pay out of pocket?", a: "For a €17.88 session, health insurance pays €9.73 (60% minus the €1 deductible) and a top-up insurer covering the remainder pays €7.15: you pay €1, the deductible, which top-up insurers cannot reimburse." },
+          { q: "Can a physio charge more than the agreed rate?", a: "A physio under the national agreement must apply the health-insurance rates. Only an exceptional extra fee is allowed, at your specific request (time or place); it is not reimbursed and must be announced to you." },
+          { q: "Do these prices apply in Belgium, Switzerland or Canada?", a: "No: this page is about France. In Belgium, Switzerland and Quebec, physiotherapy fees and reimbursement follow other rules; ask your health fund, your insurer or your physiotherapist." },
+        ],
+        description:
+          "Cost of a physio session in France in 2026: €17.66 to €17.97 at the agreed rate, 60% reimbursed, home visits, assessments, extra fees. What you actually pay.",
+        sections: [
+          {
+            heading: "The price of a physio session in 2026",
+            paragraphs: [
+              "In France, the price of a session with a physio under the national agreement is set by the health insurance: a coefficient specific to each type of rehabilitation, multiplied by the key-letter value, €2.21 in mainland France and €2.43 in the overseas departments. According to the NGAP published by ameli.fr (version in force on 6 November 2026):",
+            ],
+            bullets: [
+              "most sessions cost €17.66 to €17.97: €17.88 for low back pain or shoulder tendinopathy, €17.90 for an ankle sprain, €17.86 after knee ligament (ACL) reconstruction;",
+              "the physio's diagnostic assessment, at the start of treatment and at regular intervals, costs €23.65;",
+              "heavier rehabilitation costs more: €21.64 when several body areas are affected, €19.89 after a stroke (hemiplegia), up to €26.54 for paraplegia;",
+              "in the overseas departments, count about 10% more (€19.66 for low back pain).",
+            ],
+          },
+          {
+            heading: "What you actually pay",
+            paragraphs: [
+              "French health insurance reimburses 60% of the rate, minus a €1 deductible per session (at most €4 a day and €70 a year). Top-up insurance usually covers the rest of the rate, called the ticket modérateur. Example for a €17.88 session:",
+            ],
+            bullets: [
+              "health insurance: €10.73, minus the €1 deductible, i.e. €9.73;",
+              "top-up insurance: €7.15 (the ticket modérateur);",
+              "left for you: €1, the deductible, which no top-up insurer can reimburse.",
+            ],
+          },
+          {
+            heading: "When it is covered at 100%",
+            paragraphs: [
+              "Health insurance covers 100% of the rate for rehabilitation linked to a long-term condition (ALD), a work accident or occupational disease, and during pregnancy from the 6th month (maternity insurance). In those cases the physio applies third-party payment: you pay nothing upfront. Minors, beneficiaries of the CSS or AME schemes and women from the 6th month of pregnancy pay no deductible. See [third-party payment at the physio](/guides/kine-tiers-payant).",
+            ],
+          },
+          {
+            heading: "At home, at night or on Sundays",
+            paragraphs: ["The session price does not change, but these are added when medically justified:"],
+            bullets: [
+              "a travel allowance of €2.50 (€4 for some types of rehabilitation, notably neurological or respiratory);",
+              "outside the town, mileage (€0.38 per km on flat land, €0.61 in mountains, after a deduction);",
+              "a surcharge of €9.15 at night or €7.62 on Sundays and public holidays.",
+            ],
+          },
+          {
+            heading: "Extra fees and non-reimbursed care",
+            paragraphs: [
+              "A physio under the national agreement cannot freely set the price of a reimbursable session. Only an exceptional extra fee is allowed, if you ask for a particular time or place for your convenience; it is not reimbursed. Some services are outside the nomenclature (a home exercise programme followed between sessions, for example): they are not reimbursed and their price must be announced beforehand.",
+              "Physios will find the code details in our [physio billing code calculator](/guides/cotation-kine-ngap-2026).",
+            ],
+          },
+          {
+            heading: "Getting the most from your sessions",
+            paragraphs: [
+              "Rehabilitation also happens between appointments: ask your physio which exercises to do at home and how often. See [physio exercises at home](/guides/exercices-kine-a-la-maison).",
+            ],
+          },
+        ],
+        sources: [
+          { label: "Ameli: NGAP, version in force on 06/11/2026 (Title XIV, checked 15/12/2026)", url: "https://www.ameli.fr/sites/default/files/Documents/NGAP%2006.11.2026%20VF.pdf" },
+          { label: "Ameli: agreed rates for physiotherapists (checked 15/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs" },
+          { label: "Ameli: reimbursement rate tables (checked 15/12/2026)", url: "https://www.ameli.fr/assure/remboursements/rembourse/tableau-recapitulatif-taux-remboursement" },
           { label: "Ameli: medical deductible (checked 15/12/2026)", url: "https://www.ameli.fr/assure/remboursements/reste-charge/franchise-medicale" },
         ],
       },
