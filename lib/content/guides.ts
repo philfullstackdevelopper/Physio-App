@@ -433,7 +433,7 @@ export const GUIDES: Guide[] = [
             heading: "Est-ce que ça aide le patient à s'y tenir ?",
             paragraphs: [
               "Un patient qui sait que son kiné verra ses séances a une raison de plus de les faire. La séance guidée aide aussi (voir les [5 principes d'un programme d'exercices à domicile](/guides/programme-exercices-domicile-patient)) : chaque exercice est montré en vidéo ou en dessin, avec les répétitions et les temps de repos, et un téléphone suffit, sans caméra ni montre connectée.",
-              "EasyPhysio est un [logiciel d'exercices gratuit pour le kiné](/guides/logiciel-exercices-kine-gratuit), sans abonnement ni limite de patients. Le kiné choisit les exercices et ajuste le programme ; l'application ne remplace ni le bilan ni les séances au cabinet.",
+              "EasyPhysio ne coûte rien au kiné, quel que soit son nombre de patients (voir [le logiciel d'exercices gratuit](/guides/logiciel-exercices-kine-gratuit)). Le kiné choisit les exercices et ajuste le programme ; l'application ne remplace ni le bilan ni les séances au cabinet.",
             ],
           },
         ],
@@ -471,7 +471,7 @@ export const GUIDES: Guide[] = [
             heading: "Does it help the patient stick to it?",
             paragraphs: [
               "A patient who knows their physio will see their sessions has one more reason to do them. The guided session helps too (see the [5 principles of a home exercise programme](/guides/programme-exercices-domicile-patient)): each exercise is shown on video or as a drawing, with repetitions and rest times, and a phone is enough, with no camera or smartwatch.",
-              "EasyPhysio is [free exercise software for physios](/guides/logiciel-exercices-kine-gratuit), with no subscription and no patient limit. The physio chooses the exercises and adjusts the programme; the app replaces neither the assessment nor the sessions in the clinic.",
+              "EasyPhysio costs the physio nothing, however many patients they have (see [free exercise software for physios](/guides/logiciel-exercices-kine-gratuit)). The physio chooses the exercises and adjusts the programme; the app replaces neither the assessment nor the sessions in the clinic.",
             ],
           },
         ],
@@ -516,7 +516,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Après l'envoi : suivre et ajuster",
             paragraphs: [
-              "Vous voyez qui a fait ses séances et qui a eu mal, et vous ajustez le programme à distance (voir [savoir si votre patient fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices)). EasyPhysio est un [logiciel d'exercices gratuit pour le kiné](/guides/logiciel-exercices-kine-gratuit), sans abonnement ni limite de patients ; la [démo](/demo) s'essaie sans inscription. Pour un patient qui préfère le papier, voir [la fiche d'exercices à imprimer en PDF](/guides/fiche-exercices-kine-imprimer-pdf).",
+              "Vous voyez qui a fait ses séances et qui a eu mal, et vous ajustez le programme à distance (voir [savoir si votre patient fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices)). Le kiné n'a rien à payer pour l'utiliser (voir [le logiciel d'exercices gratuit](/guides/logiciel-exercices-kine-gratuit)), et la [démo](/demo) montre l'application avec des patients fictifs. Pour un patient qui préfère le papier, voir [la fiche d'exercices à imprimer en PDF](/guides/fiche-exercices-kine-imprimer-pdf).",
             ],
           },
         ],
@@ -553,7 +553,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "What you see afterwards",
             paragraphs: [
-              "You see who did their sessions and who had pain, and you adjust the programme remotely (see [how to know if your patient does their home exercises](/guides/savoir-si-patient-fait-ses-exercices)). EasyPhysio is [free exercise software for physios](/guides/logiciel-exercices-kine-gratuit), with no subscription and no patient limit; the [demo](/demo) works without signing up. For a patient who prefers paper, see [printable exercise sheets as PDF](/guides/fiche-exercices-kine-imprimer-pdf).",
+              "You see who did their sessions and who had pain, and you adjust the programme remotely (see [how to know if your patient does their home exercises](/guides/savoir-si-patient-fait-ses-exercices)). The physio pays nothing to use it (see [free exercise software](/guides/logiciel-exercices-kine-gratuit)), and the [demo](/demo) shows the app with fictional patients. For a patient who prefers paper, see [printable exercise sheets as PDF](/guides/fiche-exercices-kine-imprimer-pdf).",
             ],
           },
         ],
@@ -602,7 +602,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Le retour au kiné",
             paragraphs: [
-              "Le kiné voit les séances faites et la douleur notée, et peut ajuster le programme à distance (voir [savoir si votre patient fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices)). EasyPhysio est un [logiciel d'exercices gratuit pour le kiné](/guides/logiciel-exercices-kine-gratuit), sans abonnement ni limite de patients ; la [démo](/demo) s'essaie sans inscription.",
+              "Le kiné voit les séances faites et la douleur notée, et peut ajuster le programme à distance (voir [savoir si votre patient fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices)). Côté kiné, EasyPhysio est [gratuit](/guides/logiciel-exercices-kine-gratuit) ; la [démo](/demo) montre la version sur téléphone, avec des patients fictifs.",
             ],
           },
         ],
@@ -643,7 +643,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "What the physio gains",
             paragraphs: [
-              "The physio sees sessions done and pain noted, and can adjust the programme remotely (see [how to know if your patient does their home exercises](/guides/savoir-si-patient-fait-ses-exercices)). EasyPhysio is [free exercise software for physios](/guides/logiciel-exercices-kine-gratuit), with no subscription and no patient limit; the [demo](/demo) works without signing up.",
+              "The physio sees sessions done and pain noted, and can adjust the programme remotely (see [how to know if your patient does their home exercises](/guides/savoir-si-patient-fait-ses-exercices)). For the physio, EasyPhysio is [free](/guides/logiciel-exercices-kine-gratuit); the [demo](/demo) shows the phone version with fictional patients.",
             ],
           },
         ],
@@ -721,7 +721,7 @@ export const GUIDES: Guide[] = [
             heading: "À savoir",
             paragraphs: [
               "Plusieurs éditeurs affichent un prix « après FAMI » : le forfait d'aide à la modernisation et à l'informatisation de l'Assurance Maladie est une aide annuelle versée si le kiné remplit des indicateurs, qui peut compenser une partie du coût. Détails : [le forfait FAMI du kiné](/guides/forfait-fami-kine).",
-              "Cette page est publiée par EasyPhysio. Les prix des autres logiciels peuvent changer : vérifiez-les sur le site de chaque éditeur, dont les liens figurent ci-dessous. Vous utilisez un autre logiciel ? Voir les alternatives gratuites à [Physitrack](/guides/alternative-physitrack), [MedBridge](/guides/alternative-medbridge), [Wibbi (ex-Physiotec)](/guides/alternative-wibbi-physiotec), [SimpleSet](/guides/alternative-simpleset) et [Rehab My Patient](/guides/alternative-rehab-my-patient). Pour voir EasyPhysio avant de créer un compte, la [démo](/demo) s'essaie sans inscription.",
+              "Cette page est publiée par EasyPhysio. Les prix des autres logiciels peuvent changer : vérifiez-les sur le site de chaque éditeur, dont les liens figurent ci-dessous. Vous utilisez un autre logiciel ? Voir les alternatives gratuites à [Physitrack](/guides/alternative-physitrack), [MedBridge](/guides/alternative-medbridge), [Wibbi (ex-Physiotec)](/guides/alternative-wibbi-physiotec), [SimpleSet](/guides/alternative-simpleset) et [Rehab My Patient](/guides/alternative-rehab-my-patient). Pour voir EasyPhysio avant de créer un compte, ouvrez la [démo](/demo).",
             ],
           },
         ],
@@ -795,7 +795,7 @@ export const GUIDES: Guide[] = [
             heading: "Good to know",
             paragraphs: [
               "Several French vendors show a price \"after FAMI\": this yearly French health-insurance allowance, paid when the physio meets set indicators, can offset part of the cost. Details: [the FAMI allowance for physios](/guides/forfait-fami-kine).",
-              "This page is published by EasyPhysio. Other vendors' prices may change: check them on each vendor's website, linked below. Using another tool? See the free alternatives to [Physitrack](/guides/alternative-physitrack), [MedBridge](/guides/alternative-medbridge), [Wibbi (formerly Physiotec)](/guides/alternative-wibbi-physiotec), [SimpleSet](/guides/alternative-simpleset) and [Rehab My Patient](/guides/alternative-rehab-my-patient). To see EasyPhysio before creating an account, the [demo](/demo) works without signing up.",
+              "This page is published by EasyPhysio. Other vendors' prices may change: check them on each vendor's website, linked below. Using another tool? See the free alternatives to [Physitrack](/guides/alternative-physitrack), [MedBridge](/guides/alternative-medbridge), [Wibbi (formerly Physiotec)](/guides/alternative-wibbi-physiotec), [SimpleSet](/guides/alternative-simpleset) and [Rehab My Patient](/guides/alternative-rehab-my-patient). To see EasyPhysio before creating an account, open the [demo](/demo).",
             ],
           },
         ],
@@ -856,7 +856,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Qui paie, avec chaque outil",
             paragraphs: [
-              "Avec Physitrack, c'est le praticien qui paie son abonnement ; l'application patient est gratuite.",
+              "Avec Physitrack, le praticien paie son abonnement et l'application patient est gratuite : à 23,99 $ HT par mois, cela fait 287,88 $ HT par an et par praticien.",
               "Avec EasyPhysio, le kiné ne paie rien. Le patient qui souscrit au suivi paie l'accès à l'application ({low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai) et, à son kiné, le prix du programme fixé par celui-ci ({kine} € par mois par défaut), versé sur le compte du kiné sans commission. Le kiné peut donc être [rémunéré pour son suivi entre les séances](/guides/suivi-entre-seances-kine-remuneration).",
             ],
           },
@@ -869,7 +869,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Passer de Physitrack à EasyPhysio",
             paragraphs: [
-              "Rien à migrer d'un coup : créez votre compte, composez un premier programme pour un nouveau patient, et gardez votre outil actuel pour les patients en cours le temps de comparer. La [démo](/demo) s'essaie sans inscription, avec des patients fictifs. Le [comparatif des prix des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine) détaille les autres options (Andrew, Axomove, Hexfit, KineHub, Physiom, Weasyo).",
+              "Rien à migrer d'un coup : créez votre compte, composez un premier programme pour un nouveau patient, et gardez votre outil actuel pour les patients en cours le temps de comparer. En attendant, la [démo](/demo) permet de tout tester avec des patients fictifs. Le [comparatif des prix des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine) détaille les autres options (Andrew, Axomove, Hexfit, KineHub, Physiom, Weasyo).",
             ],
           },
         ],
@@ -911,7 +911,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Who pays, with each tool",
             paragraphs: [
-              "With Physitrack, the practitioner pays the subscription; the patient app is free.",
+              "With Physitrack, the practitioner pays the subscription and the patient app is free: at $23.99 a month excluding tax, that is $287.88 a year per practitioner.",
               "With EasyPhysio, the physio pays nothing. A patient who subscribes to follow-up pays for app access (€{low} to €{high} a month depending on commitment, after a {trial}-day trial) and, to their physio, the programme price the physio sets (€{kine} a month by default), paid into the physio's own account with no commission. The physio can therefore be [paid for follow-up between sessions](/guides/suivi-entre-seances-kine-remuneration).",
             ],
           },
@@ -924,7 +924,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Switching from Physitrack to EasyPhysio",
             paragraphs: [
-              "Nothing to migrate in one go: create your account, build a first programme for a new patient, and keep your current tool for ongoing patients while you compare. The [demo](/demo) works without signing up, with fictional patients. The [exercise software price comparison](/guides/comparatif-logiciel-exercices-kine) covers other options.",
+              "Nothing to migrate in one go: create your account, build a first programme for a new patient, and keep your current tool for ongoing patients while you compare. Meanwhile, the [demo](/demo) lets you test everything with fictional patients. The [exercise software price comparison](/guides/comparatif-logiciel-exercices-kine) covers other options.",
             ],
           },
         ],
@@ -976,8 +976,8 @@ export const GUIDES: Guide[] = [
           {
             heading: "Qui paie, avec chaque outil",
             paragraphs: [
-              "Avec MedBridge, c'est le cabinet qui paie, par praticien.",
-              "Avec EasyPhysio, le kiné ne paie rien. Le patient qui souscrit au suivi paie l'accès à l'application ({low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai) et, à son kiné, le prix du programme fixé par celui-ci ({kine} € par mois par défaut), versé sur le compte du kiné sans commission.",
+              "Avec MedBridge, le cabinet paie par praticien : à 329 $ par an chacun, un cabinet de 3 kinés paie 987 $ par an. Avec la formule Care Essentials, les 300 programmes inclus sont mis en commun ; à 400 programmes dans l'année, les 100 de plus coûtent 150 $ (1,50 $ chacun), soit 1 137 $ au total.",
+              "Avec EasyPhysio, ces trois kinés ne paient rien et il n'y a pas de quota de programmes. Ce sont les patients qui choisissent le suivi qui paient : l'accès à l'application ({low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai) et, à leur kiné, le prix du programme qu'il fixe ({kine} € par mois par défaut), versé sur son compte sans commission.",
             ],
           },
           {
@@ -989,7 +989,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Essayer EasyPhysio",
             paragraphs: [
-              "La [démo](/demo) s'essaie sans inscription, avec des patients fictifs. Voir aussi [l'alternative gratuite à Physitrack](/guides/alternative-physitrack) et le [comparatif des prix des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine).",
+              "Pour comparer sur pièces, ouvrez la [démo](/demo) : pas de compte à créer, des patients fictifs, et vous voyez ce que reçoit le patient sur son téléphone. Si vous hésitez aussi avec Physitrack, voir [Physitrack : prix et alternative](/guides/alternative-physitrack) ; les autres prix sont dans le [comparatif des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine).",
             ],
           },
         ],
@@ -1029,8 +1029,8 @@ export const GUIDES: Guide[] = [
           {
             heading: "Who pays, with each tool",
             paragraphs: [
-              "With MedBridge, the practice pays per seat.",
-              "With EasyPhysio, the physio pays nothing. A patient who subscribes to follow-up pays for app access (€{low} to €{high} a month depending on commitment, after a {trial}-day trial) and, to their physio, the program price the physio sets (€{kine} a month by default), paid into the physio's own account with no commission.",
+              "With MedBridge, the practice pays per seat: at $329 a year each, a 3-physio practice pays $987 a year. On Care Essentials the 300 included programs are pooled; at 400 programs in a year, the extra 100 cost $150 ($1.50 each), so $1,137 in total.",
+              "With EasyPhysio, those three physios pay nothing and there is no program quota. The cost sits with the patients who choose follow-up: app access (€{low} to €{high} a month depending on commitment, after a {trial}-day trial) and, to their physio, the program price the physio sets (€{kine} a month by default), paid into the physio's own account with no commission.",
             ],
           },
           {
@@ -1042,7 +1042,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Try EasyPhysio",
             paragraphs: [
-              "The [demo](/demo) works without signing up, with fictional patients. See also [the free Physitrack alternative](/guides/alternative-physitrack) and the [exercise software price comparison](/guides/comparatif-logiciel-exercices-kine).",
+              "To compare side by side, open the [demo](/demo): no account needed, fictional patients, and you see what the patient gets on their phone. If you are also weighing Physitrack, see [Physitrack pricing and alternative](/guides/alternative-physitrack); other prices are in the [exercise software price comparison](/guides/comparatif-logiciel-exercices-kine).",
             ],
           },
         ],
@@ -1092,8 +1092,8 @@ export const GUIDES: Guide[] = [
           {
             "heading": "Qui paie, avec chaque outil",
             "paragraphs": [
-              "Avec Rehab My Patient, c'est le kiné ou le cabinet qui paie l'abonnement.",
-              "Avec EasyPhysio, le kiné ne paie rien. Le patient qui souscrit au suivi paie l'accès à l'application ({low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai) et, à son kiné, le prix du programme fixé par celui-ci ({kine} € par mois par défaut), versé sur le compte du kiné sans commission."
+              "Avec Rehab My Patient, le kiné ou le cabinet paie l'abonnement, au mois ou à l'année : pour un praticien, 11,42 £ par mois font 137,04 £ sur douze mois, contre 123,34 £ en payant l'année d'avance.",
+              "Avec EasyPhysio, le kiné ne paie ni au mois ni à l'année. Le patient qui choisit le suivi règle deux choses distinctes : l'accès à l'application ({low} € à {high} € par mois selon la durée d'engagement, après {trial} jours d'essai) et le programme de son kiné, au prix fixé par celui-ci ({kine} € par mois par défaut), versé au kiné sans commission pour EasyPhysio."
             ]
           },
           {
@@ -1105,7 +1105,7 @@ export const GUIDES: Guide[] = [
           {
             "heading": "Essayer EasyPhysio",
             "paragraphs": [
-              "La [démo](/demo) s'essaie sans inscription, avec des patients fictifs. Voir aussi [l'alternative gratuite à Physitrack](/guides/alternative-physitrack) et le [comparatif des prix des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine)."
+              "Si vos patients sont en France, l'hébergement des données compte autant que le prix : voir [ce qu'impose l'hébergement HDS](/guides/appli-kine-hebergement-hds). La [démo](/demo) montre l'application côté kiné et côté patient avec des patients fictifs, sans compte à créer ; le [comparatif des prix](/guides/comparatif-logiciel-exercices-kine) liste les autres logiciels."
             ]
           }
         ],
@@ -1153,8 +1153,8 @@ export const GUIDES: Guide[] = [
           {
             "heading": "Who pays, with each tool",
             "paragraphs": [
-              "With Rehab My Patient, the physio or the clinic pays the subscription.",
-              "With EasyPhysio, the physio pays nothing. A patient who subscribes to follow-up pays for app access (€{low} to €{high} a month depending on commitment, after a {trial}-day trial) and, to their physio, the program price the physio sets (€{kine} a month by default), paid into the physio's own account with no commission."
+              "With Rehab My Patient, the physio or the clinic pays the subscription, monthly or yearly: for one practitioner, £11.42 a month adds up to £137.04 over twelve months, against £123.34 paid a year upfront.",
+              "With EasyPhysio, the physio pays neither monthly nor yearly. A patient who opts for follow-up pays two separate things: app access (€{low} to €{high} a month depending on commitment length, after a {trial}-day trial) and their physio's program, at the price the physio sets (€{kine} a month by default), paid to the physio with no commission for EasyPhysio."
             ]
           },
           {
@@ -1166,7 +1166,7 @@ export const GUIDES: Guide[] = [
           {
             "heading": "Try EasyPhysio",
             "paragraphs": [
-              "The [demo](/demo) works without signing up, with fictional patients. See also [the free Physitrack alternative](/guides/alternative-physitrack) and the [exercise software price comparison](/guides/comparatif-logiciel-exercices-kine)."
+              "If your patients are in France, where the data is hosted matters as much as the price: see [what HDS hosting requires](/guides/appli-kine-hebergement-hds). The [demo](/demo) shows the app from the physio's and the patient's side with fictional patients, no account needed; the [price comparison](/guides/comparatif-logiciel-exercices-kine) lists the other tools."
             ]
           }
         ],
@@ -1223,8 +1223,8 @@ export const GUIDES: Guide[] = [
           {
             "heading": "Qui paie, avec chaque outil",
             "paragraphs": [
-              "Avec SimpleSet, c'est le cabinet qui paie, par praticien.",
-              "Avec EasyPhysio, le kiné ne paie rien. Le patient qui souscrit au suivi paie l'accès à l'application ({low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai) et, à son kiné, le prix du programme fixé par celui-ci ({kine} € par mois par défaut), versé sur le compte du kiné sans commission."
+              "Avec SimpleSet, le coût suit la taille de l'équipe : à 14,24 $ US par praticien et par mois, un cabinet de 4 praticiens paie 683,52 $ US par an, ou 615,17 $ US avec la remise annuelle de 10 %.",
+              "Avec EasyPhysio, ajouter un kiné au cabinet ne coûte rien. Le coût est porté par les patients qui souscrivent au suivi : l'application ({low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai) et le programme facturé par leur kiné ({kine} € par mois par défaut, prix fixé par le kiné), qui revient en entier au kiné."
             ]
           },
           {
@@ -1236,7 +1236,7 @@ export const GUIDES: Guide[] = [
           {
             "heading": "Essayer EasyPhysio",
             "paragraphs": [
-              "La [démo](/demo) s'essaie sans inscription, avec des patients fictifs. Voir aussi [l'alternative gratuite à Physitrack](/guides/alternative-physitrack) et le [comparatif des prix des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine)."
+              "Pour voir les consignes telles que vos patients les liront, ouvrez la [démo](/demo) : des patients fictifs, aucun compte à créer. Les autres options et leurs prix sont dans le [comparatif des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine), dont [Physitrack](/guides/alternative-physitrack)."
             ]
           }
         ],
@@ -1280,8 +1280,8 @@ export const GUIDES: Guide[] = [
           {
             "heading": "Who pays, with each tool",
             "paragraphs": [
-              "With SimpleSet, the clinic pays per clinician.",
-              "With EasyPhysio, the physio pays nothing. A patient who subscribes to follow-up pays for app access (€{low} to €{high} a month depending on commitment, after a {trial}-day trial) and, to their physio, the program price the physio sets (€{kine} a month by default), paid into the physio's own account with no commission."
+              "With SimpleSet, cost grows with the team: at US$14.24 per clinician per month, a 4-clinician practice pays US$683.52 a year, or US$615.17 with the 10% yearly discount.",
+              "With EasyPhysio, adding a physio to the practice costs nothing. The cost is carried by the patients who subscribe to follow-up: the app (€{low} to €{high} a month depending on commitment, after a {trial}-day trial) and the program their physio bills (€{kine} a month by default, price set by the physio), which goes to the physio in full."
             ]
           },
           {
@@ -1293,7 +1293,7 @@ export const GUIDES: Guide[] = [
           {
             "heading": "Try EasyPhysio",
             "paragraphs": [
-              "The [demo](/demo) works without signing up, with fictional patients. See also [the free Physitrack alternative](/guides/alternative-physitrack) and the [exercise software price comparison](/guides/comparatif-logiciel-exercices-kine)."
+              "To see the instructions the way your patients will read them, open the [demo](/demo): fictional patients, no account needed. Other options and their prices are in the [exercise software price comparison](/guides/comparatif-logiciel-exercices-kine), including [Physitrack](/guides/alternative-physitrack)."
             ]
           }
         ],
@@ -2488,7 +2488,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Autres options",
             paragraphs: [
-              "KineHub propose une formule gratuite sans limite de durée (Hub Free) ; Physitrack coûte 23,99 $ HT par praticien et par mois (voir [Physitrack : prix et alternative](/guides/alternative-physitrack)). Le [comparatif des prix des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine) détaille les autres. La [démo d'EasyPhysio](/demo) s'essaie sans inscription.",
+              "KineHub propose une formule gratuite sans limite de durée (Hub Free) ; Physitrack coûte 23,99 $ HT par praticien et par mois (voir [Physitrack : prix et alternative](/guides/alternative-physitrack)). Le [comparatif des prix des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine) détaille les autres. Pour EasyPhysio, la [démo](/demo) tourne avec des patients fictifs.",
             ],
           },
         ],
@@ -2567,7 +2567,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Other options",
             paragraphs: [
-              "KineHub has a free plan with no time limit (Hub Free); Physitrack costs $23.99 per practitioner per month excluding tax (see [Physitrack pricing and alternative](/guides/alternative-physitrack)). The [exercise software price comparison](/guides/comparatif-logiciel-exercices-kine) covers the rest. The [EasyPhysio demo](/demo) works without signing up.",
+              "KineHub has a free plan with no time limit (Hub Free); Physitrack costs $23.99 per practitioner per month excluding tax (see [Physitrack pricing and alternative](/guides/alternative-physitrack)). The [exercise software price comparison](/guides/comparatif-logiciel-exercices-kine) covers the rest. For EasyPhysio, the [demo](/demo) runs with fictional patients.",
             ],
           },
         ],
