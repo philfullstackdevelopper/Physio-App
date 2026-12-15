@@ -8,7 +8,7 @@ import GuideTool from "@/components/GuideTools";
 import JsonLd from "@/components/JsonLd";
 import { GUIDES, findGuide } from "@/lib/content/guides";
 import { guideText } from "@/lib/content/guideText";
-import { articleLd, breadcrumbLd, faqLd, graph } from "@/lib/seo/structuredData";
+import { articleLd, breadcrumbLd, calculatorLd, faqLd, graph } from "@/lib/seo/structuredData";
 import { siteConfig } from "@/lib/site";
 import { intlTag } from "@/lib/i18n/translator";
 import type { Locale } from "@/i18n/locales";
@@ -96,6 +96,7 @@ export default async function GuidePage({ params }: Props) {
             { name: t("title"), url: `${siteConfig.url}${guidesHref}` },
             { name: text.title, url },
           ]),
+          ...(guide.tool ? [calculatorLd({ url, name: text.title, description: text.description, locale: locale === "en" ? "en" : "fr" })] : []),
           // Liens « [texte](/adresse) » réduits à leur texte dans les données.
           ...(text.faq?.length ? [faqLd(text.faq.map((f) => ({ question: f.q, answer: f.a.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1") })))] : []),
         )}

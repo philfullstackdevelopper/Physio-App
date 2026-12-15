@@ -120,6 +120,24 @@ export function articleLd(a: { url: string; title: string; description: string; 
   };
 }
 
+/** Calculateur gratuit intégré à un guide (FAMI, remboursement, cotation) :
+ *  signale à Google un outil en ligne gratuit, en plus de l'article. */
+export function calculatorLd(c: { url: string; name: string; description: string; locale: "fr" | "en" }) {
+  return {
+    "@type": "WebApplication",
+    name: c.name,
+    description: c.description,
+    url: c.url,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    browserRequirements: "Requires JavaScript",
+    isAccessibleForFree: true,
+    inLanguage: c.locale === "en" ? "en" : "fr-FR",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+    publisher: { "@id": ORG_ID },
+  };
+}
+
 export function breadcrumbLd(items: { name: string; url: string }[]) {
   return {
     "@type": "BreadcrumbList",
