@@ -662,15 +662,16 @@ export const GUIDES: Guide[] = [
     updated: "2026-12-15",
     text: {
       fr: {
-        title: "Meilleur logiciel d'exercices kiné ? Comparatif 2026",
+        title: "Meilleur logiciel d'exercices kiné en 2026 : comparatif des prix de 8 logiciels",
         summary: "La plupart des logiciels d'exercices pour kiné se paient par abonnement mensuel du kiné. EasyPhysio est gratuit pour le kiné : c'est le patient qui choisit de souscrire au suivi. Le tableau ci-dessous compare les prix affichés par chaque éditeur.",
         faq: [
+          { q: "Ce comparatif est-il neutre ?", a: "Il est publié par EasyPhysio, qui figure dans le tableau : nous le disons clairement. Pour rester vérifiable, chaque prix vient de la page officielle de l'éditeur, avec la date de lecture, et nous ne classons pas les logiciels entre eux." },
           { q: "Quel est le meilleur logiciel d'exercices pour kiné ?", a: "Cela dépend de ce que vous cherchez : la taille de la bibliothèque, le prix, l'hébergement des données. Ce comparatif donne les prix affichés par chaque éditeur pour vous aider à choisir." },
           { q: "Quelle différence avec un logiciel de cabinet comme Vega ?", a: "Le logiciel de cabinet sert à facturer et télétransmettre ; le logiciel d'exercices sert à envoyer le programme à domicile et suivre le patient. Les deux se complètent." },
           { q: "Le FAMI rembourse-t-il un logiciel d'exercices ?", a: "Pas directement : c'est une aide forfaitaire versée si le kiné remplit des indicateurs. Voir [le forfait FAMI](/guides/forfait-fami-kine)." },
         ],
         description:
-          "Prix de 8 logiciels d'exercices pour kiné (Andrew, Axomove, Weasyo, KineHub, Physitrack…), relevés en novembre 2026. Qui paie, et combien.",
+          "Meilleur logiciel d'exercices pour kiné en 2026 ? Prix de 8 logiciels (Andrew, Axomove, Weasyo, KineHub, Physitrack…) relevés sur leurs sites, sources datées. Qui paie, et combien.",
         sections: [
           {
             heading: "Logiciel de cabinet ou logiciel d'exercices ?",
@@ -701,7 +702,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Et les logiciels de gestion de cabinet (Vega, Topaze, Doctolib…) ?",
             paragraphs: [
-              "Ce comparatif porte sur les logiciels d'exercices et de suivi du patient. Les logiciels de gestion de cabinet, comme Vega, Topaze, Kinépratik ou Doctolib Kiné, font un autre travail : facturation SESAM-Vitale, agenda, dossier du patient. Un logiciel d'exercices les complète, il ne les remplace pas.",
+              "Ce comparatif porte sur les logiciels d'exercices et de suivi du patient. Les logiciels de gestion de cabinet, comme Vega, Topaze, Kinépratik ou Doctolib Kiné, font un autre travail : facturation SESAM-Vitale, agenda, dossier du patient. Un logiciel d'exercices les complète, il ne les remplace pas. Leurs prix : [logiciels de facturation kiné, prix 2026](/guides/logiciel-facturation-kine-prix).",
               "EasyPhysio ne fait pas la facturation SESAM-Vitale : il gère le programme d'exercices à domicile, le suivi de l'assiduité et de la douleur entre les séances, et la note d'honoraires du suivi « hors nomenclature » que le patient paie au kiné.",
             ],
           },
@@ -736,15 +737,16 @@ export const GUIDES: Guide[] = [
         ],
       },
       en: {
-        title: "Best HEP software for physios: 2026 price comparison",
+        title: "Best home exercise program (HEP) software for physios in 2026: price comparison",
         summary: "Most exercise software for physios is paid by the physio through a monthly subscription. EasyPhysio is free for the physio: the patient chooses to subscribe to follow-up. The table below compares the prices each vendor shows.",
         faq: [
+          { q: "Is this comparison neutral?", a: "It is published by EasyPhysio, which appears in the table: we say so plainly. To keep it checkable, every price comes from the vendor's official page, with the date it was read, and we do not rank the apps against each other." },
           { q: "What is the best exercise software for physios?", a: "It depends on what matters to you: library size, price, where data is hosted. This comparison gives each vendor's published prices to help you choose." },
           { q: "How is it different from practice-management software?", a: "Practice software handles billing and claims; exercise software sends the home program and tracks the patient. They complement each other." },
           { q: "Does France's FAMI allowance pay for exercise software?", a: "Not directly: it's a flat allowance paid when the physio meets indicators. See [the FAMI allowance](/guides/forfait-fami-kine)." },
         ],
         description:
-          "Prices of 8 exercise apps for physios (Andrew, Axomove, Weasyo, KineHub, Physitrack…), checked in November 2026. Who pays, and how much.",
+          "Best home exercise program software for physios in 2026? Prices of 8 apps (Andrew, Axomove, Weasyo, KineHub, Physitrack…) taken from their own sites, with dated sources. Who pays, and how much.",
         sections: [
           {
             heading: "Practice software or exercise software?",
@@ -774,7 +776,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "What about practice-management software (Vega, Topaze, Doctolib…)?",
             paragraphs: [
-              "This comparison covers exercise and patient follow-up software. Practice-management software used by French physios, such as Vega, Topaze, Kinépratik or Doctolib Kiné, does a different job: SESAM-Vitale billing, scheduling, patient records. Exercise software complements it; it does not replace it.",
+              "This comparison covers exercise and patient follow-up software. Practice-management software used by French physios, such as Vega, Topaze, Kinépratik or Doctolib Kiné, does a different job: SESAM-Vitale billing, scheduling, patient records. Exercise software complements it; it does not replace it. Their prices: [physio billing software, 2026 prices](/guides/logiciel-facturation-kine-prix).",
               "EasyPhysio does not do SESAM-Vitale billing: it handles the home exercise programme, adherence and pain follow-up between sessions, and the fee note for the out-of-schedule follow-up the patient pays to the physio.",
             ],
           },
