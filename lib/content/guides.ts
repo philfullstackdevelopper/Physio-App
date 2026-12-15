@@ -2379,7 +2379,7 @@ export const GUIDES: Guide[] = [
             paragraphs: [],
           },
           {
-            heading: "La carte Vitale, indispensable",
+            heading: "Pensez à votre carte Vitale",
             paragraphs: [
               "Pour bénéficier du tiers payant, présentez votre carte Vitale. Mettez-la à jour au moins une fois par an, et à chaque changement de situation (reconnaissance d'une ALD, déclaration de grossesse…), en pharmacie ou sur une borne de l'Assurance Maladie.",
               "Le suivi de vos exercices à la maison avec une application comme EasyPhysio n'entre pas dans le tiers payant : c'est un service hors nomenclature, facultatif (voir [faire ses exercices de kiné à la maison](/guides/exercices-kine-a-la-maison)).",
@@ -2438,7 +2438,7 @@ export const GUIDES: Guide[] = [
             paragraphs: [],
           },
           {
-            heading: "The carte Vitale is essential",
+            heading: "Bring your carte Vitale",
             paragraphs: [
               "To get tiers payant, show your carte Vitale. Update it at least once a year and whenever your situation changes (ALD recognised, pregnancy declared…), at a pharmacy or a health-insurance terminal.",
               "Following your home exercises with an app such as EasyPhysio is not covered by tiers payant: it's an optional out-of-schedule service (see [doing your physio exercises at home](/guides/exercices-kine-a-la-maison)).",
