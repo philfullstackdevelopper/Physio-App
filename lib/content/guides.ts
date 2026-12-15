@@ -844,7 +844,7 @@ export const GUIDES: Guide[] = [
           },
           {
             heading: "EasyPhysio en bref",
-            paragraphs: ["EasyPhysio est une application de programmes d'exercices à domicile, faite en France :"],
+            paragraphs: ["Là où Physitrack facture chaque praticien tous les mois, EasyPhysio ne coûte rien au kiné. Ce qu'il propose :"],
             bullets: [
               "gratuit pour le kiné : sans abonnement, sans limite de patients ;",
               "exercices filmés en vidéo, consignes en français (et en anglais), et vos propres exercices avec leur vidéo ;",
@@ -899,7 +899,7 @@ export const GUIDES: Guide[] = [
           },
           {
             heading: "EasyPhysio in short",
-            paragraphs: ["EasyPhysio is a home exercise programme app built in France:"],
+            paragraphs: ["Where Physitrack bills each practitioner every month, EasyPhysio costs the physio nothing. What it offers:"],
             bullets: [
               "free for the physio: no subscription, no patient limit;",
               "filmed exercises with instructions in English and French, plus your own exercises with their video;",
@@ -964,7 +964,7 @@ export const GUIDES: Guide[] = [
           },
           {
             heading: "EasyPhysio, en bref",
-            paragraphs: ["EasyPhysio est une application de programmes d'exercices à domicile, faite en France :"],
+            paragraphs: ["MedBridge vise d'abord les cabinets américains ; EasyPhysio est conçu en France, pour les kinés français :"],
             bullets: [
               "gratuit pour le kiné : sans abonnement, sans limite de patients ni de programmes ;",
               "exercices filmés, consignes en français et en anglais, et vos propres exercices avec leur vidéo ;",
@@ -1017,7 +1017,7 @@ export const GUIDES: Guide[] = [
           },
           {
             heading: "EasyPhysio in short",
-            paragraphs: ["EasyPhysio is a home exercise program app built in France:"],
+            paragraphs: ["MedBridge is built first for US practices; EasyPhysio is built in France, for French physios:"],
             bullets: [
               "free for the physio: no subscription, no limit on patients or programs;",
               "filmed exercises with instructions in English and French, plus your own exercises with their video;",
@@ -1079,7 +1079,7 @@ export const GUIDES: Guide[] = [
           {
             "heading": "EasyPhysio, en bref",
             "paragraphs": [
-              "EasyPhysio est une application de programmes d'exercices à domicile, faite en France :"
+              "Rehab My Patient héberge ses données à Londres ; EasyPhysio les garde en France, et ne coûte rien au kiné :"
             ],
             "bullets": [
               "gratuit pour le kiné : sans abonnement, sans limite de patients ni de programmes ;",
@@ -1140,7 +1140,7 @@ export const GUIDES: Guide[] = [
           {
             "heading": "EasyPhysio in short",
             "paragraphs": [
-              "EasyPhysio is a home exercise program app built in France:"
+              "Rehab My Patient keeps its data in London; EasyPhysio keeps it in France, and costs the physio nothing:"
             ],
             "bullets": [
               "free for the physio: no subscription, no limit on patients or programs;",
@@ -1210,7 +1210,7 @@ export const GUIDES: Guide[] = [
           {
             "heading": "EasyPhysio, en bref",
             "paragraphs": [
-              "EasyPhysio est une application de programmes d'exercices à domicile, faite en France :"
+              "SimpleSet se paie par praticien ; avec EasyPhysio, le kiné ne paie rien. Ce qu'il propose :"
             ],
             "bullets": [
               "gratuit pour le kiné : sans abonnement, sans limite de patients ni de programmes ;",
@@ -1267,7 +1267,7 @@ export const GUIDES: Guide[] = [
           {
             "heading": "EasyPhysio in short",
             "paragraphs": [
-              "EasyPhysio is a home exercise program app built in France:"
+              "SimpleSet is paid per practitioner; with EasyPhysio, the physio pays nothing. What it offers:"
             ],
             "bullets": [
               "free for the physio: no subscription, no limit on patients or programs;",
@@ -2463,7 +2463,7 @@ export const GUIDES: Guide[] = [
           },
           {
             heading: "EasyPhysio, l'alternative gratuite",
-            paragraphs: ["EasyPhysio est une application de programmes d'exercices à domicile, faite en France :"],
+            paragraphs: ["Wibbi donne son prix sur devis ; celui d'EasyPhysio est affiché, et il est nul pour le kiné :"],
             bullets: [
               "gratuit pour le kiné : sans abonnement, sans limite de patients ;",
               "exercices filmés en vidéo, consignes en français (et en anglais), et vos propres exercices avec leur vidéo ;",
@@ -2542,7 +2542,7 @@ export const GUIDES: Guide[] = [
           },
           {
             heading: "EasyPhysio, the free alternative",
-            paragraphs: ["EasyPhysio is a home exercise programme app built in France:"],
+            paragraphs: ["Wibbi prices on request; EasyPhysio's price is public, and it is zero for the physio:"],
             bullets: [
               "free for the physio: no subscription, no patient limit;",
               "filmed exercises with instructions in English and French, plus your own exercises with their video;",
