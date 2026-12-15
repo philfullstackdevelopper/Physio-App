@@ -3028,6 +3028,130 @@ export const GUIDES: Guide[] = [
       },
     },
   },
+  {
+    // « logiciel vega kiné tarif » / « logiciel kiné prix » (SEO, 2026-12-15).
+    // Prix et caractéristiques relevés le 15/12/2026 sur les pages des éditeurs.
+    // Ne publier que ce que l'éditeur affiche ; « sur devis » sinon. À revoir
+    // chaque trimestre (offres de fin d'année jusqu'au 31/12/2026).
+    slug: "logiciel-facturation-kine-prix",
+    audience: "kine",
+    published: "2026-12-15",
+    updated: "2026-12-15",
+    text: {
+      fr: {
+        title: "Logiciel de facturation kiné : prix 2026 (Vega, Topaze, Milo, Maiia…)",
+        summary: "En décembre 2026, seuls deux logiciels de facturation pour kiné affichent un prix : Vega, à partir de 45 € par mois, et Topaze Air Kiné, à 35 € TTC par mois (64 € avec la facturation mobile). Milo Kiné, Maiia Kiné et Kiné+4000 sont sur devis. Une partie du coût est compensée par le forfait FAMI de l'Assurance Maladie.",
+        faq: [
+          { q: "Combien coûte le logiciel Vega pour un kiné ?", a: "Vega affiche « à partir de 45 € par mois » sur sa page kinésithérapeute, sans préciser HT ou TTC, sans engagement, avec un tarif dégressif à partir du 2e praticien ; le lecteur de cartes et l'agenda sont en plus (page consultée le 15/12/2026)." },
+          { q: "Quel est le logiciel de facturation kiné le moins cher ?", a: "Parmi les prix publiés, Topaze Air Kiné à 35 € TTC par mois. Les autres éditeurs donnent leurs prix sur devis : comparez des devis écrits, matériel et maintenance compris." },
+          { q: "Le FAMI rembourse-t-il le logiciel du kiné ?", a: "Le FAMI n'est pas un remboursement de facture : c'est un forfait annuel de 490 € (jusqu'à 1 115 € avec les options) versé si le cabinet remplit des indicateurs, dont un logiciel compatible DMP et à jour du cahier des charges SESAM-Vitale. Voir notre guide du FAMI." },
+          { q: "EasyPhysio fait-il la facturation ?", a: "Non. EasyPhysio sert aux programmes d'exercices à domicile et au suivi des patients entre les séances ; il s'utilise à côté de votre logiciel de facturation, et il est gratuit pour le kiné." },
+        ],
+        description:
+          "Prix 2026 des logiciels de facturation et télétransmission pour kiné : Vega dès 45 €/mois, Topaze 35 € TTC/mois, Milo, Maiia, Kiné+4000 sur devis. FAMI et critères de choix.",
+        sections: [
+          {
+            heading: "Les prix affichés par les éditeurs",
+            paragraphs: ["Relevés le 15 décembre 2026 sur les sites des éditeurs :"],
+            bullets: [
+              "Vega (Epsilog, groupe CompuGroup Medical, Castries) : « à partir de 45 € par mois », HT ou TTC non précisé, sans engagement, dégressif à partir du 2e praticien ; lecteur de cartes et agenda en plus. Logiciel installé sur Windows, avec une tablette pour les visites à domicile ; ADRi, SCOR et DMP cités ;",
+              "Topaze Air Kiné (Sofia Dev, Antibes) : 35 € TTC par mois, 64 € TTC avec l'option de facturation mobile ; en ligne sur Mac ou PC, avec une application iOS et Android. Offre jusqu'au 31 décembre 2026 pour les nouveaux clients : un an offert avec un engagement de 12 mois ;",
+              "Milo Kiné (CBA Informatique Libérale) : trois formules sur devis, lecteur inclus ; agréé SESAM-Vitale addendum 8 ; Mac, PC et mobile. Offre jusqu'au 31 décembre 2026 : six mois offerts ;",
+              "Maiia Kiné (Cegedim Santé) : en ligne, deux niveaux, prix sur demande de démonstration ; SCOR et DMP cités ;",
+              "Kiné+4000 (Cegedim Santé) : logiciel installé, prix non publié.",
+            ],
+          },
+          {
+            heading: "Ce qu'il faut vérifier avant de signer",
+            paragraphs: ["Au-delà du prix mensuel, demandez par écrit :"],
+            bullets: [
+              "le prix HT ou TTC, la durée d'engagement et le prix après une offre promotionnelle ;",
+              "ce qui est compris : lecteur de cartes Vitale, maintenance, mises à jour, assistance, agenda en ligne ;",
+              "la version du cahier des charges SESAM-Vitale (addendum 8 exigé pour le FAMI 2025), ADRi, SCOR et la compatibilité DMP ;",
+              "la facturation à domicile (lecteur mobile, application) si vous faites des visites ;",
+              "l'hébergement des données de santé chez un hébergeur certifié HDS, et la récupération de vos données si vous changez de logiciel.",
+            ],
+          },
+          {
+            heading: "Le FAMI compense une partie du coût",
+            paragraphs: [
+              "Le forfait d'aide à la modernisation et à l'informatisation du cabinet (FAMI) verse 490 € par an au kiné qui remplit cinq indicateurs : logiciel compatible DMP, cahier des charges SESAM-Vitale à jour, utilisation de SCOR, au moins 70 % de feuilles de soins électroniques et une messagerie sécurisée de santé. Il a remplacé l'ancienne aide à la télétransmission. Détail et calculateur : [forfait FAMI kiné](/guides/forfait-fami-kine).",
+            ],
+          },
+          {
+            heading: "Facturation et suivi des patients : deux outils différents",
+            paragraphs: [
+              "Un logiciel de facturation gère les feuilles de soins, la télétransmission et l'agenda. Il ne suit pas ce que fait le patient entre les séances. Pour cela, EasyPhysio est gratuit pour le kiné : programmes d'exercices filmés sur le téléphone du patient, séances faites et douleur notée, messagerie. Les deux s'utilisent côte à côte. Voir le [comparatif des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine) et notre [calculateur de cotation kiné](/guides/cotation-kine-ngap-2026).",
+            ],
+          },
+        ],
+        sources: [
+          { label: "Vega : logiciel kinésithérapeute (page officielle, consultée le 15/12/2026)", url: "https://www.vega-logiciel.fr/kinesitherapeute/" },
+          { label: "Topaze : conditions des offres (page officielle, consultée le 15/12/2026)", url: "https://www.topaze.com/conditions-des-offres/" },
+          { label: "Milo Kiné : offres (page officielle, consultée le 15/12/2026)", url: "https://www.milo-kine.fr/nos-offres/" },
+          { label: "Cegedim Santé : Maiia Kiné (page officielle, consultée le 15/12/2026)", url: "https://www.cegedim-sante.com/solutions-sante-cegedim/solutions-web/maiia-kine/" },
+          { label: "Ameli : forfait d'aide à la modernisation et à l'informatisation du cabinet (consultée le 15/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/vie-cabinet/forfait-d-aide-la-modernisation-et-l-informatisation-du-cabinet" },
+          { label: "GIE SESAM-Vitale : catalogue des produits homologués", url: "https://www.sesam-vitale.fr/web/sesam-vitale/catalogue-produits" },
+        ],
+      },
+      en: {
+        title: "Physio billing software in France: 2026 prices (Vega, Topaze, Milo, Maiia…)",
+        summary: "In December 2026, only two French physio billing programs publish a price: Vega, from €45 a month, and Topaze Air Kiné, €35 a month including VAT (€64 with mobile billing). Milo Kiné, Maiia Kiné and Kiné+4000 are priced on request. Part of the cost is offset by the health insurance's FAMI allowance.",
+        faq: [
+          { q: "How much does Vega cost for a physio?", a: "Vega states \"from €45 a month\" on its physiotherapist page, without saying whether VAT is included, with no commitment and a lower rate from the 2nd practitioner; the card reader and calendar cost extra (page checked 15/12/2026)." },
+          { q: "What is the cheapest physio billing software in France?", a: "Among published prices, Topaze Air Kiné at €35 a month including VAT. Other vendors quote on request: compare written quotes, including hardware and maintenance." },
+          { q: "Does the FAMI pay for the physio's software?", a: "The FAMI is not an invoice refund: it is a yearly allowance of €490 (up to €1,115 with options) paid if the practice meets indicators, including DMP-compatible software up to date with the SESAM-Vitale specifications. See our FAMI guide." },
+          { q: "Does EasyPhysio handle billing?", a: "No. EasyPhysio is for home exercise programmes and patient follow-up between sessions; it is used alongside your billing software, and it is free for the physio." },
+        ],
+        description:
+          "2026 prices of French physio billing and remote-transmission software: Vega from €45/month, Topaze €35/month, Milo, Maiia, Kiné+4000 on request. FAMI and how to choose.",
+        sections: [
+          {
+            heading: "Prices published by the vendors",
+            paragraphs: ["Checked on 15 December 2026 on the vendors' websites:"],
+            bullets: [
+              "Vega (Epsilog, CompuGroup Medical group, Castries): \"from €45 a month\", VAT not stated, no commitment, lower rate from the 2nd practitioner; card reader and calendar extra. Installed on Windows, with a tablet for home visits; ADRi, SCOR and DMP mentioned;",
+              "Topaze Air Kiné (Sofia Dev, Antibes): €35 a month including VAT, €64 with the mobile billing option; online on Mac or PC, with an iOS and Android app. Offer until 31 December 2026 for new customers: one year free with a 12-month commitment;",
+              "Milo Kiné (CBA Informatique Libérale): three plans on request, card reader included; SESAM-Vitale addendum 8 approved; Mac, PC and mobile. Offer until 31 December 2026: six months free;",
+              "Maiia Kiné (Cegedim Santé): online, two tiers, price on demo request; SCOR and DMP mentioned;",
+              "Kiné+4000 (Cegedim Santé): installed software, price not published.",
+            ],
+          },
+          {
+            heading: "What to check before signing",
+            paragraphs: ["Beyond the monthly price, ask in writing for:"],
+            bullets: [
+              "the price with or without VAT, the commitment period and the price after any promotional offer;",
+              "what is included: Vitale card reader, maintenance, updates, support, online calendar;",
+              "the SESAM-Vitale specification version (addendum 8 required for the 2025 FAMI), ADRi, SCOR and DMP compatibility;",
+              "home-visit billing (mobile reader, app) if you do home visits;",
+              "health data hosting with a certified health-data host (HDS), and how to get your data back if you switch.",
+            ],
+          },
+          {
+            heading: "The FAMI offsets part of the cost",
+            paragraphs: [
+              "The practice modernisation and computerisation allowance (FAMI) pays €490 a year to a physio who meets five indicators: DMP-compatible software, up-to-date SESAM-Vitale specifications, use of SCOR, at least 70% electronic claims and a secure health messaging service. It replaced the former remote-transmission aid. Details and calculator: [FAMI for physios](/guides/forfait-fami-kine).",
+            ],
+          },
+          {
+            heading: "Billing and patient follow-up: two different tools",
+            paragraphs: [
+              "Billing software handles claims, remote transmission and the calendar. It does not follow what the patient does between sessions. For that, EasyPhysio is free for the physio: filmed exercise programmes on the patient's phone, sessions done and pain rated, messaging. The two are used side by side. See the [exercise software comparison](/guides/comparatif-logiciel-exercices-kine) and our [physio billing code calculator](/guides/cotation-kine-ngap-2026).",
+            ],
+          },
+        ],
+        sources: [
+          { label: "Vega: physiotherapist software (official page, checked 15/12/2026)", url: "https://www.vega-logiciel.fr/kinesitherapeute/" },
+          { label: "Topaze: offer conditions (official page, checked 15/12/2026)", url: "https://www.topaze.com/conditions-des-offres/" },
+          { label: "Milo Kiné: plans (official page, checked 15/12/2026)", url: "https://www.milo-kine.fr/nos-offres/" },
+          { label: "Cegedim Santé: Maiia Kiné (official page, checked 15/12/2026)", url: "https://www.cegedim-sante.com/solutions-sante-cegedim/solutions-web/maiia-kine/" },
+          { label: "Ameli: practice modernisation allowance (FAMI) (checked 15/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/vie-cabinet/forfait-d-aide-la-modernisation-et-l-informatisation-du-cabinet" },
+          { label: "GIE SESAM-Vitale: catalogue of approved products", url: "https://www.sesam-vitale.fr/web/sesam-vitale/catalogue-produits" },
+        ],
+      },
+    },
+  },
 ];
 
 export function findGuide(slug: string): Guide | undefined {
