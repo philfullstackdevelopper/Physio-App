@@ -38,7 +38,7 @@ export interface Guide {
   published: string;
   updated: string;
   /** Calculateur affiché sous l'en-tête du guide (components/GuideTools.tsx). */
-  tool?: "fami" | "refund";
+  tool?: "fami" | "refund" | "cotation";
   text: Record<GuideLocale, GuideText>;
 }
 
@@ -659,7 +659,7 @@ export const GUIDES: Guide[] = [
     slug: "comparatif-logiciel-exercices-kine",
     audience: "kine",
     published: "2026-11-25",
-    updated: "2026-12-09",
+    updated: "2026-12-15",
     text: {
       fr: {
         title: "Meilleur logiciel d'exercices kiné ? Comparatif 2026",
@@ -691,9 +691,9 @@ export const GUIDES: Guide[] = [
               "Andrew : Andrew Lite à 34,90 € par mois, patients illimités ; Andrew Coach à 49,90 € par mois (19,90 € après remboursement FAMI) ; 15 jours d'essai, carte bancaire requise.",
               "Axomove : pack Exercices à 30 € TTC par mois (300 € par an), pack Télésoin à 60 € par mois ; patients illimités ; 15 jours d'essai.",
               "Hexfit : offre Solo pour thérapeutes à 50 € par mois, jusqu'à 50 patients actifs ; 14 jours d'essai sans carte bancaire.",
-              "KineHub : Hub Essentiel, avec la prescription d'exercices, à 19 € par mois (199 € par an), présenté comme remboursé par le FAMI ; gratuit pour le patient ; 14 jours d'essai.",
+              "KineHub : une formule gratuite sans limite de durée (Hub Free) ; Hub Essentiel, avec la prescription d'exercices, à 19 € par mois (199 € par an), présenté comme remboursé par le FAMI ; gratuit pour le patient ; 14 jours d'essai (prix relevés le 15/12/2026).",
               "Physiom : 24,90 € par mois, soit 298,80 € par an ; patients illimités ; application patient comprise ; 15 jours d'essai sans carte bancaire.",
-              "Physitrack : 23,99 $ par praticien et par mois (formule mensuelle, moins de 20 praticiens), ou 259,09 $ par an ; 2 semaines d'essai ; application patient gratuite.",
+              "Physitrack : 23,99 $ HT par praticien et par mois (moins de 20 praticiens), 10 % de moins en paiement annuel ; un prix en euros existe pour la zone euro mais n'est pas affiché ; 2 semaines d'essai ; application patient gratuite (prix relevés le 15/12/2026).",
               "Weasyo : gratuit pour les professionnels de santé selon sa page pro ; abonnements Premium proposés aux patients (prix non affiché sur la page lue).",
               "EasyPhysio : 0 € pour le kiné, sans abonnement, patients illimités. Le patient qui souscrit paie l'accès à l'application ({low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai) et le prix du programme fixé par son kiné ({kine} € par mois par défaut), versé au kiné sans commission.",
             ],
@@ -728,9 +728,10 @@ export const GUIDES: Guide[] = [
           { label: "Andrew : tarifs (page officielle, consultée le 26/11/2026)", url: "https://www.andrewapp.com/#tarifs" },
           { label: "Axomove : offre kinésithérapeute (page officielle, consultée le 26/11/2026)", url: "https://www.axomove.com/kinesitherapeute" },
           { label: "Hexfit : tarifs (page officielle, consultée le 26/11/2026)", url: "https://hexfit.com/fr-fr/tarifs/" },
-          { label: "KineHub : tarifs (page officielle, consultée le 26/11/2026)", url: "https://www.kinehub.fr/pricing" },
+          { label: "KineHub : tarifs (page officielle, consultée le 15/12/2026)", url: "https://www.kinehub.fr/pricing" },
           { label: "Physiom : tarifs (page officielle, consultée le 25/11/2026)", url: "https://physiom.tech/#tarifs" },
-          { label: "Physitrack : tarifs (page officielle, consultée le 25/11/2026)", url: "https://www.physitrack.com/fr/physitrack-pricing" },
+          { label: "Physitrack : tarifs (page officielle, consultée le 15/12/2026)", url: "https://www.physitrack.com/fr/physitrack-pricing" },
+          { label: "Physitrack : sécurité et hébergement (page officielle, mise à jour en février 2026, consultée le 15/12/2026)", url: "https://www.physitrack.com/security" },
           { label: "Weasyo : espace professionnel (page officielle, consultée le 26/11/2026)", url: "https://weasyo.com/pro/" },
         ],
       },
@@ -763,9 +764,9 @@ export const GUIDES: Guide[] = [
               "Andrew: Andrew Lite at €34.90 a month, unlimited patients; Andrew Coach at €49.90 a month (€19.90 after FAMI reimbursement); 15-day trial, card required.",
               "Axomove: Exercises pack at €30 a month incl. VAT (€300 a year), Telehealth pack at €60 a month; unlimited patients; 15-day trial.",
               "Hexfit: Solo plan for therapists at €50 a month, up to 50 active patients; 14-day trial with no card.",
-              "KineHub: Hub Essentiel, which includes exercise prescription, at €19 a month (€199 a year), presented as reimbursed by FAMI; free for the patient; 14-day trial.",
+              "KineHub: a free plan with no time limit (Hub Free); Hub Essentiel, which includes exercise prescription, at €19 a month (€199 a year), presented as reimbursed by FAMI; free for the patient; 14-day trial (prices checked 15/12/2026).",
               "Physiom: €24.90 a month, i.e. €298.80 a year; unlimited patients; patient app included; 15-day trial with no card.",
-              "Physitrack: $23.99 per practitioner per month (monthly plan, under 20 practitioners), or $259.09 a year; 2-week trial; free patient app.",
+              "Physitrack: $23.99 per practitioner per month excluding tax (under 20 practitioners), 10% less when paid yearly; a euro price exists for the eurozone but is not displayed; 2-week trial; free patient app (prices checked 15/12/2026).",
               "Weasyo: free for health professionals according to its pro page; Premium subscriptions offered to patients (price not shown on the page read).",
               "EasyPhysio: €0 for the physio, no subscription, unlimited patients. A patient who subscribes pays for app access (€{low} to €{high} a month depending on commitment, after a {trial}-day trial) and the programme price their physio sets (€{kine} a month by default), paid to the physio with no commission.",
             ],
@@ -800,9 +801,10 @@ export const GUIDES: Guide[] = [
           { label: "Andrew: pricing (official page, checked 26/11/2026)", url: "https://www.andrewapp.com/#tarifs" },
           { label: "Axomove: physiotherapist offer (official page, checked 26/11/2026)", url: "https://www.axomove.com/kinesitherapeute" },
           { label: "Hexfit: pricing (official page, checked 26/11/2026)", url: "https://hexfit.com/fr-fr/tarifs/" },
-          { label: "KineHub: pricing (official page, checked 26/11/2026)", url: "https://www.kinehub.fr/pricing" },
+          { label: "KineHub: pricing (official page, checked 15/12/2026)", url: "https://www.kinehub.fr/pricing" },
           { label: "Physiom: pricing (official page, checked 25/11/2026)", url: "https://physiom.tech/#tarifs" },
-          { label: "Physitrack: pricing (official page, checked 25/11/2026)", url: "https://www.physitrack.com/physitrack-pricing" },
+          { label: "Physitrack: pricing (official page, checked 15/12/2026)", url: "https://www.physitrack.com/pricing" },
+          { label: "Physitrack: security and hosting (official page, updated February 2026, checked 15/12/2026)", url: "https://www.physitrack.com/security" },
           { label: "Weasyo: professional page (official page, checked 26/11/2026)", url: "https://weasyo.com/pro/" },
         ],
       },
@@ -816,13 +818,15 @@ export const GUIDES: Guide[] = [
     slug: "alternative-physitrack",
     audience: "kine",
     published: "2026-12-09",
-    updated: "2026-12-09",
+    updated: "2026-12-15",
     text: {
       fr: {
-        title: "Alternative gratuite à Physitrack pour les kinés",
+        title: "Physitrack : prix 2026 et alternative gratuite pour les kinés",
         summary: "EasyPhysio est une alternative gratuite à Physitrack pour le kiné : pas d'abonnement, pas de limite de patients, exercices filmés et suivi de la douleur, données hébergées en France (HDS).",
         faq: [
-          { q: "Combien coûte Physitrack ?", a: "Selon sa page de prix relevée le 25/11/2026, 23,99 $ par praticien et par mois, ou 259,09 $ par an. Les prix peuvent changer : vérifiez sur le site de l'éditeur." },
+          { q: "Combien coûte Physitrack ?", a: "Selon sa page de prix relevée le 15/12/2026, 23,99 $ HT par praticien et par mois pour les programmes d'exercices, 10 % de moins en paiement annuel. La téléconsultation est une option à 11,99 $ par praticien et par mois. Les prix peuvent changer : vérifiez sur le site de l'éditeur." },
+          { q: "Physitrack est-il gratuit ?", a: "Non : Physitrack propose un essai gratuit de 2 semaines, puis un abonnement par praticien. Seule l'application patient, PhysiApp, est gratuite." },
+          { q: "Où Physitrack héberge-t-il les données des kinés français ?", a: "Selon sa page sécurité (mise à jour en février 2026), l'instance française est hébergée chez AWS à Francfort, en Allemagne. Elle cite les normes ISO 27001 et 27018 ; la certification HDS n'y est pas mentionnée." },
           { q: "Existe-t-il une alternative gratuite à Physitrack ?", a: "Oui : EasyPhysio est gratuit pour le kiné, sans abonnement ni limite de patients." },
           { q: "Peut-on passer de Physitrack à EasyPhysio progressivement ?", a: "Oui : commencez avec vos nouveaux patients sur EasyPhysio et gardez Physitrack pour les patients en cours le temps de comparer." },
         ],
@@ -832,7 +836,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Pourquoi chercher une alternative à Physitrack ?",
             paragraphs: [
-              "Physitrack est l'un des logiciels de programmes d'exercices les plus connus des kinés : une très grande bibliothèque d'exercices, une application patient, la téléconsultation et des questionnaires de suivi. Son prix affiché était de 23,99 $ par praticien et par mois en formule mensuelle (moins de 20 praticiens), ou 259,09 $ par an, relevé le 25 novembre 2026.",
+              "Physitrack est l'un des logiciels de programmes d'exercices les plus connus des kinés : une très grande bibliothèque d'exercices, une application patient, la téléconsultation et des questionnaires de suivi. Son prix affiché est de 23,99 $ HT par praticien et par mois (moins de 20 praticiens), 10 % de moins en paiement annuel, avec 2 semaines d'essai gratuit (relevé le 15 décembre 2026). La téléconsultation est une option à 11,99 $ par praticien et par mois. Physitrack PLC a son siège à Londres ; selon sa page sécurité, l'instance française est hébergée chez AWS à Francfort (Allemagne), et la certification HDS n'y est pas mentionnée.",
               "Les kinés qui cherchent une alternative citent surtout trois raisons : payer chaque mois même avec peu de patients actifs, un outil pensé d'abord pour l'anglais, et la question de l'hébergement des données de santé en France.",
             ],
           },
@@ -868,14 +872,16 @@ export const GUIDES: Guide[] = [
           },
         ],
         sources: [
-          { label: "Physitrack : tarifs (page officielle, consultée le 25/11/2026)", url: "https://www.physitrack.com/fr/physitrack-pricing" },
+          { label: "Physitrack : tarifs (page officielle, consultée le 15/12/2026)", url: "https://www.physitrack.com/fr/physitrack-pricing" },
+          { label: "Physitrack : sécurité et hébergement (page officielle, mise à jour en février 2026, consultée le 15/12/2026)", url: "https://www.physitrack.com/security" },
         ],
       },
       en: {
-        title: "A free Physitrack alternative for physiotherapists",
+        title: "Physitrack pricing 2026 and a free alternative for physiotherapists",
         summary: "EasyPhysio is a free Physitrack alternative for physios: no subscription, no patient limit, filmed exercises and pain tracking, data hosted in France (HDS).",
         faq: [
-          { q: "How much does Physitrack cost?", a: "According to its pricing page checked on 25/11/2026, $23.99 per practitioner per month, or $259.09 a year. Prices may change: check the vendor's site." },
+          { q: "How much does Physitrack cost?", a: "According to its pricing page checked on 15/12/2026, $23.99 per practitioner per month excluding tax for exercise programmes, 10% less when paid yearly. Telehealth is an add-on at $11.99 per practitioner per month. Prices may change: check the vendor's site." },
+          { q: "Is Physitrack free?", a: "No: Physitrack offers a 2-week free trial, then a per-practitioner subscription. Only the patient app, PhysiApp, is free." },
           { q: "Is there a free alternative to Physitrack?", a: "Yes: EasyPhysio is free for the physio, with no subscription and no patient limit." },
           { q: "Can I switch from Physitrack gradually?", a: "Yes: start new patients on EasyPhysio and keep Physitrack for current patients while you compare." },
         ],
@@ -885,7 +891,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Why look for a Physitrack alternative?",
             paragraphs: [
-              "Physitrack is one of the best-known home exercise programme tools for physiotherapists: a very large exercise library, a patient app, telehealth and outcome questionnaires. Its listed price was $23.99 per practitioner per month on the monthly plan (under 20 practitioners), or $259.09 a year, checked on 25 November 2026.",
+              "Physitrack is one of the best-known home exercise programme tools for physiotherapists: a very large exercise library, a patient app, telehealth and outcome questionnaires. Its listed price is $23.99 per practitioner per month excluding tax (under 20 practitioners), 10% less when paid yearly, with a 2-week free trial (checked 15 December 2026). Telehealth is an add-on at $11.99 per practitioner per month. Physitrack PLC is headquartered in London; according to its security page, its French instance is hosted on AWS in Frankfurt, Germany.",
               "Physios looking for an alternative mostly give three reasons: paying every month even with few active patients, paying per practitioner as the clinic grows, and wanting to be paid for the time spent following patients between sessions.",
             ],
           },
@@ -921,7 +927,8 @@ export const GUIDES: Guide[] = [
           },
         ],
         sources: [
-          { label: "Physitrack: pricing (official page, checked 25/11/2026)", url: "https://www.physitrack.com/physitrack-pricing" },
+          { label: "Physitrack: pricing (official page, checked 15/12/2026)", url: "https://www.physitrack.com/pricing" },
+          { label: "Physitrack: security and hosting (official page, updated February 2026, checked 15/12/2026)", url: "https://www.physitrack.com/security" },
         ],
       },
     },
@@ -2516,6 +2523,344 @@ export const GUIDES: Guide[] = [
               "The app is used on your physio's invitation. After a {trial}-day free trial, follow-up costs €{low} to €{high} a month for app access depending on commitment, plus the programme price your physio sets (€{kine} by default, sometimes free), paid to your physio in months when they update your programme. In France it is not reimbursed by the national health insurance (see [what is reimbursed at the physio](/guides/remboursement-seance-kine)), and you can stop at any time.",
             ],
           },
+        ],
+      },
+    },
+  },
+  {
+    // « wibbi gratuit » / « wibbi prix » (SEO, 2026-12-15) : la Search Console
+    // montre des recherches « wibbi » (position ~7). Faits relevés le 15/12/2026
+    // sur les pages officielles de Wibbi ; rester factuel et honnête.
+    slug: "alternative-wibbi",
+    audience: "kine",
+    published: "2026-12-15",
+    updated: "2026-12-15",
+    text: {
+      fr: {
+        title: "Wibbi gratuit ? Prix de Wibbi et alternative gratuite pour les kinés",
+        summary: "Wibbi (anciennement Physiotec) n'a pas de formule gratuite pour le kiné : 30 jours d'essai, puis un abonnement dont le prix est donné sur devis. EasyPhysio est gratuit pour le kiné, sans limite de patients, avec des données de santé hébergées en France (HDS).",
+        faq: [
+          { q: "Wibbi est-il gratuit ?", a: "Pas pour le praticien : Wibbi propose un essai gratuit de 30 jours, puis un abonnement dont le prix est communiqué sur devis (pages officielles consultées le 15/12/2026). L'application patient, Wibbi Vive, se télécharge gratuitement." },
+          { q: "Combien coûte Wibbi ?", a: "Wibbi n'affiche pas ses prix : chaque formule renvoie à une démonstration ou à un devis. Les montants qui circulent sur des sites d'avis ne viennent pas de l'éditeur." },
+          { q: "Où Wibbi héberge-t-il les données des patients européens ?", a: "Selon sa politique de confidentialité, chez AWS en Allemagne pour les clients de l'Espace économique européen, avec un accès possible des équipes de Wibbi au Canada. La certification HDS n'y est pas mentionnée (consulté le 15/12/2026)." },
+          { q: "Existe-t-il une alternative gratuite à Wibbi ?", a: "Oui : EasyPhysio est gratuit pour le kiné, sans abonnement ni limite de patients. KineHub propose aussi une formule gratuite (Hub Free)." },
+        ],
+        description:
+          "Wibbi est-il gratuit ? Non : 30 jours d'essai, puis un prix sur devis. Ce que fait Wibbi, où sont ses données, et une alternative gratuite pour le kiné.",
+        sections: [
+          {
+            heading: "Wibbi, c'est quoi ?",
+            paragraphs: [
+              "Wibbi, anciennement Physiotec (créé en 1993, basé au Canada), est un logiciel de programmes d'exercices à domicile pour les professionnels de la rééducation. Il annonce plus de 20 000 vidéos d'exercices dans plus de 18 spécialités, une application patient (Wibbi Vive) et, pour les États-Unis, la télésurveillance thérapeutique. Son site existe en anglais, en français et en allemand.",
+            ],
+          },
+          {
+            heading: "Wibbi est-il gratuit ?",
+            paragraphs: ["Non pour le kiné. Voici ce qui est gratuit chez Wibbi, d'après ses pages officielles (15 décembre 2026) :"],
+            bullets: [
+              "un essai gratuit de 30 jours ;",
+              "la formation de l'équipe et l'assistance, incluses dans l'abonnement ;",
+              "un remboursement complet si vous n'êtes pas satisfait après six mois (garantie annoncée par l'éditeur) ;",
+              "l'application patient, à télécharger gratuitement.",
+            ],
+          },
+          {
+            heading: "Combien coûte Wibbi ?",
+            paragraphs: [
+              "Wibbi ne publie pas ses prix. Ses formules (Professionnelle pour les praticiens et cabinets, Professionnelle Plus pour les établissements) renvoient à une démonstration ou à une demande de devis. Des sites d'avis citent des montants, mais ils ne viennent pas de l'éditeur : demandez un devis écrit avant de vous engager.",
+            ],
+          },
+          {
+            heading: "Où sont hébergées les données ?",
+            paragraphs: [
+              "La politique de confidentialité de Wibbi indique que les données des patients de ses clients de l'Espace économique européen sont hébergées chez AWS en Allemagne, et que ses équipes au Canada peuvent y accéder. La certification HDS n'y est pas mentionnée.",
+              "En France, l'hébergement de données de santé pour le compte d'un professionnel doit être confié à un hébergeur certifié HDS (article L.1111-8 du Code de la santé publique) : posez la question à tout éditeur avant de choisir. Voir [appli kiné et hébergement HDS](/guides/appli-kine-hebergement-hds).",
+            ],
+          },
+          {
+            heading: "EasyPhysio, l'alternative gratuite",
+            paragraphs: ["EasyPhysio est une application de programmes d'exercices à domicile, faite en France :"],
+            bullets: [
+              "gratuit pour le kiné : sans abonnement, sans limite de patients ;",
+              "exercices filmés en vidéo, consignes en français (et en anglais), et vos propres exercices avec leur vidéo ;",
+              "séance guidée pas à pas sur le téléphone du patient, douleur notée à la fin ;",
+              "suivi de l'assiduité et de la douleur entre les séances, messagerie avec le patient ;",
+              "données de santé hébergées en France chez un hébergeur certifié HDS.",
+            ],
+          },
+          {
+            heading: "Qui paie, avec chaque outil",
+            paragraphs: [
+              "Avec Wibbi, c'est le praticien ou l'établissement qui paie son abonnement.",
+              "Avec EasyPhysio, le kiné ne paie rien. Le patient qui souscrit au suivi paie l'accès à l'application ({low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai) et, à son kiné, le prix du programme ({kine} € par mois par défaut), versé sur le compte du kiné sans commission. Voir [être rémunéré pour le suivi entre les séances](/guides/suivi-entre-seances-kine-remuneration).",
+            ],
+          },
+          {
+            heading: "Ce que Wibbi fait mieux aujourd'hui",
+            paragraphs: [
+              "Pour être juste : Wibbi a plus de trente ans d'expérience, une bibliothèque d'exercices bien plus vaste que celle d'EasyPhysio, des contenus pour d'autres métiers (orthophonie, vétérinaire) et une application à vos couleurs en option. Si vous avez besoin de ces fonctions, Wibbi reste un choix sérieux.",
+            ],
+          },
+          {
+            heading: "Autres options",
+            paragraphs: [
+              "KineHub propose une formule gratuite sans limite de durée (Hub Free) ; Physitrack coûte 23,99 $ HT par praticien et par mois (voir [Physitrack : prix et alternative](/guides/alternative-physitrack)). Le [comparatif des prix des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine) détaille les autres. La [démo d'EasyPhysio](/demo) s'essaie sans inscription.",
+            ],
+          },
+        ],
+        sources: [
+          { label: "Wibbi : tarification (page officielle, consultée le 15/12/2026)", url: "https://wibbi.com/fr/tarification/" },
+          { label: "Wibbi : essai gratuit (page officielle, consultée le 15/12/2026)", url: "https://wibbi.com/fr/essai-gratuit/" },
+          { label: "Wibbi : politique de confidentialité (consultée le 15/12/2026)", url: "https://wibbi.com/privacy-policy/" },
+          { label: "KineHub : tarifs (page officielle, consultée le 15/12/2026)", url: "https://www.kinehub.fr/pricing" },
+        ],
+      },
+      en: {
+        title: "Is Wibbi free? Wibbi pricing and a free alternative for physios",
+        summary: "Wibbi (formerly Physiotec) has no free plan for physios: a 30-day trial, then a subscription priced on request. EasyPhysio is free for the physio, with no patient limit and health data hosted in France (HDS).",
+        faq: [
+          { q: "Is Wibbi free?", a: "Not for the practitioner: Wibbi offers a 30-day free trial, then a subscription priced on request (official pages checked 15/12/2026). The patient app, Wibbi Vive, is free to download." },
+          { q: "How much does Wibbi cost?", a: "Wibbi does not publish its prices: every plan points to a demo or a quote. Figures seen on review sites do not come from the vendor." },
+          { q: "Where does Wibbi host European patients' data?", a: "According to its privacy policy, on AWS in Germany for clients in the European Economic Area, with possible access by Wibbi staff in Canada. HDS certification is not mentioned (checked 15/12/2026)." },
+          { q: "Is there a free alternative to Wibbi?", a: "Yes: EasyPhysio is free for the physio, with no subscription and no patient limit. KineHub also has a free plan (Hub Free)." },
+        ],
+        description:
+          "Is Wibbi free? No: a 30-day trial, then pricing on request. What Wibbi does, where its data lives, and a free alternative for physios.",
+        sections: [
+          {
+            heading: "What is Wibbi?",
+            paragraphs: [
+              "Wibbi, formerly Physiotec (founded in 1993, based in Canada), is home exercise programme software for rehabilitation professionals. It advertises more than 20,000 exercise videos across 18+ specialties, a patient app (Wibbi Vive) and, in the US, remote therapeutic monitoring. Its website is in English, French and German.",
+            ],
+          },
+          {
+            heading: "Is Wibbi free?",
+            paragraphs: ["Not for the physio. Here is what is free with Wibbi, according to its official pages (15 December 2026):"],
+            bullets: [
+              "a 30-day free trial;",
+              "team training and support, included in the subscription;",
+              "a full refund if you are not satisfied after six months (guarantee stated by the vendor);",
+              "the patient app, free to download.",
+            ],
+          },
+          {
+            heading: "How much does Wibbi cost?",
+            paragraphs: [
+              "Wibbi does not publish its prices. Its plans (Professional for practitioners and clinics, Professional Plus for institutions) point to a demo or a quote request. Review sites quote figures, but they do not come from the vendor: ask for a written quote before committing.",
+            ],
+          },
+          {
+            heading: "Where is the data hosted?",
+            paragraphs: [
+              "Wibbi's privacy policy says that patient data of its clients in the European Economic Area is hosted on AWS in Germany, and that its staff in Canada can access it. HDS certification is not mentioned.",
+              "In France, health data hosted on behalf of a professional must be entrusted to a certified health-data host (HDS, article L.1111-8 of the Public Health Code): ask any vendor before choosing. See [physio apps and HDS hosting](/guides/appli-kine-hebergement-hds).",
+            ],
+          },
+          {
+            heading: "EasyPhysio, the free alternative",
+            paragraphs: ["EasyPhysio is a home exercise programme app built in France:"],
+            bullets: [
+              "free for the physio: no subscription, no patient limit;",
+              "filmed exercises with instructions in English and French, plus your own exercises with their video;",
+              "step-by-step guided sessions on the patient's phone, with pain rated at the end;",
+              "adherence and pain tracking between sessions, and messaging with the patient;",
+              "health data hosted in France with a certified health-data host (HDS).",
+            ],
+          },
+          {
+            heading: "Who pays, with each tool",
+            paragraphs: [
+              "With Wibbi, the practitioner or the institution pays the subscription.",
+              "With EasyPhysio, the physio pays nothing. A patient who subscribes to follow-up pays for app access (€{low} to €{high} a month depending on commitment, after a {trial}-day trial) and, to their physio, the programme price (€{kine} a month by default), paid into the physio's own account with no commission. See [being paid for follow-up between sessions](/guides/suivi-entre-seances-kine-remuneration).",
+            ],
+          },
+          {
+            heading: "What Wibbi does better today",
+            paragraphs: [
+              "To be fair: Wibbi has more than thirty years of experience, a far larger exercise library than EasyPhysio, content for other professions (speech therapy, veterinary) and an optional branded app. If you need those features, Wibbi remains a serious choice.",
+            ],
+          },
+          {
+            heading: "Other options",
+            paragraphs: [
+              "KineHub has a free plan with no time limit (Hub Free); Physitrack costs $23.99 per practitioner per month excluding tax (see [Physitrack pricing and alternative](/guides/alternative-physitrack)). The [exercise software price comparison](/guides/comparatif-logiciel-exercices-kine) covers the rest. The [EasyPhysio demo](/demo) works without signing up.",
+            ],
+          },
+        ],
+        sources: [
+          { label: "Wibbi: pricing (official page, checked 15/12/2026)", url: "https://www.wibbi.com/pricing" },
+          { label: "Wibbi: free trial (official page, checked 15/12/2026)", url: "https://wibbi.com/fr/essai-gratuit/" },
+          { label: "Wibbi: privacy policy (checked 15/12/2026)", url: "https://wibbi.com/privacy-policy/" },
+          { label: "KineHub: pricing (official page, checked 15/12/2026)", url: "https://www.kinehub.fr/pricing" },
+        ],
+      },
+    },
+  },
+  {
+    // « cotation kiné 2026 » / « tarif AMK 2026 » (SEO, 2026-12-15) : avec le
+    // calculateur components/GuideTools.tsx (tool: "cotation", données dans
+    // lib/content/cotation.ts). Chiffres : NGAP ameli.fr en vigueur au
+    // 06/11/2026, tarifs conventionnels ameli.fr, guide NGAP Assurance Maladie
+    // AURA du 28/05/2026. Facturation seulement, rien de clinique. À revoir à
+    // chaque avenant (prochaine étape prévue le 01/07/2027).
+    slug: "cotation-kine-ngap-2026",
+    audience: "kine",
+    published: "2026-12-15",
+    updated: "2026-12-15",
+    tool: "cotation",
+    text: {
+      fr: {
+        title: "Cotation kiné 2026 : calculateur NGAP, coefficients et tarifs",
+        summary: "En 2026, la lettre clé des kinés vaut 2,21 € en métropole et 2,43 € dans les DOM, et une séance vaut coefficient × lettre clé : une lombalgie (RAM 8,09) est à 17,88 €, une rééducation après ligamentoplastie du LCA (RIC 8,08) à 17,86 €. Le calculateur ajoute déplacements, majorations et remboursement.",
+        faq: [
+          { q: "Combien vaut l'AMK en 2026 ?", a: "2,21 € en métropole et 2,43 € dans les DOM, comme toutes les lettres clés des kinés (RAM, RIC, NMI, ARL…), une valeur inchangée depuis le 22 février 2024. Les revalorisations passent depuis par les coefficients." },
+          { q: "Quelle est la cotation d'une lombalgie chez le kiné ?", a: "RAM 8,09 pour une lombalgie commune prise en charge selon le référentiel, soit 17,88 € en métropole (NGAP en vigueur au 06/11/2026). L'accord préalable est demandé à partir de la 16e séance." },
+          { q: "Combien est payée une séance de kiné en 2026 ?", a: "La plupart des séances valent entre 17,66 € et 17,97 € en métropole (coefficients 7,99 à 8,13). Les rééducations plus lourdes vont plus haut : TER 9,79 (21,64 €), NMI 12,01 pour une paraplégie (26,54 €)." },
+          { q: "Quand aura lieu la prochaine revalorisation des kinés ?", a: "L'avenant 7 prévoit +0,3 point sur les actes ex-AMS 7,5 au 1er juillet 2027, sous réserve d'un nouveau report par le comité d'alerte de l'Assurance Maladie." },
+        ],
+        description:
+          "Cotations kiné 2026 : valeur de l'AMK, coefficients NGAP (RAM, RIC, NMI, ARL, TER…), déplacements et majorations, avec un calculateur gratuit. Sources ameli.fr.",
+        sections: [
+          {
+            heading: "Comment se calcule une séance de kiné",
+            paragraphs: [
+              "Le montant d'un acte de kinésithérapie est égal à son coefficient multiplié par la valeur de la lettre clé. Depuis le 22 février 2024, toutes les lettres clés valent 2,21 € en métropole et 2,43 € dans les DOM : l'AMK (bilans, balnéothérapie) et les vingt lettres clés par région du corps ou type de rééducation, comme RAM (rachis), RSM et RSC (membre supérieur), RIM et RIC (membre inférieur), NMI (neurologie, rhumatologie inflammatoire), ARL (respiratoire, vestibulaire), RAB (abdomen, périnée) ou TER (plusieurs territoires). Le résultat est arrondi au centime.",
+              "L'avenant 7 à la convention ne touche plus la lettre clé : il relève les coefficients par étapes.",
+            ],
+          },
+          {
+            heading: "Les revalorisations récentes",
+            paragraphs: ["D'après la NGAP publiée par ameli.fr (version en vigueur au 6 novembre 2026) :"],
+            bullets: [
+              "1er janvier 2026 : +0,6 point sur les actes anciennement cotés AMS 7,5 (reportée du 1er juillet 2025 par le comité d'alerte) ; une lombalgie passe de 16,58 € à 17,88 € ;",
+              "28 mai 2026 (avenant 8) : TER passe à 9,79 et 9,81, APM pour plusieurs membres à 9,80 ;",
+              "automne 2026 : +1 point sur plusieurs actes NMI (par exemple paraplégie 12,01) et création d'un bilan de repérage de la fragilité à 70 ans et plus (AMK 10) ;",
+              "1er juillet 2027 (prévu) : +0,3 point sur les actes ex-AMS 7,5, sous réserve d'un nouveau report.",
+            ],
+          },
+          {
+            heading: "Les cotations les plus courantes",
+            paragraphs: ["Montants en métropole (DOM entre parenthèses) :"],
+            bullets: [
+              "bilan-diagnostic kinésithérapique (BDK) : AMK 10,7, soit 23,65 € (26,00 €) ;",
+              "lombalgie commune, référentiel : RAM 8,09, soit 17,88 € (19,66 €) ;",
+              "cervicalgie non spécifique, référentiel : RAM 8,07, soit 17,83 € (19,61 €) ;",
+              "tendinopathie de la coiffe non opérée : RSM 8,09, soit 17,88 € (19,66 €) ;",
+              "entorse récente de la cheville : RIM 8,10, soit 17,90 € (19,68 €) ;",
+              "après ligamentoplastie du LCA : RIC 8,08, soit 17,86 € (19,63 €) ;",
+              "après prothèse totale de genou : RIC 8,12, soit 17,95 € (19,73 €) ;",
+              "plusieurs territoires : TER 9,79 sans chirurgie, soit 21,64 € (23,79 €) ;",
+              "hémiplégie : NMI 9, soit 19,89 € (21,87 €) ;",
+              "désencombrement urgent du nourrisson (bronchiolite) : ARL 8,49, soit 18,76 € (20,63 €) ;",
+              "rééducation vestibulaire : ARL 8, soit 17,68 € (19,44 €) ;",
+              "rééducation périnéale : RAB 8,5, soit 18,79 € (20,66 €).",
+            ],
+          },
+          {
+            heading: "Déplacements et majorations",
+            paragraphs: ["À domicile, la séance garde sa cotation ; s'ajoutent :"],
+            bullets: [
+              "l'indemnité forfaitaire de déplacement IFD (2,50 €), ou l'IFS (4 €) pour TER, NMI, RPE, ARL 8,5 et ARL 10, jamais les deux ;",
+              "hors agglomération, des indemnités kilométriques par kilomètre aller-retour, après un abattement de 4 km en plaine ou 2 km en montagne : 0,38 € en plaine et 0,61 € en montagne (0,43 € et 0,66 € dans les DOM) ;",
+              "la majoration de nuit (9,15 €) ou de dimanche et jour férié (7,62 €), pour un acte médicalement justifié à ces horaires ; elles ne se cumulent pas entre elles.",
+            ],
+          },
+          {
+            heading: "Remboursement et franchise",
+            paragraphs: [
+              "L'Assurance Maladie rembourse 60 % du tarif conventionnel, et 100 % pour la rééducation liée à une ALD, un accident du travail ou une maladie professionnelle, ou prise en charge par l'assurance maternité. Une franchise de 1 € par acte est retenue sur le remboursement, dans la limite de 4 € par jour et de 70 € par an depuis le 1er octobre 2026 (décret n° 2026-858) ; les mineurs, les bénéficiaires de la CSS ou de l'AME et les femmes enceintes à partir du 6e mois en sont exonérés. Voir aussi [le remboursement d'une séance de kiné](/guides/remboursement-seance-kine) et [le tiers payant](/guides/kine-tiers-payant).",
+            ],
+          },
+          {
+            heading: "Dépassements d'honoraires",
+            paragraphs: [
+              "Le kiné conventionné applique les tarifs opposables : il n'existe pas de secteur 2. Seul le dépassement exceptionnel (DE) est permis, pour une exigence particulière du patient sur l'heure ou le lieu ; il n'est pas remboursé. Les soins hors nomenclature, eux, ne figurent pas sur la feuille de soins et sont fixés avec tact et mesure (article R.4321-98 du Code de la santé publique) : c'est le cas du [suivi entre les séances](/guides/suivi-entre-seances-kine-remuneration).",
+            ],
+          },
+        ],
+        sources: [
+          { label: "Ameli : NGAP, version en vigueur au 06/11/2026 (Titre XIV, consultée le 15/12/2026)", url: "https://www.ameli.fr/sites/default/files/Documents/NGAP%2006.11.2026%20VF.pdf" },
+          { label: "Ameli : tarifs conventionnels des masseurs-kinésithérapeutes (consultée le 15/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs" },
+          { label: "Assurance Maladie Auvergne-Rhône-Alpes : guide pratique de la NGAP en masso-kinésithérapie (28/05/2026)", url: "https://local.pastel.cpam-isere.fr/wp-content/uploads/2026/08/GUIDE-PRATIQUE-DE-LA-NGAP-MASSO-KINESITHERAPIE_Assurance-Maladie-AURA_28-mai_2-2026.pdf" },
+          { label: "Ameli : avenants à la convention des masseurs-kinésithérapeutes (consultée le 15/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/textes-reference/convention/avenants" },
+          { label: "Ameli : franchise médicale (consultée le 15/12/2026)", url: "https://www.ameli.fr/assure/remboursements/reste-charge/franchise-medicale" },
+        ],
+      },
+      en: {
+        title: "Physio billing codes in France 2026: NGAP calculator, coefficients and rates",
+        summary: "In 2026 the key letter for French physiotherapists is worth €2.21 in mainland France and €2.43 in the overseas departments, and a session is worth coefficient × key letter: low back pain (RAM 8.09) is €17.88, rehabilitation after ACL reconstruction (RIC 8.08) €17.86. The calculator adds travel, surcharges and reimbursement.",
+        faq: [
+          { q: "What is the AMK worth in 2026?", a: "€2.21 in mainland France and €2.43 in the overseas departments, like every physio key letter (RAM, RIC, NMI, ARL…), unchanged since 22 February 2024. Increases now go through the coefficients." },
+          { q: "What is the billing code for low back pain?", a: "RAM 8.09 for common low back pain treated under the official protocol, i.e. €17.88 in mainland France (NGAP in force on 06/11/2026). Prior approval is required from the 16th session." },
+          { q: "How much is a physio session paid in France in 2026?", a: "Most sessions are worth €17.66 to €17.97 in mainland France (coefficients 7.99 to 8.13). Heavier rehabilitation pays more: TER 9.79 (€21.64), NMI 12.01 for paraplegia (€26.54)." },
+          { q: "When is the next increase for physios?", a: "Amendment 7 plans +0.3 point on the former AMS 7.5 acts on 1 July 2027, unless the health-insurance alert committee postpones it again." },
+        ],
+        description:
+          "French physio billing codes in 2026: AMK value, NGAP coefficients (RAM, RIC, NMI, ARL, TER…), travel and surcharges, with a free calculator. Sources: ameli.fr.",
+        sections: [
+          {
+            heading: "How a physio session is priced",
+            paragraphs: [
+              "The amount of a physiotherapy act equals its coefficient multiplied by the value of the key letter. Since 22 February 2024 every key letter is worth €2.21 in mainland France and €2.43 in the overseas departments: the AMK (assessments, balneotherapy) and the twenty key letters by body region or type of rehabilitation, such as RAM (spine), RSM and RSC (upper limb), RIM and RIC (lower limb), NMI (neurology, inflammatory rheumatism), ARL (respiratory, vestibular), RAB (abdomen, pelvic floor) or TER (several areas). The result is rounded to the cent.",
+              "Amendment 7 to the national agreement no longer changes the key letter: it raises the coefficients in steps.",
+            ],
+          },
+          {
+            heading: "Recent increases",
+            paragraphs: ["According to the NGAP published by ameli.fr (version in force on 6 November 2026):"],
+            bullets: [
+              "1 January 2026: +0.6 point on the acts formerly coded AMS 7.5 (postponed from 1 July 2025 by the alert committee); low back pain went from €16.58 to €17.88;",
+              "28 May 2026 (amendment 8): TER rose to 9.79 and 9.81, APM for several limbs to 9.80;",
+              "autumn 2026: +1 point on several NMI acts (e.g. paraplegia 12.01) and a new frailty screening assessment for people aged 70 and over (AMK 10);",
+              "1 July 2027 (planned): +0.3 point on the former AMS 7.5 acts, unless postponed again.",
+            ],
+          },
+          {
+            heading: "The most common codes",
+            paragraphs: ["Amounts in mainland France (overseas departments in brackets). Labels are translated from the official French NGAP:"],
+            bullets: [
+              "physiotherapy diagnostic assessment (BDK): AMK 10.7, i.e. €23.65 (€26.00);",
+              "common low back pain, protocol: RAM 8.09, i.e. €17.88 (€19.66);",
+              "non-specific neck pain, protocol: RAM 8.07, i.e. €17.83 (€19.61);",
+              "non-operated rotator cuff tendinopathy: RSM 8.09, i.e. €17.88 (€19.66);",
+              "recent ankle sprain: RIM 8.10, i.e. €17.90 (€19.68);",
+              "after ACL reconstruction: RIC 8.08, i.e. €17.86 (€19.63);",
+              "after total knee replacement: RIC 8.12, i.e. €17.95 (€19.73);",
+              "several areas: TER 9.79 without surgery, i.e. €21.64 (€23.79);",
+              "hemiplegia: NMI 9, i.e. €19.89 (€21.87);",
+              "urgent airway clearance in infants (bronchiolitis): ARL 8.49, i.e. €18.76 (€20.63);",
+              "vestibular rehabilitation: ARL 8, i.e. €17.68 (€19.44);",
+              "pelvic floor rehabilitation: RAB 8.5, i.e. €18.79 (€20.66).",
+            ],
+          },
+          {
+            heading: "Travel and surcharges",
+            paragraphs: ["At home, the session keeps its code; on top of it come:"],
+            bullets: [
+              "the flat travel allowance IFD (€2.50), or IFS (€4) for TER, NMI, RPE, ARL 8.5 and ARL 10, never both;",
+              "outside the town, mileage per round-trip kilometre after deducting 4 km on flat land or 2 km in mountains: €0.38 flat and €0.61 mountain (€0.43 and €0.66 overseas);",
+              "the night surcharge (€9.15) or Sunday and public holiday surcharge (€7.62), for an act medically justified at those hours; they cannot be combined.",
+            ],
+          },
+          {
+            heading: "Reimbursement and deductible",
+            paragraphs: [
+              "French health insurance reimburses 60% of the agreed rate, and 100% for rehabilitation linked to a long-term condition (ALD), a work accident or occupational disease, or covered by maternity insurance. A €1 deductible per act is withheld from the reimbursement, capped at €4 a day and €70 a year since 1 October 2026 (decree 2026-858); minors, CSS or AME beneficiaries and women from the 6th month of pregnancy are exempt. See also [reimbursement of a physio session](/guides/remboursement-seance-kine) and [third-party payment](/guides/kine-tiers-payant).",
+            ],
+          },
+          {
+            heading: "Extra fees",
+            paragraphs: [
+              "A physio under the national agreement must apply the agreed rates: there is no \"sector 2\". Only the exceptional extra fee (DE) is allowed, for a specific patient demand about time or place; it is not reimbursed. Care outside the nomenclature does not appear on the claim form and is priced with moderation (article R.4321-98 of the Public Health Code): this is the case for [follow-up between sessions](/guides/suivi-entre-seances-kine-remuneration).",
+            ],
+          },
+        ],
+        sources: [
+          { label: "Ameli: NGAP, version in force on 06/11/2026 (Title XIV, checked 15/12/2026)", url: "https://www.ameli.fr/sites/default/files/Documents/NGAP%2006.11.2026%20VF.pdf" },
+          { label: "Ameli: agreed rates for physiotherapists (checked 15/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs" },
+          { label: "Assurance Maladie Auvergne-Rhône-Alpes: practical NGAP guide for physiotherapy (28/05/2026)", url: "https://local.pastel.cpam-isere.fr/wp-content/uploads/2026/08/GUIDE-PRATIQUE-DE-LA-NGAP-MASSO-KINESITHERAPIE_Assurance-Maladie-AURA_28-mai_2-2026.pdf" },
+          { label: "Ameli: amendments to the physiotherapists' agreement (checked 15/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/textes-reference/convention/avenants" },
+          { label: "Ameli: medical deductible (checked 15/12/2026)", url: "https://www.ameli.fr/assure/remboursements/reste-charge/franchise-medicale" },
         ],
       },
     },

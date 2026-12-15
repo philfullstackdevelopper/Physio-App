@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Calculator } from "lucide-react";
 import { intlTag } from "@/lib/i18n/translator";
 import type { Locale } from "@/i18n/locales";
+import { COTATION_ACTS, IFD, IFS, IK, IK_DEDUCTION, KEY_LETTER, SURCHARGE, actAmount } from "@/lib/content/cotation";
 
 // Petits calculateurs affichés dans certains guides (champ `tool` de
 // lib/content/guides.ts). Les montants viennent des pages officielles citées
@@ -140,6 +141,93 @@ export function RefundCalculator() {
   );
 }
 
-export default function GuideTool({ tool }: { tool: "fami" | "refund" }) {
+export function CotationCalculator() {
+  const t = useTranslations("home.guides.tools.cotation");
+  const locale = useLocale() as Locale;
+  const euro = useEuro();
+  const [actId, setActId] = useState(COTATION_ACTS.find((a) => a.id === "lombalgie")!.id);
+  const [zone, setZone] = useState<"metro" | "dom">("metro");
+  const [home, setHome] = useState(false);
+  const [km, setKm] = useState("0");
+  const [mountain, setMountain] = useState(false);
+  const [surcharge, setSurcharge] = useState<keyof typeof SURCHARGE>("none");
+  const [full, setFull] = useState(false);
+  const [exempt, setExempt] = useState(false);
+
+  const act = COTATION_ACTS.find((a) => a.id === actId) ?? COTATION_ACTS[0];
+  const key = KEY_LETTER[zone];
+  const actPrice = actAmount(act.coef, key);
+  const travelCode = act.ifs ? "IFS" : "IFD";
+  const travel = home ? (act.ifs ? IFS : IFD) : 0;
+  const kind = mountain ? "mountain" : "plain";
+  const distance = Math.min(500, Math.max(0, Number(km.replace(",", ".")) || 0));
+  const ik = home ? Math.round(Math.max(0, distance - IK_DEDUCTION[kind]) * IK[zone][kind] * 100) / 100 : 0;
+  const extra = SURCHARGE[surcharge];
+  const total = actPrice + travel + ik + extra;
+  const rate = full ? 1 : 0.6;
+  const franchise = exempt ? 0 : FRANCHISE_PER_ACT; // même franchise (1 €) que le calculateur de remboursement
+  const insurance = Math.max(0, Math.round((rate * total - franchise) * 100) / 100);
+  const rest = Math.max(0, total - insurance);
+  const coef = act.coef.toLocaleString(intlTag(locale));
+
+  const field = "mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 focus:border-blue-500 focus:outline-none";
+  return (
+    <Box title={t("title")}>
+      <p className="mt-2 text-[0.95rem] text-slate-600">{t("intro")}</p>
+      <div className="mt-4 grid gap-3 sm:grid-cols-[2fr_1fr]">
+        <label className="text-sm text-slate-600">
+          {t("act")}
+          <select value={actId} onChange={(e) => setActId(e.target.value)} className={field}>
+            {COTATION_ACTS.map((a) => (
+              <option key={a.id} value={a.id}>
+                {a.code} {a.coef.toLocaleString(intlTag(locale))} · {locale === "en" ? a.en : a.fr}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="text-sm text-slate-600">
+          {t("zone")}
+          <select value={zone} onChange={(e) => setZone(e.target.value as "metro" | "dom")} className={field}>
+            <option value="metro">{t("metro")}</option>
+            <option value="dom">{t("dom")}</option>
+          </select>
+        </label>
+        <label className="text-sm text-slate-600">
+          {t("surcharge")}
+          <select value={surcharge} onChange={(e) => setSurcharge(e.target.value as keyof typeof SURCHARGE)} className={field}>
+            <option value="none">{t("surchargeNone")}</option>
+            <option value="sunday">{t("surchargeSunday", { amount: euro(SURCHARGE.sunday) })}</option>
+            <option value="night">{t("surchargeNight", { amount: euro(SURCHARGE.night) })}</option>
+          </select>
+        </label>
+        {home && (
+          <label className="text-sm text-slate-600">
+            {t("distance")}
+            <input inputMode="decimal" value={km} onChange={(e) => setKm(e.target.value)} className={`${field} tabular-nums`} />
+          </label>
+        )}
+      </div>
+      <div className="mt-3">
+        <Check checked={home} onChange={setHome} label={t("home")} />
+        {home && <Check checked={mountain} onChange={setMountain} label={t("mountain")} />}
+        <Check checked={full} onChange={setFull} label={t("full")} />
+        <Check checked={exempt} onChange={setExempt} label={t("exempt")} />
+      </div>
+      <div className="mt-4 rounded-xl bg-white p-4">
+        <Row label={t("rowAct", { code: act.code, coef })} value={euro(actPrice)} />
+        {home && <Row label={t("rowTravel", { code: travelCode })} value={euro(travel)} />}
+        {home && ik > 0 && <Row label={t("rowIk")} value={euro(ik)} />}
+        {extra > 0 && <Row label={t("rowSurcharge")} value={euro(extra)} />}
+        <Row label={t("total")} value={euro(total)} strong />
+        <Row label={t("insurance", { rate: full ? "100" : "60" })} value={euro(insurance)} />
+        <Row label={t("rest")} value={euro(rest)} />
+      </div>
+      <p className="mt-3 text-xs text-slate-500">{t("disclaimer")}</p>
+    </Box>
+  );
+}
+
+export default function GuideTool({ tool }: { tool: "fami" | "refund" | "cotation" }) {
+  if (tool === "cotation") return <CotationCalculator />;
   return tool === "fami" ? <FamiCalculator /> : <RefundCalculator />;
 }
