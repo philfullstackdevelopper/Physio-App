@@ -130,6 +130,15 @@ const nextConfig: NextConfig = {
   // Mesure d'audience PostHog (instrumentation-client.ts) : les envois passent
   // par /ingest sur notre domaine, réécrit vers PostHog UE (Francfort).
   skipTrailingSlashRedirect: true,
+  // Deux guides Wibbi se faisaient concurrence (2026-12-15) : celui du 15/12
+  // a été fusionné dans /guides/alternative-wibbi-physiotec, l'adresse qui
+  // apparaissait déjà dans Google ; l'ancienne adresse y renvoie (301).
+  async redirects() {
+    return [
+      { source: "/guides/alternative-wibbi", destination: "/guides/alternative-wibbi-physiotec", permanent: true },
+      { source: "/en/guides/alternative-wibbi", destination: "/en/guides/alternative-wibbi-physiotec", permanent: true },
+    ];
+  },
   async rewrites() {
     return [
       { source: "/ingest/static/:path*", destination: "https://eu-assets.i.posthog.com/static/:path*" },
