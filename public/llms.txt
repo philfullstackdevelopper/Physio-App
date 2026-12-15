@@ -43,6 +43,10 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [Remboursement d'une séance de kiné et tiers payant](https://easyphysio.fr/guides/remboursement-seance-kine)
 - [Kiné et tiers payant : quand ne rien avancer ?](https://easyphysio.fr/guides/kine-tiers-payant)
 - [Exercices de kiné à la maison](https://easyphysio.fr/guides/exercices-kine-a-la-maison)
+- [Prix d'une séance de kiné en 2026 : tarif, remboursement, reste à charge](https://easyphysio.fr/guides/prix-seance-kine)
+- [Cotation kiné 2026 : calculateur NGAP gratuit (34 actes, déplacements, majorations)](https://easyphysio.fr/guides/cotation-kine-ngap-2026)
+- [Logiciels de facturation kiné : prix 2026 (Vega, Topaze, Milo, Maiia, Kiné+4000)](https://easyphysio.fr/guides/logiciel-facturation-kine-prix)
+- Calculateurs gratuits à intégrer sur un autre site (cotation, FAMI, reste à charge) : code sous chaque calculateur, pages https://easyphysio.fr/embed/cotation, /embed/fami, /embed/refund
 - [Mentions légales](https://easyphysio.fr/mentions-legales)
 
 ## English pages
@@ -54,4 +58,7 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [A free MedBridge alternative for physical therapists](https://easyphysio.fr/en/guides/alternative-medbridge)
 - [Physio exercise software: price comparison](https://easyphysio.fr/en/guides/comparatif-logiciel-exercices-kine)
 - [Sports physio: following return to sport remotely](https://easyphysio.fr/en/guides/kine-du-sport-suivi-retour-au-sport)
+- [Cost of a physio session in France in 2026](https://easyphysio.fr/en/guides/prix-seance-kine)
+- [French physio billing codes 2026: free NGAP calculator](https://easyphysio.fr/en/guides/cotation-kine-ngap-2026)
+- [French physio billing software: 2026 prices](https://easyphysio.fr/en/guides/logiciel-facturation-kine-prix)
 - Contact : contact@easyphysio.fr
