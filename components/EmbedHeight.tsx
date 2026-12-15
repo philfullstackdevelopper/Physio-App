@@ -8,10 +8,14 @@ import { useEffect } from "react";
 export default function EmbedHeight() {
   useEffect(() => {
     if (window.self === window.top) return;
-    const send = () => window.parent.postMessage({ easyphysioHeight: Math.ceil(document.documentElement.scrollHeight) }, "*");
+    // Hauteur du contenu (<main>), pas du document : celui-ci fait au moins
+    // la hauteur du cadre, qui ne pourrait alors jamais rétrécir.
+    const main = document.querySelector("main");
+    if (!main) return;
+    const send = () => window.parent.postMessage({ easyphysioHeight: Math.ceil(main.getBoundingClientRect().height) + 2 }, "*");
     send();
     const ro = new ResizeObserver(send);
-    ro.observe(document.body);
+    ro.observe(main);
     return () => ro.disconnect();
   }, []);
   return null;

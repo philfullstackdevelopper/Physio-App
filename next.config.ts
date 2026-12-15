@@ -139,7 +139,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       // En-têtes de sécurité sur toutes les réponses.
-      { source: "/:path*", headers: securityHeaders("none") },
+      // Sauf les calculateurs à intégrer (/embed, /en/embed), qui ont leur
+      // propre règle plus bas : X-Frame-Options « DENY » ne peut pas être
+      // annulé par une règle suivante, il faut donc les exclure ici.
+      { source: "/:path((?!embed/|en/embed/).*)", headers: securityHeaders("none") },
       // La démo est affichée dans le téléphone de la page d'accueil (cadre de
       // NOTRE site, components/KinePhonePreview.tsx → /demo/kine) : elle seule
       // peut être mise dans un cadre, et seulement par notre propre site.
