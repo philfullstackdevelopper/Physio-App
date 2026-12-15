@@ -295,6 +295,15 @@
         "insurance": "Health insurance share ({rate}%, deductible withheld)",
         "rest": "Remainder (top-up insurance or patient)",
         "disclaimer": "Indicative estimate based on the NGAP published by ameli.fr (version in force on 06/11/2026, checked 15/12/2026). No exceptional extra fee; deductible capped at €4 a day and €70 a year. Your health-insurance fund remains the reference."
+      },
+      "embed": {
+        "title": "Put this calculator on your website",
+        "intro": "Free, no sign-up: paste this code into a page of your site (practice, blog, association). The calculator stays up to date when rates change.",
+        "copy": "Copy the code",
+        "copied": "Code copied",
+        "preview": "See the preview",
+        "poweredBy": "Calculator by",
+        "credit": "Free calculator"
       }
     },
     "summary": "In short",

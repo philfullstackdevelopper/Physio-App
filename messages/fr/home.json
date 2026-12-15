@@ -291,6 +291,15 @@
         "insurance": "Part de l'Assurance Maladie ({rate} %, franchise déduite)",
         "rest": "Reste (mutuelle ou patient)",
         "disclaimer": "Estimation indicative d'après la NGAP publiée par ameli.fr (version en vigueur au 06/11/2026, consultée le 15/12/2026). Sans dépassement exceptionnel ; franchise plafonnée à 4 € par jour et 70 € par an. Votre caisse reste la référence."
+      },
+      "embed": {
+        "title": "Intégrer ce calculateur sur votre site",
+        "intro": "Gratuit, sans inscription : copiez ce code dans une page de votre site (cabinet, blog, association). Le calculateur reste à jour quand les tarifs changent.",
+        "copy": "Copier le code",
+        "copied": "Code copié",
+        "preview": "Voir l'aperçu",
+        "poweredBy": "Calculateur fourni par",
+        "credit": "Calculateur gratuit"
       }
     },
     "summary": "En bref",

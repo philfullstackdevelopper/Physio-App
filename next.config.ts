@@ -101,11 +101,13 @@ const REPORT_ONLY_CSP = [
   ["form-action 'self'", ...STRIPE_PAGES, ...CLERK].join(" "),
 ].join("; ");
 
-function securityHeaders(frameAncestors: "none" | "self") {
+function securityHeaders(frameAncestors: "none" | "self" | "any") {
   // Règles réellement appliquées : uniquement celles qui ne peuvent rien casser.
-  const enforced = `frame-ancestors '${frameAncestors}'; base-uri 'self'; object-src 'none'`;
+  const ancestors = frameAncestors === "any" ? "*" : `'${frameAncestors}'`;
+  const enforced = `frame-ancestors ${ancestors}; base-uri 'self'; object-src 'none'`;
   return [
-    { key: "X-Frame-Options", value: frameAncestors === "none" ? "DENY" : "SAMEORIGIN" },
+    // « any » : pas de X-Frame-Options (il n'a pas de valeur « tout le monde »).
+    ...(frameAncestors === "any" ? [] : [{ key: "X-Frame-Options", value: frameAncestors === "none" ? "DENY" : "SAMEORIGIN" }]),
     { key: "Content-Security-Policy", value: enforced },
     { key: "Content-Security-Policy-Report-Only", value: `${REPORT_ONLY_CSP}; ${enforced}` },
     { key: "X-Content-Type-Options", value: "nosniff" },
@@ -144,6 +146,12 @@ const nextConfig: NextConfig = {
       // Cette règle vient APRÈS la règle générale : pour un même en-tête, la
       // dernière l'emporte.
       { source: "/demo/:path*", headers: securityHeaders("self") },
+      // Calculateurs à intégrer sur d'autres sites (SEO, 2026-12-15,
+      // app/embed/[tool]) : pages sans compte, sans bouton d'action ni donnée
+      // personnelle — le risque de « clickjacking » ne s'y pose pas, tout
+      // site peut donc les afficher dans un cadre.
+      { source: "/embed/:path*", headers: securityHeaders("any") },
+      { source: "/en/embed/:path*", headers: securityHeaders("any") },
       ...STATIC_CACHED.map((source) => ({
         source,
         headers: [{ key: "Cache-Control", value: ILLUSTRATION_CACHE }],

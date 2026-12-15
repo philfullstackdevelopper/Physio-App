@@ -29,7 +29,8 @@ function hiddenOn(pathname: string): boolean {
     pathname.startsWith("/patient/appli") ||
     pathname.startsWith("/admin") ||
     pathname.startsWith("/prototypes") ||
-    pathname.startsWith("/demo")
+    pathname.startsWith("/demo") ||
+    pathname.startsWith("/embed")
   );
 }
 
