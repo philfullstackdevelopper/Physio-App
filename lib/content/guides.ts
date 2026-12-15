@@ -1990,12 +1990,13 @@ export const GUIDES: Guide[] = [
     audience: "kine",
     tool: "fami",
     published: "2026-12-09",
-    updated: "2026-12-09",
+    updated: "2026-12-15",
     text: {
       fr: {
-        title: "Forfait FAMI kiné : indicateurs, montants et logiciels",
+        title: "Forfait FAMI kiné (ex-aide à la télétransmission) : indicateurs et montants",
         summary: "Le FAMI du kiné verse 490 € par an si les 5 indicateurs obligatoires sont remplis, plus 100 € pour l'exercice coordonné, 175 € pour des appareils connectés et 350 € pour la vidéotransmission, soit jusqu'à 1 115 € selon les montants publiés par ameli.fr.",
         faq: [
+          { q: "L'aide à la télétransmission existe-t-elle encore pour les kinés ?", a: "Non, pas séparément : depuis l'avenant 5 à la convention des masseurs-kinésithérapeutes (signé le 6 novembre 2017), le FAMI regroupe et remplace les anciennes aides à la télétransmission, à la maintenance et à SCOR, selon ameli.fr. La télétransmission compte désormais dans ses indicateurs obligatoires : au moins 70 % de l'activité en feuilles de soins électroniques, et des envois SCOR." },
           { q: "Combien vaut une séance de kiné en 2026 ?", a: "Le coefficient de l'acte multiplié par 2,21 € (2,43 € dans les DOM) : 17,88 € pour une lombalgie par exemple. Notre [calculateur de cotation kiné](/guides/cotation-kine-ngap-2026) donne le montant de chaque acte, avec déplacements et majorations." },
           { q: "Quel est le montant du FAMI pour un kiné ?", a: "490 € pour les 5 indicateurs obligatoires, et jusqu'à 1 115 € par an avec les indicateurs facultatifs (100 €, 175 € et 350 €), selon ameli.fr." },
           { q: "Quand le FAMI est-il versé ?", a: "L'année suivant l'année de référence, après la déclaration des indicateurs sur amelipro pendant la période de saisie." },
@@ -2055,6 +2056,7 @@ export const GUIDES: Guide[] = [
         title: "FAMI allowance for French physios: indicators and amounts",
         summary: "France's FAMI pays physios €490 a year if the 5 mandatory indicators are met, plus €100 for coordinated care, €175 for connected devices and €350 for video equipment: up to €1,115 according to ameli.fr.",
         faq: [
+          { q: "Does the remote-transmission aid (aide à la télétransmission) still exist for physios?", a: "Not separately: since amendment 5 to the physiotherapists' agreement (signed on 6 November 2017), the FAMI groups and replaces the former aids for remote transmission, maintenance and SCOR, according to ameli.fr. Remote transmission now counts in its mandatory indicators: at least 70% of activity billed with electronic claims, and SCOR submissions." },
           { q: "How much is a physio session worth in 2026?", a: "The act's coefficient multiplied by €2.21 (€2.43 overseas): €17.88 for low back pain, for example. Our [physio billing code calculator](/guides/cotation-kine-ngap-2026) gives each act's amount, with travel and surcharges." },
           { q: "How much is the FAMI for a physio?", a: "€490 for the 5 mandatory indicators, and up to €1,115 a year with the optional ones (€100, €175 and €350), according to ameli.fr." },
           { q: "When is the FAMI paid?", a: "The year after the reference year, once the indicators are declared on amelipro during the entry period." },
