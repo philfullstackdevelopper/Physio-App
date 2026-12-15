@@ -10,7 +10,8 @@
 // le titre de la section et le téléphone tiennent ensemble dans l'écran.
 // DemoShell sait qu'il est dans l'accueil et retire sa pastille Guide.
 // La démo n'est chargée qu'à l'approche du téléphone (le `loading="lazy"` du
-// navigateur ne se déclenchait pas toujours), avec un filet à 3 s.
+// navigateur ne se déclenchait pas toujours), après un premier geste du
+// visiteur ou quand le téléphone est à l'écran (vitesse, 2026-12-15).
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -85,24 +86,43 @@ export default function KinePhonePreview() {
   useEffect(() => {
     const el = boxRef.current;
     if (!el) return;
+    // Vitesse (2026-12-15) : la démo est une page entière de l'appli. Elle
+    // part dès le premier geste du visiteur (défilement, toucher) ou quand le
+    // téléphone entre vraiment à l'écran, plus pendant le chargement de
+    // l'accueil. La marge de 800 px reste : elle est prête avant d'arriver.
+    // Sur ordinateur ce bloc est masqué (sm:hidden) : rien à charger.
+    let moved = false;
+    let close = false;
+    const check = () => {
+      if (el.offsetParent !== null && (moved || close)) {
+        setNear(true);
+        stop();
+      }
+    };
+    const onMove = () => {
+      moved = true;
+      check();
+    };
     const io = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setNear(true);
-          io.disconnect();
-        }
+        close = entries.some((e) => e.isIntersecting);
+        check();
       },
       { rootMargin: "800px 0px" },
     );
-    io.observe(el);
-    // Sur ordinateur ce bloc est masqué (sm:hidden) : rien à charger.
-    const t = window.setTimeout(() => {
-      if (el.offsetParent !== null) setNear(true);
-    }, 3000);
-    return () => {
+    const onScreen = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) onMove();
+    });
+    const events = ["scroll", "touchstart", "pointerdown", "keydown"] as const;
+    function stop() {
       io.disconnect();
-      window.clearTimeout(t);
-    };
+      onScreen.disconnect();
+      events.forEach((e) => window.removeEventListener(e, onMove));
+    }
+    io.observe(el);
+    onScreen.observe(el);
+    events.forEach((e) => window.addEventListener(e, onMove, { passive: true, once: true }));
+    return stop;
   }, []);
 
   return (

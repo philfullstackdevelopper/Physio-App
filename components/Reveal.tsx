@@ -21,33 +21,50 @@ export default function Reveal({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(false);
+  // Vitesse (2026-12-15, Lighthouse téléphone 52/100, affichage du plus grand
+  // élément retardé de 3,4 s) : le contenu n'est plus caché dans la page
+  // envoyée par le serveur. Il ne l'est qu'après le chargement des scripts, et
+  // seulement s'il est encore sous l'écran : ce qui est déjà visible s'affiche
+  // tout de suite, le reste garde son apparition au défilement.
+  const [state, setState] = useState<"static" | "hidden" | "shown">("static");
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
-          setShown(true);
+          setState("shown");
           io.disconnect();
         }
       },
       { rootMargin: "-80px" },
     );
-    io.observe(el);
-    return () => io.disconnect();
+    // Un minuteur : pas de mise à jour d'état directement dans l'effet.
+    const id = window.setTimeout(() => {
+      setState("hidden");
+      io.observe(el);
+    }, 0);
+    return () => {
+      window.clearTimeout(id);
+      io.disconnect();
+    };
   }, []);
 
   return (
     <div
       ref={ref}
       className={className}
-      style={{
-        opacity: shown ? 1 : 0,
-        transform: shown ? "none" : "translateY(24px)",
-        transition: `opacity 0.6s ${EASE} ${delay}s, transform 0.6s ${EASE} ${delay}s`,
-      }}
+      style={
+        state === "static"
+          ? undefined
+          : {
+              opacity: state === "shown" ? 1 : 0,
+              transform: state === "shown" ? "none" : "translateY(24px)",
+              transition: `opacity 0.6s ${EASE} ${delay}s, transform 0.6s ${EASE} ${delay}s`,
+            }
+      }
     >
       {children}
     </div>

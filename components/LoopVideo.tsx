@@ -15,7 +15,8 @@ import { useEffect, useRef } from "react";
 // Dans un bandeau qui défile (data-loop-group), on surveille le bandeau
 // entier : toutes ses vidéos tournent dès qu'il est à l'écran, sinon chacune
 // ne commençait à charger qu'en entrant et passait en image fixe.
-// Elles ne démarrent qu'après le chargement de la page (voir plus bas).
+// Elles ne démarrent qu'après le chargement de la page et un premier geste
+// du visiteur (ou 6 s), voir plus bas.
 export default function LoopVideo({ src, poster, className, label }: { src: string; poster: string; className?: string; label: string }) {
   const ref = useRef<HTMLVideoElement>(null);
 
@@ -72,20 +73,33 @@ export default function LoopVideo({ src, poster, className, label }: { src: stri
     // temps que la page et la ralentissaient (affichage du contenu à 6,6 s).
     // On attend la fin du chargement de la page, plus un court délai, avant de
     // les lancer : le visiteur voit d'abord l'image fixe (poster), identique.
+    // Vitesse (2026-12-15, Lighthouse téléphone 52/100, 11 Mo téléchargés
+    // dont 9 Mo de vidéos) : elles partent au premier geste du visiteur
+    // (défilement, toucher, souris), ou 6 s après le chargement s'il ne bouge
+    // pas. Jusque-là, l'image fixe (poster), identique.
     let timer: ReturnType<typeof setTimeout> | undefined;
+    let started = false;
+    const gestures = ["scroll", "touchstart", "pointerdown", "pointermove", "keydown"] as const;
+    const go = () => {
+      if (started) return;
+      started = true;
+      clearTimeout(timer);
+      gestures.forEach((e) => window.removeEventListener(e, go));
+      io.observe(group ?? v);
+      if (!group) return;
+      own.observe(v);
+      v.addEventListener("progress", rest);
+      v.addEventListener("timeupdate", rest);
+    };
     const start = () => {
-      timer = setTimeout(() => {
-        io.observe(group ?? v);
-        if (!group) return;
-        own.observe(v);
-        v.addEventListener("progress", rest);
-        v.addEventListener("timeupdate", rest);
-      }, 1200);
+      timer = setTimeout(go, 6000);
+      gestures.forEach((e) => window.addEventListener(e, go, { passive: true }));
     };
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });
     return () => {
       clearTimeout(timer);
+      gestures.forEach((e) => window.removeEventListener(e, go));
       window.removeEventListener("load", start);
       io.disconnect();
       own.disconnect();
