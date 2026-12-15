@@ -250,7 +250,9 @@
         },
         "total": "Votre FAMI estimé par an",
         "missing": "Les 5 indicateurs obligatoires sont des prérequis : sans eux, l'aide n'est pas versée.",
-        "disclaimer": "Estimation indicative d'après ameli.fr (consulté le 09/12/2026). Votre caisse reste la référence."
+        "disclaimer": "Estimation indicative d'après ameli.fr (consulté le 09/12/2026). Votre caisse reste la référence.",
+        "source": "ameli.fr, forfait FAMI (consulté le 09/12/2026)",
+        "howBase": "forfait de base, 5 indicateurs remplis"
       },
       "refund": {
         "title": "Calculez votre reste à charge",
@@ -265,7 +267,12 @@
         "topUp": "Remboursé par la mutuelle",
         "left": "Reste à votre charge",
         "franchise": "Dont {amount} de franchise médicale (1 € par séance, 70 € par an au plus), que la mutuelle ne rembourse pas.",
-        "disclaimer": "Estimation indicative (taux de 60 %, une séance par jour, dépassement non couvert par la mutuelle). Votre caisse et votre mutuelle restent les références."
+        "disclaimer": "Estimation indicative (taux de 60 %, une séance par jour, dépassement non couvert par la mutuelle). Votre caisse et votre mutuelle restent les références.",
+        "preset": "Type de séance (tarif 2026, métropole)",
+        "presetCustom": "Autre tarif (saisi ci-dessous)",
+        "howInsurance": "Assurance Maladie : {rate} × {price} × {n} séances − {franchise} de franchise = {amount}",
+        "howTopUp": "Mutuelle : {rate} × {price} × {n} séances = {amount}",
+        "howLeft": "Reste : {paid} payés − remboursements = {amount}"
       },
       "cotation": {
         "title": "Calculez une cotation kiné",
@@ -290,7 +297,10 @@
         "total": "Total facturé",
         "insurance": "Part de l'Assurance Maladie ({rate} %, franchise déduite)",
         "rest": "Reste (mutuelle ou patient)",
-        "disclaimer": "Estimation indicative d'après la NGAP publiée par ameli.fr (version en vigueur au 06/11/2026, consultée le 15/12/2026). Sans dépassement exceptionnel ; franchise plafonnée à 4 € par jour et 70 € par an. Votre caisse reste la référence."
+        "disclaimer": "Estimation indicative d'après la NGAP publiée par ameli.fr (version en vigueur au 06/11/2026, consultée le 15/12/2026). Sans dépassement exceptionnel ; franchise plafonnée à 4 € par jour et 70 € par an. Votre caisse reste la référence.",
+        "howAct": "Séance : {coef} ({code}) × {key} (valeur de la lettre clé) = {amount}",
+        "howIk": "IK : ({km} km − {ded} km d'abattement) × {rate} par km = {amount}",
+        "howInsurance": "Assurance Maladie : {rate} × {total} − {franchise} de franchise = {amount}"
       },
       "embed": {
         "title": "Intégrer ce calculateur sur votre site",
@@ -300,6 +310,13 @@
         "preview": "Voir l'aperçu",
         "poweredBy": "Calculateur fourni par",
         "credit": "Calculateur gratuit"
+      },
+      "share": {
+        "copy": "Copier le lien de ce calcul",
+        "copied": "Lien copié",
+        "how": "Détail du calcul",
+        "source": "Source : {source}",
+        "ngap": "NGAP en vigueur au 06/11/2026, ameli.fr (lue le 15/12/2026)"
       }
     },
     "summary": "En bref",
