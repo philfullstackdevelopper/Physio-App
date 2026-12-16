@@ -38,7 +38,7 @@ export interface Guide {
   published: string;
   updated: string;
   /** Calculateur affiché sous l'en-tête du guide (components/GuideTools.tsx). */
-  tool?: "fami" | "refund" | "cotation";
+  tool?: "fami" | "refund" | "cotation" | "carpimko";
   text: Record<GuideLocale, GuideText>;
 }
 
@@ -3276,6 +3276,145 @@ export const GUIDES: Guide[] = [
           { label: "CPAM Gironde: most common transmission rejections, physio memo (PDF, updated 22/11/2019)", url: "https://www.ameli.fr/sites/default/files/memo_mk_rejets_ok_0.pdf" },
           { label: "Légifrance: decree no. 2016-1069 of 3 August 2016, tiers payant payment guarantees and deadlines", url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000032967626" },
           { label: "Légifrance: decree no. 2023-1423 of 29 December 2023, exceptional deadline extension", url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000048737315" },
+        ],
+      },
+    },
+  },
+  {
+    // « cotisation carpimko » : l'appel de l'année arrive en début d'année, recherche
+    // récurrente des kinés libéraux. Taux 2026 lus sur carpimko.com (« selon mes revenus »,
+    // « régler mes cotisations », actualité du 12/11/2026) le 16/12/2026. PASS 2026 = 48 060 €.
+    // Calculateur : components/GuideTools.tsx (CarpimkoCalculator).
+    slug: "cotisation-carpimko-kine",
+    audience: "kine",
+    tool: "carpimko",
+    published: "2026-12-16",
+    updated: "2026-12-16",
+    text: {
+      fr: {
+        title: "Cotisation CARPIMKO 2026 du kiné : taux, montants et calculateur",
+        summary: "En 2026, un kiné libéral conventionné qui gagne 40 000 € paie environ 9 126 € à la CARPIMKO : 4 240 € de régime de base, 3 480 € de complémentaire, 384 € d'ASV (sa part) et 1 022 € d'invalidité-décès. Les taux : 8,73 % jusqu'à 48 060 € et 1,87 % jusqu'à 240 300 € pour la base, 8,70 % pour la complémentaire.",
+        faq: [
+          { q: "Combien paie un kiné à la CARPIMKO ?", a: "Pour 40 000 € de revenu en 2026 : environ 9 126 € par an, soit 760 € par mois (base 4 240 €, complémentaire 3 480 €, ASV 384 €, invalidité-décès 1 022 €). Pour 30 000 € : environ 7 156 €. Pour 60 000 € : environ 12 024 €." },
+          { q: "Quels sont les taux CARPIMKO 2026 ?", a: "Régime de base : 8,73 % du revenu jusqu'à 48 060 € (1 PASS) et 1,87 % jusqu'à 240 300 € (5 PASS). Complémentaire : 8,70 % d'une assiette comprise entre 24 030 € et 144 180 €. ASV : forfait de 671 € dont 224 € pour le kiné, plus 0,40 %. Invalidité-décès : 1 022 €." },
+          { q: "La CARPIMKO, c'est tout ce que paie un kiné libéral ?", a: "Non. La CARPIMKO couvre la retraite et la prévoyance. L'Urssaf appelle à part la maladie, la CSG-CRDS, les allocations familiales et la contribution aux URPS." },
+          { q: "Comment baisser ses prélèvements CARPIMKO si ses revenus chutent ?", a: "En déclarant un revenu estimé dans l'espace personnel, avant le 10 du mois pour changer l'échéance du mois suivant. Attention : si le revenu réel dépasse de plus d'un tiers l'estimation, la CARPIMKO applique des majorations." },
+        ],
+        description:
+          "Cotisation CARPIMKO 2026 : base 8,73 % et 1,87 %, complémentaire 8,70 %, ASV 224 €, invalidité-décès 1 022 €. Exemples à 30 000, 40 000 et 60 000 €, et calculateur.",
+        sections: [
+          {
+            heading: "Les quatre cotisations de 2026",
+            paragraphs: ["Un kiné libéral cotise à quatre régimes obligatoires de la CARPIMKO. Les montants 2026 publiés par la caisse :"],
+            bullets: [
+              "régime de base (retraite) : 8,73 % du revenu jusqu'à 48 060 €, plus 1,87 % du revenu jusqu'à 240 300 € ;",
+              "régime complémentaire (retraite) : 8,70 % du revenu, avec une assiette bornée entre 24 030 € et 144 180 € ; la cotisation va donc de 2 091 € à 12 544 € ;",
+              "ASV, l'avantage social vieillesse des conventionnés : forfait de 671 €, dont 447 € payés par l'Assurance Maladie et 224 € par le kiné, plus 0,40 % de l'assiette conventionnée de 2025 ;",
+              "invalidité-décès (prévoyance) : 1 022 €, quel que soit le revenu.",
+            ],
+          },
+          {
+            heading: "Trois exemples",
+            paragraphs: [
+              "Pour un kiné conventionné, en comptant la part de 0,40 % de l'ASV en entier (la page de la CARPIMKO ne dit pas si l'Assurance Maladie en paie une partie) :",
+            ],
+            bullets: [
+              "30 000 € de revenu : base 3 180 €, complémentaire 2 610 €, ASV 344 €, invalidité-décès 1 022 €, soit 7 156 € par an (596 € par mois) ;",
+              "40 000 € : base 4 240 €, complémentaire 3 480 €, ASV 384 €, invalidité-décès 1 022 €, soit 9 126 € (760 € par mois) ;",
+              "60 000 € : base 5 318 €, complémentaire 5 220 €, ASV 464 €, invalidité-décès 1 022 €, soit 12 024 € (1 002 € par mois).",
+            ],
+          },
+          {
+            heading: "Provisionnel, régularisation, revenu estimé",
+            paragraphs: [
+              "L'appel de cotisations de l'année se calcule sur des revenus passés, puis la caisse régularise quand le revenu de l'année est connu par les impôts. Pour la base, le calcul du provisionnel 2026 et la régularisation de 2025 se font à partir de mai 2026, selon la date de votre déclaration de revenus sur impots.gouv.fr, qui est transmise automatiquement à la CARPIMKO.",
+              "Si la caisse n'a pas votre revenu de l'année précédente, elle calcule sur un revenu plafonné à 5 PASS, soit 240 300 € en 2026 : l'appel est alors très élevé, jusqu'à ce que le revenu réel arrive.",
+              "Si votre revenu change beaucoup en cours d'année, déclarez un revenu estimé dans votre espace personnel (onglet « Cotisations et paiements »). Pour que l'échéance du mois suivant change, faites-le avant le 10 du mois. Ne le sous-estimez pas : au-delà d'un tiers d'écart avec le revenu réel, des majorations s'appliquent.",
+            ],
+          },
+          {
+            heading: "Payer, et en cas de retard",
+            paragraphs: [
+              "Le paiement se fait par prélèvement mensuel ou semestriel, ou en ligne depuis l'espace personnel. Un retard entraîne une majoration de 5 %, puis 0,2 % par mois ou fraction de mois.",
+              "Depuis le 1er janvier 2025, la cotisation invalidité-décès est due par tous les affiliés, y compris ceux qui touchent des prestations de ce régime, comme l'ASV pour les conventionnés.",
+            ],
+          },
+          {
+            heading: "Ce que la CARPIMKO ne couvre pas",
+            paragraphs: [
+              "L'Urssaf appelle à part les cotisations maladie, la CSG-CRDS, les allocations familiales et la contribution aux URPS. Pour avoir le coût complet de votre activité, ajoutez aussi la [cotisation à l'Ordre](/guides/cotisation-ordre-kine) (280 € en libéral en 2026) et votre [logiciel de facturation](/guides/logiciel-facturation-kine-prix). Côté recettes, le [forfait FAMI](/guides/forfait-fami-kine) rapporte jusqu'à 1 115 € par an.",
+              "Le calculateur ci-dessus donne une estimation pour un revenu stable. Votre appel de cotisations, dans votre espace personnel CARPIMKO, reste la référence ; la caisse propose aussi son propre simulateur.",
+            ],
+          },
+        ],
+        sources: [
+          { label: "CARPIMKO : mes cotisations s'adaptent à mes revenus (taux 2026, lue le 16/12/2026)", url: "https://www.carpimko.com/je-suis-en-activite/cotisations/selon-mes-revenus" },
+          { label: "CARPIMKO : ma cotisation invalidité-décès (1 022 € en 2026)", url: "https://www.carpimko.com/je-suis-en-activite/ma-prevoyance/cotisation-invalidite-deces" },
+          { label: "CARPIMKO : régler mes cotisations (modes de paiement, majorations)", url: "https://www.carpimko.com/je-suis-en-activite/cotisations/regler-mes-cotisations" },
+          { label: "CARPIMKO : appel 2026 calculé sur des revenus plafonnés (actualité du 12/11/2026)", url: "https://www.carpimko.com/actualites/votre-appel-de-cotisations-2026-a-ete-calcule-sur-des-revenus-plafonnes" },
+        ],
+      },
+      en: {
+        title: "CARPIMKO contribution 2026 for French physios: rates, amounts and calculator",
+        summary: "In 2026, a contracted self-employed physio in France earning €40,000 pays about €9,126 to CARPIMKO: €4,240 basic pension, €3,480 supplementary pension, €384 ASV (their share) and €1,022 disability and death cover. Rates: 8.73% up to €48,060 and 1.87% up to €240,300 for the basic scheme, 8.70% for the supplementary scheme.",
+        faq: [
+          { q: "How much does a physio pay CARPIMKO?", a: "For €40,000 of income in 2026: about €9,126 a year, or €760 a month (basic €4,240, supplementary €3,480, ASV €384, disability and death €1,022). For €30,000: about €7,156. For €60,000: about €12,024." },
+          { q: "What are the 2026 CARPIMKO rates?", a: "Basic scheme: 8.73% of income up to €48,060 (1 PASS) and 1.87% up to €240,300 (5 PASS). Supplementary: 8.70% of a base kept between €24,030 and €144,180. ASV: a €671 flat fee of which €224 is paid by the physio, plus 0.40%. Disability and death: €1,022." },
+          { q: "Is CARPIMKO all a self-employed physio pays?", a: "No. CARPIMKO covers pensions and disability. Urssaf separately collects health contributions, CSG-CRDS, family allowances and the URPS contribution." },
+          { q: "How do I lower CARPIMKO payments if my income drops?", a: "Declare an estimated income in your personal space, before the 10th of the month to change the following month's payment. If your real income ends up more than a third above the estimate, CARPIMKO applies surcharges." },
+        ],
+        description:
+          "CARPIMKO 2026 contribution: basic 8.73% and 1.87%, supplementary 8.70%, ASV €224, disability €1,022. Examples at €30k, €40k and €60k, plus a calculator.",
+        sections: [
+          {
+            heading: "The four contributions in 2026",
+            paragraphs: ["A self-employed physio in France pays into four mandatory CARPIMKO schemes. The 2026 amounts published by the fund:"],
+            bullets: [
+              "basic scheme (pension): 8.73% of income up to €48,060, plus 1.87% of income up to €240,300;",
+              "supplementary scheme (pension): 8.70% of income, on a base kept between €24,030 and €144,180, so the contribution ranges from €2,091 to €12,544;",
+              "ASV, the pension top-up for contracted physios: a €671 flat fee, of which €447 is paid by health insurance and €224 by the physio, plus 0.40% of the 2025 contracted income base;",
+              "disability and death cover: €1,022, whatever the income.",
+            ],
+          },
+          {
+            heading: "Three examples",
+            paragraphs: [
+              "For a contracted physio, counting the 0.40% ASV part in full (CARPIMKO's page doesn't say whether health insurance pays part of it):",
+            ],
+            bullets: [
+              "€30,000 income: basic €3,180, supplementary €2,610, ASV €344, disability €1,022, total €7,156 a year (€596 a month);",
+              "€40,000: basic €4,240, supplementary €3,480, ASV €384, disability €1,022, total €9,126 (€760 a month);",
+              "€60,000: basic €5,318, supplementary €5,220, ASV €464, disability €1,022, total €12,024 (€1,002 a month).",
+            ],
+          },
+          {
+            heading: "Provisional, adjustment, estimated income",
+            paragraphs: [
+              "The year's contribution notice is based on past income, then the fund adjusts once the year's income is known from the tax return. For the basic scheme, the 2026 provisional amount and the 2025 adjustment are calculated from May 2026, depending on when you file your income return on impots.gouv.fr, which is passed to CARPIMKO automatically.",
+              "If the fund doesn't have your previous year's income, it calculates on income capped at 5 PASS, €240,300 in 2026: the notice is then very high until your real income comes in.",
+              "If your income changes a lot during the year, declare an estimated income in your personal space (« Cotisations et paiements » tab). To change the next month's payment, do it before the 10th. Don't underestimate it: beyond a one-third gap with real income, surcharges apply.",
+            ],
+          },
+          {
+            heading: "Paying, and late payment",
+            paragraphs: [
+              "Payment is by monthly or half-yearly direct debit, or online from your personal space. Late payment adds a 5% surcharge, then 0.2% per month or part of a month.",
+              "Since 1 January 2025, the disability and death contribution is due from all members, including those receiving benefits from that scheme, like the ASV for contracted physios.",
+            ],
+          },
+          {
+            heading: "What CARPIMKO doesn't cover",
+            paragraphs: [
+              "Urssaf separately collects health contributions, CSG-CRDS, family allowances and the URPS contribution. For the full cost of your practice, also add the [physio council fee](/guides/cotisation-ordre-kine) (€280 for self-employed physios in 2026) and your [billing software](/guides/logiciel-facturation-kine-prix). On the income side, the [FAMI allowance](/guides/forfait-fami-kine) brings up to €1,115 a year.",
+              "The calculator above gives an estimate for a stable income. Your contribution notice, in your CARPIMKO personal space, has the final word; the fund also offers its own simulator.",
+            ],
+          },
+        ],
+        sources: [
+          { label: "CARPIMKO: contributions by income (2026 rates, read 16/12/2026)", url: "https://www.carpimko.com/je-suis-en-activite/cotisations/selon-mes-revenus" },
+          { label: "CARPIMKO: disability and death contribution (€1,022 in 2026)", url: "https://www.carpimko.com/je-suis-en-activite/ma-prevoyance/cotisation-invalidite-deces" },
+          { label: "CARPIMKO: paying contributions (methods, surcharges)", url: "https://www.carpimko.com/je-suis-en-activite/cotisations/regler-mes-cotisations" },
+          { label: "CARPIMKO: 2026 notice calculated on capped income (news, 12/11/2026)", url: "https://www.carpimko.com/actualites/votre-appel-de-cotisations-2026-a-ete-calcule-sur-des-revenus-plafonnes" },
         ],
       },
     },

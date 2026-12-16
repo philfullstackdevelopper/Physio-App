@@ -306,6 +306,25 @@
         "howIk": "Mileage: ({km} km − {ded} km deduction) × {rate} per km = {amount}",
         "howInsurance": "Health insurance: {rate} × {total} − {franchise} deductible = {amount}"
       },
+      "carpimko": {
+        "title": "Work out your 2026 CARPIMKO contribution",
+        "intro": "Enter your self-employed physio income (net profit): the contribution shows scheme by scheme, using the 2026 rates published by CARPIMKO.",
+        "income": "Annual self-employed income (€)",
+        "conv": "Contracted physio (pays into the ASV)",
+        "base": "Basic pension scheme",
+        "compl": "Supplementary pension scheme",
+        "asv": "ASV (your share)",
+        "id": "Disability and death cover",
+        "total": "Estimated CARPIMKO total for the year",
+        "monthly": "About {amount} a month.",
+        "howBase": "Basic: 8.73% × {t1} + 1.87% × {t2} = {amount}",
+        "howCompl": "Supplementary: 8.70% × {base} (base kept between €24,030 and €144,180) = {amount}",
+        "howAsv": "ASV: €224 (physio's share of the €671 flat fee) + 0.40% × {income} = {amount}",
+        "howAsvNo": "ASV: not due if you are not contracted",
+        "howId": "Disability and death: flat €1,022",
+        "disclaimer": "Estimate for a stable income, based on CARPIMKO's page (read 16/12/2026). The 0.40% ASV part is shown in full: the page doesn't say how much health insurance covers. Urssaf contributions (health, CSG-CRDS, family allowances, CURPS) are not included. Your contribution notice has the final word.",
+        "source": "carpimko.com, contributions by income (read 16/12/2026)"
+      },
       "embed": {
         "title": "Put this calculator on your website",
         "intro": "Free, no sign-up: paste this code into a page of your site (practice, blog, association). The calculator stays up to date when rates change.",

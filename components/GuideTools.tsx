@@ -28,17 +28,30 @@ const REFUND_RATE = 0.6;
 const FRANCHISE_PER_ACT = 1;
 const FRANCHISE_PER_YEAR = 70;
 
+/** CARPIMKO 2026 (carpimko.com, « selon mes revenus », lue le 16/12/2026). PASS 2026 = 48 060 €. */
+const PASS = 48060;
+const CARPIMKO = {
+  baseT1: 0.0873, // jusqu'à 1 PASS
+  baseT2: 0.0187, // jusqu'à 5 PASS
+  compl: 0.087, // assiette bornée entre 0,5 et 3 PASS
+  asvForfaitKine: 224, // sur 671 € (447 € payés par la CPAM)
+  asvProp: 0.004,
+  id: 1022,
+} as const;
+
 const SOURCES = {
+  carpimko: "https://www.carpimko.com/je-suis-en-activite/cotisations/selon-mes-revenus",
   fami: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/vie-cabinet/forfait-d-aide-la-modernisation-et-l-informatisation-du-cabinet",
   ngap: "https://www.ameli.fr/sites/default/files/Documents/NGAP%2006.11.2026%20VF.pdf",
 } as const;
 
-type Tool = "fami" | "refund" | "cotation";
+type Tool = "fami" | "refund" | "cotation" | "carpimko";
 /** Guide de référence de chaque outil (lien partagé depuis un site qui l'intègre). */
 const TOOL_GUIDE: Record<Tool, string> = {
   fami: "forfait-fami-kine",
   refund: "remboursement-seance-kine",
   cotation: "cotation-kine-ngap-2026",
+  carpimko: "cotisation-carpimko-kine",
 };
 
 function useEuro() {
@@ -392,7 +405,55 @@ export function CotationCalculator() {
   );
 }
 
+export function CarpimkoCalculator() {
+  const t = useTranslations("home.guides.tools.carpimko");
+  const share = useTranslations("home.guides.tools.share");
+  const euro = useEuro();
+  // r = revenu annuel, c = conventionné.
+  const [s, set] = useShareState("carpimko", { r: "40000", c: "1" });
+  const income = Math.min(10_000_000, Math.max(0, Number(s.r.replace(/[\s\u202f]/g, "").replace(",", ".")) || 0));
+  const conv = on(s.c);
+  const t1 = Math.min(income, PASS);
+  const t2 = Math.min(income, 5 * PASS);
+  const base = CARPIMKO.baseT1 * t1 + CARPIMKO.baseT2 * t2;
+  const complBase = Math.min(Math.max(income, 0.5 * PASS), 3 * PASS);
+  const compl = CARPIMKO.compl * complBase;
+  const asv = conv ? CARPIMKO.asvForfaitKine + CARPIMKO.asvProp * income : 0;
+  const total = base + compl + asv + CARPIMKO.id;
+  const how = [
+    t("howBase", { t1: euro(t1), t2: euro(t2), amount: euro(base) }),
+    t("howCompl", { base: euro(complBase), amount: euro(compl) }),
+    conv ? t("howAsv", { income: euro(income), amount: euro(asv) }) : t("howAsvNo"),
+    t("howId"),
+    `= ${euro(total)}`,
+  ];
+  const field = "mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 tabular-nums focus:border-blue-500 focus:outline-none";
+  return (
+    <Box title={t("title")}>
+      <p className="mt-2 text-[0.95rem] text-slate-600">{t("intro")}</p>
+      <label className="mt-4 block text-sm text-slate-600">
+        {t("income")}
+        <input inputMode="decimal" value={s.r} onChange={(e) => set({ r: e.target.value })} className={field} />
+      </label>
+      <div className="mt-3">
+        <Check checked={conv} onChange={(v) => set({ c: flag(v) })} label={t("conv")} />
+      </div>
+      <div className="mt-4 rounded-xl bg-white p-4" aria-live="polite">
+        <Row label={t("base")} value={euro(base)} />
+        <Row label={t("compl")} value={euro(compl)} />
+        <Row label={t("asv")} value={euro(asv)} />
+        <Row label={t("id")} value={euro(CARPIMKO.id)} />
+        <Row label={t("total")} value={euro(total)} strong />
+        <p className="mt-2 text-sm text-slate-600">{t("monthly", { amount: euro(total / 12) })}</p>
+        <How title={share("how")} lines={how} />
+      </div>
+      <Footer tool="carpimko" disclaimer={t("disclaimer")} source={t("source")} sourceUrl={SOURCES.carpimko} />
+    </Box>
+  );
+}
+
 export default function GuideTool({ tool }: { tool: Tool }) {
+  if (tool === "carpimko") return <CarpimkoCalculator />;
   if (tool === "cotation") return <CotationCalculator />;
   return tool === "fami" ? <FamiCalculator /> : <RefundCalculator />;
 }

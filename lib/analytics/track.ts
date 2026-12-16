@@ -11,7 +11,7 @@ export type TrackedEvent =
   | "seance_creee"
   | "seance_modifiee"
   | "seance_ajustee_patient"
-  | "calculateur_utilise"; // { outil: "fami" | "refund" | "cotation", integre: boolean }
+  | "calculateur_utilise"; // { outil: "fami" | "refund" | "cotation" | "carpimko", integre: boolean }
 
 export function track(event: TrackedEvent, props: Record<string, string | number | boolean> = {}) {
   const demo = window.location.pathname.startsWith("/demo");

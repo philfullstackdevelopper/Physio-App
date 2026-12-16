@@ -47,7 +47,8 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [Logiciels de facturation kiné : prix 2026 (Vega, Topaze, Milo, Maiia, Kiné+4000)](https://easyphysio.fr/guides/logiciel-facturation-kine-prix)
 - [Cotisation à l'Ordre des kinés 2026 : montant et paiement](https://easyphysio.fr/guides/cotisation-ordre-kine)
 - [Gestion du tiers payant au cabinet de kiné : paiement, suivi, rejets](https://easyphysio.fr/guides/gestion-tiers-payant-kine)
-- Calculateurs gratuits à intégrer sur un autre site (cotation, FAMI, reste à charge) : code sous chaque calculateur, pages https://easyphysio.fr/embed/cotation, /embed/fami, /embed/refund
+- [Cotisation CARPIMKO 2026 du kiné : taux, montants et calculateur](https://easyphysio.fr/guides/cotisation-carpimko-kine)
+- Calculateurs gratuits à intégrer sur un autre site (cotation, FAMI, reste à charge, CARPIMKO) : code sous chaque calculateur, pages https://easyphysio.fr/embed/cotation, /embed/fami, /embed/refund
 - [Mentions légales](https://easyphysio.fr/mentions-legales)
 
 ## English pages
@@ -64,4 +65,5 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [French physio billing software: 2026 prices](https://easyphysio.fr/en/guides/logiciel-facturation-kine-prix)
 - [French physio council fee 2026: amount and payment](https://easyphysio.fr/en/guides/cotisation-ordre-kine)
 - [Managing tiers payant in a French physio practice](https://easyphysio.fr/en/guides/gestion-tiers-payant-kine)
+- [CARPIMKO contribution 2026 for French physios: rates and calculator](https://easyphysio.fr/en/guides/cotisation-carpimko-kine)
 - Contact : contact@easyphysio.fr

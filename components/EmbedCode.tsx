@@ -11,7 +11,7 @@ import { useLocale, useTranslations } from "next-intl";
 // script qui ajuste la hauteur du cadre (components/EmbedHeight.tsx).
 
 const SITE = "https://easyphysio.fr";
-const HEIGHT = { fami: 760, refund: 620, cotation: 980 } as const;
+const HEIGHT = { fami: 760, refund: 620, cotation: 980, carpimko: 700 } as const;
 
 export default function EmbedCode({ tool, slug, title }: { tool: keyof typeof HEIGHT; slug: string; title: string }) {
   const t = useTranslations("home.guides.tools.embed");

@@ -302,6 +302,25 @@
         "howIk": "IK : ({km} km − {ded} km d'abattement) × {rate} par km = {amount}",
         "howInsurance": "Assurance Maladie : {rate} × {total} − {franchise} de franchise = {amount}"
       },
+      "carpimko": {
+        "title": "Calculez votre cotisation CARPIMKO 2026",
+        "intro": "Indiquez votre revenu d'activité libérale (bénéfice net) : la cotisation s'affiche régime par régime, avec les taux 2026 publiés par la CARPIMKO.",
+        "income": "Revenu d'activité libérale annuel (€)",
+        "conv": "Kiné conventionné (cotise à l'ASV)",
+        "base": "Régime de base",
+        "compl": "Régime complémentaire",
+        "asv": "ASV (votre part)",
+        "id": "Invalidité-décès",
+        "total": "Total CARPIMKO estimé pour l'année",
+        "monthly": "Soit environ {amount} par mois.",
+        "howBase": "Base : 8,73 % × {t1} + 1,87 % × {t2} = {amount}",
+        "howCompl": "Complémentaire : 8,70 % × {base} (assiette bornée entre 24 030 € et 144 180 €) = {amount}",
+        "howAsv": "ASV : 224 € (part kiné du forfait de 671 €) + 0,40 % × {income} = {amount}",
+        "howAsvNo": "ASV : non due si vous n'êtes pas conventionné",
+        "howId": "Invalidité-décès : forfait de 1 022 €",
+        "disclaimer": "Estimation pour un revenu stable, d'après la page de la CARPIMKO (lue le 16/12/2026). La part de 0,40 % de l'ASV est affichée en entier : la page ne précise pas ce que l'Assurance Maladie en prend en charge. Ne comprend pas les cotisations Urssaf (maladie, CSG-CRDS, allocations familiales, CURPS). Votre appel de cotisations reste la référence.",
+        "source": "carpimko.com, cotisations selon mes revenus (lue le 16/12/2026)"
+      },
       "embed": {
         "title": "Intégrer ce calculateur sur votre site",
         "intro": "Gratuit, sans inscription : copiez ce code dans une page de votre site (cabinet, blog, association). Le calculateur reste à jour quand les tarifs changent.",

@@ -17,7 +17,7 @@ import type { Locale } from "@/i18n/locales";
 // Google (le guide reste la page de référence), affichables dans un cadre par
 // tout site (next.config.ts). Anglais : /en/embed/<outil>.
 
-const TOOLS = ["fami", "refund", "cotation"] as const;
+const TOOLS = ["fami", "refund", "cotation", "carpimko"] as const;
 type Tool = (typeof TOOLS)[number];
 
 type Props = { params: Promise<{ tool: string }> };
