@@ -1,9 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { intlTag } from "@/lib/i18n/translator";
-import { DEPS, DEP_PATHS, DENSITY_COLORS, densityColor, type DepStat } from "@/lib/content/kineStats";
+import { DEPS, DEP_PATHS, DENSITY_COLORS, densityColor, depSlug, type DepStat } from "@/lib/content/kineStats";
+import { localizedHref } from "@/lib/i18n/localizedPaths";
 
 // Carte + tableau triable de /chiffres-kinesitherapeutes. La carte a toujours
 // son double en tableau (lecteurs d'écran, téléphones, impression).
@@ -14,7 +16,8 @@ const OVERSEAS = DEPS.filter((d) => !DEP_PATHS[d.code]);
 
 export default function KineStatsExplorer() {
   const t = useTranslations("home.kineStats");
-  const tag = intlTag(useLocale() === "en" ? "en" : "fr");
+  const locale = useLocale() === "en" ? "en" : "fr";
+  const tag = intlTag(locale);
   const [active, setActive] = useState<string | null>(null);
   const [sort, setSort] = useState<{ key: SortKey; asc: boolean }>({ key: "density", asc: false });
   const [query, setQuery] = useState("");
@@ -121,7 +124,7 @@ export default function KineStatsExplorer() {
             {rows.map((d) => (
               <tr key={d.code}>
                 <th scope="row" className="px-3 py-2.5 text-left font-medium text-slate-900">
-                  {d.name} <span className="font-normal text-slate-500">({d.code === "20" ? "2A, 2B" : d.code})</span>
+                  <Link href={localizedHref(`/chiffres-kinesitherapeutes/${depSlug(d)}`, locale)} className="underline decoration-slate-300 underline-offset-4 hover:text-blue-700 hover:decoration-blue-400">{d.name}</Link> <span className="font-normal text-slate-500">({d.code === "20" ? "2A, 2B" : d.code})</span>
                 </th>
                 <td className="px-3 py-2.5 text-right">{n(d.n2026)}</td>
                 <td className="px-3 py-2.5 text-right font-medium text-slate-900">{n(d.density, 1)}</td>

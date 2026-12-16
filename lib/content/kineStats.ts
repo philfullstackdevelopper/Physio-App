@@ -213,3 +213,47 @@ export const DEP_PATHS: Record<string, string> = {
 export const DENSITY_STEPS = [100, 130, 170, 220] as const;
 export const DENSITY_COLORS = ["#cce3fd", "#84b9f3", "#338ced", "#1b64be", "#0e3d7e"] as const;
 export const densityColor = (v: number) => DENSITY_COLORS[DENSITY_STEPS.filter((s) => v >= s).length];
+
+// ── Pages par département (/chiffres-kinesitherapeutes/<code>-<nom>, 2026-12-16) ──
+
+/** « 93-seine-saint-denis », « 20-corse » : adresse d'une page département. */
+export function depSlug(d: DepStat): string {
+  const name = d.code === "20" ? "corse" : d.name;
+  const s = name.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return `${d.code}-${s}`;
+}
+
+export const findDep = (slug: string) => DEPS.find((d) => depSlug(d) === slug);
+
+/** Population estimée (Insee), retrouvée depuis l'effectif et la densité. */
+export const depPopulation = (d: DepStat) => (d.n2026 / d.density) * 100000;
+
+/** Moyennes France entière, calculées sur les départements (même méthode que chaque ligne). */
+export const NATIONAL = (() => {
+  const pop = DEPS.reduce((s, d) => s + depPopulation(d), 0);
+  const n2026 = DEPS.reduce((s, d) => s + d.n2026, 0);
+  const n2017 = DEPS.reduce((s, d) => s + d.n2017, 0);
+  const lib = DEPS.reduce((s, d) => s + (d.libDensity * depPopulation(d)) / 100000, 0);
+  return { n2026, n2017, density: (n2026 / pop) * 100000, libDensity: (lib / pop) * 100000, growth: n2026 / n2017 - 1 };
+})();
+
+/** Rang par densité (1 = le plus de kinés par habitant). */
+export const depRank = (d: DepStat) => [...DEPS].sort((a, b) => b.density - a.density).findIndex((x) => x.code === d.code) + 1;
+
+/** Cadre (viewBox) englobant des contours donnés, avec une marge. */
+export function pathsBox(codes: string[], margin = 8): string | null {
+  const xs: number[] = [];
+  const ys: number[] = [];
+  for (const c of codes) {
+    const p = DEP_PATHS[c];
+    if (!p) continue;
+    for (const m of p.matchAll(/(-?\d+(?:\.\d+)?)[ ,](-?\d+(?:\.\d+)?)/g)) {
+      xs.push(Number(m[1]));
+      ys.push(Number(m[2]));
+    }
+  }
+  if (!xs.length) return null;
+  const x0 = Math.min(...xs) - margin;
+  const y0 = Math.min(...ys) - margin;
+  return `${x0.toFixed(1)} ${y0.toFixed(1)} ${(Math.max(...xs) + margin - x0).toFixed(1)} ${(Math.max(...ys) + margin - y0).toFixed(1)}`;
+}
