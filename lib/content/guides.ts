@@ -1593,136 +1593,6 @@ export const GUIDES: Guide[] = [
   },
   // Guide de recherche fréquente (2026-12-09), faits officiels relevés le jour même (sources citées).
   {
-    "slug": "tarif-seance-kine-2026",
-    "audience": "patient",
-    "published": "2026-12-09",
-    "updated": "2026-12-09",
-    "tool": "refund",
-    "text": {
-      "fr": {
-        "title": "Tarif d'une séance de kiné en 2026 : combien ça coûte ?",
-        "description": "En 2026, la lettre-clé des kinés vaut 2,21 € : une séance pour lombalgie (RAM 8,09) revient à environ 17,88 €, remboursée à 60 %. Calcul et exemples.",
-        "summary": "En 2026, le tarif conventionnel d'une séance de kiné se calcule en multipliant un coefficient par la lettre-clé, qui vaut 2,21 € en métropole depuis le 22 février 2024. Une séance pour lombalgie commune (coefficient 8,09) revient ainsi à environ 17,88 €, remboursés à 60 % par l'Assurance Maladie.",
-        "faq": [
-          {
-            "q": "Combien coûte une séance de kiné en 2026 ?",
-            "a": "Au tarif conventionnel, environ 18 € pour les rééducations courantes : par exemple 8,09 × 2,21 € ≈ 17,88 € pour une lombalgie commune. Un kiné non conventionné ou avec dépassement peut demander plus."
-          },
-          {
-            "q": "Combien vaut la lettre-clé AMK ?",
-            "a": "2,21 € en métropole et 2,43 € dans les DOM, depuis le 22 février 2024, selon ameli.fr. Toutes les lettres-clés des kinés (AMK, RAM, RIM, RIC…) ont la même valeur."
-          },
-          {
-            "q": "Combien reste-t-il à payer ?",
-            "a": "L'Assurance Maladie rembourse 60 % du tarif conventionnel, moins 1 € de franchise ; la mutuelle peut couvrir le reste. Le calculateur ci-dessus fait le calcul."
-          }
-        ],
-        "sections": [
-          {
-            "heading": "Comment se calcule le prix d'une séance",
-            "paragraphs": [
-              "Chaque acte de kinésithérapie a un coefficient dans la nomenclature (NGAP), et ce coefficient est multiplié par une lettre-clé. Depuis le 22 février 2024 (avenant 7 à la convention des kinés), toutes les lettres-clés (AMK, RAM, RIM, RIC, RSM…) valent 2,21 € en métropole et 2,43 € dans les départements d'outre-mer."
-            ]
-          },
-          {
-            "heading": "Quelques exemples",
-            "paragraphs": [
-              "Coefficients relevés dans le guide de l'Assurance Maladie (mis à jour au 23/02/2026) ; les montants en euros sont notre calcul (coefficient × 2,21 €), arrondi au centime :"
-            ],
-            "bullets": [
-              "lombalgie commune (RAM 8,09) : environ 17,88 € ;",
-              "entorse récente de la cheville (RIM 8,10) : environ 17,90 € ;",
-              "rééducation après prothèse totale de genou (RIC 8,12) : environ 17,95 €."
-            ]
-          },
-          {
-            "heading": "Ce qui peut s'ajouter",
-            "paragraphs": [
-              "Le bilan-diagnostic kinésithérapique est facturé une fois par traitement. À domicile, une indemnité de déplacement s'ajoute (2,50 €, plus des indemnités kilométriques le cas échéant), et des majorations existent la nuit et le dimanche. Un kiné peut aussi pratiquer des dépassements d'honoraires, non remboursés par l'Assurance Maladie."
-            ]
-          },
-          {
-            "heading": "Et le remboursement ?",
-            "paragraphs": [
-              "L'Assurance Maladie rembourse 60 % du tarif conventionnel, moins une franchise de 1 € par séance ; la mutuelle peut couvrir tout ou partie du reste. Le calculateur ci-dessus estime votre reste à charge ; le détail est dans [le remboursement d'une séance de kiné](/guides/remboursement-seance-kine). Ces informations sont générales : les tarifs évoluent, ameli.fr reste la référence."
-            ]
-          }
-        ],
-        "sources": [
-          {
-            "label": "ameli.fr : tarifs conventionnels des masseurs-kinésithérapeutes (consulté le 09/12/2026)",
-            "url": "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs"
-          },
-          {
-            "label": "ameli.fr : guide pratique de la NGAP en masso-kinésithérapie, V8 du 28/05/2026 (consulté le 09/12/2026)",
-            "url": "https://www.ameli.fr/content/kine-guide-ngap"
-          }
-        ]
-      },
-      "en": {
-        "title": "Physio session price in France in 2026",
-        "description": "In 2026, the French physio key letter is worth €2.21: a session for low back pain (RAM 8.09) costs about €17.88, reimbursed at 60%. How it's calculated.",
-        "summary": "In 2026, the contracted price of a physio session in France is a coefficient multiplied by the key letter, worth €2.21 in mainland France since 22 February 2024. A session for common low back pain (coefficient 8.09) thus costs about €17.88, reimbursed at 60% by health insurance.",
-        "faq": [
-          {
-            "q": "How much does a physio session cost in France in 2026?",
-            "a": "At the contracted rate, around €18 for common rehab: e.g. 8.09 × €2.21 ≈ €17.88 for common low back pain. A physio outside the agreement or charging extra fees may ask more."
-          },
-          {
-            "q": "What is the AMK key letter worth?",
-            "a": "€2.21 in mainland France and €2.43 overseas, since 22 February 2024, according to ameli.fr. All physio key letters (AMK, RAM, RIM, RIC…) have the same value."
-          },
-          {
-            "q": "How much do I pay in the end?",
-            "a": "Health insurance reimburses 60% of the contracted rate, minus a €1 deductible; a top-up insurer may cover the rest. The calculator above does the maths."
-          }
-        ],
-        "sections": [
-          {
-            "heading": "How the price is calculated",
-            "paragraphs": [
-              "Each physiotherapy act has a coefficient in the French fee schedule (NGAP), multiplied by a key letter. Since 22 February 2024 (amendment 7 of the physios' agreement), all key letters (AMK, RAM, RIM, RIC, RSM…) are worth €2.21 in mainland France and €2.43 in overseas départements."
-            ]
-          },
-          {
-            "heading": "Examples",
-            "paragraphs": [
-              "Coefficients from the health insurance guide (updated 23/02/2026); euro amounts are our calculation (coefficient × €2.21), rounded to the cent:"
-            ],
-            "bullets": [
-              "common low back pain (RAM 8.09): about €17.88;",
-              "recent ankle sprain (RIM 8.10): about €17.90;",
-              "rehab after total knee replacement (RIC 8.12): about €17.95."
-            ]
-          },
-          {
-            "heading": "What can be added",
-            "paragraphs": [
-              "The physiotherapy assessment is billed once per treatment. At home, a travel fee is added (€2.50, plus mileage where applicable), and surcharges apply at night and on Sundays. A physio may also charge extra fees, not reimbursed by health insurance."
-            ]
-          },
-          {
-            "heading": "And reimbursement?",
-            "paragraphs": [
-              "Health insurance reimburses 60% of the contracted rate, minus a €1 deductible per session; a top-up insurer may cover the rest. The calculator above estimates what you pay; details in [physio session reimbursement](/guides/remboursement-seance-kine). This is general information: rates change, so check ameli.fr for the current figures."
-            ]
-          }
-        ],
-        "sources": [
-          {
-            "label": "ameli.fr: physiotherapists' contracted rates (checked 09/12/2026)",
-            "url": "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs"
-          },
-          {
-            "label": "ameli.fr: practical guide to the physio fee schedule (NGAP), V8 of 28/05/2026 (checked 09/12/2026)",
-            "url": "https://www.ameli.fr/content/kine-guide-ngap"
-          }
-        ]
-      }
-    }
-  },
-  // Guide de recherche fréquente (2026-12-09), faits officiels relevés le jour même (sources citées).
-  {
     "slug": "acte-hors-nomenclature-kine",
     "audience": "kine",
     "published": "2026-12-09",
@@ -2767,6 +2637,7 @@ export const GUIDES: Guide[] = [
           { q: "Quel est le prix d'une séance de kiné en 2026 ?", a: "Au tarif conventionnel, la plupart des séances valent entre 17,66 € et 17,97 € en métropole (par exemple 17,88 € pour une lombalgie, 17,90 € pour une entorse de la cheville), selon la NGAP publiée par ameli.fr. Un bilan-diagnostic vaut 23,65 €." },
           { q: "Combien coûte une séance de kiné à domicile ?", a: "Le même tarif que la séance, plus une indemnité de déplacement de 2,50 € (4 € pour certaines rééducations), et des indemnités kilométriques hors agglomération. La visite à domicile doit être justifiée médicalement." },
           { q: "Combien me reste-t-il à payer pour une séance de kiné ?", a: "Pour une séance à 17,88 €, l'Assurance Maladie verse 9,73 € (60 % moins 1 € de franchise) et une mutuelle qui rembourse le ticket modérateur verse 7,15 € : il vous reste 1 €, la franchise, que la mutuelle ne peut pas rembourser." },
+          { q: "Combien vaut la lettre clé AMK en 2026 ?", a: "2,21 € en métropole et 2,43 € dans les DOM, depuis le 22 février 2024 (avenant 7 à la convention des kinés), selon ameli.fr. Toutes les lettres clés des kinés (AMK, RAM, RIM, RIC…) ont la même valeur : le prix d'une séance est son coefficient multiplié par 2,21 €." },
           { q: "Le kiné peut-il demander plus que le tarif ?", a: "Un kiné conventionné doit appliquer les tarifs de l'Assurance Maladie. Seul un dépassement exceptionnel est permis, à votre demande particulière (horaire ou lieu) ; il n'est pas remboursé et doit vous être annoncé." },
           { q: "Ces prix valent-ils en Belgique, en Suisse ou au Québec ?", a: "Non : cette page concerne la France. En Belgique, en Suisse et au Québec, les tarifs de physiothérapie et leur remboursement suivent d'autres règles ; renseignez-vous auprès de votre mutualité, de votre assurance ou de votre physiothérapeute." },
         ],
@@ -2839,6 +2710,7 @@ export const GUIDES: Guide[] = [
           { q: "How much is a physio session in France in 2026?", a: "At the agreed rate, most sessions cost €17.66 to €17.97 in mainland France (e.g. €17.88 for low back pain, €17.90 for an ankle sprain), according to the NGAP published by ameli.fr. A diagnostic assessment costs €23.65." },
           { q: "How much does a home physio visit cost?", a: "The same rate as the session, plus a travel allowance of €2.50 (€4 for some types of rehabilitation) and mileage outside the town. The home visit must be medically justified." },
           { q: "How much do I pay out of pocket?", a: "For a €17.88 session, health insurance pays €9.73 (60% minus the €1 deductible) and a top-up insurer covering the remainder pays €7.15: you pay €1, the deductible, which top-up insurers cannot reimburse." },
+          { q: "What is the AMK key letter worth in 2026?", a: "€2.21 in mainland France and €2.43 in the overseas departments, since 22 February 2024 (amendment 7 of the physios' agreement), according to ameli.fr. All physio key letters (AMK, RAM, RIM, RIC…) have the same value: a session's price is its coefficient multiplied by €2.21." },
           { q: "Can a physio charge more than the agreed rate?", a: "A physio under the national agreement must apply the health-insurance rates. Only an exceptional extra fee is allowed, at your specific request (time or place); it is not reimbursed and must be announced to you." },
           { q: "Do these prices apply in Belgium, Switzerland or Canada?", a: "No: this page is about France. In Belgium, Switzerland and Quebec, physiotherapy fees and reimbursement follow other rules; ask your health fund, your insurer or your physiotherapist." },
         ],

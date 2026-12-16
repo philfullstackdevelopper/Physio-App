@@ -31,7 +31,6 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [Forfait FAMI kiné : indicateurs, montants et logiciels](https://easyphysio.fr/guides/forfait-fami-kine)
 - [Kiné sans ordonnance : l'accès direct en 2026](https://easyphysio.fr/guides/kine-sans-ordonnance-acces-direct)
 - [Ordonnance de kiné : validité et nombre de séances](https://easyphysio.fr/guides/ordonnance-kine-validite-nombre-seances)
-- [Tarif d'une séance de kiné en 2026 : combien ça coûte ?](https://easyphysio.fr/guides/tarif-seance-kine-2026)
 - [Acte hors nomenclature kiné : ce que dit la règle](https://easyphysio.fr/guides/acte-hors-nomenclature-kine)
 - [Kiné du sport : suivre le retour au sport à distance](https://easyphysio.fr/guides/kine-du-sport-suivi-retour-au-sport)
 - [Savoir si votre patient fait ses exercices à la maison](https://easyphysio.fr/guides/savoir-si-patient-fait-ses-exercices)

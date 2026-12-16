@@ -137,6 +137,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/guides/alternative-wibbi", destination: "/guides/alternative-wibbi-physiotec", permanent: true },
       { source: "/en/guides/alternative-wibbi", destination: "/en/guides/alternative-wibbi-physiotec", permanent: true },
+      { source: "/guides/tarif-seance-kine-2026", destination: "/guides/prix-seance-kine", permanent: true },
+      { source: "/en/guides/tarif-seance-kine-2026", destination: "/en/guides/prix-seance-kine", permanent: true },
     ];
   },
   async rewrites() {
