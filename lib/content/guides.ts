@@ -2817,7 +2817,7 @@ export const GUIDES: Guide[] = [
             bullets: [
               "le prix HT ou TTC, la durée d'engagement et le prix après une offre promotionnelle ;",
               "ce qui est compris : lecteur de cartes Vitale, maintenance, mises à jour, assistance, agenda en ligne ;",
-              "la version du cahier des charges SESAM-Vitale (addendum 8 exigé pour le FAMI 2025), ADRi, SCOR et la compatibilité DMP ;",
+              "la version du cahier des charges SESAM-Vitale (addendum 8 exigé pour le FAMI 2025), ADRi, SCOR et la compatibilité DMP (ADRi évite la plupart des rejets en tiers payant : voir [la gestion du tiers payant](/guides/gestion-tiers-payant-kine)) ;",
               "la facturation à domicile (lecteur mobile, application) si vous faites des visites ;",
               "l'hébergement des données de santé chez un hébergeur certifié HDS, et la récupération de vos données si vous changez de logiciel.",
             ],
@@ -2873,7 +2873,7 @@ export const GUIDES: Guide[] = [
             bullets: [
               "the price with or without VAT, the commitment period and the price after any promotional offer;",
               "what is included: Vitale card reader, maintenance, updates, support, online calendar;",
-              "the SESAM-Vitale specification version (addendum 8 required for the 2025 FAMI), ADRi, SCOR and DMP compatibility;",
+              "the SESAM-Vitale specification version (addendum 8 required for the 2025 FAMI), ADRi, SCOR and DMP compatibility (ADRi prevents most tiers payant rejections: see [managing tiers payant](/guides/gestion-tiers-payant-kine));",
               "home-visit billing (mobile reader, app) if you do home visits;",
               "health data hosting with a certified health-data host (HDS), and how to get your data back if you switch.",
             ],
@@ -3033,6 +3033,197 @@ export const GUIDES: Guide[] = [
           { label: "Ordre des masseurs-kinésithérapeutes: Cotisations 2026 (official page, checked 16/12/2026)", url: "https://www.ordremk.fr/actualites/ordre/cotisations-2026/" },
           { label: "Ordre des masseurs-kinésithérapeutes, Yonne departmental council: the annual fee (checked 16/12/2026)", url: "https://yonne.ordremk.fr/la-cotisation-ordinale/" },
           { label: "Ordre des masseurs-kinésithérapeutes: asking for a reduction (minoration)", url: "https://www.ordremk.fr/je-suis-kinesitherapeute/exercice/cotiser-a-lordre/faire-une-demande-de-minoration/" },
+        ],
+      },
+    },
+  },
+  {
+    // « gestion tiers payant kiné » (Search Console, position ~7,5, déc. 2026) : le guide
+    // kine-tiers-payant répond au patient ; celui-ci répond au kiné (être payé, suivre, rejets).
+    // Sources lues le 16/12/2026 : pages ameli.fr kiné (mode d'emploi 09/04/2025, FAQ 10/06/2025,
+    // retour NOEMIE 22/08/2025, suivi des factures 29/12/2020), mémo rejets CPAM Gironde (MAJ 22/11/2019),
+    // décrets 2016-1069 et 2023-1423 (Légifrance).
+    slug: "gestion-tiers-payant-kine",
+    audience: "kine",
+    published: "2026-12-16",
+    updated: "2026-12-16",
+    text: {
+      fr: {
+        title: "Gestion du tiers payant au cabinet de kiné : paiement, suivi, rejets",
+        summary: "En tiers payant, l'Assurance Maladie doit payer une feuille de soins électronique dans les 7 jours ouvrés, sinon elle vous doit une pénalité. Avec une FSE sécurisée faite avec la carte Vitale, sans forçage, le paiement est garanti. Les rejets les plus fréquents viennent de droits mal transmis (ALD, maternité, C2S) : vérifiez-les avec ADRi avant de facturer.",
+        faq: [
+          { q: "Quel est le délai de paiement du tiers payant pour un kiné ?", a: "7 jours ouvrés au plus pour une feuille de soins électronique (décret n° 2016-1069 du 3 août 2016). Payée le 8e ou le 9e jour ouvré, chaque facture vous rapporte une pénalité de 1 € ; à partir du 10e, 10 % de la part de l'Assurance Maladie. Les pénalités sont versées le semestre suivant." },
+          { q: "Quand le paiement en tiers payant est-il garanti ?", a: "Quand la FSE est sécurisée, faite avec la carte Vitale du patient et sans forçage. Vous êtes alors payé sur la base des droits inscrits dans la carte, qu'elle soit à jour ou non, et même si le patient n'a pas déclaré de médecin traitant." },
+          { q: "Pourquoi mes factures de tiers payant sont-elles rejetées ?", a: "Le plus souvent pour une question de droits : exonération (ALD, maternité) non transmise ou plus valable, contrat C2S différent de celui de la caisse, régime incompatible avec un accident du travail, carte Vitale inconnue. ADRi, intégré au logiciel SESAM-Vitale, vérifie ces droits avant la facturation." },
+          { q: "Un kiné doit-il faire le tiers payant ?", a: "Oui dans certains cas : accident du travail ou maladie professionnelle, complémentaire santé solidaire (C2S), AME, ALD, maternité, soins liés à un acte de terrorisme. Dans les autres cas, il peut le proposer, sur la part obligatoire au moins." },
+        ],
+        description:
+          "Tiers payant chez le kiné, côté cabinet : délai de paiement de 7 jours ouvrés, garantie de paiement, retour NOEMIE, rejets les plus courants et feuille papier.",
+        sections: [
+          {
+            heading: "Les cas où vous devez le faire",
+            paragraphs: ["Selon ameli.fr, le kiné pratique le tiers payant pour :"],
+            bullets: [
+              "les accidents du travail et maladies professionnelles ;",
+              "les bénéficiaires de la complémentaire santé solidaire (C2S) et de l'AME ;",
+              "les soins en rapport avec une ALD, et l'assurance maternité (depuis le 1er janvier 2017) ;",
+              "les soins liés à un acte de terrorisme.",
+            ],
+          },
+          {
+            heading: "Ailleurs, c'est votre choix",
+            paragraphs: [
+              "Pour les autres patients, le tiers payant est facultatif. Vous pouvez le proposer sur la part de l'Assurance Maladie seule, ou sur la part obligatoire et la part complémentaire, à condition d'avoir signé des conventions avec les complémentaires concernées. Le patient paie alors ce qui n'est pas pris en charge (voir [le remboursement d'une séance](/guides/remboursement-seance-kine)).",
+              "Le refus du tiers payant obligatoire n'est aujourd'hui pas sanctionné, indique ameli.fr. Mais c'est un droit du patient, et un patient en ALD qui doit avancer ses séances risque de changer de cabinet.",
+            ],
+          },
+          {
+            heading: "Être payé : la garantie et le délai",
+            paragraphs: [
+              "La garantie de paiement joue quand la FSE est sécurisée, faite avec la carte Vitale du patient et sans forçage. Vous êtes payé sur la base de ce que contient la carte, même si elle n'est pas à jour. Les rejets liés au parcours de soins ont été supprimés : un patient sans médecin traitant déclaré ne vous fait pas perdre la séance. Si une FSE faite sans forçage est quand même rejetée, ameli.fr rappelle que la cause est ailleurs : appelez votre caisse au 36 08 (du lundi au vendredi, 8 h 30 – 17 h 30).",
+              "Le délai est fixé par le code de la sécurité sociale (article L. 161-36-3) et le décret n° 2016-1069 du 3 août 2016 : 7 jours ouvrés au plus pour une FSE. Une facture payée le 8e ou le 9e jour ouvré vous donne droit à 1 € de pénalité ; à partir du 10e jour ouvré, à 10 % de la part de l'Assurance Maladie. Ces pénalités sont versées au semestre suivant.",
+              "Exception : depuis le décret n° 2023-1423 du 29 décembre 2023, la caisse peut porter ce délai à 30 jours ouvrés, pour trois mois au plus, quand le professionnel fait l'objet d'une plainte pénale ou d'une sanction antérieure.",
+            ],
+          },
+          {
+            heading: "Suivre ses paiements : retour NOEMIE et amelipro",
+            paragraphs: [
+              "Après chaque envoi de lot, votre logiciel reçoit d'abord l'ARL (accusé de réception logique). Un ARL positif dit seulement que le lot est arrivé : la facture peut encore être rejetée au moment du paiement.",
+              "Le retour NOEMIE, appelé « RSP » (rejet, signalement, paiement) dans beaucoup de logiciels, arrive dans les 48 heures. Il dit, facture par facture, ce qui est payé et ce qui est rejeté, avec le motif. Le motif « Traitement Caisse » signifie que la caisse étudie la facture : un second retour donnera le résultat.",
+            ],
+            bullets: [
+              "sur le relevé bancaire, le virement s'appelle « Virement CPAM » suivi du nom de la caisse ; les 6 derniers chiffres de la référence sont la date comptable (AAMMJJ) ;",
+              "la somme des lots d'un même retour NOEMIE égale le montant du virement ;",
+              "quand une complémentaire passe par l'Assurance Maladie, le retour donne le total des deux parts, mais la banque affiche deux crédits à la même date ;",
+              "le module « suivi des factures tiers payant » du logiciel SESAM-Vitale rapproche rejets, régularisations et virements ;",
+              "sur amelipro, « Mes Paiements » donne les relevés mensuels en PDF sur 18 mois.",
+            ],
+          },
+          {
+            heading: "Les rejets les plus courants",
+            paragraphs: [
+              "La CPAM de la Gironde a publié pour les kinés un mémo des rejets de télétransmission les plus fréquents (mis à jour le 22/11/2019, d'où les anciens noms CMU-C et ACS, aujourd'hui C2S) :",
+            ],
+            bullets: [
+              "0450 056 « ETM connue en BDO mais non transmise » : le patient a une exonération (ALD, maternité…) que la facture n'indique pas ; télétransmettez avec le code d'exonération ;",
+              "0450 054 « ETM non trouvée en BDO » : le patient n'est pas ou plus pris en charge à 100 %, ou le code d'exonération est faux ;",
+              "0480 054 « Fact TPC incom. type contrat » : le contrat de complémentaire santé solidaire transmis ne correspond pas à celui de la caisse ;",
+              "0317 051 « Incompatibilité ASU-NAT régime » : le régime du patient et la nature d'assurance (par exemple un accident du travail) ne vont pas ensemble ;",
+              "9080 036 « Carte Vitale inexistante » : le numéro de carte utilisé est inconnu.",
+            ],
+          },
+          {
+            heading: "Les éviter avant de facturer",
+            paragraphs: [
+              "Presque tous ces rejets viennent de droits mal connus au moment de la facture. Le mémo donne trois moyens de les vérifier : ADRi, le service intégré au logiciel SESAM-Vitale qui interroge les droits à jour du patient (ALD, maternité, C2S, AME) ; la consultation des droits sur amelipro ; l'attestation de droits du patient, qu'il peut aussi vous montrer sur l'application ameli de son téléphone. Avec ADRi, il n'y a plus de rejet lié aux droits du patient, précise ameli.fr.",
+              "Demandez aussi au patient de mettre à jour sa carte Vitale après une reconnaissance d'ALD ou une déclaration de grossesse, et tenez votre logiciel à jour. ADRi et SCOR comptent d'ailleurs dans le [forfait FAMI](/guides/forfait-fami-kine) ; pour comparer les logiciels qui les proposent, voir [le prix des logiciels de facturation kiné](/guides/logiciel-facturation-kine-prix).",
+            ],
+          },
+          {
+            heading: "Sans carte Vitale : la feuille papier",
+            paragraphs: [
+              "Sans carte Vitale, le tiers payant reste possible en mode dégradé, avec une feuille de soins papier envoyée à la caisse du patient, qui vous paie directement. Pour être payé, cochez les deux cases « l'assuré n'a pas payé la part obligatoire » et « l'assuré n'a pas payé la part complémentaire ». Ajoutez « C2S » ou « AME » près de la signature pour ces patients, avec leur attestation. Pour un accident du travail, cochez aussi la case AT/MP et indiquez le numéro ou la date de l'accident.",
+              "Le suivi des exercices à la maison (par exemple avec EasyPhysio, gratuit pour le kiné) est un service hors nomenclature : il ne passe ni par la FSE ni par le tiers payant (voir [l'acte hors nomenclature](/guides/acte-hors-nomenclature-kine)). Côté patient, ses questions sur le tiers payant sont dans [kiné et tiers payant](/guides/kine-tiers-payant).",
+            ],
+          },
+        ],
+        sources: [
+          { label: "ameli.fr, masseurs-kinésithérapeutes : tiers payant, mode d'emploi (publié le 09/04/2025, consulté le 16/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/tiers-payant-mode-emploi" },
+          { label: "ameli.fr, masseurs-kinésithérapeutes : tiers payant, réponses à vos questions (10/06/2025, consulté le 16/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/tiers-payant-faq" },
+          { label: "ameli.fr, masseurs-kinésithérapeutes : le retour NOEMIE (22/08/2025, consulté le 16/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/la-teletransmission-des-feuilles-de-soins/retour-noemie" },
+          { label: "ameli.fr, masseurs-kinésithérapeutes : suivi des factures en tiers payant", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/suivi-factures-tiers-payant" },
+          { label: "CPAM de la Gironde : rejets de télétransmission les plus courants, mémo kinés (PDF, MAJ 22/11/2019)", url: "https://www.ameli.fr/sites/default/files/memo_mk_rejets_ok_0.pdf" },
+          { label: "Légifrance : décret n° 2016-1069 du 3 août 2016, garanties et délais de paiement du tiers payant", url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000032967626" },
+          { label: "Légifrance : décret n° 2023-1423 du 29 décembre 2023, allongement dérogatoire des délais", url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000048737315" },
+        ],
+      },
+      en: {
+        title: "Managing tiers payant in a French physio practice: payment, tracking, rejections",
+        summary: "Under tiers payant, French health insurance must pay an electronic claim (FSE) within 7 working days, or it owes you a penalty. A secure FSE made with the patient's carte Vitale, without forcing, is guaranteed to be paid. Most rejections come from patient rights sent wrongly (ALD, maternity, C2S): check them with ADRi before billing.",
+        faq: [
+          { q: "How fast does French health insurance pay a physio under tiers payant?", a: "Within 7 working days for an electronic claim (decree no. 2016-1069 of 3 August 2016). Paid on the 8th or 9th working day, each claim earns you a €1 penalty; from the 10th, 10% of the health-insurance share. Penalties are paid the following half-year." },
+          { q: "When is a tiers payant payment guaranteed?", a: "When the FSE is secure, made with the patient's carte Vitale and without forcing. You are then paid on the rights recorded in the card, up to date or not, even if the patient has no declared GP." },
+          { q: "Why are my tiers payant claims rejected?", a: "Mostly because of patient rights: an exemption (ALD, maternity) not sent or no longer valid, a C2S contract that differs from the fund's, a scheme incompatible with a work accident, an unknown carte Vitale. ADRi, built into SESAM-Vitale software, checks these rights before billing." },
+          { q: "Must a physio in France offer tiers payant?", a: "Yes in some cases: work accident or occupational disease, complémentaire santé solidaire (C2S), AME, ALD, maternity, care linked to a terrorist act. Otherwise it is optional, at least on the mandatory share." },
+        ],
+        description:
+          "Tiers payant for French physios, practice side: 7-working-day payment deadline, payment guarantee, NOEMIE returns, most common rejections and paper claims.",
+        sections: [
+          {
+            heading: "When you must apply it",
+            paragraphs: ["According to ameli.fr, the physio applies tiers payant for:"],
+            bullets: [
+              "work accidents and occupational diseases;",
+              "patients with the complémentaire santé solidaire (C2S) or AME;",
+              "care related to a long-term condition (ALD), and maternity insurance (since 1 January 2017);",
+              "care linked to a terrorist act.",
+            ],
+          },
+          {
+            heading: "Elsewhere, it's your choice",
+            paragraphs: [
+              "For other patients, tiers payant is optional. You can offer it on the health-insurance share only, or on both the mandatory and top-up shares, provided you have signed agreements with the top-up insurers concerned. The patient then pays what isn't covered (see [physio session reimbursement](/guides/remboursement-seance-kine)).",
+              "Refusing mandatory tiers payant is currently not penalised, ameli.fr says. But it is the patient's right, and a patient with an ALD who has to pay upfront may well change practice.",
+            ],
+          },
+          {
+            heading: "Getting paid: the guarantee and the deadline",
+            paragraphs: [
+              "The payment guarantee applies when the FSE is secure, made with the patient's carte Vitale and without forcing. You are paid on what the card contains, even if it isn't up to date. Rejections linked to the care pathway were removed: a patient with no declared GP doesn't cost you the session. If an FSE made without forcing is still rejected, ameli.fr notes the cause lies elsewhere: call your fund on 36 08 (Monday to Friday, 8:30am–5:30pm).",
+              "The deadline is set by the Social Security Code (article L. 161-36-3) and decree no. 2016-1069 of 3 August 2016: at most 7 working days for an FSE. A claim paid on the 8th or 9th working day entitles you to a €1 penalty; from the 10th working day, to 10% of the health-insurance share. These penalties are paid in the following half-year.",
+              "Exception: since decree no. 2023-1423 of 29 December 2023, the fund may extend this deadline to 30 working days, for three months at most, when the professional is subject to a criminal complaint or a previous sanction.",
+            ],
+          },
+          {
+            heading: "Tracking payments: NOEMIE returns and amelipro",
+            paragraphs: [
+              "After each batch is sent, your software first receives the ARL (logical acknowledgement). A positive ARL only says the batch arrived: the claim can still be rejected at payment.",
+              "The NOEMIE return, called « RSP » (rejection, notice, payment) in many programs, arrives within 48 hours. It says, claim by claim, what is paid and what is rejected, with the reason. The reason « Traitement Caisse » means the fund is reviewing the claim: a second return will give the outcome.",
+            ],
+            bullets: [
+              "on your bank statement, the transfer reads « Virement CPAM » followed by the fund's name; the last 6 digits of the reference are the accounting date (YYMMDD);",
+              "the sum of the batches in one NOEMIE return equals the transfer amount;",
+              "when a top-up insurer goes through health insurance, the return shows the total of both shares, but the bank shows two credits on the same date;",
+              "the « suivi des factures tiers payant » module of SESAM-Vitale software matches rejections, adjustments and transfers;",
+              "on amelipro, « Mes Paiements » gives monthly statements as PDFs over 18 months.",
+            ],
+          },
+          {
+            heading: "The most common rejections",
+            paragraphs: [
+              "The Gironde health-insurance fund (CPAM) published for physios a memo of the most frequent transmission rejections (updated 22/11/2019, hence the old names CMU-C and ACS, now C2S):",
+            ],
+            bullets: [
+              "0450 056 « ETM connue en BDO mais non transmise »: the patient has an exemption (ALD, maternity…) the claim doesn't show; send it with the exemption code;",
+              "0450 054 « ETM non trouvée en BDO »: the patient is not, or no longer, covered at 100%, or the exemption code is wrong;",
+              "0480 054 « Fact TPC incom. type contrat »: the C2S contract sent doesn't match the fund's;",
+              "0317 051 « Incompatibilité ASU-NAT régime »: the patient's scheme and the insurance type (a work accident, for instance) don't match;",
+              "9080 036 « Carte Vitale inexistante »: the card number used is unknown.",
+            ],
+          },
+          {
+            heading: "Avoiding them before billing",
+            paragraphs: [
+              "Nearly all these rejections come from rights not known at billing time. The memo gives three ways to check them: ADRi, the service built into SESAM-Vitale software that queries the patient's current rights (ALD, maternity, C2S, AME); checking rights on amelipro; the patient's rights certificate, which they can also show you in the ameli app on their phone. With ADRi, there are no more rejections linked to patient rights, ameli.fr says.",
+              "Also ask the patient to update their carte Vitale after an ALD is recognised or a pregnancy declared, and keep your software up to date. ADRi and SCOR also count toward the [FAMI allowance](/guides/forfait-fami-kine); to compare programs that offer them, see [physio billing software prices](/guides/logiciel-facturation-kine-prix).",
+            ],
+          },
+          {
+            heading: "No carte Vitale: the paper claim",
+            paragraphs: [
+              "Without a carte Vitale, tiers payant is still possible in degraded mode, with a paper claim (feuille de soins) sent to the patient's fund, which pays you directly. To get paid, tick both boxes « l'assuré n'a pas payé la part obligatoire » and « l'assuré n'a pas payé la part complémentaire ». Write « C2S » or « AME » near the signature for those patients, with their certificate. For a work accident, also tick the AT/MP box and give the accident number or date.",
+              "Home-exercise follow-up (for instance with EasyPhysio, free for the physio) is an off-schedule service (hors nomenclature): it goes through neither the FSE nor tiers payant (see [off-schedule services](/guides/acte-hors-nomenclature-kine)). For the patient's side of tiers payant, see [physio and tiers payant](/guides/kine-tiers-payant).",
+            ],
+          },
+        ],
+        sources: [
+          { label: "ameli.fr, physiotherapists: tiers payant, how it works (published 09/04/2025, checked 16/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/tiers-payant-mode-emploi" },
+          { label: "ameli.fr, physiotherapists: tiers payant FAQ (10/06/2025, checked 16/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/tiers-payant-faq" },
+          { label: "ameli.fr, physiotherapists: the NOEMIE return (22/08/2025, checked 16/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/la-teletransmission-des-feuilles-de-soins/retour-noemie" },
+          { label: "ameli.fr, physiotherapists: tracking tiers payant claims", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/suivi-factures-tiers-payant" },
+          { label: "CPAM Gironde: most common transmission rejections, physio memo (PDF, updated 22/11/2019)", url: "https://www.ameli.fr/sites/default/files/memo_mk_rejets_ok_0.pdf" },
+          { label: "Légifrance: decree no. 2016-1069 of 3 August 2016, tiers payant payment guarantees and deadlines", url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000032967626" },
+          { label: "Légifrance: decree no. 2023-1423 of 29 December 2023, exceptional deadline extension", url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000048737315" },
         ],
       },
     },
