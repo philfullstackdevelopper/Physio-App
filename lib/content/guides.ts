@@ -2631,7 +2631,7 @@ export const GUIDES: Guide[] = [
     tool: "refund",
     text: {
       fr: {
-        title: "Prix d'une séance de kiné en 2026 : tarif, remboursement et reste à charge",
+        title: "Prix d'une séance de kiné en 2026 : tarifs, domicile, bilan",
         summary: "En 2026, une séance de kiné coûte le plus souvent entre 17,66 € et 17,97 € au tarif conventionnel (17,88 € pour une lombalgie, par exemple). L'Assurance Maladie en rembourse 60 %, moins 1 € de franchise, et la mutuelle peut prendre le reste : il vous reste en général 1 € par séance.",
         faq: [
           { q: "Quel est le prix d'une séance de kiné en 2026 ?", a: "Au tarif conventionnel, la plupart des séances valent entre 17,66 € et 17,97 € en métropole (par exemple 17,88 € pour une lombalgie, 17,90 € pour une entorse de la cheville), selon la NGAP publiée par ameli.fr. Un bilan-diagnostic vaut 23,65 €." },
@@ -2659,7 +2659,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Ce que vous payez vraiment",
             paragraphs: [
-              "L'Assurance Maladie rembourse 60 % du tarif, moins une franchise de 1 € par séance (au plus 4 € par jour et 70 € par an). La mutuelle rembourse en général le reste du tarif, appelé ticket modérateur. Exemple pour une séance à 17,88 € :",
+              "L'Assurance Maladie rembourse 60 % du tarif, moins une franchise de 1 € par séance (au plus 4 € par jour et 70 € par an). La mutuelle rembourse en général le reste du tarif, appelé ticket modérateur (le détail, mutuelle par mutuelle, est dans [le remboursement d'une séance de kiné](/guides/remboursement-seance-kine)). Exemple pour une séance à 17,88 € :",
             ],
             bullets: [
               "Assurance Maladie : 10,73 €, moins 1 € de franchise, soit 9,73 € ;",
@@ -2704,7 +2704,7 @@ export const GUIDES: Guide[] = [
         ],
       },
       en: {
-        title: "Cost of a physio session in France in 2026: price, reimbursement and what you pay",
+        title: "Cost of a physio session in France in 2026: rates, home visits, assessment",
         summary: "In 2026, a physio session in France usually costs €17.66 to €17.97 at the agreed rate (€17.88 for low back pain, for example). French health insurance reimburses 60%, minus a €1 deductible, and a top-up insurer can cover the rest: you usually pay €1 per session.",
         faq: [
           { q: "How much is a physio session in France in 2026?", a: "At the agreed rate, most sessions cost €17.66 to €17.97 in mainland France (e.g. €17.88 for low back pain, €17.90 for an ankle sprain), according to the NGAP published by ameli.fr. A diagnostic assessment costs €23.65." },
@@ -2732,7 +2732,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "What you actually pay",
             paragraphs: [
-              "French health insurance reimburses 60% of the rate, minus a €1 deductible per session (at most €4 a day and €70 a year). Top-up insurance usually covers the rest of the rate, called the ticket modérateur. Example for a €17.88 session:",
+              "French health insurance reimburses 60% of the rate, minus a €1 deductible per session (at most €4 a day and €70 a year). Top-up insurance usually covers the rest of the rate, called the ticket modérateur (details in [physio session reimbursement](/guides/remboursement-seance-kine)). Example for a €17.88 session:",
             ],
             bullets: [
               "health insurance: €10.73, minus the €1 deductible, i.e. €9.73;",
