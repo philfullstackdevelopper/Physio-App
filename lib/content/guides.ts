@@ -1740,19 +1740,21 @@ export const GUIDES: Guide[] = [
     audience: "kine",
     tool: "fami",
     published: "2026-12-09",
-    updated: "2026-12-15",
+    updated: "2026-12-16",
     text: {
       fr: {
-        title: "Forfait FAMI kiné (ex-aide à la télétransmission) : indicateurs et montants",
-        summary: "Le FAMI du kiné verse 490 € par an si les 5 indicateurs obligatoires sont remplis, plus 100 € pour l'exercice coordonné, 175 € pour des appareils connectés et 350 € pour la vidéotransmission, soit jusqu'à 1 115 € selon les montants publiés par ameli.fr.",
+        title: "FAMI kiné 2026 : montants, indicateurs et dates de déclaration",
+        summary: "Le FAMI du kiné verse 490 € par an si les 5 indicateurs obligatoires sont remplis, plus 100 € pour l'exercice coordonné, 175 € pour des appareils connectés et 350 € pour la vidéotransmission, soit jusqu'à 1 115 €. Pour l'année 2026, la déclaration sur amelipro est ouverte du 11 janvier au 1er mars 2027, et le paiement arrive au deuxième trimestre 2027.",
         faq: [
           { q: "L'aide à la télétransmission existe-t-elle encore pour les kinés ?", a: "Non, pas séparément : depuis l'avenant 5 à la convention des masseurs-kinésithérapeutes (signé le 6 novembre 2017), le FAMI regroupe et remplace les anciennes aides à la télétransmission, à la maintenance et à SCOR, selon ameli.fr. La télétransmission compte désormais dans ses indicateurs obligatoires : au moins 70 % de l'activité en feuilles de soins électroniques, et des envois SCOR." },
           { q: "Quel est le montant du FAMI pour un kiné ?", a: "490 € pour les 5 indicateurs obligatoires, et jusqu'à 1 115 € par an avec les indicateurs facultatifs (100 €, 175 € et 350 €), selon ameli.fr." },
-          { q: "Quand le FAMI est-il versé ?", a: "L'année suivant l'année de référence, après la déclaration des indicateurs sur amelipro pendant la période de saisie." },
+          { q: "Quand le FAMI est-il versé ?", a: "L'année suivant l'année de référence. Pour le FAMI 2026, la saisie sur amelipro est ouverte du 11/01/2027 au 01/03/2027 et le paiement est prévu au deuxième trimestre 2027, selon le guide méthodologique de l'Assurance Maladie (mis à jour en septembre 2026)." },
+          { q: "Quand déclarer le FAMI 2026 sur amelipro ?", a: "Du 11 janvier au 1er mars 2027, dans « Ma convention » (lien « Convention » de la rubrique « Activités » d'amelipro). Seuls le logiciel compatible DMP, la messagerie sécurisée, l'exercice coordonné et la télésanté se déclarent ; le reste est mesuré automatiquement." },
+          { q: "Quelle version SESAM-Vitale pour le FAMI 2026 ?", a: "La version 1.40 addendum 8 du cahier des charges, installée au 31/12/2026, avec au moins une facture conforme émise avant cette date." },
           { q: "Le FAMI finance-t-il un logiciel d'exercices ?", a: "Pas directement : le seul indicateur lié à un logiciel concerne le logiciel métier compatible DMP. Un logiciel d'exercices gratuit comme EasyPhysio n'en a pas besoin." },
         ],
         description:
-          "Le FAMI du kiné : 490 € si les 5 indicateurs obligatoires sont remplis, + 100 € (exercice coordonné), + 175 € et 350 € (télésanté). Et les logiciels ?",
+          "FAMI kiné 2026 : 490 € pour les 5 indicateurs, jusqu'à 1 115 € au total. Déclaration amelipro du 11/01 au 01/03/2027, paiement au 2e trimestre 2027. Les pièges.",
         sections: [
           {
             heading: "Le FAMI en deux phrases",
@@ -1790,6 +1792,30 @@ export const GUIDES: Guide[] = [
             ],
           },
           {
+            heading: "FAMI 2026 : le calendrier",
+            bullets: [
+              "jusqu'au 31/12/2026 : être équipé de la version 1.40 addendum 8 du cahier des charges SESAM-Vitale et avoir émis au moins une facture conforme ; avoir envoyé au moins un flux SCOR dans l'année ;",
+              "du 11/01/2027 au 01/03/2027 : déclarer sur amelipro, dans « Ma convention » (lien « Convention » de la rubrique « Activités ») ;",
+              "deuxième trimestre 2027 : paiement, en une fois. Le détail (indicateur atteint ou non) s'affiche ensuite sur amelipro.",
+            ],
+            paragraphs: [
+              "Les indicateurs sont appréciés au 31 décembre, sans proratisation : un logiciel compatible DMP acheté en décembre 2026 valide l'indicateur pour toute l'année.",
+            ],
+          },
+          {
+            heading: "Ce qui fait perdre l'indicateur",
+            bullets: [
+              "utiliser seulement le « Web DMP » : il ne valide pas l'indicateur, il faut un logiciel métier compatible DMP (ou un connecteur) et au moins une action sur un DMP dans l'année, ou déclarer l'équipement avec justificatif ;",
+              "changer d'éditeur de logiciel sans renvoyer de justificatif (facture ou attestation de l'éditeur) à sa caisse ;",
+              "Apicrypt en version 1 : seule la version 2 interopérable, avec la case « Interopérabilité avec l'Espace de Confiance » cochée, compte pour la messagerie sécurisée ;",
+              "pour la vidéotransmission (350 €) : Skype, FaceTime, WhatsApp ou Zoom seuls ne suffisent pas, il faut une solution sécurisée dédiée ;",
+              "pour l'exercice coordonné (100 €) : un groupe qualité, PAERPA, PRADO ou une sollicitation d'un DAC ne comptent pas ; une MSP, une ESP, une CPTS, au moins quatre réunions de concertation pluridisciplinaire par an ou un réseau de soins comptent.",
+            ],
+            paragraphs: [
+              "Les deux aides télésanté (175 € et 350 €) sont versées même si les indicateurs obligatoires ne sont pas tous remplis ; les 100 € de l'exercice coordonné, non. Pour 2026, la liste des appareils connectés est : spiromètre, impédancemètre, podomètre, dynamomètre, plateforme de stabilométrie, oxymètre, stéthoscope, dermatoscope et appareil de mesure de la pression artérielle, tous connectés.",
+            ],
+          },
+          {
             heading: "Comment le déclarer",
             paragraphs: [
               "La déclaration se fait chaque année sur amelipro, pendant la période de saisie indiquée par l'Assurance Maladie. Le guide méthodologique et le formulaire des indicateurs déclaratifs sont en lien ci-dessous. Ces informations sont générales : la page ameli.fr et votre caisse restent les références.",
@@ -1798,20 +1824,22 @@ export const GUIDES: Guide[] = [
         ],
         sources: [
           { label: "ameli.fr : forfait d'aide à la modernisation et à l'informatisation du cabinet (masseur-kinésithérapeute), consulté le 09/12/2026", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/vie-cabinet/forfait-d-aide-la-modernisation-et-l-informatisation-du-cabinet" },
-          { label: "ameli.fr : guide méthodologique FAMI 2026 (PDF)", url: "https://www.ameli.fr/sites/default/files/Documents/Guide_Methodologique_FAMI_2026%20MK.pdf" },
+          { label: "Assurance Maladie : guide méthodologique FAMI exercice 2026, masseurs-kinésithérapeutes (PDF, mis à jour en septembre 2026, lu le 16/12/2026)", url: "https://www.ameli.fr/sites/default/files/Documents/Guide_Methodologique_FAMI_2026%20MK.pdf" },
         ],
       },
       en: {
-        title: "FAMI allowance for French physios: indicators and amounts",
-        summary: "France's FAMI pays physios €490 a year if the 5 mandatory indicators are met, plus €100 for coordinated care, €175 for connected devices and €350 for video equipment: up to €1,115 according to ameli.fr.",
+        title: "FAMI 2026 for French physios: amounts, indicators, deadlines",
+        summary: "France's FAMI pays physios €490 a year if the 5 mandatory indicators are met, plus €100 for coordinated care, €175 for connected devices and €350 for video equipment: up to €1,115. For 2026, the amelipro declaration is open from 11 January to 1 March 2027, and payment comes in the second quarter of 2027.",
         faq: [
           { q: "Does the remote-transmission aid (aide à la télétransmission) still exist for physios?", a: "Not separately: since amendment 5 to the physiotherapists' agreement (signed on 6 November 2017), the FAMI groups and replaces the former aids for remote transmission, maintenance and SCOR, according to ameli.fr. Remote transmission now counts in its mandatory indicators: at least 70% of activity billed with electronic claims, and SCOR submissions." },
           { q: "How much is the FAMI for a physio?", a: "€490 for the 5 mandatory indicators, and up to €1,115 a year with the optional ones (€100, €175 and €350), according to ameli.fr." },
-          { q: "When is the FAMI paid?", a: "The year after the reference year, once the indicators are declared on amelipro during the entry period." },
+          { q: "When is the FAMI paid?", a: "The year after the reference year. For FAMI 2026, the amelipro entry is open from 11/01/2027 to 01/03/2027 and payment is planned for the second quarter of 2027, according to the Assurance Maladie methodological guide (updated September 2026)." },
+          { q: "When do I declare FAMI 2026 on amelipro?", a: "From 11 January to 1 March 2027, under « Ma convention » (the « Convention » link in amelipro's « Activités » section). Only DMP-compatible software, secure messaging, coordinated care and telehealth are declared; the rest is measured automatically." },
+          { q: "Which SESAM-Vitale version for FAMI 2026?", a: "Version 1.40 addendum 8 of the specification, installed by 31/12/2026, with at least one compliant claim sent before that date." },
           { q: "Does FAMI pay for exercise software?", a: "Not directly: the only software indicator concerns DMP-compatible practice software. Free exercise software like EasyPhysio doesn't need it." },
         ],
         description:
-          "France's FAMI for physios: €490 if the 5 mandatory indicators are met, +€100 (coordinated care), +€175 and €350 (telehealth). And exercise software?",
+          "FAMI 2026 for French physios: €490 for the 5 indicators, up to €1,115 in total. Declare on amelipro 11/01–01/03/2027, paid in Q2 2027. Common pitfalls.",
         sections: [
           {
             heading: "What is FAMI?",
@@ -1847,6 +1875,30 @@ export const GUIDES: Guide[] = [
             ],
           },
           {
+            heading: "FAMI 2026: the timeline",
+            bullets: [
+              "by 31/12/2026: have version 1.40 addendum 8 of the SESAM-Vitale specification and have sent at least one compliant claim; have sent at least one SCOR batch during the year;",
+              "from 11/01/2027 to 01/03/2027: declare on amelipro, under « Ma convention » (the « Convention » link in the « Activités » section);",
+              "second quarter of 2027: payment, in one go. The detail (each indicator met or not) then shows on amelipro.",
+            ],
+            paragraphs: [
+              "Indicators are assessed at 31 December, with no pro-rating: DMP-compatible software bought in December 2026 counts for the whole year.",
+            ],
+          },
+          {
+            heading: "What makes you lose an indicator",
+            bullets: [
+              "using only the « Web DMP »: it doesn't count; you need DMP-compatible practice software (or a connector) and at least one DMP action in the year, or a declared setup with proof;",
+              "changing software vendor without sending new proof (invoice or vendor certificate) to your fund;",
+              "Apicrypt version 1: only the interoperable version 2, with « Interopérabilité avec l'Espace de Confiance » ticked, counts as secure messaging;",
+              "for video transmission (€350): Skype, FaceTime, WhatsApp or Zoom alone are not enough; a dedicated secure solution is required;",
+              "for coordinated care (€100): a quality group, PAERPA, PRADO or a DAC request don't count; an MSP, ESP, CPTS, at least four multidisciplinary meetings a year or a care network do.",
+            ],
+            paragraphs: [
+              "The two telehealth amounts (€175 and €350) are paid even if not all mandatory indicators are met; the €100 for coordinated care is not. For 2026, the connected-device list is: spirometer, impedance meter, pedometer, dynamometer, stabilometry platform, oximeter, stethoscope, dermatoscope and blood-pressure monitor, all connected.",
+            ],
+          },
+          {
             heading: "How to declare it",
             paragraphs: [
               "The declaration is made every year on amelipro, during the entry period set by Assurance Maladie. The methodological guide is linked below. This is general information: for your own amount, check the ameli.fr page or ask your CPAM.",
@@ -1855,7 +1907,7 @@ export const GUIDES: Guide[] = [
         ],
         sources: [
           { label: "ameli.fr: FAMI for physiotherapists (official page, checked 09/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/vie-cabinet/forfait-d-aide-la-modernisation-et-l-informatisation-du-cabinet" },
-          { label: "ameli.fr: FAMI 2026 methodological guide (PDF)", url: "https://www.ameli.fr/sites/default/files/Documents/Guide_Methodologique_FAMI_2026%20MK.pdf" },
+          { label: "Assurance Maladie: FAMI 2026 methodological guide for physiotherapists (PDF, updated September 2026, read 16/12/2026)", url: "https://www.ameli.fr/sites/default/files/Documents/Guide_Methodologique_FAMI_2026%20MK.pdf" },
         ],
       },
     },
@@ -2291,7 +2343,7 @@ export const GUIDES: Guide[] = [
     updated: "2026-12-15",
     text: {
       fr: {
-        title: "Wibbi gratuit ? Prix de Wibbi et alternative gratuite pour les kinés",
+        title: "Wibbi (ex-Physiotec) : prix 2026, avis et alternative gratuite pour kinés",
         summary: "Wibbi (anciennement Physiotec) n'a pas de formule gratuite pour le kiné : 30 jours d'essai, puis un abonnement dont le prix est donné sur devis. EasyPhysio est gratuit pour le kiné, sans limite de patients, avec des données de santé hébergées en France (HDS).",
         faq: [
           { q: "Wibbi est-il gratuit ?", a: "Pas pour le praticien : Wibbi propose un essai gratuit de 30 jours, puis un abonnement dont le prix est communiqué sur devis (pages officielles consultées le 15/12/2026). L'application patient, Wibbi Vive, se télécharge gratuitement." },
@@ -2300,7 +2352,7 @@ export const GUIDES: Guide[] = [
           { q: "Existe-t-il une alternative gratuite à Wibbi ?", a: "Oui : EasyPhysio est gratuit pour le kiné, sans abonnement ni limite de patients. KineHub propose aussi une formule gratuite (Hub Free)." },
         ],
         description:
-          "Wibbi est-il gratuit ? Non : 30 jours d'essai, puis un prix sur devis. Ce que fait Wibbi, où sont ses données, et une alternative gratuite pour le kiné.",
+          "Wibbi (ex-Physiotec, 20 000 vidéos d'exercices) : 30 jours d'essai puis prix sur devis, données chez AWS en Allemagne. Points forts, limites et alternative gratuite.",
         sections: [
           {
             heading: "Wibbi en bref",
@@ -2370,7 +2422,7 @@ export const GUIDES: Guide[] = [
         ],
       },
       en: {
-        title: "Is Wibbi free? Wibbi pricing and a free alternative for physios",
+        title: "Wibbi (formerly Physiotec): 2026 pricing, review and a free alternative",
         summary: "Wibbi (formerly Physiotec) has no free plan for physios: a 30-day trial, then a subscription priced on request. EasyPhysio is free for the physio, with no patient limit and health data hosted in France (HDS).",
         faq: [
           { q: "Is Wibbi free?", a: "Not for the practitioner: Wibbi offers a 30-day free trial, then a subscription priced on request (official pages checked 15/12/2026). The patient app, Wibbi Vive, is free to download." },
@@ -2379,7 +2431,7 @@ export const GUIDES: Guide[] = [
           { q: "Is there a free alternative to Wibbi?", a: "Yes: EasyPhysio is free for the physio, with no subscription and no patient limit. KineHub also has a free plan (Hub Free)." },
         ],
         description:
-          "Is Wibbi free? No: a 30-day trial, then pricing on request. What Wibbi does, where its data lives, and a free alternative for physios.",
+          "Wibbi (formerly Physiotec, 20,000 exercise videos): 30-day trial, then pricing on request; EU data on AWS in Germany. Strengths, limits and a free alternative.",
         sections: [
           {
             heading: "Wibbi at a glance",

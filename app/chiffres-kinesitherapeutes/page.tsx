@@ -57,7 +57,7 @@ export default async function KineStatsPage() {
             temporalCoverage: "2017/2026",
             spatialCoverage: "France",
             isBasedOn: SOURCES.map((s) => s.url),
-            creator: { "@id": `${siteConfig.url}/#organisation` },
+            creator: { "@type": "Organization", "@id": `${siteConfig.url}/#organisation`, name: siteConfig.name, url: siteConfig.url },
             distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${siteConfig.url}${CSV}` }],
           },
           faqLd(faq),
