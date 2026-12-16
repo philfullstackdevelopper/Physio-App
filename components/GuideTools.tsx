@@ -6,6 +6,7 @@ import { Calculator, Check as CheckIcon, Link2 } from "lucide-react";
 import { intlTag } from "@/lib/i18n/translator";
 import type { Locale } from "@/i18n/locales";
 import { COTATION_ACTS, IFD, IFS, IK, IK_DEDUCTION, KEY_LETTER, SURCHARGE, actAmount } from "@/lib/content/cotation";
+import { track } from "@/lib/analytics/track";
 
 // Petits calculateurs affichés dans certains guides (champ `tool` de
 // lib/content/guides.ts) et sur d'autres sites (app/embed/[tool]). Les
@@ -51,7 +52,10 @@ function useEuro() {
  * par le serveur montre l'exemple par défaut, identique pour Google), puis mis
  * à jour sans recharger ni ajouter d'entrée dans l'historique.
  */
-function useShareState<T extends Record<string, string>>(defaults: T): [T, (patch: Partial<T>) => void] {
+/** Un seul « calculateur_utilise » par outil et par page : mesure l'usage réel (2026-12-16). */
+const usedTools = new Set<Tool>();
+
+function useShareState<T extends Record<string, string>>(tool: Tool, defaults: T): [T, (patch: Partial<T>) => void] {
   const [state, setState] = useState<T>(defaults);
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
@@ -67,6 +71,10 @@ function useShareState<T extends Record<string, string>>(defaults: T): [T, (patc
   const update = (patch: Partial<T>) => {
     const next = { ...state, ...patch } as T;
     setState(next);
+    if (!usedTools.has(tool)) {
+      usedTools.add(tool);
+      track("calculateur_utilise", { outil: tool, integre: /^(\/en)?\/embed\//.test(window.location.pathname) });
+    }
     const q = new URLSearchParams(window.location.search);
     for (const k of Object.keys(defaults)) {
       if (next[k] === defaults[k]) q.delete(k);
@@ -167,7 +175,7 @@ export function FamiCalculator() {
   const share = useTranslations("home.guides.tools.share");
   const euro = useEuro();
   // r = indicateurs obligatoires cochés, o = options (listes séparées par des virgules).
-  const [s, set] = useShareState({ r: "", o: "" });
+  const [s, set] = useShareState("fami", { r: "", o: "" });
   const req = new Set(s.r.split(",").filter(Boolean));
   const opt = new Set(s.o.split(",").filter(Boolean));
   const toggle = (list: Set<string>, k: string, v: boolean) => {
@@ -210,7 +218,7 @@ export function RefundCalculator() {
   const locale = useLocale() as Locale;
   const euro = useEuro();
   // p = tarif, e = dépassement, n = séances, f = 100 %, m = mutuelle.
-  const [s, set] = useShareState({ p: "17.88", e: "0", n: "10", f: "0", m: "1" });
+  const [s, set] = useShareState("refund", { p: "17.88", e: "0", n: "10", f: "0", m: "1" });
   const full = on(s.f);
   const mutuelle = on(s.m);
 
@@ -294,7 +302,7 @@ export function CotationCalculator() {
   const locale = useLocale() as Locale;
   const euro = useEuro();
   // a = acte, z = zone, h = domicile, km, mt = montagne, s = majoration, f = 100 %, x = exonéré.
-  const [s, set] = useShareState({ a: "lombalgie", z: "metro", h: "0", km: "0", mt: "0", s: "none", f: "0", x: "0" });
+  const [s, set] = useShareState("cotation", { a: "lombalgie", z: "metro", h: "0", km: "0", mt: "0", s: "none", f: "0", x: "0" });
   const act = COTATION_ACTS.find((a) => a.id === s.a) ?? COTATION_ACTS.find((a) => a.id === "lombalgie")!;
   const zone: "metro" | "dom" = s.z === "dom" ? "dom" : "metro";
   const surcharge: keyof typeof SURCHARGE = s.s === "sunday" || s.s === "night" ? s.s : "none";

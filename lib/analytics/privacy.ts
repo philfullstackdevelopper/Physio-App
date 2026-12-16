@@ -27,10 +27,21 @@ const TRACKED_PREFIXES = [
   "/confidentialite",
   "/mentions-legales",
   "/dashboard",
+  // 2026-12-16 : pages publiques de contenu (guides, chiffres, calculateurs
+  // intégrés sur d'autres sites) ; sans elles, le référencement n'était pas mesurable.
+  "/guides",
+  "/chiffres-kinesitherapeutes",
+  "/embed",
 ];
 
 export function isTrackedPath(pathname: string): boolean {
   if (pathname === "/" || pathname === "") return true;
+  // version anglaise des pages publiques (« /en/guides/… », voir lib/i18n/localizedPaths.ts)
+  // (seules les pages publiques ont une version /en : accueil, guides, chiffres, calculateurs)
+  if (pathname === "/en" || pathname.startsWith("/en/")) {
+    const inner = pathname.slice(3) || "/";
+    return inner === "/" || ["/guides", "/chiffres-kinesitherapeutes", "/embed"].some((p) => inner === p || inner.startsWith(`${p}/`));
+  }
   return TRACKED_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
 

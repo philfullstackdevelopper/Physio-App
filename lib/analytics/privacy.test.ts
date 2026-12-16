@@ -10,6 +10,15 @@ test("site public et tableau de bord kiné mesurés", () => {
   }
 });
 
+test("pages publiques de contenu, en français et en anglais (2026-12-16)", () => {
+  for (const p of ["/guides", "/guides/prix-seance-kine", "/embed/cotation", "/chiffres-kinesitherapeutes", "/en", "/en/guides/prix-seance-kine", "/en/embed/fami"]) {
+    assert.equal(isTrackedPath(p), true, p);
+  }
+  for (const p of ["/en/patient", "/en/admin", "/enx", "/guidesx"]) {
+    assert.equal(isTrackedPath(p), false, p);
+  }
+});
+
 test("espace patient, documents, admin, invitations, API : jamais", () => {
   for (const p of ["/patient", "/patient/historique", "/documents/honoraires", "/admin", "/invitation/abc", "/api/x", "/apres-connexion", "/dashboardx"]) {
     assert.equal(isTrackedPath(p), false, p);
