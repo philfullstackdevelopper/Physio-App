@@ -148,7 +148,7 @@ export const GUIDES: Guide[] = [
     updated: "2026-12-06",
     text: {
       fr: {
-        title: "Programme d'exercices à domicile : 5 principes",
+        title: "Programme d'exercices à domicile du kiné : 5 principes pour qu'il soit suivi",
         summary: "Un programme d'exercices à domicile est mieux suivi quand il est court, montré en vidéo ou en dessin, guidé séance par séance, et quand le patient sait que son kiné voit s'il l'a fait.",
         faq: [
           { q: "Pourquoi les patients ne font-ils pas leurs exercices à domicile ?", a: "Manque de temps, manque de motivation, mouvements oubliés. Une feuille ne règle aucun des trois." },
@@ -185,7 +185,7 @@ export const GUIDES: Guide[] = [
         ],
       },
       en: {
-        title: "Home exercise programmes: 5 principles",
+        title: "Home exercise programmes from your physio: 5 principles that make them stick",
         summary: "A home exercise program is followed better when it is short, shown on video or animation, guided session by session, and when the patient knows their physio can see whether they did it.",
         faq: [
           { q: "Why don't patients do their home exercises?", a: "Lack of time, lack of motivation, forgotten movements. A paper sheet fixes none of these." },
@@ -2016,7 +2016,7 @@ export const GUIDES: Guide[] = [
       fr: {
         // Titre revu le 2026-12-09 : 5e sur « remboursement seance kine » mais
         // aucun clic ; on promet la réponse chiffrée dès le titre.
-        title: "Remboursement séance kiné : 60 %, mutuelle, tiers payant",
+        title: "Remboursement kiné (physiothérapie) : 60 %, mutuelle, tiers payant",
         summary: "Une séance de kiné est remboursée à 60 % par l'Assurance Maladie sur la base du tarif conventionnel (ex. 10,74 € sur 17,90 € en 2026), moins 1 € de franchise ; le reste peut être pris en charge par la mutuelle. Le calculateur ci-dessous estime votre reste à charge.",
         faq: [
           { q: "Combien rembourse la Sécu pour une séance de kiné ?", a: "60 % du tarif conventionnel : par exemple 10,74 € pour une séance à 17,90 € (entorse de la cheville, NGAP en vigueur au 06/11/2026). Une franchise de 1 € par séance est retenue." },
@@ -2025,7 +2025,7 @@ export const GUIDES: Guide[] = [
           { q: "Peut-on ne rien avancer chez le kiné ?", a: "Avec le tiers payant, l'Assurance Maladie paie directement le kiné. Il s'applique d'office notamment en ALD, en accident du travail ou pendant l'assurance maternité." },
         ],
         description:
-          "Une séance de kiné est remboursée à 60 % par l'Assurance Maladie (ex. 10,74 € sur 17,90 €), le reste par la mutuelle. Tiers payant, 100 %, franchise.",
+          "Une séance de kiné (kinésithérapie ou physiothérapie) est remboursée à 60 % par l'Assurance Maladie (ex. 10,74 € sur 17,90 €), le reste par la mutuelle. Tiers payant, 100 %, franchise.",
         sections: [
           {
             heading: "Combien rembourse l'Assurance Maladie ?",
@@ -2069,7 +2069,7 @@ export const GUIDES: Guide[] = [
         ],
       },
       en: {
-        title: "Physio session reimbursement in France and tiers payant",
+        title: "Is physiotherapy reimbursed in France? 60%, mutuelle and tiers payant",
         summary: "In France, a physio session is reimbursed at 60% by Assurance Maladie on the contracted rate (e.g. €10.74 of €17.90 in 2026), minus a €1 deductible; your top-up insurer may cover the rest. The calculator below estimates what you pay.",
         faq: [
           { q: "How much does French health insurance reimburse for a physio session?", a: "60% of the contracted rate: e.g. €10.74 for a €17.90 session (ankle sprain, NGAP in force on 06/11/2026). A €1 deductible per session is withheld." },
