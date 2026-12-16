@@ -2642,12 +2642,12 @@ export const GUIDES: Guide[] = [
           { q: "Ces prix valent-ils en Belgique, en Suisse ou au Québec ?", a: "Non : cette page concerne la France. En Belgique, en Suisse et au Québec, les tarifs de physiothérapie et leur remboursement suivent d'autres règles ; renseignez-vous auprès de votre mutualité, de votre assurance ou de votre physiothérapeute." },
         ],
         description:
-          "Prix d'une séance de kiné en 2026 : 17,66 € à 17,97 € au tarif conventionnel, 60 % remboursés, à domicile, bilan, dépassements. Ce qu'il vous reste à payer.",
+          "Prix d'une séance de kiné (kinésithérapie ou physiothérapie) en 2026 : 17,66 € à 17,97 € au tarif conventionnel, 23,65 € le bilan, majorations à domicile.",
         sections: [
           {
             heading: "Le tarif d'une séance de kiné en 2026",
             paragraphs: [
-              "En France, le prix d'une séance chez un kiné conventionné est fixé par l'Assurance Maladie : c'est un coefficient, propre à chaque type de rééducation, multiplié par la valeur de la lettre clé, 2,21 € en métropole et 2,43 € dans les DOM. D'après la NGAP publiée par ameli.fr (version en vigueur au 6 novembre 2026) :",
+              "En France, le prix d'une séance de kinésithérapie (on dit aussi physiothérapie) chez un kiné conventionné est fixé par l'Assurance Maladie, que ce soit la première consultation ou une séance de suivi : c'est un coefficient, propre à chaque type de rééducation, multiplié par la valeur de la lettre clé, 2,21 € en métropole et 2,43 € dans les DOM. D'après la NGAP publiée par ameli.fr (version en vigueur au 6 novembre 2026) :",
             ],
             bullets: [
               "la plupart des séances valent entre 17,66 € et 17,97 € : 17,88 € pour une lombalgie ou une tendinopathie de l'épaule, 17,90 € pour une entorse de la cheville, 17,86 € après une ligamentoplastie du genou (LCA) ;",
@@ -2898,6 +2898,141 @@ export const GUIDES: Guide[] = [
           { label: "Cegedim Santé: Maiia Kiné (official page, checked 15/12/2026)", url: "https://www.cegedim-sante.com/solutions-sante-cegedim/solutions-web/maiia-kine/" },
           { label: "Ameli: practice modernisation allowance (FAMI) (checked 15/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/vie-cabinet/forfait-d-aide-la-modernisation-et-l-informatisation-du-cabinet" },
           { label: "GIE SESAM-Vitale: catalogue of approved products", url: "https://www.sesam-vitale.fr/web/sesam-vitale/catalogue-produits" },
+        ],
+      },
+    },
+  },
+  {
+    // « ordremk fr payer ma cotisation » (Search Console, déc. 2026) : la cotisation ordinale
+    // est appelée en début d'année. Chiffres : page officielle « Cotisations 2026 » de l'Ordre
+    // (ordremk.fr) et page du conseil départemental de l'Yonne, lues le 16/12/2026.
+    slug: "cotisation-ordre-kine",
+    audience: "kine",
+    published: "2026-12-16",
+    updated: "2026-12-16",
+    text: {
+      fr: {
+        title: "Cotisation à l'Ordre des kinés 2026 : montant et paiement",
+        summary: "En 2026, la cotisation à l'Ordre des masseurs-kinésithérapeutes est de 280 € pour un kiné libéral ou mixte, 75 € pour un salarié et 50 € pour un retraité. Elle se paie au plus tard à la fin du premier trimestre, par carte, chèque, prélèvement ou TIP. Les diplômés de l'année et les kinés ayant accouché dans l'année ne paient rien.",
+        faq: [
+          { q: "Combien coûte la cotisation à l'Ordre des kinés en 2026 ?", a: "280 € pour un kiné libéral ou à exercice mixte, 75 € pour un salarié, 50 € pour un retraité, 90 € pour une société d'exercice (SEL, SCP, SISA) et 450 € pour une SPFPL, selon la page « Cotisations 2026 » de l'Ordre." },
+          { q: "Comment payer sa cotisation ordinale ?", a: "Par carte bancaire sur la page de paiement en ligne de l'Ordre, par chèque, par prélèvement automatique ou par TIP. L'attestation de paiement se télécharge ensuite dans Mon portail Kiné." },
+          { q: "Quand faut-il payer la cotisation de l'Ordre ?", a: "Au plus tard au cours du premier trimestre de l'année, soit avant le 31 mars. Un kiné inscrit en cours d'année paie dans le mois qui suit l'appel à cotisation." },
+          { q: "Un jeune diplômé paie-t-il la cotisation ?", a: "Non l'année du diplôme : un diplômé 2026 ne paie rien en 2026. L'année suivante, il paie la moitié : 140 € en libéral, 37,50 € en salarié." },
+        ],
+        description:
+          "Cotisation à l'Ordre des kinés 2026 : 280 € en libéral, 75 € salarié, 50 € retraité. Date limite, moyens de paiement, exonérations et demande de minoration.",
+        sections: [
+          {
+            heading: "Les montants 2026",
+            paragraphs: [
+              "Tout kiné inscrit au tableau de l'Ordre au 1er janvier doit la cotisation de l'année, de même que les sociétés inscrites. Le Conseil national l'a fixée pour 2026 (article L. 4321-16 du code de la santé publique) :",
+            ],
+            bullets: [
+              "kiné libéral : 280 € ;",
+              "exercice mixte (libéral et salarié) : 280 € ;",
+              "kiné salarié : 75 € ;",
+              "kiné retraité : 50 € ;",
+              "société d'exercice (SEL, SCP, SISA) : 90 € ;",
+              "SPFPL (holding de kinés) : 450 €.",
+            ],
+          },
+          {
+            heading: "Exonérations et réductions",
+            paragraphs: ["Trois cas sont prévus par l'Ordre :"],
+            bullets: [
+              "diplômé de l'année : rien à payer (un diplômé 2026 ne paie pas la cotisation 2026) ;",
+              "l'année suivant le diplôme : 50 % de réduction, soit 140 € en libéral et 37,50 € en salarié ;",
+              "kiné ayant accouché dans l'année : rien à payer, sur envoi des justificatifs.",
+            ],
+          },
+          {
+            heading: "Payer avant la fin mars",
+            paragraphs: [
+              "La cotisation se règle au plus tard au cours du premier trimestre de l'année. Quatre moyens sont acceptés : la carte bancaire sur la page de paiement en ligne de l'Ordre (lien sur sa page « Cotisations 2026 »), le chèque, le prélèvement automatique et le TIP. Un chèque ou un prélèvement rejeté peut vous être refacturé.",
+              "Une fois le paiement fait, l'attestation est dans Mon portail Kiné, rubrique « Consulter mes attestations de paiement de cotisations ». Le caducée n'est délivré qu'aux kinés à jour de toutes leurs cotisations.",
+            ],
+          },
+          {
+            heading: "Demander une minoration",
+            paragraphs: [
+              "Si la cotisation pèse trop lourd au regard de vos revenus, vous pouvez demander une minoration à votre conseil départemental, qui l'examine en commission. Le conseil de l'Yonne, par exemple, demande un courrier argumenté, la copie de l'avis d'imposition de l'année précédente et un chèque de 50 € ; les délais figurent sur l'appel à cotisation. Les conditions peuvent varier d'un département à l'autre : vérifiez auprès du vôtre.",
+            ],
+          },
+          {
+            heading: "Où va l'argent",
+            paragraphs: [
+              "D'après le conseil départemental de l'Yonne, la cotisation est répartie ainsi : 74 % pour le Conseil national, 6 % pour le conseil régional et 20 % pour le conseil départemental.",
+              "Les autres montants qui reviennent chaque année au cabinet : le [forfait FAMI](/guides/forfait-fami-kine), versé par l'Assurance Maladie, et le prix du [logiciel de facturation](/guides/logiciel-facturation-kine-prix).",
+            ],
+          },
+        ],
+        sources: [
+          { label: "Ordre des masseurs-kinésithérapeutes : Cotisations 2026 (page officielle, consultée le 16/12/2026)", url: "https://www.ordremk.fr/actualites/ordre/cotisations-2026/" },
+          { label: "Ordre des masseurs-kinésithérapeutes, conseil départemental de l'Yonne : la cotisation ordinale (consultée le 16/12/2026)", url: "https://yonne.ordremk.fr/la-cotisation-ordinale/" },
+          { label: "Ordre des masseurs-kinésithérapeutes : faire une demande de minoration", url: "https://www.ordremk.fr/je-suis-kinesitherapeute/exercice/cotiser-a-lordre/faire-une-demande-de-minoration/" },
+        ],
+      },
+      en: {
+        title: "French physio council fee 2026: amount and payment",
+        summary: "In 2026, the annual fee of the French Order of physiotherapists (Ordre des masseurs-kinésithérapeutes) is €280 for a self-employed or mixed-practice physio, €75 for an employee and €50 for a retiree. It is due by the end of the first quarter, by card, cheque, direct debit or TIP. New graduates and physios who gave birth during the year pay nothing.",
+        faq: [
+          { q: "How much is the French physio council fee in 2026?", a: "€280 for a self-employed or mixed-practice physio, €75 for an employee, €50 for a retiree, €90 for a practice company (SEL, SCP, SISA) and €450 for an SPFPL holding, according to the Order's « Cotisations 2026 » page." },
+          { q: "How do I pay the fee?", a: "By card on the Order's online payment page, by cheque, by direct debit or by TIP. The payment certificate can then be downloaded from Mon portail Kiné." },
+          { q: "When is the fee due?", a: "By the end of the first quarter of the year, i.e. before 31 March. A physio registered during the year pays within the month after the fee notice." },
+          { q: "Do new graduates pay?", a: "Not in the year they graduate: a 2026 graduate pays nothing in 2026. The following year they pay half: €140 self-employed, €37.50 employed." },
+        ],
+        description:
+          "French physio council fee 2026: €280 self-employed, €75 employed, €50 retired. Deadline, how to pay, exemptions and how to ask for a reduction.",
+        sections: [
+          {
+            heading: "The 2026 amounts",
+            paragraphs: [
+              "Every physio on the Order's register on 1 January owes that year's fee, and so do registered companies. The national council set it for 2026 (article L. 4321-16 of the French Public Health Code):",
+            ],
+            bullets: [
+              "self-employed physio: €280;",
+              "mixed practice (self-employed and employed): €280;",
+              "employed physio: €75;",
+              "retired physio: €50;",
+              "practice company (SEL, SCP, SISA): €90;",
+              "SPFPL (physios' holding company): €450.",
+            ],
+          },
+          {
+            heading: "Exemptions and reductions",
+            paragraphs: ["The Order provides for three cases:"],
+            bullets: [
+              "graduate of the year: nothing to pay (a 2026 graduate does not pay the 2026 fee);",
+              "the year after graduating: 50% off, i.e. €140 self-employed and €37.50 employed;",
+              "physio who gave birth during the year: nothing to pay, on sending the supporting documents.",
+            ],
+          },
+          {
+            heading: "Pay before the end of March",
+            paragraphs: [
+              "The fee is due by the end of the first quarter of the year. Four methods are accepted: card on the Order's online payment page (linked from its « Cotisations 2026 » page), cheque, direct debit and TIP. A rejected cheque or direct debit may be charged back to you.",
+              "Once paid, the certificate is in Mon portail Kiné, under « Consulter mes attestations de paiement de cotisations ». The caduceus is only issued to physios who are up to date with all their fees.",
+            ],
+          },
+          {
+            heading: "Asking for a reduction",
+            paragraphs: [
+              "If the fee is too heavy for your income, you can ask your departmental council for a reduction (minoration), which a committee reviews. The Yonne council, for example, asks for a reasoned letter, a copy of the previous year's tax notice and a €50 cheque; deadlines are on the fee notice. Conditions may differ between departments: check with yours.",
+            ],
+          },
+          {
+            heading: "Where the money goes",
+            paragraphs: [
+              "According to the Yonne departmental council, the fee is split as follows: 74% to the national council, 6% to the regional council and 20% to the departmental council.",
+              "Other yearly amounts for the practice: the [FAMI allowance](/guides/forfait-fami-kine), paid by health insurance, and the price of [billing software](/guides/logiciel-facturation-kine-prix).",
+            ],
+          },
+        ],
+        sources: [
+          { label: "Ordre des masseurs-kinésithérapeutes: Cotisations 2026 (official page, checked 16/12/2026)", url: "https://www.ordremk.fr/actualites/ordre/cotisations-2026/" },
+          { label: "Ordre des masseurs-kinésithérapeutes, Yonne departmental council: the annual fee (checked 16/12/2026)", url: "https://yonne.ordremk.fr/la-cotisation-ordinale/" },
+          { label: "Ordre des masseurs-kinésithérapeutes: asking for a reduction (minoration)", url: "https://www.ordremk.fr/je-suis-kinesitherapeute/exercice/cotiser-a-lordre/faire-une-demande-de-minoration/" },
         ],
       },
     },
