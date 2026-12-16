@@ -48,6 +48,7 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [Cotisation à l'Ordre des kinés 2026 : montant et paiement](https://easyphysio.fr/guides/cotisation-ordre-kine)
 - [Gestion du tiers payant au cabinet de kiné : paiement, suivi, rejets](https://easyphysio.fr/guides/gestion-tiers-payant-kine)
 - [Cotisation CARPIMKO 2026 du kiné : taux, montants et calculateur](https://easyphysio.fr/guides/cotisation-carpimko-kine)
+- [Lexique kiné : AMK, NGAP, IFD, FSE, SCOR, ADRi… les sigles expliqués](https://easyphysio.fr/guides/lexique-kine-abreviations)
 - Calculateurs gratuits à intégrer sur un autre site (cotation, FAMI, reste à charge, CARPIMKO) : code sous chaque calculateur, pages https://easyphysio.fr/embed/cotation, /embed/fami, /embed/refund
 - [Mentions légales](https://easyphysio.fr/mentions-legales)
 
@@ -66,4 +67,5 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [French physio council fee 2026: amount and payment](https://easyphysio.fr/en/guides/cotisation-ordre-kine)
 - [Managing tiers payant in a French physio practice](https://easyphysio.fr/en/guides/gestion-tiers-payant-kine)
 - [CARPIMKO contribution 2026 for French physios: rates and calculator](https://easyphysio.fr/en/guides/cotisation-carpimko-kine)
+- [French physio glossary: acronyms explained](https://easyphysio.fr/en/guides/lexique-kine-abreviations)
 - Contact : contact@easyphysio.fr
