@@ -40,3 +40,41 @@ EN alternative Wibbi 0 / 24 / 11,6. Premier clic hors accueil : EN kiné sans or
 5. Page `/chiffres-kinesitherapeutes` (mise en ligne le 14/12) : demander l'indexation FR puis EN.
 6. Liens : lire `docs/liens/suivi.csv`, chercher dans Gmail les réponses des contacts « envoyé »,
    noter les liens obtenus. Une seule relance par contact, 7 jours après l'envoi, en brouillon.
+
+## 17/12/2026 (données du 18/11 au 15/12)
+
+**Totaux** : 877 affichages, 25 clics, position moyenne 27,3.
+Au 16/12 : 729 affichages, 22 clics, position 27,7. Au 14/12 : 503, 18, 27,6.
+
+**Requêtes hors marque les plus affichées** (affichages, position) :
+wibbi (38, 7,2) ; prix d'une séance de physiothérapie (20, 50,1) ; « e physio login » (19, 7,3, autre produit) ;
+kiné tiers payant (19, 45,7) ; physio prix (18, 60,6).
+
+**Pages à 15 jours du changement (repère du 15/12, données encore trop fraîches pour juger)**
+| Requête | Avant (au 13/12) | Au 15/12 |
+| --- | --- | --- |
+| prix / tarif séance kiné, physio prix | 41 à 77 | 45 à 83, 0 clic |
+| aide à la télétransmission kiné | 28 à 40 | 31 (9 aff.), 40,3 (3 aff.) |
+| wibbi | 6,6 (23 aff.) | 7,2 (38 aff.), 0 clic |
+| meilleur logiciel kiné | ~81 | 81 (7 aff.) |
+| logiciel vega kiné tarif | — | 63,8 (10 aff.) |
+| cotation kiné | — | pas d'affichage |
+
+**Calculateurs intégrés** : aucune vue `/embed/` dans PostHog, donc aucun site ne les utilise encore.
+**Liens entrants** (Search Console) : 1 seul, facebook.com.
+
+**Réponses aux contacts** : kine-web.com retirera son lien mort ; leblogdudirigeant.com mettra son article
+à jour et propose un article payant (lien payant : contraire à nos règles et à celles de Google, à refuser) ;
+kineactu.com absent jusqu'au 21/12.
+
+**Fait aujourd'hui**
+- Aucun texte modifié : les guides concernés ont été changés il y a moins de 3 semaines.
+- Indexation demandée : `/guides/fiche-exercices-kine-imprimer-pdf`, pages départements 75, 13 et 69.
+- Vérifiées comme indexées : tiers payant, CARPIMKO, lexique, envoyer des vidéos, gestion du tiers payant,
+  cotisation Ordre, chiffres kinés.
+
+**À faire au prochain passage**
+1. Indexation : encore des pages départements (59, 33, 31, 06, 44), quelques-unes par passage.
+2. Vérifier que la fiche PDF et les 3 départements sont entrés dans l'index.
+3. Wibbi : position 7 sans clic. Titre réécrit le 16/12, revoir après le 06/01.
+4. 22/12 : relances des contacts « envoyé », en brouillon seulement.
