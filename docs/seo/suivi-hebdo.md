@@ -109,3 +109,16 @@ recherche 61 visiteurs (6 démos), accès direct 149 (26 démos), IA 3, reels 8 
 tableau des prix par motif en mots de patient (16 lignes, lib/content/patientPrices.ts), explication du vieux tarif de 16,13 €
 que des comparateurs affichent encore, réponses sur les suppléments à chaque séance (réponses certifiées ameli 2024 et 2026),
 prix de 10 séances. Requêtes à suivre à partir du 10/01 : « tarif séance kiné » (57,2), « kine prix » (66,7).
+
+**20/12, audit complet** (checklist SEO, recherche du 15/12, 267 pages lues, PostHog sur 30 jours)
+- Pages départements en anglais : `noindex` et hors sitemap (836e5dc). 73 % de texte commun avec la page la plus proche.
+  Ne plus demander l'indexation des pages départements françaises ; trier en janvier celles sans affichage.
+- Volume : 2 050 affichages en 28 jours, soit 73 par jour. 100 clics par jour est impossible à ce niveau, quel que soit le titre.
+- Liens entrants : 1 seul domaine (facebook.com, relevé du 17/12). C'est le frein principal.
+- Mesure : 57 des 83 ouvertures de `/demo/kine` sont l'aperçu téléphone de l'accueil (iframe, fenêtre de 360 px,
+  référent easyphysio.fr). À ne plus compter. Vraies ouvertures de démo : environ 44 (kiné 26, patient 18).
+- Conversion, téléphone (375 × 812) : le bandeau « L'appli arrive bientôt » recouvre l'en-tête, donc « Se connecter » ;
+  avec l'avis cookies, environ un quart de l'écran est pris. Guide cotation : premier bouton « Créer un compte » à 84 % de la page.
+- Guides patients (prix, ordonnance, remboursement) : aucun lien vers le message prêt à envoyer à son kiné (`/signup/patient`).
+- Google : plus d'affichage enrichi des FAQ depuis le 07/05/2026 ; étoiles de logiciel impossibles sans vrais avis.
+- À corriger ensuite : guides remboursement (53 % commun avec prix) et « alternative » (environ un tiers).
