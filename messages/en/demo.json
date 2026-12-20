@@ -268,7 +268,6 @@
   },
   "samples": {
     "_review": "Draft translation — sample exercise instructions need review by partner physio before launch",
-    "lowBackL2": "Lower back strengthening, level 2",
     "homeSubtitle": "2 sessions to do · about 20 minutes",
     "homeCta": "Start today's session",
     "conditions": {
@@ -357,9 +356,9 @@
       "progressLabel": "Rehab progress",
       "progress": "I've been walking without crutches for two weeks, still some trouble on stairs.",
       "historyLabel": "What happened",
-      "history": "Sprained my right knee skiing in February, operated on in March.",
+      "history": "Right knee replacement two months ago.",
       "birthLabel": "Date of birth",
-      "birth": "14 March 1988",
+      "birth": "14 March 1962",
       "sizeLabel": "Height / weight",
       "activityLabel": "Activity level",
       "activity": "Moderate (regular activity)",

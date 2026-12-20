@@ -34,7 +34,7 @@ const inDays = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString(
 import { STAGE_LABELS, stageLabel, stageShort, type InjuryStage } from "@/lib/exercise/prescription";
 import { DEMO_EXERCISES, demoBodyParts, demoExercises, mockData, mockFiche } from "./mock";
 import { exerciseNameFor } from "@/lib/exercise/exerciseNames";
-import { noopPublish, noopResult, noopVoid } from "./actions";
+import { demoThread, noopPublish, noopResult, noopVoid } from "./actions";
 
 export async function generateMetadata() {
   const t = await getTranslations("demo.meta");
@@ -104,7 +104,7 @@ export default async function KineTelephonePrototype({
           rows={d.rows}
           conditions={d.conditions}
           initialSegment={initialSegment}
-          getPatientThread={noopResult}
+          getPatientThread={demoThread}
           sendPatientMessage={noopResult}
           reactivatePatient={noopResult}
           deletePatient={noopVoid}
@@ -329,7 +329,7 @@ export default async function KineTelephonePrototype({
             patientName={p.firstName}
             deletePatient={noopVoid}
             shortcuts
-            messages={{ patient: { id: p.id, name: p.name, initials: p.initials }, unreadCount: p.unread ? 1 : 0, getThread: noopResult, sendMessage: noopResult }}
+            messages={{ patient: { id: p.id, name: p.name, initials: p.initials }, unreadCount: p.unread ? 1 : 0, getThread: demoThread, sendMessage: noopResult }}
           />
         }
         programme={

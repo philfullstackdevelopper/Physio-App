@@ -37,7 +37,7 @@ export default async function AccueilPatientPrototype() {
     dayDetails[localDateKey(d)] = [
       {
         logId: `demo-${daysAgo}`,
-        workoutName: t("lowBackL2"),
+        workoutName: t("kneeL2"),
         time: "18:15",
         durationMinutes: 20,
         painScore: 3,
@@ -60,7 +60,7 @@ export default async function AccueilPatientPrototype() {
           today={today}
           week={week}
           programmeCard={{
-            title: t("lowBackL2"),
+            title: t("kneeL2"),
             subtitle: t("homeSubtitle"),
             cta: t("homeCta"),
             // Comme l'accueil réel (2026-11-16) : le bouton lance la séance.

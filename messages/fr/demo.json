@@ -267,7 +267,6 @@
     "m5": "Parfait, c'est normal ! On garde le même rythme cette semaine."
   },
   "samples": {
-    "lowBackL2": "Renforcement lombaire, niveau 2",
     "homeSubtitle": "2 séances à réaliser · 20 minutes environ",
     "homeCta": "Commencer la séance du jour",
     "conditions": {
@@ -356,9 +355,9 @@
       "progressLabel": "Avancée de la rééducation",
       "progress": "Je marche sans béquilles depuis deux semaines, encore gênée dans les escaliers.",
       "historyLabel": "Ce qui s'est passé",
-      "history": "Entorse du genou droit au ski en février, opérée en mars.",
+      "history": "Prothèse du genou droit, posée il y a deux mois.",
       "birthLabel": "Date de naissance",
-      "birth": "14 mars 1988",
+      "birth": "14 mars 1962",
       "sizeLabel": "Taille / poids",
       "activityLabel": "Niveau d'activité",
       "activity": "Modérée (activité régulière)",
