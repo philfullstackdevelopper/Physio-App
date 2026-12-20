@@ -342,7 +342,7 @@
     "faq": "Questions fréquentes"
   },
   "kineStats": {
-    "metaTitle": "Nombre de kinés en France en 2026, par département",
+    "metaTitle": "Nombre de kinés en France 2026, par département",
     "metaDescription": "111 384 kinésithérapeutes en France au 1er janvier 2026, soit 161 pour 100 000 habitants. Carte, tableau par département et données à télécharger.",
     "heading": "Combien de kinés en France ? Les chiffres 2026 par département",
     "intro": "Au 1er janvier 2026, 111 384 kinésithérapeutes sont en activité en France, soit 161 pour 100 000 habitants. Mais la présence varie de 1 à 5 en métropole, entre la Seine-Saint-Denis et les Hautes-Alpes.",
@@ -402,8 +402,8 @@
     "datasetDescription": "Nombre et densité de kinésithérapeutes par département français au 1er janvier 2026, avec l'évolution depuis 2017. Sources : DREES (RPPS) et Insee, calculs EasyPhysio.",
     "guidesTeaser": "Combien de kinés dans votre département ? Carte et chiffres 2026",
     "dep": {
-      "metaTitle": "Kinés {name} ({code}) : nombre et densité en 2026",
-      "metaDescription": "{name} ({code}) : {count} kinésithérapeutes au 1er janvier 2026, {density} pour 100 000 habitants (moyenne France : {national}). Évolution depuis 2017, comparaison avec la région {region}.",
+      "metaTitle": "Kinés {name} ({code}) : nombre et densité 2026",
+      "metaDescription": "{name} ({code}) : {count} kinés au 1er janvier 2026, {density} pour 100 000 habitants (France : {national}). Évolution depuis 2017, comparaison régionale.",
       "breadcrumb": "Chiffres des kinés",
       "heading": "Kinés {name} ({code}) : les chiffres 2026",
       "intro": "{name} ({code}, région {region}) : {count} masseurs-kinésithérapeutes au 1er janvier 2026, soit {density} pour 100 000 habitants. La moyenne en France est de {national} pour 100 000.",

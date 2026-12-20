@@ -35,7 +35,6 @@ const brandFont = Plus_Jakarta_Sans({
 export async function generateMetadata(): Promise<Metadata> {
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations("common.site");
-  const tagline = t("tagline");
   // Phase pilote : la description Google dit aussi que c'est gratuit pour les
   // patients (le résumé IA de Google annonçait des prix patients, 2026-12-09).
   const description = pilotFreeAccessActive()
@@ -55,18 +54,15 @@ export async function generateMetadata(): Promise<Metadata> {
     // technique de Scalingo, et les moteurs de recherche ne doivent retenir
     // que easyphysio.fr (audit du 2026-11-10).
     alternates: { canonical: "./" },
+    // Sans titre, description ni adresse ici : chaque page garde les siens dans
+    // l'aperçu d'un lien partagé (audit du 2026-12-20).
     openGraph: {
       type: "website",
       locale: locale === "en" ? "en_GB" : "fr_FR",
-      url: siteConfig.url,
       siteName: siteConfig.name,
-      title: `${siteConfig.name} · ${tagline}`,
-      description,
     },
     twitter: {
       card: "summary_large_image",
-      title: `${siteConfig.name} · ${tagline}`,
-      description,
     },
     ...(iosAppId ? { itunes: { appId: iosAppId } } : {}),
     // Site ajouté à l'écran d'accueil de l'iPhone (app/manifest.ts) : s'ouvre

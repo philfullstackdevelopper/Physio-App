@@ -20,6 +20,9 @@ export interface GuideSection {
 
 export interface GuideText {
   title: string;
+  /** Versions courtes pour Google (≤ 60 et ≤ 160 caractères), si les textes affichés sont plus longs. */
+  seoTitle?: string;
+  seoDescription?: string;
   /** Phrase sous le titre, reprise dans la description Google. */
   description: string;
   sections: GuideSection[];
@@ -149,6 +152,7 @@ export const GUIDES: Guide[] = [
     text: {
       fr: {
         title: "Programme d'exercices à domicile du kiné : 5 principes pour qu'il soit suivi",
+        seoTitle: "Exercices à domicile du kiné : 5 principes pour les suivre",
         summary: "Un programme d'exercices à domicile est mieux suivi quand il est court, montré en vidéo ou en dessin, guidé séance par séance, et quand le patient sait que son kiné voit s'il l'a fait.",
         faq: [
           { q: "Pourquoi les patients ne font-ils pas leurs exercices à domicile ?", a: "Manque de temps, manque de motivation, mouvements oubliés. Une feuille ne règle aucun des trois." },
@@ -186,6 +190,7 @@ export const GUIDES: Guide[] = [
       },
       en: {
         title: "Home exercise programmes from your physio: 5 principles that make them stick",
+        seoTitle: "Home exercise programmes: 5 principles that make them stick",
         summary: "A home exercise program is followed better when it is short, shown on video or animation, guided session by session, and when the patient knows their physio can see whether they did it.",
         faq: [
           { q: "Why don't patients do their home exercises?", a: "Lack of time, lack of motivation, forgotten movements. A paper sheet fixes none of these." },
@@ -663,6 +668,7 @@ export const GUIDES: Guide[] = [
     text: {
       fr: {
         title: "Meilleur logiciel d'exercices kiné ? Les prix de 8 logiciels en 2026",
+        seoTitle: "Meilleur logiciel d'exercices kiné : 8 prix en 2026",
         summary: "La plupart des logiciels d'exercices pour kiné se paient par abonnement mensuel du kiné. EasyPhysio est gratuit pour le kiné : c'est le patient qui choisit de souscrire au suivi. Le tableau ci-dessous compare les prix affichés par chaque éditeur.",
         faq: [
           { q: "Ce comparatif est-il neutre ?", a: "Il est publié par EasyPhysio, qui figure dans le tableau : nous le disons clairement. Pour rester vérifiable, chaque prix vient de la page officielle de l'éditeur, avec la date de lecture, et nous ne classons pas les logiciels entre eux." },
@@ -672,6 +678,7 @@ export const GUIDES: Guide[] = [
         ],
         description:
           "Meilleur logiciel d'exercices pour kiné en 2026 ? Prix de 8 logiciels (Andrew, Axomove, Weasyo, KineHub, Physitrack…) relevés sur leurs sites, sources datées. Qui paie, et combien.",
+        seoDescription: "Prix 2026 de 8 logiciels d'exercices pour kiné (Andrew, Axomove, Weasyo, Physitrack…), relevés sur leurs sites avec sources datées. Qui paie, et combien.",
         sections: [
           {
             heading: "Logiciel de cabinet ou logiciel d'exercices ?",
@@ -747,6 +754,7 @@ export const GUIDES: Guide[] = [
         ],
         description:
           "Best home exercise program software for physios in 2026? Prices of 8 apps (Andrew, Axomove, Weasyo, KineHub, Physitrack…) taken from their own sites, with dated sources. Who pays, and how much.",
+        seoDescription: "2026 prices of 8 exercise apps for physios (Andrew, Axomove, Weasyo, Physitrack…), from their own sites with dated sources. Who pays, and how much.",
         sections: [
           {
             heading: "Practice software or exercise software?",
@@ -824,6 +832,7 @@ export const GUIDES: Guide[] = [
     text: {
       fr: {
         title: "Physitrack : prix 2026 et alternative gratuite pour les kinés",
+        seoTitle: "Physitrack : prix 2026 et alternative gratuite pour kinés",
         summary: "EasyPhysio est une alternative gratuite à Physitrack pour le kiné : pas d'abonnement, pas de limite de patients, exercices filmés et suivi de la douleur, données hébergées en France (HDS).",
         faq: [
           { q: "Combien coûte Physitrack ?", a: "Selon sa page de prix relevée le 15/12/2026, 23,99 $ HT par praticien et par mois pour les programmes d'exercices, 10 % de moins en paiement annuel. La téléconsultation est une option à 11,99 $ par praticien et par mois. Les prix peuvent changer : vérifiez sur le site de l'éditeur." },
@@ -880,6 +889,7 @@ export const GUIDES: Guide[] = [
       },
       en: {
         title: "Physitrack pricing 2026 and a free alternative for physiotherapists",
+        seoTitle: "Physitrack pricing 2026 and a free alternative",
         summary: "EasyPhysio is a free Physitrack alternative for physios: no subscription, no patient limit, filmed exercises and pain tracking, data hosted in France (HDS).",
         faq: [
           { q: "How much does Physitrack cost?", a: "According to its pricing page checked on 15/12/2026, $23.99 per practitioner per month excluding tax for exercise programmes, 10% less when paid yearly. Telehealth is an add-on at $11.99 per practitioner per month. Prices may change: check the vendor's site." },
@@ -1388,6 +1398,7 @@ export const GUIDES: Guide[] = [
       "en": {
         "title": "Seeing a physio without a prescription in France (2026)",
         "description": "Since 2023, you can see a physio without a prescription in some settings in France: up to 8 sessions without a medical diagnosis. Where, how many, and the report.",
+        "seoDescription": "Since 2023, some settings in France let you see a physio without a prescription: up to 8 sessions without a medical diagnosis. Where and how many.",
         "summary": "Yes, in France you can see a physio without a prescription in some cases: in a health facility, a health centre or multi-professional practice, a coordinated care team, and in CPTS networks of the pilot départements. Without a prior medical diagnosis, it's 8 sessions at most, with a report to your GP.",
         "faq": [
           {
@@ -1468,6 +1479,7 @@ export const GUIDES: Guide[] = [
       "fr": {
         "title": "Ordonnance de kiné : validité, séances, changer de kiné",
         "description": "Une ordonnance de kiné n'a pas de durée de validité réglementaire ; c'est le kiné qui fixe le nombre de séances après son bilan, et vous pouvez changer de kiné avec la même ordonnance.",
+        "seoDescription": "Une ordonnance de kiné n’a pas de durée de validité réglementaire ; le kiné fixe le nombre de séances, et vous pouvez changer de kiné en la gardant.",
         "summary": "Une ordonnance de kiné n'a pas de durée de validité fixée par la réglementation, mais il est conseillé de ne pas commencer les soins sur une ordonnance de plus d'un an. Le nombre de séances remboursables est fixé par le kiné après son bilan, et il peut renouveler une ordonnance de moins d'un an. Vous pouvez aussi changer de kiné en cours de traitement avec la même ordonnance.",
         "faq": [
           {
@@ -1550,6 +1562,7 @@ export const GUIDES: Guide[] = [
       "en": {
         "title": "Physio prescription in France: validity, sessions, switching",
         "description": "In France, a physio prescription has no regulatory expiry date; the physio sets the number of sessions after their assessment, and you can switch physio on the same one.",
+        "seoDescription": "In France a physio prescription has no legal expiry date; the physio sets the number of sessions, and you can switch physio on the same prescription.",
         "summary": "In France, a physio prescription has no regulatory expiry date, but it's advised not to start care on a prescription over a year old. The number of reimbursable sessions is set by the physio after their assessment, and they can renew a prescription less than a year old. You can also switch physio mid-treatment on the same prescription.",
         "faq": [
           {
@@ -1784,6 +1797,7 @@ export const GUIDES: Guide[] = [
     text: {
       fr: {
         title: "FAMI kiné 2026 : montants, indicateurs et dates de déclaration",
+        seoTitle: "FAMI kiné 2026 : montants, indicateurs, déclaration",
         summary: "Le FAMI du kiné verse 490 € par an si les 5 indicateurs obligatoires sont remplis, plus 100 € pour l'exercice coordonné, 175 € pour des appareils connectés et 350 € pour la vidéotransmission, soit jusqu'à 1 115 €. Pour l'année 2026, la déclaration sur amelipro est ouverte du 11 janvier au 1er mars 2027, et le paiement arrive au deuxième trimestre 2027.",
         faq: [
           { q: "L'aide à la télétransmission existe-t-elle encore pour les kinés ?", a: "Non, pas séparément : depuis l'avenant 5 à la convention des masseurs-kinésithérapeutes (signé le 6 novembre 2017), le FAMI regroupe et remplace les anciennes aides à la télétransmission, à la maintenance et à SCOR, selon ameli.fr. La télétransmission compte désormais dans ses indicateurs obligatoires : au moins 70 % de l'activité en feuilles de soins électroniques, et des envois SCOR." },
@@ -2057,6 +2071,7 @@ export const GUIDES: Guide[] = [
         // Titre revu le 2026-12-09 : 5e sur « remboursement seance kine » mais
         // aucun clic ; on promet la réponse chiffrée dès le titre.
         title: "Remboursement kiné (physiothérapie) : 60 %, mutuelle, tiers payant",
+        seoTitle: "Remboursement kiné : 60 %, mutuelle, tiers payant",
         summary: "Une séance de kiné est remboursée à 60 % par l'Assurance Maladie sur la base du tarif conventionnel (ex. 10,74 € sur 17,90 € en 2026), moins 1 € de franchise ; le reste peut être pris en charge par la mutuelle. Le calculateur ci-dessous estime votre reste à charge.",
         faq: [
           { q: "Combien rembourse la Sécu pour une séance de kiné ?", a: "60 % du tarif conventionnel : par exemple 10,74 € pour une séance à 17,90 € (entorse de la cheville, NGAP en vigueur au 06/11/2026). Une franchise de 1 € par séance est retenue." },
@@ -2066,6 +2081,7 @@ export const GUIDES: Guide[] = [
         ],
         description:
           "Une séance de kiné (kinésithérapie ou physiothérapie) est remboursée à 60 % par l'Assurance Maladie (ex. 10,74 € sur 17,90 €), le reste par la mutuelle. Tiers payant, 100 %, franchise.",
+        seoDescription: "Une séance de kiné est remboursée à 60 % par l'Assurance Maladie (ex. 10,74 € sur 17,90 €), le reste par la mutuelle. Tiers payant, 100 %, franchise.",
         sections: [
           {
             heading: "Combien rembourse l'Assurance Maladie ?",
@@ -2110,6 +2126,7 @@ export const GUIDES: Guide[] = [
       },
       en: {
         title: "Is physiotherapy reimbursed in France? 60%, mutuelle and tiers payant",
+        seoTitle: "Is physiotherapy reimbursed in France? 60% and mutuelle",
         summary: "In France, a physio session is reimbursed at 60% by Assurance Maladie on the contracted rate (e.g. €10.74 of €17.90 in 2026), minus a €1 deductible; your top-up insurer may cover the rest. The calculator below estimates what you pay.",
         faq: [
           { q: "How much does French health insurance reimburse for a physio session?", a: "60% of the contracted rate: e.g. €10.74 for a €17.90 session (ankle sprain, NGAP in force on 06/11/2026). A €1 deductible per session is withheld." },
@@ -2384,6 +2401,7 @@ export const GUIDES: Guide[] = [
     text: {
       fr: {
         title: "Wibbi (ex-Physiotec) : prix 2026, avis et alternative gratuite pour kinés",
+        seoTitle: "Wibbi (ex-Physiotec) : prix 2026 et alternative gratuite",
         summary: "Wibbi (anciennement Physiotec) n'a pas de formule gratuite pour le kiné : 30 jours d'essai, puis un abonnement dont le prix est donné sur devis. EasyPhysio est gratuit pour le kiné, sans limite de patients, avec des données de santé hébergées en France (HDS).",
         faq: [
           { q: "Wibbi est-il gratuit ?", a: "Pas pour le praticien : Wibbi propose un essai gratuit de 30 jours, puis un abonnement dont le prix est communiqué sur devis (pages officielles consultées le 15/12/2026). L'application patient, Wibbi Vive, se télécharge gratuitement." },
@@ -2393,6 +2411,7 @@ export const GUIDES: Guide[] = [
         ],
         description:
           "Wibbi (ex-Physiotec, 20 000 vidéos d'exercices) : 30 jours d'essai puis prix sur devis, données chez AWS en Allemagne. Points forts, limites et alternative gratuite.",
+        seoDescription: "Wibbi (ex-Physiotec, 20 000 vidéos d'exercices) : essai 30 jours puis prix sur devis, données chez AWS en Allemagne. Atouts, limites, alternative gratuite.",
         sections: [
           {
             heading: "Wibbi en bref",
@@ -2463,6 +2482,7 @@ export const GUIDES: Guide[] = [
       },
       en: {
         title: "Wibbi (formerly Physiotec): 2026 pricing, review and a free alternative",
+        seoTitle: "Wibbi (ex-Physiotec): 2026 pricing and free alternative",
         summary: "Wibbi (formerly Physiotec) has no free plan for physios: a 30-day trial, then a subscription priced on request. EasyPhysio is free for the physio, with no patient limit and health data hosted in France (HDS).",
         faq: [
           { q: "Is Wibbi free?", a: "Not for the practitioner: Wibbi offers a 30-day free trial, then a subscription priced on request (official pages checked 15/12/2026). The patient app, Wibbi Vive, is free to download." },
@@ -2557,6 +2577,7 @@ export const GUIDES: Guide[] = [
     text: {
       fr: {
         title: "Cotation kiné 2026 : calculateur NGAP, coefficients et tarifs",
+        seoTitle: "Cotation kiné 2026 : calculateur NGAP et tarifs",
         summary: "En 2026, la lettre clé des kinés vaut 2,21 € en métropole et 2,43 € dans les DOM, et une séance vaut coefficient × lettre clé : une lombalgie (RAM 8,09) est à 17,88 €, une rééducation après ligamentoplastie du LCA (RIC 8,08) à 17,86 €. Le calculateur ajoute déplacements, majorations et remboursement.",
         faq: [
           { q: "Combien vaut l'AMK en 2026 ?", a: "2,21 € en métropole et 2,43 € dans les DOM, comme toutes les lettres clés des kinés (RAM, RIC, NMI, ARL…), une valeur inchangée depuis le 22 février 2024. Les revalorisations passent depuis par les coefficients." },
@@ -2634,6 +2655,7 @@ export const GUIDES: Guide[] = [
       },
       en: {
         title: "Physio billing codes in France 2026: NGAP calculator, coefficients and rates",
+        seoTitle: "Physio billing codes France 2026: NGAP calculator",
         summary: "In 2026 the key letter for French physiotherapists is worth €2.21 in mainland France and €2.43 in the overseas departments, and a session is worth coefficient × key letter: low back pain (RAM 8.09) is €17.88, rehabilitation after ACL reconstruction (RIC 8.08) €17.86. The calculator adds travel, surcharges and reimbursement.",
         faq: [
           { q: "What is the AMK worth in 2026?", a: "€2.21 in mainland France and €2.43 in the overseas departments, like every physio key letter (RAM, RIC, NMI, ARL…), unchanged since 22 February 2024. Increases now go through the coefficients." },
@@ -2797,6 +2819,7 @@ export const GUIDES: Guide[] = [
       },
       en: {
         title: "Cost of a physio session in France in 2026: rates, home visits, assessment",
+        seoTitle: "Cost of a physio session in France: 2026 rates",
         summary: "In 2026, a physio session in France usually costs €17.66 to €17.97 at the agreed rate (€17.88 for low back pain, for example). French health insurance reimburses 60%, minus a €1 deductible, and a top-up insurer can cover the rest: you usually pay €1 per session.",
         faq: [
           { q: "How much is a physio session in France in 2026?", a: "At the agreed rate, most sessions cost €17.66 to €17.97 in mainland France (e.g. €17.88 for low back pain, €17.90 for an ankle sprain), according to the NGAP published by ameli.fr. A diagnostic assessment costs €23.65." },
@@ -2882,6 +2905,7 @@ export const GUIDES: Guide[] = [
     text: {
       fr: {
         title: "Logiciel de facturation kiné : prix 2026 (Vega, Topaze, Milo, Maiia…)",
+        seoTitle: "Logiciel de facturation kiné : prix 2026",
         summary: "En décembre 2026, seuls deux logiciels de facturation pour kiné affichent un prix : Vega, à partir de 45 € par mois, et Topaze Air Kiné, à 35 € TTC par mois (64 € avec la facturation mobile). Milo Kiné, Maiia Kiné et Kiné+4000 sont sur devis. Une partie du coût est compensée par le forfait FAMI de l'Assurance Maladie.",
         faq: [
           { q: "Combien coûte le logiciel Vega pour un kiné ?", a: "Vega affiche « à partir de 45 € par mois » sur sa page kinésithérapeute, sans préciser HT ou TTC, sans engagement, avec un tarif dégressif à partir du 2e praticien ; le lecteur de cartes et l'agenda sont en plus (page consultée le 15/12/2026)." },
@@ -2891,6 +2915,7 @@ export const GUIDES: Guide[] = [
         ],
         description:
           "Prix 2026 des logiciels de facturation et télétransmission pour kiné : Vega dès 45 €/mois, Topaze 35 € TTC/mois, Milo, Maiia, Kiné+4000 sur devis. FAMI et critères de choix.",
+        seoDescription: "Prix 2026 des logiciels de facturation kiné : Vega dès 45 €/mois, Topaze 35 € TTC/mois, Milo, Maiia, Kiné+4000 sur devis. FAMI et critères de choix.",
         sections: [
           {
             heading: "Les prix affichés par les éditeurs",
@@ -2938,6 +2963,7 @@ export const GUIDES: Guide[] = [
       },
       en: {
         title: "Physio billing software in France: 2026 prices (Vega, Topaze, Milo, Maiia…)",
+        seoTitle: "Physio billing software in France: 2026 prices",
         summary: "In December 2026, only two French physio billing programs publish a price: Vega, from €45 a month, and Topaze Air Kiné, €35 a month including VAT (€64 with mobile billing). Milo Kiné, Maiia Kiné and Kiné+4000 are priced on request. Part of the cost is offset by the health insurance's FAMI allowance.",
         faq: [
           { q: "How much does Vega cost for a physio?", a: "Vega states \"from €45 a month\" on its physiotherapist page, without saying whether VAT is included, with no commitment and a lower rate from the 2nd practitioner; the card reader and calendar cost extra (page checked 15/12/2026)." },
@@ -2947,6 +2973,7 @@ export const GUIDES: Guide[] = [
         ],
         description:
           "2026 prices of French physio billing and remote-transmission software: Vega from €45/month, Topaze €35/month, Milo, Maiia, Kiné+4000 on request. FAMI and how to choose.",
+        seoDescription: "2026 prices of French physio billing software: Vega from €45/month, Topaze €35/month, Milo, Maiia, Kiné+4000 on request. FAMI and how to choose.",
         sections: [
           {
             heading: "Prices published by the vendors",
@@ -3142,6 +3169,7 @@ export const GUIDES: Guide[] = [
     text: {
       fr: {
         title: "Gestion du tiers payant au cabinet de kiné : paiement, suivi, rejets",
+        seoTitle: "Gestion tiers payant kiné : paiement, suivi, rejets",
         summary: "En tiers payant, l'Assurance Maladie doit payer une feuille de soins électronique dans les 7 jours ouvrés, sinon elle vous doit une pénalité. Avec une FSE sécurisée faite avec la carte Vitale, sans forçage, le paiement est garanti. Les rejets les plus fréquents viennent de droits mal transmis (ALD, maternité, C2S) : vérifiez-les avec ADRi avant de facturer.",
         faq: [
           { q: "Quel est le délai de paiement du tiers payant pour un kiné ?", a: "7 jours ouvrés au plus pour une feuille de soins électronique (décret n° 2016-1069 du 3 août 2016). Payée le 8e ou le 9e jour ouvré, chaque facture vous rapporte une pénalité de 1 € ; à partir du 10e, 10 % de la part de l'Assurance Maladie. Les pénalités sont versées le semestre suivant." },
@@ -3231,6 +3259,7 @@ export const GUIDES: Guide[] = [
       },
       en: {
         title: "Managing tiers payant in a French physio practice: payment, tracking, rejections",
+        seoTitle: "Tiers payant for French physios: payment and rejections",
         summary: "Under tiers payant, French health insurance must pay an electronic claim (FSE) within 7 working days, or it owes you a penalty. A secure FSE made with the patient's carte Vitale, without forcing, is guaranteed to be paid. Most rejections come from patient rights sent wrongly (ALD, maternity, C2S): check them with ADRi before billing.",
         faq: [
           { q: "How fast does French health insurance pay a physio under tiers payant?", a: "Within 7 working days for an electronic claim (decree no. 2016-1069 of 3 August 2016). Paid on the 8th or 9th working day, each claim earns you a €1 penalty; from the 10th, 10% of the health-insurance share. Penalties are paid the following half-year." },
@@ -3333,6 +3362,7 @@ export const GUIDES: Guide[] = [
     text: {
       fr: {
         title: "Cotisation CARPIMKO 2026 du kiné : taux, montants et calculateur",
+        seoTitle: "Cotisation CARPIMKO 2026 kiné : taux et calculateur",
         summary: "En 2026, un kiné libéral conventionné qui gagne 40 000 € paie environ 9 126 € à la CARPIMKO : 4 240 € de régime de base, 3 480 € de complémentaire, 384 € d'ASV (sa part) et 1 022 € d'invalidité-décès. Les taux : 8,73 % jusqu'à 48 060 € et 1,87 % jusqu'à 240 300 € pour la base, 8,70 % pour la complémentaire.",
         faq: [
           { q: "Combien paie un kiné à la CARPIMKO ?", a: "Pour 40 000 € de revenu en 2026 : environ 9 126 € par an, soit 760 € par mois (base 4 240 €, complémentaire 3 480 €, ASV 384 €, invalidité-décès 1 022 €). Pour 30 000 € : environ 7 156 €. Pour 60 000 € : environ 12 024 €." },
@@ -3342,6 +3372,7 @@ export const GUIDES: Guide[] = [
         ],
         description:
           "Cotisation CARPIMKO 2026 : base 8,73 % et 1,87 %, complémentaire 8,70 %, ASV 224 €, invalidité-décès 1 022 €. Exemples à 30 000, 40 000 et 60 000 €, et calculateur.",
+        seoDescription: "CARPIMKO 2026 : base 8,73 % et 1,87 %, complémentaire 8,70 %, ASV 224 €, invalidité-décès 1 022 €. Exemples à 30 000, 40 000 et 60 000 €, calculateur.",
         sections: [
           {
             heading: "Les quatre cotisations de 2026",
@@ -3396,6 +3427,7 @@ export const GUIDES: Guide[] = [
       },
       en: {
         title: "CARPIMKO contribution 2026 for French physios: rates, amounts and calculator",
+        seoTitle: "CARPIMKO 2026 for physios: rates and calculator",
         summary: "In 2026, a contracted self-employed physio in France earning €40,000 pays about €9,126 to CARPIMKO: €4,240 basic pension, €3,480 supplementary pension, €384 ASV (their share) and €1,022 disability and death cover. Rates: 8.73% up to €48,060 and 1.87% up to €240,300 for the basic scheme, 8.70% for the supplementary scheme.",
         faq: [
           { q: "How much does a physio pay CARPIMKO?", a: "For €40,000 of income in 2026: about €9,126 a year, or €760 a month (basic €4,240, supplementary €3,480, ASV €384, disability and death €1,022). For €30,000: about €7,156. For €60,000: about €12,024." },
@@ -3471,6 +3503,7 @@ export const GUIDES: Guide[] = [
     text: {
       fr: {
         title: "Lexique kiné : AMK, NGAP, IFD, FSE, SCOR, ADRi… les sigles expliqués",
+        seoTitle: "Lexique kiné : AMK, NGAP, IFD, FSE… sigles expliqués",
         summary: "Les sigles que croise un kiné libéral, avec leur sens et le chiffre utile : AMK (lettre clé, 2,21 € en métropole), IFD (2,50 € par déplacement), FSE (feuille de soins électronique, payée en 7 jours ouvrés en tiers payant), FAMI (jusqu'à 1 115 € par an), CARPIMKO (la caisse de retraite des kinés), et une trentaine d'autres.",
         faq: [
           { q: "Que veut dire AMK en kiné ?", a: "AMK est la lettre clé des actes de masso-kinésithérapie : la séance se cote « AMK » suivi d'un coefficient. Depuis le 22 février 2024, une lettre clé vaut 2,21 € en métropole et 2,43 € dans les DOM." },
@@ -3480,6 +3513,7 @@ export const GUIDES: Guide[] = [
         ],
         description:
           "Lexique des sigles du kiné : AMK, NGAP, IFD, IFS, IK, FSE, SCOR, ADRi, NOEMIE, FAMI, ASV, CARPIMKO, RPPS, hors nomenclature… Définitions courtes et chiffres 2026.",
+        seoDescription: "Lexique des sigles du kiné : AMK, NGAP, IFD, IFS, IK, FSE, SCOR, ADRi, NOEMIE, FAMI, ASV, CARPIMKO, RPPS… Définitions courtes et chiffres 2026.",
         sections: [
           {
             heading: "Cotation et tarifs",
@@ -3556,6 +3590,7 @@ export const GUIDES: Guide[] = [
       },
       en: {
         title: "French physio glossary: AMK, NGAP, IFD, FSE, SCOR, ADRi… acronyms explained",
+        seoTitle: "French physio glossary: AMK, NGAP, IFD, FSE explained",
         summary: "The acronyms a self-employed physio meets in France, with their meaning and the useful figure: AMK (the key letter, €2.21 in mainland France), IFD (€2.50 per home visit), FSE (electronic claim, paid within 7 working days under tiers payant), FAMI (up to €1,115 a year), CARPIMKO (the physios' pension fund), and about thirty more.",
         faq: [
           { q: "What does AMK mean for a French physio?", a: "AMK is the key letter for physiotherapy acts: a session is coded « AMK » followed by a coefficient. Since 22 February 2024, a key letter is worth €2.21 in mainland France and €2.43 in the overseas departments." },
@@ -3565,6 +3600,7 @@ export const GUIDES: Guide[] = [
         ],
         description:
           "Glossary of French physio acronyms: AMK, NGAP, IFD, IFS, IK, FSE, SCOR, ADRi, NOEMIE, FAMI, ASV, CARPIMKO, RPPS, hors nomenclature… Short definitions, 2026 figures.",
+        seoDescription: "Glossary of French physio acronyms: AMK, NGAP, IFD, IFS, IK, FSE, SCOR, ADRi, NOEMIE, FAMI, ASV, CARPIMKO, RPPS… Short definitions, 2026 figures.",
         sections: [
           {
             heading: "Coding and rates",

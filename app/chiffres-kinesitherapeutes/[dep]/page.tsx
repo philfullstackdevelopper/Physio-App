@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: Props) {
     title: { absolute: t("metaTitle", args) },
     description: t("metaDescription", args),
     alternates: bilingualAlternates(`${BASE}/${depSlug(d)}`, locale),
-    openGraph: { title: t("metaTitle", args), description: t("metaDescription", args), images: [{ url: "/donnees/carte-kines-par-departement-2026.png", width: 2000, height: 1560 }] },
+    openGraph: { url: bilingualAlternates(`${BASE}/${depSlug(d)}`, locale).canonical, title: t("metaTitle", args), description: t("metaDescription", args), images: [{ url: "/donnees/carte-kines-par-departement-2026.png", width: 2000, height: 1560 }] },
   };
 }
 

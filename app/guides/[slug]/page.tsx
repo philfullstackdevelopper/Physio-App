@@ -57,10 +57,10 @@ export async function generateMetadata({ params }: Props) {
   const text = guideText(guide, locale);
   const alternates = bilingualAlternates(`/guides/${slug}`, locale);
   return {
-    // Titre Google = titre affiché (H1), sans « · EasyPhysio » ajouté : les
+    // Titre Google = titre affiché (H1), ou sa version courte (seoTitle), sans « · EasyPhysio » ajouté : les
     // titres des guides font déjà ~50 caractères, et Google coupe vers 60.
-    title: { absolute: text.title },
-    description: text.description,
+    title: { absolute: text.seoTitle ?? text.title },
+    description: text.seoDescription ?? text.description,
     // Adresse française /guides/<slug>, anglaise /en/guides/<slug> (lib/i18n/localizedPaths.ts).
     alternates,
     openGraph: { type: "article", title: text.title, description: text.description, url: alternates.canonical },

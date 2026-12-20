@@ -346,7 +346,7 @@
     "faq": "Frequently asked questions"
   },
   "kineStats": {
-    "metaTitle": "How many physios in France? 2026 figures by département",
+    "metaTitle": "How many physios in France? 2026 by département",
     "metaDescription": "111,384 physiotherapists in France on 1 January 2026, or 161 per 100,000 people. Map, table by département and data to download.",
     "heading": "How many physios are there in France? 2026 figures by département",
     "intro": "On 1 January 2026, 111,384 physiotherapists were practising in France, or 161 per 100,000 people. But within mainland France the rate varies fivefold, from Seine-Saint-Denis to Hautes-Alpes.",
@@ -406,8 +406,8 @@
     "datasetDescription": "Number and density of physiotherapists by French département on 1 January 2026, with change since 2017. Sources: DREES (RPPS) and Insee, calculations by EasyPhysio.",
     "guidesTeaser": "How many physios in each French département? 2026 map and figures",
     "dep": {
-      "metaTitle": "Physiotherapists in {name} ({code}), France: 2026 figures",
-      "metaDescription": "{name} ({code}): {count} physiotherapists on 1 January 2026, {density} per 100,000 inhabitants (France: {national}). Change since 2017, comparison with the {region} region.",
+      "metaTitle": "Physios in {name} ({code}): 2026 figures",
+      "metaDescription": "{name} ({code}): {count} physiotherapists on 1 January 2026, {density} per 100,000 people (France: {national}). Change since 2017, regional comparison.",
       "breadcrumb": "Physio figures",
       "heading": "Physiotherapists in {name} ({code}): 2026 figures",
       "intro": "{name} ({code}, {region} region): {count} physiotherapists on 1 January 2026, or {density} per 100,000 inhabitants. The French average is {national} per 100,000.",

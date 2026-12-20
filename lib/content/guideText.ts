@@ -34,6 +34,8 @@ export function guideText(guide: Guide, locale: string): GuideText {
     [...s.paragraphs, ...(s.bullets ?? [])].some((x) => x.includes("{low}") || x.includes("{trial}"));
   return {
     title: fill(src.title),
+    seoTitle: src.seoTitle,
+    seoDescription: src.seoDescription,
     description: fill(src.description),
     sections: src.sections.map((s) => ({
       heading: fill(s.heading),
