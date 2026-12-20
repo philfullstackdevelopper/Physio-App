@@ -99,3 +99,8 @@ indexation demandée : guide ordonnance, départements 59, 33 et 31.
 **20/12, suite** : guide cotation-kine-ngap-2026 (position 10,3 sur 28 jours), ajout du tableau complet des 95 cotations
 de la NGAP en vigueur au 06/11/2026 (lib/content/ngapTable.ts), avec recherche, tarifs métropole et DOM, accord préalable.
 Requêtes à suivre à partir du 10/01 : « cotation kiné » (64,2), « nomenclature kiné » (82,5), « ngap kine » (92,7).
+
+**20/12, correction des chiffres** : les « 1 218 visiteurs venus des reels » (30 jours) étaient à 99 % des robots qui vérifient
+les liens des légendes ; il y a eu 8 vraies visites. Les comptes kiné créés étaient toujours affichés à 0 par canal (erreur de
+rattachement) : 2 sur 30 jours, dont 1 arrivé par Google (comptes de test non exclus). Sur 30 jours, sans les robots :
+recherche 61 visiteurs (6 démos), accès direct 149 (26 démos), IA 3, reels 8 (0 démo).
