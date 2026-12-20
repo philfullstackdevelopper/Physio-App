@@ -47,11 +47,17 @@ export async function generateMetadata({ params }: Props) {
   const t = await getTranslations("home.kineStats.dep");
   const { n, code } = fmt(locale);
   const args = { name: d.name, code: code(d), count: n(d.n2026), density: n(d.density, 1), national: n(NATIONAL.density, 1), region: d.region };
+  const { canonical } = bilingualAlternates(`${BASE}/${depSlug(d)}`, locale);
   return {
     title: { absolute: t("metaTitle", args) },
     description: t("metaDescription", args),
-    alternates: bilingualAlternates(`${BASE}/${depSlug(d)}`, locale),
-    openGraph: { url: bilingualAlternates(`${BASE}/${depSlug(d)}`, locale).canonical, title: t("metaTitle", args), description: t("metaDescription", args), images: [{ url: "/donnees/carte-kines-par-departement-2026.png", width: 2000, height: 1560 }] },
+    // Version anglaise en ligne mais hors de Google (2026-12-20) : 100 pages au
+    // texte presque identique, que personne ne cherche en anglais. Pas de
+    // hreflang entre les deux versions, puisque l'une n'est pas indexable ; ne
+    // pas la bloquer dans robots.txt, sinon Google ne lirait pas ce « noindex ».
+    ...(locale === "en" ? { robots: { index: false, follow: true } } : {}),
+    alternates: { canonical },
+    openGraph: { url: canonical, title: t("metaTitle", args), description: t("metaDescription", args), images: [{ url: "/donnees/carte-kines-par-departement-2026.png", width: 2000, height: 1560 }] },
   };
 }
 

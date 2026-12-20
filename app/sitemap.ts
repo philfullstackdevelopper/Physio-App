@@ -36,8 +36,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...bilingual("/", seoPass, "monthly", 1),
     ...bilingual("/guides", seoPass, "weekly", 0.8),
     ...bilingual("/chiffres-kinesitherapeutes", new Date("2026-12-14"), "monthly", 0.8),
-    // Une page par département (2026-12-16).
-    ...DEPS.flatMap((d) => bilingual(`/chiffres-kinesitherapeutes/${depSlug(d)}`, new Date("2026-12-16"), "monthly", 0.6)),
+    // Une page par département (2026-12-16), en français seulement : la version
+    // anglaise est en « noindex » (2026-12-20).
+    ...DEPS.map((d) => ({
+      url: bilingualAlternates(`/chiffres-kinesitherapeutes/${depSlug(d)}`, "fr").canonical,
+      lastModified: new Date("2026-12-16"),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
     // Démo publique, sans compte : la page « essayer gratuitement » du site.
     { url: `${base}/demo`, lastModified: seoPass, changeFrequency: "monthly", priority: 0.7 },
     // Guides publics (lib/content/guides.ts) : date de leur dernière mise à jour.
