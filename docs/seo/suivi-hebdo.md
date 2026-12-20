@@ -104,3 +104,8 @@ Requêtes à suivre à partir du 10/01 : « cotation kiné » (64,2), « nomencl
 les liens des légendes ; il y a eu 8 vraies visites. Les comptes kiné créés étaient toujours affichés à 0 par canal (erreur de
 rattachement) : 2 sur 30 jours, dont 1 arrivé par Google (comptes de test non exclus). Sur 30 jours, sans les robots :
 recherche 61 visiteurs (6 démos), accès direct 149 (26 démos), IA 3, reels 8 (0 démo).
+
+**20/12, guide prix-seance-kine** (255 affichages, position 24,6 ; ancienne adresse tarif-seance-kine-2026 : 158, 36,9) :
+tableau des prix par motif en mots de patient (16 lignes, lib/content/patientPrices.ts), explication du vieux tarif de 16,13 €
+que des comparateurs affichent encore, réponses sur les suppléments à chaque séance (réponses certifiées ameli 2024 et 2026),
+prix de 10 séances. Requêtes à suivre à partir du 10/01 : « tarif séance kiné » (57,2), « kine prix » (66,7).

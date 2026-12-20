@@ -7,6 +7,7 @@ import Reveal from "@/components/Reveal";
 import GuideTool from "@/components/GuideTools";
 import EmbedCode from "@/components/EmbedCode";
 import CotationTable from "@/components/CotationTable";
+import PatientPriceTable from "@/components/PatientPriceTable";
 import JsonLd from "@/components/JsonLd";
 import { GUIDES, findGuide } from "@/lib/content/guides";
 import { guideText } from "@/lib/content/guideText";
@@ -131,6 +132,7 @@ export default async function GuidePage({ params }: Props) {
           {guide.tool && <GuideTool tool={guide.tool} />}
           {guide.tool && <EmbedCode tool={guide.tool} slug={guide.slug} title={text.title} />}
           {guide.tool === "cotation" && <CotationTable />}
+          {guide.slug === "prix-seance-kine" && <PatientPriceTable lang={locale === "en" ? "en" : "fr"} />}
 
           <div className="mt-10 border-t border-slate-200/70 pt-2">
             {text.sections.map((s) => (

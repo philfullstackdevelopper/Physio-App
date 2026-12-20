@@ -341,6 +341,15 @@
         "source": "Source: {source}",
         "ngap": "NGAP in force on 06/11/2026, ameli.fr (read 15/12/2026)"
       },
+      "patientPrices": {
+        "title": "Price of a physio session by reason",
+        "intro": "2026 rates in mainland France with a physio under the national agreement. With top-up insurance covering the ticket modérateur, you pay €1 in every case.",
+        "colReason": "Reason",
+        "colPrice": "Price",
+        "colPaid": "Health insurance",
+        "colLeft": "Left without top-up",
+        "note": "Prescribed sessions, reimbursed at 60% minus the €1 deductible. Cover can reach 100% for long-term conditions (ALD), maternity or work accidents. Your physio picks the code for your situation: the price may vary by a few cents. Source: NGAP in force on 6 November 2026, ameli.fr."
+      },
       "ngapTable": {
         "title": "Full table of French physio fee codes (NGAP) 2026",
         "intro": "All {count} codes in Title XIV of the NGAP in force on 6 November 2026, with the amount in mainland France (key letter at €2.21) and in the overseas départements (€2.43).",

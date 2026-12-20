@@ -337,6 +337,15 @@
         "source": "Source : {source}",
         "ngap": "NGAP en vigueur au 06/11/2026, ameli.fr (lue le 15/12/2026)"
       },
+      "patientPrices": {
+        "title": "Prix d'une séance de kiné selon le motif",
+        "intro": "Tarifs 2026 en métropole chez un kiné conventionné. Avec une mutuelle qui rembourse le ticket modérateur, il vous reste 1 € dans tous les cas.",
+        "colReason": "Motif",
+        "colPrice": "Prix",
+        "colPaid": "Assurance Maladie",
+        "colLeft": "Reste sans mutuelle",
+        "note": "Séances sur ordonnance, remboursées à 60 % moins 1 € de franchise. Prise en charge à 100 % possible en ALD, maternité ou accident du travail. Votre kiné choisit la cotation selon votre situation : le prix peut varier de quelques centimes. Source : NGAP en vigueur au 6 novembre 2026, ameli.fr."
+      },
       "ngapTable": {
         "title": "Tableau des cotations NGAP kiné 2026",
         "intro": "Les {count} cotations du Titre XIV de la NGAP en vigueur au 6 novembre 2026, avec le montant en métropole (lettre clé à 2,21 €) et dans les DOM (2,43 €).",
