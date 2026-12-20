@@ -16,6 +16,8 @@ export interface GuideSection {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  /** Tableau comparatif : 1re colonne = le critère. Liens « [texte](/adresse) » acceptés. */
+  table?: { columns: string[]; rows: string[][] };
 }
 
 export interface GuideText {
@@ -828,7 +830,7 @@ export const GUIDES: Guide[] = [
     slug: "alternative-physitrack",
     audience: "kine",
     published: "2026-12-09",
-    updated: "2026-12-15",
+    updated: "2026-12-20",
     text: {
       fr: {
         title: "Physitrack : prix 2026 et alternative gratuite pour les kinés",
@@ -852,15 +854,18 @@ export const GUIDES: Guide[] = [
             ],
           },
           {
-            heading: "EasyPhysio en bref",
-            paragraphs: ["Là où Physitrack facture chaque praticien tous les mois, EasyPhysio ne coûte rien au kiné. Ce qu'il propose :"],
-            bullets: [
-              "gratuit pour le kiné : sans abonnement, sans limite de patients ;",
-              "exercices filmés en vidéo, consignes en français (et en anglais), et vos propres exercices avec leur vidéo ;",
-              "séance guidée pas à pas sur le téléphone du patient, douleur notée à la fin ;",
-              "suivi de l'assiduité et de la douleur entre les séances, messagerie avec le patient ([savoir si votre patient fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices)) ;",
-              "données de santé hébergées en France chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds).",
-            ],
+            heading: "Physitrack et EasyPhysio, point par point",
+            paragraphs: ["Là où Physitrack facture chaque praticien tous les mois, EasyPhysio ne coûte rien au kiné. Vous y voyez aussi [si votre patient fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices)."],
+            table: {
+              columns: ["Critère", "Physitrack", "EasyPhysio"],
+              rows: [
+                ["Prix pour le kiné", "23,99 $ HT par praticien et par mois", "0 €"],
+                ["Ce que paie le patient", "Rien : l'application est gratuite", "L'accès à l'application et le programme de son kiné (détail plus bas)"],
+                ["Essayer", "2 semaines", "[Démo](/demo) sans inscription, puis compte gratuit sans limite de durée"],
+                ["Téléconsultation", "En option, 11,99 $ par praticien et par mois", "Non"],
+                ["Données des patients français", "Chez AWS à Francfort ; certification HDS non mentionnée", "En France, [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds)"],
+              ],
+            },
           },
           {
             heading: "Qui paie, avec chaque outil",
@@ -908,15 +913,18 @@ export const GUIDES: Guide[] = [
             ],
           },
           {
-            heading: "EasyPhysio in short",
-            paragraphs: ["Where Physitrack bills each practitioner every month, EasyPhysio costs the physio nothing. What it offers:"],
-            bullets: [
-              "free for the physio: no subscription, no patient limit;",
-              "filmed exercises with instructions in English and French, plus your own exercises with their video;",
-              "step-by-step guided sessions on the patient's phone, with pain rated at the end;",
-              "adherence and pain tracking between sessions, and messaging with the patient ([how to know if your patient does their exercises](/guides/savoir-si-patient-fait-ses-exercices));",
-              "health data hosted in France with a [certified health-data host (HDS)](/guides/appli-kine-hebergement-hds), in the EU under GDPR.",
-            ],
+            heading: "Physitrack and EasyPhysio, point by point",
+            paragraphs: ["Where Physitrack bills each practitioner every month, EasyPhysio costs the physio nothing. You also see [whether your patient does their exercises](/guides/savoir-si-patient-fait-ses-exercices)."],
+            table: {
+              columns: ["Criterion", "Physitrack", "EasyPhysio"],
+              rows: [
+                ["Price for the physio", "$23.99 per practitioner per month, excluding tax", "€0"],
+                ["What the patient pays", "Nothing: the app is free", "App access and their physio's programme (details below)"],
+                ["Trying it", "2 weeks", "[Demo](/demo) with no sign-up, then a free account with no time limit"],
+                ["Telehealth", "Add-on, $11.99 per practitioner per month", "No"],
+                ["French patients' data", "On AWS in Frankfurt; HDS certification not mentioned", "In France, [certified health-data host (HDS)](/guides/appli-kine-hebergement-hds)"],
+              ],
+            },
           },
           {
             heading: "Who pays, with each tool",
@@ -952,7 +960,7 @@ export const GUIDES: Guide[] = [
     slug: "alternative-medbridge",
     audience: "kine",
     published: "2026-12-09",
-    updated: "2026-12-09",
+    updated: "2026-12-20",
     text: {
       fr: {
         title: "Alternative gratuite à MedBridge pour les kinés",
@@ -973,15 +981,19 @@ export const GUIDES: Guide[] = [
             ],
           },
           {
-            heading: "EasyPhysio, en bref",
-            paragraphs: ["MedBridge vise d'abord les cabinets américains ; EasyPhysio est conçu en France, pour les kinés français :"],
-            bullets: [
-              "gratuit pour le kiné : sans abonnement, sans limite de patients ni de programmes ;",
-              "exercices filmés, consignes en français et en anglais, et vos propres exercices avec leur vidéo ;",
-              "séance guidée pas à pas sur le téléphone du patient, douleur notée à la fin ;",
-              "suivi de l'assiduité et de la douleur, messagerie avec le patient ;",
-              "données de santé hébergées en France chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds).",
-            ],
+            heading: "MedBridge et EasyPhysio, point par point",
+            paragraphs: ["MedBridge vise d'abord les cabinets américains ; EasyPhysio est conçu en France, pour les kinés français. Les données de santé d'EasyPhysio sont hébergées en France chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds)."],
+            table: {
+              columns: ["Critère", "MedBridge", "EasyPhysio"],
+              rows: [
+                ["Prix pour le kiné", "329 $ par praticien et par an", "0 €"],
+                ["Nombre de programmes", "100 par praticien et par an, puis 1,50 $ chacun (Care Essentials) ; illimités avec Care Elite", "Sans limite"],
+                ["Exercices", "Plus de 8 000 selon l'éditeur", "Exercices filmés, bibliothèque plus courte"],
+                ["Formation continue", "Oui", "Non"],
+                ["Suivi à distance facturable aux États-Unis (RTM)", "Oui", "Non"],
+                ["Pensé d'abord pour", "Les cabinets américains", "Les kinés en France"],
+              ],
+            },
           },
           {
             heading: "Qui paie, avec chaque outil",
@@ -1026,15 +1038,19 @@ export const GUIDES: Guide[] = [
             ],
           },
           {
-            heading: "EasyPhysio in short",
-            paragraphs: ["MedBridge is built first for US practices; EasyPhysio is built in France, for French physios:"],
-            bullets: [
-              "free for the physio: no subscription, no limit on patients or programs;",
-              "filmed exercises with instructions in English and French, plus your own exercises with their video;",
-              "step-by-step guided sessions on the patient's phone, with pain rated at the end;",
-              "adherence and pain tracking, and messaging with the patient;",
-              "health data hosted in France with a [certified health-data host (HDS)](/guides/appli-kine-hebergement-hds), in the EU under GDPR.",
-            ],
+            heading: "MedBridge and EasyPhysio, point by point",
+            paragraphs: ["MedBridge is built first for US practices; EasyPhysio is built in France, for French physios. EasyPhysio hosts health data in France with a [certified health-data host (HDS)](/guides/appli-kine-hebergement-hds)."],
+            table: {
+              columns: ["Criterion", "MedBridge", "EasyPhysio"],
+              rows: [
+                ["Price for the physio", "$329 per seat per year", "€0"],
+                ["Number of programs", "100 per seat per year, then $1.50 each (Care Essentials); unlimited with Care Elite", "No limit"],
+                ["Exercises", "8,000+ according to the vendor", "Filmed exercises, shorter library"],
+                ["Continuing education", "Yes", "No"],
+                ["Billable remote monitoring in the US (RTM)", "Yes", "No"],
+                ["Built first for", "US practices", "Physios in France"],
+              ],
+            },
           },
           {
             heading: "Who pays, with each tool",
@@ -1067,7 +1083,7 @@ export const GUIDES: Guide[] = [
     "slug": "alternative-rehab-my-patient",
     "audience": "kine",
     "published": "2026-12-09",
-    "updated": "2026-12-09",
+    "updated": "2026-12-20",
     "text": {
       "fr": {
         "title": "Alternative gratuite à Rehab My Patient pour les kinés",
@@ -1087,17 +1103,19 @@ export const GUIDES: Guide[] = [
             ]
           },
           {
-            "heading": "EasyPhysio, en bref",
-            "paragraphs": [
-              "Rehab My Patient héberge ses données à Londres ; EasyPhysio les garde en France, et ne coûte rien au kiné :"
-            ],
-            "bullets": [
-              "gratuit pour le kiné : sans abonnement, sans limite de patients ni de programmes ;",
-              "exercices filmés, consignes en français et en anglais, et vos propres exercices avec leur vidéo ;",
-              "séance guidée pas à pas sur le téléphone du patient, douleur notée à la fin ;",
-              "suivi de l'assiduité et de la douleur, messagerie avec le patient ;",
-              "données de santé hébergées en France chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds)."
-            ]
+            "heading": "Rehab My Patient et EasyPhysio, point par point",
+            "paragraphs": ["Rehab My Patient héberge ses données à Londres ; EasyPhysio les garde en France, et ne coûte rien au kiné."],
+            table: {
+              columns: ["Critère", "Rehab My Patient", "EasyPhysio"],
+              rows: [
+                ["Prix pour un praticien", "11,42 £ par mois ou 123,34 £ par an", "0 €"],
+                ["Prix pour un cabinet (2 praticiens ou plus)", "À partir de 14,42 £ par mois", "0 €"],
+                ["Essayer", "14 jours, sans carte", "[Démo](/demo) sans inscription, puis compte gratuit sans limite de durée"],
+                ["Exercices", "Plus de 5 500 exercices et fiches de conseils selon l'éditeur", "Exercices filmés, bibliothèque plus courte"],
+                ["Télé-rééducation", "Incluse", "Non"],
+                ["Données des patients", "À Londres", "En France, [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds)"],
+              ],
+            },
           },
           {
             "heading": "Qui paie, avec chaque outil",
@@ -1148,17 +1166,19 @@ export const GUIDES: Guide[] = [
             ]
           },
           {
-            "heading": "EasyPhysio in short",
-            "paragraphs": [
-              "Rehab My Patient keeps its data in London; EasyPhysio keeps it in France, and costs the physio nothing:"
-            ],
-            "bullets": [
-              "free for the physio: no subscription, no limit on patients or programs;",
-              "filmed exercises with instructions in English and French, plus your own exercises with their video;",
-              "step-by-step guided sessions on the patient's phone, with pain rated at the end;",
-              "adherence and pain tracking, and messaging with the patient;",
-              "health data hosted in France with a [certified health-data host (HDS)](/guides/appli-kine-hebergement-hds), in the EU under GDPR."
-            ]
+            "heading": "Rehab My Patient and EasyPhysio, point by point",
+            "paragraphs": ["Rehab My Patient keeps its data in London; EasyPhysio keeps it in France, and costs the physio nothing."],
+            table: {
+              columns: ["Criterion", "Rehab My Patient", "EasyPhysio"],
+              rows: [
+                ["Price for one practitioner", "£11.42 a month or £123.34 a year", "€0"],
+                ["Price for a clinic (2+ practitioners)", "From £14.42 a month", "€0"],
+                ["Trying it", "14 days, no card", "[Demo](/demo) with no sign-up, then a free account with no time limit"],
+                ["Exercises", "5,500+ exercises and advice sheets according to the vendor", "Filmed exercises, shorter library"],
+                ["Telehealth", "Included", "No"],
+                ["Patient data", "In London", "In France, [certified health-data host (HDS)](/guides/appli-kine-hebergement-hds)"],
+              ],
+            },
           },
           {
             "heading": "Who pays, with each tool",
@@ -1198,7 +1218,7 @@ export const GUIDES: Guide[] = [
     "slug": "alternative-simpleset",
     "audience": "kine",
     "published": "2026-12-09",
-    "updated": "2026-12-09",
+    "updated": "2026-12-20",
     "text": {
       "fr": {
         "title": "Alternative gratuite à SimpleSet pour les kinés",
@@ -1218,17 +1238,19 @@ export const GUIDES: Guide[] = [
             ]
           },
           {
-            "heading": "EasyPhysio, en bref",
-            "paragraphs": [
-              "SimpleSet se paie par praticien ; avec EasyPhysio, le kiné ne paie rien. Ce qu'il propose :"
-            ],
-            "bullets": [
-              "gratuit pour le kiné : sans abonnement, sans limite de patients ni de programmes ;",
-              "exercices filmés, consignes en français et en anglais, et vos propres exercices avec leur vidéo ;",
-              "séance guidée pas à pas sur le téléphone du patient, douleur notée à la fin ;",
-              "suivi de l'assiduité et de la douleur, messagerie avec le patient ;",
-              "données de santé hébergées en France chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds)."
-            ]
+            "heading": "SimpleSet et EasyPhysio, point par point",
+            "paragraphs": ["SimpleSet se paie par praticien ; avec EasyPhysio, le kiné ne paie rien. Les données de santé d'EasyPhysio sont hébergées en France chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds)."],
+            table: {
+              columns: ["Critère", "SimpleSet", "EasyPhysio"],
+              rows: [
+                ["Prix pour le kiné", "14,24 $ US par praticien et par mois (1 à 15 praticiens)", "0 €"],
+                ["Au-delà de 15 praticiens", "Sur devis", "0 €"],
+                ["Essayer", "14 jours, avec carte bancaire", "[Démo](/demo) sans inscription, puis compte gratuit sans limite de durée"],
+                ["Langues", "12, dont le français", "Français et anglais"],
+                ["Bibliothèques spécialisées", "Pédiatrie, périnatalité, amputés, yoga…", "Non"],
+                ["Connexion à un logiciel de cabinet", "Jane", "Non"],
+              ],
+            },
           },
           {
             "heading": "Qui paie, avec chaque outil",
@@ -1275,17 +1297,19 @@ export const GUIDES: Guide[] = [
             ]
           },
           {
-            "heading": "EasyPhysio in short",
-            "paragraphs": [
-              "SimpleSet is paid per practitioner; with EasyPhysio, the physio pays nothing. What it offers:"
-            ],
-            "bullets": [
-              "free for the physio: no subscription, no limit on patients or programs;",
-              "filmed exercises with instructions in English and French, plus your own exercises with their video;",
-              "step-by-step guided sessions on the patient's phone, with pain rated at the end;",
-              "adherence and pain tracking, and messaging with the patient;",
-              "health data hosted in France with a [certified health-data host (HDS)](/guides/appli-kine-hebergement-hds), in the EU under GDPR."
-            ]
+            "heading": "SimpleSet and EasyPhysio, point by point",
+            "paragraphs": ["SimpleSet is paid per practitioner; with EasyPhysio, the physio pays nothing. EasyPhysio hosts health data in France with a [certified health-data host (HDS)](/guides/appli-kine-hebergement-hds)."],
+            table: {
+              columns: ["Criterion", "SimpleSet", "EasyPhysio"],
+              rows: [
+                ["Price for the physio", "US$14.24 per practitioner per month (1 to 15 practitioners)", "€0"],
+                ["Above 15 practitioners", "On quote", "€0"],
+                ["Trying it", "14 days, bank card required", "[Demo](/demo) with no sign-up, then a free account with no time limit"],
+                ["Languages", "12, including French", "French and English"],
+                ["Specialist libraries", "Paediatrics, perinatal, amputees, yoga…", "No"],
+                ["Practice software link", "Jane", "No"],
+              ],
+            },
           },
           {
             "heading": "Who pays, with each tool",
@@ -2397,7 +2421,7 @@ export const GUIDES: Guide[] = [
     slug: "alternative-wibbi-physiotec",
     audience: "kine",
     published: "2026-12-09",
-    updated: "2026-12-15",
+    updated: "2026-12-20",
     text: {
       fr: {
         title: "Wibbi (ex-Physiotec) : prix 2026, avis et alternative gratuite pour kinés",
@@ -2443,15 +2467,19 @@ export const GUIDES: Guide[] = [
             ],
           },
           {
-            heading: "EasyPhysio, l'alternative gratuite",
-            paragraphs: ["Wibbi donne son prix sur devis ; celui d'EasyPhysio est affiché, et il est nul pour le kiné :"],
-            bullets: [
-              "gratuit pour le kiné : sans abonnement, sans limite de patients ;",
-              "exercices filmés en vidéo, consignes en français (et en anglais), et vos propres exercices avec leur vidéo ;",
-              "séance guidée pas à pas sur le téléphone du patient, douleur notée à la fin ;",
-              "suivi de l'assiduité et de la douleur entre les séances, messagerie avec le patient ;",
-              "données de santé hébergées en France chez un hébergeur certifié HDS.",
-            ],
+            heading: "Wibbi et EasyPhysio, point par point",
+            paragraphs: ["Wibbi donne son prix sur devis ; celui d'EasyPhysio est affiché, et il est nul pour le kiné."],
+            table: {
+              columns: ["Critère", "Wibbi", "EasyPhysio"],
+              rows: [
+                ["Prix pour le kiné", "Sur devis, non publié", "0 €, affiché"],
+                ["Essayer", "30 jours", "[Démo](/demo) sans inscription, puis compte gratuit sans limite de durée"],
+                ["Vidéos d'exercices", "Plus de 20 000 selon l'éditeur", "Exercices filmés, bibliothèque plus courte"],
+                ["Métiers couverts", "Rééducation, orthophonie, vétérinaire", "Kinésithérapie"],
+                ["Application à vos couleurs", "En option", "Non"],
+                ["Données des patients européens", "Chez AWS en Allemagne, accès possible depuis le Canada ; certification HDS non mentionnée", "En France, hébergeur certifié HDS"],
+              ],
+            },
           },
           {
             heading: "Qui paie, avec chaque outil",
@@ -2523,15 +2551,19 @@ export const GUIDES: Guide[] = [
             ],
           },
           {
-            heading: "EasyPhysio, the free alternative",
-            paragraphs: ["Wibbi prices on request; EasyPhysio's price is public, and it is zero for the physio:"],
-            bullets: [
-              "free for the physio: no subscription, no patient limit;",
-              "filmed exercises with instructions in English and French, plus your own exercises with their video;",
-              "step-by-step guided sessions on the patient's phone, with pain rated at the end;",
-              "adherence and pain tracking between sessions, and messaging with the patient;",
-              "health data hosted in France with a certified health-data host (HDS).",
-            ],
+            heading: "Wibbi and EasyPhysio, point by point",
+            paragraphs: ["Wibbi prices on request; EasyPhysio's price is public, and it is zero for the physio."],
+            table: {
+              columns: ["Criterion", "Wibbi", "EasyPhysio"],
+              rows: [
+                ["Price for the physio", "On quote, not published", "€0, published"],
+                ["Trying it", "30 days", "[Demo](/demo) with no sign-up, then a free account with no time limit"],
+                ["Exercise videos", "20,000+ according to the vendor", "Filmed exercises, shorter library"],
+                ["Professions covered", "Rehabilitation, speech therapy, veterinary", "Physiotherapy"],
+                ["App in your own colours", "Optional", "No"],
+                ["European patients' data", "On AWS in Germany, possible access from Canada; HDS certification not mentioned", "In France, certified health-data host (HDS)"],
+              ],
+            },
           },
           {
             heading: "Who pays, with each tool",

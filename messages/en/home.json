@@ -238,6 +238,7 @@
     "inlinePatientBody": "Exercises to do between sessions? With EasyPhysio, your physio prepares a guided programme on your phone. They have to invite you: a message is already written for you to send them.",
     "inlinePatientButton": "See the message for my physio",
     "patientCtaNotInvited": "Not invited yet? See the message for my physio",
+    "onThisPage": "On this page ({count} sections)",
     "patientCtaTitle": "Has your physio invited you?",
     "patientCtaBody": "Sign in to find your programme and do today's session.",
     "tools": {

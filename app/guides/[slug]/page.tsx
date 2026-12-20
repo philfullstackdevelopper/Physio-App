@@ -10,7 +10,7 @@ import EmbedCode from "@/components/EmbedCode";
 import CotationTable from "@/components/CotationTable";
 import PatientPriceTable from "@/components/PatientPriceTable";
 import JsonLd from "@/components/JsonLd";
-import { GUIDES, findGuide } from "@/lib/content/guides";
+import { GUIDES, findGuide, type GuideSection } from "@/lib/content/guides";
 import { guideText } from "@/lib/content/guideText";
 import { articleLd, breadcrumbLd, calculatorLd, faqLd, graph } from "@/lib/seo/structuredData";
 import { siteConfig } from "@/lib/site";
@@ -45,6 +45,43 @@ function RichText({ text, locale }: { text: string; locale: Locale }) {
         );
       })}
     </>
+  );
+}
+
+/** Ancre d'un intertitre : « Qui paie ? » → « qui-paie » (menu « Sur cette page »). */
+const anchor = (heading: string) =>
+  heading
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+/** Tableau comparatif d'un guide ; sur téléphone, le critère passe au-dessus des deux colonnes. */
+function CompareTable({ table, locale }: { table: NonNullable<GuideSection["table"]>; locale: Locale }) {
+  return (
+    <table className="mt-6 w-full border-collapse text-left text-[0.95rem] leading-snug text-slate-700 max-sm:block">
+      <thead className="max-sm:block">
+        <tr className="border-b border-slate-300 align-bottom text-slate-900 max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-4">
+          {table.columns.map((c, i) => (
+            <th key={c} scope="col" className={`py-2.5 pr-4 font-semibold max-sm:pr-0 ${i === 0 ? "w-[28%] max-sm:sr-only" : ""}`}>{c}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody className="max-sm:block">
+        {table.rows.map((r) => (
+          <tr key={r[0]} className="border-b border-slate-200 align-top max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-4 max-sm:py-3">
+            {r.map((cell, i) =>
+              i === 0 ? (
+                <th key={i} scope="row" className="py-3 pr-4 font-medium text-slate-900 max-sm:col-span-2 max-sm:pb-1.5 max-sm:pr-0 max-sm:pt-0 max-sm:text-sm max-sm:text-slate-500">{cell}</th>
+              ) : (
+                <td key={i} className="py-3 pr-4 max-sm:p-0"><RichText text={cell} locale={locale} /></td>
+              ),
+            )}
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }
 
@@ -90,6 +127,13 @@ export default async function GuidePage({ params }: Props) {
     .slice(0, 3)
     .map((g) => ({ slug: g.slug, ...guideText(g, locale) }));
 
+  const toc = [
+    ...(guide.tool === "cotation" ? [{ id: "tableau", label: (await getTranslations("home.guides.tools.ngapTable"))("title") }] : []),
+    ...(guide.slug === "prix-seance-kine" ? [{ id: "prix-par-motif", label: (await getTranslations("home.guides.tools.patientPrices"))("title") }] : []),
+    ...text.sections.map((s) => ({ id: anchor(s.heading), label: s.heading })),
+    ...(text.faq?.length ? [{ id: "faq", label: t("faq") }] : []),
+  ];
+
   return (
     <GuidesShell>
       <JsonLd
@@ -130,6 +174,25 @@ export default async function GuidePage({ params }: Props) {
             </div>
           )}
 
+          {/* Menu repliable : va droit à la bonne partie (audit du 2026-12-20). */}
+          {toc.length >= 4 && (
+            <details className="group mt-6">
+              <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 py-1 text-sm font-medium text-blue-600 [&::-webkit-details-marker]:hidden">
+                <ChevronRight className="h-4 w-4 transition group-open:rotate-90" strokeWidth={2} />
+                {t("onThisPage", { count: toc.length })}
+              </summary>
+              <nav aria-label={t("onThisPage", { count: toc.length })}>
+                <ol className="mt-2 space-y-1 border-l border-slate-200 pl-4">
+                  {toc.map((x) => (
+                    <li key={x.id}>
+                      <a href={`#${x.id}`} className="block py-1 text-[0.95rem] leading-snug text-slate-700 hover:text-blue-600">{x.label}</a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            </details>
+          )}
+
           {guide.tool && <GuideTool tool={guide.tool} />}
           {guide.tool && <GuideInlineCta audience={guide.audience} />}
           {guide.tool && <EmbedCode tool={guide.tool} slug={guide.slug} title={text.title} />}
@@ -139,7 +202,7 @@ export default async function GuidePage({ params }: Props) {
           <div className="mt-10 border-t border-slate-200/70 pt-2">
             {text.sections.map((s, i) => (
               <Fragment key={s.heading}>
-              <section className="mt-10">
+              <section id={anchor(s.heading)} className="mt-10 scroll-mt-28">
                 <h2 className="font-display text-xl font-semibold leading-snug text-slate-900 sm:text-2xl">{s.heading}</h2>
                 {s.paragraphs.map((p) => (
                   <p key={p} className="mt-4 text-[1.0625rem] leading-relaxed text-slate-700"><RichText text={p} locale={locale} /></p>
@@ -154,13 +217,14 @@ export default async function GuidePage({ params }: Props) {
                     ))}
                   </ul>
                 )}
+                {s.table && <CompareTable table={s.table} locale={locale} />}
               </section>
               {/* Guide sans calculateur : rappel après la première partie. */}
               {i === 0 && !guide.tool && <GuideInlineCta audience={guide.audience} />}
               </Fragment>
             ))}
             {text.faq && text.faq.length > 0 && (
-              <section className="mt-10">
+              <section id="faq" className="mt-10 scroll-mt-28">
                 <h2 className="font-display text-xl font-semibold leading-snug text-slate-900 sm:text-2xl">{t("faq")}</h2>
                 {text.faq.map((f) => (
                   <div key={f.q} className="mt-5">

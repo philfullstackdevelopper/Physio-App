@@ -128,3 +128,10 @@ des pages d'inscription et de connexion ; avis cookies réduit sur téléphone ;
 de la page au lieu de 84 %) ; guides patients reliés à `/signup/patient` ; aperçu téléphone de l'accueil exclu de PostHog.
 À comparer à partir du 10/01 : visites de `/signup/kine`, `/signup/patient` et `/demo` venues des guides. Les ouvertures de
 démo vont baisser d'un coup : c'est la correction du comptage, pas une perte.
+
+### 20/12/2026 : ce qu'on reprend de Road to Offer (site étudié à la demande de Philippe)
+
+- Ce qui explique sans doute sa réussite : 627 articles qui se ressemblent très peu (6 % de phrases communes en médiane, 12 % au maximum, sur 20 articles), une page par recherche précise, la réponse et l'outil dès le haut, des tableaux, des prix datés. Trafic : estimation d'un tiers, pas une mesure.
+- Fait : menu « Sur cette page » sur les guides d'au moins 4 parties ; tableau comparatif propre à chaque logiciel sur les 5 guides « alternative », à la place de la liste répétée.
+- À ne pas copier : ses chiffres publics se contredisent (nombre de guides, nombre de séances).
+- Ensuite : page « comment nous vérifions nos chiffres », page auteur, dates de l'année pour les kinés, modèles à télécharger, remboursement à différencier de prix.

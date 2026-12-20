@@ -41,6 +41,7 @@ export function guideText(guide: Guide, locale: string): GuideText {
       heading: fill(s.heading),
       paragraphs: [...(pilotNote && showsPatientPrice(s) ? [pilotNote] : []), ...s.paragraphs.map(fill)],
       bullets: s.bullets?.map(fill),
+      table: s.table && { columns: s.table.columns.map(fill), rows: s.table.rows.map((r) => r.map(fill)) },
     })),
     sources: src.sources,
     summary: src.summary ? fill(src.summary) : undefined,
