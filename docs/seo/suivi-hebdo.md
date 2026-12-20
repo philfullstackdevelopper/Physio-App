@@ -135,3 +135,10 @@ démo vont baisser d'un coup : c'est la correction du comptage, pas une perte.
 - Fait : menu « Sur cette page » sur les guides d'au moins 4 parties ; tableau comparatif propre à chaque logiciel sur les 5 guides « alternative », à la place de la liste répétée.
 - À ne pas copier : ses chiffres publics se contredisent (nombre de guides, nombre de séances).
 - Ensuite : page « comment nous vérifions nos chiffres », page auteur, dates de l'année pour les kinés, modèles à télécharger, remboursement à différencier de prix.
+
+**20/12, guides réécrits (accord de Philippe pour modifier tous les articles)** : les 8 guides les plus minces (300 à 380 mots,
+sans source, surtout sur EasyPhysio) et remboursement ont été refaits autour de faits sourcés : études sur l'observance
+(résumés lus), CNIL, Mon espace santé, HDS 2.0, taux 60/80/100 %. Un tableau par guide, FR et EN.
+Acte hors nomenclature : modèle d'information à recopier. Liens ajoutés vers lexique et ordonnance, qui n'en recevaient aucun.
+Non touchés, car modifiés le 20/12 et en cours de mesure : cotation, ordonnance, prix. À mesurer à partir du 10/01.
+À relire par le kiné partenaire : programme, savoir-si, kiné du sport, exercices à la maison (études citées, aucun protocole).
