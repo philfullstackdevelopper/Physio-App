@@ -336,6 +336,21 @@
         "how": "Détail du calcul",
         "source": "Source : {source}",
         "ngap": "NGAP en vigueur au 06/11/2026, ameli.fr (lue le 15/12/2026)"
+      },
+      "ngapTable": {
+        "title": "Tableau des cotations NGAP kiné 2026",
+        "intro": "Les {count} cotations du Titre XIV de la NGAP en vigueur au 6 novembre 2026, avec le montant en métropole (lettre clé à 2,21 €) et dans les DOM (2,43 €).",
+        "search": "Chercher : épaule, RAM, LCA…",
+        "colAct": "Acte",
+        "colCode": "Cotation",
+        "colMetro": "Métropole",
+        "colDom": "DOM",
+        "colDap": "Accord préalable",
+        "dapFrom": "dès la {n}e séance",
+        "dapBefore": "avant de commencer",
+        "none": "—",
+        "noResult": "Aucune cotation ne correspond.",
+        "note": "Libellés abrégés. En cas de doute, le texte de la NGAP sur ameli.fr fait foi. L'accord préalable est indiqué pour les situations soumises à référentiel. Pour la lombalgie et la cervicalgie, il est demandé dès la 16e séance, ou dès la 31e si 30 séances ont déjà été prises en charge dans les 12 mois précédents."
       }
     },
     "summary": "En bref",

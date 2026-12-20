@@ -2572,13 +2572,13 @@ export const GUIDES: Guide[] = [
     slug: "cotation-kine-ngap-2026",
     audience: "kine",
     published: "2026-12-15",
-    updated: "2026-12-15",
+    updated: "2026-12-20",
     tool: "cotation",
     text: {
       fr: {
-        title: "Cotation kiné 2026 : calculateur NGAP, coefficients et tarifs",
-        seoTitle: "Cotation kiné 2026 : calculateur NGAP et tarifs",
-        summary: "En 2026, la lettre clé des kinés vaut 2,21 € en métropole et 2,43 € dans les DOM, et une séance vaut coefficient × lettre clé : une lombalgie (RAM 8,09) est à 17,88 €, une rééducation après ligamentoplastie du LCA (RIC 8,08) à 17,86 €. Le calculateur ajoute déplacements, majorations et remboursement.",
+        title: "Cotation kiné 2026 : tableau NGAP complet et calculateur",
+        seoTitle: "Cotation kiné 2026 : tableau NGAP et calculateur",
+        summary: "En 2026, la lettre clé des kinés vaut 2,21 € en métropole et 2,43 € dans les DOM, et une séance vaut coefficient × lettre clé : une lombalgie (RAM 8,09) est à 17,88 €, une rééducation après ligamentoplastie du LCA (RIC 8,08) à 17,86 €. Le [tableau complet](#tableau) donne les 95 cotations ; le calculateur ajoute déplacements, majorations et remboursement.",
         faq: [
           { q: "Combien vaut l'AMK en 2026 ?", a: "2,21 € en métropole et 2,43 € dans les DOM, comme toutes les lettres clés des kinés (RAM, RIC, NMI, ARL…), une valeur inchangée depuis le 22 février 2024. Les revalorisations passent depuis par les coefficients." },
           { q: "Quelle est la cotation d'une lombalgie chez le kiné ?", a: "RAM 8,09 pour une lombalgie commune prise en charge selon le référentiel, soit 17,88 € en métropole (NGAP en vigueur au 06/11/2026). L'accord préalable est demandé à partir de la 16e séance." },
@@ -2586,7 +2586,7 @@ export const GUIDES: Guide[] = [
           { q: "Quand aura lieu la prochaine revalorisation des kinés ?", a: "L'avenant 7 prévoit +0,3 point sur les actes ex-AMS 7,5 au 1er juillet 2027, sous réserve d'un nouveau report par le comité d'alerte de l'Assurance Maladie." },
         ],
         description:
-          "Cotations kiné 2026 : valeur de l'AMK, coefficients NGAP (RAM, RIC, NMI, ARL, TER…), déplacements et majorations, avec un calculateur gratuit. Sources ameli.fr.",
+          "Les 95 cotations kiné de la NGAP 2026 en un tableau : code, coefficient, tarif métropole et DOM, accord préalable. Avec calculateur gratuit. Source ameli.fr.",
         sections: [
           {
             heading: "Comment se calcule une séance de kiné",
@@ -2654,9 +2654,9 @@ export const GUIDES: Guide[] = [
         ],
       },
       en: {
-        title: "Physio billing codes in France 2026: NGAP calculator, coefficients and rates",
-        seoTitle: "Physio billing codes France 2026: NGAP calculator",
-        summary: "In 2026 the key letter for French physiotherapists is worth €2.21 in mainland France and €2.43 in the overseas departments, and a session is worth coefficient × key letter: low back pain (RAM 8.09) is €17.88, rehabilitation after ACL reconstruction (RIC 8.08) €17.86. The calculator adds travel, surcharges and reimbursement.",
+        title: "Physio billing codes in France 2026: full NGAP table and calculator",
+        seoTitle: "Physio billing codes France 2026: full NGAP table",
+        summary: "In 2026 the key letter for French physiotherapists is worth €2.21 in mainland France and €2.43 in the overseas departments, and a session is worth coefficient × key letter: low back pain (RAM 8.09) is €17.88, rehabilitation after ACL reconstruction (RIC 8.08) €17.86. The [full table](#tableau) lists all 95 codes; the calculator adds travel, surcharges and reimbursement.",
         faq: [
           { q: "What is the AMK worth in 2026?", a: "€2.21 in mainland France and €2.43 in the overseas departments, like every physio key letter (RAM, RIC, NMI, ARL…), unchanged since 22 February 2024. Increases now go through the coefficients." },
           { q: "What is the billing code for low back pain?", a: "RAM 8.09 for common low back pain treated under the official protocol, i.e. €17.88 in mainland France (NGAP in force on 06/11/2026). Prior approval is required from the 16th session." },
@@ -2664,7 +2664,7 @@ export const GUIDES: Guide[] = [
           { q: "When is the next increase for physios?", a: "Amendment 7 plans +0.3 point on the former AMS 7.5 acts on 1 July 2027, unless the health-insurance alert committee postpones it again." },
         ],
         description:
-          "French physio billing codes in 2026: AMK value, NGAP coefficients (RAM, RIC, NMI, ARL, TER…), travel and surcharges, with a free calculator. Sources: ameli.fr.",
+          "All 95 French physio billing codes (NGAP 2026) in one table: code, coefficient, mainland and overseas rates, prior approval. With a free calculator.",
         sections: [
           {
             heading: "How a physio session is priced",

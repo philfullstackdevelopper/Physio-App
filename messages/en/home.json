@@ -340,6 +340,21 @@
         "how": "How it is calculated",
         "source": "Source: {source}",
         "ngap": "NGAP in force on 06/11/2026, ameli.fr (read 15/12/2026)"
+      },
+      "ngapTable": {
+        "title": "Full table of French physio fee codes (NGAP) 2026",
+        "intro": "All {count} codes in Title XIV of the NGAP in force on 6 November 2026, with the amount in mainland France (key letter at €2.21) and in the overseas départements (€2.43).",
+        "search": "Search: shoulder, RAM, ACL…",
+        "colAct": "Act",
+        "colCode": "Code",
+        "colMetro": "Mainland",
+        "colDom": "Overseas",
+        "colDap": "Prior approval",
+        "dapFrom": "from session {n}",
+        "dapBefore": "before starting",
+        "none": "—",
+        "noResult": "No code matches.",
+        "note": "Shortened descriptions. If in doubt, the NGAP text on ameli.fr prevails. Prior approval is shown for situations covered by a protocol. For low back pain and neck pain, it is required from the 16th session, or from the 31st if 30 sessions were already covered in the previous 12 months."
       }
     },
     "summary": "In short",
