@@ -95,3 +95,7 @@ réponse certifiée ameli du 11/04/2022) ; titre principal (h1) ajouté sur /dem
 indexation demandée : guide ordonnance, départements 59, 33 et 31.
 
 **À revoir** : guide ordonnance à partir du 10/01 ; départements 06 et 44 à demander.
+
+**20/12, suite** : guide cotation-kine-ngap-2026 (position 10,3 sur 28 jours), ajout du tableau complet des 95 cotations
+de la NGAP en vigueur au 06/11/2026 (lib/content/ngapTable.ts), avec recherche, tarifs métropole et DOM, accord préalable.
+Requêtes à suivre à partir du 10/01 : « cotation kiné » (64,2), « nomenclature kiné » (82,5), « ngap kine » (92,7).
