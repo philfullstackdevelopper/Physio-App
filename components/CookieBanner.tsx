@@ -11,7 +11,9 @@ import { useTranslations } from "next-intl";
 // PostHog (2026-11-04) is set up WITHOUT cookies or any storage on the
 // device (persistence « memory », instrumentation-client.ts), so this notice
 // stays accurate. Switching PostHog to cookies would require real consent.
-const STORAGE_KEY = "physio-app-cookie-notice-dismissed";
+export const COOKIE_NOTICE_KEY = "physio-app-cookie-notice-dismissed";
+/** Envoyé quand l'avis est fermé : la barre « appli bientôt » attend ce signal. */
+export const COOKIE_NOTICE_CLOSED = "easyphysio:cookie-notice-closed";
 
 export default function CookieBanner() {
   const t = useTranslations("home.cookies");
@@ -22,7 +24,7 @@ export default function CookieBanner() {
     // la page qui l'entoure affiche déjà le bandeau — pas de deuxième bandeau
     // qui couvrirait l'écran du téléphone (2026-10-28).
     if (window.self !== window.top) return;
-    if (localStorage.getItem(STORAGE_KEY)) return;
+    if (localStorage.getItem(COOKIE_NOTICE_KEY)) return;
     const id = requestAnimationFrame(() => setVisible(true));
     return () => cancelAnimationFrame(id);
   }, []);
@@ -30,8 +32,8 @@ export default function CookieBanner() {
   if (!visible) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white/95 p-4 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] backdrop-blur">
-      <div className="mx-auto flex max-w-3xl flex-col items-center gap-3 text-sm text-slate-600 sm:flex-row sm:justify-between">
+    <div className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white/95 p-4 max-sm:p-3 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] backdrop-blur">
+      <div className="mx-auto flex max-w-3xl flex-col items-center gap-3 text-sm text-slate-600 max-sm:flex-row max-sm:text-xs max-sm:leading-snug sm:flex-row sm:justify-between">
         <p>
           {t.rich("text", {
             link: (c) => (
@@ -43,10 +45,11 @@ export default function CookieBanner() {
         </p>
         <button
           onClick={() => {
-            localStorage.setItem(STORAGE_KEY, "1");
+            localStorage.setItem(COOKIE_NOTICE_KEY, "1");
             setVisible(false);
+            window.dispatchEvent(new Event(COOKIE_NOTICE_CLOSED));
           }}
-          className="shrink-0 rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+          className="shrink-0 rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 max-sm:px-3"
         >
           {t("gotIt")}
         </button>

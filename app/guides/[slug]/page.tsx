@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { Fragment } from "react";
 import { notFound } from "next/navigation";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
-import GuidesShell, { GuideCta } from "@/components/GuidesShell";
+import GuidesShell, { GuideCta, GuideInlineCta } from "@/components/GuidesShell";
 import Reveal from "@/components/Reveal";
 import GuideTool from "@/components/GuideTools";
 import EmbedCode from "@/components/EmbedCode";
@@ -130,13 +131,15 @@ export default async function GuidePage({ params }: Props) {
           )}
 
           {guide.tool && <GuideTool tool={guide.tool} />}
+          {guide.tool && <GuideInlineCta audience={guide.audience} />}
           {guide.tool && <EmbedCode tool={guide.tool} slug={guide.slug} title={text.title} />}
           {guide.tool === "cotation" && <CotationTable />}
           {guide.slug === "prix-seance-kine" && <PatientPriceTable lang={locale === "en" ? "en" : "fr"} />}
 
           <div className="mt-10 border-t border-slate-200/70 pt-2">
-            {text.sections.map((s) => (
-              <section key={s.heading} className="mt-10">
+            {text.sections.map((s, i) => (
+              <Fragment key={s.heading}>
+              <section className="mt-10">
                 <h2 className="font-display text-xl font-semibold leading-snug text-slate-900 sm:text-2xl">{s.heading}</h2>
                 {s.paragraphs.map((p) => (
                   <p key={p} className="mt-4 text-[1.0625rem] leading-relaxed text-slate-700"><RichText text={p} locale={locale} /></p>
@@ -152,6 +155,9 @@ export default async function GuidePage({ params }: Props) {
                   </ul>
                 )}
               </section>
+              {/* Guide sans calculateur : rappel après la première partie. */}
+              {i === 0 && !guide.tool && <GuideInlineCta audience={guide.audience} />}
+              </Fragment>
             ))}
             {text.faq && text.faq.length > 0 && (
               <section className="mt-10">

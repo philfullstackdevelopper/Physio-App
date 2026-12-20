@@ -54,6 +54,11 @@ export async function GuideCta({ audience }: { audience: "kine" | "patient" }) {
             {patient ? t("signIn") : t("createKineAccount")}
             <ArrowRight className="h-4 w-4" strokeWidth={2} />
           </Link>
+          {patient && (
+            <Link href="/signup/patient" className="px-3 py-2 text-sm font-medium text-white underline underline-offset-4">
+              {tg("patientCtaNotInvited")}
+            </Link>
+          )}
         </div>
       ) : (
         <div className="mx-auto mt-8 max-w-md">
@@ -67,5 +72,35 @@ export async function GuideCta({ audience }: { audience: "kine" | "patient" }) {
         </div>
       )}
     </div>
+  );
+}
+
+/**
+ * Rappel court placé tôt dans un guide (audit du 2026-12-20 : sur téléphone, le
+ * premier bouton arrivait à 84 % de la page). Kiné : compte ou démo ; patient :
+ * il ne peut pas s'inscrire seul, donc le message prêt à envoyer à son kiné.
+ */
+export async function GuideInlineCta({ audience }: { audience: "kine" | "patient" }) {
+  const t = await getTranslations("home.guides");
+  const patient = audience === "patient";
+  if (!SIGNUPS_OPEN) return null;
+  return (
+    <aside className="mt-8 rounded-2xl border border-slate-200/70 bg-white p-5">
+      <p className="leading-relaxed text-slate-700">{patient ? t("inlinePatientBody") : t("inlineKineBody")}</p>
+      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-medium">
+        <Link
+          href={patient ? "/signup/patient" : "/signup/kine"}
+          className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-5 py-2.5 text-white transition hover:bg-blue-700"
+        >
+          {patient ? t("inlinePatientButton") : t("inlineKineButton")}
+          <ArrowRight className="h-4 w-4" strokeWidth={2} />
+        </Link>
+        {!patient && (
+          <Link href="/demo" className="py-2 text-blue-600 underline-offset-4 hover:underline">
+            {t("inlineKineDemo")}
+          </Link>
+        )}
+      </div>
+    </aside>
   );
 }

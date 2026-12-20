@@ -122,3 +122,9 @@ prix de 10 séances. Requêtes à suivre à partir du 10/01 : « tarif séance k
 - Guides patients (prix, ordonnance, remboursement) : aucun lien vers le message prêt à envoyer à son kiné (`/signup/patient`).
 - Google : plus d'affichage enrichi des FAQ depuis le 07/05/2026 ; étoiles de logiciel impossibles sans vrais avis.
 - À corriger ensuite : guides remboursement (53 % commun avec prix) et « alternative » (environ un tiers).
+
+**20/12, corrections de conversion** : barre « appli bientôt » en bas sur les pages publiques, après l'avis cookies, et absente
+des pages d'inscription et de connexion ; avis cookies réduit sur téléphone ; bouton placé tôt dans chaque guide (cotation : 21 %
+de la page au lieu de 84 %) ; guides patients reliés à `/signup/patient` ; aperçu téléphone de l'accueil exclu de PostHog.
+À comparer à partir du 10/01 : visites de `/signup/kine`, `/signup/patient` et `/demo` venues des guides. Les ouvertures de
+démo vont baisser d'un coup : c'est la correction du comptage, pas une perte.

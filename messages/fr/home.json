@@ -228,6 +228,12 @@
     "more": "À lire aussi",
     "heading": "Le suivi des exercices entre deux séances, expliqué simplement",
     "breadcrumb": "Fil d'Ariane",
+    "inlineKineBody": "Avec EasyPhysio, vos patients font leurs exercices guidés chez eux, et vous voyez qui les a faits. C'est gratuit pour le kiné.",
+    "inlineKineButton": "Créer un compte gratuit",
+    "inlineKineDemo": "Voir la démo sans inscription",
+    "inlinePatientBody": "Des exercices à faire entre deux séances ? Avec EasyPhysio, votre kiné vous prépare un programme guidé sur votre téléphone. C'est lui qui vous invite : un message est déjà rédigé pour lui en parler.",
+    "inlinePatientButton": "Voir le message pour mon kiné",
+    "patientCtaNotInvited": "Pas encore invité ? Voir le message pour mon kiné",
     "patientCtaTitle": "Votre kiné vous a invité ?",
     "patientCtaBody": "Connectez-vous pour retrouver votre programme et faire votre séance du jour.",
     "tools": {

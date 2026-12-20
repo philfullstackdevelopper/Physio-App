@@ -232,6 +232,12 @@
     "more": "Also worth reading",
     "heading": "Following exercises between physio sessions, explained simply",
     "breadcrumb": "Breadcrumb",
+    "inlineKineBody": "With EasyPhysio, your patients do guided exercises at home and you see who has done them. It is free for the physio.",
+    "inlineKineButton": "Create a free account",
+    "inlineKineDemo": "See the demo, no sign-up",
+    "inlinePatientBody": "Exercises to do between sessions? With EasyPhysio, your physio prepares a guided programme on your phone. They have to invite you: a message is already written for you to send them.",
+    "inlinePatientButton": "See the message for my physio",
+    "patientCtaNotInvited": "Not invited yet? See the message for my physio",
     "patientCtaTitle": "Has your physio invited you?",
     "patientCtaBody": "Sign in to find your programme and do today's session.",
     "tools": {

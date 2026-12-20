@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { Check, X } from "lucide-react";
 import { isPhoneFormat } from "@/lib/phoneFormat";
 import { APP_USER_AGENT_MARK } from "@/lib/app/nativeApp";
+import { COOKIE_NOTICE_CLOSED, COOKIE_NOTICE_KEY } from "@/components/CookieBanner";
 import { joinWaitlist, type WaitlistState } from "@/app/waitlistActions";
 
 // « L'appli arrive bientôt » (Philippe, 2026-11-19) : une barre fine en haut de
@@ -15,6 +16,10 @@ import { joinWaitlist, type WaitlistState } from "@/app/waitlistActions";
 // prévenir » ajoute l'e-mail à la liste d'attente existante (internal.waitlist,
 // visible et copiable dans /admin) : aucune base nouvelle. Posée par-dessus la
 // page (position fixe) pour ne rien décaler des écrans « sans défilement ».
+// Sur les pages publiques (accueil, guides…), elle se pose en BAS, une fois
+// l'avis cookies fermé : en haut, elle recouvrait le menu et « Se connecter »
+// (audit du 2026-12-20). En haut dans les espaces kiné et patient, dont les
+// onglets occupent le bas.
 // Fermée ou inscrite : plus jamais affichée sur cet appareil.
 const STORAGE_KEY = "app-coming-soon-dismissed";
 // Le seul morceau de Clerk lu ici (window.Clerk, posé par Clerk quand il est chargé).
@@ -22,7 +27,8 @@ type ClerkWindow = Window & { Clerk?: { user?: { primaryEmailAddress?: { emailAd
 const INITIAL: WaitlistState = { ok: false, error: null };
 
 // Pas pendant une séance guidée (/patient/<id>), ni sur la page des stores,
-// l'admin, les prototypes et la démo.
+// l'admin, les prototypes et la démo ; ni là où on crée un compte ou se
+// connecte : rien ne doit y distraire ni cacher un bouton.
 function hiddenOn(pathname: string): boolean {
   return (
     /^\/patient\/[0-9a-f-]{36}/i.test(pathname) ||
@@ -30,8 +36,13 @@ function hiddenOn(pathname: string): boolean {
     pathname.startsWith("/admin") ||
     pathname.startsWith("/prototypes") ||
     pathname.startsWith("/demo") ||
-    pathname.startsWith("/embed")
+    pathname.startsWith("/embed") ||
+    /^\/(signup|login|rejoindre|cabinet|invitation)(\/|$)/.test(pathname)
   );
+}
+
+function inAppSpace(pathname: string): boolean {
+  return /^\/(dashboard|patient)(\/|$)/.test(pathname);
 }
 
 function remember() {
@@ -47,6 +58,8 @@ export default function AppComingSoonBanner({ enabled }: { enabled: boolean }) {
   const pathname = usePathname() ?? "/";
   const [visible, setVisible] = useState(false);
   const [asking, setAsking] = useState(false);
+  // Avis cookies encore affiché : il occupe le bas de l'écran.
+  const [noticeClosed, setNoticeClosed] = useState(false);
   const [state, formAction, pending] = useActionState(joinWaitlist, INITIAL);
 
   useEffect(() => {
@@ -59,8 +72,20 @@ export default function AppComingSoonBanner({ enabled }: { enabled: boolean }) {
     }
     // Un minuteur plutôt que requestAnimationFrame : ce dernier ne part pas
     // tant que l'onglet n'est pas peint (onglet ouvert en arrière-plan).
-    const id = window.setTimeout(() => setVisible(true), 0);
-    return () => window.clearTimeout(id);
+    const onNoticeClosed = () => setNoticeClosed(true);
+    window.addEventListener(COOKIE_NOTICE_CLOSED, onNoticeClosed);
+    const id = window.setTimeout(() => {
+      try {
+        if (localStorage.getItem(COOKIE_NOTICE_KEY)) setNoticeClosed(true);
+      } catch {
+        // Stockage illisible : on attend la fermeture de l'avis.
+      }
+      setVisible(true);
+    }, 0);
+    return () => {
+      window.clearTimeout(id);
+      window.removeEventListener(COOKIE_NOTICE_CLOSED, onNoticeClosed);
+    };
   }, [enabled]);
 
   // Inscrit : on remercie, puis la barre s'en va pour de bon.
@@ -71,7 +96,8 @@ export default function AppComingSoonBanner({ enabled }: { enabled: boolean }) {
     return () => window.clearTimeout(id);
   }, [state.ok]);
 
-  if (!visible || hiddenOn(pathname)) return null;
+  const atTop = inAppSpace(pathname);
+  if (!visible || hiddenOn(pathname) || (!atTop && !noticeClosed)) return null;
 
   const close = () => {
     remember();
@@ -88,7 +114,9 @@ export default function AppComingSoonBanner({ enabled }: { enabled: boolean }) {
     <div
       role="region"
       aria-label={t("label")}
-      className="fixed inset-x-0 top-0 z-50 bg-ink px-3 pb-2 pt-[max(0.5rem,env(safe-area-inset-top))] text-white"
+      className={`fixed inset-x-0 z-50 bg-ink px-3 text-white ${
+        atTop ? "top-0 pb-2 pt-[max(0.5rem,env(safe-area-inset-top))]" : "bottom-0 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+      }`}
     >
       {state.ok ? (
         <p className="flex items-center gap-2 py-1 text-xs" role="status">

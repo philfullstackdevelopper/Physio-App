@@ -23,7 +23,12 @@ import { scrubEvent } from "@/lib/analytics/privacy";
 
 const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
 
-if (key) {
+// Aperçu téléphone de l'accueil (KinePhonePreview) : la démo s'y charge toute
+// seule dans un cadre. Ce n'est pas une visite : non mesurée (2026-12-20, 57
+// des 83 « ouvertures » de /demo/kine venaient de là).
+const demoPreview = typeof window !== "undefined" && window.self !== window.top && window.location.pathname.startsWith("/demo");
+
+if (key && !demoPreview) {
   const early: unknown[] = [];
   const onError = (e: ErrorEvent) => early.push(e.error ?? e.message);
   const onRejection = (e: PromiseRejectionEvent) => early.push(e.reason);
