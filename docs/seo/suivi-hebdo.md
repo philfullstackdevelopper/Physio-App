@@ -78,3 +78,20 @@ kineactu.com absent jusqu'au 21/12.
 2. Vérifier que la fiche PDF et les 3 départements sont entrés dans l'index.
 3. Wibbi : position 7 sans clic. Titre réécrit le 16/12, revoir après le 06/01.
 4. 22/12 : relances des contacts « envoyé », en brouillon seulement.
+
+## 20/12/2026 (données du 21/11 au 18/12)
+
+**Totaux** : 2 050 affichages, 36 clics, position moyenne 22,2. (17/12 : 877, 25, 27,3.)
+20 clics sur 36 viennent de « easyphysio » / « easy physio ».
+
+**Pages les plus affichées** (affichages, clics, position) : prix-seance-kine (255, 1, 24,6) ;
+cotation-kine-ngap-2026 (183, 1, 10,3) ; forfait-fami-kine (141, 1, 15,0) ; ordonnance (109, 0, 11,5) ;
+comparatif (101, 1, 39,3) ; chiffres-kinesitherapeutes (67, 3, 9,6).
+
+**Index** : 43 pages indexées, 25 non (rapport en retard de quelques jours). Sitemap lu le 17/12 : 267 pages.
+
+**Fait** : guide ordonnance, nouvelle section et question « changer de kiné avec la même ordonnance » (FR/EN,
+réponse certifiée ameli du 11/04/2022) ; titre principal (h1) ajouté sur /demo et /signup ;
+indexation demandée : guide ordonnance, départements 59, 33 et 31.
+
+**À revoir** : guide ordonnance à partir du 10/01 ; départements 06 et 44 à demander.
