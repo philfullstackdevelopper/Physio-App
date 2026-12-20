@@ -119,6 +119,11 @@
   },
   "session": {
     "_review": "Draft translation — needs review by the partner physio before launch",
+    "timerStart": "Start the timer ({time})",
+    "timerStop": "{time} · Stop",
+    "timerDone": "Time’s up · Restart",
+    "resumed": "Picked up where you left off.",
+    "startOver": "Start over",
     "videoAria": "Video: {name}. Tap to play or pause.",
     "demo": "Demonstration",
     "goalAria": "Goal: {goal}",

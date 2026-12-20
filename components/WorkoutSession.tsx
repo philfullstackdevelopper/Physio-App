@@ -6,7 +6,7 @@
 // Ends with a final celebration and logs the completed workout.
 // =============================================================================
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { CheckCircle2, Check, Play, Repeat2, Dumbbell, Timer, X, ArrowRight, ShieldAlert, SkipForward, Maximize2 } from "lucide-react";
@@ -16,6 +16,8 @@ import { sessionPainScore } from "@/lib/exercise/sessionPain";
 import { getYoutubeEmbedId, isVideoFileUrl, isImageFileUrl } from "@/lib/exercise/media";
 import { parseSteps } from "@/lib/exercise/steps";
 import ExerciseIllustration from "@/components/ExerciseIllustration";
+import ExerciseTimer from "@/components/ExerciseTimer";
+import { clearDraft, draftKey, parseDraft, readDraft, writeDraft } from "@/lib/exercise/sessionDraft";
 
 export interface SessionExercise {
   /** Identifiant de l'exercice (pour le suivi par exercice, migration 0080). */
@@ -542,6 +544,42 @@ export default function WorkoutSession({
   const [sessionPainChoice, setSessionPainChoice] = useState<number | null>(null);
 
   const total = exercises.length;
+
+  // Reprise : relue après l'affichage (le serveur n'a pas accès à l'appareil),
+  // puis réécrite à chaque étape. La démo publique ne garde rien.
+  const storageKey = draftKey(patientId, workoutId);
+  const signature = exercises.map((e) => e.id ?? e.name).join("|");
+  const [draftRead, setDraftRead] = useState(false);
+  const [resumed, setResumed] = useState(false);
+  useEffect(() => {
+    const d = demo ? null : parseDraft<ExerciseResult>(readDraft(storageKey), signature, total);
+    /* eslint-disable react-hooks/set-state-in-effect -- lecture unique de l'appareil */
+    if (d) {
+      setIdx(d.idx);
+      setPhase(d.phase);
+      setSetsDone(d.setsDone);
+      setResults(d.results);
+      setResumed(true);
+    }
+    setDraftRead(true);
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, [demo, storageKey, signature, total]);
+  useEffect(() => {
+    if (!draftRead || demo || phase === "finished" || savedLogIdRef.current) return;
+    // Rien de fait encore : rien à reprendre.
+    if (idx === 0 && phase === "exercise" && setsDone === 0 && Object.keys(results).length === 0) return;
+    writeDraft(storageKey, { signature, savedAt: Date.now(), idx, phase, setsDone, results });
+  }, [draftRead, demo, storageKey, signature, idx, phase, setsDone, results]);
+  const startOver = () => {
+    clearDraft(storageKey);
+    setResumed(false);
+    setIdx(0);
+    setPhase("exercise");
+    setSetsDone(0);
+    setResults({});
+    setCompleting(false);
+  };
+
   const current = exercises[idx];
   const upcoming = exercises[idx + 1] ?? null;
   const goalText = goalTextFor(current?.instructions ?? null, prescription, current?.dose, tGoal);
@@ -579,6 +617,7 @@ export default function WorkoutSession({
           .single();
         if (error || !log) throw error ?? new Error("insert failed");
         savedLogIdRef.current = log.id as string;
+        clearDraft(storageKey);
         setLogId(log.id as string);
       }
       // Suivi par exercice : un bonus, son échec ne doit pas faire croire
@@ -892,6 +931,14 @@ export default function WorkoutSession({
             {idx + 1}/{total}
           </span>
         </div>
+        {resumed && (
+          <p className="mt-1 text-xs text-slate-500">
+            {t("resumed")}{" "}
+            <button type="button" onClick={startOver} disabled={saving} className="font-medium underline">
+              {t("startOver")}
+            </button>
+          </p>
+        )}
       </div>
 
       {/* ---- Après le dernier exercice : la douleur, une seule fois ---- */}
@@ -969,6 +1016,15 @@ export default function WorkoutSession({
 
           <div className="sm:col-start-2">
           {goal.kind !== "duration" && <SetTracker sets={goal.sets} done={setsDone} onToggle={setSetsDone} />}
+          {/* Maintien : la fin du décompte coche la série suivante. Une
+              fourchette (« 20 à 30 s ») se compte sur la valeur basse. */}
+          {goal.kind !== "reps" && (
+            <ExerciseTimer
+              key={idx}
+              seconds={goal.kind === "hold" ? parseInt(goal.seconds, 10) : parseInt(goal.minutes, 10) * 60}
+              onDone={goal.kind === "hold" ? () => setSetsDone((n) => Math.min(goal.sets, n + 1)) : undefined}
+            />
+          )}
 
           <HowTo instructions={current.instructions} goalText={goalText} />
 

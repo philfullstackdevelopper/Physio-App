@@ -116,6 +116,11 @@
     "low": "Faible"
   },
   "session": {
+    "timerStart": "Lancer le minuteur ({time})",
+    "timerStop": "{time} · Arrêter",
+    "timerDone": "Temps écoulé · Relancer",
+    "resumed": "Reprise là où vous en étiez.",
+    "startOver": "Recommencer",
     "videoAria": "Vidéo : {name}. Touchez pour lire ou mettre en pause.",
     "demo": "Démonstration",
     "goalAria": "Objectif : {goal}",
