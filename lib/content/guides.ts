@@ -1463,12 +1463,12 @@ export const GUIDES: Guide[] = [
     "slug": "ordonnance-kine-validite-nombre-seances",
     "audience": "patient",
     "published": "2026-12-09",
-    "updated": "2026-12-09",
+    "updated": "2026-12-20",
     "text": {
       "fr": {
-        "title": "Ordonnance de kiné : validité et nombre de séances",
-        "description": "Une ordonnance de kiné n'a pas de durée de validité réglementaire ; c'est le kiné qui fixe le nombre de séances après son bilan, et il peut renouveler l'ordonnance.",
-        "summary": "Une ordonnance de kiné n'a pas de durée de validité fixée par la réglementation, mais il est conseillé de ne pas commencer les soins sur une ordonnance de plus d'un an. Le nombre de séances remboursables est fixé par le kiné après son bilan, et il peut renouveler une ordonnance de moins d'un an.",
+        "title": "Ordonnance de kiné : validité, séances, changer de kiné",
+        "description": "Une ordonnance de kiné n'a pas de durée de validité réglementaire ; c'est le kiné qui fixe le nombre de séances après son bilan, et vous pouvez changer de kiné avec la même ordonnance.",
+        "summary": "Une ordonnance de kiné n'a pas de durée de validité fixée par la réglementation, mais il est conseillé de ne pas commencer les soins sur une ordonnance de plus d'un an. Le nombre de séances remboursables est fixé par le kiné après son bilan, et il peut renouveler une ordonnance de moins d'un an. Vous pouvez aussi changer de kiné en cours de traitement avec la même ordonnance.",
         "faq": [
           {
             "q": "Combien de temps une ordonnance de kiné est-elle valable ?",
@@ -1481,6 +1481,10 @@ export const GUIDES: Guide[] = [
           {
             "q": "Le kiné peut-il renouveler mon ordonnance ?",
             "a": "Oui : il peut adapter et renouveler une prescription initiale de moins d'un an, sauf si le médecin s'y est opposé, et il en informe le prescripteur."
+          },
+          {
+            "q": "Peut-on changer de kiné avec la même ordonnance ?",
+            "a": "Oui, même en cours de traitement. L'ancien kiné doit vous rendre l'ordonnance initiale en indiquant le nombre de séances déjà faites ; le nouveau reprend à partir de là."
           }
         ],
         "sections": [
@@ -1509,6 +1513,18 @@ export const GUIDES: Guide[] = [
             ]
           },
           {
+            "heading": "Changer de kiné avec la même ordonnance",
+            "paragraphs": [
+              "C'est possible à tout moment, y compris au milieu des séances. Un expert d'ameli.fr l'a confirmé à un patient qui avait fait 4 séances sur 10 : l'ancien kiné doit lui remettre l'ordonnance initiale et indiquer le nombre de séances réalisées.",
+              "En pratique :"
+            ],
+            "bullets": [
+              "demandez l'ordonnance à votre kiné actuel, avec le nombre de séances faites écrit dessus ;",
+              "donnez ce nombre au nouveau kiné dès l'appel : avec 10 séances prescrites et 4 déjà faites, il en reste 6 ;",
+              "si vous suivez un programme d'exercices à la maison, gardez-en une copie pour le montrer au nouveau kiné."
+            ]
+          },
+          {
             "heading": "Le renouvellement par le kiné",
             "paragraphs": [
               "Le kiné peut adapter et renouveler une prescription initiale de moins d'un an, sauf si le médecin s'y est opposé (article L.4321-1 du Code de la santé publique). Il peut modifier le nombre ou le type de séances, pour la même pathologie, et en informe le prescripteur.",
@@ -1522,15 +1538,19 @@ export const GUIDES: Guide[] = [
             "url": "https://www.ameli.fr/content/kine-guide-ngap"
           },
           {
+            "label": "Forum ameli.fr : « Changement de kiné en cours de soins », réponse certifiée du 11/04/2022 (consultée le 20/12/2026)",
+            "url": "https://forum-assures.ameli.fr/questions/2920152-changement-kine-cours-soins"
+          },
+          {
             "label": "Légifrance : article L.4321-1 du Code de la santé publique (consulté le 09/12/2026)",
             "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054527102"
           }
         ]
       },
       "en": {
-        "title": "Physio prescription in France: validity and sessions",
-        "description": "In France, a physio prescription has no regulatory expiry date; the physio sets the number of sessions after their assessment, and can renew the prescription.",
-        "summary": "In France, a physio prescription has no regulatory expiry date, but it's advised not to start care on a prescription over a year old. The number of reimbursable sessions is set by the physio after their assessment, and they can renew a prescription less than a year old.",
+        "title": "Physio prescription in France: validity, sessions, switching",
+        "description": "In France, a physio prescription has no regulatory expiry date; the physio sets the number of sessions after their assessment, and you can switch physio on the same one.",
+        "summary": "In France, a physio prescription has no regulatory expiry date, but it's advised not to start care on a prescription over a year old. The number of reimbursable sessions is set by the physio after their assessment, and they can renew a prescription less than a year old. You can also switch physio mid-treatment on the same prescription.",
         "faq": [
           {
             "q": "How long is a physio prescription valid in France?",
@@ -1543,6 +1563,10 @@ export const GUIDES: Guide[] = [
           {
             "q": "Can the physio renew my prescription?",
             "a": "Yes: they can adapt and renew an initial prescription less than a year old, unless the doctor objected, and they inform the prescriber."
+          },
+          {
+            "q": "Can I change physio with the same prescription in France?",
+            "a": "Yes, even mid-treatment. Your former physio must give you back the original prescription with the number of sessions already done; the new one carries on from there."
           }
         ],
         "sections": [
@@ -1571,6 +1595,18 @@ export const GUIDES: Guide[] = [
             ]
           },
           {
+            "heading": "Switching physio on the same prescription",
+            "paragraphs": [
+              "You can do it at any time, including halfway through. An ameli.fr expert confirmed it to a patient who had done 4 sessions out of 10: the former physio must hand over the original prescription and state how many sessions were done.",
+              "In practice:"
+            ],
+            "bullets": [
+              "ask your current physio for the prescription, with the number of sessions done written on it;",
+              "give that number to the new physio when you call: with 10 sessions prescribed and 4 done, 6 are left;",
+              "if you follow a home exercise programme, keep a copy to show the new physio."
+            ]
+          },
+          {
             "heading": "Renewal by the physio",
             "paragraphs": [
               "The physio can adapt and renew an initial prescription less than a year old, unless the doctor objected (article L.4321-1 of the Public Health Code). They may change the number or type of sessions, for the same condition, and inform the prescriber.",
@@ -1582,6 +1618,10 @@ export const GUIDES: Guide[] = [
           {
             "label": "ameli.fr: practical guide to the physio fee schedule (NGAP), V8 of 28/05/2026 (checked 09/12/2026)",
             "url": "https://www.ameli.fr/content/kine-guide-ngap"
+          },
+          {
+            "label": "ameli.fr forum: “Changement de kiné en cours de soins”, certified answer of 11/04/2022, in French (checked 20/12/2026)",
+            "url": "https://forum-assures.ameli.fr/questions/2920152-changement-kine-cours-soins"
           },
           {
             "label": "Légifrance: article L.4321-1, Public Health Code (checked 09/12/2026)",

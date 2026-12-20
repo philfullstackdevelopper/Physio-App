@@ -21,8 +21,11 @@ export async function generateMetadata() {
 
 export default async function DemoPage() {
   const t = await getTranslations("demo.entry");
+  const tMeta = await getTranslations("demo.meta");
   return (
     <main className="relative min-h-dvh bg-slate-950">
+      {/* Titre principal pour les moteurs et les lecteurs d'écran ; rien ne change à l'œil. */}
+      <h1 className="sr-only">{tMeta("entry")}</h1>
       <Link href="/" prefetch aria-label={t("homeAria")} className="absolute left-4 top-4 z-10 flex items-center gap-2.5 lg:left-8 lg:top-8">
         <LogoLockup height={40} tone="light" />
       </Link>

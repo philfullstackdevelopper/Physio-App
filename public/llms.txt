@@ -30,7 +30,7 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [Nombre de kinés en France en 2026, par département (carte, tableau, données CSV)](https://easyphysio.fr/chiffres-kinesitherapeutes)
 - [FAMI kiné 2026 : montants, indicateurs et dates de déclaration](https://easyphysio.fr/guides/forfait-fami-kine)
 - [Kiné sans ordonnance : l'accès direct en 2026](https://easyphysio.fr/guides/kine-sans-ordonnance-acces-direct)
-- [Ordonnance de kiné : validité et nombre de séances](https://easyphysio.fr/guides/ordonnance-kine-validite-nombre-seances)
+- [Ordonnance de kiné : validité, séances, changer de kiné](https://easyphysio.fr/guides/ordonnance-kine-validite-nombre-seances)
 - [Acte hors nomenclature kiné : ce que dit la règle](https://easyphysio.fr/guides/acte-hors-nomenclature-kine)
 - [Kiné du sport : suivre le retour au sport à distance](https://easyphysio.fr/guides/kine-du-sport-suivi-retour-au-sport)
 - [Savoir si votre patient fait ses exercices à la maison](https://easyphysio.fr/guides/savoir-si-patient-fait-ses-exercices)
