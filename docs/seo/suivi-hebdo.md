@@ -142,3 +142,15 @@ sans source, surtout sur EasyPhysio) et remboursement ont été refaits autour d
 Acte hors nomenclature : modèle d'information à recopier. Liens ajoutés vers lexique et ordonnance, qui n'en recevaient aucun.
 Non touchés, car modifiés le 20/12 et en cours de mesure : cotation, ordonnance, prix. À mesurer à partir du 10/01.
 À relire par le kiné partenaire : programme, savoir-si, kiné du sport, exercices à la maison (études citées, aucun protocole).
+
+## 21/12/2026 (routine du lundi)
+
+**Google, 28 jours** : 37 clics, 2 290 affichages, position 22,6 (28 jours d'avant : 3 clics, 18 affichages ; 16/12 : 22 / 729 / 27,7). 20 clics sur 37 sont des recherches « easyphysio » / « easy physio ».
+
+**Requêtes suivies (position 28 j, base du 13/12 entre parenthèses)** : prix séance kiné 58,6–61 (41–77) ; tarif physio 31,5 ; physio prix 54,8 ; aide à la télétransmission kiné 27,6 (28–40) ; wibbi 7,9 (6,6 ; 57 affichages, 0 clic) ; meilleur logiciel kiné 82 (~81) ; logiciel vega kiné tarif 59,7 ; cotation kiné 64,2 ; fami kiné 17,2 ; kiné tiers payant 38,3 (35 affichages).
+
+**Pages** : prix-seance-kine 324 affichages (23,7) ; cotation 191 (10,1) ; fami 158 (14,7) ; ordonnance 128 (12,3) ; comparatif 111 (40,3) ; ancienne adresse tarif-seance-kine-2026 158 (36,9, redirigée). 
+
+**Non relevé cette fois** : PostHog /embed/, liens entrants, inspection d'indexation (navigateur : seule la Search Console a été lue). Aucun usage des calculateurs intégrés connu.
+
+**Décision** : aucun changement de contenu. Les guides prix, cotation, ordonnance ont été modifiés le 20/12 (< 3 semaines) et les écarts de position sont trop petits pour conclure. À comparer à partir du 10/01.
