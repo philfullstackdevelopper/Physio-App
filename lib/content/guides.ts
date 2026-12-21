@@ -57,10 +57,13 @@ export const GUIDES: Guide[] = [
       fr: {
         title: "Logiciel kiné gratuit : exercices à domicile sans abonnement",
         summary: "Oui : EasyPhysio est gratuit pour le kiné, sans abonnement ni limite de patients. Le kiné compose des programmes à partir d'exercices filmés, le patient les suit sur son téléphone, et le kiné voit les séances faites et la douleur notée.",
+        sources: [
+          { label: "Agence du Numérique en Santé : liste des hébergeurs certifiés HDS (consultée le 21/12/2026)", url: "https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies" }
+        ],
         faq: [
           { q: "Existe-t-il un logiciel kiné vraiment gratuit ?", a: "Oui. EasyPhysio est gratuit pour le kiné : pas d'abonnement, pas de limite de patients ni de programmes. C'est le patient qui choisit de souscrire au suivi entre les séances." },
           { q: "Comment un logiciel peut-il être gratuit pour le kiné ?", a: "Le patient qui souscrit paie l'accès à l'application ({low} € à {high} € par mois selon l'engagement) et, à son kiné, le prix du programme fixé par celui-ci, versé sans commission. Le kiné ne paie rien." },
-          { q: "Faut-il installer quelque chose au cabinet ?", a: "Non. Le kiné utilise EasyPhysio depuis un navigateur ; le patient installe l'application sur son téléphone et la rejoint avec un lien ou un QR code. La [démo](/demo) s'essaie sans inscription." },
+          { q: "Faut-il installer quelque chose au cabinet ?", a: "Non. Le kiné utilise EasyPhysio depuis un navigateur ; le patient ouvre le lien ou le QR code de son kiné sur son téléphone, sans rien installer (l'appli iPhone et Android arrive bientôt). La [démo](/demo) s'essaie sans inscription." },
         ],
         description:
           "Logiciel et application d'exercices gratuits pour le kiné, sans abonnement ni limite de patients : exercices filmés, suivi de la douleur et des séances.",
@@ -94,7 +97,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Comment démarrer",
             paragraphs: [
-              "Créez votre compte praticien, composez un premier programme à partir des exercices filmés, puis invitez un patient avec un lien ou un QR code. Le patient installe l'application sur son téléphone et retrouve son programme. Pour voir l'outil avant de créer un compte, la [démo](/demo) s'essaie sans inscription, avec des patients fictifs. Vous suivez des sportifs ? Voir [le suivi du retour au sport pour les kinés du sport](/guides/kine-du-sport-suivi-retour-au-sport).",
+              "Créez votre compte praticien, composez un premier programme à partir des exercices filmés, puis invitez un patient avec un lien ou un QR code. Le patient ouvre le lien sur son téléphone, sans rien installer, et retrouve son programme. Pour voir l'outil avant de créer un compte, la [démo](/demo) s'essaie sans inscription, avec des patients fictifs. Vous suivez des sportifs ? Voir [le suivi du retour au sport pour les kinés du sport](/guides/kine-du-sport-suivi-retour-au-sport).",
             ],
           },
         ],
@@ -102,10 +105,13 @@ export const GUIDES: Guide[] = [
       en: {
         title: "Free exercise software for physios: home programmes",
         summary: "Yes: EasyPhysio is free for physios, with no subscription and no patient limit. The physio builds programs from filmed exercises, the patient follows them on their phone, and the physio sees sessions done and pain rated.",
+        sources: [
+          { label: "Agence du Numérique en Santé: list of HDS-certified hosts (read on 21/12/2026)", url: "https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies" }
+        ],
         faq: [
           { q: "Is there truly free physio exercise software?", a: "Yes. EasyPhysio is free for the physio: no subscription, no limit on patients or programs. The patient chooses whether to subscribe to follow-up between sessions." },
           { q: "How can software be free for the physio?", a: "A patient who subscribes pays for app access (€{low} to €{high} a month depending on commitment) and, to their physio, the program price the physio sets, paid with no commission. The physio pays nothing." },
-          { q: "Do I need to install anything at the practice?", a: "No. The physio uses EasyPhysio in a web browser; the patient installs the app on their phone and joins with a link or QR code. The [demo](/demo) works without signing up." },
+          { q: "Do I need to install anything at the practice?", a: "No. The physio uses EasyPhysio in a web browser; the patient opens their physio's link or QR code on their phone, with nothing to install (the iPhone and Android app is coming soon). The [demo](/demo) works without signing up." },
         ],
         description:
           "EasyPhysio is free exercise software for physiotherapists, with no subscription and no patient limit: filmed exercises, pain and adherence tracking.",
@@ -139,7 +145,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "How to get started",
             paragraphs: [
-              "Create your practitioner account, build a first programme from the filmed exercises, then invite a patient with a link or QR code. The patient installs the app and finds their programme. To see the tool before creating an account, the [demo](/demo) works without signing up, with fictional patients. Working with athletes? See [return-to-sport follow-up for sports physios](/guides/kine-du-sport-suivi-retour-au-sport).",
+              "Create your practitioner account, build a first programme from the filmed exercises, then invite a patient with a link or QR code. The patient opens the link on their phone, with nothing to install, and finds their programme. To see the tool before creating an account, the [demo](/demo) works without signing up, with fictional patients. Working with athletes? See [return-to-sport follow-up for sports physios](/guides/kine-du-sport-suivi-retour-au-sport).",
             ],
           },
         ],
@@ -211,7 +217,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Ce qu'EasyPhysio prend en charge",
             paragraphs: [
-              "La vidéo ou le dessin, l'ordre des exercices, les répétitions et les temps de repos sont dans la séance guidée, sur le téléphone du patient. À la fin, il note sa douleur. Vous voyez [les séances faites](/guides/savoir-si-patient-fait-ses-exercices) et vous ajustez le programme de ce patient seulement.",
+              "La vidéo ou le dessin, l'ordre des exercices, les séries, les répétitions et le minuteur des maintiens sont dans la séance guidée, sur le téléphone du patient. À la fin, il note sa douleur. Vous voyez [les séances faites](/guides/savoir-si-patient-fait-ses-exercices) et vous ajustez le programme de ce patient seulement.",
               "Choisir les exercices, les doser et décider du passage à l'étape suivante reste votre travail. Pour un patient sans téléphone, la séance s'imprime : voir [la fiche d'exercices à imprimer](/guides/fiche-exercices-kine-imprimer-pdf)."
             ]
           }
@@ -290,7 +296,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "What EasyPhysio takes care of",
             paragraphs: [
-              "The video or drawing, the order of exercises, the repetitions and the rest times are in the guided session on the patient's phone. At the end, they rate their pain. You see [the sessions done](/guides/savoir-si-patient-fait-ses-exercices) and adjust the programme for that patient only.",
+              "The video or drawing, the order of exercises, the sets, the repetitions and the hold timer are in the guided session on the patient's phone. At the end, they rate their pain. You see [the sessions done](/guides/savoir-si-patient-fait-ses-exercices) and adjust the programme for that patient only.",
               "Choosing the exercises, setting the dose and deciding when to move on remain your job. For a patient without a phone, the session can be printed: see [printable exercise sheets](/guides/fiche-exercices-kine-imprimer-pdf)."
             ]
           }
@@ -321,6 +327,10 @@ export const GUIDES: Guide[] = [
       fr: {
         title: "Suivi entre les séances : être rémunéré comme kiné",
         summary: "Le suivi d'un programme entre les séances n'est pas dans la nomenclature : le patient peut le payer, sans remboursement, au prix que vous fixez. Avec EasyPhysio, ce prix vous est versé sans commission ({kine} € par mois par défaut), les mois où vous mettez à jour le programme.",
+        sources: [
+          { label: "Ordre des masseurs-kinésithérapeutes : article R.4321-98 commenté (consulté le 21/12/2026)", url: "https://deontologie.ordremk.fr/devoirs-envers-les-patients/r-4321-98-fixation-des-honoraires-avec-tact-et-mesure/" },
+          { label: "ameli.fr : guide pratique de la NGAP en masso-kinésithérapie (consulté le 21/12/2026)", url: "https://www.ameli.fr/content/kine-guide-ngap" }
+        ],
         faq: [
           {
             q: "Le suivi à distance entre les séances est-il remboursé ?",
@@ -388,6 +398,10 @@ export const GUIDES: Guide[] = [
       en: {
         title: "Follow-up between sessions: getting paid as a physio",
         summary: "In France, following a programme between sessions is outside the fee schedule: the patient can pay for it, with no reimbursement, at the price you set. With EasyPhysio that price is paid to you with no commission (€{kine} a month by default), in months when you update the programme.",
+        sources: [
+          { label: "French Order of physiotherapists: article R.4321-98 with commentary (read on 21/12/2026)", url: "https://deontologie.ordremk.fr/devoirs-envers-les-patients/r-4321-98-fixation-des-honoraires-avec-tact-et-mesure/" },
+          { label: "ameli.fr: practical guide to the physiotherapy fee schedule (NGAP) (read on 21/12/2026)", url: "https://www.ameli.fr/content/kine-guide-ngap" }
+        ],
         faq: [
           {
             q: "Is remote follow-up between sessions reimbursed in France?",
@@ -859,7 +873,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Dans EasyPhysio",
             paragraphs: [
-              "Vous composez la séance à partir d'exercices filmés par un kiné ou animés, et vous pouvez ajouter les vôtres (MP4 ou MOV). Le patient la suit sur son téléphone, en plein écran et sans son, avec les répétitions et les temps de repos, puis note sa douleur. Les données de santé sont hébergées en France chez un hébergeur certifié HDS.",
+              "Vous composez la séance à partir d'exercices filmés par un kiné ou animés, et vous pouvez ajouter les vôtres (MP4 ou MOV). Le patient la suit sur son téléphone, en plein écran et sans son, avec les séries, les répétitions et un minuteur pour les maintiens, puis note sa douleur. Les données de santé sont hébergées en France chez un hébergeur certifié HDS.",
               "La [démo](/demo) montre ce que reçoit le patient, sans compte à créer."
             ]
           }
@@ -941,7 +955,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "In EasyPhysio",
             paragraphs: [
-              "You build the session from exercises filmed by a physio or animated, and can add your own (MP4 or MOV). The patient follows it on their phone, full screen and without sound, with repetitions and rest times, then rates their pain. Health data is hosted in France with a certified health-data host.",
+              "You build the session from exercises filmed by a physio or animated, and can add your own (MP4 or MOV). The patient follows it on their phone, full screen and without sound, with sets, repetitions and a timer for holds, then rates their pain. Health data is hosted in France with a certified health-data host.",
               "The [demo](/demo) shows what the patient receives, with no account needed."
             ]
           }
@@ -971,6 +985,7 @@ export const GUIDES: Guide[] = [
     text: {
       fr: {
         title: "Fiche d'exercices kiné à imprimer : quoi écrire, papier ou PDF",
+        seoTitle: "Fiche d'exercices kiné à imprimer : quoi écrire, PDF",
         summary: "Une bonne fiche d'exercices tient sur une page : un dessin, la dose, les jours et le signal d'arrêt pour chaque exercice. Dans un essai de 2017 sur 80 patients, une application avec relances a fait un peu mieux que le papier, 1,3 point sur 11.",
         faq: [
           {
@@ -1052,6 +1067,7 @@ export const GUIDES: Guide[] = [
       },
       en: {
         title: "Printable physio exercise sheets: what to write, paper or PDF",
+        seoTitle: "Printable physio exercise sheet: what to write, paper or PDF",
         summary: "A good exercise sheet fits on one page: a drawing, the dose, the days and the stop signal for each exercise. In a 2017 trial of 80 patients, an app with follow-up did slightly better than paper, by 1.3 points out of 11.",
         faq: [
           {
