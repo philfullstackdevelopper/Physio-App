@@ -164,3 +164,13 @@ Non touchés, car modifiés le 20/12 et en cours de mesure : cotation, ordonnanc
 **Guides** : bouton propre à chaque sujet dès le haut, qui reste à l'écran sur ordinateur, et ouvre l'écran de démo correspondant. Trois guides réécrits (FR et EN) : logiciel gratuit, comparatif (vrai tableau de prix en premier), Physitrack. Contenu de prix, cotation et ordonnance non touché (mesure en cours). Données structurées ajoutées sur /kine, /demo et /guides.
 
 À comparer à partir du 10/01 : ouvertures de /demo/kine et /signup/kine venues des guides. Le bouton des guides change ce jour-là pour tous les guides, y compris ceux en cours de mesure : la position Google reste comparable, pas les clics vers la démo.
+
+### 21/12/2026 (nuit) : images et exemples de l'appli dans 14 guides (FR et EN)
+
+Aucun guide n'avait d'image. Modèle suivi : Ahrefs (l'outil montré à chaque étape). Images et données : `lib/content/guideVisuals.ts`, rendu `components/GuideVisual.tsx`, captures de la démo dans `public/guide-visuels/` (à refaire si l'écran change).
+
+**Texte revu + images** : vidéo (refait : séance filmée en trois étapes, lignes à copier), savoir-si (graphique 220 / 176, une question de FAQ en moins, affirmation « la veille du rendez-vous » sans source retirée), fiche PDF (vraie fiche A4 à télécharger, `public/telechargements/`), exercices à la maison (liste à copier).
+**Images seulement** : programme à domicile, kiné du sport, suivi entre séances, logiciel gratuit, comparatif (graphique des prix), Physitrack, MedBridge, Wibbi, SimpleSet, Rehab My Patient.
+**Non touchés (mesure jusqu'au 10/01)** : prix, cotation, ordonnance, tiers payant, FAMI, remboursement, CARPIMKO, Ordre, lexique, logiciels de facturation.
+
+À comparer mi-janvier : ouvertures de la démo depuis ces 14 guides contre les autres.

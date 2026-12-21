@@ -11,6 +11,8 @@ import PatientPriceTable from "@/components/PatientPriceTable";
 import JsonLd from "@/components/JsonLd";
 import { GUIDES, findGuide, type GuideSection } from "@/lib/content/guides";
 import { guideText } from "@/lib/content/guideText";
+import GuideVisual from "@/components/GuideVisual";
+import { GUIDE_VISUALS } from "@/lib/content/guideVisuals";
 import { articleLd, breadcrumbLd, calculatorLd, faqLd, graph } from "@/lib/seo/structuredData";
 import { siteConfig } from "@/lib/site";
 import { intlTag } from "@/lib/i18n/translator";
@@ -115,6 +117,7 @@ export default async function GuidePage({ params }: Props) {
   const text = guideText(guide, locale);
   const url = bilingualAlternates(`/guides/${slug}`, locale).canonical;
   const guidesHref = localizedHref("/guides", locale);
+  const visuals = GUIDE_VISUALS[slug];
   const updated = new Date(guide.updated).toLocaleDateString(intlTag(locale), { day: "numeric", month: "long", year: "numeric" });
   // « À lire aussi » : 3 guides du même public, en commençant juste après
   // celui-ci dans la liste (en boucle) : chaque guide est ainsi cité par ses
@@ -176,6 +179,8 @@ export default async function GuidePage({ params }: Props) {
             </div>
           )}
 
+          {visuals?.hero && <GuideVisual visual={visuals.hero} locale={locale === "en" ? "en" : "fr"} className="mt-6" />}
+
           {/* Téléphone et tablette : le bouton juste après la réponse (ou après le
               calculateur). Ordinateur : il reste visible à droite. */}
           {!guide.tool && <GuideTopicCta slug={slug} audience={guide.audience} className="mt-5 lg:hidden" />}
@@ -206,7 +211,7 @@ export default async function GuidePage({ params }: Props) {
           {guide.slug === "prix-seance-kine" && <PatientPriceTable lang={locale === "en" ? "en" : "fr"} />}
 
           <div className="mt-10 border-t border-slate-200/70 pt-2">
-            {text.sections.map((s) => (
+            {text.sections.map((s, i) => (
               <section key={s.heading} id={anchor(s.heading)} className="mt-10 scroll-mt-28">
                 <h2 className="font-display text-xl font-semibold leading-snug text-slate-900 sm:text-2xl">{s.heading}</h2>
                 {s.paragraphs.map((p) => (
@@ -223,6 +228,7 @@ export default async function GuidePage({ params }: Props) {
                   </ul>
                 )}
                 {s.table && <CompareTable table={s.table} locale={locale} />}
+                {visuals?.sections?.[i] && <GuideVisual visual={visuals.sections[i]} locale={locale === "en" ? "en" : "fr"} className="mt-8" />}
               </section>
             ))}
             {text.faq && text.faq.length > 0 && (

@@ -1,0 +1,215 @@
+// Images des guides (2026-12-21, Philippe : « des photos, des exemples de
+// l'appli » plutôt que du texte seul). Modèle : les guides d'Ahrefs montrent
+// leur outil à chaque étape. Seuls les guides dont le lecteur cherche un outil
+// en ont ; les guides de prix, cotation et remboursement n'en ont pas (mesure
+// en cours jusqu'au 10/01/2027).
+//
+// Écrans : public/guide-visuels/, captures de la démo publique (patients
+// fictifs), une par langue. À refaire si l'écran change dans l'appli.
+// Rendu : components/GuideVisual.tsx.
+import type { GuideLocale } from "@/lib/content/guides";
+
+type L = Record<GuideLocale, string>;
+
+/** Écrans de l'espace kiné : version ordinateur + version téléphone. */
+export type KineScreen = "accueil" | "fiche" | "editeur" | "patients";
+/** Écrans du patient (téléphone). */
+export type PatientScreen = "seance" | "progres" | "douleur";
+
+export interface Clip {
+  /** public/videos-demo/<file>.mp4 et .jpg */
+  file: string;
+  /** Filmée à la verticale. */
+  tall?: boolean;
+  label: L;
+}
+
+export type GuideVisual =
+  | { kind: "app"; screen: KineScreen; caption: L }
+  | { kind: "phones"; screens: { screen: PatientScreen; caption: L }[] }
+  | { kind: "steps"; steps: { title: L; text: L; kine?: KineScreen; patient?: PatientScreen }[] }
+  | { kind: "clips"; clips: Clip[]; caption: L }
+  | { kind: "bars"; title: L; bars: { label: L; value: number; display: L; ours?: boolean }[]; note: L }
+  | { kind: "copy"; title: L; lines: Record<GuideLocale, string[]> }
+  | { kind: "sheet"; title: L; text: L };
+
+export interface GuideVisuals {
+  /** Sous « En bref ». */
+  hero?: GuideVisual;
+  /** Après le texte de la partie n° (0 = première). */
+  sections?: Record<number, GuideVisual>;
+}
+
+const SEANCE: { screen: PatientScreen; caption: L } = {
+  screen: "seance",
+  caption: { fr: "Il suit l'exercice filmé", en: "They follow the filmed exercise" },
+};
+const DOULEUR: { screen: PatientScreen; caption: L } = {
+  screen: "douleur",
+  caption: { fr: "Il dit s'il a eu mal, et où", en: "They say if it hurt, and where" },
+};
+const PROGRES: { screen: PatientScreen; caption: L } = {
+  screen: "progres",
+  caption: { fr: "Il voit ses progrès", en: "They see their progress" },
+};
+
+export const GUIDE_VISUALS: Record<string, GuideVisuals> = {
+  "envoyer-exercices-video-patient": {
+    hero: {
+      kind: "clips",
+      clips: [
+        { file: "straight-leg-raise", label: { fr: "Élévation jambe tendue", en: "Straight leg raise" } },
+        { file: "salle-v-pallof-press", tall: true, label: { fr: "Pallof press", en: "Pallof press" } },
+      ],
+      caption: { fr: "Deux exercices de la bibliothèque EasyPhysio, filmés par un kiné.", en: "Two exercises from the EasyPhysio library, filmed by a physio." },
+    },
+    sections: {
+      1: {
+        kind: "steps",
+        steps: [
+          {
+            title: { fr: "Vous composez la séance", en: "You build the session" },
+            text: { fr: "Touchez les exercices à ajouter, puis réglez séries, répétitions ou temps de maintien.", en: "Tap the exercises to add, then set the sets, repetitions or hold time." },
+            kine: "editeur",
+          },
+          {
+            title: { fr: "Votre patient la suit chez lui", en: "Your patient follows it at home" },
+            text: { fr: "La vidéo, la dose et la consigne sont sur le même écran. Il coche ses séries, passe au suivant, puis dit s'il a eu mal.", en: "The video, the dose and the instructions share one screen. They tick off their sets, move on, then say whether it hurt." },
+            patient: "seance",
+          },
+          {
+            title: { fr: "Vous voyez ce qui a été fait", en: "You see what was done" },
+            text: { fr: "Séances faites, douleur, semaine par semaine. Ici, une douleur à 7 sur 10 : c'est le moment d'ajuster.", en: "Sessions done and pain, week by week. Here, pain at 7 out of 10: time to adjust." },
+            kine: "fiche",
+          },
+        ],
+      },
+      2: {
+        kind: "clips",
+        clips: [
+          { file: "glute-bridge", label: { fr: "Allongé : téléphone à l'horizontale", en: "Lying down: phone sideways" } },
+          { file: "salle-v-y-balance", tall: true, label: { fr: "Debout : à la verticale", en: "Standing: phone upright" } },
+        ],
+        caption: { fr: "Le corps entier tient dans l'image, sans zoom ni mouvement de caméra.", en: "The whole body fits in the frame, with no zoom or camera movement." },
+      },
+      3: {
+        kind: "copy",
+        title: { fr: "À écrire sous chaque vidéo", en: "To write under each video" },
+        lines: {
+          fr: ["Exercice :", "Séries × répétitions (ou secondes) :", "Repos entre les séries :", "Jours de la semaine :", "J'arrête et je vous préviens si :"],
+          en: ["Exercise:", "Sets × repetitions (or seconds):", "Rest between sets:", "Days of the week:", "I stop and tell you if:"],
+        },
+      },
+    },
+  },
+  "savoir-si-patient-fait-ses-exercices": {
+    hero: {
+      kind: "bars",
+      title: { fr: "Exercices faits en 12 semaines", en: "Exercises done over 12 weeks" },
+      bars: [
+        { label: { fr: "Notés dans le carnet", en: "Written in the diary" }, value: 220, display: { fr: "220", en: "220" } },
+        { label: { fr: "Comptés par le capteur", en: "Counted by the sensor" }, value: 176, display: { fr: "176", en: "176" }, ours: true },
+      ],
+      note: { fr: "Valeurs médianes, 54 adultes ayant mal au genou. Nicolson et al., JOSPT, 2018.", en: "Median values, 54 adults with knee pain. Nicolson et al., JOSPT, 2018." },
+    },
+    sections: {
+      2: {
+        kind: "copy",
+        title: { fr: "Les 4 questions à garder sous la main", en: "The 4 questions to keep at hand" },
+        lines: {
+          fr: ["Quel exercice avez-vous laissé de côté cette semaine ?", "À quel moment de la journée les faites-vous ?", "Montrez-moi le deuxième.", "Est-ce que l'un d'eux vous fait mal ?"],
+          en: ["Which exercise did you leave out this week?", "What time of day do you do them?", "Show me the second one.", "Does any of them hurt?"],
+        },
+      },
+      4: { kind: "app", screen: "fiche", caption: { fr: "La fiche de Thomas, patient fictif : 33 % des séances faites, douleur à 7 sur 10.", en: "Thomas, a fictional patient: 33% of sessions done, pain at 7 out of 10." } },
+    },
+  },
+  "fiche-exercices-kine-imprimer-pdf": {
+    sections: {
+      1: {
+        kind: "sheet",
+        title: { fr: "Fiche vierge, prête à imprimer", en: "Blank sheet, ready to print" },
+        text: { fr: "Une page A4, trois exercices, les jours à cocher. PDF gratuit, sans inscription.", en: "One A4 page, three exercises, days to tick. Free PDF, no sign-up." },
+      },
+      4: { kind: "app", screen: "editeur", caption: { fr: "La séance composée ici s'imprime ou s'enregistre en PDF, dessins compris.", en: "The session built here can be printed or saved as a PDF, drawings included." } },
+    },
+  },
+  "programme-exercices-domicile-patient": {
+    sections: { 4: { kind: "phones", screens: [SEANCE, DOULEUR] } },
+  },
+  "kine-du-sport-suivi-retour-au-sport": {
+    hero: {
+      kind: "clips",
+      clips: [
+        { file: "banded-clamshell", label: { fr: "Clamshell avec élastique", en: "Banded clamshell" } },
+        { file: "salle-v-y-balance", tall: true, label: { fr: "Y-balance", en: "Y-balance" } },
+      ],
+      caption: { fr: "Au cabinet ou en salle : le sportif retrouve l'exercice filmé sur son téléphone.", en: "At the practice or in the gym: athletes find the filmed exercise on their phone." },
+    },
+    sections: {
+      3: { kind: "app", screen: "accueil", caption: { fr: "Le tableau de bord de la démo : qui a mal, qui n'a rien fait depuis 12 jours.", en: "The demo dashboard: who is in pain, who has done nothing for 12 days." } },
+    },
+  },
+  "suivi-entre-seances-kine-remuneration": {
+    sections: {
+      0: { kind: "app", screen: "patients", caption: { fr: "La liste de la démo : une ligne par patient, les alertes en premier.", en: "The demo list: one line per patient, alerts first." } },
+    },
+  },
+  "logiciel-exercices-kine-gratuit": {
+    sections: {
+      0: { kind: "app", screen: "editeur", caption: { fr: "Composer une séance : les exercices à droite, le programme à gauche.", en: "Building a session: exercises on the right, the programme on the left." } },
+      4: { kind: "phones", screens: [SEANCE, PROGRES] },
+    },
+  },
+  "comparatif-logiciel-exercices-kine": {
+    hero: {
+      kind: "bars",
+      title: { fr: "Prix par mois pour un kiné seul", en: "Monthly price for one physio" },
+      bars: [
+        { label: { fr: "Hexfit Solo", en: "Hexfit Solo" }, value: 50, display: { fr: "50 €", en: "€50" } },
+        { label: { fr: "Andrew Lite", en: "Andrew Lite" }, value: 34.9, display: { fr: "34,90 €", en: "€34.90" } },
+        { label: { fr: "Axomove Exercices", en: "Axomove Exercises" }, value: 30, display: { fr: "30 €", en: "€30" } },
+        { label: { fr: "Physiom", en: "Physiom" }, value: 24.9, display: { fr: "24,90 €", en: "€24.90" } },
+        { label: { fr: "Physitrack", en: "Physitrack" }, value: 23.99, display: { fr: "23,99 $ HT", en: "$23.99 excl. tax" } },
+        { label: { fr: "KineHub Essentiel", en: "KineHub Essentiel" }, value: 19, display: { fr: "19 €", en: "€19" } },
+        { label: { fr: "Weasyo", en: "Weasyo" }, value: 0, display: { fr: "Gratuit", en: "Free" } },
+        { label: { fr: "EasyPhysio (nous)", en: "EasyPhysio (us)" }, value: 0, display: { fr: "Gratuit", en: "Free" }, ours: true },
+      ],
+      note: {
+        fr: "Prix affichés par les éditeurs entre le 25/11 et le 21/12/2026. La barre Physitrack est en dollars. Avec EasyPhysio, c'est le patient qui paie s'il souscrit.",
+        en: "Prices shown by each vendor between 25/11 and 21/12/2026. The Physitrack bar is in dollars. With EasyPhysio, the patient pays if they subscribe.",
+      },
+    },
+    sections: {
+      2: { kind: "app", screen: "fiche", caption: { fr: "Ce qu'il faut pouvoir voir entre deux rendez-vous. Ici, la démo d'EasyPhysio.", en: "What you should be able to see between appointments. Here, the EasyPhysio demo." } },
+    },
+  },
+  "alternative-physitrack": {
+    sections: { 4: { kind: "phones", screens: [SEANCE, DOULEUR] } },
+  },
+  "alternative-medbridge": {
+    sections: { 4: { kind: "app", screen: "editeur", caption: { fr: "Composer une séance dans la démo, sans inscription.", en: "Building a session in the demo, no sign-up." } } },
+  },
+  "alternative-wibbi-physiotec": {
+    sections: { 4: { kind: "app", screen: "fiche", caption: { fr: "La fiche patient dans EasyPhysio : douleur, séances faites, programme semaine par semaine.", en: "The patient page in EasyPhysio: pain, sessions done, programme week by week." } } },
+  },
+  "alternative-simpleset": {
+    sections: { 4: { kind: "phones", screens: [SEANCE, PROGRES] } },
+  },
+  "alternative-rehab-my-patient": {
+    sections: { 4: { kind: "app", screen: "accueil", caption: { fr: "Le tableau de bord de la démo : les patients à rappeler en premier.", en: "The demo dashboard: patients to contact first." } } },
+  },
+  "exercices-kine-a-la-maison": {
+    sections: {
+      1: {
+        kind: "copy",
+        title: { fr: "À remplir devant votre kiné", en: "To fill in with your physio" },
+        lines: {
+          fr: ["Mes jours :", "Répétitions, séries, repos :", "Ce que je dois sentir, ce qui doit me faire arrêter :", "Si je n'ai que 5 minutes :", "Si je rate une séance :", "En cas de doute, j'appelle :"],
+          en: ["My days:", "Repetitions, sets, rest:", "What I should feel, and what should make me stop:", "If I only have 5 minutes:", "If I miss a session:", "If in doubt, I call:"],
+        },
+      },
+      4: { kind: "phones", screens: [{ screen: "seance", caption: { fr: "Vous suivez l'exercice filmé", en: "You follow the filmed exercise" } }, { screen: "douleur", caption: { fr: "Vous dites si ça a fait mal", en: "You say if it hurt" } }] },
+    },
+  },
+};

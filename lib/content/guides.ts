@@ -667,16 +667,12 @@ export const GUIDES: Guide[] = [
     slug: "savoir-si-patient-fait-ses-exercices",
     audience: "kine",
     published: "2026-11-25",
-    updated: "2026-12-20",
+    updated: "2026-12-21",
     text: {
       fr: {
         title: "Savoir si votre patient fait ses exercices à la maison",
         summary: "Demander ne suffit pas : dans une étude de 2018, les patients notaient 220 exercices dans leur carnet quand un capteur caché en comptait 176. Le plus simple reste un relevé fait au moment de la séance, sur le téléphone, avec la douleur notée.",
         faq: [
-          {
-            q: "Comment savoir si mon patient fait ses exercices ?",
-            a: "Faites noter chaque séance au moment où elle est faite, plutôt que de mémoire. Dans une étude de 2018, le carnet papier surestimait le nombre d'exercices d'environ un quart par rapport à un capteur."
-          },
           {
             q: "Une application est-elle plus fiable qu'un carnet ?",
             a: "Elle enregistre la date au moment de la séance, ce qu'un carnet rempli la veille du rendez-vous ne fait pas. Elle ne prouve pas que le mouvement a été bien fait. Aucune étude n'a encore comparé EasyPhysio à un capteur."
@@ -692,7 +688,7 @@ export const GUIDES: Guide[] = [
             heading: "Peut-on croire un patient qui dit avoir fait ses exercices ?",
             paragraphs: [
               "En 2018, une équipe australienne a caché un capteur de mouvement dans le lest de cheville de 54 adultes souffrant du genou. Pendant 12 semaines, ils ont aussi tenu un carnet papier. Résultat médian : 220 exercices notés dans le carnet, 176 comptés par le capteur.",
-              "L'écart est d'un quart. Les auteurs jugent aussi peu fiable la note sur 10 que le patient donne à sa propre assiduité. Ce n'est pas forcément un mensonge : on remplit le carnet la veille du rendez-vous, de mémoire."
+              "L'écart est d'un quart. Les auteurs jugent aussi peu fiable la note sur 10 que le patient donne à sa propre assiduité. Ce n'est pas forcément un mensonge : rempli de mémoire, un carnet se trompe facilement."
             ]
           },
           {
@@ -712,13 +708,7 @@ export const GUIDES: Guide[] = [
           },
           {
             heading: "Que demander pour avoir une vraie réponse ?",
-            paragraphs: ["« Vous avez fait vos exercices ? » appelle un oui. Ces questions ouvrent la discussion :"],
-            bullets: [
-              "« Quel exercice avez-vous laissé de côté cette semaine ? » ;",
-              "« À quel moment de la journée les faites-vous ? » : pas de réponse précise, pas d'habitude ;",
-              "« Montrez-moi le deuxième » : un mouvement hésitant en dit long ;",
-              "« Est-ce que l'un d'eux vous fait mal ? »"
-            ]
+            paragraphs: ["« Vous avez fait vos exercices ? » appelle un oui. Ces questions ouvrent la discussion. Une réponse vague sur l'heure, ou un geste hésitant, en dit long."]
           },
           {
             heading: "Qui risque de décrocher ?",
@@ -758,10 +748,6 @@ export const GUIDES: Guide[] = [
         summary: "Asking is not enough: in a 2018 study, patients wrote down 220 exercises in their diary while a hidden sensor counted 176. The simplest fix is a record made at the time of the session, on the phone, with pain rated.",
         faq: [
           {
-            q: "How do I know if my patient does their exercises?",
-            a: "Have each session recorded when it is done rather than from memory. In a 2018 study, paper diaries overestimated the number of exercises by about a quarter compared with a sensor."
-          },
-          {
             q: "Is an app more reliable than a diary?",
             a: "It records the date at the time of the session, which a diary filled in the night before does not. It doesn't prove the movement was done well. No study has yet compared EasyPhysio with a sensor."
           },
@@ -776,7 +762,7 @@ export const GUIDES: Guide[] = [
             heading: "Can you believe a patient who says they did their exercises?",
             paragraphs: [
               "In 2018, a research team hid a motion sensor in the ankle weight of 54 adults with knee pain. For 12 weeks they also kept a paper diary. Median result: 220 exercises written in the diary, 176 counted by the sensor.",
-              "That is a gap of one quarter. The authors also found that patients' own 0 to 10 rating of their adherence was not very reliable. It isn't necessarily lying: diaries get filled in the night before the appointment, from memory."
+              "That is a gap of one quarter. The authors also found that patients' own 0 to 10 rating of their adherence was not very reliable. It isn't necessarily lying: filled in from memory, a diary can easily be wrong."
             ]
           },
           {
@@ -796,13 +782,7 @@ export const GUIDES: Guide[] = [
           },
           {
             heading: "What should you ask to get a real answer?",
-            paragraphs: ["\"Did you do your exercises?\" invites a yes. These questions open the conversation:"],
-            bullets: [
-              "\"Which exercise did you skip this week?\";",
-              "\"What time of day do you do them?\": no clear answer, no habit;",
-              "\"Show me the second one\": a hesitant movement says a lot;",
-              "\"Does any of them hurt?\""
-            ]
+            paragraphs: ["\"Did you do your exercises?\" invites a yes. These questions open the conversation. A vague answer about the time, or a hesitant movement, says a lot."]
           },
           {
             heading: "Who is likely to drop off?",
@@ -843,11 +823,11 @@ export const GUIDES: Guide[] = [
     slug: "envoyer-exercices-video-patient",
     audience: "kine",
     published: "2026-11-25",
-    updated: "2026-12-20",
+    updated: "2026-12-21",
     text: {
       fr: {
         title: "Envoyer des exercices en vidéo à vos patients",
-        summary: "Pour envoyer une vidéo d'exercice à un patient, évitez l'e-mail ordinaire, que la CNIL ne juge pas sûr a priori pour des données de santé. Restent la messagerie de Mon espace santé, où vous écrivez en premier, ou une application hébergée chez un hébergeur certifié HDS.",
+        summary: "Pour un document isolé, utilisez la messagerie de Mon espace santé. Pour une séance complète, une application montre la vidéo, la dose et l'ordre, puis vous dit si c'est fait. Évitez l'e-mail ordinaire : la CNIL ne le juge pas sûr a priori pour des données de santé.",
         faq: [
           {
             q: "Puis-je envoyer une vidéo d'exercice par WhatsApp ?",
@@ -880,10 +860,9 @@ export const GUIDES: Guide[] = [
             }
           },
           {
-            heading: "Écrire à un patient par Mon espace santé",
+            heading: "Envoyer une séance filmée en trois étapes",
             paragraphs: [
-              "Le patient a une messagerie sécurisée dès que son espace existe, sauf s'il s'y est opposé. Selon l'Agence du Numérique en Santé, seul le professionnel peut ouvrir la conversation, depuis sa boîte MSSanté. Le patient ne voit que votre nom, pas votre adresse.",
-              "Pour arrêter les échanges, envoyez-lui un message dont l'objet contient seulement [FIN]. C'est une bonne solution pour un document ponctuel. Elle ne vous dira pas si l'exercice a été fait."
+              "Avec EasyPhysio, vous partez d'exercices filmés par un kiné ou animés, ou vous ajoutez vos propres vidéos (MP4 ou MOV)."
             ]
           },
           {
@@ -901,14 +880,14 @@ export const GUIDES: Guide[] = [
           {
             heading: "Que doit-on lire à côté de la vidéo ?",
             paragraphs: [
-              "Une vidéo montre le geste, pas la dose. Ajoutez toujours le nombre de répétitions et de séries, le temps de repos, le nombre de jours par semaine et ce qui doit faire arrêter. Sans cela, le patient refait ce qu'il a vu, une fois."
+              "Une vidéo montre le geste, pas la dose. Si vous l'envoyez hors d'une application, copiez ces cinq lignes et remplissez-les."
             ]
           },
           {
-            heading: "Dans EasyPhysio",
+            heading: "Écrire à un patient par Mon espace santé",
             paragraphs: [
-              "Vous composez la séance à partir d'exercices filmés par un kiné ou animés, et vous pouvez ajouter les vôtres (MP4 ou MOV). Le patient la suit sur son téléphone, en plein écran et sans son, avec les séries, les répétitions et un minuteur pour les maintiens, puis note sa douleur. Les données de santé sont hébergées en France chez un hébergeur certifié HDS.",
-              "La [démo](/demo) montre ce que reçoit le patient, sans compte à créer."
+              "Le patient a une messagerie sécurisée dès que son espace existe, sauf s'il s'y est opposé. Selon l'Agence du Numérique en Santé, seul le professionnel peut ouvrir la conversation, depuis sa boîte MSSanté. Le patient ne voit que votre nom, pas votre adresse.",
+              "Pour arrêter les échanges, envoyez-lui un message dont l'objet contient seulement [FIN]. C'est une bonne solution pour un document ponctuel. Elle ne vous dira pas si l'exercice a été fait."
             ]
           }
         ],
@@ -929,7 +908,7 @@ export const GUIDES: Guide[] = [
       },
       en: {
         title: "Sending exercise videos to your patients",
-        summary: "To send an exercise video to a patient in France, avoid ordinary email, which the data protection authority (CNIL) does not consider safe by default for health data. That leaves the Mon espace santé secure mailbox, where you write first, or an app on a certified health-data host.",
+        summary: "In France, use the Mon espace santé secure mailbox for a one-off document. For a full session, an app shows the video, the dose and the order, then tells you if it was done. Avoid ordinary email: the data protection authority (CNIL) does not consider it safe by default for health data.",
         faq: [
           {
             q: "Can I send an exercise video on WhatsApp?",
@@ -962,10 +941,9 @@ export const GUIDES: Guide[] = [
             }
           },
           {
-            heading: "Writing to a patient through Mon espace santé",
+            heading: "Sending a filmed session in three steps",
             paragraphs: [
-              "Patients in France have a secure mailbox as soon as their Mon espace santé exists, unless they opted out. According to the Agence du Numérique en Santé, only the professional can start the conversation, from their MSSanté mailbox. The patient sees your name, not your address.",
-              "To end the exchange, send a message whose subject is only [FIN]. It suits a one-off document. It won't tell you whether the exercise was done."
+              "With EasyPhysio, you start from exercises filmed by a physio or animated, or add your own videos (MP4 or MOV)."
             ]
           },
           {
@@ -983,14 +961,14 @@ export const GUIDES: Guide[] = [
           {
             heading: "What should be written next to the video?",
             paragraphs: [
-              "A video shows the movement, not the dose. Always add the number of repetitions and sets, the rest time, the days per week and what should make them stop. Without it, the patient repeats what they saw, once."
+              "A video shows the movement, not the dose. If you send it outside an app, copy these five lines and fill them in."
             ]
           },
           {
-            heading: "In EasyPhysio",
+            heading: "Writing to a patient through Mon espace santé",
             paragraphs: [
-              "You build the session from exercises filmed by a physio or animated, and can add your own (MP4 or MOV). The patient follows it on their phone, full screen and without sound, with sets, repetitions and a timer for holds, then rates their pain. Health data is hosted in France with a certified health-data host.",
-              "The [demo](/demo) shows what the patient receives, with no account needed."
+              "Patients in France have a secure mailbox as soon as their Mon espace santé exists, unless they opted out. According to the Agence du Numérique en Santé, only the professional can start the conversation, from their MSSanté mailbox. The patient sees your name, not your address.",
+              "To end the exchange, send a message whose subject is only [FIN]. It suits a one-off document. It won't tell you whether the exercise was done."
             ]
           }
         ],
@@ -1015,7 +993,7 @@ export const GUIDES: Guide[] = [
     slug: "fiche-exercices-kine-imprimer-pdf",
     audience: "kine",
     published: "2026-12-06",
-    updated: "2026-12-20",
+    updated: "2026-12-21",
     text: {
       fr: {
         title: "Fiche d'exercices kiné à imprimer : quoi écrire, papier ou PDF",
@@ -1059,14 +1037,8 @@ export const GUIDES: Guide[] = [
             }
           },
           {
-            heading: "Un modèle à recopier",
-            paragraphs: ["À adapter, sur une page, en gros caractères :"],
-            bullets: [
-              "En haut : prénom du patient, date, date du prochain rendez-vous ;",
-              "Pour chaque exercice : nom, deux dessins, dose, matériel, « je m'arrête si… » ;",
-              "Au milieu : une case à cocher par jour prévu ;",
-              "En bas : « Ce qui m'a gêné cette semaine : … » et votre téléphone."
-            ]
+            heading: "Un modèle à imprimer (PDF gratuit)",
+            paragraphs: ["Imprimez cette fiche, dessinez ou collez les images, et remplissez-la avec le patient avant qu'il parte. Écrivez gros."]
           },
           {
             heading: "Papier ou application : que dit l'essai ?",
@@ -1141,14 +1113,8 @@ export const GUIDES: Guide[] = [
             }
           },
           {
-            heading: "A template to copy",
-            paragraphs: ["Adapt it, on one page, in large type:"],
-            bullets: [
-              "At the top: patient's first name, date, date of the next appointment;",
-              "For each exercise: name, two drawings, dose, equipment, \"I stop if…\";",
-              "In the middle: one tick box per planned day;",
-              "At the bottom: \"What bothered me this week: …\" and your phone number."
-            ]
+            heading: "A template to print (free PDF)",
+            paragraphs: ["Print this sheet, draw or stick in the pictures, and fill it in with the patient before they leave. Write large."]
           },
           {
             heading: "Paper or app: what did the trial find?",
@@ -3078,7 +3044,7 @@ export const GUIDES: Guide[] = [
     slug: "exercices-kine-a-la-maison",
     audience: "patient",
     published: "2026-11-16",
-    updated: "2026-12-20",
+    updated: "2026-12-21",
     text: {
       fr: {
         title: "Exercices de kiné à la maison : comment s'y tenir",
@@ -3108,15 +3074,7 @@ export const GUIDES: Guide[] = [
           },
           {
             heading: "6 questions à poser avant de quitter le cabinet",
-            paragraphs: ["Notez les réponses sur votre téléphone, devant lui :"],
-            bullets: [
-              "quels jours, et combien de fois par semaine ?",
-              "combien de répétitions, de séries, et combien de repos entre les deux ?",
-              "qu'est-ce que je dois sentir, et qu'est-ce qui doit me faire arrêter ?",
-              "si je n'ai que cinq minutes, lequel est le plus important ?",
-              "si je rate une séance, est-ce que je la rattrape ?",
-              "comment vous joindre si j'ai un doute ?"
-            ]
+            paragraphs: ["Copiez cette liste sur votre téléphone et remplissez-la devant lui."]
           },
           {
             heading: "Quand ça coince à la maison",
@@ -3185,15 +3143,7 @@ export const GUIDES: Guide[] = [
           },
           {
             heading: "6 questions to ask before you leave the clinic",
-            paragraphs: ["Write the answers on your phone, in front of them:"],
-            bullets: [
-              "which days, and how many times a week?",
-              "how many repetitions and sets, and how much rest in between?",
-              "what should I feel, and what should make me stop?",
-              "if I only have five minutes, which one matters most?",
-              "if I miss a session, do I make it up?",
-              "how do I reach you if I'm unsure?"
-            ]
+            paragraphs: ["Copy this list to your phone and fill it in with your physio."]
           },
           {
             heading: "When you get stuck at home",
