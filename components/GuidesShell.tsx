@@ -6,6 +6,7 @@ import SiteFooter from "@/components/SiteFooter";
 import WaitlistForm from "@/components/WaitlistForm";
 import { SIGNUPS_OPEN } from "@/lib/launchFlags";
 import { localizedHref } from "@/lib/i18n/localizedPaths";
+import { guideCta } from "@/lib/content/guideCta";
 
 // Cadre des pages /guides : même fond que l'accueil (halo bleu + grain),
 // même en-tête et même pied de page, pour que les guides fassent partie du site.
@@ -87,35 +88,39 @@ export async function GuideCta({ audience, source = "guides" }: { audience: "kin
 }
 
 /**
- * Rappel court placé tôt dans un guide (audit du 2026-12-20 : sur téléphone, le
- * premier bouton arrivait à 84 % de la page). Kiné : compte ou démo ; patient :
- * il ne peut pas s'inscrire seul, donc le message prêt à envoyer à son kiné.
+ * Bouton propre au sujet du guide (2026-12-21) : le même texte partout ne
+ * disait rien à qui cherche une cotation ou un prix. Kiné : la démo d'abord,
+ * ouverte sur l'écran qui répond au sujet (l'en-tête propose déjà le compte) ;
+ * patient : il ne peut pas s'inscrire seul, donc le message pour son kiné.
  */
-export async function GuideInlineCta({ audience, source = "guides" }: { audience: "kine" | "patient"; source?: string }) {
+export async function GuideTopicCta({ slug, audience, className = "" }: { slug: string; audience: "kine" | "patient"; className?: string }) {
   const t = await getTranslations("home.guides");
-  const patient = audience === "patient";
   if (!SIGNUPS_OPEN) return null;
+  const patient = audience === "patient";
+  const { topic, screen } = guideCta(slug, audience);
+  const links = patient
+    ? [{ href: "/demo/patient", label: t("ctaPatientDemo") }]
+    : [
+        { href: "/signup/kine", label: t("inlineKineButton") },
+        { href: await kineCallHref(`guide-${slug}`), label: t("inlineKineCall") },
+      ];
   return (
-    <aside className="mt-8 rounded-2xl border border-slate-200/70 bg-white p-5">
-      <p className="leading-relaxed text-slate-700">{patient ? t("inlinePatientBody") : t("inlineKineBody")}</p>
-      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-medium">
-        <Link
-          href={patient ? "/signup/patient" : "/signup/kine"}
-          className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-5 py-2.5 text-white transition hover:bg-blue-700"
-        >
-          {patient ? t("inlinePatientButton") : t("inlineKineButton")}
-          <ArrowRight className="h-4 w-4" strokeWidth={2} />
-        </Link>
-        {!patient && (
-          <Link href={await kineCallHref(source)} className="py-2 text-blue-600 underline-offset-4 hover:underline">
-            {t("inlineKineCall")}
+    <aside className={`rounded-2xl border border-slate-200/70 bg-white p-5 ${className}`}>
+      <p className="font-display text-lg font-semibold leading-snug text-slate-900">{t(`cta.${topic}.title`)}</p>
+      <p className="mt-1.5 text-[0.95rem] leading-snug text-slate-600">{t(`cta.${topic}.body`)}</p>
+      <Link
+        href={patient ? "/signup/patient" : `/demo/kine${screen ? `?ecran=${screen}` : ""}`}
+        className="mt-4 flex items-center justify-center gap-1.5 rounded-full bg-blue-600 px-5 py-2.5 text-center text-sm font-medium text-white transition hover:bg-blue-700 active:scale-[0.98]"
+      >
+        {patient ? t("inlinePatientButton") : t("ctaDemo")}
+        <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={2} />
+      </Link>
+      <div className="mt-2 flex flex-wrap justify-center gap-x-4 text-sm font-medium">
+        {links.map((l) => (
+          <Link key={l.href} href={l.href} className="py-1.5 text-blue-600 underline-offset-4 hover:underline">
+            {l.label}
           </Link>
-        )}
-        {!patient && (
-          <Link href="/demo" className="py-2 text-blue-600 underline-offset-4 hover:underline">
-            {t("inlineKineDemo")}
-          </Link>
-        )}
+        ))}
       </div>
     </aside>
   );

@@ -154,3 +154,13 @@ Non touchés, car modifiés le 20/12 et en cours de mesure : cotation, ordonnanc
 **Non relevé cette fois** : PostHog /embed/, liens entrants, inspection d'indexation (navigateur : seule la Search Console a été lue). Aucun usage des calculateurs intégrés connu.
 
 **Décision** : aucun changement de contenu. Les guides prix, cotation, ordonnance ont été modifiés le 20/12 (< 3 semaines) et les écarts de position sont trop petits pour conclure. À comparer à partir du 10/01.
+
+### 21/12/2026 (soir) : audit vitesse, visibilité et guides
+
+**Vitesse (ancienne et nouvelle version construites sur le même ordinateur)** : connexion sur ordinateur, 119 → 58 requêtes et 417 → 53 images ; démo kiné, 20 → 2 préchargements inutiles, 728 → 513 Ko, note téléphone médiane 59 → 63 (3 essais) ; connexion sur téléphone : inchangée (50 → 51). « Retour » instantané sur les guides (`READING_PAGES`, next.config.ts).
+
+**Assistants IA** : 3 recherches (logiciel kiné gratuit, avis EasyPhysio, alternative gratuite à Physitrack) : EasyPhysio n'apparaît dans aucune ; Physitrack domine avec ses propres comparatifs. Moteur américain, à prendre avec prudence.
+
+**Guides** : bouton propre à chaque sujet dès le haut, qui reste à l'écran sur ordinateur, et ouvre l'écran de démo correspondant. Trois guides réécrits (FR et EN) : logiciel gratuit, comparatif (vrai tableau de prix en premier), Physitrack. Contenu de prix, cotation et ordonnance non touché (mesure en cours). Données structurées ajoutées sur /kine, /demo et /guides.
+
+À comparer à partir du 10/01 : ouvertures de /demo/kine et /signup/kine venues des guides. Le bouton des guides change ce jour-là pour tous les guides, y compris ceux en cours de mesure : la position Google reste comparable, pas les clics vers la démo.

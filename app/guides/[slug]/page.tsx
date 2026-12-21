@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { Fragment } from "react";
 import { notFound } from "next/navigation";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
-import GuidesShell, { GuideCta, GuideInlineCta } from "@/components/GuidesShell";
+import GuidesShell, { GuideCta, GuideTopicCta } from "@/components/GuidesShell";
 import Reveal from "@/components/Reveal";
 import GuideTool from "@/components/GuideTools";
 import EmbedCode from "@/components/EmbedCode";
@@ -149,8 +148,9 @@ export default async function GuidePage({ params }: Props) {
           ...(text.faq?.length ? [faqLd(text.faq.map((f) => ({ question: f.q, answer: f.a.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1") })))] : []),
         )}
       />
-      <main className="mx-auto max-w-5xl px-6 pt-32 sm:pt-40">
-        <article className="mx-auto max-w-2xl">
+      <main className="mx-auto max-w-5xl px-6 pt-24 sm:pt-28">
+        <div className="lg:grid lg:grid-cols-[minmax(0,42rem)_15.5rem] lg:justify-between lg:gap-10">
+        <article className="mx-auto w-full max-w-2xl lg:mx-0">
           <header className="animate-[pageIn_0.22s_ease-out_both]">
             <nav aria-label={t("breadcrumb")} className="flex items-center gap-1 text-sm text-slate-500">
               <Link href={guidesHref} prefetch className="font-medium text-blue-600 hover:underline">{t("title")}</Link>
@@ -160,23 +160,29 @@ export default async function GuidePage({ params }: Props) {
             <h1 className="font-display mt-4 text-3xl font-semibold leading-[1.15] tracking-tight text-slate-900 sm:text-[2.4rem]">
               {text.title}
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-slate-600">{text.description}</p>
+            {/* « En bref » répond déjà : la description ne reste que pour Google
+                (2026-12-21 : elle disait deux fois la même chose avant la réponse). */}
+            {!text.summary && <p className="mt-5 text-lg leading-relaxed text-slate-600">{text.description}</p>}
             {/* Auteur visible (expérience vécue, E-E-A-T) — même nom que articleLd. */}
-            <p className="mt-4 text-sm text-slate-500">
+            <p className="mt-3 text-sm text-slate-500">
               {t("byline", { name: AUTHOR })} · {t("updated", { date: updated })}
             </p>
           </header>
 
           {text.summary && (
-            <div className="mt-8 rounded-2xl border-l-4 border-blue-500 bg-blue-50/60 px-5 py-4">
+            <div className="mt-5 rounded-2xl border-l-4 border-blue-500 bg-blue-50/60 px-5 py-4">
               <p className="text-xs font-semibold uppercase tracking-wide text-blue-700">{t("summary")}</p>
               <p className="mt-1.5 text-[1.0625rem] leading-relaxed text-slate-800"><RichText text={text.summary} locale={locale} /></p>
             </div>
           )}
 
+          {/* Téléphone et tablette : le bouton juste après la réponse (ou après le
+              calculateur). Ordinateur : il reste visible à droite. */}
+          {!guide.tool && <GuideTopicCta slug={slug} audience={guide.audience} className="mt-5 lg:hidden" />}
+
           {/* Menu repliable : va droit à la bonne partie (audit du 2026-12-20). */}
           {toc.length >= 4 && (
-            <details className="group mt-6">
+            <details className="group mt-6 lg:hidden">
               <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 py-1 text-sm font-medium text-blue-600 [&::-webkit-details-marker]:hidden">
                 <ChevronRight className="h-4 w-4 transition group-open:rotate-90" strokeWidth={2} />
                 {t("onThisPage", { count: toc.length })}
@@ -194,15 +200,14 @@ export default async function GuidePage({ params }: Props) {
           )}
 
           {guide.tool && <GuideTool tool={guide.tool} />}
-          {guide.tool && <GuideInlineCta audience={guide.audience} source={`guide-${slug}`} />}
+          {guide.tool && <GuideTopicCta slug={slug} audience={guide.audience} className="mt-8 lg:hidden" />}
           {guide.tool && <EmbedCode tool={guide.tool} slug={guide.slug} title={text.title} />}
           {guide.tool === "cotation" && <CotationTable />}
           {guide.slug === "prix-seance-kine" && <PatientPriceTable lang={locale === "en" ? "en" : "fr"} />}
 
           <div className="mt-10 border-t border-slate-200/70 pt-2">
-            {text.sections.map((s, i) => (
-              <Fragment key={s.heading}>
-              <section id={anchor(s.heading)} className="mt-10 scroll-mt-28">
+            {text.sections.map((s) => (
+              <section key={s.heading} id={anchor(s.heading)} className="mt-10 scroll-mt-28">
                 <h2 className="font-display text-xl font-semibold leading-snug text-slate-900 sm:text-2xl">{s.heading}</h2>
                 {s.paragraphs.map((p) => (
                   <p key={p} className="mt-4 text-[1.0625rem] leading-relaxed text-slate-700"><RichText text={p} locale={locale} /></p>
@@ -219,9 +224,6 @@ export default async function GuidePage({ params }: Props) {
                 )}
                 {s.table && <CompareTable table={s.table} locale={locale} />}
               </section>
-              {/* Guide sans calculateur : rappel après la première partie. */}
-              {i === 0 && !guide.tool && <GuideInlineCta audience={guide.audience} source={`guide-${slug}`} />}
-              </Fragment>
             ))}
             {text.faq && text.faq.length > 0 && (
               <section id="faq" className="mt-10 scroll-mt-28">
@@ -255,6 +257,26 @@ export default async function GuidePage({ params }: Props) {
             <p className="mt-1.5">{t("authorBody", { name: AUTHOR })}</p>
           </aside>
         </article>
+
+        {/* Ordinateur : bouton et menu restent à l'écran pendant la lecture. */}
+        <div className="max-lg:hidden">
+          <div className="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto">
+            <GuideTopicCta slug={slug} audience={guide.audience} />
+            {toc.length >= 4 && (
+              <nav aria-label={t("onThisPage", { count: toc.length })} className="mt-6">
+                <p className="text-sm font-semibold text-slate-900">{t("tocTitle")}</p>
+                <ol className="mt-2 space-y-0.5 border-l border-slate-200 pl-3.5">
+                  {toc.map((x) => (
+                    <li key={x.id}>
+                      <a href={`#${x.id}`} className="block py-1 text-sm leading-snug text-slate-600 hover:text-blue-600">{x.label}</a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            )}
+          </div>
+        </div>
+        </div>
 
         <Reveal>
           <section className="mt-20 sm:mt-24">

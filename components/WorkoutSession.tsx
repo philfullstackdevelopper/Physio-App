@@ -7,7 +7,7 @@
 // =============================================================================
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { useTranslations } from "next-intl";
 import { CheckCircle2, Check, Play, Repeat2, Dumbbell, Timer, X, ArrowRight, ShieldAlert, SkipForward, Maximize2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";

@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import GuidesShell from "@/components/GuidesShell";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbLd, graph } from "@/lib/seo/structuredData";
+import { siteConfig } from "@/lib/site";
 import CallBooking, { type CallDay } from "@/components/CallBooking";
 import FaqSection from "@/components/FaqSection";
 import PhoneMockup from "@/components/PhoneMockup";
@@ -37,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = t("metaTitle");
   const description = t("metaDescription");
   const alternates = bilingualAlternates("/kine", await getLocale());
-  return { title, description, alternates, openGraph: { title, description, url: alternates.canonical } };
+  return { title, description, alternates, openGraph: { title, description, url: alternates.canonical, images: ["/opengraph-image"] } };
 }
 
 async function callDays(locale: Locale): Promise<CallDay[]> {
@@ -86,6 +89,23 @@ export default async function KineCallPage({ searchParams }: { searchParams: Pro
 
   return (
     <GuidesShell>
+      <JsonLd
+        data={graph(
+          {
+            "@type": "ContactPage",
+            name: t("metaTitle"),
+            description: t("metaDescription"),
+            url: bilingualAlternates("/kine", locale).canonical,
+            inLanguage: locale === "en" ? "en" : "fr-FR",
+            about: { "@id": `${siteConfig.url}/#application` },
+            isPartOf: { "@id": `${siteConfig.url}/#site` },
+          },
+          breadcrumbLd([
+            { name: siteConfig.name, url: `${siteConfig.url}${localizedHref("/", locale)}` },
+            { name: t("metaTitle"), url: bilingualAlternates("/kine", locale).canonical },
+          ]),
+        )}
+      />
       <main className="mx-auto max-w-6xl px-6">
         {/* Même grille que le haut de l'accueil ; la réservation remplace les boutons. */}
         <section className="flex flex-col gap-4 pb-4 pt-20 sm:pt-28 lg:min-h-dvh lg:grid lg:grid-cols-[minmax(0,41rem)_18rem] lg:content-center lg:items-center lg:justify-center lg:gap-16 lg:pb-6 lg:pt-24 lg:short:h-dvh lg:short:grid-rows-[minmax(0,1fr)] lg:short:pt-20">

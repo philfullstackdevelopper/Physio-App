@@ -2,7 +2,7 @@
 // « premium et pro ») : qui enrichit la bibliothèque (pile d'initiales, comme
 // les contributeurs d'un dépôt GitHub), ce que le kiné a publié, et son titre
 // « Contributeur EasyPhysio » à partir de 5 — sans barre ni trophée.
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { BadgeCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { AuthorAvatar } from "@/components/ContributorCredit";

@@ -115,6 +115,6 @@ export const config = {
      * - ingest (mesure d'audience PostHog, réécrite dans next.config.ts)
      * - image assets
      */
-    "/((?!_next/static|_next/image|favicon.ico|ingest|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|ingest|.*\\.(?:svg|png|jpg|jpeg|gif|webp|mp4|woff2)$).*)",
   ],
 };

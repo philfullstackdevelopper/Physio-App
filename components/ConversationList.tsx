@@ -15,7 +15,7 @@
 // =============================================================================
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { SquarePen } from "lucide-react";
 import { filterConversations, type ConversationRow } from "@/lib/dashboard/conversations";
 import { relativeDay } from "@/lib/format/relativeDay";

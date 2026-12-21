@@ -35,6 +35,22 @@ export default async function GuidesPage() {
             { name: siteConfig.name, url: `${siteConfig.url}${localizedHref("/", locale)}` },
             { name: t("title"), url: `${siteConfig.url}${localizedHref("/guides", locale)}` },
           ]),
+          // Liste des guides pour les moteurs et les assistants IA (2026-12-21).
+          {
+            "@type": "CollectionPage",
+            name: t("heading"),
+            url: `${siteConfig.url}${localizedHref("/guides", locale)}`,
+            inLanguage: locale,
+            mainEntity: {
+              "@type": "ItemList",
+              itemListElement: groups.flatMap((gr) => gr.items).map((it, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                name: it.title,
+                url: `${siteConfig.url}${localizedHref(`/guides/${it.slug}`, locale)}`,
+              })),
+            },
+          },
         )}
       />
       <main className="mx-auto max-w-5xl px-6 pt-32 sm:pt-40">

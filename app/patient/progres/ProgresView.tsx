@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { useLocale, useTranslations } from "next-intl";
 import { Activity, ArrowDown, ArrowRight, ArrowUp, LineChart, MapPin, TrendingUp } from "lucide-react";
 import { adherenceLabel, adherenceTone } from "@/lib/exercise/adherence";

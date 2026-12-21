@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import type { ReactNode } from "react";
 import { CreditCard, Gift, Info } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";

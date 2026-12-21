@@ -12,6 +12,7 @@
   },
   "entry": {
     "homeAria": "Accueil EasyPhysio",
+    "intro": "EasyPhysio est une application de suivi des exercices de rééducation entre deux séances de kinésithérapie, gratuite pour le kiné. Cette démo s'essaie sans inscription : l'espace kinésithérapeute (liste de patients, frise de suivi, ajustement d'une séance, messagerie) et l'espace patient (programme de la semaine, séance guidée avec vidéos, douleur notée après la séance). Les patients sont fictifs et rien n'est enregistré.",
     "space": "Espace",
     "kineTitle": "kinésithérapeute",
     "kineText": "Vos patients, la frise de chacun, l'ajustement d'une séance et les messages.",

@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
-import ExerciseIllustration from "@/components/ExerciseIllustration";
 
 // Right-panel centerpiece for the login page only. A "cinema reel" of real
 // exercise demonstrations: vertical filmstrip columns glide continuously
@@ -61,6 +60,18 @@ const LABEL_KEYS: Record<string, string> = {
   "Montée de marche contrôlée (genou arthrose)": "controlledStepUpKnee",
 };
 
+// Fichier des 8 dessins de chaque exercice, dans public/login-showcase/.
+const STRIPS: Record<string, string> = {
+  "Pont fessier (coxarthrose)": "glute-bridge",
+  "Étirement des pectoraux à la porte": "doorway-chest-stretch",
+  "Rotation lombaire allongée": "torso-twist-stretch",
+  "Squat fonctionnel complet (hanche)": "bodyweight-squat",
+  "Étirement des ischio-jambiers (genou arthrose)": "hamstring-stretch",
+  "Renforcement léger des abducteurs, allongé": "side-lying-hip-abduction",
+  "Étirement des ischio-jambiers assis (sciatique)": "seated-forward-fold-stretch",
+  "Montée de marche contrôlée (genou arthrose)": "step-up",
+};
+
 // Cards per column loop, before the seamless-loop duplication below — high
 // enough that even the shortest column (2 unique items) comfortably fills
 // the panel's height with no visible gap.
@@ -70,7 +81,14 @@ function FilmCard({ name }: { name: string }) {
   const t = useTranslations("auth.showcase");
   return (
     <div className="flex w-full shrink-0 flex-col gap-2 rounded-2xl border border-slate-100 bg-white/90 p-3 shadow-sm">
-      <ExerciseIllustration name={name} className="h-24 w-full text-blue-600" />
+      {/* Les 8 dessins du mouvement dans un seul fichier (scripts/bandes-connexion.mjs) :
+          même animation (.ei8-strip, app/globals.css), 1 image par carte au lieu de 8. */}
+      <div className="relative h-24 w-full overflow-hidden">
+        <div className="ei8-strip h-full w-full">
+          {/* eslint-disable-next-line @next/next/no-img-element -- dessin SVG local */}
+          <img src={`/login-showcase/${STRIPS[name]}.svg`} alt="" loading="lazy" decoding="async" className="h-full w-[800%] max-w-none" />
+        </div>
+      </div>
       <p className="line-clamp-2 text-center text-xs font-medium leading-snug text-slate-600">
         {LABEL_KEYS[name] ? t(LABEL_KEYS[name]) : name}
       </p>

@@ -4,7 +4,6 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { createClient } from "@/lib/supabase/client";
 import ExerciseIllustration from "@/components/ExerciseIllustration";
 import { signExerciseVideo, signFilmedVideoByName } from "@/lib/storage/video-actions";
 
@@ -38,11 +37,18 @@ export default function ExerciseInfoModal({
 
   useEffect(() => {
     let cancelled = false;
-    createClient()
-      .from("exercises")
-      .select("instructions, media_url, media_start_seconds")
-      .eq("id", exercise.id)
-      .maybeSingle()
+    // Bibliothèque de base de données chargée à l'ouverture de la fenêtre
+    // seulement (audit vitesse du 2026-12-21). Si elle ne se charge pas : même
+    // cas que « fiche illisible », la vidéo est retrouvée par le nom.
+    import("@/lib/supabase/client")
+      .then(({ createClient }) =>
+        createClient()
+          .from("exercises")
+          .select("instructions, media_url, media_start_seconds")
+          .eq("id", exercise.id)
+          .maybeSingle(),
+      )
+      .catch(() => ({ data: null, error: true as const }))
       .then(async ({ data, error }) => {
         if (cancelled) return;
         // Vidéo chez Cloudflare R2 (« r2:… ») : le serveur fournit un lien signé.

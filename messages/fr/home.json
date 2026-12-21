@@ -228,10 +228,7 @@
     "more": "À lire aussi",
     "heading": "Le suivi des exercices entre deux séances, expliqué simplement",
     "breadcrumb": "Fil d'Ariane",
-    "inlineKineBody": "Avec EasyPhysio, vos patients font leurs exercices guidés chez eux, et vous voyez qui les a faits. C'est gratuit pour le kiné.",
     "inlineKineButton": "Créer un compte gratuit",
-    "inlineKineDemo": "Voir la démo sans inscription",
-    "inlinePatientBody": "Des exercices à faire entre deux séances ? Avec EasyPhysio, votre kiné vous prépare un programme guidé sur votre téléphone. C'est lui qui vous invite : un message est déjà rédigé pour lui en parler.",
     "inlinePatientButton": "Voir le message pour mon kiné",
     "patientCtaNotInvited": "Pas encore invité ? Voir le message pour mon kiné",
     "onThisPage": "Sur cette page ({count} parties)",
@@ -371,7 +368,36 @@
     },
     "summary": "En bref",
     "faq": "Questions fréquentes",
-    "inlineKineCall": "Réserver un premier appel"
+    "inlineKineCall": "Réserver un premier appel",
+    "tocTitle": "Sur cette page",
+    "ctaDemo": "Ouvrir la démo",
+    "ctaPatientDemo": "Voir l'appli côté patient",
+    "cta": {
+      "software": {
+        "title": "Jugez-en par vous-même",
+        "body": "L'espace kiné complet, avec des patients fictifs. Sans inscription."
+      },
+      "followUp": {
+        "title": "Regardez une fiche patient",
+        "body": "Séances faites, douleur notée, semaine par semaine. Sans inscription."
+      },
+      "video": {
+        "title": "Composez une séance filmée",
+        "body": "Choisissez des exercices, voyez ce que reçoit le patient. Sans inscription."
+      },
+      "paid": {
+        "title": "Voyez comment votre suivi est payé",
+        "body": "Fixez votre prix, voyez ce que paie le patient. 0 % de commission. Sans inscription."
+      },
+      "office": {
+        "title": "Et les exercices à la maison ?",
+        "body": "EasyPhysio vous montre qui les a faits. Gratuit pour le kiné, à côté de votre logiciel de facturation."
+      },
+      "patient": {
+        "title": "Votre programme, guidé sur votre téléphone",
+        "body": "C'est votre kiné qui vous invite. Le message à lui envoyer est déjà écrit."
+      }
+    }
   },
   "kineStats": {
     "metaTitle": "Nombre de kinés en France 2026, par département",

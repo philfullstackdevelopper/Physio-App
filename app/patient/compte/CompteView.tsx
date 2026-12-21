@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { AlertTriangle, ArrowRight, CheckCircle2, ChevronRight, CreditCard, Download, LogOut, ShieldCheck, Trash2, User } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import SignOutOrExitDemo from "@/components/SignOutOrExitDemo";

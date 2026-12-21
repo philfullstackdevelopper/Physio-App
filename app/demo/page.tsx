@@ -2,6 +2,9 @@ import Link from "next/link";
 import { ArrowRight, HeartPulse, Stethoscope } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { LogoLockup } from "@/components/Logo";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbLd, graph } from "@/lib/seo/structuredData";
+import { siteConfig } from "@/lib/site";
 
 // Entrée de la démo publique (2026-10-16) : le visiteur choisit l'espace à
 // visiter. Données fictives, rien n'est enregistré (voir components/DemoShell.tsx).
@@ -26,6 +29,29 @@ export default async function DemoPage() {
     <main className="relative min-h-dvh bg-slate-950">
       {/* Titre principal pour les moteurs et les lecteurs d'écran ; rien ne change à l'œil. */}
       <h1 className="sr-only">{tMeta("entry")}</h1>
+      {/* Ce que contient la démo, en texte lisible (2026-12-21, contrôle GEO) :
+          la page n'avait que 371 caractères visibles, trop peu pour qu'un
+          moteur ou un assistant IA comprenne ce qu'elle propose. Même texte
+          pour les lecteurs d'écran ; la mise en page ne change pas. */}
+      <p className="sr-only">{t("intro")}</p>
+      <JsonLd
+        data={graph(
+          {
+            "@type": "WebPage",
+            "@id": `${siteConfig.url}/demo#page`,
+            url: `${siteConfig.url}/demo`,
+            name: tMeta("entry"),
+            description: t("intro"),
+            isPartOf: { "@id": `${siteConfig.url}/#site` },
+            about: { "@id": `${siteConfig.url}/#application` },
+            inLanguage: "fr",
+          },
+          breadcrumbLd([
+            { name: siteConfig.name, url: siteConfig.url },
+            { name: tMeta("entry"), url: `${siteConfig.url}/demo` },
+          ]),
+        )}
+      />
       <Link href="/" prefetch aria-label={t("homeAria")} className="absolute left-4 top-4 z-10 flex items-center gap-2.5 lg:left-8 lg:top-8">
         <LogoLockup height={40} tone="light" />
       </Link>

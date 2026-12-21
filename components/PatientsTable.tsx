@@ -3,7 +3,7 @@
 import { useMemo, useState, Fragment } from "react";
 import { useRouter } from "next/navigation";
 import { useAppHref } from "@/components/DemoContext";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { ChevronRight, Info, MessageCircle, RotateCcw, Search, SlidersHorizontal, UserPlus } from "lucide-react";
 import type { PatientRow } from "@/lib/dashboard/patientRows";
 import { STAGE_LABELS, stageLabel, stageShort, type InjuryStage } from "@/lib/exercise/prescription";

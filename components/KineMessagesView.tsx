@@ -9,7 +9,7 @@
 // dès qu'un patient est choisi (?patient=…), sa conversation en plein écran
 // avec une flèche de retour. Rien ne défile hors de la liste ou du fil.
 
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { ArrowLeft, ChevronRight, Search } from "lucide-react";
 import type { ConversationRow } from "@/lib/dashboard/conversations";
 import ConversationList from "@/components/ConversationList";

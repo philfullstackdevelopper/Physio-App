@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import LibraryTabs from "@/components/LibraryTabs";
 import { useTranslations } from "next-intl";
 import { ignoreRedirect } from "@/lib/ignoreRedirect";

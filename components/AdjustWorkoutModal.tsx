@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { intlTag } from "@/lib/i18n/translator";
 import type { Locale } from "@/i18n/locales";
 import { isPhoneFormat } from "@/lib/phoneFormat";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { track } from "@/lib/analytics/track";
 import { CalendarRange, Check, ChevronDown, ChevronLeft, Dumbbell, Info, Plus, Repeat, Search, Trash2, X } from "lucide-react";
 import { levelNeighbours, STAGE_ORDER } from "@/lib/exercise/levelStep";

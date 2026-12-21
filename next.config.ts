@@ -33,10 +33,20 @@ const STATIC_CACHED = [
   "/exercise-illustrations/:path*",
   "/exercise-illustrations-draft/:path*",
   "/body-parts/:path*",
+  "/login-showcase/:path*",
   "/videos-demo/:path*",
   "/testimonials/:path*",
   "/brand/:path*",
 ];
+
+// Pages de lecture publiques (audit vitesse du 2026-12-21) : par défaut, Next
+// interdit au navigateur de garder la moindre copie (« no-store »), donc le
+// bouton « Retour » recharge tout. Ici seulement « no-cache » : le navigateur
+// redemande la page à chaque visite, mais peut réafficher aussitôt celle qu'il
+// vient de quitter. Uniquement des pages sans donnée personnelle : jamais un
+// espace connecté, la connexion, ni /kine (créneaux d'appel à jour).
+const READING_PAGES = ["/guides", "/guides/:slug", "/chiffres-kinesitherapeutes", "/praticiens", "/mentions-legales"];
+const READING_CACHE = "private, no-cache, max-age=0, must-revalidate";
 
 // -----------------------------------------------------------------------------
 // En-têtes de sécurité (audit du 2026-11-10, S1).
@@ -166,6 +176,10 @@ const nextConfig: NextConfig = {
       // site peut donc les afficher dans un cadre.
       { source: "/embed/:path*", headers: securityHeaders("any") },
       { source: "/en/embed/:path*", headers: securityHeaders("any") },
+      ...READING_PAGES.flatMap((p) => [p, `/en${p}`]).map((source) => ({
+        source,
+        headers: [{ key: "Cache-Control", value: READING_CACHE }],
+      })),
       ...STATIC_CACHED.map((source) => ({
         source,
         headers: [{ key: "Cache-Control", value: ILLUSTRATION_CACHE }],

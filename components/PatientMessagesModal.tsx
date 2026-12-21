@@ -9,7 +9,7 @@
 // =============================================================================
 
 import { useCallback, useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { useTranslations } from "next-intl";
 import { Loader2, X } from "lucide-react";
 import MessageThread, { type ThreadMessage } from "@/components/MessageThread";

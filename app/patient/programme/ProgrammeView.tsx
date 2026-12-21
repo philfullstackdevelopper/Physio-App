@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { useTranslations } from "next-intl";
 import { ArrowRight, CalendarDays, Lightbulb } from "lucide-react";
 import ProgressRing from "@/components/ProgressRing";

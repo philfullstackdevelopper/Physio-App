@@ -232,10 +232,7 @@
     "more": "Also worth reading",
     "heading": "Following exercises between physio sessions, explained simply",
     "breadcrumb": "Breadcrumb",
-    "inlineKineBody": "With EasyPhysio, your patients do guided exercises at home and you see who has done them. It is free for the physio.",
     "inlineKineButton": "Create a free account",
-    "inlineKineDemo": "See the demo, no sign-up",
-    "inlinePatientBody": "Exercises to do between sessions? With EasyPhysio, your physio prepares a guided programme on your phone. They have to invite you: a message is already written for you to send them.",
     "inlinePatientButton": "See the message for my physio",
     "patientCtaNotInvited": "Not invited yet? See the message for my physio",
     "onThisPage": "On this page ({count} sections)",
@@ -375,7 +372,36 @@
     },
     "summary": "In short",
     "faq": "Frequently asked questions",
-    "inlineKineCall": "Book a first call"
+    "inlineKineCall": "Book a first call",
+    "tocTitle": "On this page",
+    "ctaDemo": "Open the demo",
+    "ctaPatientDemo": "See the patient app",
+    "cta": {
+      "software": {
+        "title": "Judge for yourself",
+        "body": "The full physio space, with fictional patients. No sign-up."
+      },
+      "followUp": {
+        "title": "Look inside a patient file",
+        "body": "Sessions done and pain rated, week by week. No sign-up."
+      },
+      "video": {
+        "title": "Build a filmed session",
+        "body": "Pick exercises and see what the patient receives. No sign-up."
+      },
+      "paid": {
+        "title": "See how your follow-up is paid",
+        "body": "Set your price, see what the patient pays. 0% commission. No sign-up."
+      },
+      "office": {
+        "title": "And the exercises at home?",
+        "body": "EasyPhysio shows you who did them. Free for the physio, alongside your billing software."
+      },
+      "patient": {
+        "title": "Your programme, guided on your phone",
+        "body": "Your physio invites you. The message to send them is already written."
+      }
+    }
   },
   "kineStats": {
     "metaTitle": "How many physios in France? 2026 by département",

@@ -5,7 +5,7 @@
 // Sur ordinateur, ces destinations restent dans la barre latérale ; la page
 // existe aussi mais n'y est pas listée.
 
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import type { ReactNode } from "react";
 import { Building2, ChevronRight, Dumbbell, ListChecks, Wallet } from "lucide-react";
 import { useTranslations } from "next-intl";

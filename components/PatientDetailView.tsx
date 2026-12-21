@@ -6,7 +6,7 @@
 // chiffres en trois cases côte à côte, puis la frise qui prend toute la place
 // restante (une semaine par écran, voir KineWeekProgramme).
 
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { Activity, AlertTriangle, ArrowDown, ArrowLeft, ArrowUp, CheckCircle2, Minus } from "lucide-react";
 import { useTranslations } from "next-intl";
 

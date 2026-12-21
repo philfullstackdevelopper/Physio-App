@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { ArrowLeft, Pencil } from "lucide-react";
 import { useTranslations } from "next-intl";
 

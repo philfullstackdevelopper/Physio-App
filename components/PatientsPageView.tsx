@@ -4,7 +4,7 @@
 // Avant le 2026-10-10 ce n'était vrai que sur téléphone : sur PC la page
 // entière défilait dès 6-7 patients (audit des formats d'écran).
 
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 

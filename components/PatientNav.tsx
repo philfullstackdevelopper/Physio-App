@@ -1,7 +1,7 @@
 "use client";
 
 import SignOutOrExitDemo from "@/components/SignOutOrExitDemo";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Home, CalendarDays, TrendingUp, MessageCircle, Settings, LogOut } from "lucide-react";

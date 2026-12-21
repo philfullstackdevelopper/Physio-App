@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { useTranslations } from "next-intl";
 import { AlertCircle, LogOut, X } from "lucide-react";
 import SignOutOrExitDemo from "@/components/SignOutOrExitDemo";

@@ -22,8 +22,6 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { createClient } from "@/lib/supabase/client";
-import { uploadFile } from "@/lib/storage/client";
 import { adminSetExerciseMedia } from "@/app/dashboard/exercises/actions";
 
 const BUCKET = "exercise-media";
@@ -41,7 +39,6 @@ export default function ExerciseVideoUpload({
   /** Prévient la fenêtre de l'exercice qu'une nouvelle vidéo est en ligne. */
   onUploaded?: (url: string) => void;
 }) {
-  const supabase = createClient();
   const t = useTranslations("exercise.videoUpload");
   const tStorage = useTranslations("exercise.storage");
 
@@ -56,7 +53,9 @@ export default function ExerciseVideoUpload({
       if ("error" in res) throw new Error(res.error);
       return;
     }
-    const { error: rpcErr } = await supabase.rpc("set_exercise_media", {
+    // Chargé à l'envoi seulement (audit vitesse du 2026-12-21).
+    const { createClient } = await import("@/lib/supabase/client");
+    const { error: rpcErr } = await createClient().rpc("set_exercise_media", {
       p_exercise_id: exerciseId,
       p_media_url: mediaUrl,
       p_start_seconds: seconds,
@@ -83,6 +82,7 @@ export default function ExerciseVideoUpload({
       const safe = file.name.replace(/[^\w.\-]+/g, "_");
       const path = `${exerciseId}/${crypto.randomUUID()}_${safe}`;
 
+      const { uploadFile } = await import("@/lib/storage/client");
       const { error: upErr, publicUrl } = await uploadFile(BUCKET, path, file, tStorage);
       if (upErr || !publicUrl) throw new Error(upErr ?? t("sendFailed"));
 

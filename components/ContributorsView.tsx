@@ -2,7 +2,7 @@
 // comme la liste des contributeurs d'un dépôt GitHub ou un classement Strava —
 // rang, kiné, exercices publiés. Les 10 premiers, plus la ligne du kiné
 // connecté s'il est plus loin. Partagée par la vraie page et la démo.
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { BadgeCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { AuthorAvatar } from "@/components/ContributorCredit";

@@ -2,7 +2,7 @@
 // charge les données, /prototypes/kine-telephone le rend avec des données
 // fictives pour juger l'affichage téléphone sans se connecter.
 
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import type { ReactNode } from "react";
 import { ArrowDown, ArrowUp, CheckCircle2, ChevronRight, Minus } from "lucide-react";
 import type { DashboardHome, Tile } from "@/lib/dashboard/homeData";

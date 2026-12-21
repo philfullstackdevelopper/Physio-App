@@ -2,7 +2,8 @@
 
 import SignOutOrExitDemo from "@/components/SignOutOrExitDemo";
 import { useEffect, useRef, useState } from "react";
-import Link, { useLinkStatus } from "next/link";
+import { useLinkStatus } from "next/link";
+import Link from "@/components/AppLink";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { LayoutDashboard, UsersRound, MessageCircle, Dumbbell, LogOut, CircleUserRound, ChevronLeft, BadgeCheck } from "lucide-react";

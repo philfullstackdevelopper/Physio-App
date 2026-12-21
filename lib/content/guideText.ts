@@ -20,7 +20,10 @@ export function guideText(guide: Guide, locale: string): GuideText {
     high: euros(HIGHEST_PLATFORM_CENTS),
     trial: String(TRIAL_DAYS),
   };
-  const fill = (s: string) => s.replace(/\{(\w+)\}/g, (m, k: string) => values[k] ?? m);
+  // Français : espace insécable devant € % : ; ! ? » et après «, pour qu'un prix
+  // ne soit jamais coupé en fin de ligne (« 199 / € par an », 2026-12-21).
+  const nbsp = (s: string) => (lang === "fr" ? s.replace(/ (?=[€%:;!?»])/g, "\u00a0").replace(/« /g, "«\u00a0") : s);
+  const fill = (s: string) => nbsp(s.replace(/\{(\w+)\}/g, (m, k: string) => values[k] ?? m));
   const src = guide.text[lang];
   // Phase pilote (Philippe, 2026-12-07) : toute section qui montre ce que paie
   // le patient commence par la gratuité jusqu'au 31 mars 2027. Le texte des
@@ -30,8 +33,8 @@ export function guideText(guide: Guide, locale: string): GuideText {
       ? `Pilot phase: until ${pilotEndLabel("en")}, access is free for patients, with no bank card; the prices below apply afterwards.`
       : `Phase pilote : jusqu'au ${pilotEndLabel("fr")}, l'accès est gratuit pour les patients, sans carte bancaire ; les tarifs ci-dessous s'appliquent ensuite.`
     : null;
-  const showsPatientPrice = (s: { paragraphs: string[]; bullets?: string[] }) =>
-    [...s.paragraphs, ...(s.bullets ?? [])].some((x) => x.includes("{low}") || x.includes("{trial}"));
+  const showsPatientPrice = (s: { paragraphs: string[]; bullets?: string[]; table?: { rows: string[][] } }) =>
+    [...s.paragraphs, ...(s.bullets ?? []), ...(s.table?.rows.flat() ?? [])].some((x) => x.includes("{low}") || x.includes("{trial}"));
   return {
     title: fill(src.title),
     seoTitle: src.seoTitle,

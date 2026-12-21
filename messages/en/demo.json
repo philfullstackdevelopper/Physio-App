@@ -11,6 +11,7 @@
     "previewPatient": "Patient screens preview"
   },
   "entry": {
+    "intro": "EasyPhysio is an app for following rehab exercises between physiotherapy sessions, free for the physiotherapist. This demo works without signing up: the physiotherapist space (patient list, follow-up timeline, adjusting a session, messaging) and the patient space (this week's programme, a guided session with videos, pain reported after the session). The patients are fictional and nothing is saved.",
     "homeAria": "EasyPhysio home",
     "space": "For",
     "kineTitle": "physiotherapists",
