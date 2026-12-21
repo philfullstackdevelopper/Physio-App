@@ -5,9 +5,11 @@ import { createClient } from "@/lib/supabase/server";
 import { requireUser } from "@/lib/supabase/require-user";
 import { isAdminEmail } from "@/lib/admin";
 import { getPool } from "@/lib/db/pool";
-import { listAllInstructors, listTestAccounts, listWaitlist, type TestAccountRow, type WaitlistRow } from "@/lib/db/admin";
+import { listAllInstructors, listKineCalls, listTestAccounts, listWaitlist, type KineCallRow, type TestAccountRow, type WaitlistRow } from "@/lib/db/admin";
 import SubmitButton from "@/components/SubmitButton";
 import Waitlist from "./Waitlist";
+import KineCalls, { type AgendaState } from "./KineCalls";
+import { agendaState } from "@/lib/googleAgenda";
 import TestAccounts from "./TestAccounts";
 import KineExercises, { type AdminKineExercise } from "./KineExercises";
 import { listAccountDeletions, listKineExercises, type AccountDeletionRow } from "@/lib/db/admin";
@@ -71,6 +73,15 @@ export default async function AdminPage({
     waitlist = await listWaitlist();
   } catch (e) {
     console.error("[admin] liste d'attente indisponible", e);
+  }
+
+  // Appels réservés sur /kine (migration 0104) : même prudence.
+  let calls: KineCallRow[] | null = null;
+  let agenda: AgendaState = "missing";
+  try {
+    [calls, agenda] = await Promise.all([listKineCalls(), agendaState()]);
+  } catch (e) {
+    console.error("[admin] appels réservés indisponibles", e);
   }
 
   let testAccounts: TestAccountRow[] | null = null;
@@ -156,6 +167,14 @@ export default async function AdminPage({
   const approved = all.filter((k) => k.status === "approved");
   const noStripe = approved.filter((k) => k.patient_count > 0 && k.connect_status !== "active");
   const todos: AdminTodo[] = [
+    {
+      key: "calls",
+      label: "Appels à passer",
+      count: (calls ?? []).filter((c) => !c.called_at).length,
+      detail: "Premiers appels de 10 minutes réservés par des kinés sur easyphysio.fr/kine.",
+      href: "#appels",
+      urgent: true,
+    },
     {
       key: "deletion",
       label: "Comptes à supprimer",
@@ -503,6 +522,14 @@ export default async function AdminPage({
             })}
           </ul>
         </section>
+      )}
+
+      {calls ? (
+        <KineCalls rows={calls} agenda={agenda} notice={sp.agenda} />
+      ) : (
+        <p className="mt-12 rounded-xl bg-amber-50 p-4 text-sm text-amber-800">
+          Appels réservés : la base n&apos;est pas encore prête (migration 0104 non appliquée).
+        </p>
       )}
 
       {waitlist ? (

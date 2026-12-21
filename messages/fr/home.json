@@ -370,7 +370,8 @@
       }
     },
     "summary": "En bref",
-    "faq": "Questions fréquentes"
+    "faq": "Questions fréquentes",
+    "inlineKineCall": "Réserver un premier appel"
   },
   "kineStats": {
     "metaTitle": "Nombre de kinés en France 2026, par département",
@@ -475,6 +476,81 @@
       "sourceNote": "Sources : DREES, La démographie des professionnels de santé (RPPS, publié le 2 juillet 2026, Licence Ouverte 2.0) ; Insee, estimations de population au 1er janvier 2026. Densités calculées par EasyPhysio. Corse regroupée (2A et 2B).",
       "reuse": "Ces chiffres sont libres de réutilisation en citant la source : « DREES (RPPS) et Insee, calcul EasyPhysio, easyphysio.fr ».",
       "listTitle": "Les chiffres par département"
+    }
+  },
+  "kineCall": {
+    "metaTitle": "Réserver un premier appel de 10 minutes",
+    "metaDescription": "Choisissez un jour et une heure : en 10 minutes, on monte avec vous le programme d'exercices d'un de vos patients. Gratuit pour le kiné.",
+    "title": "Réservez un premier appel.",
+    "lead": "Philippe, le fondateur d'EasyPhysio, monte avec vous le programme d'un de vos patients. Vous raccrochez, il est prêt à envoyer. C'est gratuit.",
+    "form": {
+      "pickTitle": "Choisissez un horaire",
+      "dayAria": "Jour de l'appel",
+      "timeAria": "Heure de l'appel, {date}",
+      "zone": "10 min, heure de Paris",
+      "noSlots": "Tous les horaires sont pris. Écrivez à contact@easyphysio.fr, on en trouvera un autre.",
+      "change": "Changer d'horaire",
+      "detailsTitle": "Le {date} à {time}",
+      "phone": "Votre téléphone",
+      "phonePlaceholder": "06 12 34 56 78",
+      "email": "Votre e-mail",
+      "emailPlaceholder": "prenom@cabinet.fr",
+      "submit": "Réserver cet appel",
+      "sending": "Réservation…",
+      "privacy": "Uniquement pour cet appel. <link>Confidentialité</link>",
+      "bookedTitle": "C'est réservé : {date} à {time}.",
+      "calendarFile": "Apple ou Outlook",
+      "eventTitle": "Appel EasyPhysio",
+      "bookedChange": "Un empêchement ? Écrivez à <mail>contact@easyphysio.fr</mail> depuis {email}.",
+      "errors": {
+        "email": "Vérifiez l'adresse : il manque peut-être le @ ou la fin (.fr, .com).",
+        "phone": "Vérifiez le numéro : il faut au moins 8 chiffres.",
+        "taken": "Cet horaire n'est plus libre. Choisissez-en un autre, vos coordonnées sont gardées.",
+        "busy": "Trop de réservations en ce moment. Réessayez dans une heure ou écrivez à contact@easyphysio.fr.",
+        "failed": "L'appel n'a pas été réservé. Réessayez ou écrivez à contact@easyphysio.fr."
+      },
+      "calendarGoogle": "Ajouter à Google Agenda",
+      "zoneVideo": "En vidéo, 10 min, heure de Paris",
+      "phoneBackup": "Téléphone, si la vidéo coupe",
+      "bookedVideo": "Le lien vidéo vient de partir à {email}. Rien reçu ? Regardez dans les spams.",
+      "bookedVideoLink": "L'e-mail n'est pas parti : gardez ce lien, c'est celui de l'appel vidéo.",
+      "videoLink": "Lien de l'appel vidéo",
+      "bookedPhoneMailed": "Philippe vous appellera au {phone}. La confirmation vient de partir à {email}.",
+      "bookedPhone": "Philippe vous appellera au {phone}.",
+      "bookedInvite": "L'invitation vient de partir à {email}, avec le lien Google Meet. Rien reçu ? Regardez dans les spams."
+    },
+    "questionsTitle": "Ce que les kinés nous demandent",
+    "questions": {
+      "pay": {
+        "q": "Qui paie ?",
+        "aPilot": "Personne jusqu'au {date}. Ensuite, le patient paie son accès à EasyPhysio, de {low} à {high} par mois selon son engagement. Vous fixez librement le prix de votre programme, 0 € compris, et nous ne prenons rien dessus.",
+        "a": "Le patient paie son accès à EasyPhysio, de {low} à {high} par mois selon son engagement. Vous fixez librement le prix de votre programme, 0 € compris, et nous ne prenons rien dessus."
+      },
+      "legal": {
+        "q": "Ai-je le droit de facturer ce suivi ?",
+        "a": "Il est hors nomenclature, donc non remboursé, et le patient doit en connaître le prix avant d'accepter. Si vous préférez ne rien facturer, mettez votre prix à 0 €. <link>Les règles, texte par texte</link>"
+      },
+      "tool": {
+        "q": "J'utilise déjà Wibbi ou Physitrack",
+        "a": "Leur bibliothèque est bien plus grande que la nôtre. Si vous vous en servez tous les jours, gardez-la. EasyPhysio vaut l'essai si vous donnez encore vos exercices sur une feuille ou à l'oral."
+      },
+      "data": {
+        "q": "Où vont les données de mes patients ?",
+        "a": "En France, chez Scalingo, un hébergeur certifié pour les données de santé (HDS). Elles ne sont jamais revendues, et aucun autre kiné ne les voit."
+      }
+    },
+    "endButton": "Réserver mon appel",
+    "mail": {
+      "subject": "Votre appel EasyPhysio, {date} à {time}",
+      "event": "Appel EasyPhysio",
+      "hello": "Bonjour,",
+      "when": "Votre appel est réservé : {date} à {time}, heure de Paris. Il dure 10 minutes.",
+      "video": "Pour me rejoindre en vidéo :\n{link}",
+      "phone": "Je vous appellerai au {phone}.",
+      "prepare": "Pensez à un patient à qui vous donnez déjà des exercices : on montera son programme ensemble. Inutile de me donner son nom.",
+      "change": "Un empêchement ? Répondez à cet e-mail.",
+      "sign": "Philippe\nEasyPhysio",
+      "backup": "Téléphone, si la vidéo coupe : {phone}"
     }
   }
 }

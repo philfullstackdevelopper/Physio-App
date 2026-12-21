@@ -28,7 +28,7 @@ const INITIAL: WaitlistState = { ok: false, error: null };
 
 // Pas pendant une séance guidée (/patient/<id>), ni sur la page des stores,
 // l'admin, les prototypes et la démo ; ni là où on crée un compte ou se
-// connecte : rien ne doit y distraire ni cacher un bouton.
+// connecte, ni sur la réservation d'appel (/kine) : rien ne doit y distraire ni cacher un bouton.
 function hiddenOn(pathname: string): boolean {
   return (
     /^\/patient\/[0-9a-f-]{36}/i.test(pathname) ||
@@ -37,6 +37,7 @@ function hiddenOn(pathname: string): boolean {
     pathname.startsWith("/prototypes") ||
     pathname.startsWith("/demo") ||
     pathname.startsWith("/embed") ||
+    /^(\/en)?\/kine$/.test(pathname) ||
     /^\/(signup|login|rejoindre|cabinet|invitation)(\/|$)/.test(pathname)
   );
 }

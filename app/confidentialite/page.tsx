@@ -46,6 +46,7 @@ export default async function ConfidentialitePage() {
             <h2 className="font-display font-semibold text-slate-900">{t("s2Title")}</h2>
             <p className="mt-1">{t("s2a")}</p>
             <p className="mt-2">{t.rich("s2b", { b: (c) => <strong>{c}</strong> })}</p>
+            <p className="mt-2">{t.rich("s2c", { b: (c) => <strong>{c}</strong> })}</p>
           </section>
 
           <section>

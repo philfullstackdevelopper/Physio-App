@@ -13,6 +13,7 @@ import { randomUUID } from "node:crypto";
 
 export type ServerEvent =
   | "kine_compte_cree" // compte créé (fiche kiné en base), cabinet pas forcément renseigné
+  | "kine_appel_reserve" // /kine : premier appel réservé { source }
   | "kine_inscription_terminee"; // cabinet renseigné, compte validé → arrive dans l'appli
 
 export async function trackServer(event: ServerEvent, props: Record<string, string | number | boolean> = {}): Promise<void> {

@@ -194,7 +194,7 @@ export default async function GuidePage({ params }: Props) {
           )}
 
           {guide.tool && <GuideTool tool={guide.tool} />}
-          {guide.tool && <GuideInlineCta audience={guide.audience} />}
+          {guide.tool && <GuideInlineCta audience={guide.audience} source={`guide-${slug}`} />}
           {guide.tool && <EmbedCode tool={guide.tool} slug={guide.slug} title={text.title} />}
           {guide.tool === "cotation" && <CotationTable />}
           {guide.slug === "prix-seance-kine" && <PatientPriceTable lang={locale === "en" ? "en" : "fr"} />}
@@ -220,7 +220,7 @@ export default async function GuidePage({ params }: Props) {
                 {s.table && <CompareTable table={s.table} locale={locale} />}
               </section>
               {/* Guide sans calculateur : rappel après la première partie. */}
-              {i === 0 && !guide.tool && <GuideInlineCta audience={guide.audience} />}
+              {i === 0 && !guide.tool && <GuideInlineCta audience={guide.audience} source={`guide-${slug}`} />}
               </Fragment>
             ))}
             {text.faq && text.faq.length > 0 && (
@@ -258,7 +258,7 @@ export default async function GuidePage({ params }: Props) {
 
         <Reveal>
           <section className="mt-20 sm:mt-24">
-            <GuideCta audience={guide.audience} />
+            <GuideCta audience={guide.audience} source={`guide-${slug}`} />
           </section>
         </Reveal>
 

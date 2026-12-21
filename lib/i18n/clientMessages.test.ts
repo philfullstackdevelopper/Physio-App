@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { GUIDES_MESSAGES, HOME_MESSAGES, LOGIN_MESSAGES, ROOT_MESSAGES, SIGNUP_MESSAGES, STATS_MESSAGES, pickMessages } from "./clientMessages.ts";
+import { GUIDES_MESSAGES, HOME_MESSAGES, KINE_MESSAGES, LOGIN_MESSAGES, ROOT_MESSAGES, SIGNUP_MESSAGES, STATS_MESSAGES, pickMessages } from "./clientMessages.ts";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const read = (f: string) => readFileSync(f, "utf8");
@@ -56,6 +56,7 @@ test("cadre général et pages sans cadre propre", () =>
     ROOT_MESSAGES,
   ));
 test("accueil", () => assertCovered(["app/page.tsx"], HOME_MESSAGES));
+test("page premier appel", () => assertCovered(pagesUnder("app/kine"), KINE_MESSAGES));
 test("guides", () => assertCovered(pagesUnder("app/guides"), GUIDES_MESSAGES));
 test("calculateurs intégrés", () => assertCovered(pagesUnder("app/embed"), GUIDES_MESSAGES));
 test("chiffres", () => assertCovered(pagesUnder("app/chiffres-kinesitherapeutes"), STATS_MESSAGES));

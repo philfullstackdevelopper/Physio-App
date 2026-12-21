@@ -374,7 +374,8 @@
       }
     },
     "summary": "In short",
-    "faq": "Frequently asked questions"
+    "faq": "Frequently asked questions",
+    "inlineKineCall": "Book a first call"
   },
   "kineStats": {
     "metaTitle": "How many physios in France? 2026 by département",
@@ -479,6 +480,81 @@
       "sourceNote": "Sources: DREES, La démographie des professionnels de santé (RPPS, published 2 July 2026, Licence Ouverte 2.0); Insee population estimates at 1 January 2026. Densities calculated by EasyPhysio. Corsica grouped (2A and 2B).",
       "reuse": "These figures are free to reuse with the source: “DREES (RPPS) and Insee, EasyPhysio calculation, easyphysio.fr”.",
       "listTitle": "Figures by département"
+    }
+  },
+  "kineCall": {
+    "metaTitle": "Book a first 10-minute call",
+    "metaDescription": "Pick a day and a time: in 10 minutes, we build the exercise programme of one of your patients with you. Free for physios.",
+    "title": "Book a first call.",
+    "lead": "Philippe, the founder of EasyPhysio, builds a programme with you for one of your patients. When you hang up, it is ready to send. It's free.",
+    "form": {
+      "pickTitle": "Pick a time",
+      "dayAria": "Day of the call",
+      "timeAria": "Time of the call, {date}",
+      "zone": "10 min, Paris time",
+      "noSlots": "Every time is taken. Write to contact@easyphysio.fr and we'll find another one.",
+      "change": "Change the time",
+      "detailsTitle": "{date} at {time}, Paris time",
+      "phone": "Your phone, with country code",
+      "phonePlaceholder": "+44 7700 900123",
+      "email": "Your email",
+      "emailPlaceholder": "name@clinic.com",
+      "submit": "Book this call",
+      "sending": "Booking…",
+      "privacy": "Only used for this call. <link>Privacy</link>",
+      "bookedTitle": "It's booked: {date} at {time}, Paris time.",
+      "calendarFile": "Apple or Outlook",
+      "eventTitle": "EasyPhysio call",
+      "bookedChange": "Something came up? Write to <mail>contact@easyphysio.fr</mail> from {email}.",
+      "errors": {
+        "email": "Check the address: the @ or the ending (.com, .co.uk) may be missing.",
+        "phone": "Check the number: it needs at least 8 digits.",
+        "taken": "That time is no longer free. Pick another one, your details are kept.",
+        "busy": "Too many bookings right now. Try again in an hour or write to contact@easyphysio.fr.",
+        "failed": "The call was not booked. Try again or write to contact@easyphysio.fr."
+      },
+      "calendarGoogle": "Add to Google Calendar",
+      "zoneVideo": "Video call, 10 min, Paris time",
+      "phoneBackup": "Phone, in case the video drops",
+      "bookedVideo": "The video link is on its way to {email}. Nothing there? Check your spam folder.",
+      "bookedVideoLink": "The email did not go out: keep this link, it is the one for the video call.",
+      "videoLink": "Video call link",
+      "bookedPhoneMailed": "Philippe will call you on {phone}. The confirmation is on its way to {email}.",
+      "bookedPhone": "Philippe will call you on {phone}.",
+      "bookedInvite": "The invitation is on its way to {email}, with the Google Meet link. Nothing there? Check your spam folder."
+    },
+    "questionsTitle": "What physios ask us",
+    "questions": {
+      "pay": {
+        "q": "Who pays?",
+        "aPilot": "Nobody until {date}. After that, the patient pays for access to EasyPhysio, from {low} to {high} a month depending on their commitment. You set the price of your programme freely, €0 included, and we take nothing from it.",
+        "a": "The patient pays for access to EasyPhysio, from {low} to {high} a month depending on their commitment. You set the price of your programme freely, €0 included, and we take nothing from it."
+      },
+      "legal": {
+        "q": "Am I allowed to charge for this?",
+        "a": "In France it is outside the reimbursed fee schedule, and the patient must know the price before agreeing. Elsewhere, check your own rules. If you would rather not charge, set your price to €0. <link>The French rules, text by text</link>"
+      },
+      "tool": {
+        "q": "I already use Wibbi or Physitrack",
+        "a": "Their library is much larger than ours. If you use it every day, keep it. EasyPhysio is worth a try if you still give exercises on paper or by word of mouth."
+      },
+      "data": {
+        "q": "Where does my patients' data go?",
+        "a": "To France, with Scalingo, a host certified for health data (HDS). It is never sold, and no other physio can see it."
+      }
+    },
+    "endButton": "Book my call",
+    "mail": {
+      "subject": "Your EasyPhysio call, {date} at {time}",
+      "event": "EasyPhysio call",
+      "hello": "Hello,",
+      "when": "Your call is booked: {date} at {time}, Paris time. It lasts 10 minutes.",
+      "video": "To join me on video:\n{link}",
+      "phone": "I will call you on {phone}.",
+      "prepare": "Think of a patient who already gets exercises from you: we will build their programme together. No need to tell me their name.",
+      "change": "Something came up? Reply to this email.",
+      "sign": "Philippe\nEasyPhysio",
+      "backup": "Phone, in case the video drops: {phone}"
     }
   }
 }

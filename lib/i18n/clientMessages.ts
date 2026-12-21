@@ -28,6 +28,16 @@ export const HOME_MESSAGES = withRoot(
   "demo.phone",
   "exercise.illustration",
 );
+/** Page « premier appel » (/kine). */
+export const KINE_MESSAGES = withRoot(
+  "home.kineCall.form",
+  "home.faq",
+  "home.waitlist",
+  "demo.journey",
+  "demo.kinePreview",
+  "demo.phone",
+  "exercise.illustration",
+);
 export const GUIDES_MESSAGES = withRoot("home.waitlist", "home.guides.tools");
 export const STATS_MESSAGES = withRoot("home.kineStats", "home.waitlist");
 export const LOGIN_MESSAGES = withRoot("auth.login.form", "auth.showcase", "exercise.illustration");

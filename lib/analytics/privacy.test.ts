@@ -11,7 +11,7 @@ test("site public et tableau de bord kiné mesurés", () => {
 });
 
 test("pages publiques de contenu, en français et en anglais (2026-12-16)", () => {
-  for (const p of ["/guides", "/guides/prix-seance-kine", "/embed/cotation", "/chiffres-kinesitherapeutes", "/en", "/en/guides/prix-seance-kine", "/en/embed/fami"]) {
+  for (const p of ["/guides", "/guides/prix-seance-kine", "/embed/cotation", "/kine", "/en/kine", "/chiffres-kinesitherapeutes", "/en", "/en/guides/prix-seance-kine", "/en/embed/fami"]) {
     assert.equal(isTrackedPath(p), true, p);
   }
   for (const p of ["/en/patient", "/en/admin", "/enx", "/guidesx"]) {

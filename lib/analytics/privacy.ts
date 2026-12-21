@@ -32,6 +32,8 @@ const TRACKED_PREFIXES = [
   "/guides",
   "/chiffres-kinesitherapeutes",
   "/embed",
+  // 2026-12-21 : page « premier appel » (réservation par un kiné).
+  "/kine",
 ];
 
 export function isTrackedPath(pathname: string): boolean {
@@ -40,7 +42,7 @@ export function isTrackedPath(pathname: string): boolean {
   // (seules les pages publiques ont une version /en : accueil, guides, chiffres, calculateurs)
   if (pathname === "/en" || pathname.startsWith("/en/")) {
     const inner = pathname.slice(3) || "/";
-    return inner === "/" || ["/guides", "/chiffres-kinesitherapeutes", "/embed"].some((p) => inner === p || inner.startsWith(`${p}/`));
+    return inner === "/" || ["/guides", "/chiffres-kinesitherapeutes", "/embed", "/kine"].some((p) => inner === p || inner.startsWith(`${p}/`));
   }
   return TRACKED_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }

@@ -21,8 +21,10 @@ function useQuestions() {
   return buildFaq(t as unknown as Parameters<typeof buildFaq>[0], intlTag(useLocale() as Locale));
 }
 
-export default function FaqSection() {
-  const QUESTIONS = useQuestions();
+/** `questions` : d'autres questions que celles de l'accueil (page /kine), même présentation. */
+export default function FaqSection({ questions }: { questions?: { question: string; answer: React.ReactNode }[] }) {
+  const homeQuestions = useQuestions();
+  const QUESTIONS = questions ?? homeQuestions;
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
@@ -62,7 +64,7 @@ export default function FaqSection() {
                 open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
               }`}
             >
-              <div className="overflow-hidden">
+              <div className="overflow-hidden" inert={!open}>
                 <p className="pb-5 pr-8 text-sm leading-relaxed text-slate-600">{q.answer}</p>
               </div>
             </div>

@@ -28,12 +28,22 @@ function getTransport(): nodemailer.Transporter {
   return transport;
 }
 
-/** Envoie un e-mail en texte simple. Renvoie false en cas d'échec (détail dans les journaux). */
-export async function sendPlainEmail(p: { to: string; subject: string; text: string }): Promise<boolean> {
+/** Envoie un e-mail en texte simple (`ics` : rendez-vous joint ; `copy` : copie dans notre boîte). Renvoie false en cas d'échec (détail dans les journaux). */
+export async function sendPlainEmail(p: { to: string; subject: string; text: string; ics?: string; copy?: boolean }): Promise<boolean> {
   if (!emailSendingConfigured()) return false;
   try {
     const from = process.env.EMAIL_FROM || "EasyPhysio <contact@easyphysio.fr>";
-    await getTransport().sendMail({ from, replyTo: from, to: p.to, subject: p.subject, text: p.text });
+    await getTransport().sendMail({
+      from,
+      replyTo: from,
+      to: p.to,
+      bcc: p.copy ? from : undefined,
+      subject: p.subject,
+      text: p.text,
+      attachments: p.ics
+        ? [{ filename: "easyphysio.ics", content: p.ics, contentType: "text/calendar; charset=utf-8" }]
+        : undefined,
+    });
     return true;
   } catch (e) {
     console.error("sendPlainEmail: envoi impossible", e instanceof Error ? e.message : e);

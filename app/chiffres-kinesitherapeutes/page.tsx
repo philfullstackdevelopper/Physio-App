@@ -135,7 +135,7 @@ export default async function KineStatsPage() {
         </section>
 
         <section className="my-24 sm:my-32">
-          <GuideCta audience="kine" />
+          <GuideCta audience="kine" source="chiffres" />
         </section>
       </main>
     </GuidesShell>

@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import WaitlistForm from "@/components/WaitlistForm";
 import { SIGNUPS_OPEN } from "@/lib/launchFlags";
+import { localizedHref } from "@/lib/i18n/localizedPaths";
 
 // Cadre des pages /guides : même fond que l'accueil (halo bleu + grain),
 // même en-tête et même pied de page, pour que les guides fassent partie du site.
@@ -29,12 +30,17 @@ export default function GuidesShell({ children }: { children: React.ReactNode })
   );
 }
 
+/** Lien vers la page « premier appel » (/kine), avec la page d'origine (lue dans /admin). */
+async function kineCallHref(source: string) {
+  return `${localizedHref("/kine", await getLocale())}?s=${source}`;
+}
+
 /**
  * Bloc final sombre, identique à celui du bas de l'accueil (#liste-attente) :
  * pour un kiné, liste d'attente avant le lancement ou création de compte après ;
  * pour un patient, accès à son espace.
  */
-export async function GuideCta({ audience }: { audience: "kine" | "patient" }) {
+export async function GuideCta({ audience, source = "guides" }: { audience: "kine" | "patient"; source?: string }) {
   const t = await getTranslations("home.landing");
   const tg = await getTranslations("home.guides");
   const patient = audience === "patient";
@@ -54,6 +60,11 @@ export async function GuideCta({ audience }: { audience: "kine" | "patient" }) {
             {patient ? t("signIn") : t("createKineAccount")}
             <ArrowRight className="h-4 w-4" strokeWidth={2} />
           </Link>
+          {!patient && (
+            <Link href={await kineCallHref(source)} className="px-3 py-2 text-sm font-medium text-white underline underline-offset-4">
+              {tg("inlineKineCall")}
+            </Link>
+          )}
           {patient && (
             <Link href="/signup/patient" className="px-3 py-2 text-sm font-medium text-white underline underline-offset-4">
               {tg("patientCtaNotInvited")}
@@ -80,7 +91,7 @@ export async function GuideCta({ audience }: { audience: "kine" | "patient" }) {
  * premier bouton arrivait à 84 % de la page). Kiné : compte ou démo ; patient :
  * il ne peut pas s'inscrire seul, donc le message prêt à envoyer à son kiné.
  */
-export async function GuideInlineCta({ audience }: { audience: "kine" | "patient" }) {
+export async function GuideInlineCta({ audience, source = "guides" }: { audience: "kine" | "patient"; source?: string }) {
   const t = await getTranslations("home.guides");
   const patient = audience === "patient";
   if (!SIGNUPS_OPEN) return null;
@@ -95,6 +106,11 @@ export async function GuideInlineCta({ audience }: { audience: "kine" | "patient
           {patient ? t("inlinePatientButton") : t("inlineKineButton")}
           <ArrowRight className="h-4 w-4" strokeWidth={2} />
         </Link>
+        {!patient && (
+          <Link href={await kineCallHref(source)} className="py-2 text-blue-600 underline-offset-4 hover:underline">
+            {t("inlineKineCall")}
+          </Link>
+        )}
         {!patient && (
           <Link href="/demo" className="py-2 text-blue-600 underline-offset-4 hover:underline">
             {t("inlineKineDemo")}

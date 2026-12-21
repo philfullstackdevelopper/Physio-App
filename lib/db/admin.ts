@@ -191,6 +191,39 @@ export async function deleteWaitlistEntry(email: string): Promise<void> {
 }
 
 // ---------------------------------------------------------------------------
+// Premiers appels réservés par les kinés, page /kine (migration 0104).
+// ---------------------------------------------------------------------------
+
+export type KineCallRow = {
+  id: string;
+  slot: string;
+  email: string;
+  phone: string;
+  source: string;
+  locale: "fr" | "en";
+  called_at: string | null;
+};
+
+/** Heures à venir déjà prises (rien sur qui les a prises) : page publique /kine. */
+export async function listTakenCallSlots(): Promise<number[]> {
+  const { rows } = await getPool().query<{ slot: Date }>("select internal.kine_calls_taken() as slot");
+  return rows.map((r) => r.slot.getTime());
+}
+
+export async function listKineCalls(): Promise<KineCallRow[]> {
+  const { rows } = await getPool().query<KineCallRow>("select * from internal.admin_list_kine_calls()");
+  return rows;
+}
+
+export async function markKineCallDone(id: string): Promise<void> {
+  await getPool().query("select internal.admin_kine_call_done($1)", [id]);
+}
+
+export async function deleteKineCall(id: string): Promise<void> {
+  await getPool().query("select internal.admin_delete_kine_call($1)", [id]);
+}
+
+// ---------------------------------------------------------------------------
 // Nouveau modèle de facturation (migration 0071, 2026-10-24) : suivi mensuel
 // payé au kiné, bilans validés, facture EasyPhysio par patient actif.
 // Toutes ces écritures viennent du serveur, après vérification chez Stripe
