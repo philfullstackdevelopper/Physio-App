@@ -188,7 +188,9 @@
   },
   "noRecord": {
     "title": "Compte non associé à un kinésithérapeute",
-    "text": "Nous ne retrouvons aucun profil patient lié à ce compte. EasyPhysio est réservé aux patients invités par leur kinésithérapeute : si vous pensez avoir reçu une invitation, vérifiez que vous êtes connecté·e avec la même adresse e-mail, ou contactez directement votre praticien pour qu’il vérifie votre inscription.",
+    "text": "Vous êtes connecté·e avec <b>{email}</b>. Aucun profil patient n'est lié à cette adresse : votre kiné vous a peut-être invité·e avec une autre.",
+    "otherAddress": "Me connecter avec une autre adresse",
+    "askKine": "Votre kiné peut vous dire à quelle adresse il a envoyé l'invitation.",
     "deletedTitle": "Votre ancien compte a été supprimé ?",
     "deletedText": "Supprimez cet identifiant de connexion pour libérer votre adresse e-mail : un kinésithérapeute pourra alors vous inviter à nouveau.",
     "deleting": "Suppression…",

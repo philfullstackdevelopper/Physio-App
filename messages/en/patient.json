@@ -191,7 +191,9 @@
   },
   "noRecord": {
     "title": "Account not linked to a physiotherapist",
-    "text": "We can't find any patient profile linked to this account. EasyPhysio is only for patients invited by their physiotherapist: if you think you received an invitation, check that you're signed in with the same email address, or contact your physio directly so they can check your registration.",
+    "text": "You're signed in with <b>{email}</b>. No patient profile is linked to this address: your physio may have invited you with another one.",
+    "otherAddress": "Sign in with another address",
+    "askKine": "Your physio can tell you which address they sent the invitation to.",
     "deletedTitle": "Was your old account deleted?",
     "deletedText": "Delete this login to free up your email address: a physiotherapist will then be able to invite you again.",
     "deleting": "Deleting…",

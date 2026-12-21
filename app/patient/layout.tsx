@@ -54,7 +54,7 @@ async function PatientLayoutInner({ children }: { children: React.ReactNode }) {
   // has a foreign key onto patients.id and would otherwise fail with a raw
   // Postgres error instead of an explanation (Philippe, 2026-09-13).
   if (!gate.hasPatient) {
-    return <PatientNoRecordGate />;
+    return <PatientNoRecordGate email={user.email} />;
   }
 
   if (!gate.termsAccepted) {

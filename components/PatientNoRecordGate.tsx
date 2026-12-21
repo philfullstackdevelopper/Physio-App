@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AlertCircle, LogOut, Stethoscope, Trash2 } from "lucide-react";
+import { AlertCircle, ChevronRight } from "lucide-react";
 import { SIGNUPS_OPEN } from "@/lib/launchFlags";
 import { SignOutButton } from "@clerk/nextjs";
 import { getTranslations } from "next-intl/server";
@@ -18,71 +18,82 @@ import { deleteOrphanIdentity } from "@/app/patient/compte/actions";
 // Clerk account existed but no instructor had ever invited it, so
 // resolveAppUserId() minted a brand-new app_users row with no matching
 // patients row to go with it).
-export default async function PatientNoRecordGate() {
+// 2026-12-21 : une patiente invitée sur son adresse Yahoo a cliqué
+// « Continuer avec Google » (son Gmail) et est arrivée ici. Le cas le plus
+// fréquent est donc « mauvaise adresse » : l'écran montre l'adresse connectée
+// et met en premier le bouton pour se reconnecter avec une autre. Les deux
+// autres cas (kiné passé par Google, ancien compte supprimé) restent dessous.
+export default async function PatientNoRecordGate({ email }: { email: string }) {
   const t = await getTranslations("patient.noRecord");
-  const tc = await getTranslations("patient.common");
   return (
     <main className="relative min-h-screen bg-[#f6f8fd]">
       <div className="relative mx-auto flex min-h-screen max-w-6xl flex-col lg:flex-row lg:items-stretch">
-        <div className="flex flex-1 items-center justify-center p-4 py-16 lg:p-16">
+        <div className="flex flex-1 items-center justify-center p-4 py-16 max-sm:py-8 lg:p-16 short:py-6">
           <div className="w-full max-w-sm">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-700">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-700 short:hidden">
               <AlertCircle className="h-6 w-6" strokeWidth={1.75} />
             </span>
 
-            <h1 className="font-display mt-4 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+            <h1 className="font-display mt-4 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl short:mt-0">
               <span className="text-blue-700">EasyPhysio ·</span>{" "}{t("title")}
             </h1>
+            {/* Même présentation que PatientWelcomeGate : l'information dans
+                la phrase, la donnée en gras, pas d'étiquette au-dessus. */}
             <p className="mt-2 text-sm leading-relaxed text-slate-500">
-              {t("text")}
+              {t.rich("text", {
+                email,
+                b: (c) => <span className="ph-no-capture break-all font-medium text-slate-700">{c}</span>,
+              })}
             </p>
-
-            {/* Kiné dont le compte a été créé par un autre chemin que
-                l'inscription kiné (ex. « Continuer avec Google » sur la page de
-                connexion) : il arrivait ici sans issue (audit 2026-11-08).
-                /signup/finalize crée sa fiche kiné puis demande son cabinet. */}
-            {SIGNUPS_OPEN && (
-              <Link
-                href="/signup/finalize"
-                className="mt-6 flex items-center gap-3 rounded-2xl border border-blue-100 bg-blue-50 p-4 transition hover:border-blue-200"
-              >
-                <Stethoscope className="h-5 w-5 shrink-0 text-blue-700" strokeWidth={1.75} />
-                <span>
-                  <span className="block text-sm font-medium text-slate-900">{t("kineTitle")}</span>
-                  <span className="block text-sm text-slate-600">{t("kineText")}</span>
-                </span>
-              </Link>
-            )}
-
-            {/* Compte supprimé (par le patient ou par son kiné) dont l'identifiant
-                de connexion est resté : le supprimer libère l'adresse e-mail,
-                pour pouvoir être invité·e par un autre kinésithérapeute
-                (Philippe, 2026-10-10). N'agit que sur l'identifiant connecté. */}
-            <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-4">
-              <p className="text-sm font-medium text-slate-900">{t("deletedTitle")}</p>
-              <p className="mt-1 text-sm leading-relaxed text-slate-500">
-                {t("deletedText")}
-              </p>
-              <form action={deleteOrphanIdentity} className="mt-3">
-                <SubmitButton
-                  pendingText={t("deleting")}
-                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-slate-900 py-2.5 text-sm font-medium text-white transition hover:bg-slate-700"
-                >
-                  <Trash2 className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-                  {t("deleteLogin")}
-                </SubmitButton>
-              </form>
-            </div>
 
             <SignOutButton redirectUrl="/login">
               <button
                 type="button"
-                className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-slate-200 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-900"
+                className="mt-6 w-full rounded-full bg-blue-600 py-2.5 text-sm font-medium text-white shadow-sm transition active:scale-[0.98] hover:bg-blue-700"
               >
-                <LogOut className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-                {tc("signOut")}
+                {t("otherAddress")}
               </button>
             </SignOutButton>
+            <p className="mt-2 text-center text-xs text-slate-500">{t("askKine")}</p>
+
+            {/* Les deux autres cas, en texte discret sous le bouton. */}
+            <div className="mt-8 space-y-3 text-sm leading-relaxed text-slate-500 short:mt-5">
+              {/* Kiné dont le compte a été créé par un autre chemin que
+                  l'inscription kiné (ex. « Continuer avec Google » sur la page de
+                  connexion) : il arrivait ici sans issue (audit 2026-11-08).
+                  /signup/finalize crée sa fiche kiné puis demande son cabinet. */}
+              {SIGNUPS_OPEN && (
+                <p>
+                  {t("kineTitle")}{" "}
+                  <Link href="/signup/finalize" className="font-medium text-blue-700 underline underline-offset-2">
+                    {t("kineText")}
+                  </Link>
+                </p>
+              )}
+
+              {/* Compte supprimé (par le patient ou par son kiné) dont l'identifiant
+                  de connexion est resté : le supprimer libère l'adresse e-mail,
+                  pour pouvoir être invité·e par un autre kinésithérapeute
+                  (Philippe, 2026-10-10). N'agit que sur l'identifiant connecté.
+                  Replié : action définitive, rarement le bon choix. */}
+              <details className="group">
+                {/* Même repli que les guides et la page Compte : flèche maison,
+                    pas le triangle du navigateur. */}
+                <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 font-medium text-blue-700 [&::-webkit-details-marker]:hidden">
+                  <ChevronRight className="h-4 w-4 shrink-0 transition-transform group-open:rotate-90" strokeWidth={2} />
+                  {t("deletedTitle")}
+                </summary>
+                <p className="mt-2">{t("deletedText")}</p>
+                <form action={deleteOrphanIdentity} className="mt-3">
+                  <SubmitButton
+                    pendingText={t("deleting")}
+                    className="w-full rounded-full border border-slate-200 bg-white py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+                  >
+                    {t("deleteLogin")}
+                  </SubmitButton>
+                </form>
+              </details>
+            </div>
           </div>
         </div>
 
