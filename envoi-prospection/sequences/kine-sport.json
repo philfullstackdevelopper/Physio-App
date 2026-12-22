@@ -1,0 +1,33 @@
+{
+  "etapes": [
+    {
+      "jour": 0,
+      "sujet": "Votre cabinet à {ville}",
+      "texte": [
+        "{bonjour}",
+        "",
+        "Après ma rupture du LCA, j'ai créé EasyPhysio : vos patients font leurs exercices chez eux avec des vidéos, et vous voyez qui les a faits et qui a eu mal. C'est gratuit pour le kiné.",
+        "",
+        "10 minutes au téléphone cette semaine ? Répondez « oui » et je vous appelle, ou choisissez un créneau : https://easyphysio.fr/kine"
+      ]
+    },
+    {
+      "jour": 4,
+      "texte": [
+        "{bonjour}",
+        "",
+        "Je reviens vers vous au sujet des exercices à la maison pour vos patients de {cabinet}. En 10 minutes, je vous montre ce que vous voyez après leurs séances.",
+        "",
+        "Plutôt à midi ou le soir ? Répondez « midi » ou « soir »."
+      ]
+    },
+    {
+      "jour": 10,
+      "texte": [
+        "{bonjour}",
+        "",
+        "C'est mon dernier message. Si le suivi des exercices à domicile vous intéresse, répondez « oui » et je vous appelle. Sinon, je ne vous écrirai plus."
+      ]
+    }
+  ]
+}

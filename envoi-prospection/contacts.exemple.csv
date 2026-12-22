@@ -1,0 +1,12 @@
+email;prenom;nom;cabinet;ville;pays;sequence;source;telephone
+alice@cabinet-un.invalid;Alice;Martin;Cabinet des Lilas;Poissy;FR;kine-sport;
+contact@cabinet-deux.invalid;;;Kiné Sport Ouest;Nantes;FR;kine-sport;
+bruno@cabinet-trois.invalid;Bruno;Petit;Cabinet du Stade;Lyon;FR;kine-sport;l'Annuaire Santé
+chloe@cabinet-quatre.invalid;Chloé;Durand;Maison de santé Verte;Rennes;FR;kine-sport;
+david@cabinet-cinq.invalid;David;Leroy;Cabinet de la Gare;Lille;FR;kine-sport;
+emma@cabinet-six.invalid;Emma;Moreau;Physio Centre;Dijon;FR;kine-sport;
+fabien@cabinet-sept.invalid;Fabien;Simon;Cabinet Les Arènes;Nîmes;FR;kine-sport;
+gaelle@cabinet-huit.invalid;Gaëlle;Roux;Kinésport Atlantique;Vannes;FR;kine-sport;
+hugo@cabinet-neuf.invalid;Hugo;Blanc;Cabinet Belle Rive;Tours;FR;kine-sport;
+ines@cabinet-dix.invalid;Inès;Girard;Cabinet Saint-Jean;Caen;FR;kine-sport;
+hors-france@cabinet-belge.invalid;Jan;Peeters;Kine Centrum;Liège;BE;kine-sport;

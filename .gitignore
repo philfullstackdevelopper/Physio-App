@@ -71,3 +71,8 @@ docs/test-illustrations-ia/codex/*
 !docs/test-illustrations-ia/codex/outils/
 docs/test-illustrations-ia/codex/outils/node_modules/
 .i18n-work/
+
+# Prospection : jamais de vrais contacts ni de mots de passe dans git
+envoi-prospection/data/
+__pycache__/
+!envoi-prospection/config.example.env
