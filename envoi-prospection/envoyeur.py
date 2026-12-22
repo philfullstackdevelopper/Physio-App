@@ -1155,6 +1155,40 @@ def simuler(cfg, jours, maintenant, fichier=None, base_reelle=None):
     return serveurs.partis, db
 
 
+def lancement_auto(cfg, db, serveurs, maintenant):
+    """data/LANCEMENT_AUTO contient une date (accord de Philippe). Ce jour-là, à partir de 8 h,
+    un seul essai : si la chauffe est saine les envois démarrent, sinon ils restent coupés."""
+    demande = cfg.data / "LANCEMENT_AUTO"
+    if not demande.exists():
+        return
+    if maintenant.date() < dt.date.fromisoformat(demande.read_text().strip()) or maintenant.hour < 8:
+        return
+    jour = maintenant.date()
+    raisons = []
+    if not verifier(cfg, serveurs):
+        raisons.append("une boîte ne se connecte pas")
+    n, spam = db.execute("select count(*), coalesce(sum(spam),0) from chauffe where jour>?",
+                         ((jour - dt.timedelta(7)).isoformat(),)).fetchone()
+    if n < 30:
+        raisons.append(f"la chauffe n'a échangé que {n} messages en 7 jours (il en faut au moins 30)")
+    if spam:
+        raisons.append(f"{spam} message(s) de chauffe tombé(s) en spam en 7 jours")
+    if db.execute("select 1 from meta where cle like 'alerte:%' and val>?",
+                  ((jour - dt.timedelta(3)).isoformat(),)).fetchone():
+        raisons.append("un problème a été signalé ces 3 derniers jours")
+    if not cfg.contacts.exists() or not lire_contacts(cfg.contacts, getattr(serveurs, "essai", False), ouverts=cfg.pays_ouverts)[0]:
+        raisons.append("la liste de contacts est vide")
+    demande.unlink()
+    if raisons:
+        prevenir(cfg, serveurs, "Prospection NON lancée",
+                 "Les envois restent coupés :\n- " + "\n- ".join(raisons))
+    else:
+        (cfg.data / "ACTIF").write_text(maintenant.isoformat() + "\n")
+        prevenir(cfg, serveurs, "Prospection lancée",
+                 f"Les envois aux kinés ont démarré. Chauffe sur 7 jours : {n} messages, 0 en spam.\n"
+                 "Pour les couper : python3 envoyeur.py arreter")
+
+
 def commande_essai(cfg, args, maintenant):
     contacts = Path(args.contacts) if args.contacts else (
         cfg.contacts if cfg.contacts.exists() else cfg.racine / "contacts.exemple.csv")
@@ -1245,6 +1279,7 @@ def main():
                       ("lancer", "active les envois"), ("arreter", "coupe les envois"), ("etat", "où on en est"),
                       ("resume", "affiche le résumé"), ("appels", "les kinés à rappeler")):
         sous.add_parser(nom, help=aide)
+    sous.add_parser("lancement-auto", help="démarrer les envois à cette date si la chauffe est saine").add_argument("date")
     sous.add_parser("test", help="envoie UN vrai message d'essai à une adresse").add_argument("adresse")
     sous.add_parser("chauffe", help="oui / non").add_argument("etat", choices=["oui", "non"])
     sous.add_parser("base", help="la base de contacts et l'état de chacun")
@@ -1267,6 +1302,7 @@ def main():
         return
     if args.commande == "arreter":
         actif.unlink(missing_ok=True)
+        (cfg.data / "LANCEMENT_AUTO").unlink(missing_ok=True)
         return print("Envois coupés. Les réponses ne sont plus relevées.")
 
     if args.commande == "mots-de-passe":
@@ -1279,7 +1315,14 @@ def main():
         sys.exit(0 if verifier(cfg, serveurs) else 1)
     cle = verrou(cfg)  # gardé ouvert jusqu'à la fin
     db = ouvrir_base(str(cfg.data / "etat.sqlite"))
-    if args.commande == "tour":
+    if args.commande == "lancement-auto":
+        date = dt.date.fromisoformat(args.date)
+        if not (cfg.data / "CHAUFFE").exists():
+            sys.exit("Lance d'abord la chauffe.")
+        (cfg.data / "LANCEMENT_AUTO").write_text(date.isoformat() + "\n")
+        print(f"Les envois démarreront le {date:%d/%m/%Y} à partir de 8 h si la chauffe est saine.")
+    elif args.commande == "tour":
+        lancement_auto(cfg, db, serveurs, maintenant)
         if actif.exists():
             tour(cfg, db, serveurs, maintenant)
         if chauffe.exists():

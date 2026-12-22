@@ -40,3 +40,7 @@ ssh reels "cd prospection && python3 envoyeur.py essai"
 Dès qu'un kiné répond, un e-mail d'alerte part avec son numéro (celui de sa réponse, sinon la colonne `telephone`). Le résumé du soir garde la liste « à rappeler » jusqu'à `fait`. Le kiné peut aussi choisir un créneau sur easyphysio.fr/kine (lien dans le premier message).
 
 Installer ou mettre à jour (Git Bash) : `bash envoi-prospection/installer.sh`. Tests : `python3 -m unittest test_envoyeur`.
+
+## Démarrage automatique
+
+`python3 envoyeur.py lancement-auto 2027-01-05` : ce jour-là, à partir de 8 h, les envois démarrent seuls si les boîtes se connectent, si la chauffe a échangé au moins 30 messages en 7 jours sans spam, et sans alerte depuis 3 jours. Sinon ils restent coupés et un e-mail explique pourquoi. `arreter` annule.

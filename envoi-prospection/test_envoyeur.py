@@ -220,6 +220,26 @@ class Tests(unittest.TestCase):
         self.assertTrue(boites[("b@easy-physio.fr", "Chauffe")])
         self.assertLessEqual(max(r[0] for r in db.execute("select count(*) from chauffe where reponse=0 group by de, jour")), 10)
 
+    def test_lancement_auto(self):
+        demande = self.dossier / "data" / "LANCEMENT_AUTO"
+        actif = self.dossier / "data" / "ACTIF"
+        serveurs = e.Essai()
+        self.cfg.resume_a = "resume@exemple.invalid"
+        for boite in self.cfg.boites:
+            boite["mdp"] = "x"
+        for messages, spam, attendu in ((40, 0, True), (40, 1, False), (5, 0, False)):
+            db = e.ouvrir_base(":memory:")
+            demande.write_text("2027-01-05\n")
+            actif.unlink(missing_ok=True)
+            for i in range(messages):
+                db.execute("insert into chauffe(message_id,de,vers,sujet,jour,spam) values(?,?,?,?,?,?)",
+                           (str(i), "a", "b", "s", "2027-01-04", int(i < spam)))
+            e.lancement_auto(self.cfg, db, serveurs, dt.datetime(2027, 1, 4, 9, tzinfo=e.PARIS))
+            self.assertTrue(demande.exists())  # trop tôt
+            e.lancement_auto(self.cfg, db, serveurs, dt.datetime(2027, 1, 5, 9, tzinfo=e.PARIS))
+            self.assertFalse(demande.exists())
+            self.assertEqual(actif.exists(), attendu)
+
     def test_variantes(self):
         a = e.varier("{Bonjour|Salut} {prenom}", "x@y.fr")
         self.assertIn(a, ("Bonjour {prenom}", "Salut {prenom}"))
