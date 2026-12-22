@@ -155,6 +155,13 @@ class Tests(unittest.TestCase):
         db = self.envoye()
         self.assertEqual(self.recu(db, "No thanks."), "stop")
 
+    def test_mots_de_passe(self):
+        (self.dossier / ".env").write_text("BOITE1_EMAIL=a@easy-physio.fr\nBOITE1_MDP=\nBOITE2_EMAIL=b@easy-physio.fr\nBOITE2_MDP=\n", encoding="utf-8")
+        saisies = iter([' mot "de" passe#= ', ""])
+        e.saisir_mots_de_passe(self.cfg, lambda invite: next(saisies))
+        cfg = e.Reglages(self.dossier)
+        self.assertEqual(cfg.boites, [{"email": "a@easy-physio.fr", "mdp": ' mot "de" passe#= '}])
+
     def test_chauffe(self):
         boites = {}
 

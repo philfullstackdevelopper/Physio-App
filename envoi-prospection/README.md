@@ -35,7 +35,7 @@ Variables dans les textes : `{bonjour}`, `{prenom}`, `{cabinet}`, `{ville}`, ou 
 ```powershell
 ssh reels "cd prospection && python3 envoyeur.py essai"
 ```
-`essai` : montre ce qui partirait, n'envoie rien. Les autres : `verifier` (teste les boîtes, n'envoie rien), `test adresse` (un vrai message d'essai), `lancer`, `arreter`, `etat`, `appels` (qui rappeler), `fait adresse`, `stop adresse`, `chauffe oui|non`.
+`essai` : montre ce qui partirait, n'envoie rien. Les autres : `verifier` (teste les boîtes, n'envoie rien), `test adresse` (un vrai message d'essai), `lancer`, `arreter`, `etat`, `appels` (qui rappeler), `fait adresse`, `stop adresse`, `chauffe oui|non`, `mots-de-passe` (`ssh -t reels "cd prospection && python3 envoyeur.py mots-de-passe"` : saisie invisible, puis test des boîtes). Une adresse sans mot de passe est ignorée.
 
 Dès qu'un kiné répond, un e-mail d'alerte part avec son numéro (celui de sa réponse, sinon la colonne `telephone`). Le résumé du soir garde la liste « à rappeler » jusqu'à `fait`. Le kiné peut aussi choisir un créneau sur easyphysio.fr/kine (lien dans le premier message).
 

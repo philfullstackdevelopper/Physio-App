@@ -13,6 +13,7 @@ import csv
 import datetime as dt
 import email
 import email.policy
+import getpass
 import html
 import imaplib
 import json
@@ -86,11 +87,11 @@ class Reglages:
         self.imap_hote = e.get("IMAP_HOTE") or "imap.mail.ovh.net"
         self.boites = []
         for i in range(1, 6):
-            if e.get(f"BOITE{i}_EMAIL"):
+            if e.get(f"BOITE{i}_EMAIL") and (env is not None or e.get(f"BOITE{i}_MDP")):
                 self.boites.append({"email": e[f"BOITE{i}_EMAIL"].lower(), "mdp": e.get(f"BOITE{i}_MDP", "")})
         self.graines = []  # adresses qui ne servent qu'à la chauffe (ex. une adresse Gmail dédiée)
         for i in range(1, 6):
-            if e.get(f"CHAUFFE{i}_EMAIL"):
+            if e.get(f"CHAUFFE{i}_EMAIL") and (env is not None or e.get(f"CHAUFFE{i}_MDP")):
                 self.graines.append({"email": e[f"CHAUFFE{i}_EMAIL"].lower(), "mdp": e.get(f"CHAUFFE{i}_MDP", ""),
                                      "smtp": e.get(f"CHAUFFE{i}_SMTP", ""), "imap": e.get(f"CHAUFFE{i}_IMAP", "")})
         self.chauffe_max = min(int(e.get("CHAUFFE_PAR_JOUR_MAX") or 10), 20)
@@ -1204,6 +1205,29 @@ def verifier(cfg, serveurs):
     return bon
 
 
+def saisir_mots_de_passe(cfg, demander):
+    """Demande le mot de passe de chaque adresse (rien ne s'affiche) et le range dans .env."""
+    chemin = cfg.racine / ".env"
+    lignes = chemin.read_text(encoding="utf-8-sig").splitlines()
+    env = lire_env(chemin)
+    for cle in [f"{g}{i}" for g in ("BOITE", "CHAUFFE") for i in range(1, 6)]:
+        adresse = env.get(cle + "_EMAIL")
+        if not adresse:
+            continue
+        mdp = demander(f"Mot de passe de {adresse} (Entrée seule = garder l'actuel) : ")
+        if not mdp:
+            continue
+        # guillemets autour : les espaces et guillemets du mot de passe sont gardés tels quels
+        ligne = f'{cle}_MDP="{mdp}"'
+        trouvees = [n for n, l in enumerate(lignes) if l.startswith(cle + "_MDP=")]
+        if trouvees:
+            lignes[trouvees[0]] = ligne
+        else:
+            lignes.append(ligne)
+    chemin.write_text("\n".join(lignes) + "\n", encoding="utf-8")
+    chemin.chmod(0o600)
+
+
 def main():
     p = argparse.ArgumentParser(description="Envoi de prospection EasyPhysio")
     sous = p.add_subparsers(dest="commande", required=True)
@@ -1221,6 +1245,7 @@ def main():
     i.add_argument("fichier")
     i.add_argument("--pays", default="", help="FR si la liste n'a pas de colonne pays")
     i.add_argument("--source", default="", help="où les adresses ont été trouvées")
+    sous.add_parser("mots-de-passe", help="saisir les mots de passe des boîtes, sans les afficher")
     sous.add_parser("fait", help="ce kiné a été rappelé").add_argument("adresse")
     sous.add_parser("stop", help="liste noire (refus reçu par téléphone, etc.)").add_argument("adresse")
     args = p.parse_args()
@@ -1237,6 +1262,11 @@ def main():
         actif.unlink(missing_ok=True)
         return print("Envois coupés. Les réponses ne sont plus relevées.")
 
+    if args.commande == "mots-de-passe":
+        saisir_mots_de_passe(cfg, getpass.getpass)
+        cfg = Reglages()
+        # une adresse sans mot de passe est simplement ignorée par la vérification ci-dessous
+        sys.exit(0 if verifier(cfg, Ovh(cfg)) else 1)
     serveurs = Ovh(cfg)
     if args.commande == "verifier":
         sys.exit(0 if verifier(cfg, serveurs) else 1)
