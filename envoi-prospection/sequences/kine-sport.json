@@ -6,7 +6,7 @@
       "texte": [
         "{bonjour}",
         "",
-        "Après ma rupture du LCA, j'ai créé EasyPhysio : vos patients font leurs exercices chez eux avec des vidéos, et vous voyez qui les a faits et qui a eu mal. C'est gratuit pour le kiné.",
+        "Après ma rupture du LCA, j'ai créé EasyPhysio : vos patients font leurs exercices chez eux avec des vidéos, et vous voyez qui les a faits et qui a eu mal. {gratuit}",
         "",
         "{10 minutes au téléphone cette semaine ?|Auriez-vous 10 minutes au téléphone cette semaine ?} Répondez « oui » et je vous appelle, ou choisissez un créneau : https://easyphysio.fr/kine"
       ]

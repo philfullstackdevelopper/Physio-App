@@ -1,6 +1,8 @@
 {
   "formules": {
     "bonjour": "Hello",
+    "gratuit": "It is free for physiotherapists.",
+    "gratuit_pilote": "It is free for physiotherapists, and for their patients too until 31 March 2027.",
     "source": "your clinic's website",
     "pied": "I found your address on {source}. To stop receiving messages from me, reply \"stop\"."
   },
@@ -11,7 +13,7 @@
       "texte": [
         "{bonjour}",
         "",
-        "After tearing my ACL, I built EasyPhysio: your patients do their exercises at home with videos, and you see who did them and who had pain. It is free for physiotherapists.",
+        "After tearing my ACL, I built EasyPhysio: your patients do their exercises at home with videos, and you see who did them and who had pain. {gratuit}",
         "",
         "Do you have 10 minutes for a call this week? Reply \"yes\" and I'll call you, or pick a slot: https://easyphysio.fr/kine"
       ]

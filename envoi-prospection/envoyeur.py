@@ -287,7 +287,10 @@ def remplir(modele, valeurs):
     return re.sub(r"\{(\w+)\}", un, modele)
 
 
+FIN_PILOTE = dt.date(2027, 3, 31)  # accès patient gratuit jusque-là (lib/launchFlags.ts)
 FORMULES = {"bonjour": "Bonjour", "source": "le site de votre cabinet",
+            "gratuit": "C'est gratuit pour le kiné.",
+            "gratuit_pilote": "C'est gratuit pour le kiné, et aussi pour vos patients jusqu'au 31 mars 2027.",
             "pied": "J'ai trouvé votre adresse sur {source}. Pour ne plus recevoir de message de ma part, répondez « stop »."}
 
 
@@ -297,6 +300,10 @@ def rediger(cfg, contact, etape):
     formules = lire_formules(cfg, contact["sequence"])
     valeurs["bonjour"] = " ".join(x for x in (formules["bonjour"], contact.get("prenom")) if x) + ","
     valeurs["source"] = contact.get("source") or formules["source"]
+    if dt.datetime.now(PARIS).date() <= FIN_PILOTE:
+        valeurs["gratuit"] = formules["gratuit_pilote"]
+    else:
+        valeurs["gratuit"] = formules["gratuit"]
     graine = contact.get("email", "")
     sujet = remplir(varier(etape.get("sujet", ""), graine), valeurs)
     corps = remplir(varier("\n".join(etape["texte"]), graine), valeurs)
