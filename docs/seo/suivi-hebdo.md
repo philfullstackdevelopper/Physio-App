@@ -205,3 +205,10 @@ Aucun guide n'avait d'image. Modèle suivi : Ahrefs (l'outil montré à chaque �
 **Lien ajouté** depuis la fiche d'exercices. Guides en mesure : non touchés.
 **À voir au 10/01** : la NGAP du 16/11 a remplacé celle du 06/11 citée par le guide des cotations (même contenu pour les bilans).
 **Annuaires** : Capterra, GetApp, Software Advice corrigés (textes, prix, images). Zéro avis partout ; Philippe attend d'avoir plus d'utilisateurs.
+
+### 22/12/2026 (nuit) : trois débuts de page réécrits (FR et EN)
+
+**Pourquoi** : une étude sur 143 249 réponses d'assistants IA (arXiv 2610.15033) associe un titre et un premier paragraphe proches de la question à environ 14 à 15 % de citations en plus. Simple association, petit échantillon pour les niches.
+**Changés** : `appli-kine-hebergement-hds`, `alternative-hep2go` (titre, titre Google, premier paragraphe), `fiche-bilan-kine-pdf` (premier paragraphe). Questions 5, 8 et 11 de `questions-ia.md`. Rien d'autre dans les pages.
+**À comparer** : vers le 22/01, en refaisant les questions. La page facturation (question 7) attend le 10/01.
+**Listes d'autres sites** : tool-advisor.fr exige 250 clients et 10 avis vérifiés pour l'annuaire gratuit. Ne pas demander avant.

@@ -1536,7 +1536,7 @@ export const GUIDES: Guide[] = [
         seoTitle: "Fiche bilan kiné vierge en PDF gratuit (BDK, NGAP 2026)",
         seoDescription: "Fiche de bilan-diagnostic kinésithérapique (BDK) vierge en PDF gratuit, avec les rubriques de la NGAP de novembre 2026. Quand l'envoyer au médecin.",
         description: "Une fiche de bilan-diagnostic kinésithérapique vierge en PDF, construite sur la liste de la NGAP, et les règles d'envoi au médecin.",
-        summary: "La fiche reprend les rubriques que la NGAP demande dans un bilan-diagnostic kinésithérapique (version du 16 novembre 2026) : une page pour le bilan initial, une pour le suivi et la fin du traitement. À partir de 10 séances, une fiche synthétique part au médecin prescripteur.",
+        summary: "Cette fiche de bilan kiné vierge est un PDF gratuit de deux pages, à télécharger sans inscription. Elle reprend les rubriques demandées par la NGAP (version du 16 novembre 2026) : le bilan initial, puis le suivi et la fin du traitement. À partir de 10 séances, une fiche synthétique part au médecin prescripteur.",
         sections: [
           {
             heading: "Que doit contenir un bilan kiné ?",
@@ -1591,7 +1591,7 @@ export const GUIDES: Guide[] = [
         seoTitle: "Physiotherapy assessment form: free blank PDF",
         seoDescription: "Free blank physiotherapy assessment form (PDF, 2 pages): history, findings, function, goals, plan, discharge. And what UK bodies expect in a record.",
         description: "A blank two-page physiotherapy assessment form as a free PDF, and what the UK professional bodies expect a record to contain.",
-        summary: "Two pages: the first assessment, then progress and discharge. In the UK, neither the CSP nor the HCPC sets a compulsory layout. The CSP asks that assessment, treatment and judgement are all recorded, and that written notes are signed with the name printed.",
+        summary: "This blank physiotherapy assessment form is a free two-page PDF, with no sign-up: the first assessment, then progress and discharge. In the UK, neither the CSP nor the HCPC sets a compulsory layout. The CSP asks that assessment, treatment and judgement are all recorded, and that written notes are signed with the name printed.",
         sections: [
           {
             heading: "What does the form cover?",
@@ -2504,9 +2504,9 @@ export const GUIDES: Guide[] = [
     updated: "2026-12-22",
     text: {
       fr: {
-        title: "HEP2go : ce qui est gratuit, ce qui est payant, et une alternative en français",
-        seoTitle: "HEP2go : gratuit ou payant ? Prix et alternative 2026",
-        summary: "HEP2go a une version gratuite : vous composez un programme et vous l'imprimez, avec 2 modèles enregistrés. L'envoi par e-mail, SMS ou QR code demande la version Pro, à 7 $ par mois ou 70 $ par an. EasyPhysio envoie la séance sur le téléphone du patient sans abonnement pour le kiné.",
+        title: "Alternative à HEP2go en français : prix, version gratuite, différences",
+        seoTitle: "Alternative à HEP2go en français : gratuit ou payant ?",
+        summary: "EasyPhysio est une alternative à HEP2go en français, gratuite pour le kiné : la séance arrive en vidéo sur le téléphone du patient, qui paie l'application après {trial} jours d'essai. HEP2go est en anglais. Sa version gratuite sert à imprimer ; l'envoi par e-mail ou SMS demande la version Pro, à 7 $ par mois.",
         faq: [
           { q: "HEP2go est-il gratuit ?", a: "Oui, en partie. La version gratuite donne accès aux exercices, à l'impression et à 2 modèles enregistrés. Envoyer le programme par e-mail ou SMS est réservé à la version Pro (7 $ par mois)." },
           { q: "HEP2go existe-t-il en français ?", a: "Le site est en anglais. La version Pro peut traduire un programme avec Google Traduction, dans 95 langues selon l'éditeur. Relisez les consignes avant de les donner." },
@@ -2576,9 +2576,9 @@ export const GUIDES: Guide[] = [
         ],
       },
       en: {
-        title: "HEP2go: what is free, what is paid, and a free alternative",
-        seoTitle: "HEP2go alternative: what's free, what's paid in 2026",
-        summary: "HEP2go has a free version: you build a home exercise program and print it, with 2 saved routines. Sending it by email, text or QR code needs Pro, at $7 a month or $70 a year. EasyPhysio puts the session on the patient's phone with no subscription for the therapist.",
+        title: "Free HEP2go alternative for physios: prices and differences",
+        seoTitle: "Free HEP2go alternative for physios (2026 prices)",
+        summary: "EasyPhysio is a HEP2go alternative that is free for the therapist. The patient follows the session on their phone and pays for the app after a {trial}-day trial. It isn't suitable for US clinics covered by HIPAA. HEP2go is free for printing; sending by email or text needs Pro, at $7 a month.",
         faq: [
           { q: "Is HEP2go free?", a: "Partly. The free version gives access to the exercises, printing and 2 saved routines. Sending a program by email or text is a Pro feature ($7 a month)." },
           { q: "Does HEP2go show whether patients did their exercises?", a: "Its plans page, read on 22 December 2026, doesn't mention it." },
@@ -3437,8 +3437,9 @@ export const GUIDES: Guide[] = [
     updated: "2026-12-22",
     text: {
       fr: {
-        title: "Appli kiné et hébergement HDS : comment vérifier un logiciel",
-        summary: "Un logiciel kiné qui conserve des données de santé doit les confier à un hébergeur certifié HDS. Depuis le 16 mai 2026, seule la version 2.0 compte. Demandez le nom de l'hébergeur, puis cherchez-le dans la liste officielle de l'Agence du Numérique en Santé.",
+        title: "Quelle application kiné est hébergée HDS ? Comment le vérifier",
+        seoTitle: "Application kiné hébergée HDS : comment vérifier (2026)",
+        summary: "EasyPhysio, notre application de suivi des exercices à domicile, est hébergée en France chez Scalingo, certifié HDS 2.0. Pour une autre application, demandez le nom de l'hébergeur et cherchez-le dans la liste officielle de l'Agence du Numérique en Santé. Depuis le 16 mai 2026, seule la version 2.0 compte.",
         faq: [
           {
             q: "Comment vérifier qu'un logiciel est hébergé HDS ?",
@@ -3535,8 +3536,9 @@ export const GUIDES: Guide[] = [
         ]
       },
       en: {
-        title: "Physio apps and HDS hosting: how to check a software vendor",
-        summary: "In France, physio software that stores health data must entrust it to an HDS-certified host. Since 16 May 2026, only version 2.0 counts. Ask for the host's name, then look it up in the official list of the Agence du Numérique en Santé.",
+        title: "Which physio apps are HDS-hosted in France? How to check",
+        seoTitle: "HDS-hosted physio apps in France: how to check (2026)",
+        summary: "EasyPhysio, our app for following home exercises, is hosted in France by Scalingo, which is HDS 2.0 certified. For any other app, ask for the host's name and look it up in the official list of the Agence du Numérique en Santé. Since 16 May 2026, only version 2.0 counts.",
         faq: [
           {
             q: "How do I check that software is HDS-hosted?",
