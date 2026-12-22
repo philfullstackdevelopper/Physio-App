@@ -39,7 +39,7 @@ export function CompareTable({ table, locale }: { table: { columns: string[]; ro
       </thead>
       <tbody className="max-sm:block">
         {table.rows.map((r) => (
-          <tr key={r[0]} className="border-b border-slate-200 align-top max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-4 max-sm:py-3">
+          <tr key={r.join()} className="border-b border-slate-200 align-top max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-4 max-sm:py-3">
             {r.map((cell, i) =>
               i === 0 ? (
                 <th key={i} scope="row" className="py-3 pr-4 font-medium text-slate-900 max-sm:col-span-2 max-sm:pb-1.5 max-sm:pr-0 max-sm:pt-0 max-sm:text-sm max-sm:text-slate-500">{cell}</th>

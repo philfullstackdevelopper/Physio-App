@@ -15,6 +15,7 @@ const SCREENS: Record<GuideTopic, string | null> = {
 const TOPICS: Record<string, GuideTopic> = {
   "programme-exercices-domicile-patient": "followUp",
   "savoir-si-patient-fait-ses-exercices": "followUp",
+  "observance-exercices-domicile-chiffres": "followUp",
   "kine-du-sport-suivi-retour-au-sport": "followUp",
   "envoyer-exercices-video-patient": "video",
   "fiche-exercices-kine-imprimer-pdf": "video",

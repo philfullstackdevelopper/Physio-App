@@ -191,7 +191,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
       },
       {
         heading: "What does EasyPhysio do?",
-        paragraphs: ["The therapist builds a program with exercise videos, the patient follows it on their phone, and the therapist sees the sessions done and the pain reported. See [all the features](/fonctionnalites), or compare [nine HEP tools](/guides/comparatif-logiciel-exercices-kine)."],
+        paragraphs: ["The therapist builds a program with exercise videos, the patient follows it on their phone, and the therapist sees the sessions done and the pain reported. See [all the features](/fonctionnalites), or compare [ten HEP tools](/guides/comparatif-logiciel-exercices-kine)."],
       },
     ],
     faq: [

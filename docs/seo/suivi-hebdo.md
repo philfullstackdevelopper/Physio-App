@@ -188,3 +188,11 @@ Aucun guide n'avait d'image. Modèle suivi : Ahrefs (l'outil montré à chaque �
 **À refaire chaque mois** : relire les prix du comparatif et refaire les 3 recherches test (EasyPhysio absent des 3 le 22/12).
 
 **22/12/2026, pages par pays (anglais seulement)** : /en/home-exercise-software/uk, /ireland, /us (`lib/content/countryPages.ts`). Règles lues dans les textes officiels, prix des éditeurs relevés les 21-22/12. Page US : dit clairement « pas de BAA », démo seulement. À faire : contrat de sous-traitance (art. 28) à publier, relecture par un juriste, prix à revérifier chaque mois.
+
+### 22/12/2026 (après-midi) : HEP2go et chiffres d'observance (SEO et GEO)
+
+**Google, 28 jours (lu le 22/12)** : 41 clics, environ 2 600 affichages, position 22,9.
+**Assistants IA** : EasyPhysio absent de toutes les recherches test. HEP2go est l'outil gratuit le plus cité ; aucune page ne réunit les chiffres d'observance avec leurs sources.
+**Nouvelles pages (FR et EN)** : `alternative-hep2go` (offres lues sur leur page le 22/12) et `observance-exercices-domicile-chiffres` (13 études, résumé ou article lu un par un ; rien à ajouter sans avoir ouvert l'étude).
+**Comparatif anglais** : HEP2go ajouté, 10 outils. **Savoir-si** : un lien vers les chiffres.
+**Non touchés** : tous les guides en mesure jusqu'au 10/01, dont Ordre et tiers payant, en première page sans clic (titres à revoir après cette date).

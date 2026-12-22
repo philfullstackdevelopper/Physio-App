@@ -158,7 +158,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "What the others cost",
             paragraphs: [
-              "Most exercise software charges the physio a monthly subscription, often between €19 and €50, whether they follow two patients or forty. Prices of nine tools, taken from their own sites: [2026 comparison](/guides/comparatif-logiciel-exercices-kine).",
+              "Most exercise software charges the physio a monthly subscription, often between €19 and €50, whether they follow two patients or forty. Prices of ten tools, taken from their own sites: [2026 comparison](/guides/comparatif-logiciel-exercices-kine).",
             ],
           },
           {
@@ -663,6 +663,200 @@ export const GUIDES: Guide[] = [
       }
     },
   },
+  // Page de chiffres citable (GEO, 2026-12-22) : études lues une par une (résumés PubMed ou article). Ne rien
+  // ajouter ici sans avoir ouvert l'étude. Aucune consigne clinique : on rapporte des mesures d'observance.
+  {
+    slug: "observance-exercices-domicile-chiffres",
+    audience: "kine",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    text: {
+      fr: {
+        title: "Combien de patients font leurs exercices de kiné à la maison ? Les chiffres des études",
+        seoTitle: "Observance des exercices à domicile : les chiffres",
+        summary: "Entre 21 % et 71 % des patients, selon l'étude et la définition retenue. Il n'existe pas de chiffre unique : 21 % suivent tout le programme dans 23 essais sur la prévention des chutes, 35 % atteignent 70 % du programme dans une étude de 300 patients, 61 % respectent la fréquence demandée (71 % la durée) pour le cou ou le bas du dos.",
+        faq: [
+          { q: "Quel pourcentage de patients ne fait pas ses exercices de kiné ?", a: "Aucune étude ne donne un chiffre valable partout. Dans une étude de 184 patients ayant mal au cou ou au bas du dos, environ 39 % ne respectaient pas la fréquence demandée un mois après la fin des séances (Medina-Mirapeix, 2009)." },
+          { q: "Peut-on se fier à ce que dit le patient ?", a: "Avec prudence. Avec un capteur caché, 54 patients avaient fait 176 exercices en 12 semaines, contre 220 notés dans leur carnet (valeurs médianes, Nicolson, 2018)." },
+          { q: "Une application améliore-t-elle l'observance ?", a: "Les études ne sont pas d'accord. Une analyse de 2022 (11 essais) trouve un effet à moyen terme, mais pas à court ni à long terme. Une autre, de 2021, ne trouve pas d'effet démontré." },
+        ],
+        description: "21 %, 35 % ou 71 % : ce que mesurent vraiment les études sur les exercices de kiné à domicile, avec leurs sources et leurs limites.",
+        sections: [
+          {
+            heading: "Quels sont les chiffres, étude par étude ?",
+            paragraphs: ["Ces pourcentages ne se comparent pas entre eux : chaque équipe définit autrement un patient « observant »."],
+            table: {
+              columns: ["Étude", "Qui", "Résultat", "Ce qui est compté"],
+              rows: [
+                ["Simek, 2012", "Personnes âgées, prévention des chutes (23 essais)", "21 %", "Personnes qui suivent tout le programme"],
+                ["Yalew, 2022", "300 patients de kiné en Éthiopie", "35,3 %", "Personnes qui déclarent faire au moins 70 % du programme"],
+                ["Medina-Mirapeix, 2009", "184 patients, cou ou bas du dos", "60,7 %", "Fréquence par semaine respectée"],
+                ["Medina-Mirapeix, 2009", "Les mêmes patients", "70,9 %", "Durée de chaque séance respectée"],
+                ["Mannion, 2009", "32 patients, bas du dos", "68 % en moyenne", "Part des séances à domicile notées comme faites"],
+              ],
+            },
+          },
+          {
+            heading: "Les patients décrochent-ils avec le temps ?",
+            paragraphs: [
+              "Pas tous. Aux Pays-Bas, une équipe a suivi 173 patients ayant mal au bas du dos pendant leur prise en charge. Les baisses étaient minoritaires.",
+              "Rien dans leur situation de départ ne permettait de prévoir leur groupe. Les auteurs conseillent donc de suivre l'observance tout au long du traitement.",
+            ],
+          },
+          {
+            heading: "Pourquoi les chiffres varient-ils autant ?",
+            paragraphs: ["Trois raisons reviennent dans les études."],
+            bullets: [
+              "La définition : tout le programme, 70 % du programme ou la seule fréquence.",
+              "La mesure : une revue de 58 études a compté 61 outils différents, la plupart sans preuve de fiabilité (Bollen, 2014).",
+              "La mémoire : les carnets annonçaient un quart d'exercices de plus que le capteur (Nicolson, 2018).",
+            ],
+          },
+          {
+            heading: "Qu'est-ce qui est lié à une meilleure observance ?",
+            paragraphs: ["Ce sont des liens statistiques, pas des preuves de cause à effet."],
+            bullets: [
+              "Des doutes éclaircis par le kiné : fréquence plus souvent respectée (rapport de cotes de 4,1, Medina-Mirapeix, 2009).",
+              "Un apprentissage supervisé : durée plus souvent respectée (rapport de cotes de 3,3, même étude).",
+              "À l'inverse, la douleur qui augmente pendant l'exercice, l'anxiété, la dépression et le manque de soutien vont avec une observance plus faible (revue de 20 études, Jack, 2010).",
+            ],
+          },
+          {
+            heading: "Les applications aident-elles ?",
+            paragraphs: [
+              "Un essai de 2017 a comparé une application avec appels et messages à une feuille papier, chez 80 patients. L'application gagnait 1,3 point sur une échelle de 11, et les auteurs jugent l'intérêt clinique incertain. Deux analyses groupées se contredisent : pas d'effet démontré en 2021, un effet à moyen terme seulement en 2022.",
+              "Aucune de ces études ne porte sur EasyPhysio, notre application. Elle montre au kiné les séances validées et la douleur notée ; elle ne garantit pas que le patient les fera. Pour les méthodes de suivi, voir [savoir si votre patient fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices).",
+            ],
+          },
+          {
+            heading: "Faire ses exercices garantit-il d'aller mieux ?",
+            paragraphs: [
+              "Les études ne le démontrent pas toujours. Chez 173 patients ayant mal au bas du dos, l'équipe d'Arensman n'a trouvé aucun lien entre l'observance et l'évolution de la douleur ou de la fonction (2024). Chez 32 autres, Mannion observait une baisse de la douleur plus forte quand les exercices étaient faits (2009).",
+            ],
+          },
+          {
+            heading: "D'où vient le chiffre de 35 % souvent cité ?",
+            paragraphs: [
+              "Il est attribué à une étude néerlandaise de 1993 (Sluijs). Nous ne l'avons pas trouvé dans son résumé, qui porte sur les raisons de ne pas faire les exercices. Nous n'avons pas lu l'article complet : vérifiez-le avant de citer ce chiffre.",
+            ],
+          },
+          {
+            heading: "Comment cette page est faite",
+            paragraphs: [
+              "Nous avons lu le résumé de chaque étude, ou l'article quand il était ouvert, et recopié ses chiffres. Ce n'est pas une revue systématique : d'autres études existent. Une erreur, une étude à ajouter ? Écrivez à contact@easyphysio.fr. Vous pouvez reprendre ces chiffres en citant l'étude d'origine et cette page.",
+            ],
+          },
+        ],
+        sources: [
+          { label: "Simek et al., Preventive Medicine, 2012 : chutes, 23 essais (résumé lu le 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/22813920/" },
+          { label: "Yalew et al., Patient Preference and Adherence, 2022 : 300 patients, Éthiopie (article lu le 22/12/2026)", url: "https://doi.org/10.2147/PPA.S346680" },
+          { label: "Medina-Mirapeix et al., BMC Musculoskeletal Disorders, 2009 : cou et bas du dos, 184 patients (résumé lu le 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/19995464/" },
+          { label: "Mannion et al., European Spine Journal, 2009 : bas du dos, 32 patients (article lu le 22/12/2026)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2899434/" },
+          { label: "Arensman et al., Physical Therapy, 2023 : évolution dans le temps, 173 patients (résumé lu le 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/37669137/" },
+          { label: "Arensman et al., BMC Musculoskeletal Disorders, 2024 : observance et résultats (résumé lu le 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/39090661/" },
+          { label: "Nicolson et al., JOSPT, 2018 : carnet comparé à un capteur (résumé lu le 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/30053792/" },
+          { label: "Bollen et al., BMJ Open, 2014 : outils de mesure (résumé lu le 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/24972606/" },
+          { label: "Jack et al., Manual Therapy, 2010 : obstacles, 20 études (résumé lu le 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/20163979/" },
+          { label: "Lambert et al., Journal of Physiotherapy, 2017 : application ou papier (résumé lu le 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/28662834/" },
+          { label: "Bunting et al., Physiotherapy, 2021 : outils numériques, 5 essais (résumé lu le 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/33316865/" },
+          { label: "Zhang et al., JOSPT, 2022 : outils numériques, 11 essais (résumé lu le 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/35960507/" },
+          { label: "Sluijs et al., Physical Therapy, 1993 : origine du « 35 % » (résumé lu le 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/8234458/" },
+        ],
+      },
+      en: {
+        title: "How many patients do their physio exercises at home? What studies measured",
+        seoTitle: "Home exercise adherence statistics in physiotherapy",
+        summary: "Between 21% and 71% of patients, depending on the study and the definition. There is no single figure: 21% fully followed the programme across 23 fall-prevention trials, 35% reached 70% of it in a study of 300 patients, and 61% kept to the weekly frequency (71% to the duration) for neck or low back pain.",
+        faq: [
+          { q: "What percentage of patients don't do their physical therapy exercises?", a: "No study gives a figure that holds everywhere. Among 184 patients with neck or low back pain, about 39% did not keep to the prescribed weekly frequency one month after treatment (Medina-Mirapeix, 2009)." },
+          { q: "Can you trust what patients report?", a: "With caution. With a hidden sensor, 54 patients had done 176 exercises in 12 weeks, against 220 written in their diary (median values, Nicolson, 2018)." },
+          { q: "Do apps improve home exercise adherence?", a: "Studies disagree. A 2022 analysis (11 trials) found an effect in the medium term, but not in the short or long term. Another, from 2021, found no proven effect." },
+        ],
+        description: "21%, 35% or 71%: what studies on home exercise adherence in physiotherapy really measured, with sources and limits.",
+        sections: [
+          {
+            heading: "What are the figures, study by study?",
+            paragraphs: ["These percentages can't be compared with each other: each team defines an \"adherent\" patient differently."],
+            table: {
+              columns: ["Study", "Who", "Result", "What is counted"],
+              rows: [
+                ["Simek, 2012", "Older adults, fall prevention (23 trials)", "21%", "People who fully follow the programme"],
+                ["Yalew, 2022", "300 physiotherapy patients in Ethiopia", "35.3%", "People who report doing at least 70% of the programme"],
+                ["Medina-Mirapeix, 2009", "184 patients, neck or low back pain", "60.7%", "Weekly frequency respected"],
+                ["Medina-Mirapeix, 2009", "The same patients", "70.9%", "Session duration respected"],
+                ["Mannion, 2009", "32 patients, low back pain", "68% on average", "Share of home sessions recorded as done"],
+              ],
+            },
+          },
+          {
+            heading: "Do patients drop off over time?",
+            paragraphs: [
+              "Not all of them. In the Netherlands, a team followed 173 patients with low back pain during their treatment. Those who declined were a minority.",
+              "Nothing in their starting situation predicted which group they would join. The authors therefore advise monitoring adherence throughout treatment.",
+            ],
+          },
+          {
+            heading: "Why do the figures vary so much?",
+            paragraphs: ["Three reasons come up in the studies."],
+            bullets: [
+              "The definition: the whole programme, 70% of it, or only the frequency.",
+              "The measurement: a review of 58 studies counted 61 different tools, most with no evidence of reliability (Bollen, 2014).",
+              "Memory: diaries showed a quarter more exercises than the sensor (Nicolson, 2018).",
+            ],
+          },
+          {
+            heading: "What goes with better adherence?",
+            paragraphs: ["These are statistical links, not proof of cause and effect."],
+            bullets: [
+              "Doubts cleared up by the physio: frequency respected more often (odds ratio 4.1, Medina-Mirapeix, 2009).",
+              "Supervised learning of the exercises: duration respected more often (odds ratio 3.3, same study).",
+              "On the other side, pain that increases during exercise, anxiety, depression and little support go with lower adherence (review of 20 studies, Jack, 2010).",
+            ],
+          },
+          {
+            heading: "Do apps help?",
+            paragraphs: [
+              "A 2017 trial compared an app, with calls and messages, to a paper handout in 80 patients. The app gained 1.3 points on an 11-point scale, and the authors call the clinical importance unclear. Two pooled analyses contradict each other: no proven effect in 2021, an effect in the medium term only in 2022.",
+              "None of these studies is about EasyPhysio, our app. It shows the physio which sessions were ticked off and the pain reported; it doesn't guarantee the patient will do them. For ways of checking, see [how to know if your patient does their exercises](/guides/savoir-si-patient-fait-ses-exercices).",
+            ],
+          },
+          {
+            heading: "Does doing the exercises guarantee getting better?",
+            paragraphs: [
+              "Studies don't always show it. In 173 patients with low back pain, Arensman's team found no link between adherence and change in pain or function (2024). In another 32, Mannion saw a larger drop in pain when the exercises were done (2009).",
+            ],
+          },
+          {
+            heading: "Where does the often-quoted 35% come from?",
+            paragraphs: [
+              "It is attributed to a 1993 Dutch study (Sluijs). We did not find it in the abstract, which is about the reasons for not doing the exercises. We have not read the full article: check it before quoting that figure.",
+            ],
+          },
+          {
+            heading: "How was this page made?",
+            paragraphs: [
+              "We read the abstract of each study, or the article when it was open, and copied its figures. This is not a systematic review: other studies exist. A mistake, or a study to add? Write to contact@easyphysio.fr. You may reuse these figures by citing the original study and this page.",
+            ],
+          },
+        ],
+        sources: [
+          { label: "Simek et al., Preventive Medicine, 2012: falls, 23 trials (abstract read 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/22813920/" },
+          { label: "Yalew et al., Patient Preference and Adherence, 2022: 300 patients, Ethiopia (article read 22/12/2026)", url: "https://doi.org/10.2147/PPA.S346680" },
+          { label: "Medina-Mirapeix et al., BMC Musculoskeletal Disorders, 2009: neck and low back, 184 patients (abstract read 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/19995464/" },
+          { label: "Mannion et al., European Spine Journal, 2009: low back, 32 patients (article read 22/12/2026)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2899434/" },
+          { label: "Arensman et al., Physical Therapy, 2023: change over time, 173 patients (abstract read 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/37669137/" },
+          { label: "Arensman et al., BMC Musculoskeletal Disorders, 2024: adherence and outcomes (abstract read 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/39090661/" },
+          { label: "Nicolson et al., JOSPT, 2018: diary compared with a sensor (abstract read 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/30053792/" },
+          { label: "Bollen et al., BMJ Open, 2014: measurement tools (abstract read 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/24972606/" },
+          { label: "Jack et al., Manual Therapy, 2010: barriers, 20 studies (abstract read 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/20163979/" },
+          { label: "Lambert et al., Journal of Physiotherapy, 2017: app or paper (abstract read 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/28662834/" },
+          { label: "Bunting et al., Physiotherapy, 2021: digital tools, 5 trials (abstract read 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/33316865/" },
+          { label: "Zhang et al., JOSPT, 2022: digital tools, 11 trials (abstract read 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/35960507/" },
+          { label: "Sluijs et al., Physical Therapy, 1993: origin of the \"35%\" (abstract read 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/8234458/" },
+        ],
+      },
+    },
+  },
   {
     slug: "savoir-si-patient-fait-ses-exercices",
     audience: "kine",
@@ -688,7 +882,7 @@ export const GUIDES: Guide[] = [
             heading: "Peut-on croire un patient qui dit avoir fait ses exercices ?",
             paragraphs: [
               "En 2018, une équipe australienne a caché un capteur de mouvement dans le lest de cheville de 54 adultes souffrant du genou. Pendant 12 semaines, ils ont aussi tenu un carnet papier. Résultat médian : 220 exercices notés dans le carnet, 176 comptés par le capteur.",
-              "L'écart est d'un quart. Les auteurs jugent aussi peu fiable la note sur 10 que le patient donne à sa propre assiduité. Ce n'est pas forcément un mensonge : rempli de mémoire, un carnet se trompe facilement."
+              "L'écart est d'un quart. Les auteurs jugent aussi peu fiable la note sur 10 que le patient donne à sa propre assiduité. Ce n'est pas forcément un mensonge : rempli de mémoire, un carnet se trompe facilement. Les autres études sont réunies ici : [les chiffres de l'observance](/guides/observance-exercices-domicile-chiffres)."
             ]
           },
           {
@@ -762,7 +956,7 @@ export const GUIDES: Guide[] = [
             heading: "Can you believe a patient who says they did their exercises?",
             paragraphs: [
               "In 2018, a research team hid a motion sensor in the ankle weight of 54 adults with knee pain. For 12 weeks they also kept a paper diary. Median result: 220 exercises written in the diary, 176 counted by the sensor.",
-              "That is a gap of one quarter. The authors also found that patients' own 0 to 10 rating of their adherence was not very reliable. It isn't necessarily lying: filled in from memory, a diary can easily be wrong."
+              "That is a gap of one quarter. The authors also found that patients' own 0 to 10 rating of their adherence was not very reliable. It isn't necessarily lying: filled in from memory, a diary can easily be wrong. The other studies are gathered here: [home exercise adherence figures](/guides/observance-exercices-domicile-chiffres)."
             ]
           },
           {
@@ -1283,7 +1477,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Vous utilisez déjà un autre logiciel ?",
             paragraphs: [
-              "Voir ce qui change avec [Physitrack](/guides/alternative-physitrack), [MedBridge](/guides/alternative-medbridge), [Wibbi (ex-Physiotec)](/guides/alternative-wibbi-physiotec), [SimpleSet](/guides/alternative-simpleset) ou [Rehab My Patient](/guides/alternative-rehab-my-patient). Les prix peuvent changer : vérifiez-les chez l'éditeur.",
+              "Voir ce qui change avec [Physitrack](/guides/alternative-physitrack), [MedBridge](/guides/alternative-medbridge), [Wibbi (ex-Physiotec)](/guides/alternative-wibbi-physiotec), [SimpleSet](/guides/alternative-simpleset), [HEP2go](/guides/alternative-hep2go) ou [Rehab My Patient](/guides/alternative-rehab-my-patient). Les prix peuvent changer : vérifiez-les chez l'éditeur.",
             ],
           },
         ],
@@ -1304,9 +1498,9 @@ export const GUIDES: Guide[] = [
         ],
       },
       en: {
-        title: "Best HEP software for physical therapists in 2026: 9 tools compared",
-        seoTitle: "Best HEP software for physios in 2026: 9 tools and prices",
-        summary: "Most home exercise programme (HEP) software costs the therapist roughly £10 to £20 a month. Rehab My Patient (£11.42) and Rehab Guru (£12) are among the cheapest paid tools for one practitioner. EasyPhysio, ours, is free for the therapist. MedBridge suits US practices that also want continuing education.",
+        title: "Best HEP software for physical therapists in 2026: 10 tools compared",
+        seoTitle: "Best HEP software for physios in 2026: 10 tools and prices",
+        summary: "Most home exercise programme (HEP) software costs the therapist roughly £10 to £20 a month. Rehab My Patient (£11.42) and Rehab Guru (£12) are among the cheapest paid tools for one practitioner. HEP2go is free for printed handouts ($7 a month to send them). EasyPhysio, ours, is free for the therapist. MedBridge suits US practices that also want continuing education.",
         faq: [
           {
             q: "Is this comparison neutral?",
@@ -1314,19 +1508,19 @@ export const GUIDES: Guide[] = [
           },
           {
             q: "What is the best HEP software for physical therapists?",
-            a: "There isn't one for everyone. To pay nothing: EasyPhysio. For one practitioner in the UK: Rehab My Patient or Rehab Guru. For a US practice that needs continuing education or remote monitoring billing: MedBridge. For a very large library: Hexfit, which lists more than 13,000 exercises."
+            a: "There isn't one for everyone. To pay nothing: HEP2go for printed handouts, EasyPhysio to follow patients on their phone. For one practitioner in the UK: Rehab My Patient or Rehab Guru. For a US practice that needs continuing education or remote monitoring billing: MedBridge. For a very large library: Hexfit, which lists more than 13,000 exercises."
           },
           {
             q: "Is there free home exercise software for physiotherapists?",
-            a: "Yes. EasyPhysio is free for the therapist, with unlimited patients; the patient pays for access after a free period. SimpleSet is free for students. See [what the free version includes](/guides/logiciel-exercices-kine-gratuit)."
+            a: "Yes. EasyPhysio is free for the therapist, with unlimited patients; the patient pays for access after a free period. [HEP2go](/guides/alternative-hep2go) is free to build and print programs. SimpleSet is free for students. See [what the free version includes](/guides/logiciel-exercices-kine-gratuit)."
           },
           {
             q: "Is EasyPhysio HIPAA compliant?",
             a: "We make no HIPAA compliance claim. Data is stored in France under the GDPR, with a host certified for health data. We don't offer a business associate agreement (BAA), so it isn't suitable for US clinics that HIPAA covers: see [HEP software in the US](/home-exercise-software/us)."
           }
         ],
-        description: "Nine home exercise programme (HEP) tools for physiotherapists and physical therapists compared: MedBridge, Physitrack, Rehab My Patient, Rehab Guru, SimpleSet and more. Prices read on each vendor's site, with dates.",
-        seoDescription: "MedBridge, Physitrack, Rehab My Patient, Rehab Guru, SimpleSet and more: 2026 prices from each vendor's site, free trials, and which tool suits which practice.",
+        description: "Ten home exercise programme (HEP) tools for physiotherapists and physical therapists compared: HEP2go, MedBridge, Physitrack, Rehab My Patient, Rehab Guru, SimpleSet and more. Prices read on each vendor's site, with dates.",
+        seoDescription: "HEP2go, MedBridge, Physitrack, Rehab My Patient, Rehab Guru and more: 2026 prices from each vendor's site, free trials, and which tool suits which practice.",
         sections: [
           {
             heading: "What does each tool cost in 2026?",
@@ -1340,6 +1534,11 @@ export const GUIDES: Guide[] = [
                 "Trial and conditions"
               ],
               rows: [
+                [
+                  "HEP2go",
+                  "Free, or Pro at $7 a month ($70 a year)",
+                  "Free version: print only, 2 saved routines. Email, text and QR code need Pro"
+                ],
                 [
                   "Hexfit",
                   "€50 a month (Solo plan for therapists, European price)",
@@ -1401,9 +1600,14 @@ export const GUIDES: Guide[] = [
               ],
               rows: [
                 [
-                  "To pay nothing",
+                  "Printed handouts, at no cost",
+                  "HEP2go",
+                  "Free to build and print"
+                ],
+                [
+                  "To follow patients without a subscription",
                   "EasyPhysio (ours)",
-                  "Free for the therapist. Shorter library and no video calls: see [what it does and doesn't do](/fonctionnalites)"
+                  "Free for the therapist, the patient pays. Shorter library and no video calls: see [what it does and doesn't do](/fonctionnalites)"
                 ],
                 [
                   "A low price for one practitioner",
@@ -1516,11 +1720,15 @@ export const GUIDES: Guide[] = [
           {
             heading: "Already using another tool?",
             paragraphs: [
-              "See what changes with [Physitrack](/guides/alternative-physitrack), [MedBridge](/guides/alternative-medbridge), [Wibbi (formerly Physiotec)](/guides/alternative-wibbi-physiotec), [SimpleSet](/guides/alternative-simpleset) or [Rehab My Patient](/guides/alternative-rehab-my-patient)."
+              "See what changes with [Physitrack](/guides/alternative-physitrack), [MedBridge](/guides/alternative-medbridge), [Wibbi (formerly Physiotec)](/guides/alternative-wibbi-physiotec), [SimpleSet](/guides/alternative-simpleset), [HEP2go](/guides/alternative-hep2go) or [Rehab My Patient](/guides/alternative-rehab-my-patient)."
             ]
           }
         ],
         sources: [
+          {
+            label: "HEP2go: plans and prices (official page, checked 22/12/2026)",
+            url: "https://www.hep2go.com/register_options.php"
+          },
           {
             label: "Hexfit: pricing (official page, checked 21/12/2026)",
             url: "https://hexfit.com/fr-fr/tarifs/"
@@ -1987,6 +2195,160 @@ export const GUIDES: Guide[] = [
         ]
       }
     }
+  },
+  // Recherche « HEP2go alternative » (2026-12-22) : l'outil gratuit le plus cité par les assistants IA.
+  // Offres lues sur la page officielle le 22/12/2026.
+  {
+    slug: "alternative-hep2go",
+    audience: "kine",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    text: {
+      fr: {
+        title: "HEP2go : ce qui est gratuit, ce qui est payant, et une alternative en français",
+        seoTitle: "HEP2go : gratuit ou payant ? Prix et alternative 2026",
+        summary: "HEP2go a une version gratuite : vous composez un programme et vous l'imprimez, avec 2 modèles enregistrés. L'envoi par e-mail, SMS ou QR code demande la version Pro, à 7 $ par mois ou 70 $ par an. EasyPhysio envoie la séance sur le téléphone du patient sans abonnement pour le kiné.",
+        faq: [
+          { q: "HEP2go est-il gratuit ?", a: "Oui, en partie. La version gratuite donne accès aux exercices, à l'impression et à 2 modèles enregistrés. Envoyer le programme par e-mail ou SMS est réservé à la version Pro (7 $ par mois)." },
+          { q: "HEP2go existe-t-il en français ?", a: "Le site est en anglais. La version Pro peut traduire un programme avec Google Traduction, dans 95 langues selon l'éditeur. Relisez les consignes avant de les donner." },
+          { q: "HEP2go montre-t-il si le patient a fait ses exercices ?", a: "Sa page d'offres, lue le 22 décembre 2026, n'en parle pas." },
+        ],
+        description: "HEP2go gratuit : exercices, impression, 2 modèles. E-mail, SMS et QR code : 7 $ par mois. Ce qui change avec EasyPhysio, et quand garder HEP2go.",
+        sections: [
+          {
+            heading: "Que contient la version gratuite de HEP2go ?",
+            paragraphs: [
+              "HEP2go est un site américain pour composer des fiches d'exercices. Voici ses deux offres individuelles, lues sur la page de l'éditeur le 22 décembre 2026. Il existe aussi des tarifs de groupe.",
+            ],
+            table: {
+              columns: ["Fonction", "Gratuit", "Pro (7 $ par mois ou 70 $ par an)"],
+              rows: [
+                ["Accès aux exercices (« des milliers »)", "Oui", "Oui"],
+                ["Créer ses propres exercices", "Oui", "Oui"],
+                ["Imprimer ou enregistrer en PDF", "Oui", "Oui, avec un QR code"],
+                ["Modèles enregistrés", "2", "Illimités"],
+                ["Envoi par e-mail ou SMS", "Non", "Oui"],
+                ["Affichage adapté au téléphone du patient", "Non", "Oui"],
+                ["Logo du cabinet", "Non", "Oui"],
+                ["Traduction automatique du programme", "Non", "Oui"],
+              ],
+            },
+          },
+          {
+            heading: "HEP2go et EasyPhysio, point par point",
+            paragraphs: ["HEP2go sert à fabriquer une fiche. EasyPhysio sert à suivre le patient entre deux rendez-vous."],
+            table: {
+              columns: ["Critère", "HEP2go", "EasyPhysio"],
+              rows: [
+                ["Prix pour le kiné", "0 $, ou 7 $ par mois en Pro", "0 €"],
+                ["Prix pour le patient", "Aucun prix affiché", "{low} € à {high} € par mois, plus le programme de son kiné, après {trial} jours d'essai"],
+                ["Sur le téléphone du patient", "Version Pro", "Oui, séance guidée en vidéo"],
+                ["Séances faites et douleur", "Non mentionné sur la page d'offres", "Oui"],
+                ["Langues", "Anglais, traduction automatique en Pro", "Français et anglais"],
+                ["Essayer", "Compte gratuit", "[Démo](/demo) sans inscription"],
+              ],
+            },
+          },
+          {
+            heading: "Quand garder HEP2go ?",
+            paragraphs: ["HEP2go reste le bon choix dans ces cas :"],
+            bullets: [
+              "vous donnez surtout des fiches papier ;",
+              "vous voulez que le patient n'ait rien à payer ;",
+              "vous cherchez une bibliothèque plus large que la nôtre.",
+            ],
+          },
+          {
+            heading: "Quand choisir EasyPhysio ?",
+            paragraphs: [
+              "Quand une fiche ne suffit plus : vous voulez savoir si la séance a été faite et si elle a fait mal, puis changer le programme à distance. En France, les données de santé doivent aussi être chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds), ce qui est le cas d'EasyPhysio.",
+              "Le kiné ne paie rien. Le patient qui souscrit paie l'application et le programme de son kiné ({kine} € par mois par défaut, prix fixé par le kiné, sans commission). Le détail est sur la page [tarifs](/tarifs).",
+            ],
+          },
+          {
+            heading: "Et les autres logiciels ?",
+            paragraphs: [
+              "Le [comparatif 2026](/guides/comparatif-logiciel-exercices-kine) donne les prix de douze logiciels, dont ceux faits pour la France. Pour rester au papier, notre [fiche vierge à imprimer](/guides/fiche-exercices-kine-imprimer-pdf) est gratuite et sans inscription.",
+            ],
+          },
+        ],
+        sources: [
+          { label: "HEP2go : offres et prix (page officielle, consultée le 22/12/2026)", url: "https://www.hep2go.com/register_options.php" },
+        ],
+      },
+      en: {
+        title: "HEP2go: what is free, what is paid, and a free alternative",
+        seoTitle: "HEP2go alternative: what's free, what's paid in 2026",
+        summary: "HEP2go has a free version: you build a home exercise program and print it, with 2 saved routines. Sending it by email, text or QR code needs Pro, at $7 a month or $70 a year. EasyPhysio puts the session on the patient's phone with no subscription for the therapist.",
+        faq: [
+          { q: "Is HEP2go free?", a: "Partly. The free version gives access to the exercises, printing and 2 saved routines. Sending a program by email or text is a Pro feature ($7 a month)." },
+          { q: "Does HEP2go show whether patients did their exercises?", a: "Its plans page, read on 22 December 2026, doesn't mention it." },
+          { q: "What is a free alternative to HEP2go?", a: "EasyPhysio, ours, is free for the therapist with unlimited patients, and shows sessions done and pain. The patient pays for app access after a free trial. It isn't suitable for US clinics covered by HIPAA, because we don't offer a business associate agreement." },
+        ],
+        description: "HEP2go free: exercises, printing, 2 saved routines. Email, text and QR code: $7 a month. How EasyPhysio differs, and when to stay with HEP2go.",
+        sections: [
+          {
+            heading: "What do you get with HEP2go for free?",
+            paragraphs: [
+              "HEP2go is a US website for building home exercise handouts. These are its two individual plans, read on the vendor's page on 22 December 2026. Group rates exist too.",
+            ],
+            table: {
+              columns: ["Feature", "Free", "Pro ($7 a month or $70 a year)"],
+              rows: [
+                ["Access to exercises (\"1,000s\")", "Yes", "Yes"],
+                ["Create your own exercises", "Yes", "Yes"],
+                ["Print or save as PDF", "Yes", "Yes, with a QR code"],
+                ["Saved routines", "2", "Unlimited"],
+                ["Send by email or text", "No", "Yes"],
+                ["Phone-friendly view for the patient", "No", "Yes"],
+                ["Clinic logo", "No", "Yes"],
+                ["Automatic translation of the program", "No", "Yes, 95 languages"],
+              ],
+            },
+          },
+          {
+            heading: "How do HEP2go and EasyPhysio compare?",
+            paragraphs: ["HEP2go makes a handout. EasyPhysio follows the patient between two appointments."],
+            table: {
+              columns: ["Criterion", "HEP2go", "EasyPhysio"],
+              rows: [
+                ["Price for the therapist", "$0, or $7 a month for Pro", "€0"],
+                ["Price for the patient", "No price shown", "€{low} to €{high} a month, plus their physio's program, after a {trial}-day trial"],
+                ["On the patient's phone", "Pro version", "Yes, guided session with video"],
+                ["Sessions done and pain", "Not mentioned on the plans page", "Yes"],
+                ["Languages", "English, automatic translation in Pro", "English and French"],
+                ["Trying it", "Free account", "[Demo](/demo) with no sign-up"],
+              ],
+            },
+          },
+          {
+            heading: "When should you stay with HEP2go?",
+            paragraphs: ["HEP2go is the better choice if:"],
+            bullets: [
+              "you mostly hand out paper sheets;",
+              "you want the patient to pay nothing;",
+              "you need a larger library than ours.",
+            ],
+          },
+          {
+            heading: "When does EasyPhysio make more sense?",
+            paragraphs: [
+              "When a handout is no longer enough: you want to know whether the session was done and whether it hurt, then change the program remotely.",
+              "The therapist pays nothing. A patient who subscribes pays for the app and for their physio's program (€{kine} a month by default, price set by the physio, no commission). Details are on the [pricing page](/tarifs). For local rules, see [UK](/home-exercise-software/uk), [Ireland](/home-exercise-software/ireland) and [US](/home-exercise-software/us). In the US, we don't offer a BAA.",
+            ],
+          },
+          {
+            heading: "What about the other tools?",
+            paragraphs: [
+              "The [HEP software comparison](/guides/comparatif-logiciel-exercices-kine) lists ten tools with prices read on each vendor's site. To stay on paper, our [blank printable sheet](/guides/fiche-exercices-kine-imprimer-pdf) is free, with no sign-up.",
+            ],
+          },
+        ],
+        sources: [
+          { label: "HEP2go: plans and prices (official page, checked 22/12/2026)", url: "https://www.hep2go.com/register_options.php" },
+        ],
+      },
+    },
   },
   // Recherche « alternative à … » (SEO, 2026-12-09) : prix relevés sur la page officielle de l'éditeur.
   {

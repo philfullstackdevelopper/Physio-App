@@ -203,6 +203,23 @@ export const GUIDE_VISUALS: Record<string, GuideVisuals> = {
   "alternative-wibbi-physiotec": {
     sections: { 4: { kind: "app", screen: "fiche", caption: { fr: "La fiche patient dans EasyPhysio : douleur, séances faites, programme semaine par semaine.", en: "The patient page in EasyPhysio: pain, sessions done, programme week by week." } } },
   },
+  "alternative-hep2go": {
+    sections: { 3: { kind: "phones", screens: [SEANCE, DOULEUR] } },
+  },
+  "observance-exercices-domicile-chiffres": {
+    sections: {
+      1: {
+        kind: "bars",
+        title: { fr: "Observance pendant le traitement, 173 patients", en: "Adherence during treatment, 173 patients" },
+        bars: [
+          { label: { fr: "Stable", en: "Stable" }, value: 45, display: { fr: "45 %", en: "45%" } },
+          { label: { fr: "En hausse", en: "Increasing" }, value: 43, display: { fr: "43 %", en: "43%" } },
+          { label: { fr: "En baisse", en: "Declining" }, value: 12, display: { fr: "12 %", en: "12%" } },
+        ],
+        note: { fr: "Patients ayant mal au bas du dos, 51 jours de traitement en moyenne. Arensman et al., Physical Therapy, 2023.", en: "Patients with low back pain, 51 days of treatment on average. Arensman et al., Physical Therapy, 2023." },
+      },
+    },
+  },
   "alternative-simpleset": {
     sections: { 4: { kind: "phones", screens: [SEANCE, PROGRES] } },
   },
@@ -242,6 +259,8 @@ const CLIP_THUMBS: Record<string, string> = {
   "envoyer-exercices-video-patient": "straight-leg-raise",
   "kine-du-sport-suivi-retour-au-sport": "banded-clamshell",
   "exercices-kine-a-la-maison": "glute-bridge",
+  "alternative-hep2go": "bird-dog",
+  "observance-exercices-domicile-chiffres": "dead-bug",
 };
 
 export function guideThumb(slug: string, locale: GuideLocale): string | null {
