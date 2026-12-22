@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { GUIDES } from "./guides.ts";
-import { GUIDE_VISUALS, type GuideVisual } from "./guideVisuals.ts";
+import { GUIDE_VISUALS, guideThumb, type GuideVisual } from "./guideVisuals.ts";
 
 const pub = (p: string) => existsSync(`public/${p}`);
 
@@ -28,5 +28,6 @@ for (const [slug, { hero, sections = {} }] of Object.entries(GUIDE_VISUALS)) {
       assert.ok(guide.text.en.sections[i], `partie ${i} (en)`);
     }
     for (const f of [...(hero ? [hero] : []), ...Object.values(sections)].flatMap(files)) assert.ok(pub(f), f);
+    for (const l of ["fr", "en"] as const) assert.ok(pub(guideThumb(slug, l)!.slice(1)), `vignette ${l}`);
   });
 }

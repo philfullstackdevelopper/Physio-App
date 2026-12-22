@@ -223,6 +223,8 @@
     "intro": "Plain explanations about following exercises between physio sessions, for practitioners and their patients alike.",
     "forKine": "For physios",
     "forPatient": "For patients",
+    "kineTools": "Following patients and choosing a tool",
+    "kineRules": "Fees, rules and running a practice",
     "read": "Read the guide",
     "updated": "Updated {date}",
     "byline": "By {name}, founder of EasyPhysio",

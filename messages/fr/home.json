@@ -219,6 +219,8 @@
     "intro": "Des explications simples sur le suivi des exercices entre deux séances de kiné, pour les praticiens comme pour leurs patients.",
     "forKine": "Pour les kinés",
     "forPatient": "Pour les patients",
+    "kineTools": "Suivre ses patients et choisir un outil",
+    "kineRules": "Tarifs, règles et vie du cabinet",
     "read": "Lire le guide",
     "updated": "Mis à jour le {date}",
     "byline": "Par {name}, fondateur d'EasyPhysio",

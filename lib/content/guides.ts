@@ -2501,7 +2501,7 @@ export const GUIDES: Guide[] = [
     slug: "appli-kine-hebergement-hds",
     audience: "kine",
     published: "2026-11-25",
-    updated: "2026-12-20",
+    updated: "2026-12-22",
     text: {
       fr: {
         title: "Appli kiné et hébergement HDS : comment vérifier un logiciel",
@@ -2561,13 +2561,6 @@ export const GUIDES: Guide[] = [
             heading: "Cinq questions à poser à un éditeur",
             paragraphs: [
               "Les réponses tiennent en un e-mail. Une réponse vague est une réponse."
-            ],
-            bullets: [
-              "qui héberge, et dans quel pays sont les serveurs ?",
-              "quel est le numéro du certificat HDS, et jusqu'à quand est-il valable ?",
-              "qui, chez vous, peut lire les données de mes patients, et depuis quel pays ?",
-              "comment récupérer mes données si je pars ?",
-              "que se passe-t-il pour les données d'un patient qui supprime son compte ?"
             ]
           },
           {
@@ -2670,13 +2663,6 @@ export const GUIDES: Guide[] = [
             heading: "Five questions to ask a vendor",
             paragraphs: [
               "The answers fit in one email. A vague answer is an answer."
-            ],
-            bullets: [
-              "who hosts the data, and in which country are the servers?",
-              "what is the HDS certificate number, and how long is it valid?",
-              "who on your team can read my patients' data, and from which country?",
-              "how do I get my data back if I leave?",
-              "what happens to the data of a patient who deletes their account?"
             ]
           },
           {

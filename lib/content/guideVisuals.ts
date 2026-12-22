@@ -14,7 +14,7 @@ type L = Record<GuideLocale, string>;
 /** Écrans de l'espace kiné : version ordinateur + version téléphone. */
 export type KineScreen = "accueil" | "fiche" | "editeur" | "patients";
 /** Écrans du patient (téléphone). */
-export type PatientScreen = "seance" | "progres" | "douleur";
+export type PatientScreen = "seance" | "progres" | "douleur" | "compte";
 
 export interface Clip {
   /** public/videos-demo/<file>.mp4 et .jpg */
@@ -199,6 +199,19 @@ export const GUIDE_VISUALS: Record<string, GuideVisuals> = {
   "alternative-rehab-my-patient": {
     sections: { 4: { kind: "app", screen: "accueil", caption: { fr: "Le tableau de bord de la démo : les patients à rappeler en premier.", en: "The demo dashboard: patients to contact first." } } },
   },
+  "appli-kine-hebergement-hds": {
+    sections: {
+      3: {
+        kind: "copy",
+        title: { fr: "À envoyer à l'éditeur", en: "To send to the vendor" },
+        lines: {
+          fr: ["Qui héberge les données, et dans quel pays sont les serveurs ?", "Quel est le numéro du certificat HDS, et jusqu'à quand est-il valable ?", "Qui, chez vous, peut lire les données de mes patients, et depuis quel pays ?", "Comment récupérer mes données si je pars ?", "Que deviennent les données d'un patient qui supprime son compte ?"],
+          en: ["Who hosts the data, and in which country are the servers?", "What is the HDS certificate number, and when does it expire?", "Who on your side can read my patients' data, and from which country?", "How do I get my data back if I leave?", "What happens to a patient's data when they delete their account?"],
+        },
+      },
+      4: { kind: "phones", screens: [{ screen: "compte", caption: { fr: "Côté patient : télécharger ses données ou supprimer son compte, sans nous écrire.", en: "Patient side: download their data or delete their account, without writing to us." } }] },
+    },
+  },
   "exercices-kine-a-la-maison": {
     sections: {
       1: {
@@ -213,3 +226,15 @@ export const GUIDE_VISUALS: Record<string, GuideVisuals> = {
     },
   },
 };
+
+/** Vignette de la liste /guides : écran recadré (public/guide-visuels/liste/) ou photo d'un exercice filmé. */
+const CLIP_THUMBS: Record<string, string> = {
+  "envoyer-exercices-video-patient": "straight-leg-raise",
+  "kine-du-sport-suivi-retour-au-sport": "banded-clamshell",
+  "exercices-kine-a-la-maison": "glute-bridge",
+};
+
+export function guideThumb(slug: string, locale: GuideLocale): string | null {
+  if (CLIP_THUMBS[slug]) return `/videos-demo/${CLIP_THUMBS[slug]}.jpg`;
+  return GUIDE_VISUALS[slug] ? `/guide-visuels/liste/${slug}-${locale}.webp` : null;
+}

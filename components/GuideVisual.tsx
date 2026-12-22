@@ -12,7 +12,7 @@ import type { GuideVisual as Visual, KineScreen, PatientScreen } from "@/lib/con
 
 const HEIGHT: Record<KineScreen, number> = { accueil: 579, fiche: 770, editeur: 806, patients: 953 };
 const DEMO: Record<KineScreen, string> = { accueil: "/demo/kine", fiche: "/demo/kine?ecran=fiche", editeur: "/demo/kine?ecran=editeur", patients: "/demo/kine?ecran=patients" };
-const PATIENT_DEMO: Record<PatientScreen, string> = { seance: "/demo/patient?ecran=seance", douleur: "/demo/patient?ecran=seance", progres: "/demo/patient?ecran=progres" };
+const PATIENT_DEMO: Record<PatientScreen, string> = { seance: "/demo/patient?ecran=seance", douleur: "/demo/patient?ecran=seance", progres: "/demo/patient?ecran=progres", compte: "/demo/patient?ecran=compte" };
 const SHEET: Record<GuideLocale, string> = { fr: "/telechargements/fiche-exercices-kine-vierge.pdf", en: "/telechargements/blank-home-exercise-sheet.pdf" };
 
 function Phone({ file, alt, className = "" }: { file: string; alt: string; className?: string }) {
@@ -52,7 +52,7 @@ export default async function GuideVisual({ visual: v, locale, className = "" }:
 
   if (v.kind === "phones")
     return (
-      <div className={`mx-auto grid max-w-md grid-cols-2 gap-4 sm:gap-8 ${className}`}>
+      <div className={`mx-auto grid ${v.screens.length > 1 ? "max-w-md grid-cols-2 gap-4 sm:gap-8" : "max-w-[15rem]"} ${className}`}>
         {v.screens.map((s) => (
           <figure key={s.screen}>
             <Link href={PATIENT_DEMO[s.screen]} prefetch={false} className="block">

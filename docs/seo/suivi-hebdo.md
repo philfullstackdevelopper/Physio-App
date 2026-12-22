@@ -174,3 +174,7 @@ Aucun guide n'avait d'image. Modèle suivi : Ahrefs (l'outil montré à chaque �
 **Non touchés (mesure jusqu'au 10/01)** : prix, cotation, ordonnance, tiers payant, FAMI, remboursement, CARPIMKO, Ordre, lexique, logiciels de facturation.
 
 À comparer mi-janvier : ouvertures de la démo depuis ces 14 guides contre les autres.
+
+### 22/12/2026 : liste des guides illustrée, guide HDS
+
+**/guides (FR et EN)** : une vignette sur les 15 guides qui montrent l'appli (`guideThumb`, `public/guide-visuels/liste/`), guides kiné séparés en deux parties (outils, puis tarifs et règles), lignes compactes sur téléphone. **Guide hébergement HDS** : 5 questions à copier pour l'éditeur, écran patient « Télécharger mes données / Supprimer mon compte ». Guides en cours de mesure non modifiés (seule leur place dans la liste change).
