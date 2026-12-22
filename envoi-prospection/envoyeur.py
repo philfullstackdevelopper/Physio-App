@@ -22,9 +22,13 @@ import re
 import smtplib
 import sqlite3
 import ssl
+import subprocess
 import sys
 import time
 import urllib.request
+import xml.etree.ElementTree as ET
+import zipfile
+import zlib
 from email.message import EmailMessage
 from email.utils import formataddr, formatdate, make_msgid, parseaddr
 from pathlib import Path
@@ -38,10 +42,13 @@ NOM = "Philippe Maupain"
 PUBLICS = set("""gmail.com googlemail.com hotmail.com hotmail.fr outlook.com outlook.fr live.fr live.com msn.com
 yahoo.com yahoo.fr orange.fr wanadoo.fr free.fr sfr.fr neuf.fr bbox.fr laposte.net icloud.com me.com aol.com
 protonmail.com proton.me gmx.fr gmx.com numericable.fr club-internet.fr aliceadsl.fr cegetel.net""".split())
-HORS_FRANCE = (".be", ".ch", ".lu", ".nl", ".de", ".uk", ".ca", ".es", ".it", ".ie")
+# Terminaisons d'adresse qui disent le pays, même si la colonne « pays » dit autre chose.
+PAYS_DU_SUFFIXE = {"fr": "FR", "be": "BE", "ch": "CH", "lu": "LU", "nl": "NL", "de": "DE", "at": "AT", "uk": "GB",
+                   "ie": "IE", "ca": "CA", "es": "ES", "it": "IT", "pt": "PT", "au": "AU", "nz": "NZ"}
 
 REFUS = [re.compile(p, re.I | re.M) for p in (
     r"(?<![\w-])stop(?![\w-])",
+    r"\bno,? thanks?( you)?\b|\bnot interested\b|\bremove (me|us|this)\b|\bdo not (contact|e-?mail)",
     r"\bnon[ ,]+merci\b",
     r"d[ée]sinscri|d[ée]sabonn|unsubscribe",
     r"\bne (pas |plus )?(me |nous )?(re)?contact",
@@ -81,6 +88,12 @@ class Reglages:
         for i in range(1, 6):
             if e.get(f"BOITE{i}_EMAIL"):
                 self.boites.append({"email": e[f"BOITE{i}_EMAIL"].lower(), "mdp": e.get(f"BOITE{i}_MDP", "")})
+        self.graines = []  # adresses qui ne servent qu'à la chauffe (ex. une adresse Gmail dédiée)
+        for i in range(1, 6):
+            if e.get(f"CHAUFFE{i}_EMAIL"):
+                self.graines.append({"email": e[f"CHAUFFE{i}_EMAIL"].lower(), "mdp": e.get(f"CHAUFFE{i}_MDP", ""),
+                                     "smtp": e.get(f"CHAUFFE{i}_SMTP", ""), "imap": e.get(f"CHAUFFE{i}_IMAP", "")})
+        self.chauffe_max = min(int(e.get("CHAUFFE_PAR_JOUR_MAX") or 10), 20)
         self.resume_a = e.get("RESUME_A", "")
         self.discord = e.get("DISCORD_WEBHOOK", "")
         self.telephone = e.get("SIGNATURE_TELEPHONE", "")
@@ -90,6 +103,8 @@ class Reglages:
         self.fin = heure(e.get("HEURE_FIN") or "18:00")
         self.pauses = [tuple(dt.date.fromisoformat(x) for x in p.split("..", 1))
                        for p in (e.get("PAUSES") or "").split(",") if ".." in p]
+        # la base accepte tous les pays ; on n'écrit que dans ceux ouverts ici
+        self.pays_ouverts = {p.strip().upper() for p in (e.get("PAYS_OUVERTS") or "FR").split(",") if p.strip()}
         self.contacts = self.data / "contacts.csv"
         self.sequences = self.racine / "sequences"
 
@@ -130,6 +145,8 @@ create table if not exists releve(boite text, dossier text, validite text, uid i
 create table if not exists recus(boite text, de text, contact text, sujet text, extrait text, type text,
     jour text, resume int default 0);
 create table if not exists appels(email text primary key, de text, extrait text, jour text, fait int default 0);
+create table if not exists chauffe(message_id text primary key, de text, vers text, sujet text, jour text,
+    reponse int default 0, traite int default 0, spam int default 0);
 create table if not exists meta(cle text primary key, val text);
 """
 
@@ -190,7 +207,22 @@ def charger_exclus(cfg, db, maintenant):
 
 # ---------------------------------------------------------------- contacts et textes
 
-def lire_contacts(chemin, essai=False):
+def pays_ferme(c, ouverts):
+    """Le code du pays fermé pour ce contact, ou '' si on a le droit de lui écrire."""
+    pays = (c.get("pays") or "").upper()
+    pays = {"FRANCE": "FR", "": "?"}.get(pays, pays)
+    suffixe = PAYS_DU_SUFFIXE.get(c["email"].rsplit(".", 1)[-1])
+    for p in (pays, suffixe):
+        if p and p not in ouverts:
+            return p
+    return ""
+
+
+def sequence_par_defaut(c):
+    return "kine-sport-en" if (c.get("langue") or "").lower() == "en" else "kine-sport"
+
+
+def lire_contacts(chemin, essai=False, ouverts=("FR",)):
     """Renvoie (contacts valables, [(adresse, raison du rejet)])."""
     texte = Path(chemin).read_text(encoding="utf-8-sig")
     premiere = texte.split("\n", 1)[0]
@@ -205,8 +237,8 @@ def lire_contacts(chemin, essai=False):
             raison = "adresse illisible"
         elif adresse in vus:
             raison = "doublon"
-        elif (c.get("pays") or "").upper() not in ("FR", "FRANCE") or adresse.endswith(HORS_FRANCE):
-            raison = "pas en France (colonne pays = FR obligatoire)"
+        elif pays_ferme(c, ouverts):
+            raison = f"pays non ouvert ({pays_ferme(c, ouverts)})"
         elif adresse.endswith("mssante.fr"):
             raison = "messagerie de santé sécurisée : pas de prospection"
         elif not essai and (adresse.endswith(".invalid") or domaine(adresse).startswith("example.")):
@@ -216,7 +248,7 @@ def lire_contacts(chemin, essai=False):
             continue
         vus.add(adresse)
         c.setdefault("sequence", "")
-        c["sequence"] = c["sequence"] or "kine-sport"
+        c["sequence"] = c["sequence"] or sequence_par_defaut(c)
         bons.append(c)
     return bons, rejets
 
@@ -225,6 +257,24 @@ def lire_sequence(cfg, nom):
     if not re.fullmatch(r"[\w-]+", nom):
         raise FileNotFoundError(nom)
     return json.loads((cfg.sequences / f"{nom}.json").read_text(encoding="utf-8"))["etapes"]
+
+
+def lire_formules(cfg, nom):
+    """Salutation, source par défaut et pied de page, propres à la langue de la séquence."""
+    donnees = json.loads((cfg.sequences / f"{nom}.json").read_text(encoding="utf-8"))
+    return {**FORMULES, **donnees.get("formules", {})}
+
+
+def varier(modele, graine):
+    """{une formule|une autre} : un choix par destinataire, toujours le même pour lui."""
+    n = 0
+
+    def choix(m):
+        nonlocal n
+        n += 1
+        options = m.group(1).split("|")
+        return options[zlib.crc32(f"{graine}:{n}".encode()) % len(options)]
+    return re.sub(r"\{([^{}]*\|[^{}]*)\}", choix, modele)
 
 
 def remplir(modele, valeurs):
@@ -236,17 +286,161 @@ def remplir(modele, valeurs):
     return re.sub(r"\{(\w+)\}", un, modele)
 
 
+FORMULES = {"bonjour": "Bonjour", "source": "le site de votre cabinet",
+            "pied": "J'ai trouvé votre adresse sur {source}. Pour ne plus recevoir de message de ma part, répondez « stop »."}
+
+
 def rediger(cfg, contact, etape):
     """(sujet, texte) du message. KeyError si une variable manque : le contact est alors sauté."""
     valeurs = dict(contact)
-    valeurs["bonjour"] = f"Bonjour {contact['prenom']}," if contact.get("prenom") else "Bonjour,"
-    valeurs["source"] = contact.get("source") or "le site de votre cabinet"
-    sujet = remplir(etape.get("sujet", ""), valeurs)
-    corps = remplir("\n".join(etape["texte"]), valeurs)
+    formules = lire_formules(cfg, contact["sequence"])
+    valeurs["bonjour"] = " ".join(x for x in (formules["bonjour"], contact.get("prenom")) if x) + ","
+    valeurs["source"] = contact.get("source") or formules["source"]
+    graine = contact.get("email", "")
+    sujet = remplir(varier(etape.get("sujet", ""), graine), valeurs)
+    corps = remplir(varier("\n".join(etape["texte"]), graine), valeurs)
     signature = [NOM + ", EasyPhysio"] + ([cfg.telephone] if cfg.telephone else [])
-    pied = (f"J'ai trouvé votre adresse sur {valeurs['source']}. "
-            "Pour ne plus recevoir de message de ma part, répondez « stop ».")
+    pied = remplir(formules["pied"], valeurs)
     return sujet, corps + "\n\n" + "\n".join(signature) + "\n\n" + pied + "\n"
+
+
+# ---------------------------------------------------------------- la base de contacts, qui grandit
+
+COLONNES = ["email", "prenom", "nom", "cabinet", "ville", "pays", "langue", "sequence", "source", "telephone"]
+ALIAS = {"e-mail": "email", "e-mail publié": "email", "mail": "email", "téléphone": "telephone",
+         "kiné à demander": "kine", "kiné": "kine", "écrit le": "ecrit", "résultat": "resultat",
+         "prénom": "prenom"}
+
+
+def lignes_xlsx(chemin):
+    """Toutes les lignes (dictionnaires) des onglets d'un classeur Excel qui ont une colonne e-mail."""
+    ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+    with zipfile.ZipFile(chemin) as z:
+        communs = []
+        if "xl/sharedStrings.xml" in z.namelist():
+            communs = ["".join(t.text or "" for t in si.iter(ns + "t"))
+                       for si in ET.fromstring(z.read("xl/sharedStrings.xml")).findall(ns + "si")]
+        onglets = [n for n in z.namelist() if re.fullmatch(r"xl/worksheets/sheet\d+\.xml", n)]
+        for nom in sorted(onglets, key=lambda n: int(re.search(r"\d+", n).group())):
+            entetes = None
+            for ligne in ET.fromstring(z.read(nom)).iter(ns + "row"):
+                cellules = {}
+                for c in ligne.findall(ns + "c"):
+                    v = c.find(ns + "v")
+                    if c.get("t") == "s" and v is not None:
+                        val = communs[int(v.text)]
+                    elif c.get("t") == "inlineStr":
+                        val = "".join(t.text or "" for t in c.iter(ns + "t"))
+                    else:
+                        val = v.text if v is not None else ""
+                    cellules[re.sub(r"\d", "", c.get("r"))] = (val or "").strip()
+                if entetes is None:
+                    entetes = cellules
+                    if not any(ALIAS.get(x.lower(), x.lower()) == "email" for x in entetes.values()):
+                        break
+                else:
+                    yield {titre: cellules.get(col, "") for col, titre in entetes.items()}
+
+
+def sans_accents(t):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", t.lower()) if c.isalnum())
+
+
+def normaliser(ligne, pays):
+    c = {}
+    for k, v in ligne.items():
+        k = (k or "").strip().lower()
+        c[ALIAS.get(k, k)] = (v or "").strip() if isinstance(v, str) else ""
+    c["email"] = c.get("email", "").lower()
+    c["pays"] = c.get("pays") or pays
+    # « Selarl Mk Sante Sport » → « Mk Sante Sport »
+    c["cabinet"] = re.sub(r"^(selarl|selas|scm|sel|sarl|sasu|sas|scp)\s+", "", c.get("cabinet", ""), flags=re.I)
+    # prénom seulement si l'adresse est clairement celle de cette personne
+    premier = c.get("kine", "").split(",")[0].split()
+    if not c.get("prenom") and len(premier) >= 2:
+        local = sans_accents(c["email"].split("@")[0])
+        prenom, nom = sans_accents(premier[0]), sans_accents(" ".join(premier[1:]))
+        if (len(prenom) > 2 and prenom in local) or (len(nom) > 3 and nom in local):
+            c["prenom"], c["nom"] = premier[0], " ".join(premier[1:])
+    return c
+
+
+def lire_base(cfg):
+    if not cfg.contacts.exists():
+        return []
+    with open(cfg.contacts, encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f, delimiter=";"))
+
+
+def importer(cfg, db, fichier, maintenant, pays="", source=""):
+    """Ajoute à data/contacts.csv les contacts jamais vus et jamais contactés."""
+    charger_exclus(cfg, db, maintenant)
+    if str(fichier).lower().endswith(".xlsx"):
+        lignes = list(lignes_xlsx(fichier))
+    else:
+        texte = Path(fichier).read_text(encoding="utf-8-sig")
+        premiere = texte.split("\n", 1)[0]
+        sep = ";" if premiere.count(";") >= premiere.count(",") else ","
+        lignes = list(csv.DictReader(texte.splitlines(), delimiter=sep))
+    base = lire_base(cfg)
+    connus = {c["email"] for c in base}
+    bilan = {"ajoutés": 0, "déjà dans la base": 0, "déjà contactés ou exclus": 0, "sans e-mail utilisable": 0}
+    for ligne in lignes:
+        c = normaliser(ligne, pays)
+        a = c["email"]
+        if not re.fullmatch(r"[a-z0-9._%+'-]+@[a-z0-9.-]+\.[a-z]{2,}", a):
+            bilan["sans e-mail utilisable"] += 1
+        elif c.get("ecrit") or c.get("resultat") or bloque(db, a) or db.execute(
+                "select 1 from envois where email=?", (a,)).fetchone():
+            if c.get("ecrit") or c.get("resultat"):
+                liste_noire(db, a, "exclu", maintenant)
+            bilan["déjà contactés ou exclus"] += 1
+        elif a in connus:
+            bilan["déjà dans la base"] += 1
+        else:
+            c["sequence"] = c.get("sequence") or sequence_par_defaut(c)
+            c["source"] = c.get("source") or source
+            base.append(c)
+            connus.add(a)
+            bilan["ajoutés"] += 1
+    cfg.data.mkdir(parents=True, exist_ok=True)
+    provisoire = cfg.contacts.with_suffix(".tmp")
+    with open(provisoire, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, COLONNES, delimiter=";", extrasaction="ignore")
+        w.writeheader()
+        w.writerows(base)
+    provisoire.replace(cfg.contacts)
+    return bilan
+
+
+def etat_contact(db, adresse):
+    r = db.execute("select motif from noire where valeur in (?,?)", (adresse, "@" + domaine(adresse))).fetchone()
+    if r:
+        return {"stop": "refus", "manuel": "refus", "exclu": "exclu"}.get(r[0], "adresse morte")
+    if db.execute("select 1 from arrets where email=? and motif='reponse'", (adresse,)).fetchone():
+        return "a répondu"
+    n = db.execute("select count(*) from envois where email=?", (adresse,)).fetchone()[0]
+    if not n:
+        return "cabinet a répondu" if bloque(db, adresse) else "à contacter"
+    return f"{n} message(s) envoyé(s)"
+
+
+def texte_base(cfg, db):
+    """Compte la base par état et la recopie, avec l'état de chacun, dans data/base.csv."""
+    base, comptes = lire_base(cfg), {}
+    for c in base:
+        c["etat"] = etat_contact(db, c["email"])
+        ferme = pays_ferme(c, cfg.pays_ouverts)
+        if c["etat"] == "à contacter" and ferme:
+            c["etat"] = f"pays non ouvert ({ferme})"
+        comptes[c["etat"]] = comptes.get(c["etat"], 0) + 1
+    if base:
+        with open(cfg.data / "base.csv", "w", encoding="utf-8-sig", newline="") as f:
+            w = csv.DictWriter(f, COLONNES + ["etat"], delimiter=";", extrasaction="ignore")
+            w.writeheader()
+            w.writerows(base)
+    return "\n".join([f"Base de contacts : {len(base)}"] + [f"- {k} : {v}" for k, v in sorted(comptes.items())])
 
 
 # ---------------------------------------------------------------- qui envoyer, et quand
@@ -297,11 +491,30 @@ def nouveaux(db, contacts):
         yield c
 
 
-def choisir(cfg, db, contacts, boite, jour, problemes):
+def domaine_recoit(nom):
+    """Faux seulement si le DNS dit clairement que ce domaine ne reçoit pas d'e-mail."""
+    try:
+        for genre in ("MX", "A"):
+            r = subprocess.run(["dig", "+time=3", "+tries=2", "+noall", "+comments", "+answer", genre, nom],
+                               capture_output=True, text=True, timeout=15)
+            if r.returncode != 0 or not re.search(r"status: (NOERROR|NXDOMAIN)", r.stdout):
+                return True  # doute : on laisse passer
+            if re.search(rf"\sIN\s+{genre}\s", r.stdout):
+                return True
+        return False
+    except (OSError, subprocess.TimeoutExpired):
+        return True
+
+
+def choisir(cfg, db, contacts, boite, jour, problemes, recoit=lambda nom: True):
     """Le prochain message de cette boîte : relances d'abord, puis nouveaux contacts."""
     def candidats():
         yield from relances_dues(cfg, db, contacts, boite, jour)
         for c in nouveaux(db, contacts):
+            if not recoit(domaine(c["email"])):
+                problemes[c["email"]] = "ce domaine ne reçoit pas d'e-mail"
+                liste_noire(db, c["email"], "domaine mort", dt.datetime.now(PARIS))
+                continue
             try:
                 yield c, 0, lire_sequence(cfg, c["sequence"])[0]
             except FileNotFoundError:
@@ -366,12 +579,12 @@ class Ovh:
         self.cfg = cfg
 
     def smtp(self, boite):
-        s = smtplib.SMTP_SSL(self.cfg.smtp_hote, 465, context=ssl.create_default_context(), timeout=40)
+        s = smtplib.SMTP_SSL(boite.get("smtp") or self.cfg.smtp_hote, 465, context=ssl.create_default_context(), timeout=40)
         s.login(boite["email"], boite["mdp"])
         return s
 
     def imap(self, boite):
-        m = imaplib.IMAP4_SSL(self.cfg.imap_hote, 993, ssl_context=ssl.create_default_context(), timeout=40)
+        m = imaplib.IMAP4_SSL(boite.get("imap") or self.cfg.imap_hote, 993, ssl_context=ssl.create_default_context(), timeout=40)
         m.login(boite["email"], boite["mdp"])
         return m
 
@@ -457,7 +670,7 @@ def sans_citation(texte):
         t = ligne.strip()
         if re.match(r"(Le .{5,}|On .{5,}wrote|-{3,}|_{5,}|De\s?:|From\s?:|Envoyé\s?:|.*a écrit\s?:$)", t):
             break
-        if t.startswith(">") or "Pour ne plus recevoir de message" in t:
+        if t.startswith(">") or "Pour ne plus recevoir de message" in t or "To stop receiving" in t:
             continue
         gardees.append(ligne)
     return "\n".join(gardees).strip()
@@ -475,7 +688,7 @@ def traiter(cfg, db, boite, msg, maintenant):
     """Classe un message reçu : bounce, bloque, auto, stop, reponse ou autre."""
     de = parseaddr(str(msg.get("From", "")))[1].lower()
     sujet = str(msg.get("Subject", ""))[:200]
-    if de in {b["email"] for b in cfg.boites} or "dmarc" in de or "report-type=\"tls" in str(msg.get("Content-Type", "")):
+    if de in {b["email"] for b in cfg.boites + cfg.graines} or "dmarc" in de or "report-type=\"tls" in str(msg.get("Content-Type", "")):
         return None
     corps = texte_du_message(msg)
     ecrit = sans_citation(corps)
@@ -648,6 +861,8 @@ def texte_resume(cfg, db, contacts, maintenant, problemes):
         total += n
         lignes.append(f"{b['email']} : {n} envoyés (maximum du jour : {quota(cfg, db, b['email'], jour)})")
     lignes.append(f"Total envoyé aujourd'hui : {total}")
+    lignes.append(texte_chauffe(db, jour))
+    lignes += ["", texte_base(cfg, db)]
     appels = liste_appels(db, contacts)
     lignes += ["", f"À RAPPELER (sous 24 h) : {len(appels) // 2}"] + appels
     if appels:
@@ -690,7 +905,7 @@ def tour(cfg, db, serveurs, maintenant, pause=lambda: time.sleep(random.uniform(
     problemes = {}
     contacts = {}
     if cfg.contacts.exists():
-        bons, rejets = lire_contacts(cfg.contacts, essai=getattr(serveurs, "essai", False))
+        bons, rejets = lire_contacts(cfg.contacts, getattr(serveurs, "essai", False), cfg.pays_ouverts)
         contacts = {c["email"]: c for c in bons}
         problemes.update(dict(rejets))
     releves_ok = []
@@ -720,7 +935,8 @@ def tour(cfg, db, serveurs, maintenant, pause=lambda: time.sleep(random.uniform(
         for boite in releves_ok:
             if not a_son_tour(cfg, db, boite["email"], maintenant):
                 continue
-            choix = choisir(cfg, db, contacts, boite["email"], maintenant.date(), problemes)
+            choix = choisir(cfg, db, contacts, boite["email"], maintenant.date(), problemes,
+                            recoit=(lambda nom: True) if getattr(serveurs, "essai", False) else domaine_recoit)
             if not choix:
                 continue
             if not premier:
@@ -735,6 +951,133 @@ def tour(cfg, db, serveurs, maintenant, pause=lambda: time.sleep(random.uniform(
                        f"Envoi impossible depuis {boite['email']} ({type(e).__name__}). Boîte en pause 6 h.",
                        maintenant)
     resume_du_soir(cfg, db, serveurs, contacts, maintenant, problemes)
+
+
+# ---------------------------------------------------------------- chauffe : nos adresses s'écrivent entre elles
+
+SUJETS = ["Point de la semaine", "Petite question", "Horaires de jeudi", "Notes d'hier", "Planning", "Un détail",
+          "Pour mémoire", "La salle de réunion", "Compte rendu", "Rappel", "Idée pour janvier", "Facture reçue"]
+DEBUTS = ["Salut,", "Bonjour,", "Hello,", "Coucou,"]
+PHRASES = ["tu peux me confirmer que c'est toujours bon pour jeudi ?", "j'ai relu les notes, tout me paraît clair.",
+           "je repasse dessus demain matin et je te dis.", "est-ce que le créneau de 14 h te va toujours ?",
+           "le document est à jour, dis-moi s'il manque quelque chose.", "je n'ai pas eu le temps de finir, je m'y remets lundi.",
+           "merci pour ton retour, c'est noté.", "on en reparle en début de semaine prochaine.",
+           "je garde la version d'hier, elle est plus simple.", "peux-tu me renvoyer la liste quand tu as deux minutes ?"]
+FINS = ["Merci,", "À plus,", "Bonne journée,", "À bientôt,"]
+REPONSES = ["Oui, c'est bon pour moi.", "Bien reçu, merci.", "Je regarde et je te redis.", "Parfait, on fait comme ça.",
+            "Ça me va.", "Noté, je m'en occupe demain."]
+
+
+def quota_chauffe(cfg, db, adresse, jour):
+    n = db.execute("select count(distinct jour) from chauffe where de=? and jour<?",
+                   (adresse, jour.isoformat())).fetchone()[0]
+    return min(cfg.chauffe_max, 2 + n // 2) if jour.weekday() < 5 else 2
+
+
+def envoyer_chauffe(db, serveurs, de, vers, maintenant, reponse_a=None):
+    msg = EmailMessage()
+    msg["From"] = formataddr((NOM, de["email"]))
+    msg["To"] = vers
+    if reponse_a:
+        sujet = "Re: " + reponse_a["sujet"]
+        msg["In-Reply-To"] = msg["References"] = reponse_a["message_id"]
+        texte = random.choice(REPONSES)
+    else:
+        sujet = random.choice(SUJETS)
+        texte = "\n\n".join([random.choice(DEBUTS), " ".join(random.sample(PHRASES, random.randint(1, 3))),
+                              random.choice(FINS) + "\nPhilippe"])
+    msg["Subject"] = sujet
+    msg["Date"] = formatdate(maintenant.timestamp(), localtime=True)
+    msg["Message-ID"] = make_msgid(domain=domaine(de["email"]))
+    msg.set_content(texte + "\n")
+    smtp = serveurs.smtp(de)
+    try:
+        db.execute("insert into chauffe(message_id,de,vers,sujet,jour,reponse) values(?,?,?,?,?,?)",
+                   (str(msg["Message-ID"]), de["email"], vers, sujet, maintenant.date().isoformat(),
+                    1 if reponse_a else 0))
+        try:
+            smtp.send_message(msg)
+        except Exception:
+            db.execute("delete from chauffe where message_id=?", (str(msg["Message-ID"]),))
+            raise
+    finally:
+        try:
+            smtp.quit()
+        except Exception:
+            pass
+
+
+def ramasser(db, serveurs, boite, maintenant):
+    """Dans cette boîte : sortir du spam, marquer lu, ranger dans « Chauffe », répondre parfois."""
+    attendus = db.execute("select * from chauffe where vers=? and traite=0", (boite["email"],)).fetchall()
+    if not attendus:
+        return
+    m = serveurs.imap(boite)
+    try:
+        spam = dossier_special(m, "\\Junk", "")
+        m.create("Chauffe")
+        for r in attendus:
+            for dossier in ([spam] if spam else []) + ["INBOX"]:
+                if m.select(dossier)[0] != "OK":
+                    continue
+                uids = (m.uid("search", None, "HEADER", "Message-ID", f'"{r["message_id"]}"')[1][0] or b"").split()
+                if not uids:
+                    continue
+                uid = uids[0].decode()
+                m.uid("store", uid, "+FLAGS", "(\\Seen \\Flagged)")
+                dans_spam = dossier == spam
+                # sorti du spam vers la réception (signal « ce n'est pas un spam »), rangé au passage suivant
+                if m.uid("copy", uid, "INBOX" if dans_spam else "Chauffe")[0] == "OK":
+                    m.uid("store", uid, "+FLAGS", "(\\Deleted)")
+                    m.expunge()
+                    if dans_spam:
+                        db.execute("update chauffe set spam=1 where message_id=?", (r["message_id"],))
+                    else:
+                        db.execute("update chauffe set traite=1 where message_id=?", (r["message_id"],))
+                        if not r["reponse"] and random.random() < 0.4:
+                            envoyer_chauffe(db, serveurs, boite, r["de"], maintenant, reponse_a=r)
+                break
+    finally:
+        try:
+            m.logout()
+        except Exception:
+            pass
+    db.execute("update chauffe set traite=1 where jour<?", ((maintenant.date() - dt.timedelta(3)).isoformat(),))
+
+
+def chauffer(cfg, db, serveurs, maintenant):
+    adresses = cfg.boites + cfg.graines
+    if len(adresses) < 2:
+        return
+    jour = maintenant.date()
+    for boite in adresses:
+        try:
+            ramasser(db, serveurs, boite, maintenant)
+            if not dt.time(9) <= maintenant.time() < dt.time(19):
+                continue
+            a = boite["email"]
+            faits = db.execute("select count(*) from chauffe where de=? and jour=?", (a, jour.isoformat())).fetchone()[0]
+            reste = quota_chauffe(cfg, db, a, jour) - faits
+            if reste <= 0:
+                continue
+            prochain = meta(db, "prochain_chauffe:" + a)
+            if prochain and dt.datetime.fromisoformat(prochain) > maintenant:
+                continue
+            if prochain:
+                envoyer_chauffe(db, serveurs, boite, random.choice([b["email"] for b in adresses if b["email"] != a]),
+                                maintenant)
+            minutes = (dt.datetime.combine(jour, dt.time(19), PARIS) - maintenant).total_seconds() / 60
+            meta(db, "prochain_chauffe:" + a,
+                 (maintenant + dt.timedelta(minutes=minutes / (reste + 1) * random.uniform(0.4, 1.4))).isoformat())
+        except Exception as e:
+            alerte(cfg, db, serveurs, "chauffe:" + boite["email"],
+                   f"Chauffe impossible pour {boite['email']} ({type(e).__name__}).", maintenant)
+
+
+def texte_chauffe(db, jour):
+    depuis = (jour - dt.timedelta(7)).isoformat()
+    n, spam = db.execute("select count(*), coalesce(sum(spam),0) from chauffe where jour>?", (depuis,)).fetchone()
+    return f"Chauffe (7 jours) : {n} messages échangés, {spam} sortis du spam."
 
 
 # ---------------------------------------------------------------- mode essai : rien ne sort de la machine
@@ -807,7 +1150,7 @@ def simuler(cfg, jours, maintenant, fichier=None, base_reelle=None):
 def commande_essai(cfg, args, maintenant):
     contacts = Path(args.contacts) if args.contacts else (
         cfg.contacts if cfg.contacts.exists() else cfg.racine / "contacts.exemple.csv")
-    bons, rejets = lire_contacts(contacts, essai=True)
+    bons, rejets = lire_contacts(contacts, True, cfg.pays_ouverts)
     print(f"MODE ESSAI : rien n'est envoyé. Liste : {contacts} ({len(bons)} contacts valables, {len(rejets)} rejetés)")
     for a, r in rejets[:20]:
         print(f"  rejeté : {a} ({r})")
@@ -844,7 +1187,7 @@ def verifier(cfg, serveurs):
     bon = bool(cfg.boites)
     if not cfg.boites:
         print("✗ aucune boîte dans le fichier .env")
-    for b in cfg.boites:
+    for b in cfg.boites + cfg.graines:
         for nom, ouvrir in (("envoi (SMTP)", serveurs.smtp), ("lecture (IMAP)", serveurs.imap)):
             try:
                 if not b["mdp"]:
@@ -872,6 +1215,12 @@ def main():
                       ("resume", "affiche le résumé"), ("appels", "les kinés à rappeler")):
         sous.add_parser(nom, help=aide)
     sous.add_parser("test", help="envoie UN vrai message d'essai à une adresse").add_argument("adresse")
+    sous.add_parser("chauffe", help="oui / non").add_argument("etat", choices=["oui", "non"])
+    sous.add_parser("base", help="la base de contacts et l'état de chacun")
+    i = sous.add_parser("importer", help="ajoute une liste (.csv ou .xlsx) à la base")
+    i.add_argument("fichier")
+    i.add_argument("--pays", default="", help="FR si la liste n'a pas de colonne pays")
+    i.add_argument("--source", default="", help="où les adresses ont été trouvées")
     sous.add_parser("fait", help="ce kiné a été rappelé").add_argument("adresse")
     sous.add_parser("stop", help="liste noire (refus reçu par téléphone, etc.)").add_argument("adresse")
     args = p.parse_args()
@@ -881,7 +1230,8 @@ def main():
     actif = cfg.data / "ACTIF"
     if args.commande == "essai":
         return commande_essai(cfg, args, maintenant)
-    if args.commande == "tour" and not actif.exists():
+    chauffe = cfg.data / "CHAUFFE"
+    if args.commande == "tour" and not actif.exists() and not chauffe.exists():
         return
     if args.commande == "arreter":
         actif.unlink(missing_ok=True)
@@ -893,11 +1243,24 @@ def main():
     cle = verrou(cfg)  # gardé ouvert jusqu'à la fin
     db = ouvrir_base(str(cfg.data / "etat.sqlite"))
     if args.commande == "tour":
-        tour(cfg, db, serveurs, maintenant)
+        if actif.exists():
+            tour(cfg, db, serveurs, maintenant)
+        if chauffe.exists():
+            chauffer(cfg, db, serveurs, maintenant)
+    elif args.commande == "chauffe":
+        if args.etat == "non":
+            chauffe.unlink(missing_ok=True)
+            return print("Chauffe coupée.")
+        if len(cfg.boites + cfg.graines) < 2:
+            sys.exit("Il faut au moins 2 adresses pour la chauffe.")
+        if not verifier(cfg, serveurs):
+            sys.exit("Pas lancée : corrige les lignes marquées ✗.")
+        chauffe.write_text(maintenant.isoformat() + "\n")
+        print("Chauffe lancée (tous les jours, 9 h - 19 h).")
     elif args.commande == "lancer":
         if not verifier(cfg, serveurs):
             sys.exit("Pas lancé : corrige les lignes marquées ✗.")
-        if not cfg.contacts.exists() or not lire_contacts(cfg.contacts)[0]:
+        if not cfg.contacts.exists() or not lire_contacts(cfg.contacts, ouverts=cfg.pays_ouverts)[0]:
             sys.exit("Pas lancé : data/contacts.csv est absent ou ne contient aucun vrai contact.")
         actif.write_text(maintenant.isoformat() + "\n")
         print("Lancé. Les envois partent aux heures ouvrées.")
@@ -909,17 +1272,25 @@ def main():
         s.send_message(construire(cfg, db, cfg.boites[0]["email"], contact, 0, sujet, texte, maintenant)[0])
         s.quit()
         print("Message d'essai envoyé à", args.adresse)
+    elif args.commande == "importer":
+        bilan = importer(cfg, db, args.fichier, maintenant, args.pays, args.source)
+        print(", ".join(f"{v} {k}" for k, v in bilan.items()))
+        print(texte_base(cfg, db))
+    elif args.commande == "base":
+        charger_exclus(cfg, db, maintenant)
+        print(texte_base(cfg, db))
     elif args.commande == "fait":
         n = db.execute("update appels set fait=1 where email=? or de=?", (args.adresse.lower(),) * 2).rowcount
         print("Noté." if n else "Aucun appel en attente pour cette adresse.")
     elif args.commande == "appels":
-        bons = lire_contacts(cfg.contacts)[0] if cfg.contacts.exists() else []
+        bons = lire_base(cfg)
         print("\n".join(liste_appels(db, {c["email"]: c for c in bons})) or "Personne à rappeler.")
     elif args.commande == "stop":
         liste_noire(db, args.adresse.lower(), "manuel", maintenant, cabinet=True)
         print(args.adresse, "ne sera plus jamais contacté.")
     else:
-        bons, rejets = lire_contacts(cfg.contacts) if cfg.contacts.exists() else ([], [])
+        bons, rejets = (lire_contacts(cfg.contacts, ouverts=cfg.pays_ouverts)
+                        if cfg.contacts.exists() else ([], []))
         print("Envois :", "ACTIFS" if actif.exists() else "coupés")
         print(texte_resume(cfg, db, {c["email"]: c for c in bons}, maintenant, dict(rejets)))
 

@@ -128,6 +128,96 @@ class Tests(unittest.TestCase):
         suivant = e.choisir(self.cfg, db, contacts, "a@easy-physio.fr", LUNDI.date() + dt.timedelta(30), {})
         self.assertNotEqual(suivant[0]["email"], choix[0]["email"])
 
+    def test_import_sans_doublon_ni_deja_contacte(self):
+        db = self.envoye()
+        self.cfg.contacts.unlink()
+        liste = self.dossier / "liste.csv"
+        liste.write_text("Cabinet;Ville;E-mail publié;Kiné;Écrit le\n"
+                         "Selarl Neuf;Paris;paul.durand@neuf-cab.invalid;Paul Durand;\n"
+                         "Alice;Poissy;alice@cabinet-un.invalid;;\n"
+                         "Vieux;Paris;x@vieux.invalid;;12/11\n", encoding="utf-8")
+        bilan = e.importer(self.cfg, db, liste, LUNDI, pays="FR")
+        self.assertEqual((bilan["ajoutés"], bilan["déjà contactés ou exclus"]), (1, 2))
+        self.assertEqual(e.importer(self.cfg, db, liste, LUNDI, pays="FR")["ajoutés"], 0)
+        c = e.lire_base(self.cfg)[0]
+        self.assertEqual((c["prenom"], c["cabinet"], c["pays"]), ("Paul", "Neuf", "FR"))
+        self.assertIn("à contacter : 1", e.texte_base(self.cfg, db))
+
+    def test_pays_ferme_et_anglais(self):
+        c = {"email": "a@clinic.invalid", "pays": "IE", "prenom": "Ann", "ville": "Cork", "langue": "en"}
+        self.assertEqual(e.pays_ferme(c, {"FR"}), "IE")
+        self.assertEqual(e.pays_ferme(c, {"FR", "IE"}), "")
+        self.assertEqual(e.pays_ferme({"email": "a@x.be", "pays": "FR"}, {"FR"}), "BE")
+        c["sequence"] = e.sequence_par_defaut(c)
+        _, texte = e.rediger(self.cfg, c, e.lire_sequence(self.cfg, c["sequence"])[0])
+        self.assertIn("Hello Ann,", texte)
+        self.assertIn('reply "stop"', texte)
+        db = self.envoye()
+        self.assertEqual(self.recu(db, "No thanks."), "stop")
+
+    def test_chauffe(self):
+        boites = {}
+
+        class Poste(e.Essai):
+            def smtp(self, boite):
+                class S:
+                    def send_message(self, msg):
+                        # le premier message arrive dans le spam
+                        dossier = "Junk" if not boites else "INBOX"
+                        boites.setdefault((msg["To"], dossier), []).append(str(msg["Message-ID"]))
+
+                    def quit(self):
+                        pass
+                return S()
+
+            def imap(self, boite):
+                a = boite["email"]
+
+                class M:
+                    def list(self):
+                        return "OK", [b'(\\Junk) "/" Junk']
+
+                    def create(self, nom):
+                        pass
+
+                    def select(self, nom, readonly=False):
+                        self.d = nom
+                        return "OK", [b""]
+
+                    def uid(self, action, *args):
+                        liste = boites.setdefault((a, self.d), [])
+                        if action == "search":
+                            mid = args[-1].strip('"')
+                            return "OK", [str(liste.index(mid) + 1).encode() if mid in liste else b""]
+                        if action == "copy":
+                            boites.setdefault((a, args[1]), []).append(liste[int(args[0]) - 1])
+                            self.a_supprimer = int(args[0]) - 1
+                        return "OK", [b""]
+
+                    def expunge(self):
+                        boites[(a, self.d)].pop(self.a_supprimer)
+
+                    def logout(self):
+                        pass
+                return M()
+
+        db = e.ouvrir_base(":memory:")
+        poste = Poste()
+        for jour in range(5):
+            for minutes in range(9 * 60, 19 * 60, 5):
+                t = LUNDI.replace(hour=minutes // 60, minute=minutes % 60) + dt.timedelta(jour)
+                e.chauffer(self.cfg, db, poste, t)
+        total, spam = db.execute("select count(*), sum(spam) from chauffe").fetchone()
+        self.assertGreater(total, 10)
+        self.assertEqual(spam, 1)
+        self.assertTrue(boites[("b@easy-physio.fr", "Chauffe")])
+        self.assertLessEqual(max(r[0] for r in db.execute("select count(*) from chauffe where reponse=0 group by de, jour")), 10)
+
+    def test_variantes(self):
+        a = e.varier("{Bonjour|Salut} {prenom}", "x@y.fr")
+        self.assertIn(a, ("Bonjour {prenom}", "Salut {prenom}"))
+        self.assertEqual(a, e.varier("{Bonjour|Salut} {prenom}", "x@y.fr"))
+
     def test_boite_illisible_nenvoie_rien(self):
         class SansLecture(e.Essai):
             def imap(self, boite):
