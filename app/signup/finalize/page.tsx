@@ -100,12 +100,10 @@ async function destination(): Promise<string> {
   const appId = await resolveAppUserId(user.id, email, user.primaryEmailAddress?.verification?.status === "verified");
   const supabase = await createClient();
 
-  // Cabinet details filled in BEFORE the Clerk account existed (see
-  // components/KineSignupFlow.tsx — cabinet form first, account creation
-  // last, like a real professional signup) — stashed in a short-lived
-  // cookie because there was no instructors row yet to save them to. If
-  // it's missing (cleared cookies, an old link, direct Clerk sign-up), the
-  // row is created bare and app/signup/onboarding picks up the slack.
+  // Depuis le 2026-12-22, le compte est créé d'abord : la fiche naît avec le
+  // nom de Google (ou le début de l'e-mail), puis app/signup/onboarding
+  // demande prénom, nom et pays. Le cookie « pending_cabinet » de l'ancien
+  // formulaire est encore lu pour qui s'inscrivait pendant la mise en ligne.
   const pendingCabinet = readPendingCabinet((await cookies()).get(PENDING_CABINET_COOKIE)?.value);
 
   const { data: existing } = await supabase

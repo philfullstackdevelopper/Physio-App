@@ -9,6 +9,7 @@ import {
   cabinetInviteToken,
   createCabinet,
   decideCabinetRequest,
+  findSimilarCabinets,
   leaveCabinet,
   removeCabinetMember,
   requestJoinCabinet,
@@ -22,7 +23,7 @@ import { splitPostalCity } from "@/lib/cabinet/address";
 // jamais agir au nom d'un autre kiné. Les règles (un seul cabinet, accord d'un
 // membre actif, retrait réservé au fondateur) sont vérifiées dans la base.
 
-export type CabinetActionResult = { ok?: true; error?: string };
+export type CabinetActionResult = { ok?: true; error?: string; similar?: CabinetSearchResult[] };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -59,6 +60,12 @@ export async function createCabinetAction(formData: FormData): Promise<CabinetAc
   if (name.length < 2) {
     const t = await getTranslations("dashboard.cabinet.errors");
     return { error: t("nameRequired") };
+  }
+  // Doublon probable ? On le montre une fois ; « C'est un autre cabinet »
+  // (confirmed) laisse continuer. Contrôle fait à l'inscription jusqu'au 2026-12-22.
+  if (formData.get("confirmed") !== "1") {
+    const similar = await findSimilarCabinets(name.slice(0, 120), address.slice(0, 300)).catch(() => []);
+    if (similar.length > 0) return { similar };
   }
   try {
     await createCabinet(id, { name, address, ...splitPostalCity(address) });

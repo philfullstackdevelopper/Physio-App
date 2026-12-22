@@ -123,7 +123,8 @@
     "myCabinet": "Mon cabinet",
     "myInfoTitle": "Mes informations",
     "library": "Bibliothèque",
-    "account": "Compte"
+    "account": "Compte",
+    "joinCabinet": "Rejoindre un cabinet"
   },
   "infos": {
     "title": "Mes informations",
@@ -147,7 +148,11 @@
     },
     "cabinet": {
       "label": "Mon cabinet",
-      "hint": "Vos collègues et les exercices partagés"
+      "hint": "Vos collègues et les exercices partagés",
+      "joinLabel": "Rejoindre un cabinet",
+      "joinHint": "Ou inscrivez le vôtre",
+      "pendingHint": "Demande envoyée à {name}",
+      "requestsHint": "{count, plural, one {# collègue attend votre accord} other {# collègues attendent votre accord}}"
     },
     "name": {
       "label": "Votre nom",
@@ -394,7 +399,7 @@
     "joinTitle": "Rejoindre mon cabinet",
     "joinHelp": "Votre cabinet est déjà sur EasyPhysio ? Cherchez-le : un kiné du cabinet validera votre demande.",
     "createTitle": "Inscrire mon cabinet",
-    "createHelp": "Il n'y est pas encore ? Inscrivez-le : vos collègues le retrouveront à leur inscription.",
+    "createHelp": "Il n'y est pas encore ? Inscrivez-le : vos collègues pourront vous y rejoindre.",
     "createButton": "Inscrire mon cabinet",
     "pendingTitle": "Demande envoyée à {name}",
     "pendingHelp": "Un kiné du cabinet doit la valider. En attendant, votre compte fonctionne normalement.",
@@ -432,6 +437,22 @@
     "inviteMailBody": "Bonjour,\n\nJe t'invite à rejoindre {name} sur EasyPhysio, pour partager nos exercices et suivre nos patients entre deux séances.\n\nCe lien crée ton compte et t'ajoute directement au cabinet :\n{url}\n\nÀ bientôt",
     "inviteRenew": "Changer le lien",
     "inviteRenewConfirm": "L'ancien lien ne marchera plus.",
-    "inviteRenewYes": "Changer"
+    "inviteRenewYes": "Changer",
+    "noteIdentityLabel": "Sur vos notes d'honoraires",
+    "noteIdentityEmpty": "Non renseigné",
+    "noteIdentityEdit": "Modifier",
+    "noteIdentityFill": "Renseigner"
+  },
+  "coordonnees": {
+    "title": "Coordonnées du cabinet",
+    "intro": "Elles figurent sur vos notes d'honoraires.",
+    "introPayments": "Elles figurent sur vos notes d'honoraires. Une fois enregistrées, vous passez à l'activation de vos paiements chez Stripe.",
+    "save": "Enregistrer",
+    "saveAndPayments": "Enregistrer et activer mes paiements",
+    "saving": "Enregistrement…",
+    "errorRequired": "Indiquez le nom et l'adresse du cabinet.",
+    "errorRpps": "Le numéro RPPS ou ADELI contient 9 à 11 chiffres (ou laissez-le vide).",
+    "errorSiret": "Le SIRET contient 14 chiffres (ou laissez-le vide).",
+    "errorSave": "Les coordonnées n'ont pas pu être enregistrées. Réessayez dans un instant."
   }
 }

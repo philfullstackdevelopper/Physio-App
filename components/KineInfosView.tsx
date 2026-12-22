@@ -25,13 +25,31 @@ export default function KineInfosView({
   instructorName,
   nameEditor,
   footer,
+  cabinet,
 }: {
   instructorName: string | null;
   /** « Votre nom », modifiable (2026-11-16) — absent dans la démo. */
   nameEditor?: ReactNode;
   footer?: ReactNode;
+  /** Son cabinet ; `null` = aucun, on l'invite à en rejoindre un. Absent dans la démo. */
+  cabinet?: { name: string; pending: boolean; requests: number } | null;
 }) {
   const tr = useTranslations("dashboard.infos");
+  // Sans cabinet, la case passe en premier et dit quoi faire : l'inscription
+  // ne demande plus le cabinet (Philippe, 2026-12-22).
+  const tiles = cabinet === null ? [...TILES].sort((a, b) => Number(b.key === "cabinet") - Number(a.key === "cabinet")) : TILES;
+  const textFor = (key: string) => {
+    if (key !== "cabinet" || cabinet === undefined) return { label: tr(`${key}.label`), hint: tr(`${key}.hint`) };
+    if (cabinet === null) return { label: tr("cabinet.joinLabel"), hint: tr("cabinet.joinHint") };
+    return {
+      label: tr("cabinet.label"),
+      hint: cabinet.pending
+        ? tr("cabinet.pendingHint", { name: cabinet.name })
+        : cabinet.requests > 0
+          ? tr("cabinet.requestsHint", { count: cabinet.requests })
+          : cabinet.name,
+    };
+  };
   return (
     <main className="min-h-screen max-sm:min-h-0">
       <div className="mx-auto max-w-xl sm:max-w-none px-4 pb-4 pt-2 sm:px-8 sm:py-6">
@@ -46,7 +64,7 @@ export default function KineInfosView({
         </div>
 
         <nav aria-label={tr("title")} className="mt-5 flex flex-col gap-3 sm:grid sm:grid-cols-2">
-          {TILES.map((t) => (
+          {tiles.map((t) => (
             <Link
               key={t.href}
               href={t.href}
@@ -56,8 +74,8 @@ export default function KineInfosView({
                 <t.icon className="h-6 w-6" strokeWidth={1.75} />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-lg font-semibold text-ink">{tr(`${t.key}.label`)}</span>
-                <span className="mt-0.5 block text-sm text-muted">{tr(`${t.key}.hint`)}</span>
+                <span className="block text-lg font-semibold text-ink">{textFor(t.key).label}</span>
+                <span className="mt-0.5 block text-sm text-muted">{textFor(t.key).hint}</span>
               </span>
               <ChevronRight className="h-5 w-5 shrink-0 text-muted" strokeWidth={1.75} />
             </Link>

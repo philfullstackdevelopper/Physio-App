@@ -1,5 +1,7 @@
 import "server-only";
 import { getPool } from "./pool";
+import { splitPostalCity } from "@/lib/cabinet/address";
+import { looksLikeSameCabinet } from "@/lib/cabinet/similar";
 
 // Cabinets (migration 0085, Philippe 2026-11-08) : les kinés d'un même cabinet
 // se retrouvent et partagent leurs exercices. Toutes les écritures passent par
@@ -152,6 +154,14 @@ export async function cabinetsInPostalCode(postalCode: string): Promise<CabinetS
     if (/cabinet_find_similar.*does not exist/.test(String(e))) return [];
     throw e;
   }
+}
+
+/** Cabinets qui ressemblent à celui-ci (même code postal, nom ou adresse proche) — 3 au plus. */
+export async function findSimilarCabinets(name: string, address: string): Promise<CabinetSearchResult[]> {
+  const { postalCode } = splitPostalCity(address);
+  if (!name || !postalCode) return [];
+  const candidates = await cabinetsInPostalCode(postalCode);
+  return candidates.filter((c) => looksLikeSameCabinet({ name, address }, { name: c.name, address: c.address })).slice(0, 3);
 }
 
 /** Fusion de deux cabinets — /admin uniquement, après vérification de l'administrateur. */

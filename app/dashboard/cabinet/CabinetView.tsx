@@ -28,6 +28,7 @@ export default function CabinetView({
   inviteUrl = null,
   suggestedName,
   suggestedAddress,
+  noteIdentity = null,
 }: {
   meId: string;
   view: CabinetViewData | null;
@@ -35,16 +36,20 @@ export default function CabinetView({
   inviteUrl?: string | null;
   suggestedName: string;
   suggestedAddress: string;
+  /** Nom et adresse imprimés sur SES notes d'honoraires (sa fiche), ou null. */
+  noteIdentity?: string | null;
 }) {
   const t = useTranslations("dashboard.cabinet");
   const router = useRouter();
   const [pending, start] = useTransition();
   const [message, setMessage] = useState<string | null>(null);
+  const [similar, setSimilar] = useState<CabinetSearchResult[] | null>(null);
 
   const run = (fn: () => Promise<CabinetActionResult>) =>
     start(async () => {
       const res = await fn();
       setMessage(res.error ?? null);
+      setSimilar(res.similar ?? null);
       if (res.ok) router.refresh();
     });
 
@@ -60,12 +65,22 @@ export default function CabinetView({
         )}
         <div className="mt-5">
           {!view ? (
-            <NoCabinet suggestedName={suggestedName} suggestedAddress={suggestedAddress} pending={pending} run={run} />
+            <NoCabinet suggestedName={suggestedName} suggestedAddress={suggestedAddress} similar={similar} pending={pending} run={run} />
           ) : view.me.status === "pending" ? (
             <PendingRequest name={view.cabinet.name} pending={pending} run={run} />
           ) : (
             <MyCabinet meId={meId} view={view} inviteUrl={inviteUrl} pending={pending} run={run} />
           )}
+        </div>
+        {/* Coordonnées des notes d'honoraires (2026-12-22) : plus demandées à l'inscription. */}
+        <div className="mt-4 flex items-center gap-3 rounded-2xl border border-line bg-surface px-5 py-3 max-sm:px-4">
+          <span className="min-w-0 flex-1">
+            <span className="block text-xs text-muted">{t("noteIdentityLabel")}</span>
+            <span className="block truncate text-sm font-medium text-ink">{noteIdentity ?? t("noteIdentityEmpty")}</span>
+          </span>
+          <Link href="/dashboard/facturation/coordonnees" className="shrink-0 rounded-lg px-2 py-1 text-sm font-medium text-brand hover:bg-brand-soft">
+            {noteIdentity ? t("noteIdentityEdit") : t("noteIdentityFill")}
+          </Link>
         </div>
       </div>
     </main>
@@ -74,7 +89,7 @@ export default function CabinetView({
 
 type Run = (fn: () => Promise<CabinetActionResult>) => void;
 
-function NoCabinet({ suggestedName, suggestedAddress, pending, run }: { suggestedName: string; suggestedAddress: string; pending: boolean; run: Run }) {
+function NoCabinet({ suggestedName, suggestedAddress, similar, pending, run }: { suggestedName: string; suggestedAddress: string; similar: CabinetSearchResult[] | null; pending: boolean; run: Run }) {
   const t = useTranslations("dashboard.cabinet");
   const tc = useTranslations("auth.cabinet");
   const [query, setQuery] = useState(suggestedName);
@@ -147,6 +162,8 @@ function NoCabinet({ suggestedName, suggestedAddress, pending, run }: { suggeste
           onSubmit={(e) => {
             e.preventDefault();
             const fd = new FormData(e.currentTarget);
+            // 2e envoi, l'alerte de doublon affichée : « c'est un autre cabinet ».
+            if (similar?.length) fd.set("confirmed", "1");
             run(() => createCabinetAction(fd));
           }}
         >
@@ -158,8 +175,26 @@ function NoCabinet({ suggestedName, suggestedAddress, pending, run }: { suggeste
             {tc("addressLabel")}
             <input name="address" maxLength={300} defaultValue={suggestedAddress} placeholder={tc("addressPlaceholder")} className={field} />
           </label>
+          {!!similar?.length && (
+            <div role="alert" className="rounded-xl bg-warn-soft px-3 py-2.5 text-sm">
+              <p className="font-medium text-ink">{tc("similarTitle")}</p>
+              <p className="mt-0.5 text-xs text-muted">{tc("similarHelp")}</p>
+              <ul className="mt-2 flex flex-col gap-1.5">
+                {similar.map((c) => (
+                  <li key={c.id} className="flex items-center gap-2">
+                    <span className="min-w-0 flex-1 truncate font-medium text-ink">
+                      {c.name} <span className="font-normal text-muted">{[c.postal_code, c.city].filter(Boolean).join(" ")}</span>
+                    </span>
+                    <button type="button" disabled={pending} onClick={() => run(() => requestJoinAction(c.id))} className="shrink-0 font-medium text-brand hover:underline disabled:opacity-50">
+                      {tc("join")}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <button type="submit" disabled={pending} className="rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-dark disabled:opacity-50">
-            {t("createButton")}
+            {similar?.length ? tc("similarOther") : t("createButton")}
           </button>
         </form>
       </section>

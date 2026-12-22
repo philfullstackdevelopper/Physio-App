@@ -123,7 +123,8 @@
     "myCabinet": "My practice",
     "myInfoTitle": "My information",
     "library": "Library",
-    "account": "Account"
+    "account": "Account",
+    "joinCabinet": "Join a practice"
   },
   "infos": {
     "title": "My details",
@@ -147,7 +148,11 @@
     },
     "cabinet": {
       "label": "My practice",
-      "hint": "Your colleagues and shared exercises"
+      "hint": "Your colleagues and shared exercises",
+      "joinLabel": "Join a practice",
+      "joinHint": "Or register your own",
+      "pendingHint": "Request sent to {name}",
+      "requestsHint": "{count, plural, one {# colleague is waiting for your approval} other {# colleagues are waiting for your approval}}"
     },
     "name": {
       "label": "Your name",
@@ -394,7 +399,7 @@
     "joinTitle": "Join my practice",
     "joinHelp": "Is your practice already on EasyPhysio? Search for it: a physio from the practice will approve your request.",
     "createTitle": "Register my practice",
-    "createHelp": "Not there yet? Register it: your colleagues will find it when they sign up.",
+    "createHelp": "Not there yet? Register it: your colleagues will be able to join you.",
     "createButton": "Register my practice",
     "pendingTitle": "Request sent to {name}",
     "pendingHelp": "A physio from the practice needs to approve it. Meanwhile, your account works as usual.",
@@ -432,6 +437,22 @@
     "inviteMailBody": "Hi,\n\nI'm inviting you to join {name} on EasyPhysio, so we can share our exercises and follow our patients between sessions.\n\nThis link creates your account and adds you to the practice directly:\n{url}\n\nSee you soon",
     "inviteRenew": "Change link",
     "inviteRenewConfirm": "The old link will stop working.",
-    "inviteRenewYes": "Change"
+    "inviteRenewYes": "Change",
+    "noteIdentityLabel": "On your fee notes",
+    "noteIdentityEmpty": "Not filled in",
+    "noteIdentityEdit": "Edit",
+    "noteIdentityFill": "Fill in"
+  },
+  "coordonnees": {
+    "title": "Practice details",
+    "intro": "They appear on your fee notes.",
+    "introPayments": "They appear on your fee notes. Once saved, you go on to activate your payments with Stripe.",
+    "save": "Save",
+    "saveAndPayments": "Save and activate my payments",
+    "saving": "Saving…",
+    "errorRequired": "Enter the practice name and address.",
+    "errorRpps": "The RPPS or ADELI number has 9 to 11 digits (or leave it empty).",
+    "errorSiret": "The SIRET number has 14 digits (or leave it empty).",
+    "errorSave": "Your details couldn't be saved. Please try again in a moment."
   }
 }

@@ -29,6 +29,7 @@ export default async function CabinetPage() {
       inviteUrl={inviteUrl}
       suggestedName={(profile?.cabinet_name as string | null) ?? ""}
       suggestedAddress={(profile?.cabinet_address as string | null) ?? ""}
+      noteIdentity={[profile?.cabinet_name, profile?.cabinet_address].filter(Boolean).join(" · ") || null}
     />
   );
 }

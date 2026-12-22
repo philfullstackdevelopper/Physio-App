@@ -89,7 +89,9 @@
           "hintPilot": "Accès gratuit pendant la phase pilote, puis les offres normales."
         }
       }
-    }
+    },
+    "signup": "Créer mon compte gratuit",
+    "guideShort": "Guide"
   },
   "kinePreview": {
     "iframeTitle": "Démo de l'espace kiné, à essayer",

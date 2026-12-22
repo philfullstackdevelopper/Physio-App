@@ -135,27 +135,23 @@ export default async function Home() {
             <p className="mt-2 text-[15px] leading-snug text-slate-600 sm:hidden phone-land:hidden">
               {t("heroShort")}
             </p>
-            {/* Téléphone : le hero n'a plus de bouton (2026-10-10) — un simple
-                lien vers la liste d'attente du bas de page (2026-10-12). */}
-            {/* Téléphone (Philippe, 2026-10-24) : la démo doit s'essayer aussi
-                depuis un téléphone — bouton visible dès le premier écran. */}
-            <div className="mt-3 flex items-center gap-4 sm:hidden">
-              <Link
-                href="/demo"
-                prefetch
-                className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm active:scale-95"
-              >
-                {t("tryDemo")}
-                <ArrowRight className="h-4 w-4" strokeWidth={2} />
-              </Link>
-              {/* Inscriptions ouvertes : même cible que le bouton PC (Philippe,
-                  2026-11-06 : audit, on allège — plus de « Être prévenu »). */}
+            {/* Téléphone (2026-12-22) : créer un compte est l'action principale,
+                comme sur ordinateur ; c'était un simple lien texte, à côté du
+                bouton de la démo. */}
+            <div className="mt-4 grid grid-cols-2 gap-2.5 sm:hidden">
               <Link
                 href={SIGNUPS_OPEN ? "/signup/kine" : "#liste-attente"}
                 prefetch={SIGNUPS_OPEN}
-                className="inline-flex items-center gap-1 text-sm font-medium text-blue-700 underline-offset-4 hover:underline"
+                className="inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full bg-blue-600 px-3 text-[15px] font-medium text-white transition active:scale-[0.97]"
               >
                 {SIGNUPS_OPEN ? t("createAccount") : t("notifyMe")}
+              </Link>
+              <Link
+                href="/demo"
+                prefetch
+                className="inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full border border-slate-300 bg-white px-3 text-[15px] font-medium text-slate-800 transition active:scale-[0.97]"
+              >
+                {t("tryDemo")}
               </Link>
             </div>
             <p className="animate-[fadeInUp_0.6s_ease-out_both] [animation-delay:160ms] mt-3 max-w-lg text-base leading-relaxed text-slate-600 max-sm:hidden sm:mt-5 sm:text-lg lg:short:mt-3 lg:short:text-base phone-land:mt-2 phone-land:text-sm">
@@ -281,8 +277,11 @@ export default async function Home() {
 
         {/* ── Témoignages ──────────────────────────────────────── */}
         <Reveal className="max-sm:order-[-3]">
-        <section className="mt-24 max-sm:mt-6 sm:mt-32 phone-land:mt-12 phone-land:grid phone-land:grid-cols-[1fr_3fr] phone-land:items-center phone-land:gap-5">
-          <div>
+        {/* Téléphone (Philippe, 2026-12-22) : pas de titre ni de phrase, les
+            vidéos se voient dès l'arrivée, juste sous les boutons. Le titre
+            reste lu par les lecteurs d'écran et les moteurs de recherche. */}
+        <section className="mt-24 max-sm:mt-3 sm:mt-32 phone-land:mt-12 phone-land:grid phone-land:grid-cols-[1fr_3fr] phone-land:items-center phone-land:gap-5">
+          <div className="max-sm:sr-only">
             <h2 className="font-display max-w-2xl text-2xl font-semibold leading-tight text-slate-900 sm:text-3xl phone-land:text-xl">
               {t("showcaseTitle")}
             </h2>
@@ -292,7 +291,7 @@ export default async function Home() {
           </div>
           {/* Pas de FitToViewport : le bandeau a déjà une hauteur qui tient
               sur un écran, et la réduction le rendait plus étroit que la page. */}
-          <div className="mt-8 sm:short:mt-4 phone-land:mt-0">
+          <div className="mt-8 max-sm:mt-0 sm:short:mt-4 phone-land:mt-0">
             <ExerciseShowcase />
           </div>
         </section>

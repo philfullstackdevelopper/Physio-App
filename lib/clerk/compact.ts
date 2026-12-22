@@ -13,3 +13,30 @@ export const compactClerkElements = {
   formFieldRow: { [SHORT]: { gap: "0.5rem" } },
   footerAction: { [SHORT]: { padding: "0.625rem 1rem" } },
 };
+
+// Connexion et inscription kiné (components/AuthFrame.tsx) : le formulaire de
+// Clerk est posé directement sur le fond de la page — ni carte, ni ombre, ni
+// pied gris — avec des champs et des boutons faciles à toucher du doigt.
+const control = { minHeight: "2.875rem", fontSize: "0.9375rem", borderRadius: "0.75rem", [SHORT]: { minHeight: "2.5rem" } };
+
+export const plainClerkElements = {
+  rootBox: { width: "100%" },
+  cardBox: { width: "100%", maxWidth: "100%", overflow: "visible", border: "none", boxShadow: "none", borderRadius: 0 },
+  card: { padding: "2px", gap: "1.25rem", background: "transparent", border: "none", boxShadow: "none", overflow: "visible", [SHORT]: { gap: "0.75rem" } },
+  logoBox: { display: "none" },
+  headerTitle: { fontSize: "1.625rem", lineHeight: 1.25, fontWeight: 600, letterSpacing: "-0.02em" },
+  headerSubtitle: { fontSize: "0.9375rem" },
+  main: { gap: "1.125rem", [SHORT]: { gap: "0.75rem" } },
+  form: { gap: "1.125rem", [SHORT]: { gap: "0.75rem" } },
+  socialButtonsBlockButton: { ...control, background: "#fff" },
+  socialButtonsBlockButtonText: { fontSize: "0.9375rem" },
+  formFieldLabel: { fontSize: "0.875rem" },
+  formFieldInput: { ...control, background: "#fff" },
+  // Bleu uni, comme tous les boutons du site (sans le dégradé ni l'ombre de Clerk).
+  formButtonPrimary: { ...control, boxShadow: "none !important", "&::after": { display: "none" } },
+  footer: { background: "transparent" },
+  footerAction: { padding: "0.75rem 0 !important", whiteSpace: "nowrap", border: "none !important", [SHORT]: { padding: "0.375rem 0 !important" } },
+  footerItem: { padding: "0.25rem 0 !important", border: "none !important" },
+  footerActionText: { fontSize: "0.875rem" },
+  footerActionLink: { fontSize: "0.875rem" },
+};

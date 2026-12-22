@@ -89,7 +89,9 @@
           "hintPilot": "Free access during the pilot phase, then the normal offers."
         }
       }
-    }
+    },
+    "signup": "Create my free account",
+    "guideShort": "Guide"
   },
   "kinePreview": {
     "iframeTitle": "Physio space demo, try it out",

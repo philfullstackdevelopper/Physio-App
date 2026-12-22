@@ -51,6 +51,7 @@ export const SIGNUP_MESSAGES = withRoot(
   "auth.shared",
   "auth.showcase",
   "auth.signupKine",
+  "home.logo",
   "exercise.illustration",
 );
 

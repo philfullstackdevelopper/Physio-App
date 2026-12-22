@@ -6,20 +6,22 @@ import { useLinkStatus } from "next/link";
 import Link from "@/components/AppLink";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { LayoutDashboard, UsersRound, MessageCircle, Dumbbell, LogOut, CircleUserRound, ChevronLeft, BadgeCheck } from "lucide-react";
+import { Building2, LayoutDashboard, UsersRound, MessageCircle, Dumbbell, LogOut, CircleUserRound, ChevronLeft, BadgeCheck } from "lucide-react";
 import { LogoLockup } from "@/components/Logo";
 import { initials } from "@/lib/format/initials";
 
-// Ordinateur : 5 entrées au lieu de 7 (audit du 2026-11-16). « Bibliothèque »
-// = séances + exercices (les deux pages se renvoient l'une à l'autre) ;
-// « Compte » = Mes informations, facturation et cabinet. `alsoActive` : pages
+// Ordinateur : « Bibliothèque » = séances + exercices (les deux pages se
+// renvoient l'une à l'autre) ; « Compte » = Mes informations et facturation.
+// « Mon cabinet » a sa propre entrée depuis le 2026-12-22 : l'inscription ne
+// demande plus le cabinet, il doit donc se voir ici (Philippe). `alsoActive` : pages
 // qui gardent l'entrée allumée.
 const LINKS: { href: string; label: string; icon: typeof LayoutDashboard; exact?: boolean; alsoActive?: string[] }[] = [
   { href: "/dashboard", label: "dashboard", icon: LayoutDashboard, exact: true },
   { href: "/dashboard/patients", label: "myPatients", icon: UsersRound },
   { href: "/dashboard/messages", label: "messages", icon: MessageCircle },
   { href: "/dashboard/seances", label: "library", icon: Dumbbell, alsoActive: ["/dashboard/exercises"] },
-  { href: "/dashboard/informations", label: "account", icon: CircleUserRound, alsoActive: ["/dashboard/facturation", "/dashboard/cabinet", "/dashboard/connect"] },
+  { href: "/dashboard/cabinet", label: "myCabinet", icon: Building2 },
+  { href: "/dashboard/informations", label: "account", icon: CircleUserRound, alsoActive: ["/dashboard/facturation", "/dashboard/connect"] },
 ];
 
 // Téléphone : 4 onglets en bas, comme l'appli patient (5 = trop, Philippe
@@ -171,6 +173,7 @@ export default function DashboardSidebar({
   contributorTitle = null,
   unreadCount,
   cabinetRequests = 0,
+  withoutCabinet = false,
   pathnameOverride,
 }: {
   instructorName: string | null;
@@ -179,6 +182,8 @@ export default function DashboardSidebar({
   unreadCount: number;
   /** Demandes en attente pour rejoindre le cabinet du kiné (migration 0085). */
   cabinetRequests?: number;
+  /** Aucun cabinet : l'entrée devient « Rejoindre un cabinet ». */
+  withoutCabinet?: boolean;
   /** Page de prévisualisation (/prototypes/kine-telephone) : quel onglet montrer actif. */
   pathnameOverride?: string;
 }) {
@@ -209,14 +214,14 @@ export default function DashboardSidebar({
               className={linkClass(isActive(link.href, link.exact) || (link.alsoActive ?? []).some((p) => pathname.startsWith(p)))}
             >
               <link.icon className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-              {t(link.label)}
+              {t(link.href === "/dashboard/cabinet" && withoutCabinet ? "joinCabinet" : link.label)}
               {link.href === "/dashboard/messages" && unreadCount > 0 && (
                 <span className="ml-auto rounded-full bg-brand px-1.5 text-[11px] font-semibold text-white">
                   {unreadCount}
                 </span>
               )}
-              {/* Demandes pour rejoindre le cabinet : sur « Compte » (le cabinet y est). */}
-              {link.href === "/dashboard/informations" && cabinetRequests > 0 && (
+              {/* Collègues qui demandent à rejoindre le cabinet. */}
+              {link.href === "/dashboard/cabinet" && cabinetRequests > 0 && (
                 <span className="ml-auto rounded-full bg-warn px-1.5 text-[11px] font-semibold text-white">
                   {cabinetRequests}
                 </span>

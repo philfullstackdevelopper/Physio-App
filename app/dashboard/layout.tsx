@@ -85,7 +85,7 @@ async function DashboardLayoutInner({ children }: { children: React.ReactNode })
     );
   }
 
-  const [unreadCount, { count: publishedCount }, tContributor, { count: cabinetRequests }] = await Promise.all([
+  const [unreadCount, { count: publishedCount }, tContributor, { data: cabinetRows }] = await Promise.all([
     loadUnreadCount(supabase, user.id),
     // Titre « Contributeur EasyPhysio » sous le nom (migration 0081).
     supabase
@@ -94,20 +94,20 @@ async function DashboardLayoutInner({ children }: { children: React.ReactNode })
       .eq("created_by", user.id)
       .eq("publication_status", "published"),
     getTranslations("exercise.contributor"),
-    // Demandes pour rejoindre son cabinet (migration 0085 ; table absente → 0).
-    supabase
-      .from("cabinet_members")
-      .select("instructor_id", { count: "exact", head: true })
-      .eq("status", "pending")
-      .neq("instructor_id", user.id),
+    // Son cabinet (migration 0085) : sa propre ligne et celles de ses collègues.
+    supabase.from("cabinet_members").select("instructor_id, status"),
   ]);
+  const cabinetRequests = cabinetRows?.filter((m) => m.status === "pending" && m.instructor_id !== user.id).length ?? 0;
+  // Lecture impossible (null) : on garde « Mon cabinet », sans rien proposer.
+  const withoutCabinet = !!cabinetRows && !cabinetRows.some((m) => m.instructor_id === user.id);
 
   return (
     <div className="flex min-h-screen flex-col bg-app-bg text-ink max-sm:bg-phone-bg sm:flex-row">
       <DashboardSidebar
         instructorName={instructor.full_name ?? null}
         unreadCount={unreadCount}
-        cabinetRequests={cabinetRequests ?? 0}
+        cabinetRequests={cabinetRequests}
+        withoutCabinet={withoutCabinet}
         contributorTitle={contributorTitle(publishedCount ?? 0, tContributor)}
       />
       {/* min-w-0 : sans ça, un contenu large (tableau, etc.) forcerait tout le

@@ -29,12 +29,17 @@ export async function startConnectOnboarding() {
   // Pays du compte Stripe = pays d'exercice du kiné (migration 0101 ; vide =
   // France). Un pays fermé (lib/billing/countries.ts) ne crée aucun compte :
   // ses patients ne pourraient pas être facturés.
-  const { data: kineRow } = await supabase.from("instructors").select("country").eq("id", user.id).maybeSingle();
+  const { data: kineRow } = await supabase.from("instructors").select("country, cabinet_name, cabinet_address").eq("id", user.id).maybeSingle();
   const country = instructorCountry((kineRow?.country as string | null) ?? null);
   if (!pricingForCountry(country) || !kinePayoutsAvailable(country)) {
     const t = await getTranslations("dashboard.patientActions");
     redirect(`/dashboard/facturation?error=${encodeURIComponent(t("connectCountryClosed"))}`);
   }
+
+  // Nom et adresse du cabinet, plus demandés à l'inscription (2026-12-22) :
+  // ils figurent sur les notes d'honoraires, et sans paiements actifs aucune
+  // note n'est émise — donc on les demande ici, une seule fois.
+  if (kineRow && (!kineRow.cabinet_name || !kineRow.cabinet_address)) redirect("/dashboard/facturation/coordonnees?suite=paiements");
 
   // Lecture vérifiée (audit du 2026-11-10, A6) : en cas d'échec on s'arrête,
   // au lieu de conclure « pas encore de compte » et d'en créer un second.

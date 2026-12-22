@@ -89,7 +89,7 @@ function FilmCard({ name }: { name: string }) {
           <img src={`/login-showcase/${STRIPS[name]}.svg`} alt="" loading="lazy" decoding="async" className="h-full w-[800%] max-w-none" />
         </div>
       </div>
-      <p className="line-clamp-2 text-center text-xs font-medium leading-snug text-slate-600">
+      <p className="line-clamp-3 text-center text-xs font-medium leading-snug text-slate-600">
         {LABEL_KEYS[name] ? t(LABEL_KEYS[name]) : name}
       </p>
     </div>

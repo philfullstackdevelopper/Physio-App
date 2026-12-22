@@ -12,9 +12,9 @@ import { randomUUID } from "node:crypto";
 // rien ; ne lève jamais d'erreur et n'attend pas plus de 3 secondes.
 
 export type ServerEvent =
-  | "kine_compte_cree" // compte créé (fiche kiné en base), cabinet pas forcément renseigné
+  | "kine_compte_cree" // compte créé (fiche kiné en base), reste nom et pays
   | "kine_appel_reserve" // /kine : premier appel réservé { source }
-  | "kine_inscription_terminee"; // cabinet renseigné, compte validé → arrive dans l'appli
+  | "kine_inscription_terminee"; // nom et pays donnés, compte validé → arrive dans l'appli
 
 export async function trackServer(event: ServerEvent, props: Record<string, string | number | boolean> = {}): Promise<void> {
   const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;

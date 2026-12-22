@@ -23,7 +23,7 @@ export function whoLine(name: string | null | undefined, cabinetAddress: string 
 
 export function kineSignupText(step: "compte_cree" | "terminee" | "directe", line: string): string {
   return step === "compte_cree"
-    ? `🆕 Nouveau compte kiné : **${line}** (cabinet pas encore renseigné)`
+    ? `🆕 Nouveau compte kiné : **${line}** (inscription à terminer : nom et pays)`
     : `✅ Nouveau kiné inscrit : **${line}** — il est dans l'appli`;
 }
 

@@ -16,7 +16,7 @@ test("mise en forme Discord neutralisée", () => {
 
 test("texte de l'alerte", () => {
   assert.equal(kineSignupText("directe", "Marie Dupont · 69003 Lyon"), "✅ Nouveau kiné inscrit : **Marie Dupont · 69003 Lyon** — il est dans l'appli");
-  assert.match(kineSignupText("compte_cree", "Marie"), /cabinet pas encore renseigné/);
+  assert.match(kineSignupText("compte_cree", "Marie"), /inscription à terminer/);
 });
 
 test("alertes d'argent : montant lisible, préfixe en mode test", async () => {

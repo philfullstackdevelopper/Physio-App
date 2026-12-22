@@ -89,6 +89,19 @@ export default function AppComingSoonBanner({ enabled }: { enabled: boolean }) {
     };
   }, [enabled]);
 
+  // Pages publiques : pas sur le premier écran, où elle cachait le bas de
+  // l'accroche (2026-12-22). Elle arrive une fois qu'on a fait défiler la page.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => {
+      if (window.scrollY < window.innerHeight) return;
+      setScrolled(true);
+      window.removeEventListener("scroll", onScroll);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   // Inscrit : on remercie, puis la barre s'en va pour de bon.
   useEffect(() => {
     if (!state.ok) return;
@@ -98,7 +111,7 @@ export default function AppComingSoonBanner({ enabled }: { enabled: boolean }) {
   }, [state.ok]);
 
   const atTop = inAppSpace(pathname);
-  if (!visible || hiddenOn(pathname) || (!atTop && !noticeClosed)) return null;
+  if (!visible || hiddenOn(pathname) || (!atTop && !(noticeClosed && scrolled))) return null;
 
   const close = () => {
     remember();

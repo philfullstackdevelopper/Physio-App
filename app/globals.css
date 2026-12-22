@@ -271,7 +271,16 @@ body {
    la liste est écrite deux fois, on glisse d'une moitié puis on recommence. */
 @keyframes film-defile { from { transform: translateY(0); } to { transform: translateY(-50%); } }
 .film-defile { animation: film-defile 34s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .film-defile { animation: none !important; } }
+/* Même principe à l'horizontale, sur téléphone (components/ExerciseRibbon.tsx). */
+@keyframes ruban-defile { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ruban-defile { animation: ruban-defile 38s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .film-defile, .ruban-defile { animation: none !important; } }
+/* Connexion et inscription (components/AuthFrame.tsx) : titre, phrase puis
+   formulaire se posent l'un après l'autre. */
+@keyframes auth-in { from { opacity: 0; transform: translateY(10px); } }
+.auth-in > * { animation: auth-in 420ms cubic-bezier(0.23, 1, 0.32, 1) backwards; }
+.auth-in > :nth-child(2) { animation-delay: 60ms; }
+.auth-in > :nth-child(n + 3) { animation-delay: 120ms; }
 
 /* Motion-sensitive users: entrance/pulse/cross-fade animations are decorative
    pacing, not state carriers, so they can simply stop — nothing they convey

@@ -75,7 +75,7 @@ export default function LoopVideo({ src, poster, className, label }: { src: stri
     // les lancer : le visiteur voit d'abord l'image fixe (poster), identique.
     // Vitesse (2026-12-15, Lighthouse téléphone 52/100, 11 Mo téléchargés
     // dont 9 Mo de vidéos) : elles partent au premier geste du visiteur
-    // (défilement, toucher, souris), ou 6 s après le chargement s'il ne bouge
+    // (défilement, toucher, souris), ou peu après le chargement s'il ne bouge
     // pas. Jusque-là, l'image fixe (poster), identique.
     let timer: ReturnType<typeof setTimeout> | undefined;
     let started = false;
@@ -92,7 +92,9 @@ export default function LoopVideo({ src, poster, className, label }: { src: stri
       v.addEventListener("timeupdate", rest);
     };
     const start = () => {
-      timer = setTimeout(go, 6000);
+      // Bandeau de l'accueil : 2 s, car c'est la première chose qu'on voit sur
+      // téléphone (Philippe, 2026-12-22). La page est déjà chargée à ce moment.
+      timer = setTimeout(go, group ? 2000 : 6000);
       gestures.forEach((e) => window.addEventListener(e, go, { passive: true }));
     };
     if (document.readyState === "complete") start();

@@ -154,9 +154,8 @@ export default function SiteHeaderClient({ signedIn }: { signedIn: boolean }) {
                 routes instructor vs. patient) — no login page flash on the
                 way (Philippe, 2026-10-02; proxy.ts does the same for every
                 other /login link).
-                Téléphone (Philippe, 2026-10-10) : c'est le seul bouton, en
-                bleu ; la création de compte se fait depuis le pied de la page
-                de connexion (lien d'inscription de Clerk). */}
+                Téléphone : le bouton bleu est « Créer un compte », juste en
+                dessous dans l'accroche (2026-12-22). */}
             {/* Sélecteur de langue (2026-11-06) : seulement en haut de page —
                 la pastille défilée (1000 px) n'a pas la place — et pas sur
                 téléphone, où l'en-tête est déjà plein (il est alors dans le
@@ -170,7 +169,7 @@ export default function SiteHeaderClient({ signedIn }: { signedIn: boolean }) {
               className={`shrink-0 items-center justify-center whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition active:scale-[0.97] ${
                 isSignedIn
                   ? "inline-flex bg-blue-600 text-white shadow-sm hover:bg-blue-700"
-                  : "inline-flex max-sm:bg-blue-600 max-sm:text-white max-sm:shadow-sm sm:border sm:border-slate-300 sm:bg-white/60 sm:text-slate-700 sm:hover:border-blue-200 sm:hover:bg-white"
+                  : "inline-flex border border-slate-300 bg-white/60 text-slate-700 hover:border-blue-200 hover:bg-white"
               }`}
             >
               {isSignedIn ? t("mySpace") : t("signIn")}

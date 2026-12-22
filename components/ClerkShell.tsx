@@ -9,6 +9,13 @@ import WebPushPrompt from "@/components/WebPushPrompt";
 // Pack de textes Clerk (connexion, création de compte) pour chaque langue.
 const CLERK_LOCALIZATION = { fr: easyPhysioFR, en: easyPhysioEN } satisfies Record<Locale, unknown>;
 
+// Bleu et logo du site sur toutes les cartes Clerk : sans cela, bouton noir et
+// logo « A » par défaut de Clerk (2026-12-22).
+const CLERK_APPEARANCE = {
+  variables: { colorPrimary: "#155dfc" },
+  options: { logoImageUrl: "/brand/easyphysio-icon.png" },
+};
+
 /**
  * Clerk (connexion) seulement là où on en a besoin (audit vitesse du
  * 2026-11-25). Avant, <ClerkProvider> était dans app/layout.tsx : chaque page
@@ -32,7 +39,7 @@ const CLERK_LOCALIZATION = { fr: easyPhysioFR, en: easyPhysioEN } satisfies Reco
 export default async function ClerkShell({ children, messages }: { children: React.ReactNode; messages?: readonly string[] }) {
   const locale = (await getLocale()) as Locale;
   return (
-    <ClerkProvider localization={CLERK_LOCALIZATION[locale] ?? easyPhysioFR}>
+    <ClerkProvider localization={CLERK_LOCALIZATION[locale] ?? easyPhysioFR} appearance={CLERK_APPEARANCE}>
       <ClientMessages only={messages}>
         {children}
         {/* Appli mobile : notifications (ne fait rien dans un navigateur). */}

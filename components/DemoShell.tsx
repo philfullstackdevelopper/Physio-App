@@ -23,7 +23,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeftRight, Check, LogOut, Sparkles, X } from "lucide-react";
+import { ArrowLeftRight, Check, ListChecks, LogOut, UserPlus, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { prefetchFull } from "@/lib/navigation/prefetchFull";
 import { track } from "@/lib/analytics/track";
@@ -31,6 +31,9 @@ import { pilotFreeAccessActive } from "@/lib/billing/patientPlans";
 import { DemoHrefContext, DemoModeContext } from "@/components/DemoContext";
 
 type Side = "kine" | "patient";
+
+/** Inscription kiné : la démo s'adresse aux kinés, même côté patient. */
+const SIGNUP_HREF = "/signup/kine";
 
 // Parcours conseillé, dans l'ordre. `ecran` = paramètre de /demo/<side>.
 // Titre et phrase d'aide : demo.shell.tour.<side>.<ecran>.title / .hint.
@@ -292,6 +295,19 @@ export default function DemoShell({ side, children }: { side: Side; children: Re
                 );
               })}
             </ol>
+            {/* Fin de la visite : l'étape suivante, c'est créer son compte. */}
+            {stepIndex === steps.length - 1 && (
+              <div className="px-4 pb-3">
+                <Link
+                  href={SIGNUP_HREF}
+                  prefetch
+                  onClick={() => track("demo_inscription", { espace: side, depuis: "fin_visite" })}
+                  className="flex w-full items-center justify-center rounded-full bg-brand py-2 text-sm font-semibold text-white hover:bg-brand-dark"
+                >
+                  {t("signup")}
+                </Link>
+              </div>
+            )}
             {stepIndex >= 0 && stepIndex < steps.length - 1 && (
               <div className="px-4 pb-3">
                 <Link
@@ -318,15 +334,31 @@ export default function DemoShell({ side, children }: { side: Side; children: Re
             </div>
           </div>
         )}
-        <button
-          type="button"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-expanded={menuOpen}
-          className="ml-auto flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-2 text-xs font-semibold text-white shadow-lg"
-        >
-          {menuOpen ? <X className="h-3.5 w-3.5" strokeWidth={2} /> : <Sparkles className="h-3.5 w-3.5" strokeWidth={2} />}
-          {menuOpen ? t("closeGuide") : t("guideButton", { side })}
-        </button>
+        {/* « Créer mon compte gratuit » toujours visible (audit du 2026-12-22 :
+            13 visiteurs de la démo, aucun n'est allé jusqu'à l'inscription —
+            rien n'y menait). Sur téléphone, le guide se réduit à « Guide ». */}
+        <div className="flex items-center justify-end gap-2">
+          <Link
+            href={SIGNUP_HREF}
+            prefetch
+            onClick={() => track("demo_inscription", { espace: side, depuis: "pastille" })}
+            className={`flex items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-3.5 py-2 text-xs font-semibold text-white shadow-lg hover:bg-brand-dark ${current === "conversation" ? "max-sm:hidden" : ""}`}
+          >
+            <UserPlus className="h-3.5 w-3.5" strokeWidth={2} />
+            {t("signup")}
+          </Link>
+          <button
+            type="button"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? t("closeGuide") : t("guideButton", { side })}
+            className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-ink px-3.5 py-2 text-xs font-semibold text-white shadow-lg"
+          >
+            {menuOpen ? <X className="h-3.5 w-3.5" strokeWidth={2} /> : <ListChecks className="h-3.5 w-3.5" strokeWidth={2} />}
+            <span className="sm:hidden">{t("guideShort")}</span>
+            <span className="max-sm:hidden">{menuOpen ? t("closeGuide") : t("guideButton", { side })}</span>
+          </button>
+        </div>
       </div>
 
       {toast && (

@@ -11,7 +11,7 @@
 // vérification, retour de Google) passe par les écrans de Clerk, sous
 // /login/… (app/login/[[...rest]]/page.tsx).
 //
-// L'aspect reprend, aux pixels près, la carte de Clerk qu'on avait avant.
+// Même aspect que l'inscription (components/AuthFrame.tsx, plainClerkElements).
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
@@ -34,11 +34,11 @@ function useHydrated() {
 }
 
 const inputClass =
-  "block h-8 w-full rounded-[6px] bg-white px-3 py-[7px] text-[13px] leading-[18px] text-[#131316] outline-none transition-shadow placeholder:text-[#131316]/60 [@supports(-webkit-touch-callout:none)]:text-base";
+  "block h-[2.875rem] w-full rounded-xl bg-white px-3.5 text-[15px] text-[#131316] short:h-10 outline-none transition-shadow placeholder:text-[#131316]/60 [@supports(-webkit-touch-callout:none)]:text-base";
 const inputOk =
   "shadow-[0_0_0_1px_rgba(0,0,0,0.11),0_0_1px_0_rgba(0,0,0,0.07)] hover:shadow-[0_0_0_1px_rgba(0,0,0,0.13),0_0_1px_0_rgba(0,0,0,0.07)] focus:shadow-[0_0_0_1px_rgba(0,0,0,0.28),0_0_0_4px_rgba(0,0,0,0.08)]";
 const inputBad = "shadow-[0_0_0_1px_rgba(239,68,68,0.5)] focus:shadow-[0_0_0_1px_rgba(239,68,68,0.6),0_0_0_4px_rgba(239,68,68,0.16)]";
-const linkClass = "font-medium text-[#2f3037] hover:underline";
+const linkClass = "font-medium text-brand hover:underline";
 
 export default function LoginForm() {
   const t = useTranslations("auth.login.form");
@@ -215,14 +215,9 @@ export default function LoginForm() {
   const busy = pending !== null;
 
   return (
-    <div className="w-[25rem] max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-xl text-[#212126] shadow-[0_5px_15px_0_rgba(0,0,0,0.08),0_15px_35px_-5px_rgba(0,0,0,0.2),0_0_0_1px_rgba(0,0,0,0.07)]">
-      <div className="relative rounded-lg bg-white px-[39px] pb-6 pt-[23px] shadow-[0_0_2px_0_rgba(0,0,0,0.08),0_1px_2px_0_rgba(0,0,0,0.06),0_0_0_1px_rgba(0,0,0,0.03)]">
-        <Link href="/" className="mx-auto block h-12 w-12" aria-label="EasyPhysio">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/login-logo.webp" alt="" width={48} height={48} className="h-12 w-12" />
-        </Link>
-        <h1 className="mt-4 text-center text-[17px] font-bold leading-6">
-          <span className="whitespace-pre text-[#1d4ed8]">EasyPhysio · </span>
+    <div className="w-full text-[#212126]">
+      <div className="relative">
+        <h1 className="text-center text-[1.625rem] font-semibold leading-tight tracking-[-0.02em] text-slate-900">
           {onPassword ? t("passwordTitle") : t("title")}
         </h1>
 
@@ -244,7 +239,7 @@ export default function LoginForm() {
                 setError(null);
                 setPending({ kind: "google" });
               }}
-              className="mt-5 flex h-8 w-full items-center justify-center gap-3 rounded-[6px] text-[13px] font-medium leading-[18px] text-black/[0.62] shadow-[0_0_0_1px_rgba(0,0,0,0.07),0_2px_3px_-1px_rgba(0,0,0,0.08),0_1px_0_0_rgba(0,0,0,0.02)] transition-colors hover:bg-black/[0.03]"
+              className="mt-6 flex h-[2.875rem] w-full items-center justify-center gap-3 rounded-xl bg-white text-[15px] font-medium text-slate-700 active:scale-[0.98] short:mt-4 short:h-10 shadow-[0_0_0_1px_rgba(0,0,0,0.07),0_2px_3px_-1px_rgba(0,0,0,0.08),0_1px_0_0_rgba(0,0,0,0.02)] transition hover:bg-slate-50"
             >
               {pending?.kind === "google" ? <Spinner /> : <GoogleMark />}
               {t("google")}
@@ -262,7 +257,7 @@ export default function LoginForm() {
               mots de passe remplissent alors l'adresse et le mot de passe
               ensemble, dès le premier écran. */}
           <div className={onPassword ? "hidden" : ""}>
-            <label htmlFor="identifier-field" className="mb-2 block w-fit text-[13px] font-medium leading-[18px]">
+            <label htmlFor="identifier-field" className="mb-2 block w-fit text-sm font-medium">
               {t("email")}
             </label>
             <input
@@ -289,7 +284,7 @@ export default function LoginForm() {
             aria-hidden={!onPassword}
           >
             <div className="mb-2 flex items-center justify-between">
-              <label htmlFor="password-field" className="text-[13px] font-medium leading-[18px]">
+              <label htmlFor="password-field" className="text-sm font-medium">
                 {t("password")}
               </label>
               <button
@@ -321,7 +316,7 @@ export default function LoginForm() {
                 onClick={() => setReveal((v) => !v)}
                 aria-label={reveal ? t("hidePassword") : t("showPassword")}
                 aria-pressed={reveal}
-                className="absolute right-[3px] top-[3px] flex h-[26px] w-8 items-center justify-center rounded-[3px] text-black/40 hover:text-black/60"
+                className="absolute inset-y-0 right-1 flex w-10 items-center justify-center rounded-[3px] text-black/40 hover:text-black/60"
               >
                 <svg viewBox="0 0 16 16" fill="none" aria-hidden className="h-4 w-4">
                   <path d="M13.75 8c0 .5-1.55 4.75-5.75 4.75S2.25 8.5 2.25 8 3.8 3.25 8 3.25 13.75 7.5 13.75 8Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -338,7 +333,7 @@ export default function LoginForm() {
             // Pas avant que la page soit interactive : l'envoi natif du
             // navigateur mettrait l'adresse e-mail dans l'URL.
             disabled={!hydrated || busy}
-            className="mt-5 flex h-8 w-full items-center justify-center rounded-[6px] bg-[#2f3037] bg-linear-to-b from-white/[0.11] to-transparent text-[13px] font-medium leading-[18px] text-white shadow-[0_0_0_1px_#2f3037,inset_0_1px_1px_0_rgba(255,255,255,0.07),0_2px_3px_0_rgba(34,42,53,0.2),0_1px_1px_0_rgba(0,0,0,0.24)] transition-colors hover:bg-[#44454d]"
+            className="mt-5 flex h-[2.875rem] w-full items-center justify-center rounded-xl bg-brand text-[15px] font-medium text-white transition active:scale-[0.98] short:mt-4 short:h-10 hover:bg-brand-dark"
           >
             {busy && pending.kind !== "google" ? (
               <Spinner label={t("continue")} />
@@ -366,9 +361,9 @@ export default function LoginForm() {
         <div id="clerk-captcha" className="empty:hidden" />
       </div>
 
-      <div className="bg-[#f7f7f7]">
+      <div className="mt-5 short:mt-3">
         {!onPassword && (
-          <p className="flex justify-center gap-1 border-b border-black/[0.07] px-8 py-4 text-[13px] leading-[18px] text-[#212126]/65">
+          <p className="flex flex-wrap justify-center gap-x-1 text-sm text-slate-600">
             {t("noAccount")}
             <Link
               href="/signup/kine"
@@ -385,7 +380,7 @@ export default function LoginForm() {
             </Link>
           </p>
         )}
-        <p className="flex h-12 items-center justify-center gap-1 text-xs font-medium text-[#212126]/65">
+        <p className="mt-3 flex items-center justify-center gap-1 text-xs font-medium text-[#212126]/65 short:mt-2">
           Secured by
           <a href="https://go.clerk.com/components" target="_blank" rel="noopener" aria-label="Clerk">
             <ClerkMark />

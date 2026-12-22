@@ -116,7 +116,7 @@ export default async function PatientEcransPrototype({ searchParams }: { searchP
 
   // Formulaire kiné de secours : plein écran, sans la barre de navigation.
   if (ecran === "cabinet") {
-    return <SignupOnboardingView defaults={{ cabinet_name: null, cabinet_address: null, phone: null, rpps_number: null, siret: null }} action={noop} />;
+    return <SignupOnboardingView defaults={{ first_name: "Marie", last_name: "Dupont", country: "FR" }} countries={[{ code: "FR", name: "France" }, { code: "BE", name: "Belgique" }, { code: "CH", name: "Suisse" }]} invite={{ name: "Cabinet du Parc" }} action={noop} />;
   }
 
   // L'onboarding s'affiche sans la barre de navigation, comme dans l'appli.
