@@ -13,7 +13,8 @@ const COLUMNS = [
     // « Comment ça marche » retiré : la section n'existe plus (Philippe, 2026-11-06 : audit, on allège).
     links: [
       { href: "/#comparaison", label: "comparison" },
-      { href: "/#tarifs", label: "pricing" },
+      { href: "/fonctionnalites", label: "features" },
+      { href: "/tarifs", label: "pricing" },
       { href: "/guides", label: "guides" },
       // Démo sans compte : liée depuis toutes les pages publiques (SEO, 2026-11-25).
       { href: "/demo", label: "demo" },

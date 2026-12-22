@@ -93,7 +93,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Ce que coûtent les autres",
             paragraphs: [
-              "La plupart des logiciels d'exercices demandent un abonnement mensuel au kiné, souvent entre 19 et 50 €, qu'il suive deux patients ou quarante. Les prix de huit logiciels, relevés sur leurs sites : [comparatif 2026](/guides/comparatif-logiciel-exercices-kine).",
+              "La plupart des logiciels d'exercices demandent un abonnement mensuel au kiné, souvent entre 19 et 50 €, qu'il suive deux patients ou quarante. Les prix de douze logiciels, relevés sur leurs sites : [comparatif 2026](/guides/comparatif-logiciel-exercices-kine).",
             ],
           },
           {
@@ -158,7 +158,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "What the others cost",
             paragraphs: [
-              "Most exercise software charges the physio a monthly subscription, often between €19 and €50, whether they follow two patients or forty. Prices of eight apps, taken from their own sites: [2026 comparison](/guides/comparatif-logiciel-exercices-kine).",
+              "Most exercise software charges the physio a monthly subscription, often between €19 and €50, whether they follow two patients or forty. Prices of nine tools, taken from their own sites: [2026 comparison](/guides/comparatif-logiciel-exercices-kine).",
             ],
           },
           {
@@ -1158,24 +1158,24 @@ export const GUIDES: Guide[] = [
     slug: "comparatif-logiciel-exercices-kine",
     audience: "kine",
     published: "2026-11-25",
-    updated: "2026-12-21",
+    updated: "2026-12-22",
     text: {
       fr: {
-        title: "Meilleur logiciel d'exercices kiné ? Les prix de 8 logiciels en 2026",
-        seoTitle: "Meilleur logiciel d'exercices kiné : 8 prix en 2026",
-        summary: "Comptez souvent entre 19 et 50 € par mois, payés par le kiné. Weasyo et EasyPhysio sont gratuits pour le kiné ; avec EasyPhysio, c'est le patient qui choisit de souscrire au suivi. Le tableau ci-dessous donne le prix affiché par chaque éditeur.",
+        title: "Meilleur logiciel d'exercices kiné ? 12 logiciels comparés en 2026",
+        seoTitle: "Meilleur logiciel d'exercices kiné : 12 prix en 2026",
+        summary: "Comptez souvent entre 19 et 50 € par mois, payés par le kiné. Weasyo et EasyPhysio sont gratuits pour lui ; FullPhysio et Kinedo ont une version gratuite limitée à 3 patients. Le bon choix dépend de votre budget, de la taille de bibliothèque voulue et du besoin de télésoin.",
         faq: [
           { q: "Ce comparatif est-il neutre ?", a: "Il est publié par EasyPhysio, qui figure dans le tableau : nous le disons clairement. Pour rester vérifiable, chaque prix vient de la page officielle de l'éditeur, avec la date de lecture, et nous ne classons pas les logiciels entre eux." },
-          { q: "Quel est le meilleur logiciel d'exercices pour kiné ?", a: "Nous ne trancherons pas : EasyPhysio figure dans le tableau. Comparez qui paie et combien, où sont hébergées les données, et si vous voyez ce que fait le patient entre les séances." },
+          { q: "Quel est le meilleur logiciel d'exercices pour kiné ?", a: "Il n'y en a pas un pour tous. Pour ne rien payer : Weasyo ou EasyPhysio. Pour une très grande bibliothèque : Hexfit, qui annonce plus de 13 000 exercices. Pour le télésoin : Axomove ou Physitrack. EasyPhysio est notre logiciel : vérifiez par vous-même avec la démo." },
           { q: "Quelle différence avec un logiciel de cabinet comme Vega ?", a: "Le logiciel de cabinet sert à facturer et télétransmettre ; le logiciel d'exercices sert à envoyer le programme à domicile et suivre le patient. Les deux se complètent." },
           { q: "Le FAMI rembourse-t-il un logiciel d'exercices ?", a: "Pas directement : c'est une aide forfaitaire versée si le kiné remplit des indicateurs. Voir [le forfait FAMI](/guides/forfait-fami-kine)." },
         ],
         description:
-          "Meilleur logiciel d'exercices pour kiné en 2026 ? Prix de 8 logiciels (Andrew, Axomove, Weasyo, KineHub, Physitrack…) relevés sur leurs sites, sources datées. Qui paie, et combien.",
-        seoDescription: "Prix 2026 de 8 logiciels d'exercices pour kiné (Andrew, Axomove, Weasyo, Physitrack…), relevés sur leurs sites avec sources datées. Qui paie, et combien.",
+          "Meilleur logiciel d'exercices pour kiné en 2026 ? Prix de 12 logiciels (Andrew, Axomove, FullPhysio, Weasyo, KineHub, Physitrack…) relevés sur leurs sites, sources datées. Qui paie, et combien.",
+        seoDescription: "Prix 2026 de 12 logiciels d'exercices pour kiné, relevés sur leurs sites avec sources datées. Lequel choisir selon votre budget et vos patients.",
         sections: [
           {
-            heading: "Les prix affichés, relevés entre le 25 novembre et le 21 décembre 2026",
+            heading: "Les prix affichés, relevés entre le 25 novembre et le 22 décembre 2026",
             paragraphs: [
               "Par ordre alphabétique, EasyPhysio en dernier parce que c'est nous. Chaque prix vient de la page officielle de l'éditeur, en lien plus bas.",
             ],
@@ -1184,14 +1184,63 @@ export const GUIDES: Guide[] = [
               rows: [
                 ["Andrew", "Andrew Lite 34,90 € par mois ; Andrew Coach 49,90 € (19,90 € après remboursement FAMI)", "15 jours d'essai, carte bancaire requise. Andrew Lite : patients illimités"],
                 ["Axomove", "Pack Exercices 30 € TTC par mois (300 € par an) ; pack Télésoin 60 € par mois", "15 jours d'essai. Patients illimités"],
+                ["FullPhysio", "25 € TTC par mois, ou 249 € par an", "Version gratuite limitée à 3 patients. Abonnement : patients illimités"],
                 ["Hexfit", "Offre Solo pour thérapeutes, 50 € par mois", "14 jours d'essai sans carte bancaire. Jusqu'à 50 patients actifs"],
                 ["KineHub", "Hub Free gratuit ; Hub Essentiel, avec la prescription d'exercices, 19 € par mois (199 € par an)", "14 jours d'essai. Présenté comme remboursé par le FAMI. Gratuit pour le patient (relevé le 15/12/2026)"],
+                ["Kinedo", "Pro 49 € par mois", "Version gratuite jusqu'à 3 patients. 14 jours d'essai de la version Pro, sans carte bancaire"],
+                ["MonAssistantKiné", "19 € par mois ou 199 € par an, offre réservée aux 100 premiers inscrits", "14 jours d'essai, carte bancaire requise"],
                 ["Physiom", "24,90 € par mois, soit 298,80 € par an", "15 jours d'essai sans carte bancaire. Patients illimités, application patient comprise"],
                 ["Physitrack", "23,99 $ HT par praticien et par mois (moins de 20 praticiens), 10 % de moins en paiement annuel", "2 semaines d'essai. Application patient gratuite. Le prix en euros existe mais n'est pas affiché (relevé le 21/12/2026)"],
+                ["SimpleSet", "14,24 $ US par praticien et par mois (1 à 15 praticiens), 10 % de moins en paiement annuel", "14 jours d'essai, carte bancaire requise. Éditeur canadien, site en français"],
                 ["Weasyo", "Gratuit pour les professionnels de santé, selon sa page pro", "Abonnements Premium proposés aux patients, prix non affiché sur la page lue"],
                 ["EasyPhysio", "0 €, sans abonnement", "Patients illimités, [démo](/demo) sans inscription. Ce que paie le patient est détaillé sous le tableau"],
               ],
             },
+          },
+          {
+            heading: "Lequel choisir selon votre besoin ?",
+            paragraphs: [
+              "D'après ce que chaque éditeur écrit sur son site."
+            ],
+            table: {
+              columns: [
+                "Votre besoin",
+                "À regarder",
+                "Pourquoi"
+              ],
+              rows: [
+                [
+                  "Ne rien payer",
+                  "Weasyo, EasyPhysio",
+                  "Gratuits pour le kiné, le patient peut payer"
+                ],
+                [
+                  "Essayer avec 2 ou 3 patients",
+                  "FullPhysio, Kinedo",
+                  "Version gratuite jusqu'à 3 patients"
+                ],
+                [
+                  "Un abonnement sous 25 € par mois",
+                  "KineHub, MonAssistantKiné, Physiom",
+                  "19 € ou 24,90 € par mois"
+                ],
+                [
+                  "Une très grande bibliothèque",
+                  "Hexfit",
+                  "Plus de 13 000 exercices annoncés"
+                ],
+                [
+                  "Le télésoin en plus",
+                  "Axomove, Physitrack",
+                  "Pack ou option payante de téléconsultation"
+                ],
+                [
+                  "Suivre séances et douleur sans abonnement",
+                  "EasyPhysio (nous)",
+                  "Gratuit pour le kiné. Bibliothèque plus courte, pas de télésoin : voir [ce que l'appli fait et ne fait pas](/fonctionnalites)"
+                ]
+              ]
+            }
           },
           {
             heading: "Qui paie : le kiné ou le patient ?",
@@ -1210,6 +1259,13 @@ export const GUIDES: Guide[] = [
               "Est-ce que je vois les séances faites et la douleur entre deux rendez-vous ?",
               "Puis-je modifier le programme d'un patient à distance ?",
             ],
+          },
+          {
+            heading: "Comment ce comparatif est fait",
+            paragraphs: [
+              "Nous avons retenu les logiciels qui servent à envoyer des exercices au patient et dont le prix est public. Nous avons lu leurs pages officielles, au tarif d'un kiné seul. Nous n'avons pas testé chaque logiciel avec des patients : profitez des essais gratuits pour cela.",
+              "Wibbi (ex-Physiotec) n'est pas dans le tableau, car son prix n'est pas affiché. Une erreur ou un prix qui a changé ? Écrivez à contact@easyphysio.fr, nous corrigeons."
+            ]
           },
           {
             heading: "« Remboursé par le FAMI » : à lire de près",
@@ -1234,6 +1290,11 @@ export const GUIDES: Guide[] = [
         sources: [
           { label: "Andrew : tarifs (page officielle, consultée le 21/12/2026)", url: "https://www.andrewapp.com/#tarifs" },
           { label: "Axomove : offre kinésithérapeute (page officielle, consultée le 21/12/2026)", url: "https://www.axomove.com/kinesitherapeute" },
+          { label: "FullPhysio : tarifs (page officielle, consultée le 22/12/2026)", url: "https://fullphysio.com/fr/tarification" },
+          { label: "Kinedo : tarifs (page officielle, consultée le 22/12/2026)", url: "https://kinedo.app/pricing" },
+          { label: "MonAssistantKiné : tarifs (page officielle, consultée le 22/12/2026)", url: "https://www.monassistantkine.fr/tarifs" },
+          { label: "SimpleSet : tarifs (page officielle, consultée le 22/12/2026)", url: "https://www.simpleset.net/fr/pricing" },
+          { label: "Hexfit : bibliothèque d'exercices (page officielle, consultée le 22/12/2026)", url: "https://hexfit.com/fr/" },
           { label: "Hexfit : tarifs (page officielle, consultée le 21/12/2026)", url: "https://hexfit.com/fr-fr/tarifs/" },
           { label: "KineHub : tarifs (page officielle, consultée le 15/12/2026)", url: "https://www.kinehub.fr/pricing" },
           { label: "Physiom : tarifs (page officielle, consultée le 21/12/2026)", url: "https://physiom.tech/#tarifs" },
@@ -1243,85 +1304,296 @@ export const GUIDES: Guide[] = [
         ],
       },
       en: {
-        title: "Best HEP software for physios? Prices of 8 apps in 2026",
-        summary: "Expect to pay €19 to €50 a month in most cases, billed to the physio. Weasyo and EasyPhysio are free for the physio; with EasyPhysio, the patient chooses to subscribe to follow-up. The table below gives the price each vendor shows.",
+        title: "Best HEP software for physical therapists in 2026: 9 tools compared",
+        seoTitle: "Best HEP software for physios in 2026: 9 tools and prices",
+        summary: "Most home exercise programme (HEP) software costs the therapist roughly £10 to £20 a month. Rehab My Patient (£11.42) and Rehab Guru (£12) are among the cheapest paid tools for one practitioner. EasyPhysio, ours, is free for the therapist. MedBridge suits US practices that also want continuing education.",
         faq: [
-          { q: "Is this comparison neutral?", a: "It is published by EasyPhysio, which appears in the table: we say so plainly. To keep it checkable, every price comes from the vendor's official page, with the date it was read, and we do not rank the apps against each other." },
-          { q: "What is the best exercise software for physios?", a: "We won't pick one: EasyPhysio is in the table. Compare who pays and how much, where data is hosted, and whether you see what the patient does between sessions." },
-          { q: "How is it different from practice-management software?", a: "Practice software handles billing and claims; exercise software sends the home program and tracks the patient. They complement each other." },
-          { q: "Does France's FAMI allowance pay for exercise software?", a: "Not directly: it's a flat allowance paid when the physio meets indicators. See [the FAMI allowance](/guides/forfait-fami-kine)." },
+          {
+            q: "Is this comparison neutral?",
+            a: "It is published by EasyPhysio, which is in the table: we say so plainly. Every price comes from the vendor's own page, with the date it was read, and the tools are listed alphabetically, ours last."
+          },
+          {
+            q: "What is the best HEP software for physical therapists?",
+            a: "There isn't one for everyone. To pay nothing: EasyPhysio. For one practitioner in the UK: Rehab My Patient or Rehab Guru. For a US practice that needs continuing education or remote monitoring billing: MedBridge. For a very large library: Hexfit, which lists more than 13,000 exercises."
+          },
+          {
+            q: "Is there free home exercise software for physiotherapists?",
+            a: "Yes. EasyPhysio is free for the therapist, with unlimited patients; the patient pays for access after a free period. SimpleSet is free for students. See [what the free version includes](/guides/logiciel-exercices-kine-gratuit)."
+          },
+          {
+            q: "Is EasyPhysio HIPAA compliant?",
+            a: "We make no HIPAA compliance claim. Data is stored in France under the GDPR, with a host certified for health data. If you treat patients in the US, check this before using it with them."
+          }
         ],
-        description:
-          "Best home exercise program software for physios in 2026? Prices of 8 apps (Andrew, Axomove, Weasyo, KineHub, Physitrack…) taken from their own sites, with dated sources. Who pays, and how much.",
-        seoDescription: "2026 prices of 8 exercise apps for physios (Andrew, Axomove, Weasyo, Physitrack…), from their own sites with dated sources. Who pays, and how much.",
+        description: "Nine home exercise programme (HEP) tools for physiotherapists and physical therapists compared: MedBridge, Physitrack, Rehab My Patient, Rehab Guru, SimpleSet and more. Prices read on each vendor's site, with dates.",
+        seoDescription: "MedBridge, Physitrack, Rehab My Patient, Rehab Guru, SimpleSet and more: 2026 prices from each vendor's site, free trials, and which tool suits which practice.",
         sections: [
           {
-            heading: "Listed prices, checked between 25 November and 21 December 2026",
+            heading: "What does each tool cost in 2026?",
             paragraphs: [
-              "In alphabetical order, with EasyPhysio last because it is ours. Every price comes from the vendor's official page, linked below.",
+              "For one practitioner, in alphabetical order, with EasyPhysio last because it is ours. Prices were read on the vendors' own pages between 21 and 22 December 2026 and are shown in each vendor's currency."
             ],
             table: {
-              columns: ["Software", "Price for the physio", "Trial and conditions"],
-              rows: [
-                ["Andrew", "Andrew Lite €34.90 a month; Andrew Coach €49.90 (€19.90 after FAMI reimbursement)", "15-day trial, card required. Andrew Lite: unlimited patients"],
-                ["Axomove", "Exercises pack €30 a month incl. VAT (€300 a year); Telehealth pack €60 a month", "15-day trial. Unlimited patients"],
-                ["Hexfit", "Solo plan for therapists, €50 a month", "14-day trial with no card. Up to 50 active patients"],
-                ["KineHub", "Hub Free at no cost; Hub Essentiel, with exercise prescription, €19 a month (€199 a year)", "14-day trial. Presented as reimbursed by FAMI. Free for the patient (checked 15/12/2026)"],
-                ["Physiom", "€24.90 a month, i.e. €298.80 a year", "15-day trial with no card. Unlimited patients, patient app included"],
-                ["Physitrack", "$23.99 per practitioner per month excluding tax (under 20 practitioners), 10% less when paid yearly", "2-week trial. Free patient app. A euro price exists but is not displayed (checked 21/12/2026)"],
-                ["Weasyo", "Free for health professionals, according to its pro page", "Premium subscriptions offered to patients, price not shown on the page read"],
-                ["EasyPhysio", "€0, no subscription", "Unlimited patients, [demo](/demo) with no sign-up. What the patient pays is detailed below the table"],
+              columns: [
+                "Software",
+                "Price for the therapist",
+                "Trial and conditions"
               ],
-            },
+              rows: [
+                [
+                  "Hexfit",
+                  "€50 a month (Solo plan for therapists, European price)",
+                  "14-day trial, no card. Up to 50 active patients"
+                ],
+                [
+                  "MedBridge",
+                  "From $169 per seat a year (Care Essentials, 2+ seats); one seat: Premium, listed at $455 a year and shown at $389",
+                  "100 programmes per seat a year on Care Essentials, then $1.50 each; unlimited on Care Elite ($209)"
+                ],
+                [
+                  "Phydeo",
+                  "CA$19 a month, or CA$190 a year",
+                  "30-day trial, no card. Unlimited patients. You film the exercises yourself"
+                ],
+                [
+                  "Physitrack",
+                  "$23.99 a month excl. tax, 10% less when paid yearly",
+                  "2-week trial. Free patient app"
+                ],
+                [
+                  "Rehab Guru",
+                  "£12 a month excl. VAT for exercise prescription",
+                  "Free trial, no card. Unlimited clients. Notes and bookings cost extra"
+                ],
+                [
+                  "Rehab My Patient",
+                  "£11.42 a month, or £123.34 a year",
+                  "14-day trial, no card. 5,500+ exercises and advice sheets"
+                ],
+                [
+                  "SimpleSet",
+                  "US$14.24 a month (1 to 15 clinicians), 10% less when paid yearly",
+                  "14-day trial, card required. Free for students"
+                ],
+                [
+                  "Wibbi (formerly Physiotec)",
+                  "Not shown: demo or quote",
+                  "30-day trial"
+                ],
+                [
+                  "EasyPhysio",
+                  "€0, no subscription",
+                  "Unlimited patients, [demo](/demo) with no sign-up. The patient pays for access: see [pricing](/tarifs)"
+                ]
+              ]
+            }
           },
           {
-            heading: "Who pays: the physio or the patient?",
+            heading: "Which one fits your practice?",
             paragraphs: [
-              "The physio, in most cases: often between €19 and €50 a month. Weasyo and EasyPhysio are free for them.",
-              "With EasyPhysio, a patient who subscribes pays for app access (€{low} to €{high} a month depending on commitment, after a {trial}-day trial) and their physio's programme, at the price the physio sets (€{kine} a month by default). That second amount goes to the physio, with no commission.",
+              "Based on what each vendor states on its own site."
             ],
+            table: {
+              columns: [
+                "What you need",
+                "Look at",
+                "Why"
+              ],
+              rows: [
+                [
+                  "To pay nothing",
+                  "EasyPhysio (ours)",
+                  "Free for the therapist. Shorter library and no video calls: see [what it does and doesn't do](/fonctionnalites)"
+                ],
+                [
+                  "A low price for one practitioner",
+                  "Rehab My Patient, Rehab Guru, SimpleSet",
+                  "£11.42, £12 and US$14.24 a month"
+                ],
+                [
+                  "A US practice, with continuing education",
+                  "MedBridge",
+                  "Courses and remote therapeutic monitoring in the same platform"
+                ],
+                [
+                  "To film your own exercises",
+                  "Phydeo",
+                  "Built around the videos you record"
+                ],
+                [
+                  "A very large library",
+                  "Hexfit",
+                  "More than 13,000 exercises listed"
+                ],
+                [
+                  "Video consultations as well",
+                  "Physitrack",
+                  "Telehealth as a paid option"
+                ]
+              ]
+            }
           },
           {
-            heading: "Five questions to ask before choosing",
+            heading: "Who pays: the therapist or the patient?",
+            paragraphs: [
+              "With most tools, the therapist pays a subscription whether two patients use it or forty.",
+              "EasyPhysio works the other way round. The therapist pays nothing. A patient who subscribes pays for app access (€{low} to €{high} a month depending on commitment, after a {trial}-day trial) and their physio's programme, at the price the physio sets (€{kine} a month by default). That second amount goes to the physio, with no commission."
+            ]
+          },
+          {
+            heading: "What should you check before choosing?",
             paragraphs: [],
             bullets: [
-              "How much will I pay a month with my number of patients?",
-              "Is the data kept with a [certified HDS host](/guides/appli-kine-hebergement-hds)? In France, this is mandatory.",
-              "Are the exercises shown on video, with instructions in my language?",
+              "What will I pay each month with my real number of patients?",
+              "Does the data hosting meet the rules where I practise: HIPAA in the US, UK GDPR, [HDS in France](/guides/appli-kine-hebergement-hds)?",
+              "Are the exercises on video, with instructions my patients can read?",
               "Can I see sessions done and pain between two appointments?",
-              "Can I change a patient's programme remotely?",
-            ],
+              "Can I change a patient's programme remotely?"
+            ]
           },
           {
-            heading: "\"Reimbursed by FAMI\": read it closely",
+            heading: "How was this comparison made?",
             paragraphs: [
-              "FAMI is a yearly French health-insurance allowance, paid when the physio meets set indicators. It can offset part of the cost; it does not refund a software invoice. Amounts and conditions: [the FAMI allowance for physios](/guides/forfait-fami-kine).",
-            ],
+              "We kept tools whose main job is sending home exercises to patients. We read their official pages, at the price for one practitioner where there is one. We have not tested every tool with patients: use the free trials for that.",
+              "Spotted a mistake or a price that has changed? Write to contact@easyphysio.fr and we will correct it."
+            ]
           },
           {
-            heading: "What about Vega, Topaze, Kinépratik or Doctolib Kiné?",
+            heading: "Practising in France?",
             paragraphs: [
-              "They do a different job for French practices: SESAM-Vitale billing, scheduling, patient records. Exercise software sits alongside them. Their prices: [physio billing software, 2026 prices](/guides/logiciel-facturation-kine-prix).",
-              "EasyPhysio does not send claims. It only issues the fee note for the out-of-schedule follow-up the patient pays to the physio.",
+              "These tools are made for the French market. The French health insurance allowance called FAMI can offset part of a software cost, but it does not refund an invoice: see [the FAMI allowance](/guides/forfait-fami-kine)."
             ],
+            table: {
+              columns: [
+                "Software",
+                "Price for the physio",
+                "Trial and conditions"
+              ],
+              rows: [
+                [
+                  "Andrew",
+                  "Andrew Lite €34.90 a month; Andrew Coach €49.90",
+                  "15-day trial, card required"
+                ],
+                [
+                  "Axomove",
+                  "Exercises pack €30 a month incl. VAT",
+                  "15-day trial. Unlimited patients"
+                ],
+                [
+                  "FullPhysio",
+                  "€25 a month incl. VAT, or €249 a year",
+                  "Free version limited to 3 patients"
+                ],
+                [
+                  "Kinedo",
+                  "Pro €49 a month",
+                  "Free version up to 3 patients. 14-day Pro trial, no card"
+                ],
+                [
+                  "KineHub",
+                  "Hub Essentiel €19 a month",
+                  "14-day trial"
+                ],
+                [
+                  "MonAssistantKiné",
+                  "€19 a month, for the first 100 sign-ups",
+                  "14-day trial, card required"
+                ],
+                [
+                  "Physiom",
+                  "€24.90 a month",
+                  "15-day trial, no card. Unlimited patients"
+                ],
+                [
+                  "Weasyo",
+                  "Free for health professionals",
+                  "Premium subscriptions offered to patients"
+                ]
+              ]
+            }
           },
           {
             heading: "Already using another tool?",
             paragraphs: [
-              "See what changes with [Physitrack](/guides/alternative-physitrack), [MedBridge](/guides/alternative-medbridge), [Wibbi (formerly Physiotec)](/guides/alternative-wibbi-physiotec), [SimpleSet](/guides/alternative-simpleset) or [Rehab My Patient](/guides/alternative-rehab-my-patient). Prices may change: check them with each vendor.",
-            ],
-          },
+              "See what changes with [Physitrack](/guides/alternative-physitrack), [MedBridge](/guides/alternative-medbridge), [Wibbi (formerly Physiotec)](/guides/alternative-wibbi-physiotec), [SimpleSet](/guides/alternative-simpleset) or [Rehab My Patient](/guides/alternative-rehab-my-patient)."
+            ]
+          }
         ],
         sources: [
-          { label: "Andrew: pricing (official page, checked 21/12/2026)", url: "https://www.andrewapp.com/#tarifs" },
-          { label: "Axomove: physiotherapist offer (official page, checked 21/12/2026)", url: "https://www.axomove.com/kinesitherapeute" },
-          { label: "Hexfit: pricing (official page, checked 21/12/2026)", url: "https://hexfit.com/fr-fr/tarifs/" },
-          { label: "KineHub: pricing (official page, checked 15/12/2026)", url: "https://www.kinehub.fr/pricing" },
-          { label: "Physiom: pricing (official page, checked 21/12/2026)", url: "https://physiom.tech/#tarifs" },
-          { label: "Physitrack: pricing (official page, checked 21/12/2026)", url: "https://www.physitrack.com/pricing" },
-          { label: "Physitrack: security and hosting (official page, updated February 2026, checked 15/12/2026)", url: "https://www.physitrack.com/security" },
-          { label: "Weasyo: professional page (official page, checked 26/11/2026)", url: "https://weasyo.com/pro/" },
-        ],
+          {
+            label: "Hexfit: pricing (official page, checked 21/12/2026)",
+            url: "https://hexfit.com/fr-fr/tarifs/"
+          },
+          {
+            label: "Hexfit: exercise library (official page, checked 22/12/2026)",
+            url: "https://hexfit.com/fr/"
+          },
+          {
+            label: "MedBridge: pricing for practices (official page, checked 22/12/2026)",
+            url: "https://www.medbridge.com/pricing/business"
+          },
+          {
+            label: "MedBridge: pricing for one clinician (official page, checked 22/12/2026)",
+            url: "https://www.medbridge.com/pricing"
+          },
+          {
+            label: "Phydeo (official page, checked 22/12/2026)",
+            url: "https://www.phydeo.com/"
+          },
+          {
+            label: "Physitrack: pricing (official page, checked 21/12/2026)",
+            url: "https://www.physitrack.com/pricing"
+          },
+          {
+            label: "Rehab Guru: pricing (official page, checked 22/12/2026)",
+            url: "https://www.rehabguru.com/pricing"
+          },
+          {
+            label: "Rehab My Patient: pricing (official page, checked 22/12/2026)",
+            url: "https://www.rehabmypatient.com/pricing"
+          },
+          {
+            label: "SimpleSet: pricing (official page, checked 22/12/2026)",
+            url: "https://www.simpleset.net/pricing"
+          },
+          {
+            label: "Wibbi: pricing (official page, checked 22/12/2026)",
+            url: "https://wibbi.com/fr/tarification/"
+          },
+          {
+            label: "Andrew: pricing (official page, checked 21/12/2026)",
+            url: "https://www.andrewapp.com/#tarifs"
+          },
+          {
+            label: "Axomove: physiotherapist offer (official page, checked 21/12/2026)",
+            url: "https://www.axomove.com/kinesitherapeute"
+          },
+          {
+            label: "FullPhysio: pricing (official page, checked 22/12/2026)",
+            url: "https://fullphysio.com/fr/tarification"
+          },
+          {
+            label: "Kinedo: pricing (official page, checked 22/12/2026)",
+            url: "https://kinedo.app/pricing"
+          },
+          {
+            label: "KineHub: pricing (official page, checked 15/12/2026)",
+            url: "https://www.kinehub.fr/pricing"
+          },
+          {
+            label: "MonAssistantKiné: pricing (official page, checked 22/12/2026)",
+            url: "https://www.monassistantkine.fr/tarifs"
+          },
+          {
+            label: "Physiom: pricing (official page, checked 21/12/2026)",
+            url: "https://physiom.tech/#tarifs"
+          },
+          {
+            label: "Weasyo: professional page (official page, checked 26/11/2026)",
+            url: "https://weasyo.com/pro/"
+          }
+        ]
       },
     },
   },
@@ -1463,24 +1735,24 @@ export const GUIDES: Guide[] = [
     slug: "alternative-medbridge",
     audience: "kine",
     published: "2026-12-09",
-    updated: "2026-12-21",
+    updated: "2026-12-22",
     text: {
       fr: {
         title: "Alternative gratuite à MedBridge pour les kinés",
-        summary: "EasyPhysio est une alternative gratuite à MedBridge : là où MedBridge coûte 329 $ par praticien et par an, EasyPhysio ne coûte rien au kiné, sans limite de patients ni de programmes.",
+        summary: "EasyPhysio est une alternative gratuite à MedBridge : là où la formule d'exercices de MedBridge coûte à partir de 169 $ par praticien et par an, EasyPhysio ne coûte rien au kiné, sans limite de patients ni de programmes.",
         faq: [
-          { q: "Combien coûte MedBridge ?", a: "Selon sa page de prix pour les cabinets relevée le 21/12/2026, 329 $ par praticien et par an ; la formule Care Essentials inclut 100 programmes par praticien et par an, puis 1,50 $ par programme." },
+          { q: "Combien coûte MedBridge ?", a: "Selon sa page de prix pour les cabinets relevée le 22/12/2026 : 169 $ par praticien et par an pour Care Essentials (100 programmes inclus, puis 1,50 $ chacun) et 209 $ pour Care Elite (programmes illimités). Avec la formation continue, 329 $ et 369 $." },
           { q: "MedBridge a-t-il une formule gratuite ?", a: "Aucune formule gratuite n'est affichée sur sa page de prix. EasyPhysio, lui, est gratuit pour le kiné." },
           { q: "MedBridge est-il adapté à un kiné en France ?", a: "MedBridge est pensé pour les États-Unis (formation continue, facturation du suivi à distance RTM). EasyPhysio est fait en France, en français et en anglais, avec des données hébergées en France." },
         ],
         description:
-          "MedBridge coûte 329 $ par praticien et par an, avec 100 programmes inclus. EasyPhysio est gratuit pour le kiné, sans limite de patients. Les différences.",
+          "MedBridge : dès 169 $ par praticien et par an, avec 100 programmes inclus. EasyPhysio est gratuit pour le kiné, sans limite de patients. Les différences.",
         sections: [
           {
             heading: "MedBridge, en bref",
             paragraphs: [
               "MedBridge est une plateforme américaine pour kinésithérapeutes : programmes d'exercices à domicile (plus de 8 000 exercices dans 20 spécialités selon l'éditeur), formation continue et suivi à distance des patients.",
-              "Sur sa page de prix pour les cabinets (2 praticiens ou plus), relevée le 21 décembre 2026, chaque formule coûte 329 $ par praticien et par an. La formule Care Essentials inclut 100 programmes d'exercices par praticien et par an, mis en commun dans le cabinet, puis 1,50 $ par programme supplémentaire ; la formule Care Elite donne des programmes illimités. Aucune formule gratuite n'est affichée.",
+              "Sur sa page de prix pour les cabinets (2 praticiens ou plus), relevée le 22 décembre 2026, la formule Care Essentials coûte 169 $ par praticien et par an. Elle inclut 100 programmes d'exercices par praticien et par an, mis en commun dans le cabinet, puis 1,50 $ par programme supplémentaire. Care Elite coûte 209 $, avec des programmes illimités. Avec la formation continue, les formules passent à 329 $ et 369 $. Aucune formule gratuite n'est affichée.",
             ],
           },
           {
@@ -1489,7 +1761,7 @@ export const GUIDES: Guide[] = [
             table: {
               columns: ["Critère", "MedBridge", "EasyPhysio"],
               rows: [
-                ["Prix pour le kiné", "329 $ par praticien et par an", "0 €"],
+                ["Prix pour le kiné", "169 $ par praticien et par an (Care Essentials), 209 $ (Care Elite)", "0 €"],
                 ["Nombre de programmes", "100 par praticien et par an, puis 1,50 $ chacun (Care Essentials) ; illimités avec Care Elite", "Sans limite"],
                 ["Exercices", "Plus de 8 000 selon l'éditeur", "Exercices filmés, bibliothèque plus courte"],
                 ["Formation continue", "Oui", "Non"],
@@ -1501,7 +1773,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Qui paie, avec chaque outil",
             paragraphs: [
-              "Avec MedBridge, le cabinet paie par praticien : à 329 $ par an chacun, un cabinet de 3 kinés paie 987 $ par an. Avec la formule Care Essentials, les 300 programmes inclus sont mis en commun ; à 400 programmes dans l'année, les 100 de plus coûtent 150 $ (1,50 $ chacun), soit 1 137 $ au total.",
+              "Avec MedBridge, le cabinet paie par praticien : avec Care Essentials à 169 $, un cabinet de 3 kinés paie 507 $ par an. Les 300 programmes inclus sont mis en commun ; à 400 programmes dans l'année, les 100 de plus coûtent 150 $ (1,50 $ chacun), soit 657 $ au total. À ce volume, Care Elite revient moins cher : 627 $.",
               "Avec EasyPhysio, ces trois kinés ne paient rien et il n'y a pas de quota de programmes. Ce sont les patients qui choisissent le suivi qui paient : l'accès à l'application ({low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai) et, à leur kiné, le prix du programme qu'il fixe ({kine} € par mois par défaut), versé sur son compte sans commission.",
             ],
           },
@@ -1519,34 +1791,34 @@ export const GUIDES: Guide[] = [
           },
         ],
         sources: [
-          { label: "MedBridge : prix pour les cabinets (page officielle, consultée le 21/12/2026)", url: "https://www.medbridge.com/pricing/business" },
+          { label: "MedBridge : prix pour les cabinets (page officielle, consultée le 22/12/2026)", url: "https://www.medbridge.com/pricing/business" },
         ],
       },
       en: {
         title: "A free MedBridge alternative for physical therapists",
-        summary: "EasyPhysio is a free MedBridge alternative: where MedBridge costs $329 per seat per year, EasyPhysio costs the physio nothing, with no limit on patients or programs.",
+        summary: "EasyPhysio is a free MedBridge alternative: where MedBridge's exercise plans start at $169 per seat per year, EasyPhysio costs the physio nothing, with no limit on patients or programs.",
         faq: [
-          { q: "How much does MedBridge cost?", a: "According to its practice pricing page checked on 21/12/2026, $329 per seat per year; Care Essentials includes 100 HEP episodes per seat per year, then $1.50 each." },
+          { q: "How much does MedBridge cost?", a: "According to its practice pricing page (2+ seats) checked on 22 December 2026: $169 per seat per year for Care Essentials (100 HEP episodes included, then $1.50 each) and $209 for Care Elite (unlimited). Bundled with continuing education, $329 and $369." },
           { q: "Does MedBridge have a free plan?", a: "No free plan is shown on its pricing page. EasyPhysio is free for the physio." },
           { q: "Is MedBridge suited to physios outside the US?", a: "MedBridge is built around the US (continuing education, billable RTM). EasyPhysio is made in France, in English and French, with data hosted in the EU." },
         ],
         description:
-          "MedBridge costs $329 per seat per year, with 100 HEP episodes included. EasyPhysio is free for the physio, with unlimited patients. What's different.",
+          "MedBridge starts at $169 per seat per year, with 100 HEP episodes included. EasyPhysio is free for the physio, with unlimited patients. What's different.",
         sections: [
           {
             heading: "MedBridge in short",
             paragraphs: [
               "MedBridge is a US platform for physical therapists: home exercise programs (8,000+ exercises across 20 specialties, according to the vendor), continuing education and remote patient monitoring.",
-              "On its pricing page for practices (2+ seats), checked on 21 December 2026, each plan costs $329 per seat per year. Care Essentials includes 100 HEP episodes per seat per year, pooled across the organisation, then $1.50 per extra episode; Care Elite includes unlimited HEP episodes. No free plan is shown.",
+              "On its pricing page for practices (2+ seats), checked on 22 December 2026, Care Essentials costs $169 per seat per year. It includes 100 HEP episodes per seat per year, pooled across the organisation, then $1.50 per extra episode. Care Elite costs $209, with unlimited HEP episodes. Bundled with continuing education, the plans cost $329 and $369. No free plan is shown.",
             ],
           },
           {
             heading: "MedBridge and EasyPhysio, point by point",
-            paragraphs: ["MedBridge is built first for US practices; EasyPhysio is built in France, for French physios. EasyPhysio hosts health data in France with a [certified health-data host (HDS)](/guides/appli-kine-hebergement-hds)."],
+            paragraphs: ["MedBridge is built first for US practices; EasyPhysio is built in France, in English and French, and open to physios in most countries. EasyPhysio hosts health data in France with a [certified health-data host (HDS)](/guides/appli-kine-hebergement-hds)."],
             table: {
               columns: ["Criterion", "MedBridge", "EasyPhysio"],
               rows: [
-                ["Price for the physio", "$329 per seat per year", "€0"],
+                ["Price for the physio", "$169 per seat per year (Care Essentials), $209 (Care Elite)", "€0"],
                 ["Number of programs", "100 per seat per year, then $1.50 each (Care Essentials); unlimited with Care Elite", "No limit"],
                 ["Exercises", "8,000+ according to the vendor", "Filmed exercises, shorter library"],
                 ["Continuing education", "Yes", "No"],
@@ -1558,7 +1830,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Who pays, with each tool",
             paragraphs: [
-              "With MedBridge, the practice pays per seat: at $329 a year each, a 3-physio practice pays $987 a year. On Care Essentials the 300 included programs are pooled; at 400 programs in a year, the extra 100 cost $150 ($1.50 each), so $1,137 in total.",
+              "With MedBridge, the practice pays per seat: on Care Essentials at $169, a 3-physio practice pays $507 a year. The 300 included programs are pooled; at 400 programs in a year, the extra 100 cost $150 ($1.50 each), so $657 in total. At that volume Care Elite works out cheaper, at $627.",
               "With EasyPhysio, those three physios pay nothing and there is no program quota. The cost sits with the patients who choose follow-up: app access (€{low} to €{high} a month depending on commitment, after a {trial}-day trial) and, to their physio, the program price the physio sets (€{kine} a month by default), paid into the physio's own account with no commission.",
             ],
           },
@@ -1576,7 +1848,7 @@ export const GUIDES: Guide[] = [
           },
         ],
         sources: [
-          { label: "MedBridge: pricing for practices (official page, checked 21/12/2026)", url: "https://www.medbridge.com/pricing/business" },
+          { label: "MedBridge: pricing for practices (official page, checked 22/12/2026)", url: "https://www.medbridge.com/pricing/business" },
         ],
       },
     },
@@ -1592,7 +1864,7 @@ export const GUIDES: Guide[] = [
         "title": "Alternative gratuite à Rehab My Patient pour les kinés",
         summary: "EasyPhysio est une alternative gratuite à Rehab My Patient : Rehab My Patient coûte 11,42 £ par mois pour un praticien, EasyPhysio ne coûte rien au kiné et héberge les données en France.",
         faq: [
-          { q: "Combien coûte Rehab My Patient ?", a: "Selon sa page de prix relevée le 21/12/2026 : 11,42 £ par mois ou 123,34 £ par an pour un praticien, à partir de 14,42 £ par mois pour un cabinet." },
+          { q: "Combien coûte Rehab My Patient ?", a: "Selon sa page de prix relevée le 22/12/2026 : 11,42 £ par mois ou 123,34 £ par an pour un praticien, à partir de 14,42 £ par mois pour un cabinet." },
           { q: "Rehab My Patient a-t-il une version gratuite ?", a: "Non, mais un essai de 14 jours sans carte. EasyPhysio est gratuit pour le kiné, sans limite de durée." },
           { q: "Où sont hébergées les données ?", a: "Rehab My Patient indique héberger ses données à Londres. EasyPhysio les héberge en France chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds)." },
         ],
@@ -1642,7 +1914,7 @@ export const GUIDES: Guide[] = [
         ],
         "sources": [
           {
-            "label": "Rehab My Patient : tarifs (page officielle, consultée le 21/12/2026)",
+            "label": "Rehab My Patient : tarifs (page officielle, consultée le 22/12/2026)",
             "url": "https://www.rehabmypatient.com/pricing"
           },
           {
@@ -1655,7 +1927,7 @@ export const GUIDES: Guide[] = [
         "title": "A free Rehab My Patient alternative for physios",
         summary: "EasyPhysio is a free Rehab My Patient alternative: Rehab My Patient costs £11.42 a month for one practitioner, EasyPhysio costs the physio nothing and hosts data in France.",
         faq: [
-          { q: "How much does Rehab My Patient cost?", a: "According to its pricing page checked on 21/12/2026: £11.42 a month or £123.34 a year for one practitioner, from £14.42 a month for a clinic." },
+          { q: "How much does Rehab My Patient cost?", a: "According to its pricing page checked on 22/12/2026: £11.42 a month or £123.34 a year for one practitioner, from £14.42 a month for a clinic." },
           { q: "Does Rehab My Patient have a free version?", a: "No, but a 14-day trial with no card. EasyPhysio is free for the physio, with no time limit." },
           { q: "Where is the data hosted?", a: "Rehab My Patient says it stores data in London. EasyPhysio stores it in France with a [certified health-data host](/guides/appli-kine-hebergement-hds)." },
         ],
@@ -1705,7 +1977,7 @@ export const GUIDES: Guide[] = [
         ],
         "sources": [
           {
-            "label": "Rehab My Patient: pricing (official page, checked 21/12/2026)",
+            "label": "Rehab My Patient: pricing (official page, checked 22/12/2026)",
             "url": "https://www.rehabmypatient.com/pricing"
           },
           {
@@ -1727,7 +1999,7 @@ export const GUIDES: Guide[] = [
         "title": "Alternative gratuite à SimpleSet pour les kinés",
         summary: "EasyPhysio est une alternative gratuite à SimpleSet : SimpleSet coûte 14,24 $ US par praticien et par mois, EasyPhysio ne coûte rien au kiné, sans limite de patients.",
         faq: [
-          { q: "Combien coûte SimpleSet ?", a: "Selon sa page de prix relevée le 21/12/2026 : 14,24 $ US par praticien et par mois (formule Standard, 1 à 15 praticiens), 10 % de remise en annuel." },
+          { q: "Combien coûte SimpleSet ?", a: "Selon sa page de prix relevée le 22/12/2026 : 14,24 $ US par praticien et par mois (formule Standard, 1 à 15 praticiens), 10 % de remise en annuel." },
           { q: "SimpleSet est-il gratuit ?", a: "Seulement pour les étudiants. Pour les kinés en exercice, il y a un essai de 14 jours avec carte bancaire. EasyPhysio est gratuit pour le kiné." },
           { q: "SimpleSet est-il en français ?", a: "Oui, SimpleSet est disponible en 12 langues dont le français. EasyPhysio est en français et en anglais." },
         ],
@@ -1777,7 +2049,7 @@ export const GUIDES: Guide[] = [
         ],
         "sources": [
           {
-            "label": "SimpleSet : tarifs (page officielle, consultée le 21/12/2026)",
+            "label": "SimpleSet : tarifs (page officielle, consultée le 22/12/2026)",
             "url": "https://www.simpleset.net/pricing"
           }
         ]
@@ -1786,7 +2058,7 @@ export const GUIDES: Guide[] = [
         "title": "A free SimpleSet alternative for physiotherapists",
         summary: "EasyPhysio is a free SimpleSet alternative: SimpleSet costs US$14.24 per clinician per month, EasyPhysio costs the physio nothing, with no patient limit.",
         faq: [
-          { q: "How much does SimpleSet cost?", a: "According to its pricing page checked on 21/12/2026: US$14.24 per seat per month (Standard, 1–15 clinicians), 10% off yearly." },
+          { q: "How much does SimpleSet cost?", a: "According to its pricing page checked on 22/12/2026: US$14.24 per seat per month (Standard, 1–15 clinicians), 10% off yearly." },
           { q: "Is SimpleSet free?", a: "Only for students. Practising clinicians get a 14-day trial with a card. EasyPhysio is free for the physio." },
           { q: "What languages does SimpleSet support?", a: "12 languages according to the vendor. EasyPhysio is in English and French." },
         ],
@@ -1836,7 +2108,7 @@ export const GUIDES: Guide[] = [
         ],
         "sources": [
           {
-            "label": "SimpleSet: pricing (official page, checked 21/12/2026)",
+            "label": "SimpleSet: pricing (official page, checked 22/12/2026)",
             "url": "https://www.simpleset.net/pricing"
           }
         ]

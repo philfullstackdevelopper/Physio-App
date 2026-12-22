@@ -34,7 +34,8 @@
       "privacy": "Politique de confidentialité",
       "legalNotice": "Mentions légales",
       "guides": "Guides",
-      "demo": "Démo sans inscription"
+      "demo": "Démo sans inscription",
+      "features": "Fonctionnalités"
     },
     "copyright": "© 2026 EasyPhysio · fait en France, entre deux séances de kiné",
     "illustrations": "Certaines illustrations :"
@@ -235,7 +236,10 @@
     "patientCtaNotInvited": "Pas encore invité ? Voir le message pour mon kiné",
     "openScreen": "Ouvrir cet écran dans la démo",
     "downloadPdf": "Télécharger le PDF",
-    "copyCard": { "copy": "Copier", "copied": "Copié" },
+    "copyCard": {
+      "copy": "Copier",
+      "copied": "Copié"
+    },
     "onThisPage": "Sur cette page ({count} parties)",
     "patientCtaTitle": "Votre kiné vous a invité ?",
     "patientCtaBody": "Connectez-vous pour retrouver votre programme et faire votre séance du jour.",
@@ -582,6 +586,135 @@
       "change": "Un empêchement ? Répondez à cet e-mail.",
       "sign": "Philippe\nEasyPhysio",
       "backup": "Téléphone, si la vidéo coupe : {phone}"
+    }
+  },
+  "productFeatures": {
+    "metaTitle": "Fonctionnalités : ce que fait EasyPhysio pour le kiné",
+    "metaDescription": "Programmes d'exercices en vidéo, séance guidée sur le téléphone du patient, douleur et séances faites visibles par le kiné. Ce que l'appli fait, et ce qu'elle ne fait pas.",
+    "title": "Que fait EasyPhysio ?",
+    "answer": "EasyPhysio est une application web d'exercices à domicile pour les kinés. Vous composez un programme en vidéo, votre patient le suit sur son téléphone, et vous voyez les séances faites et la douleur notée. Elle est gratuite pour le kiné.",
+    "demo": "Essayer la démo",
+    "account": "Créer un compte",
+    "updated": "Page vérifiée le {date}",
+    "build": {
+      "title": "Comment composer un programme ?",
+      "body": "Vous partez d'une séance prête ou d'une page vide, puis vous réglez chaque exercice pour ce patient.",
+      "b1": "{count} exercices en vidéo, avec leurs consignes",
+      "b2": "vos propres exercices, avec votre vidéo si vous en avez une",
+      "b3": "séries, répétitions et temps de repos à votre main",
+      "b4": "une séance modifiée pour un patient ne change rien pour les autres",
+      "caption": "Le programme de Thomas, patient fictif de la démo."
+    },
+    "patient": {
+      "title": "Que voit le patient ?",
+      "body": "Sa séance du jour, exercice par exercice. À la fin, il note sa douleur. Il n'a rien à installer : l'appli s'ouvre dans le navigateur de son téléphone."
+    },
+    "follow": {
+      "title": "Que voyez-vous avant le rendez-vous ?",
+      "body": "Les séances faites, la douleur notée et les patients qui ont décroché. Vous changez le programme à distance, et un message prévient le patient.",
+      "caption": "La fiche d'un patient fictif : ses séances et sa douleur."
+    },
+    "facts": {
+      "title": "L'essentiel en un tableau",
+      "price": "Prix pour le kiné",
+      "priceV": "0 €, sans abonnement ni limite de patients",
+      "pricePatient": "Prix pour le patient",
+      "pricePatientV": "Voir la page <link>Tarifs</link>",
+      "exercises": "Exercices",
+      "exercisesV": "{count} en vidéo, plus les vôtres",
+      "languages": "Langues",
+      "languagesV": "Français et anglais, au choix de chaque utilisateur",
+      "devices": "Appareils",
+      "devicesV": "Navigateur sur ordinateur, tablette ou téléphone",
+      "data": "Données de santé",
+      "dataV": "Hébergées en France chez Scalingo, <link>certifié HDS</link>",
+      "countries": "Pays",
+      "countriesV": "Inscription ouverte aux kinés de la plupart des pays",
+      "publisher": "Éditeur",
+      "publisherV": "EasyPhysio, entreprise française créée en 2026 par Philippe Maupain"
+    },
+    "limits": {
+      "title": "Que ne fait pas EasyPhysio ?",
+      "body": "Mieux vaut le savoir avant de créer un compte.",
+      "b1": "pas de facturation SESAM-Vitale ni de télétransmission",
+      "b2": "pas d'agenda ni de prise de rendez-vous",
+      "b3": "pas de téléconsultation ni d'analyse du mouvement par caméra",
+      "b4": "aucune décision à votre place : c'est vous qui choisissez et ajustez les exercices",
+      "more": "Gardez votre logiciel de cabinet pour le reste. Pour comparer avec d'autres outils : <link>le comparatif des logiciels d'exercices</link>."
+    },
+    "abroad": {
+      "title": "Peut-on l'utiliser hors de France ?",
+      "body": "Oui. L'appli existe en français et en anglais, et les kinés de la plupart des pays peuvent s'inscrire avec leur numéro professionnel.",
+      "b1": "Dans {payout} pays, le kiné peut recevoir le prix de son programme sur son compte bancaire.",
+      "b2": "Ailleurs, l'appli fonctionne de la même façon, mais son programme est offert au patient.",
+      "b3": "Les données restent hébergées en France, sous le RGPD. Vérifiez les règles de votre pays sur les données de santé avant d'inviter un patient."
+    },
+    "faqTitle": "Questions fréquentes",
+    "faq": {
+      "q1": {
+        "q": "Le patient doit-il installer une application ?",
+        "a": "Non. Il ouvre le lien ou le QR code de son kiné dans le navigateur de son téléphone."
+      },
+      "q2": {
+        "q": "Peut-on ajouter ses propres exercices ?",
+        "a": "Oui. Vous écrivez les consignes et pouvez joindre votre vidéo. L'exercice s'utilise ensuite comme les autres."
+      },
+      "q3": {
+        "q": "L'application modifie-t-elle le programme toute seule ?",
+        "a": "Elle ne choisit jamais les exercices à votre place. Si le patient signale une douleur, elle peut ralentir la progression prévue, jamais l'accélérer."
+      },
+      "q4": {
+        "q": "Peut-on essayer sans créer de compte ?",
+        "a": "Oui, la démo est ouverte à tous, avec des patients fictifs."
+      }
+    }
+  },
+  "productPricing": {
+    "metaTitle": "Tarifs EasyPhysio 2026 : gratuit pour le kiné",
+    "metaDescription": "0 € pour le kiné, sans abonnement ni limite de patients. Ce que paie le patient, offre par offre, et ce que touche le kiné. Prix en euros, à jour.",
+    "title": "Combien coûte EasyPhysio ?",
+    "answer": "EasyPhysio est gratuit pour le kiné : 0 €, sans abonnement ni limite de patients. Le patient paie son accès, {low} € à {high} € par mois selon l'engagement, plus le programme de son kiné, au prix que celui-ci fixe ({kine} € par défaut).",
+    "pilot": "Phase pilote : jusqu'au {date}, l'accès est gratuit pour tous les patients, sans carte bancaire. Les prix ci-dessous s'appliquent ensuite.",
+    "demo": "Essayer la démo",
+    "account": "Créer un compte",
+    "updated": "Prix vérifiés le {date}",
+    "table": {
+      "title": "Que paie le patient ?",
+      "offer": "Offre",
+      "access": "Accès à l'appli",
+      "programme": "Programme du kiné",
+      "total": "Total du mois",
+      "none": "Sans engagement",
+      "months": "Engagement {months} mois",
+      "amount": "{value} €",
+      "note": "Total calculé avec le prix par défaut du programme ({kine} €). Le programme n'est prélevé que les mois où le kiné le met à jour. Essai gratuit de {trial} jours. TVA non applicable, art. 293 B du CGI."
+    },
+    "who": {
+      "title": "Où va l'argent ?",
+      "b1": "L'accès à l'appli est payé à EasyPhysio.",
+      "b2": "Le programme est payé directement au kiné. EasyPhysio ne prend aucune commission dessus ; seuls restent les frais de carte de Stripe.",
+      "b3": "Le kiné fixe son prix, de 0 à 500 € par mois. À 0 €, le patient ne paie que l'accès."
+    },
+    "calcTitle": "Et moi, combien je touche ?",
+    "compare": "Et les autres logiciels ? <link>Les prix comparés, relevés sur leurs sites</link>.",
+    "faqTitle": "Questions fréquentes",
+    "faq": {
+      "q1": {
+        "q": "Y a-t-il un coût caché pour le kiné ?",
+        "a": "Non. Ni abonnement, ni frais d'inscription, ni commission. Quand un patient paie votre programme, Stripe retient ses frais de carte sur ce paiement, environ 1,5 % + 0,25 € pour une carte européenne."
+      },
+      "q2": {
+        "q": "Le patient peut-il arrêter quand il veut ?",
+        "a": "Oui, depuis l'application. Avec un engagement de 3 ou 6 mois, l'accès reste dû jusqu'à la fin de la période choisie. Ensuite, il continue au même prix, mois par mois."
+      },
+      "q3": {
+        "q": "Est-ce remboursé par l'Assurance Maladie ?",
+        "a": "Non. Ni l'accès à l'appli ni le suivi entre les séances ne sont remboursés."
+      },
+      "q4": {
+        "q": "Et si mon patient n'est pas en France ?",
+        "a": "Le prix est fixé en euros. À la page de paiement, Stripe peut l'afficher dans la monnaie du patient."
+      }
     }
   }
 }

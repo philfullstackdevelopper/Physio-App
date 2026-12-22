@@ -42,7 +42,8 @@ export function organizationLd() {
     founder: { "@type": "Person", name: "Philippe Maupain" },
     foundingDate: "2026",
     knowsAbout: ["kinésithérapie", "rééducation", "programme d'exercices à domicile", "home exercise programme"],
-    areaServed: "FR",
+    // Inscriptions ouvertes dans la plupart des pays depuis décembre 2026.
+    areaServed: "Worldwide",
     ...(SAME_AS.length ? { sameAs: SAME_AS } : {}),
   };
 }

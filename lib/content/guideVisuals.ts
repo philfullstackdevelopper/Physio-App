@@ -36,6 +36,8 @@ export type GuideVisual =
 export interface GuideVisuals {
   /** Sous « En bref ». */
   hero?: GuideVisual;
+  /** Le « hero » ne vaut que pour la version française (outils et prix différents en anglais). */
+  heroFrOnly?: boolean;
   /** Après le texte de la partie n° (0 = première). */
   sections?: Record<number, GuideVisual>;
 }
@@ -52,6 +54,9 @@ const PROGRES: { screen: PatientScreen; caption: L } = {
   screen: "progres",
   caption: { fr: "Il voit ses progrès", en: "They see their progress" },
 };
+
+/** Écrans patient déjà légendés, réutilisés par la page « Fonctionnalités ». */
+export const PATIENT_SCREENS = { seance: SEANCE, douleur: DOULEUR };
 
 export const GUIDE_VISUALS: Record<string, GuideVisuals> = {
   "envoyer-exercices-video-patient": {
@@ -162,22 +167,27 @@ export const GUIDE_VISUALS: Record<string, GuideVisuals> = {
     },
   },
   "comparatif-logiciel-exercices-kine": {
+    heroFrOnly: true,
     hero: {
       kind: "bars",
       title: { fr: "Prix par mois pour un kiné seul", en: "Monthly price for one physio" },
       bars: [
         { label: { fr: "Hexfit Solo", en: "Hexfit Solo" }, value: 50, display: { fr: "50 €", en: "€50" } },
+        { label: { fr: "Kinedo Pro", en: "Kinedo Pro" }, value: 49, display: { fr: "49 €", en: "€49" } },
         { label: { fr: "Andrew Lite", en: "Andrew Lite" }, value: 34.9, display: { fr: "34,90 €", en: "€34.90" } },
         { label: { fr: "Axomove Exercices", en: "Axomove Exercises" }, value: 30, display: { fr: "30 €", en: "€30" } },
+        { label: { fr: "FullPhysio", en: "FullPhysio" }, value: 25, display: { fr: "25 €", en: "€25" } },
         { label: { fr: "Physiom", en: "Physiom" }, value: 24.9, display: { fr: "24,90 €", en: "€24.90" } },
         { label: { fr: "Physitrack", en: "Physitrack" }, value: 23.99, display: { fr: "23,99 $ HT", en: "$23.99 excl. tax" } },
         { label: { fr: "KineHub Essentiel", en: "KineHub Essentiel" }, value: 19, display: { fr: "19 €", en: "€19" } },
+        { label: { fr: "MonAssistantKiné", en: "MonAssistantKiné" }, value: 19, display: { fr: "19 €", en: "€19" } },
+        { label: { fr: "SimpleSet", en: "SimpleSet" }, value: 14.24, display: { fr: "14,24 $ US", en: "US$14.24" } },
         { label: { fr: "Weasyo", en: "Weasyo" }, value: 0, display: { fr: "Gratuit", en: "Free" } },
         { label: { fr: "EasyPhysio (nous)", en: "EasyPhysio (us)" }, value: 0, display: { fr: "Gratuit", en: "Free" }, ours: true },
       ],
       note: {
-        fr: "Prix affichés par les éditeurs entre le 25/11 et le 21/12/2026. La barre Physitrack est en dollars. Avec EasyPhysio, c'est le patient qui paie s'il souscrit.",
-        en: "Prices shown by each vendor between 25/11 and 21/12/2026. The Physitrack bar is in dollars. With EasyPhysio, the patient pays if they subscribe.",
+        fr: "Prix affichés par les éditeurs entre le 25/11 et le 22/12/2026. Physitrack et SimpleSet sont en dollars. Avec EasyPhysio, c'est le patient qui paie s'il souscrit.",
+        en: "Prices shown by each vendor between 25/11 and 22/12/2026. Physitrack and SimpleSet are in dollars. With EasyPhysio, the patient pays if they subscribe.",
       },
     },
     sections: {

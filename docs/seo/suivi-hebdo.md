@@ -178,3 +178,11 @@ Aucun guide n'avait d'image. Modèle suivi : Ahrefs (l'outil montré à chaque �
 ### 22/12/2026 : liste des guides illustrée, guide HDS
 
 **/guides (FR et EN)** : une vignette sur les 15 guides qui montrent l'appli (`guideThumb`, `public/guide-visuels/liste/`), guides kiné séparés en deux parties (outils, puis tarifs et règles), lignes compactes sur téléphone. **Guide hébergement HDS** : 5 questions à copier pour l'éditeur, écran patient « Télécharger mes données / Supprimer mon compte ». Guides en cours de mesure non modifiés (seule leur place dans la liste change).
+
+### 22/12/2026 : pages produit, comparatif et ouverture internationale (GEO)
+
+**Pourquoi** : les assistants IA citent surtout les comparatifs « meilleur X » et, depuis août 2026, les pages produit et tarifs des éditeurs. Nous n'avions ni l'une ni l'autre.
+**Nouvelles pages** : `/fonctionnalites` (`/en/features`) et `/tarifs` (`/en/pricing`). Réponse dès la première phrase, titres en questions, limites dites clairement. Date à avancer à chaque relecture : `PRODUCT_PAGES_CHECKED` (`components/ProductPage.tsx`).
+**Comparatif** : 8 → 12 logiciels en français, avec « lequel choisir selon votre besoin » et la méthode. La version anglaise n'est plus une traduction : 9 outils vendus à l'international, outils français à part.
+**Correction** : le guide MedBridge annonçait 329 $ pour toutes les formules (texte d'attente lu dans le code de leur page). Vrais prix, lus dans un navigateur : Care Essentials 169 $, Care Elite 209 $. Toujours lire un prix dans un vrai navigateur.
+**À refaire chaque mois** : relire les prix du comparatif et refaire les 3 recherches test (EasyPhysio absent des 3 le 22/12).

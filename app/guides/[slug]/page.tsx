@@ -179,7 +179,7 @@ export default async function GuidePage({ params }: Props) {
             </div>
           )}
 
-          {visuals?.hero && <GuideVisual visual={visuals.hero} locale={locale === "en" ? "en" : "fr"} className="mt-6" />}
+          {visuals?.hero && !(visuals.heroFrOnly && locale === "en") && <GuideVisual visual={visuals.hero} locale={locale === "en" ? "en" : "fr"} className="mt-6" />}
 
           {/* Téléphone et tablette : le bouton juste après la réponse (ou après le
               calculateur). Ordinateur : il reste visible à droite. */}

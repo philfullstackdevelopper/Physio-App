@@ -34,7 +34,8 @@
       "privacy": "Privacy policy",
       "legalNotice": "Legal notice",
       "guides": "Guides",
-      "demo": "Demo, no sign-up"
+      "demo": "Demo, no sign-up",
+      "features": "Features"
     },
     "copyright": "© 2026 EasyPhysio · made in France, between two physio sessions",
     "illustrations": "Some illustrations:"
@@ -239,7 +240,10 @@
     "patientCtaNotInvited": "Not invited yet? See the message for my physio",
     "openScreen": "Open this screen in the demo",
     "downloadPdf": "Download the PDF",
-    "copyCard": { "copy": "Copy", "copied": "Copied" },
+    "copyCard": {
+      "copy": "Copy",
+      "copied": "Copied"
+    },
     "onThisPage": "On this page ({count} sections)",
     "patientCtaTitle": "Has your physio invited you?",
     "patientCtaBody": "Sign in to find your programme and do today's session.",
@@ -586,6 +590,137 @@
       "change": "Something came up? Reply to this email.",
       "sign": "Philippe\nEasyPhysio",
       "backup": "Phone, in case the video drops: {phone}"
+    }
+  },
+  "productFeatures": {
+    "_review": "Draft translation: billing and data wording needs human review",
+    "metaTitle": "EasyPhysio features: home exercise app for physios",
+    "metaDescription": "Build home exercise programmes with video, guide patients on their phone, and see sessions done and pain reported. Free for physical therapists. What it does and doesn't do.",
+    "title": "What does EasyPhysio do?",
+    "answer": "EasyPhysio is a home exercise programme (HEP) web app for physiotherapists and physical therapists. You build a programme with exercise videos, your patient follows it on their phone, and you see the sessions done and the pain reported. It is free for the therapist.",
+    "demo": "Try the demo",
+    "account": "Create an account",
+    "updated": "Page checked on {date}",
+    "build": {
+      "title": "How do you build a programme?",
+      "body": "Start from a ready-made session or a blank page, then set each exercise for that patient.",
+      "b1": "{count} exercises on video, with written instructions",
+      "b2": "your own exercises, with your own video if you have one",
+      "b3": "sets, reps and rest times are yours to set",
+      "b4": "changing a session for one patient changes nothing for the others",
+      "caption": "The programme of Thomas, a fictional patient in the demo."
+    },
+    "patient": {
+      "title": "What does the patient see?",
+      "body": "Today's session, one exercise at a time. At the end, they rate their pain. There is nothing to install: the app opens in their phone's browser."
+    },
+    "follow": {
+      "title": "What do you see before the appointment?",
+      "body": "Sessions done, pain reported, and which patients have dropped off. You change the programme remotely, and a message tells the patient.",
+      "caption": "A fictional patient's page: their sessions and their pain."
+    },
+    "facts": {
+      "title": "Key facts",
+      "price": "Price for the therapist",
+      "priceV": "€0, no subscription, unlimited patients",
+      "pricePatient": "Price for the patient",
+      "pricePatientV": "See the <link>pricing page</link>",
+      "exercises": "Exercises",
+      "exercisesV": "{count} on video, plus your own",
+      "languages": "Languages",
+      "languagesV": "English and French, chosen by each user",
+      "devices": "Devices",
+      "devicesV": "Browser on a computer, tablet or phone",
+      "data": "Health data",
+      "dataV": "Stored in France with Scalingo, <link>certified for health data (HDS)</link>",
+      "countries": "Countries",
+      "countriesV": "Sign-up open to physios in most countries",
+      "publisher": "Made by",
+      "publisherV": "EasyPhysio, a French company founded in 2026 by Philippe Maupain"
+    },
+    "limits": {
+      "title": "What does EasyPhysio not do?",
+      "body": "Better to know before you create an account.",
+      "b1": "no insurance billing or claims",
+      "b2": "no calendar or appointment booking",
+      "b3": "no video consultations and no camera-based movement analysis",
+      "b4": "no decisions on your behalf: you choose and adjust the exercises",
+      "more": "Keep your practice software for the rest. To weigh it against other tools, see <link>the comparison of home exercise software</link>."
+    },
+    "abroad": {
+      "title": "Can I use it in my country?",
+      "body": "Most likely. The whole app is in English and French, and physios in most countries can sign up with their professional registration number.",
+      "b1": "In {payout} countries, including the UK, Ireland, the US, Canada, Australia and New Zealand, you can be paid for your programme into your bank account.",
+      "b2": "Elsewhere the app works the same way, but your programme is free for the patient.",
+      "b3": "Data is stored in France under the GDPR. We make no HIPAA compliance claim: check your own country's health-data rules before inviting a patient."
+    },
+    "faqTitle": "Frequently asked questions",
+    "faq": {
+      "q1": {
+        "q": "Does the patient have to install an app?",
+        "a": "No. They open their physio's link or QR code in their phone's browser."
+      },
+      "q2": {
+        "q": "Can I add my own exercises?",
+        "a": "Yes. You write the instructions and can attach your own video. The exercise then works like any other."
+      },
+      "q3": {
+        "q": "Does the app change the programme by itself?",
+        "a": "It never picks exercises for you. If a patient reports pain, it can slow the planned progression down, never speed it up."
+      },
+      "q4": {
+        "q": "Can I try it without an account?",
+        "a": "Yes, the demo is open to everyone, with fictional patients."
+      }
+    }
+  },
+  "productPricing": {
+    "_review": "Draft translation: billing wording needs human review",
+    "metaTitle": "EasyPhysio pricing 2026: free for physiotherapists",
+    "metaDescription": "€0 for the physio, no subscription, unlimited patients. What the patient pays under each plan, and what the physio receives. Up-to-date prices in euros.",
+    "title": "How much does EasyPhysio cost?",
+    "answer": "EasyPhysio is free for physiotherapists: €0, no subscription, unlimited patients. The patient pays for access, €{low} to €{high} a month depending on commitment, plus their physio's programme, at the price the physio sets (€{kine} by default).",
+    "pilot": "Pilot phase: until {date}, access is free for every patient, with no bank card. The prices below apply afterwards.",
+    "demo": "Try the demo",
+    "account": "Create an account",
+    "updated": "Prices checked on {date}",
+    "table": {
+      "title": "What does the patient pay?",
+      "offer": "Plan",
+      "access": "App access",
+      "programme": "Physio's programme",
+      "total": "Monthly total",
+      "none": "No commitment",
+      "months": "{months}-month commitment",
+      "amount": "€{value}",
+      "note": "Total worked out with the default programme price (€{kine}). The programme is only charged in months when the physio updates it. {trial}-day free trial. No VAT charged (French small-business exemption, art. 293 B CGI)."
+    },
+    "who": {
+      "title": "Where does the money go?",
+      "b1": "App access is paid to EasyPhysio.",
+      "b2": "The programme is paid straight to the physio. EasyPhysio takes no commission on it; only Stripe's card fees come off.",
+      "b3": "The physio sets the price, from €0 to €500 a month. At €0, the patient only pays for access."
+    },
+    "calcTitle": "And what do I receive?",
+    "compare": "What about other software? <link>Compare prices, taken from each vendor's site</link>.",
+    "faqTitle": "Frequently asked questions",
+    "faq": {
+      "q1": {
+        "q": "Are there hidden costs for the physio?",
+        "a": "No. No subscription, no set-up fee, no commission. When a patient pays for your programme, Stripe takes its card fee from that payment, about 1.5% + €0.25 for a European card. Fees for other cards can be higher."
+      },
+      "q2": {
+        "q": "Can the patient stop at any time?",
+        "a": "Yes, from the app. With a 3 or 6-month commitment, access stays due until the end of the chosen period. After that it continues at the same price, month by month."
+      },
+      "q3": {
+        "q": "Is it reimbursed by health insurance?",
+        "a": "Not by the French national health insurance. Elsewhere, assume it isn't unless your patient's insurer confirms it."
+      },
+      "q4": {
+        "q": "Which currency are the prices in?",
+        "a": "Euros, in every country. At checkout, Stripe can show the patient the amount in their own currency."
+      }
     }
   }
 }

@@ -16,16 +16,25 @@ import { siteConfig } from "@/lib/site";
 export const EN_PREFIX = "/en";
 export const FORCED_LOCALE_HEADER = "x-forced-locale";
 
+/**
+ * Pages dont l'adresse anglaise est traduite (2026-12-22) : /tarifs devient
+ * /en/pricing. Les autres gardent la même adresse derrière /en.
+ */
+const EN_SLUGS: Record<string, string> = { "/fonctionnalites": "/features", "/tarifs": "/pricing" };
+const FR_SLUGS = Object.fromEntries(Object.entries(EN_SLUGS).map(([fr, en]) => [en, fr]));
+
 /** Pages qui existent aussi à une adresse /en/… */
 export function isLocalizablePath(path: string): boolean {
-  return path === "/" || path === "/kine" || path === "/guides" || path.startsWith("/guides/") || path === "/chiffres-kinesitherapeutes" || path.startsWith("/chiffres-kinesitherapeutes/") || path.startsWith("/embed/");
+  return path in EN_SLUGS || path === "/" || path === "/kine" || path === "/guides" || path.startsWith("/guides/") || path === "/chiffres-kinesitherapeutes" || path.startsWith("/chiffres-kinesitherapeutes/") || path.startsWith("/embed/");
 }
 
 /** « /en/guides/x » → « /guides/x » ; null si l'adresse n'est pas une adresse anglaise connue. */
 export function stripEnPrefix(path: string): string | null {
   if (path !== EN_PREFIX && !path.startsWith(`${EN_PREFIX}/`)) return null;
   const inner = path.slice(EN_PREFIX.length) || "/";
-  return isLocalizablePath(inner) ? inner : null;
+  if (inner in FR_SLUGS) return FR_SLUGS[inner];
+  // « /en/tarifs » n'existe pas : une seule adresse anglaise par page.
+  return isLocalizablePath(inner) && !(inner in EN_SLUGS) ? inner : null;
 }
 
 /**
@@ -40,7 +49,7 @@ export function localizedHref(href: string, locale: Locale | string): string {
   const hash = hashAt === -1 ? "" : href.slice(hashAt);
   if (path.startsWith(`${EN_PREFIX}/`) || path === EN_PREFIX) return href;
   if (!isLocalizablePath(path)) return href;
-  return (path === "/" ? EN_PREFIX : `${EN_PREFIX}${path}`) + hash;
+  return (path === "/" ? EN_PREFIX : `${EN_PREFIX}${EN_SLUGS[path] ?? path}`) + hash;
 }
 
 /**
