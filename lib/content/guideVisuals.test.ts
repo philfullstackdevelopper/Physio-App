@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { GUIDES } from "./guides.ts";
-import { GUIDE_VISUALS, guideThumb, type GuideVisual } from "./guideVisuals.ts";
+import { GUIDE_VISUALS, SHEETS, guideThumb, type GuideVisual } from "./guideVisuals.ts";
 
 const pub = (p: string) => existsSync(`public/${p}`);
 
@@ -14,7 +14,7 @@ function files(v: GuideVisual): string[] {
     case "phones": return v.screens.flatMap((s) => patient(s.screen));
     case "steps": return v.steps.flatMap((s) => [...(s.kine ? kine(s.kine) : []), ...(s.patient ? patient(s.patient) : [])]);
     case "clips": return v.clips.flatMap((c) => [`videos-demo/${c.file}.mp4`, `videos-demo/${c.file}.jpg`]);
-    case "sheet": return ["guide-visuels/fiche-vierge-fr.webp", "guide-visuels/fiche-vierge-en.webp", "telechargements/fiche-exercices-kine-vierge.pdf", "telechargements/blank-home-exercise-sheet.pdf"];
+    case "sheet": return (["fr", "en"] as const).flatMap((l) => [`guide-visuels/fiche-${v.sheet ?? "vierge"}-${l}.webp`, `telechargements/${SHEETS[v.sheet ?? "vierge"][l]}.pdf`]);
     default: return [];
   }
 }

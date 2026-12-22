@@ -31,7 +31,16 @@ export type GuideVisual =
   | { kind: "clips"; clips: Clip[]; caption: L }
   | { kind: "bars"; title: L; bars: { label: L; value: number; display: L; ours?: boolean }[]; note: L }
   | { kind: "copy"; title: L; lines: Record<GuideLocale, string[]> }
-  | { kind: "sheet"; title: L; text: L };
+  | { kind: "sheet"; sheet?: SheetId; title: L; text: L };
+
+/** Fiches vierges à télécharger (scripts/fiches-imprimables.mjs). Aperçu : guide-visuels/fiche-<id>-<langue>.webp */
+export type SheetId = "vierge" | "suivi" | "douleur" | "bilan";
+export const SHEETS: Record<SheetId, L & { wide?: boolean }> = {
+  vierge: { fr: "fiche-exercices-kine-vierge", en: "blank-home-exercise-sheet" },
+  suivi: { fr: "suivi-exercices-imprimer", en: "printable-exercise-log", wide: true },
+  douleur: { fr: "carnet-douleur-imprimer", en: "printable-pain-diary" },
+  bilan: { fr: "fiche-bilan-kine-vierge", en: "blank-physiotherapy-assessment-form" },
+};
 
 export interface GuideVisuals {
   /** Sous « En bref ». */
@@ -57,6 +66,17 @@ const PROGRES: { screen: PatientScreen; caption: L } = {
 
 /** Écrans patient déjà légendés, réutilisés par la page « Fonctionnalités ». */
 export const PATIENT_SCREENS = { seance: SEANCE, douleur: DOULEUR };
+
+/** Carnet papier contre capteur (Nicolson 2018), repris par deux guides. */
+const BARS_DIARY: GuideVisual = {
+  kind: "bars",
+  title: { fr: "Exercices faits en 12 semaines", en: "Exercises done over 12 weeks" },
+  bars: [
+    { label: { fr: "Notés dans le carnet", en: "Written in the diary" }, value: 220, display: { fr: "220", en: "220" } },
+    { label: { fr: "Comptés par le capteur", en: "Counted by the sensor" }, value: 176, display: { fr: "176", en: "176" }, ours: true },
+  ],
+  note: { fr: "Valeurs médianes, 54 adultes ayant mal au genou. Nicolson et al., JOSPT, 2018.", en: "Median values, 54 adults with knee pain. Nicolson et al., JOSPT, 2018." },
+};
 
 export const GUIDE_VISUALS: Record<string, GuideVisuals> = {
   "envoyer-exercices-video-patient": {
@@ -108,15 +128,7 @@ export const GUIDE_VISUALS: Record<string, GuideVisuals> = {
     },
   },
   "savoir-si-patient-fait-ses-exercices": {
-    hero: {
-      kind: "bars",
-      title: { fr: "Exercices faits en 12 semaines", en: "Exercises done over 12 weeks" },
-      bars: [
-        { label: { fr: "Notés dans le carnet", en: "Written in the diary" }, value: 220, display: { fr: "220", en: "220" } },
-        { label: { fr: "Comptés par le capteur", en: "Counted by the sensor" }, value: 176, display: { fr: "176", en: "176" }, ours: true },
-      ],
-      note: { fr: "Valeurs médianes, 54 adultes ayant mal au genou. Nicolson et al., JOSPT, 2018.", en: "Median values, 54 adults with knee pain. Nicolson et al., JOSPT, 2018." },
-    },
+    hero: BARS_DIARY,
     sections: {
       2: {
         kind: "copy",
@@ -138,6 +150,45 @@ export const GUIDE_VISUALS: Record<string, GuideVisuals> = {
       },
       4: { kind: "app", screen: "editeur", caption: { fr: "La séance composée ici s'imprime ou s'enregistre en PDF, dessins compris.", en: "The session built here can be printed or saved as a PDF, drawings included." } },
     },
+  },
+  "tableau-suivi-exercices-imprimer-pdf": {
+    hero: {
+      kind: "sheet",
+      sheet: "suivi",
+      title: { fr: "Tableau de suivi, 4 semaines", en: "Exercise log, 4 weeks" },
+      text: { fr: "Sept exercices, une case par jour, une ligne pour la douleur. Une page A4, sans inscription.", en: "Seven exercises, one box per day, one row for pain. One A4 page, no sign-up." },
+    },
+    sections: { 1: BARS_DIARY, 2: { kind: "phones", screens: [SEANCE, DOULEUR] } },
+  },
+  "carnet-douleur-imprimer-pdf": {
+    hero: {
+      kind: "sheet",
+      sheet: "douleur",
+      title: { fr: "Carnet de douleur, 14 jours", en: "Pain diary, 14 days" },
+      text: { fr: "Une note le matin, une le soir, et ce qui se passait. Une page A4, sans inscription.", en: "A score in the morning, one in the evening, and what was going on. One A4 page, no sign-up." },
+    },
+    sections: {
+      1: {
+        kind: "bars",
+        title: { fr: "Notes de douleur écrites à l'heure prévue", en: "Pain scores written at the set time" },
+        bars: [
+          { label: { fr: "Papier, déclaré", en: "Paper, reported" }, value: 90, display: { fr: "90 %", en: "90%" } },
+          { label: { fr: "Papier, réel", en: "Paper, actual" }, value: 11, display: { fr: "11 %", en: "11%" } },
+          { label: { fr: "Carnet électronique", en: "Electronic diary" }, value: 94, display: { fr: "94 %", en: "94%" } },
+        ],
+        note: { fr: "Stone et al., 2003 : personnes avec une douleur chronique, 3 notes par jour pendant 21 jours.", en: "Stone et al., 2003: people with chronic pain, 3 scores a day for 21 days." },
+      },
+      3: { kind: "phones", screens: [DOULEUR, PROGRES] },
+    },
+  },
+  "fiche-bilan-kine-pdf": {
+    hero: {
+      kind: "sheet",
+      sheet: "bilan",
+      title: { fr: "Fiche de bilan vierge, 2 pages", en: "Blank assessment form, 2 pages" },
+      text: { fr: "Bilan initial, puis suivi et fin de traitement. Rubriques de la NGAP, sans inscription.", en: "First assessment, then progress and discharge. No sign-up." },
+    },
+    sections: { 3: { kind: "app", screen: "fiche", caption: { fr: "Entre deux bilans : séances faites et douleur, semaine par semaine.", en: "Between two assessments: sessions done and pain, week by week." } } },
   },
   "programme-exercices-domicile-patient": {
     sections: { 4: { kind: "phones", screens: [SEANCE, DOULEUR] } },

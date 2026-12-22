@@ -196,3 +196,12 @@ Aucun guide n'avait d'image. Modèle suivi : Ahrefs (l'outil montré à chaque �
 **Nouvelles pages (FR et EN)** : `alternative-hep2go` (offres lues sur leur page le 22/12) et `observance-exercices-domicile-chiffres` (13 études, résumé ou article lu un par un ; rien à ajouter sans avoir ouvert l'étude).
 **Comparatif anglais** : HEP2go ajouté, 10 outils. **Savoir-si** : un lien vers les chiffres.
 **Non touchés** : tous les guides en mesure jusqu'au 10/01, dont Ordre et tiers payant, en première page sans clic (titres à revoir après cette date).
+
+### 22/12/2026 (soir) : trois fiches à imprimer (FR et EN)
+
+**Pourquoi** : suggestions Google très présentes sur « fiche bilan kiné pdf gratuit », « pain diary template pdf », « physical therapy exercise log ». Un document gratuit reçoit aussi plus facilement des liens.
+**Nouvelles pages** : `tableau-suivi-exercices-imprimer-pdf`, `carnet-douleur-imprimer-pdf` (patient), `fiche-bilan-kine-pdf`. Fiches vierges, aucun conseil de soin. PDF refaits par `node scripts/fiches-imprimables.mjs`.
+**Sources lues** : NGAP du 16/11/2026 (titre XIV, section 2), Stone 2003 et Nicolson 2018 (résumés PubMed), CSP et HCPC pour l'anglais. Si la NGAP change, vérifier la fiche de bilan et sa date.
+**Lien ajouté** depuis la fiche d'exercices. Guides en mesure : non touchés.
+**À voir au 10/01** : la NGAP du 16/11 a remplacé celle du 06/11 citée par le guide des cotations (même contenu pour les bilans).
+**Annuaires** : Capterra, GetApp, Software Advice corrigés (textes, prix, images). Zéro avis partout ; Philippe attend d'avoir plus d'utilisateurs.

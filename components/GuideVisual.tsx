@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import LoopVideo from "@/components/LoopVideo";
 import GuideCopyCard from "@/components/GuideCopyCard";
 import type { GuideLocale } from "@/lib/content/guides";
+import { SHEETS } from "@/lib/content/guideVisuals";
 import type { GuideVisual as Visual, KineScreen, PatientScreen } from "@/lib/content/guideVisuals";
 
 // Images d'un guide (données : lib/content/guideVisuals.ts). Les écrans kiné
@@ -13,7 +14,6 @@ import type { GuideVisual as Visual, KineScreen, PatientScreen } from "@/lib/con
 const HEIGHT: Record<KineScreen, number> = { accueil: 579, fiche: 770, editeur: 806, patients: 953 };
 const DEMO: Record<KineScreen, string> = { accueil: "/demo/kine", fiche: "/demo/kine?ecran=fiche", editeur: "/demo/kine?ecran=editeur", patients: "/demo/kine?ecran=patients" };
 const PATIENT_DEMO: Record<PatientScreen, string> = { seance: "/demo/patient?ecran=seance", douleur: "/demo/patient?ecran=seance", progres: "/demo/patient?ecran=progres", compte: "/demo/patient?ecran=compte" };
-const SHEET: Record<GuideLocale, string> = { fr: "/telechargements/fiche-exercices-kine-vierge.pdf", en: "/telechargements/blank-home-exercise-sheet.pdf" };
 
 function Phone({ file, alt, className = "" }: { file: string; alt: string; className?: string }) {
   return (
@@ -129,14 +129,16 @@ export default async function GuideVisual({ visual: v, locale, className = "" }:
   }
 
   const t = await getTranslations("home.guides");
+  const sheet = v.sheet ?? "vierge";
+  const { wide } = SHEETS[sheet];
   return (
     <figure className={`flex items-center gap-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm max-sm:flex-col max-sm:items-start ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element -- capture statique déjà compressée */}
-      <img src={`/guide-visuels/fiche-vierge-${locale}.webp`} alt={v.title[locale]} width={900} height={1269} loading="lazy" className="h-auto w-48 shrink-0 rounded-lg border border-slate-200 max-sm:mx-auto max-sm:w-56" />
+      <img src={`/guide-visuels/fiche-${sheet}-${locale}.webp`} alt={v.title[locale]} width={wide ? 1269 : 900} height={wide ? 897 : 1271} loading="lazy" className={`h-auto shrink-0 rounded-lg border border-slate-200 max-sm:mx-auto ${wide ? "w-64 max-sm:w-full" : "w-48 max-sm:w-56"}`} />
       <figcaption>
         <p className="font-display text-lg font-semibold leading-snug text-slate-900">{v.title[locale]}</p>
         <p className="mt-1.5 leading-relaxed text-slate-600">{v.text[locale]}</p>
-        <a href={SHEET[locale]} target="_blank" rel="noopener" className="mt-4 inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700">
+        <a href={`/telechargements/${SHEETS[sheet][locale]}.pdf`} target="_blank" rel="noopener" className="mt-4 inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700">
           <Download className="h-4 w-4" strokeWidth={2} />
           {t("downloadPdf")}
         </a>

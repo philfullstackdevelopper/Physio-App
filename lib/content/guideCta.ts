@@ -19,6 +19,8 @@ const TOPICS: Record<string, GuideTopic> = {
   "kine-du-sport-suivi-retour-au-sport": "followUp",
   "envoyer-exercices-video-patient": "video",
   "fiche-exercices-kine-imprimer-pdf": "video",
+  "tableau-suivi-exercices-imprimer-pdf": "followUp",
+  "fiche-bilan-kine-pdf": "followUp",
   "suivi-entre-seances-kine-remuneration": "paid",
   "acte-hors-nomenclature-kine": "paid",
   "forfait-fami-kine": "office",

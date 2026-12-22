@@ -1187,7 +1187,7 @@ export const GUIDES: Guide[] = [
     slug: "fiche-exercices-kine-imprimer-pdf",
     audience: "kine",
     published: "2026-12-06",
-    updated: "2026-12-21",
+    updated: "2026-12-22",
     text: {
       fr: {
         title: "Fiche d'exercices kiné à imprimer : quoi écrire, papier ou PDF",
@@ -1232,7 +1232,7 @@ export const GUIDES: Guide[] = [
           },
           {
             heading: "Un modèle à imprimer (PDF gratuit)",
-            paragraphs: ["Imprimez cette fiche, dessinez ou collez les images, et remplissez-la avec le patient avant qu'il parte. Écrivez gros."]
+            paragraphs: ["Imprimez cette fiche, dessinez ou collez les images, et remplissez-la avec le patient avant qu'il parte. Écrivez gros.", "Pour plus de trois exercices ou plus d'une semaine, prenez le [tableau de suivi sur 4 semaines](/guides/tableau-suivi-exercices-imprimer-pdf). Pour la douleur seule, le [carnet de 14 jours](/guides/carnet-douleur-imprimer-pdf)."]
           },
           {
             heading: "Papier ou application : que dit l'essai ?",
@@ -1308,7 +1308,7 @@ export const GUIDES: Guide[] = [
           },
           {
             heading: "A template to print (free PDF)",
-            paragraphs: ["Print this sheet, draw or stick in the pictures, and fill it in with the patient before they leave. Write large."]
+            paragraphs: ["Print this sheet, draw or stick in the pictures, and fill it in with the patient before they leave. Write large.", "For more than three exercises or more than a week, use the [4-week exercise log](/guides/tableau-suivi-exercices-imprimer-pdf). For pain alone, the [14-day diary](/guides/carnet-douleur-imprimer-pdf)."]
           },
           {
             heading: "Paper or app: what did the trial find?",
@@ -1341,6 +1341,305 @@ export const GUIDES: Guide[] = [
           }
         ]
       }
+    },
+  },
+  // Fiches vierges à imprimer (2026-12-22) : PDF fabriqués par
+  // scripts/fiches-imprimables.mjs. Aucun conseil de soin dans ces trois pages.
+  {
+    slug: "tableau-suivi-exercices-imprimer-pdf",
+    audience: "kine",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    text: {
+      fr: {
+        title: "Tableau de suivi d'exercices à imprimer : PDF gratuit, 4 semaines",
+        seoTitle: "Tableau de suivi d'exercices kiné à imprimer (PDF gratuit)",
+        seoDescription: "Tableau de suivi d'exercices en PDF gratuit : 7 exercices, 4 semaines, une case par jour et la douleur de 0 à 10. Et ce que valent les cases cochées.",
+        description: "Un tableau d'exercices à cocher sur 4 semaines, en PDF gratuit, et ce qu'une étude dit des carnets remplis à la maison.",
+        summary: "Le PDF tient sur une page : 7 exercices, 28 jours à cocher et une ligne pour la douleur. Lisez-le comme un début de conversation : dans une étude de 2018, les carnets indiquaient 220 exercices quand un capteur en comptait 176.",
+        sections: [
+          {
+            heading: "Comment remplir le tableau ?",
+            paragraphs: ["Remplissez les deux premières colonnes avec le patient, avant qu'il parte."],
+            bullets: [
+              "Un exercice par ligne, avec le nom que vous utilisez en séance.",
+              "La dose en entier : « 3 fois 10 », pas « 3 × 10 ».",
+              "Barrez les jours sans exercice. Une case vide veut alors dire « pas fait », et non « pas prévu ».",
+              "La douleur se note une fois par jour, après la séance, de 0 à 10.",
+            ],
+          },
+          {
+            heading: "Peut-on se fier aux cases cochées ?",
+            paragraphs: [
+              "En partie. Des chercheurs australiens ont caché un capteur dans le poids de cheville de 54 adultes qui avaient mal au genou. Pendant 12 semaines, ils ont comparé le carnet papier et le capteur.",
+              "Au rendez-vous, une question ouverte en dit plus que le tableau : « Lequel avez-vous sauté le plus souvent ? » Elle suppose que des séances ont été sautées, donc le patient n'a rien à avouer. D'autres questions sont dans [comment savoir si un patient fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices).",
+            ],
+          },
+          {
+            heading: "Le même tableau, rempli par le téléphone du patient",
+            paragraphs: [
+              "Sur EasyPhysio, la séance s'enregistre quand le patient la termine, avec sa douleur. Vous voyez la semaine sans attendre le prochain rendez-vous, et sans feuille à rapporter. C'est [gratuit pour le kiné](/guides/logiciel-exercices-kine-gratuit).",
+              "Cela reste ce que le patient déclare, pas la mesure d'un capteur. Pour un patient sans smartphone, gardez le papier.",
+            ],
+          },
+        ],
+        faq: [
+          { q: "Combien d'exercices mettre dans le tableau ?", a: "Il y a 7 lignes, mais rien n'oblige à les remplir. Voir [les 5 principes d'un programme à domicile](/guides/programme-exercices-domicile-patient)." },
+          { q: "Existe-t-il une fiche avec la place pour dessiner les exercices ?", a: "Oui, la [fiche d'exercices vierge](/guides/fiche-exercices-kine-imprimer-pdf) : trois exercices, deux cadres de dessin chacun." },
+          { q: "Puis-je photocopier ce PDF pour mes patients ?", a: "Oui, librement, sans inscription et sans limite." },
+        ],
+        sources: [{ label: "Nicolson et al., JOSPT, 2018 : carnet comparé à un capteur (résumé lu le 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/30053792/" }],
+      },
+      en: {
+        title: "Physical therapy exercise log: free printable PDF for 4 weeks",
+        seoTitle: "Physical therapy exercise log: free printable PDF",
+        seoDescription: "Free printable physio exercise log (PDF): 7 exercises, 4 weeks, one box per day and a 0 to 10 pain row. Plus how far ticked boxes can be trusted.",
+        description: "A home exercise log to tick over 4 weeks, as a free PDF, and what one study found about diaries filled in at home.",
+        summary: "The PDF fits on one page: 7 exercises, 28 days to tick and a row for pain. Read it as the start of a conversation: in a 2018 study, diaries showed 220 exercises where a sensor counted 176.",
+        sections: [
+          {
+            heading: "How do you fill in the log?",
+            paragraphs: ["Fill in the first two columns with the patient before they leave."],
+            bullets: [
+              "One exercise per line, using the name you use in the clinic.",
+              "The dose in full: \"3 sets of 10\", not \"3 × 10\".",
+              "Cross out the days off. An empty box then means \"not done\", not \"not planned\".",
+              "Pain is scored once a day, after the session, from 0 to 10.",
+            ],
+          },
+          {
+            heading: "Can you trust the ticked boxes?",
+            paragraphs: [
+              "Partly. Australian researchers hid a sensor in the ankle weight of 54 adults with knee pain. For 12 weeks they compared the paper diary with the sensor.",
+              "At the appointment, one open question tells you more than the sheet: \"Which one did you skip most often?\" It assumes some were skipped, so the patient has nothing to confess. More questions are in [how to know if a patient does their exercises](/guides/savoir-si-patient-fait-ses-exercices).",
+            ],
+          },
+          {
+            heading: "The same log, filled in by the patient's phone",
+            paragraphs: [
+              "On EasyPhysio, the session is saved when the patient finishes it, along with their pain. You see the week without waiting for the next visit, and there is no sheet to bring back. It is [free for the physio](/guides/logiciel-exercices-kine-gratuit).",
+              "It is still what the patient reports, not a sensor reading. For a patient without a smartphone, keep the paper.",
+            ],
+          },
+        ],
+        faq: [
+          { q: "How many exercises should go on the log?", a: "There are 7 lines, but you don't have to fill them. See [the 5 principles of a home programme](/guides/programme-exercices-domicile-patient)." },
+          { q: "Is there a sheet with space to draw the exercises?", a: "Yes, the [blank exercise sheet](/guides/fiche-exercices-kine-imprimer-pdf): three exercises, two drawing boxes each." },
+          { q: "Can I photocopy this PDF for my patients?", a: "Yes, freely, with no sign-up and no limit. It is A4; on US Letter paper, choose \"fit to page\"." },
+        ],
+        sources: [{ label: "Nicolson et al., JOSPT, 2018: diary compared with a sensor (abstract read 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/30053792/" }],
+      },
+    },
+  },
+  {
+    slug: "carnet-douleur-imprimer-pdf",
+    audience: "patient",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    text: {
+      fr: {
+        title: "Carnet de douleur à imprimer : PDF gratuit sur 14 jours",
+        seoTitle: "Carnet de suivi de la douleur à imprimer (PDF gratuit)",
+        seoDescription: "Carnet de suivi de la douleur en PDF gratuit : une note matin et soir de 0 à 10, pendant 14 jours. Et l'erreur qui rend un carnet inutile.",
+        description: "Un carnet de douleur à imprimer, gratuit, pour noter 14 jours et les montrer à votre kiné ou à votre médecin.",
+        summary: "Imprimez la page, notez votre douleur de 0 à 10 matin et soir, et apportez-la à votre rendez-vous. Écrivez sur le moment : dans une étude de 2003, seules 11 % des notes sur papier avaient été écrites à l'heure.",
+        sections: [
+          {
+            heading: "Que noter dans un carnet de douleur ?",
+            paragraphs: ["Peu de choses, mais tous les jours."],
+            bullets: [
+              "Une note de 0 (aucune douleur) à 10 (la pire que vous puissiez imaginer).",
+              "Ce que vous faisiez quand vous avez eu mal : « monter l'escalier », « une heure en voiture ».",
+              "Ce qui vous a soulagé : du repos, une position, un médicament.",
+              "Si vous avez fait vos exercices ce jour-là.",
+            ],
+          },
+          {
+            heading: "Pourquoi écrire sur le moment ?",
+            paragraphs: [
+              "Des chercheurs américains ont équipé des carnets papier d'un détecteur qui enregistrait chaque ouverture. Les patients rendaient des fiches qui semblaient remplies à l'heure 9 fois sur 10. En réalité, un jour sur trois, le carnet n'avait même pas été ouvert.",
+              "Remplir une semaine d'un coup sur le parking, c'est humain. Mais votre kiné verra alors un souvenir, pas votre semaine. Un jour oublié ? Laissez la ligne vide.",
+            ],
+          },
+          {
+            heading: "Où laisser le carnet pour ne pas l'oublier ?",
+            paragraphs: ["Là où vous passez déjà matin et soir : à côté de la brosse à dents, sur la table de nuit, avec un stylo attaché. Prenez-le en photo la veille du rendez-vous, au cas où la feuille resterait à la maison."],
+          },
+          {
+            heading: "Et sur téléphone ?",
+            paragraphs: [
+              "Si votre kiné utilise EasyPhysio, l'application vous demande votre douleur à la fin de chaque séance d'exercices. Il voit la courbe avant de vous revoir. Votre accès passe par lui : [voir comment suivre ses exercices à la maison](/guides/exercices-kine-a-la-maison).",
+              "Un carnet ne remplace pas un avis. Si une douleur est nouvelle, très forte ou vous inquiète, n'attendez pas le prochain rendez-vous : appelez.",
+            ],
+          },
+        ],
+        faq: [
+          { q: "Combien de temps tenir un carnet de douleur ?", a: "Celui-ci couvre 14 jours. Votre kiné ou votre médecin vous dira s'il faut continuer : réimprimez la page." },
+          { q: "Faut-il noter les jours sans douleur ?", a: "Oui, écrivez 0. Une ligne vide veut dire que vous avez oublié, pas que tout allait bien." },
+          { q: "Le carnet est-il vraiment gratuit ?", a: "Oui, sans inscription. Vous pouvez l'imprimer et le photocopier." },
+        ],
+        sources: [{ label: "Stone et al., Controlled Clinical Trials, 2003 : carnets papier et électroniques (résumé lu le 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/12689739/" }],
+      },
+      en: {
+        title: "Printable pain diary: free PDF template for 14 days",
+        seoTitle: "Printable pain diary: free PDF template (14 days)",
+        seoDescription: "Free pain diary template (PDF): a 0 to 10 score morning and evening for 14 days, to show your physio or doctor. And the mistake that ruins a diary.",
+        description: "A free pain diary to print, for writing down 14 days and showing them to your physio or doctor.",
+        summary: "Print the page, score your pain from 0 to 10 morning and evening, and take it to your appointment. Write at the time: in a 2003 study, only 11% of paper scores had been written when they were meant to be.",
+        sections: [
+          {
+            heading: "What should you write in a pain diary?",
+            paragraphs: ["Not much, but every day."],
+            bullets: [
+              "A score from 0 (no pain) to 10 (the worst you can imagine).",
+              "What you were doing when it hurt: \"climbing the stairs\", \"an hour in the car\".",
+              "What eased it: rest, a position, a medicine.",
+              "Whether you did your exercises that day.",
+            ],
+          },
+          {
+            heading: "Why write at the time?",
+            paragraphs: [
+              "American researchers fitted paper diaries with a detector that recorded each opening. Patients handed in cards that looked on time 9 times out of 10. In fact, on one day in three, the diary had not been opened at all.",
+              "Filling in a whole week in the car park is human. But your physio then sees a memory, not your week. Missed a day? Leave the line empty.",
+            ],
+          },
+          {
+            heading: "Where should you keep it so you don't forget?",
+            paragraphs: ["Somewhere you already go morning and evening: next to your toothbrush or on the bedside table, with a pen attached. Take a photo of it the day before your appointment, in case the sheet stays at home."],
+          },
+          {
+            heading: "What about on a phone?",
+            paragraphs: [
+              "If your physio uses EasyPhysio, the app asks about your pain at the end of each exercise session. They see the curve before they see you. You get access through them: [see how to follow your exercises at home](/guides/exercices-kine-a-la-maison).",
+              "A diary does not replace advice. If a pain is new, very strong or worries you, don't wait for the next appointment: call.",
+            ],
+          },
+        ],
+        faq: [
+          { q: "How long should I keep a pain diary?", a: "This one covers 14 days. Your physio or doctor will tell you whether to go on: just print the page again." },
+          { q: "Should I write down days without pain?", a: "Yes, write 0. An empty line means you forgot, not that all was well." },
+          { q: "Is the diary really free?", a: "Yes, with no sign-up. You can print and photocopy it. It is A4; on US Letter paper, choose \"fit to page\"." },
+        ],
+        sources: [{ label: "Stone et al., Controlled Clinical Trials, 2003: paper and electronic diaries (abstract read 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/12689739/" }],
+      },
+    },
+  },
+  {
+    slug: "fiche-bilan-kine-pdf",
+    audience: "kine",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    text: {
+      fr: {
+        title: "Fiche de bilan kiné vierge : PDF gratuit, rubriques de la NGAP",
+        seoTitle: "Fiche bilan kiné vierge en PDF gratuit (BDK, NGAP 2026)",
+        seoDescription: "Fiche de bilan-diagnostic kinésithérapique (BDK) vierge en PDF gratuit, avec les rubriques de la NGAP de novembre 2026. Quand l'envoyer au médecin.",
+        description: "Une fiche de bilan-diagnostic kinésithérapique vierge en PDF, construite sur la liste de la NGAP, et les règles d'envoi au médecin.",
+        summary: "La fiche reprend les rubriques que la NGAP demande dans un bilan-diagnostic kinésithérapique (version du 16 novembre 2026) : une page pour le bilan initial, une pour le suivi et la fin du traitement. À partir de 10 séances, une fiche synthétique part au médecin prescripteur.",
+        sections: [
+          {
+            heading: "Que doit contenir un bilan kiné ?",
+            paragraphs: ["La NGAP fixe la liste, au titre XIV. Le bilan initial comporte deux évaluations, dont vous tirez le diagnostic kinésithérapique. Le reste s'ajoute au fil du traitement."],
+            table: {
+              columns: ["Rubrique", "Ce que la NGAP cite", "Page de la fiche"],
+              rows: [
+                ["Déficiences", "Déformations, amplitudes, force musculaire, sensibilité, douleur", "1"],
+                ["Incapacités fonctionnelles", "Gestes de la vie courante et de la vie professionnelle", "1"],
+                ["Protocole", "Actes et techniques, nombre et rythme des séances, lieu, individuel ou en groupe", "1"],
+                ["Événements", "Ce qui a fait modifier ou interrompre le traitement", "2"],
+                ["Résultats", "Anatomiques et fonctionnels, par rapport à l'objectif initial", "2"],
+                ["Conseils et suite", "Conseils au patient, poursuite, exercices d'entretien et de prévention", "2"],
+              ],
+            },
+          },
+          {
+            heading: "Quand envoyer le bilan au médecin ?",
+            paragraphs: ["Pour un patient venu avec une ordonnance :"],
+            bullets: [
+              "au début du traitement : une fiche synthétique avec l'évaluation, le diagnostic et le protocole, dont le nombre de séances ;",
+              "moins de 10 séances prévues : une copie de la demande d'accord préalable peut suffire ;",
+              "à la fin d'un traitement de 10 séances ou plus : une nouvelle fiche, avec les motifs et le nombre de séances si vous proposez de prolonger.",
+            ],
+          },
+          {
+            heading: "Quand peut-on facturer un bilan ?",
+            paragraphs: [
+              "Une fois entre la 1re et la 10e séance, puis à la 30e, puis toutes les 20 séances (AMK 10,7). Pour les affections neurologiques et musculaires, hors atteintes périphériques radiculaires ou tronculaires : une fois entre la 1re et la 10e, puis à la 60e, puis toutes les 50 (AMK 10,8).",
+              "Les montants en euros sont dans [les cotations NGAP 2026](/guides/cotation-kine-ngap-2026).",
+            ],
+          },
+          {
+            heading: "Ce que la fiche ne vous dira pas",
+            paragraphs: [
+              "Un bilan est une photo à un instant donné. Entre deux, la question est de savoir si le patient a fait ses exercices et s'il a eu mal. EasyPhysio répond à ces deux questions, [gratuitement pour le kiné](/guides/logiciel-exercices-kine-gratuit). Il ne remplace pas votre dossier : il n'y a pas de module de bilan dans l'application.",
+              "Une fiche remplie est une donnée de santé. Rangez-la comme le reste du dossier, et n'envoyez pas sa photo par messagerie ordinaire.",
+            ],
+          },
+        ],
+        faq: [
+          { q: "Cette fiche de bilan est-elle obligatoire ?", a: "Non. La NGAP impose un contenu, pas un modèle. Vous pouvez utiliser votre logiciel, une feuille libre ou cette fiche." },
+          { q: "La fiche convient-elle à un bilan de genou, d'épaule ou neurologique ?", a: "Elle donne la trame commune. Les tests propres à chaque région ou à chaque pathologie sont à ajouter dans « Déficiences » : elle n'en propose aucun." },
+          { q: "Le patient peut-il demander sa fiche ?", a: "Oui. La fiche synthétique est tenue à la disposition du patient, et du service médical à sa demande." },
+        ],
+        sources: [
+          { label: "NGAP, version en vigueur du 16/11/2026, titre XIV, chapitre I, section 2 (PDF ameli.fr, lu le 22/12/2026)", url: "https://www.ameli.fr/sites/default/files/Documents/NGAP%2016.11.2026%20VF.pdf" },
+        ],
+      },
+      en: {
+        title: "Physiotherapy assessment form: free blank PDF template",
+        seoTitle: "Physiotherapy assessment form: free blank PDF",
+        seoDescription: "Free blank physiotherapy assessment form (PDF, 2 pages): history, findings, function, goals, plan, discharge. And what UK bodies expect in a record.",
+        description: "A blank two-page physiotherapy assessment form as a free PDF, and what the UK professional bodies expect a record to contain.",
+        summary: "Two pages: the first assessment, then progress and discharge. In the UK, neither the CSP nor the HCPC sets a compulsory layout. The CSP asks that assessment, treatment and judgement are all recorded, and that written notes are signed with the name printed.",
+        sections: [
+          {
+            heading: "What does the form cover?",
+            paragraphs: ["The headings are general on purpose. Add your own tests for the knee, shoulder or neuro patient in front of you."],
+            table: {
+              columns: ["Heading", "What goes there", "Page"],
+              rows: [
+                ["Reason and history", "Why they came, since when, what they have tried", "1"],
+                ["Findings", "Range, strength, sensation, pain, tests done", "1"],
+                ["Function", "What they can and can't do at home, at work, in sport", "1"],
+                ["Impression, goals, plan", "Your reasoning, what you agreed, sessions and frequency", "1"],
+                ["Changes and results", "What made you adjust, and results against the goals", "2"],
+                ["Advice and next steps", "What you told them, home exercises, referral, discharge", "2"],
+              ],
+            },
+          },
+          {
+            heading: "What do UK bodies expect in a physio record?",
+            paragraphs: ["We read the public guidance of the Chartered Society of Physiotherapy (CSP) and the Health and Care Professions Council (HCPC) on 22 December 2026."],
+            bullets: [
+              "No fixed layout. SOAP notes are a common choice, not a requirement.",
+              "The CSP wants another reader to be able to follow what was discussed, examined, done and why.",
+              "On paper: legible, permanent ink, numbered pages, the consultation date, and a signature with the name printed at the end.",
+              "Timing: the HCPC says promptly. The CSP's standard is straight after the contact or before the end of that working day.",
+            ],
+          },
+          {
+            heading: "What if you work outside the UK?",
+            paragraphs: ["Check your own regulator first. In France, the official fee schedule lists what an assessment must contain, and the French version of this page has a form built on that list. In the US, your state board and the patient's insurer set the requirements, and this form was not made for insurance claims."],
+          },
+          {
+            heading: "What the form won't tell you",
+            paragraphs: [
+              "An assessment is a snapshot. Between two of them, you want to know whether the patient did their exercises, and whether it hurt. EasyPhysio answers those two questions, [free for the physio](/guides/logiciel-exercices-kine-gratuit). It does not replace your records: the app has no assessment module.",
+              "A completed form is health data. Store it like the rest of the record, and don't send a photo of it through an ordinary messaging app.",
+            ],
+          },
+        ],
+        faq: [
+          { q: "Is this a SOAP note template?", a: "The content is close: history is the subjective part, findings and function the objective part, then your impression and plan. The headings are just written out in plain words." },
+          { q: "Can I use the form for a knee, shoulder or neuro assessment?", a: "Yes, as a common frame. It does not suggest any tests: add the ones you use under \"Findings\"." },
+          { q: "Can I print it on US Letter paper?", a: "Yes. It is A4, so choose \"fit to page\" when printing." },
+        ],
+        sources: [
+          { label: "Chartered Society of Physiotherapy: record-keeping guidance (read 22/12/2026)", url: "https://www.csp.org.uk/professional-clinical/professional-guidance/record-keeping-guidance" },
+          { label: "HCPC: our expectations for your record keeping (read 22/12/2026)", url: "https://www.hcpc-uk.org/standards/meeting-our-standards/record-keeping/our-expectations-for-your-record-keeping/" },
+        ],
+      },
     },
   },
   // Comparatif (2026-11-25) : les pages « comparatif / alternative » sont celles
