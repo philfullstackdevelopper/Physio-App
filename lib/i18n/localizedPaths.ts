@@ -25,7 +25,7 @@ const FR_SLUGS = Object.fromEntries(Object.entries(EN_SLUGS).map(([fr, en]) => [
 
 /** Pages qui existent aussi à une adresse /en/… */
 export function isLocalizablePath(path: string): boolean {
-  return path in EN_SLUGS || path === "/" || path === "/kine" || path === "/guides" || path.startsWith("/guides/") || path === "/chiffres-kinesitherapeutes" || path.startsWith("/chiffres-kinesitherapeutes/") || path.startsWith("/embed/");
+  return path in EN_SLUGS || path === "/" || path === "/kine" || path.startsWith("/home-exercise-software/") || path === "/guides" || path.startsWith("/guides/") || path === "/chiffres-kinesitherapeutes" || path.startsWith("/chiffres-kinesitherapeutes/") || path.startsWith("/embed/");
 }
 
 /** « /en/guides/x » → « /guides/x » ; null si l'adresse n'est pas une adresse anglaise connue. */

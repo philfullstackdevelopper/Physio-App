@@ -59,6 +59,8 @@ export default function ProductPage(p: {
   demo: string;
   account: string;
   source: string;
+  /** Démo seulement : ni « créer un compte », ni bloc final d'inscription. */
+  demoOnly?: boolean;
   children: React.ReactNode;
 }) {
   return (
@@ -70,14 +72,16 @@ export default function ProductPage(p: {
           {p.note && <p className="mt-4 rounded-2xl bg-blue-50 px-4 py-3 leading-relaxed text-slate-800">{p.note}</p>}
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Link href="/demo" className={`${BUTTON} bg-blue-600 text-white shadow-sm hover:bg-blue-700`}>{p.demo}</Link>
-            <Link href="/signup/kine" className={`${BUTTON} border border-slate-300 bg-white text-slate-900 hover:bg-slate-50`}>{p.account}</Link>
+            {!p.demoOnly && <Link href="/signup/kine" className={`${BUTTON} border border-slate-300 bg-white text-slate-900 hover:bg-slate-50`}>{p.account}</Link>}
           </div>
           <p className="mt-4 text-sm text-slate-500">{p.updated}</p>
         </header>
         {p.children}
-        <div className="mt-20">
-          <GuideCta audience="kine" source={p.source} />
-        </div>
+        {!p.demoOnly && (
+          <div className="mt-20">
+            <GuideCta audience="kine" source={p.source} />
+          </div>
+        )}
       </main>
     </GuidesShell>
   );

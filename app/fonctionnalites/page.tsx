@@ -5,6 +5,7 @@ import GuideVisual from "@/components/GuideVisual";
 import ProductPage, { Bullets, PRODUCT_PAGES_CHECKED, ProductFaq, ProductLink, ProductSection } from "@/components/ProductPage";
 import type { Locale } from "@/i18n/locales";
 import { STRIPE_CONNECT_COUNTRIES } from "@/lib/billing/countries";
+import { COUNTRY_PAGES, COUNTRY_PATH } from "@/lib/content/countryPages";
 import { PATIENT_SCREENS } from "@/lib/content/guideVisuals";
 import { FILMED_EXERCISE_NAMES } from "@/lib/exercise/filmedExercises";
 import { bilingualAlternates, localizedHref } from "@/lib/i18n/localizedPaths";
@@ -105,6 +106,18 @@ export default async function FeaturesPage() {
         <ProductSection title={t("abroad.title")}>
           <p className="mt-4 leading-relaxed text-slate-700">{t("abroad.body")}</p>
           <Bullets items={[t("abroad.b1", { payout: STRIPE_CONNECT_COUNTRIES.length }), t("abroad.b2"), t("abroad.b3")]} />
+          {locale === "en" && (
+            <p className="mt-4 leading-relaxed text-slate-700">
+              {t("abroad.more")}{" "}
+              {COUNTRY_PAGES.map((c, i) => (
+                <span key={c.slug}>
+                  {i > 0 && ", "}
+                  <ProductLink href={localizedHref(`${COUNTRY_PATH}/${c.slug}`, locale)}>{c.country}</ProductLink>
+                </span>
+              ))}
+              .
+            </p>
+          )}
         </ProductSection>
       </div>
 

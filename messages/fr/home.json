@@ -647,7 +647,8 @@
       "body": "Oui. L'appli existe en français et en anglais, et les kinés de la plupart des pays peuvent s'inscrire avec leur numéro professionnel.",
       "b1": "Dans {payout} pays, le kiné peut recevoir le prix de son programme sur son compte bancaire.",
       "b2": "Ailleurs, l'appli fonctionne de la même façon, mais son programme est offert au patient.",
-      "b3": "Les données restent hébergées en France, sous le RGPD. Vérifiez les règles de votre pays sur les données de santé avant d'inviter un patient."
+      "b3": "Les données restent hébergées en France, sous le RGPD. Vérifiez les règles de votre pays sur les données de santé avant d'inviter un patient.",
+      "more": "Règles et prix locaux :"
     },
     "faqTitle": "Questions fréquentes",
     "faq": {

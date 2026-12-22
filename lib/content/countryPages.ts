@@ -1,0 +1,216 @@
+// Pages « par pays » (2026-12-22) : /en/home-exercise-software/{uk,ireland,us}.
+// En anglais seulement (comme les pages département, en français seulement) :
+// un kiné qui y arrive cherche en anglais. Chaque page doit porter des faits
+// propres à SON pays ; trois copies avec le nom du pays changé seraient des
+// « pages satellites » pour Google. Règles lues dans les textes officiels
+// (sources en bas de page) ; brouillon à relire par un juriste du pays.
+// Prix : mêmes relevés que le comparatif anglais (lib/content/guides.ts).
+// Marqueurs {low} {high} {kine} {trial} {pilot} : lib/billing/patientPlans.ts.
+
+export interface CountrySection {
+  heading: string;
+  paragraphs?: string[];
+  bullets?: string[];
+  table?: { columns: string[]; rows: string[][] };
+}
+
+export interface CountryPage {
+  slug: string;
+  country: string;
+  metaTitle: string;
+  description: string;
+  title: string;
+  answer: string;
+  note?: string;
+  /** Pas de bouton « créer un compte » : démo d'abord (États-Unis, HIPAA). */
+  demoOnly?: boolean;
+  sections: CountrySection[];
+  faq: { q: string; a: string }[];
+  sources: { label: string; url: string }[];
+}
+
+const CHECKED = "checked 22/12/2026";
+
+export const COUNTRY_PAGES: readonly CountryPage[] = [
+  {
+    slug: "uk",
+    country: "United Kingdom",
+    metaTitle: "Physio exercise software UK 2026: prices and UK GDPR",
+    description: "Home exercise software for UK physiotherapists: what Rehab My Patient, Rehab Guru and Physitrack cost, what UK GDPR asks of you, and a free option for private practice.",
+    title: "Home exercise software for UK physios: prices and UK GDPR",
+    answer: "UK physios can expect to pay about £11 to £20 a month for home exercise software. EasyPhysio is free for the physio: you build a programme with exercise videos, the patient follows it on their phone, and you see the sessions done and the pain reported. It is made for private practice, not for NHS services.",
+    sections: [
+      {
+        heading: "What does it cost in the UK?",
+        paragraphs: ["Prices for one physio, read on each vendor's own page. Check whether VAT is added on top."],
+        table: {
+          columns: ["Software", "Price for the physio", "Trial and conditions"],
+          rows: [
+            ["Rehab My Patient", "£11.42 a month, or £123.34 a year", "14-day trial, no card"],
+            ["Rehab Guru", "£12 a month excl. VAT, so £14.40 with 20% VAT", "Free trial, no card. Unlimited clients"],
+            ["Physitrack", "$23.99 a month excl. tax", "2-week trial"],
+            ["EasyPhysio (ours)", "£0, no subscription", "Unlimited patients. The patient pays for access, in euros: see [pricing](/tarifs)"],
+          ],
+        },
+      },
+      {
+        heading: "Can I keep UK patient data with a host in France?",
+        paragraphs: ["Yes. The Data Protection Act 2018 treats countries in the European Economic Area as approved destinations, so sending data to France needs no extra transfer paperwork. EasyPhysio stores health data in France, with a [host certified for health data](/guides/appli-kine-hebergement-hds).", "You still have your own duties as the physio, whichever software you choose:"],
+        bullets: [
+          "Have a written data-processing contract with the software company (UK GDPR, Article 28). We don't publish a ready-made one yet: write to contact@easyphysio.fr before inviting a real patient.",
+          "Treat pain scores and exercise history as health data, which gets extra protection (Article 9).",
+          "Pay the ICO data protection fee if it applies to you: £52 or £78 a year for most organisations.",
+        ],
+      },
+      {
+        heading: "Does it replace my clinical notes?",
+        paragraphs: ["No. HCPC standard 10 asks you to keep full, clear and accurate records for everyone you treat. EasyPhysio shows the programme, the sessions done and the pain reported. Keep your assessment and treatment notes in your usual record system."],
+      },
+      {
+        heading: "How do I sign up from the UK?",
+        paragraphs: ["Choose United Kingdom and enter your HCPC number, which starts with PH. If you set a price for your programme, Stripe pays it into your bank account. You can also leave it at €0."],
+      },
+      {
+        heading: "When is it the wrong choice?",
+        paragraphs: [],
+        bullets: [
+          "You work in an NHS service: we have not been through NHS digital approval.",
+          "You want notes, bookings and exercises in one tool: Rehab Guru sells these as add-ons.",
+          "You need thousands of exercises: Rehab My Patient lists more than 5,500 exercises and advice sheets, and our library is much smaller.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Is there free exercise software for physios in the UK?", a: "Yes. EasyPhysio costs the physio nothing. Until {pilot}, patients don't pay either. After that, a patient pays €{low} to €{high} a month for access, plus the price you set for your programme." },
+      { q: "Will my patients pay in pounds?", a: "Prices are set in euros. At checkout, Stripe can show the patient the amount in pounds." },
+      { q: "Do patients need to install anything?", a: "No. They open your link or QR code in their phone's browser." },
+    ],
+    sources: [
+      { label: `Data Protection Act 2018, Schedule 21: transfers to the EEA (${CHECKED})`, url: "https://www.legislation.gov.uk/ukpga/2018/12/schedule/21" },
+      { label: `UK GDPR, Article 28: contracts with processors (${CHECKED})`, url: "https://www.legislation.gov.uk/eur/2016/679/article/28" },
+      { label: `UK GDPR, Article 9: health data (${CHECKED})`, url: "https://www.legislation.gov.uk/eur/2016/679/article/9" },
+      { label: `GOV.UK: data protection fee (${CHECKED})`, url: "https://www.gov.uk/data-protection-register-notify-ico-personal-data" },
+      { label: `HCPC: standards of conduct, performance and ethics (${CHECKED})`, url: "https://www.hcpc-uk.org/standards/standards-of-conduct-performance-and-ethics/" },
+      { label: `Rehab My Patient: pricing (${CHECKED})`, url: "https://www.rehabmypatient.com/pricing" },
+      { label: `Rehab Guru: pricing (${CHECKED})`, url: "https://www.rehabguru.com/pricing" },
+      { label: "Physitrack: pricing (checked 21/12/2026)", url: "https://www.physitrack.com/pricing" },
+    ],
+  },
+  {
+    slug: "ireland",
+    country: "Ireland",
+    metaTitle: "Physio exercise software in Ireland: free, in euros, EU data",
+    description: "Home exercise software for physiotherapists in Ireland: free for the physio, prices in euros, data kept in the EU. What it costs, and what tax relief does and doesn't cover.",
+    title: "Home exercise software for physios in Ireland",
+    answer: "EasyPhysio is free for physiotherapists in Ireland. You build a programme with exercise videos, your patient follows it on their phone, and you see the sessions done and the pain reported. Prices are in euros and health data stays in the EU, in France.",
+    sections: [
+      {
+        heading: "What does it cost in Ireland?",
+        paragraphs: ["Many exercise tools are priced in pounds or dollars, so the amount on your statement moves with the exchange rate. These are the prices each vendor shows for one physio."],
+        table: {
+          columns: ["Software", "Price for the physio", "Currency"],
+          rows: [
+            ["Hexfit", "€50 a month (Solo plan)", "Euros"],
+            ["Physitrack", "$23.99 a month excl. tax", "Dollars. A euro price exists but isn't shown"],
+            ["Rehab Guru", "£12 a month excl. VAT", "Pounds"],
+            ["Rehab My Patient", "£11.42 a month, or £123.34 a year", "Pounds"],
+            ["EasyPhysio (ours)", "€0, no subscription", "Euros. The patient pays for access: see [pricing](/tarifs)"],
+          ],
+        },
+      },
+      {
+        heading: "Where does patient data go?",
+        paragraphs: ["To France, with a [host certified for health data](/guides/appli-kine-hebergement-hds). France and Ireland are both in the EU, so the same GDPR applies at both ends and the health data is not hosted outside it.", "You still need a written data-processing contract with any software company that handles patient data. We don't publish a ready-made one yet: write to contact@easyphysio.fr before inviting a real patient."],
+      },
+      {
+        heading: "Can patients claim tax relief on it?",
+        paragraphs: ["Revenue gives relief at 20% on health expenses, and lists physiotherapy when a practitioner has prescribed, referred or advised it. Its page doesn't mention exercise apps. Don't tell a patient the app or the follow-up fee qualifies: they should ask Revenue."],
+      },
+      {
+        heading: "How do I sign up from Ireland?",
+        paragraphs: ["Choose Ireland and enter your CORU registration number. If you set a price for your monthly programme, the patient pays it to you in euros through Stripe, with no commission for EasyPhysio. You can also leave it at €0."],
+      },
+      {
+        heading: "When is it the wrong choice?",
+        paragraphs: [],
+        bullets: [
+          "You want video consultations, bookings or clinical notes: EasyPhysio has none of them.",
+          "You need a library of thousands of exercises: ours is much smaller, though you can add your own videos.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Do patients pay to use it?", a: "Not until {pilot}. After that, €{low} to €{high} a month depending on commitment, plus the price you set for your programme (€{kine} by default). There is a {trial}-day free trial." },
+      { q: "Is it in English?", a: "Yes. The whole app is in English and French, and each person picks their language." },
+      { q: "Do patients need to install anything?", a: "No. They open your link or QR code in their phone's browser." },
+    ],
+    sources: [
+      { label: `Revenue: qualifying health expenses (published 12 June 2026, ${CHECKED})`, url: "https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/health-and-age/health-expenses/what-are-qualifying-expenses.aspx" },
+      { label: `Revenue: health expenses, rate of relief (${CHECKED})`, url: "https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/health-and-age/health-expenses/index.aspx" },
+      { label: "Hexfit: pricing (checked 21/12/2026)", url: "https://hexfit.com/fr-fr/tarifs/" },
+      { label: "Physitrack: pricing (checked 21/12/2026)", url: "https://www.physitrack.com/pricing" },
+      { label: `Rehab Guru: pricing (${CHECKED})`, url: "https://www.rehabguru.com/pricing" },
+      { label: `Rehab My Patient: pricing (${CHECKED})`, url: "https://www.rehabmypatient.com/pricing" },
+    ],
+  },
+  {
+    slug: "us",
+    country: "United States",
+    metaTitle: "HEP software for US physical therapists: prices and HIPAA",
+    description: "Home exercise program (HEP) software for US physical therapists: 2026 prices, when HIPAA requires a business associate agreement, and who EasyPhysio is and isn't for.",
+    title: "HEP software for US physical therapists: prices and HIPAA",
+    answer: "If your clinic bills insurance electronically, choose HEP software whose vendor signs a HIPAA business associate agreement (BAA). EasyPhysio, ours, is free for the therapist but does not offer a BAA today, so it is not suitable for those clinics. You can still try the demo, which uses fictional patients.",
+    demoOnly: true,
+    sections: [
+      {
+        heading: "What does HEP software cost in the US?",
+        paragraphs: ["Prices read on each vendor's own page. We did not check which of them sign a BAA: ask before you buy."],
+        table: {
+          columns: ["Software", "Price", "What to know"],
+          rows: [
+            ["MedBridge, one clinician", "Premium: listed at $455 a year, shown at $389", "Includes continuing education"],
+            ["MedBridge, 2+ seats", "$169 per seat a year (Care Essentials), $209 (Care Elite)", "100 programs per seat a year, then $1.50 each; unlimited on Elite"],
+            ["Physitrack", "$23.99 a month excl. tax", "2-week trial"],
+            ["SimpleSet", "$14.24 per seat a month", "14-day trial, card required. Free for students"],
+            ["EasyPhysio (ours)", "$0 for the therapist", "No BAA. The patient pays for access, in euros"],
+          ],
+        },
+      },
+      {
+        heading: "When does HIPAA require a BAA?",
+        paragraphs: ["Federal rules make a health care provider a covered entity when it sends health information electronically for a standard transaction, such as an insurance claim or an eligibility check.", "A company that stores patient information for a covered entity is its business associate. The clinic may only use it with a written contract that commits the company to protect that information. HEP software that holds patient names, programs or pain scores fits that description."],
+      },
+      {
+        heading: "What if my practice is cash-only?",
+        paragraphs: ["A provider that never sends those electronic transactions may fall outside HIPAA. Check this with a lawyer rather than assume it: one electronic claim can change your status, and state privacy laws may still apply.", "The FTC's Health Breach Notification Rule can also apply to health record apps that HIPAA doesn't cover, including foreign ones."],
+      },
+      {
+        heading: "What can I ask a HEP vendor?",
+        paragraphs: [],
+        bullets: ["Will you sign a BAA, and is it included in this plan?", "Where is patient information stored, and who else can access it?", "What do I pay once I go past the included programs?", "Can I see completed sessions and pain between visits?", "Can I export my patients' data if I leave?"],
+      },
+      {
+        heading: "What does EasyPhysio do?",
+        paragraphs: ["The therapist builds a program with exercise videos, the patient follows it on their phone, and the therapist sees the sessions done and the pain reported. See [all the features](/fonctionnalites), or compare [nine HEP tools](/guides/comparatif-logiciel-exercices-kine)."],
+      },
+    ],
+    faq: [
+      { q: "Is EasyPhysio HIPAA compliant?", a: "We make no HIPAA compliance claim and don't offer a BAA today. Data is stored in France under the GDPR." },
+      { q: "Can I bill remote therapeutic monitoring (RTM) with EasyPhysio?", a: "We don't offer RTM billing support. If you plan to bill for it, look at a tool built for that, such as MedBridge." },
+      { q: "Is there free HEP software for physical therapists?", a: "EasyPhysio is free for the therapist, with the HIPAA limit explained above. SimpleSet is free for students." },
+    ],
+    sources: [
+      { label: `45 CFR 160.103: covered entity and business associate (${CHECKED})`, url: "https://www.law.cornell.edu/cfr/text/45/160.103" },
+      { label: `45 CFR 164.502(e): written contract with business associates (${CHECKED})`, url: "https://www.law.cornell.edu/cfr/text/45/164.502" },
+      { label: `45 CFR 164.308(b): electronic health information (${CHECKED})`, url: "https://www.law.cornell.edu/cfr/text/45/164.308" },
+      { label: `16 CFR 318.1: FTC Health Breach Notification Rule (${CHECKED})`, url: "https://www.law.cornell.edu/cfr/text/16/318.1" },
+      { label: `MedBridge: pricing for one clinician (${CHECKED})`, url: "https://www.medbridge.com/pricing" },
+      { label: `MedBridge: pricing for practices (${CHECKED})`, url: "https://www.medbridge.com/pricing/business" },
+      { label: "Physitrack: pricing (checked 21/12/2026)", url: "https://www.physitrack.com/pricing" },
+      { label: `SimpleSet: pricing (${CHECKED})`, url: "https://www.simpleset.net/pricing" },
+    ],
+  },
+];
+
+export const COUNTRY_PATH = "/home-exercise-software";
+export const findCountryPage = (slug: string) => COUNTRY_PAGES.find((c) => c.slug === slug);

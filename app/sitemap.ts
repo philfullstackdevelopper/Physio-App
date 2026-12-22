@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site";
 import { GUIDES } from "@/lib/content/guides";
+import { COUNTRY_PAGES, COUNTRY_PATH } from "@/lib/content/countryPages";
 import { DEPS, depSlug } from "@/lib/content/kineStats";
 import { bilingualAlternates } from "@/lib/i18n/localizedPaths";
 
@@ -46,6 +47,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date("2026-12-16"),
       changeFrequency: "monthly" as const,
       priority: 0.6,
+    })),
+    // Une page par pays anglophone, en anglais seulement (2026-12-22).
+    ...COUNTRY_PAGES.map((c) => ({
+      url: bilingualAlternates(`${COUNTRY_PATH}/${c.slug}`, "en").canonical,
+      lastModified: new Date("2026-12-22"),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
     })),
     // Démo publique, sans compte : la page « essayer gratuitement » du site.
     { url: `${base}/demo`, lastModified: seoPass, changeFrequency: "monthly", priority: 0.7 },

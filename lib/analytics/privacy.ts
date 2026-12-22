@@ -37,6 +37,7 @@ const TRACKED_PREFIXES = [
   // 2026-12-22 : pages produit.
   "/fonctionnalites",
   "/tarifs",
+  "/home-exercise-software",
 ];
 
 export function isTrackedPath(pathname: string): boolean {
@@ -45,7 +46,7 @@ export function isTrackedPath(pathname: string): boolean {
   // (seules les pages publiques ont une version /en : accueil, guides, chiffres, calculateurs)
   if (pathname === "/en" || pathname.startsWith("/en/")) {
     const inner = pathname.slice(3) || "/";
-    return inner === "/" || ["/guides", "/chiffres-kinesitherapeutes", "/embed", "/kine", "/features", "/pricing"].some((p) => inner === p || inner.startsWith(`${p}/`));
+    return inner === "/" || ["/guides", "/chiffres-kinesitherapeutes", "/embed", "/kine", "/features", "/pricing", "/home-exercise-software"].some((p) => inner === p || inner.startsWith(`${p}/`));
   }
   return TRACKED_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }

@@ -652,7 +652,8 @@
       "body": "Most likely. The whole app is in English and French, and physios in most countries can sign up with their professional registration number.",
       "b1": "In {payout} countries, including the UK, Ireland, the US, Canada, Australia and New Zealand, you can be paid for your programme into your bank account.",
       "b2": "Elsewhere the app works the same way, but your programme is free for the patient.",
-      "b3": "Data is stored in France under the GDPR. We make no HIPAA compliance claim: check your own country's health-data rules before inviting a patient."
+      "b3": "Data is stored in France under the GDPR. We make no HIPAA compliance claim: check your own country's health-data rules before inviting a patient.",
+      "more": "Local rules and prices:"
     },
     "faqTitle": "Frequently asked questions",
     "faq": {

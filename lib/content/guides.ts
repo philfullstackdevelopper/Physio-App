@@ -1322,7 +1322,7 @@ export const GUIDES: Guide[] = [
           },
           {
             q: "Is EasyPhysio HIPAA compliant?",
-            a: "We make no HIPAA compliance claim. Data is stored in France under the GDPR, with a host certified for health data. If you treat patients in the US, check this before using it with them."
+            a: "We make no HIPAA compliance claim. Data is stored in France under the GDPR, with a host certified for health data. We don't offer a business associate agreement (BAA), so it isn't suitable for US clinics that HIPAA covers: see [HEP software in the US](/home-exercise-software/us)."
           }
         ],
         description: "Nine home exercise programme (HEP) tools for physiotherapists and physical therapists compared: MedBridge, Physitrack, Rehab My Patient, Rehab Guru, SimpleSet and more. Prices read on each vendor's site, with dates.",
@@ -1331,7 +1331,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "What does each tool cost in 2026?",
             paragraphs: [
-              "For one practitioner, in alphabetical order, with EasyPhysio last because it is ours. Prices were read on the vendors' own pages between 21 and 22 December 2026 and are shown in each vendor's currency."
+              "For one practitioner, in alphabetical order, with EasyPhysio last because it is ours. Prices were read on the vendors' own pages between 21 and 22 December 2026 and are shown in each vendor's currency. For local rules and prices: [UK](/home-exercise-software/uk), [Ireland](/home-exercise-software/ireland), [US](/home-exercise-software/us)."
             ],
             table: {
               columns: [

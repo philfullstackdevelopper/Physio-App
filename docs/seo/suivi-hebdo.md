@@ -186,3 +186,5 @@ Aucun guide n'avait d'image. Modèle suivi : Ahrefs (l'outil montré à chaque �
 **Comparatif** : 8 → 12 logiciels en français, avec « lequel choisir selon votre besoin » et la méthode. La version anglaise n'est plus une traduction : 9 outils vendus à l'international, outils français à part.
 **Correction** : le guide MedBridge annonçait 329 $ pour toutes les formules (texte d'attente lu dans le code de leur page). Vrais prix, lus dans un navigateur : Care Essentials 169 $, Care Elite 209 $. Toujours lire un prix dans un vrai navigateur.
 **À refaire chaque mois** : relire les prix du comparatif et refaire les 3 recherches test (EasyPhysio absent des 3 le 22/12).
+
+**22/12/2026, pages par pays (anglais seulement)** : /en/home-exercise-software/uk, /ireland, /us (`lib/content/countryPages.ts`). Règles lues dans les textes officiels, prix des éditeurs relevés les 21-22/12. Page US : dit clairement « pas de BAA », démo seulement. À faire : contrat de sous-traitance (art. 28) à publier, relecture par un juriste, prix à revérifier chaque mois.

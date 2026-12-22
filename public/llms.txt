@@ -61,6 +61,9 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [Book a first call, for physios (English)](https://easyphysio.fr/en/kine)
 - [Features (English)](https://easyphysio.fr/en/features): what the app does and does not do
 - [Pricing (English)](https://easyphysio.fr/en/pricing): free for the physio, what the patient pays
+- [Home exercise software for UK physios](https://easyphysio.fr/en/home-exercise-software/uk): prices, UK GDPR, HCPC
+- [Home exercise software in Ireland](https://easyphysio.fr/en/home-exercise-software/ireland)
+- [HEP software for US physical therapists](https://easyphysio.fr/en/home-exercise-software/us): prices and HIPAA; EasyPhysio does not offer a BAA
 - [Guides (English)](https://easyphysio.fr/en/guides): every guide above also exists in English at https://easyphysio.fr/en/guides/<same-slug>
 - [Free exercise software for physios](https://easyphysio.fr/en/guides/logiciel-exercices-kine-gratuit)
 - [A free Physitrack alternative for physiotherapists](https://easyphysio.fr/en/guides/alternative-physitrack)

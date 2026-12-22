@@ -9,8 +9,9 @@ import EmbedCode from "@/components/EmbedCode";
 import CotationTable from "@/components/CotationTable";
 import PatientPriceTable from "@/components/PatientPriceTable";
 import JsonLd from "@/components/JsonLd";
-import { GUIDES, findGuide, type GuideSection } from "@/lib/content/guides";
+import { GUIDES, findGuide } from "@/lib/content/guides";
 import { guideText } from "@/lib/content/guideText";
+import { CompareTable, RichText } from "@/components/GuideText";
 import GuideVisual from "@/components/GuideVisual";
 import { GUIDE_VISUALS } from "@/lib/content/guideVisuals";
 import { articleLd, breadcrumbLd, calculatorLd, faqLd, graph } from "@/lib/seo/structuredData";
@@ -27,28 +28,6 @@ type Props = { params: Promise<{ slug: string }> };
 /** Auteur des guides (identique à l'auteur des données Article, lib/seo/structuredData.ts). */
 const AUTHOR = "Philippe Maupain";
 
-/**
- * Liens dans le texte d'un guide : « [texte](/adresse) » dans lib/content/guides.ts
- * devient un vrai lien. Les liens internes entre guides aident Google à trouver
- * les pages et à comprendre de quoi elles parlent (texte du lien = sujet visé).
- */
-function RichText({ text, locale }: { text: string; locale: Locale }) {
-  const parts = text.split(/(\[[^\]]+\]\([^)\s]+\))/g);
-  return (
-    <>
-      {parts.map((part, i) => {
-        const m = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
-        if (!m) return part;
-        return (
-          <Link key={i} href={localizedHref(m[2], locale)} className="font-medium text-blue-600 underline underline-offset-4 hover:text-blue-700">
-            {m[1]}
-          </Link>
-        );
-      })}
-    </>
-  );
-}
-
 /** Ancre d'un intertitre : « Qui paie ? » → « qui-paie » (menu « Sur cette page »). */
 const anchor = (heading: string) =>
   heading
@@ -57,34 +36,6 @@ const anchor = (heading: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
-
-/** Tableau comparatif d'un guide ; sur téléphone, le critère passe au-dessus des deux colonnes. */
-function CompareTable({ table, locale }: { table: NonNullable<GuideSection["table"]>; locale: Locale }) {
-  return (
-    <table className="mt-6 w-full border-collapse text-left text-[0.95rem] leading-snug text-slate-700 max-sm:block">
-      <thead className="max-sm:block">
-        <tr className="border-b border-slate-300 align-bottom text-slate-900 max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-4">
-          {table.columns.map((c, i) => (
-            <th key={c} scope="col" className={`py-2.5 pr-4 font-semibold max-sm:pr-0 ${i === 0 ? "w-[28%] max-sm:sr-only" : ""}`}>{c}</th>
-          ))}
-        </tr>
-      </thead>
-      <tbody className="max-sm:block">
-        {table.rows.map((r) => (
-          <tr key={r[0]} className="border-b border-slate-200 align-top max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-4 max-sm:py-3">
-            {r.map((cell, i) =>
-              i === 0 ? (
-                <th key={i} scope="row" className="py-3 pr-4 font-medium text-slate-900 max-sm:col-span-2 max-sm:pb-1.5 max-sm:pr-0 max-sm:pt-0 max-sm:text-sm max-sm:text-slate-500">{cell}</th>
-              ) : (
-                <td key={i} className="py-3 pr-4 max-sm:p-0"><RichText text={cell} locale={locale} /></td>
-              ),
-            )}
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
 
 export function generateStaticParams() {
   return GUIDES.map((g) => ({ slug: g.slug }));
