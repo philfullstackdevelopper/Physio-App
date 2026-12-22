@@ -95,6 +95,8 @@ class Reglages:
                 self.graines.append({"email": e[f"CHAUFFE{i}_EMAIL"].lower(), "mdp": e.get(f"CHAUFFE{i}_MDP", ""),
                                      "smtp": e.get(f"CHAUFFE{i}_SMTP", ""), "imap": e.get(f"CHAUFFE{i}_IMAP", "")})
         self.chauffe_max = min(int(e.get("CHAUFFE_PAR_JOUR_MAX") or 10), 20)
+        # nos autres adresses, sans mot de passe : elles reçoivent, Philippe ouvre et répond à la main
+        self.recevoir = [a.strip().lower() for a in (e.get("CHAUFFE_RECEVOIR") or "").split(",") if "@" in a]
         self.resume_a = e.get("RESUME_A", "")
         self.discord = e.get("DISCORD_WEBHOOK", "")
         self.telephone = e.get("SIGNATURE_TELEPHONE", "")
@@ -696,7 +698,7 @@ def traiter(cfg, db, boite, msg, maintenant):
     """Classe un message reçu : bounce, bloque, auto, stop, reponse ou autre."""
     de = parseaddr(str(msg.get("From", "")))[1].lower()
     sujet = str(msg.get("Subject", ""))[:200]
-    if de in {b["email"] for b in cfg.boites + cfg.graines} or "dmarc" in de or "report-type=\"tls" in str(msg.get("Content-Type", "")):
+    if de in {b["email"] for b in cfg.boites + cfg.graines} | set(cfg.recevoir) or"dmarc" in de or "report-type=\"tls" in str(msg.get("Content-Type", "")):
         return None
     corps = texte_du_message(msg)
     ecrit = sans_citation(corps)
@@ -982,7 +984,7 @@ def quota_chauffe(cfg, db, adresse, jour):
     return min(cfg.chauffe_max, 2 + n // 2) if jour.weekday() < 5 else 2
 
 
-def envoyer_chauffe(db, serveurs, de, vers, maintenant, reponse_a=None):
+def envoyer_chauffe(db, serveurs, de, vers, maintenant, reponse_a=None, compter=True):
     msg = EmailMessage()
     msg["From"] = formataddr((NOM, de["email"]))
     msg["To"] = vers
@@ -1000,9 +1002,11 @@ def envoyer_chauffe(db, serveurs, de, vers, maintenant, reponse_a=None):
     msg.set_content(texte + "\n")
     smtp = serveurs.smtp(de)
     try:
-        db.execute("insert into chauffe(message_id,de,vers,sujet,jour,reponse) values(?,?,?,?,?,?)",
-                   (str(msg["Message-ID"]), de["email"], vers, sujet, maintenant.date().isoformat(),
-                    1 if reponse_a else 0))
+        # compter=False : boîte qu'on ne peut pas relever, elle ne compte pas dans le bilan de la chauffe
+        if compter:
+            db.execute("insert into chauffe(message_id,de,vers,sujet,jour,reponse) values(?,?,?,?,?,?)",
+                       (str(msg["Message-ID"]), de["email"], vers, sujet, maintenant.date().isoformat(),
+                        1 if reponse_a else 0))
         try:
             smtp.send_message(msg)
         except Exception:
@@ -1080,6 +1084,26 @@ def chauffer(cfg, db, serveurs, maintenant):
         except Exception as e:
             alerte(cfg, db, serveurs, "chauffe:" + boite["email"],
                    f"Chauffe impossible pour {boite['email']} ({type(e).__name__}).", maintenant)
+    ecrire_aux_autres(cfg, db, serveurs, maintenant)
+
+
+def ecrire_aux_autres(cfg, db, serveurs, maintenant):
+    """Un message tous les 2 jours à chaque adresse « réception seule », depuis une de nos boîtes."""
+    if not cfg.boites or not dt.time(9) <= maintenant.time() < dt.time(19):
+        return
+    jour = maintenant.date()
+    for adresse in cfg.recevoir:
+        dernier = meta(db, "recu:" + adresse)
+        if dernier and jour - dt.date.fromisoformat(dernier) < dt.timedelta(2):
+            continue
+        boite = random.choice(cfg.boites)
+        try:
+            envoyer_chauffe(db, serveurs, boite, adresse, maintenant, compter=False)
+        except Exception as e:
+            alerte(cfg, db, serveurs, "chauffe:" + adresse,
+                   f"Chauffe impossible vers {adresse} ({type(e).__name__}).", maintenant)
+            continue
+        meta(db, "recu:" + adresse, jour.isoformat())
 
 
 def texte_chauffe(db, jour):

@@ -162,6 +162,17 @@ class Tests(unittest.TestCase):
         cfg = e.Reglages(self.dossier)
         self.assertEqual(cfg.boites, [{"email": "a@easy-physio.fr", "mdp": ' mot "de" passe#= '}])
 
+    def test_reception_seule(self):
+        self.cfg.recevoir = ["moi@exemple.invalid"]
+        serveurs, db = e.Essai(), e.ouvrir_base(":memory:")
+        partis = []
+        serveurs.smtp = lambda boite: type("S", (), {"send_message": lambda s, m: partis.append(m["To"]),
+                                                     "quit": lambda s: None})()
+        for jour in (0, 0, 1, 2):
+            e.ecrire_aux_autres(self.cfg, db, serveurs, LUNDI + dt.timedelta(jour))
+        self.assertEqual(partis, ["moi@exemple.invalid"] * 2)
+        self.assertEqual(db.execute("select count(*) from chauffe").fetchone()[0], 0)
+
     def test_chauffe(self):
         boites = {}
 
