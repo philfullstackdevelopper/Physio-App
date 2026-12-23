@@ -14,7 +14,13 @@ function files(v: GuideVisual): string[] {
     case "phones": return v.screens.flatMap((s) => patient(s.screen));
     case "steps": return v.steps.flatMap((s) => [...(s.kine ? kine(s.kine) : []), ...(s.patient ? patient(s.patient) : [])]);
     case "clips": return v.clips.flatMap((c) => [`videos-demo/${c.file}.mp4`, `videos-demo/${c.file}.jpg`]);
-    case "sheet": return (["fr", "en"] as const).flatMap((l) => [`guide-visuels/fiche-${v.sheet ?? "vierge"}-${l}.webp`, `telechargements/${SHEETS[v.sheet ?? "vierge"][l]}.pdf`]);
+    case "sheet": {
+      const s = SHEETS[v.sheet ?? "vierge"];
+      return [
+        ...(["fr", "en"] as const).flatMap((l) => [`guide-visuels/fiche-${v.sheet ?? "vierge"}-${l}.webp`, `telechargements/${s[l]}.pdf`, ...(s.word ? [`telechargements/${s[l]}.docx`] : [])]),
+        ...(s.letter ? [`telechargements/${s.en}-us-letter.pdf`] : []),
+      ];
+    }
     default: return [];
   }
 }

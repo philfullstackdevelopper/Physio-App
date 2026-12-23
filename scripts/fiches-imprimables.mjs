@@ -1,6 +1,8 @@
 // Fabrique les fiches PDF gratuites des guides (public/telechargements/) et
 // leurs aperçus (public/guide-visuels/). Fiches vierges : aucun conseil de soin.
 // Usage : node scripts/fiches-imprimables.mjs   (Chrome installé)
+// Les PDF anglais existent aussi au format US Letter (<fichier>-us-letter.pdf) ;
+// « --letter » ne fabrique que ceux-là. Version Word du bilan : scripts/fiches-word.py.
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -114,44 +116,60 @@ const ids = (a) => `<div class="ids">${a.map(field).join("")}</div>`;
 const page = (w, h, inner) => `<section class="page" style="width:${w}mm;height:${h}mm;padding:13mm 13mm 9mm">${inner}</section>`;
 const box = ([t, hint], flex = 1) => `<div class="box" style="flex:${flex}"><h2>${t}</h2>${hint ? `<p>${hint}</p>` : ""}<div class="lines">${"<i></i>".repeat(12)}</div></div>`;
 
-function pain(t, free) {
+const LETTER = [215.9, 279.2];
+
+function pain(t, free, [w, h] = [210, 296.8], row = 13.6) {
   const widths = [11, 10, 10, 34, 23, 12];
-  return page(210, 296.8, `<h1>${t.title}</h1>${ids(t.ids)}
+  return page(w, h, `<h1>${t.title}</h1>${ids(t.ids)}
     <div class="scale"><span>${t.lo}</span><b>${Array.from({ length: 11 }, (_, i) => `<span>${i}</span>`).join("")}</b><span>${t.hi}</span></div>
     <p class="note">${t.note}</p>
     <table><colgroup>${widths.map((w) => `<col style="width:${w}%">`).join("")}</colgroup><tr>${t.cols.map((c) => `<th>${c}</th>`).join("")}</tr>
-    ${`<tr style="height:13.6mm">${"<td></td>".repeat(6)}</tr>`.repeat(14)}</table>
+    ${`<tr style="height:${row}mm">${"<td></td>".repeat(6)}</tr>`.repeat(14)}</table>
     <div class="end">${t.end.map(field).join("")}<p class="src">${free}</p></div>`);
 }
 
-function log(t, free) {
+function log(t, free, [w, h] = [297, 209.8]) {
   const weeks = [1, 2, 3, 4];
   const sep = (i) => (i % 7 === 0 ? "border-left:2px solid #2563eb" : "");
   const cells = Array.from({ length: 28 }, (_, i) => `<td style="${sep(i)}"></td>`).join("");
-  return page(297, 209.8, `<h1>${t.title}</h1>${ids(t.ids)}<p class="note">${t.note}</p>
+  return page(w, h, `<h1>${t.title}</h1>${ids(t.ids)}<p class="note">${t.note}</p>
     <table><colgroup><col style="width:21%"><col style="width:11%">${'<col style="width:2.4286%">'.repeat(28)}</colgroup>
-    <tr><th rowspan="2">${t.ex}</th><th rowspan="2">${t.dose}</th>${weeks.map((w) => `<th colspan="7" style="${sep(0)}">${t.week} ${w}</th>`).join("")}</tr>
+    <tr><th rowspan="2">${t.ex}</th><th rowspan="2">${t.dose}</th>${weeks.map((n) => `<th colspan="7" style="${sep(0)}">${t.week} ${n}</th>`).join("")}</tr>
     <tr>${Array.from({ length: 28 }, (_, i) => `<th style="padding:1mm 0;${sep(i)}">${t.days[i % 7]}</th>`).join("")}</tr>
     ${`<tr style="height:14.6mm"><td></td><td></td>${cells}</tr>`.repeat(7)}
     <tr style="height:14.6mm"><td colspan="2" style="text-align:left;padding:0 2mm;background:#eff6ff;color:#1e3a8a">${t.pain}</td>${cells}</tr></table>
     <div class="end"><div class="ids" style="margin:0"><div class="f" style="flex:2">${t.end[0]}<i></i></div>${field(t.end[1])}</div><p class="src">${free}</p></div>`);
 }
 
-function bdk(t) {
-  return page(210, 296.8, `<h1>${t.p1}</h1>${t.ids.map(ids).join("")}
+function bdk(t, [w, h] = [210, 296.8]) {
+  return page(w, h, `<h1>${t.p1}</h1>${t.ids.map(ids).join("")}
       <div style="flex:1;display:flex;flex-direction:column;margin-top:2mm">
       ${box(t.motif, 1)}${box(t.def, 1.7)}${box(t.inc, 1.3)}
       <div class="two" style="flex:1.1">${box(t.diag)}${box(t.goal)}</div>
       <div class="box" style="flex:1.5"><h2>${t.plan[0]}</h2><p>${t.plan[1]}</p><div class="lines">${"<i></i>".repeat(12)}</div><div class="ids" style="margin-top:2.5mm;gap:4mm;font-size:9pt">${t.planIds.map(field).join("")}</div></div></div>
       <p class="src">${t.src} · 1/2</p>`) +
-    page(210, 296.8, `<h1>${t.p2}</h1>${ids(t.ids2)}
+    page(w, h, `<h1>${t.p2}</h1>${ids(t.ids2)}
       <div style="flex:1;display:flex;flex-direction:column;margin-top:2mm">${t.after.map(([a, b, f]) => box([a, b], f)).join("")}</div>
       <div class="ids"><div class="f" style="flex:2">${t.ext[0]}<i></i></div>${field(t.ext[1])}</div>${ids(t.sign)}
       <p class="src">${t.src} · 2/2</p>`);
 }
 
 const dir = mkdtempSync(join(tmpdir(), "fiches-"));
-for (const lang of ["fr", "en"]) {
+const printPdf = (file, lang, title, size, body) => {
+  const html = join(dir, `${file}.html`);
+  writeFileSync(html, `<!doctype html><html lang="${lang}"><meta charset="utf-8"><title>${title} · EasyPhysio</title><style>@page{size:${size};margin:0}${CSS}</style>${body}</html>`);
+  execFileSync(CHROME, ["--headless=new", "--disable-gpu", "--no-pdf-header-footer", `--user-data-dir=${join(dir, "chrome")}`, `--print-to-pdf=${resolve(`public/telechargements/${file}.pdf`)}`, pathToFileURL(html).href], { stdio: "ignore" });
+  console.log(file);
+  return html;
+};
+
+for (const [t, body, size] of [
+  [T.en.pain, pain(T.en.pain, T.en.free, LETTER, 12.4), "Letter"],
+  [T.en.log, log(T.en.log, T.en.free, [279.4, 215.7]), "Letter landscape"],
+  [T.en.bdk, bdk(T.en.bdk, LETTER), "Letter"],
+]) printPdf(`${t.file}-us-letter`, "en", t.title ?? t.p1, size, body);
+
+for (const lang of process.argv.includes("--letter") ? [] : ["fr", "en"]) {
   const t = T[lang];
   const sheets = [
     ["douleur", t.pain, pain(t.pain, t.free), "A4"],
@@ -159,17 +177,13 @@ for (const lang of ["fr", "en"]) {
     ["bilan", t.bdk, bdk(t.bdk), "A4"],
   ];
   for (const [id, { file, title, p1 }, body, size] of sheets) {
-    const html = join(dir, `${file}.html`);
-    const pdf = resolve(`public/telechargements/${file}.pdf`);
-    writeFileSync(html, `<!doctype html><html lang="${lang}"><meta charset="utf-8"><title>${title ?? p1} · EasyPhysio</title><style>@page{size:${size};margin:0}${CSS}</style>${body}</html>`);
-    execFileSync(CHROME, ["--headless=new", "--disable-gpu", "--no-pdf-header-footer", `--user-data-dir=${join(dir, "chrome")}`, `--print-to-pdf=${pdf}`, pathToFileURL(html).href], { stdio: "ignore" });
+    const html = printPdf(file, lang, title ?? p1, size, body);
     // Aperçu : la première page, photographiée par Chrome, puis la vignette de la liste des guides.
     const land = size !== "A4";
     const img = join(dir, `${file}.png`);
     execFileSync(CHROME, ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2", `--window-size=${land ? "1122,793" : "793,1121"}`, `--user-data-dir=${join(dir, "chrome")}`, `--screenshot=${img}`, pathToFileURL(html).href], { stdio: "ignore" });
     await sharp(img).resize({ width: land ? 1269 : 900 }).webp({ quality: 82 }).toFile(`public/guide-visuels/fiche-${id}-${lang}.webp`);
     await sharp(img).resize({ width: 800 }).extract({ left: 0, top: 24, width: 800, height: 450 }).webp({ quality: 82 }).toFile(`public/guide-visuels/liste/${SLUG[id]}-${lang}.webp`);
-    console.log(file);
   }
 }
 rmSync(dir, { recursive: true, force: true, maxRetries: 5 });

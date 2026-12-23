@@ -130,7 +130,9 @@ export default async function GuideVisual({ visual: v, locale, className = "" }:
 
   const t = await getTranslations("home.guides");
   const sheet = v.sheet ?? "vierge";
-  const { wide } = SHEETS[sheet];
+  const { wide, word, letter } = SHEETS[sheet];
+  const file = `/telechargements/${SHEETS[sheet][locale]}`;
+  const usLetter = letter && locale === "en";
   return (
     <figure className={`flex items-center gap-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm max-sm:flex-col max-sm:items-start ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element -- capture statique déjà compressée */}
@@ -138,10 +140,16 @@ export default async function GuideVisual({ visual: v, locale, className = "" }:
       <figcaption>
         <p className="font-display text-lg font-semibold leading-snug text-slate-900">{v.title[locale]}</p>
         <p className="mt-1.5 leading-relaxed text-slate-600">{v.text[locale]}</p>
-        <a href={`/telechargements/${SHEETS[sheet][locale]}.pdf`} target="_blank" rel="noopener" className="mt-4 inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700">
+        <a href={`${file}.pdf`} target="_blank" rel="noopener" className="mt-4 inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700">
           <Download className="h-4 w-4" strokeWidth={2} />
           {t("downloadPdf")}
         </a>
+        {(word || usLetter) && (
+          <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+            {word && <a href={`${file}.docx`} download className="font-medium text-blue-700 underline underline-offset-2 hover:text-blue-800">{t("downloadWord")}</a>}
+            {usLetter && <a href={`${file}-us-letter.pdf`} target="_blank" rel="noopener" className="font-medium text-blue-700 underline underline-offset-2 hover:text-blue-800">{t("downloadLetter")}</a>}
+          </p>
+        )}
       </figcaption>
     </figure>
   );

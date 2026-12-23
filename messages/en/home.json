@@ -242,6 +242,8 @@
     "patientCtaNotInvited": "Not invited yet? See the message for my physio",
     "openScreen": "Open this screen in the demo",
     "downloadPdf": "Download the PDF",
+    "downloadWord": "Word version, editable",
+    "downloadLetter": "US Letter PDF",
     "copyCard": {
       "copy": "Copy",
       "copied": "Copied"
@@ -596,10 +598,10 @@
   },
   "productFeatures": {
     "_review": "Draft translation: billing and data wording needs human review",
-    "metaTitle": "EasyPhysio features: home exercise app for physios",
+    "metaTitle": "Home exercise software for physios: EasyPhysio features",
     "metaDescription": "Build video exercise programmes, guide patients on their phone, see sessions done and pain reported. Free for physical therapists. Limits included.",
     "title": "What does EasyPhysio do?",
-    "answer": "EasyPhysio is a home exercise programme (HEP) web app for physiotherapists and physical therapists. You build a programme with exercise videos, your patient follows it on their phone, and you see the sessions done and the pain reported. It is free for the therapist.",
+    "answer": "EasyPhysio is a home exercise programme (HEP) web app for physiotherapists and physical therapists. You build a programme with exercise videos, your patient follows it on their phone, and you see the sessions done and the pain reported. It is free for the therapist, and health data is hosted in France with a certified health-data host (HDS).",
     "demo": "Try the demo",
     "account": "Create an account",
     "updated": "Page checked on {date}",

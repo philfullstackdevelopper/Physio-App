@@ -1515,7 +1515,7 @@ export const GUIDES: Guide[] = [
         faq: [
           { q: "How many exercises should go on the log?", a: "There are 7 lines, but you don't have to fill them. See [the 5 principles of a home programme](/guides/programme-exercices-domicile-patient)." },
           { q: "Is there a sheet with space to draw the exercises?", a: "Yes, the [blank exercise sheet](/guides/fiche-exercices-kine-imprimer-pdf): three exercises, two drawing boxes each." },
-          { q: "Can I photocopy this PDF for my patients?", a: "Yes, freely, with no sign-up and no limit. It is A4; on US Letter paper, choose \"fit to page\"." },
+          { q: "Can I photocopy this PDF for my patients?", a: "Yes, freely, with no sign-up and no limit. It comes in A4 and in US Letter." },
         ],
         sources: [{ label: "Nicolson et al., JOSPT, 2018: diary compared with a sensor (abstract read 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/30053792/" }],
       },
@@ -1609,7 +1609,7 @@ export const GUIDES: Guide[] = [
         faq: [
           { q: "How long should I keep a pain diary?", a: "This one covers 14 days. Your physio or doctor will tell you whether to go on: just print the page again." },
           { q: "Should I write down days without pain?", a: "Yes, write 0. An empty line means you forgot, not that all was well." },
-          { q: "Is the diary really free?", a: "Yes, with no sign-up. You can print and photocopy it. It is A4; on US Letter paper, choose \"fit to page\"." },
+          { q: "Is the diary really free?", a: "Yes, with no sign-up. You can print and photocopy it. It comes in A4 and in US Letter." },
         ],
         sources: [{ label: "Stone et al., Controlled Clinical Trials, 2003: paper and electronic diaries (abstract read 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/12689739/" }],
       },
@@ -1619,14 +1619,14 @@ export const GUIDES: Guide[] = [
     slug: "fiche-bilan-kine-pdf",
     audience: "kine",
     published: "2026-12-22",
-    updated: "2026-12-22",
+    updated: "2026-12-23",
     text: {
       fr: {
-        title: "Fiche de bilan kiné vierge : PDF gratuit, rubriques de la NGAP",
-        seoTitle: "Fiche bilan kiné vierge en PDF gratuit (BDK, NGAP 2026)",
-        seoDescription: "Fiche de bilan-diagnostic kinésithérapique (BDK) vierge en PDF gratuit, avec les rubriques de la NGAP de novembre 2026. Quand l'envoyer au médecin.",
+        title: "Fiche de bilan kiné vierge : PDF et Word gratuits, rubriques de la NGAP",
+        seoTitle: "Fiche bilan kiné vierge : PDF et Word gratuits (BDK)",
+        seoDescription: "Fiche de bilan-diagnostic kinésithérapique (BDK) vierge, en PDF et Word gratuits, avec les rubriques de la NGAP de novembre 2026. Quand l'envoyer au médecin.",
         description: "Une fiche de bilan-diagnostic kinésithérapique vierge en PDF, construite sur la liste de la NGAP, et les règles d'envoi au médecin.",
-        summary: "Cette fiche de bilan kiné vierge est un PDF gratuit de deux pages, à télécharger sans inscription. Elle reprend les rubriques demandées par la NGAP (version du 16 novembre 2026) : le bilan initial, puis le suivi et la fin du traitement. À partir de 10 séances, une fiche synthétique part au médecin prescripteur.",
+        summary: "Cette fiche de bilan kiné vierge est un PDF gratuit de deux pages, à télécharger sans inscription. La même existe en version Word, que vous pouvez modifier. Elle reprend les rubriques demandées par la NGAP (version du 16 novembre 2026) : le bilan initial, puis le suivi et la fin du traitement. À partir de 10 séances, une fiche synthétique part au médecin prescripteur.",
         sections: [
           {
             heading: "Que doit contenir un bilan kiné ?",
@@ -1669,7 +1669,7 @@ export const GUIDES: Guide[] = [
         ],
         faq: [
           { q: "Cette fiche de bilan est-elle obligatoire ?", a: "Non. La NGAP impose un contenu, pas un modèle. Vous pouvez utiliser votre logiciel, une feuille libre ou cette fiche." },
-          { q: "La fiche convient-elle à un bilan de genou, d'épaule ou neurologique ?", a: "Elle donne la trame commune. Les tests propres à chaque région ou à chaque pathologie sont à ajouter dans « Déficiences » : elle n'en propose aucun." },
+          { q: "La fiche convient-elle à un bilan de genou, d'épaule ou neurologique ?", a: "Elle donne la trame commune. Les tests propres à chaque région ou à chaque pathologie sont à ajouter dans « Déficiences » : elle n'en propose aucun. La version Word permet de les écrire une fois pour toutes." },
           { q: "Le patient peut-il demander sa fiche ?", a: "Oui. La fiche synthétique est tenue à la disposition du patient, et du service médical à sa demande." },
         ],
         sources: [
@@ -1677,11 +1677,11 @@ export const GUIDES: Guide[] = [
         ],
       },
       en: {
-        title: "Physiotherapy assessment form: free blank PDF template",
-        seoTitle: "Physiotherapy assessment form: free blank PDF",
-        seoDescription: "Free blank physiotherapy assessment form (PDF, 2 pages): history, findings, function, goals, plan, discharge. And what UK bodies expect in a record.",
+        title: "Physiotherapy assessment form: free blank PDF and Word template",
+        seoTitle: "Physiotherapy assessment form: free PDF and Word",
+        seoDescription: "Free blank physiotherapy assessment form (PDF or Word, 2 pages): history, findings, function, goals, plan, discharge. And what UK bodies expect in a record.",
         description: "A blank two-page physiotherapy assessment form as a free PDF, and what the UK professional bodies expect a record to contain.",
-        summary: "This blank physiotherapy assessment form is a free two-page PDF, with no sign-up: the first assessment, then progress and discharge. In the UK, neither the CSP nor the HCPC sets a compulsory layout. The CSP asks that assessment, treatment and judgement are all recorded, and that written notes are signed with the name printed.",
+        summary: "This blank physiotherapy assessment form is a free two-page PDF, with no sign-up: the first assessment, then progress and discharge. There is also a Word version you can edit. In the UK, neither the CSP nor the HCPC sets a compulsory layout. The CSP asks that assessment, treatment and judgement are all recorded, and that written notes are signed with the name printed.",
         sections: [
           {
             heading: "What does the form cover?",
@@ -1722,8 +1722,8 @@ export const GUIDES: Guide[] = [
         ],
         faq: [
           { q: "Is this a SOAP note template?", a: "The content is close: history is the subjective part, findings and function the objective part, then your impression and plan. The headings are just written out in plain words." },
-          { q: "Can I use the form for a knee, shoulder or neuro assessment?", a: "Yes, as a common frame. It does not suggest any tests: add the ones you use under \"Findings\"." },
-          { q: "Can I print it on US Letter paper?", a: "Yes. It is A4, so choose \"fit to page\" when printing." },
+          { q: "Can I use the form for a knee, shoulder or neuro assessment?", a: "Yes, as a common frame. It does not suggest any tests: add the ones you use under \"Findings\". In the Word version you can type them in once and reuse the form." },
+          { q: "Can I print it on US Letter paper?", a: "Yes, there is a separate US Letter PDF under the main download button. The Word version is A4: change the paper size under Layout." },
         ],
         sources: [
           { label: "Chartered Society of Physiotherapy: record-keeping guidance (read 22/12/2026)", url: "https://www.csp.org.uk/professional-clinical/professional-guidance/record-keeping-guidance" },

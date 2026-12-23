@@ -238,6 +238,8 @@
     "patientCtaNotInvited": "Pas encore invité ? Voir le message pour mon kiné",
     "openScreen": "Ouvrir cet écran dans la démo",
     "downloadPdf": "Télécharger le PDF",
+    "downloadWord": "Version Word, modifiable",
+    "downloadLetter": "PDF au format US Letter",
     "copyCard": {
       "copy": "Copier",
       "copied": "Copié"
@@ -591,10 +593,10 @@
     }
   },
   "productFeatures": {
-    "metaTitle": "Fonctionnalités : ce que fait EasyPhysio pour le kiné",
-    "metaDescription": "Programmes d'exercices en vidéo, séance guidée sur le téléphone du patient, douleur et séances faites visibles par le kiné. Et ce que l'appli ne fait pas.",
+    "metaTitle": "Application kiné : exercices à domicile et suivi patient",
+    "metaDescription": "Exercices en vidéo sur le téléphone du patient, séances faites et douleur visibles par le kiné. Gratuit pour le kiné, données hébergées en France (HDS).",
     "title": "Que fait EasyPhysio ?",
-    "answer": "EasyPhysio est une application web d'exercices à domicile pour les kinés. Vous composez un programme en vidéo, votre patient le suit sur son téléphone, et vous voyez les séances faites et la douleur notée. Elle est gratuite pour le kiné.",
+    "answer": "EasyPhysio est une application web d'exercices à domicile pour les kinés. Vous composez un programme en vidéo, votre patient le suit sur son téléphone, et vous voyez les séances faites et la douleur notée. Elle est gratuite pour le kiné, et les données de santé sont hébergées en France chez un hébergeur certifié HDS.",
     "demo": "Essayer la démo",
     "account": "Créer un compte",
     "updated": "Page vérifiée le {date}",

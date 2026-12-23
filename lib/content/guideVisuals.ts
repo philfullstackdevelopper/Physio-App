@@ -35,11 +35,12 @@ export type GuideVisual =
 
 /** Fiches vierges à télécharger (scripts/fiches-imprimables.mjs). Aperçu : guide-visuels/fiche-<id>-<langue>.webp */
 export type SheetId = "vierge" | "suivi" | "douleur" | "bilan";
-export const SHEETS: Record<SheetId, L & { wide?: boolean }> = {
+/** wide : paysage. word : existe aussi en .docx. letter : la version anglaise existe aussi en US Letter. */
+export const SHEETS: Record<SheetId, L & { wide?: boolean; word?: boolean; letter?: boolean }> = {
   vierge: { fr: "fiche-exercices-kine-vierge", en: "blank-home-exercise-sheet" },
-  suivi: { fr: "suivi-exercices-imprimer", en: "printable-exercise-log", wide: true },
-  douleur: { fr: "carnet-douleur-imprimer", en: "printable-pain-diary" },
-  bilan: { fr: "fiche-bilan-kine-vierge", en: "blank-physiotherapy-assessment-form" },
+  suivi: { fr: "suivi-exercices-imprimer", en: "printable-exercise-log", wide: true, letter: true },
+  douleur: { fr: "carnet-douleur-imprimer", en: "printable-pain-diary", letter: true },
+  bilan: { fr: "fiche-bilan-kine-vierge", en: "blank-physiotherapy-assessment-form", word: true, letter: true },
 };
 
 export interface GuideVisuals {
