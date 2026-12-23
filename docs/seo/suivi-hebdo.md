@@ -220,4 +220,5 @@ Aucun guide n'avait d'image. Modèle suivi : Ahrefs (l'outil montré à chaque �
 **Nouvelle page (FR et EN)** : `/a-propos` et `/en/about`, une fiche de faits datée : ouverture, prix, hébergeur, ce que l'application ne fait pas, avis.
 **Tableaux ajoutés** : `logiciel-exercices-kine-gratuit` (« Quelles applications kiné sont gratuites ? ») et `appli-kine-hebergement-hds` (ce que disent les sites des éditeurs). Relevés les 22 et 23/12, à revérifier chaque mois.
 **Aussi** : descriptions trop longues raccourcies (fonctionnalités, Royaume-Uni, Irlande, États-Unis), nom de la Corse corrigé dans les chiffres par département, `llms.txt`.
+**Reste à faire au prochain passage** : demander à Google l'indexation de `/a-propos` et `/en/about` (refusée le 23/12 : quota du jour dépassé). IndexNow envoyé, pages présentes dans le sitemap. EasyPhysio figure sur la page « logiciels gratuits » de Capterra.
 **À comparer** : vers le 23/01, en reposant les mêmes questions. Guides en mesure jusqu'au 10/01 : non touchés.
