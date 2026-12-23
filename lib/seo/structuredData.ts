@@ -39,7 +39,7 @@ export function organizationLd() {
     address: { "@type": "PostalAddress", addressLocality: "Cergy", postalCode: "95000", addressCountry: "FR" },
     email: "contact@easyphysio.fr",
     contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: "contact@easyphysio.fr", availableLanguage: ["fr", "en"] },
-    founder: { "@type": "Person", name: "Philippe Maupain" },
+    founder: { "@type": "Person", name: "Philippe Maupain", url: `${siteConfig.url}/a-propos` },
     foundingDate: "2026",
     knowsAbout: ["kinésithérapie", "rééducation", "programme d'exercices à domicile", "home exercise programme"],
     // Inscriptions ouvertes dans la plupart des pays depuis décembre 2026.
@@ -115,7 +115,7 @@ export function articleLd(a: { url: string; title: string; description: string; 
     datePublished: a.published,
     dateModified: a.updated,
     inLanguage: a.locale === "en" ? "en" : "fr-FR",
-    author: { "@type": "Person", name: "Philippe Maupain", worksFor: { "@id": ORG_ID } },
+    author: { "@type": "Person", name: "Philippe Maupain", url: `${siteConfig.url}${a.locale === "en" ? "/en/about" : "/a-propos"}`, worksFor: { "@id": ORG_ID } },
     publisher: { "@id": ORG_ID },
     image: `${siteConfig.url}/opengraph-image`,
   };

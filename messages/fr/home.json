@@ -225,10 +225,11 @@
     "kineRules": "Tarifs, règles et vie du cabinet",
     "read": "Lire le guide",
     "updated": "Mis à jour le {date}",
-    "byline": "Par {name}, fondateur d'EasyPhysio",
+    "byline": "Par <link>{name}</link>, fondateur d'EasyPhysio",
     "sources": "Sources",
     "authorTitle": "Qui écrit ces guides",
     "authorBody": "{name} a créé EasyPhysio après sa propre rééducation du ligament croisé antérieur. Ces guides décrivent l'outil et l'organisation du suivi entre les séances ; ils ne remplacent pas l'avis de votre kiné.",
+    "authorMore": "Lire son histoire",
     "more": "À lire aussi",
     "heading": "Le suivi des exercices entre deux séances, expliqué simplement",
     "breadcrumb": "Fil d'Ariane",
@@ -758,6 +759,13 @@
       "title": "Qui est derrière EasyPhysio ?",
       "body": "Philippe Maupain a créé EasyPhysio après sa rééducation du ligament croisé antérieur. Il n'est pas kiné : l'application ne pose aucun diagnostic, et c'est le kiné qui choisit les exercices de chaque patient.",
       "names": "Des cabinets et des organismes de formation portent un nom proche, en France et à l'étranger. Ils n'ont pas de lien avec cette application, dont le site est easyphysio.fr."
+    },
+    "story": {
+      "title": "Pourquoi j'ai créé EasyPhysio",
+      "p1": "Ma rééducation du ligament croisé antérieur a pris du temps, et elle a été très difficile.",
+      "p2": "J'ai passé beaucoup de temps chez moi sans savoir quoi faire. Les séances avec le kiné ne sont qu'une partie de la rééducation. Entre deux rendez-vous, on se retrouve seul avec ses exercices.",
+      "p3": "J'aurais aimé avoir une application qui me montre quoi faire, avec des exercices choisis par mon kiné. C'est ce que fait EasyPhysio : le kiné prépare le programme, le patient ouvre sa séance et suit les vidéos.",
+      "signature": "Philippe Maupain, fondateur d'EasyPhysio"
     },
     "fit": {
       "title": "À qui convient-elle ?",

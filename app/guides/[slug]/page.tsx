@@ -119,7 +119,11 @@ export default async function GuidePage({ params }: Props) {
             {!text.summary && <p className="mt-5 text-lg leading-relaxed text-slate-600">{text.description}</p>}
             {/* Auteur visible (expérience vécue, E-E-A-T) — même nom que articleLd. */}
             <p className="mt-3 text-sm text-slate-500">
-              {t("byline", { name: AUTHOR })} · {t("updated", { date: updated })}
+              {t.rich("byline", {
+                name: AUTHOR,
+                link: (c) => <Link href={localizedHref("/a-propos", locale)} className="underline underline-offset-4 hover:text-slate-900">{c}</Link>,
+              })}{" "}
+              · {t("updated", { date: updated })}
             </p>
           </header>
 
@@ -211,7 +215,10 @@ export default async function GuidePage({ params }: Props) {
 
           <aside className="mt-12 rounded-2xl border border-slate-200/70 bg-white p-5 text-[0.95rem] leading-relaxed text-slate-600">
             <p className="font-semibold text-slate-900">{t("authorTitle")}</p>
-            <p className="mt-1.5">{t("authorBody", { name: AUTHOR })}</p>
+            <p className="mt-1.5">
+              {t("authorBody", { name: AUTHOR })}{" "}
+              <Link href={localizedHref("/a-propos", locale)} className="text-blue-600 underline-offset-4 hover:underline">{t("authorMore")}</Link>
+            </p>
           </aside>
         </article>
 

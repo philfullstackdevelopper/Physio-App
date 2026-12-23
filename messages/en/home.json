@@ -229,10 +229,11 @@
     "kineRules": "Fees, rules and running a practice",
     "read": "Read the guide",
     "updated": "Updated {date}",
-    "byline": "By {name}, founder of EasyPhysio",
+    "byline": "By <link>{name}</link>, founder of EasyPhysio",
     "sources": "Sources",
     "authorTitle": "Who writes these guides",
     "authorBody": "{name} created EasyPhysio after his own anterior cruciate ligament rehab. These guides describe the tool and how follow-up between sessions is organised; they do not replace your physio's advice.",
+    "authorMore": "Read his story",
     "more": "Also worth reading",
     "heading": "Following exercises between physio sessions, explained simply",
     "breadcrumb": "Breadcrumb",
@@ -765,6 +766,13 @@
       "title": "Who is behind EasyPhysio?",
       "body": "Philippe Maupain created EasyPhysio after his own ACL rehab. He is not a physiotherapist: the app makes no diagnosis, and the physio chooses each patient's exercises.",
       "names": "Several clinics and training companies have similar names, in France and abroad. They are not connected to this app, whose website is easyphysio.fr."
+    },
+    "story": {
+      "title": "Why I created EasyPhysio",
+      "p1": "My ACL rehab took time, and it was very difficult.",
+      "p2": "I spent a lot of time at home not knowing what to do. Sessions with the physio are only part of rehab. Between two appointments, you are on your own with your exercises.",
+      "p3": "I would have liked an app that showed me what to do, with exercises chosen by my physio. That is what EasyPhysio does: the physio prepares the programme, and the patient opens the session and follows the videos.",
+      "signature": "Philippe Maupain, founder of EasyPhysio"
     },
     "fit": {
       "title": "Who is it for?",

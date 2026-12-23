@@ -108,6 +108,16 @@ export default async function AboutPage() {
         </ProductSection>
       </div>
 
+      {/* Écrit à partir de ce que Philippe a raconté (2026-12-23) : ne rien y ajouter sans lui. */}
+      <ProductSection title={t("story.title")}>
+        <div className="max-w-prose text-lg leading-relaxed text-slate-700">
+          <p className="mt-4">{t("story.p1")}</p>
+          <p className="mt-4">{t("story.p2")}</p>
+          <p className="mt-4">{t("story.p3")}</p>
+          <p className="mt-4 text-base text-slate-500">{t("story.signature")}</p>
+        </div>
+      </ProductSection>
+
       <ProductSection title={t("fit.title")}>
         <div className="grid gap-x-12 lg:grid-cols-2">
           <div>
