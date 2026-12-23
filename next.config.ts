@@ -45,7 +45,7 @@ const STATIC_CACHED = [
 // redemande la page à chaque visite, mais peut réafficher aussitôt celle qu'il
 // vient de quitter. Uniquement des pages sans donnée personnelle : jamais un
 // espace connecté, la connexion, ni /kine (créneaux d'appel à jour).
-const READING_PAGES = ["/guides", "/guides/:slug", "/fonctionnalites", "/tarifs", "/features", "/pricing", "/chiffres-kinesitherapeutes", "/praticiens", "/mentions-legales"];
+const READING_PAGES = ["/guides", "/guides/:slug", "/fonctionnalites", "/tarifs", "/a-propos", "/features", "/pricing", "/about", "/chiffres-kinesitherapeutes", "/praticiens", "/mentions-legales"];
 const READING_CACHE = "private, no-cache, max-age=0, must-revalidate";
 
 // -----------------------------------------------------------------------------

@@ -52,13 +52,18 @@ export const GUIDES: Guide[] = [
     slug: "logiciel-exercices-kine-gratuit",
     audience: "kine",
     published: "2026-11-16",
-    updated: "2026-12-21",
+    updated: "2026-12-23",
     text: {
       fr: {
-        title: "Logiciel kiné gratuit : exercices à domicile sans abonnement",
+        title: "Logiciel et application kiné gratuits : ce qui l'est vraiment",
+        seoTitle: "Logiciel et application kiné gratuits : 5 offres (2026)",
         summary: "Oui : EasyPhysio est gratuit pour le kiné, sans abonnement ni limite de patients. Le kiné compose des programmes à partir d'exercices filmés, le patient les suit sur son téléphone, et le kiné voit les séances faites et la douleur notée.",
         sources: [
-          { label: "Agence du Numérique en Santé : liste des hébergeurs certifiés HDS (consultée le 21/12/2026)", url: "https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies" }
+          { label: "Agence du Numérique en Santé : liste des hébergeurs certifiés HDS (consultée le 21/12/2026)", url: "https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies" },
+          { label: "Weasyo Pro : offre et tarifs (page lue le 23/12/2026)", url: "https://weasyo.com/pro/" },
+          { label: "KineHub : offre et tarifs (page lue le 23/12/2026)", url: "https://kinehub.fr" },
+          { label: "FullPhysio : offre et tarifs (page lue le 23/12/2026)", url: "https://fullphysio.com" },
+          { label: "Kinedo : offre et tarifs (page lue le 22/12/2026)", url: "https://kinedo.app" }
         ],
         faq: [
           { q: "Existe-t-il un logiciel kiné vraiment gratuit ?", a: "Oui. EasyPhysio est gratuit pour le kiné : pas d'abonnement, pas de limite de patients ni de programmes. C'est le patient qui choisit de souscrire au suivi entre les séances." },
@@ -91,6 +96,46 @@ export const GUIDES: Guide[] = [
             ],
           },
           {
+            heading: "Quelles applications kiné sont gratuites ?",
+            paragraphs: [
+              "Cinq offres gratuites pour le kiné, relevées sur les sites des éditeurs les 22 et 23 décembre 2026. « Gratuit » n'y veut pas dire la même chose partout."
+            ],
+            table: {
+              columns: [
+                "Application",
+                "Ce qui est gratuit",
+                "La limite"
+              ],
+              rows: [
+                [
+                  "EasyPhysio",
+                  "Programmes en vidéo, suivi des séances et de la douleur, messagerie, patients illimités",
+                  "Le patient paie son accès après la phase pilote"
+                ],
+                [
+                  "Weasyo Pro",
+                  "Envoi de programmes d'exercices, sans limite de nombre",
+                  "Hébergeur des données non indiqué sur la page lue"
+                ],
+                [
+                  "KineHub (HubFree)",
+                  "Agenda, dossier patient, questionnaires, patients illimités",
+                  "Exercices, appli patient et messagerie à partir de 19 € par mois"
+                ],
+                [
+                  "FullPhysio",
+                  "Version gratuite avec une partie des contenus",
+                  "3 patients au maximum, puis 25 € par mois"
+                ],
+                [
+                  "Kinedo",
+                  "Version gratuite",
+                  "3 patients au maximum"
+                ]
+              ]
+            }
+          },
+          {
             heading: "Ce que coûtent les autres",
             paragraphs: [
               "La plupart des logiciels d'exercices demandent un abonnement mensuel au kiné, souvent entre 19 et 50 €, qu'il suive deux patients ou quarante. Les prix de douze logiciels, relevés sur leurs sites : [comparatif 2026](/guides/comparatif-logiciel-exercices-kine).",
@@ -120,10 +165,15 @@ export const GUIDES: Guide[] = [
         ],
       },
       en: {
-        title: "Free exercise software for physios: home programmes",
+        title: "Free exercise software for physios: what is really free",
+        seoTitle: "Free exercise software for physios: 5 plans (2026)",
         summary: "Yes: EasyPhysio is free for physios, with no subscription and no patient limit. The physio builds programs from filmed exercises, the patient follows them on their phone, and the physio sees sessions done and pain rated.",
         sources: [
-          { label: "Agence du Numérique en Santé: list of HDS-certified hosts (read on 21/12/2026)", url: "https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies" }
+          { label: "Agence du Numérique en Santé: list of HDS-certified hosts (read on 21/12/2026)", url: "https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies" },
+          { label: "Weasyo Pro: plans and prices (page read on 23/12/2026)", url: "https://weasyo.com/pro/" },
+          { label: "KineHub: plans and prices (page read on 23/12/2026)", url: "https://kinehub.fr" },
+          { label: "FullPhysio: plans and prices (page read on 23/12/2026)", url: "https://fullphysio.com" },
+          { label: "Kinedo: plans and prices (page read on 22/12/2026)", url: "https://kinedo.app" }
         ],
         faq: [
           { q: "Is there truly free physio exercise software?", a: "Yes. EasyPhysio is free for the physio: no subscription, no limit on patients or programs. The patient chooses whether to subscribe to follow-up between sessions." },
@@ -156,9 +206,49 @@ export const GUIDES: Guide[] = [
             ],
           },
           {
+            heading: "Which physio apps are free?",
+            paragraphs: [
+              "Five plans that cost the physio nothing, taken from the vendors' sites on 22 and 23 December 2026. All but EasyPhysio are mainly aimed at physios in France. \"Free\" doesn't mean the same thing everywhere."
+            ],
+            table: {
+              columns: [
+                "App",
+                "What is free",
+                "The limit"
+              ],
+              rows: [
+                [
+                  "EasyPhysio",
+                  "Video programmes, session and pain tracking, messaging, unlimited patients",
+                  "The patient pays for access after the pilot phase"
+                ],
+                [
+                  "Weasyo Pro",
+                  "Sending exercise programmes, with no cap on the number",
+                  "Data host not stated on the page we read"
+                ],
+                [
+                  "KineHub (HubFree)",
+                  "Diary, patient records, questionnaires, unlimited patients",
+                  "Exercises, patient app and messaging from €19 a month"
+                ],
+                [
+                  "FullPhysio",
+                  "Free version with part of the content",
+                  "3 patients at most, then €25 a month"
+                ],
+                [
+                  "Kinedo",
+                  "Free version",
+                  "3 patients at most"
+                ]
+              ]
+            }
+          },
+          {
             heading: "What the others cost",
             paragraphs: [
-              "Most exercise software charges the physio a monthly subscription, often between €19 and €50, whether they follow two patients or forty. Prices of ten tools, taken from their own sites: [2026 comparison](/guides/comparatif-logiciel-exercices-kine).",
+              "Most exercise software charges the physio a monthly subscription, often between €19 and €50, whether they follow two patients or forty. Prices of twelve tools, taken from their own sites: [2026 comparison](/guides/comparatif-logiciel-exercices-kine).",
             ],
           },
           {
@@ -3434,7 +3524,7 @@ export const GUIDES: Guide[] = [
     slug: "appli-kine-hebergement-hds",
     audience: "kine",
     published: "2026-11-25",
-    updated: "2026-12-22",
+    updated: "2026-12-23",
     text: {
       fr: {
         title: "Quelle application kiné est hébergée HDS ? Comment le vérifier",
@@ -3509,6 +3599,66 @@ export const GUIDES: Guide[] = [
             ]
           },
           {
+            heading: "Applications de suivi entre les séances : ce que disent leurs sites",
+            paragraphs: [
+              "Huit applications utilisées par des kinés en France et la nôtre, d'après leurs pages publiques lues le 23 décembre 2026. Nous n'avons pas contrôlé leurs certificats : demandez le nom de l'hébergeur, puis cherchez-le dans la liste officielle."
+            ],
+            table: {
+              columns: [
+                "Application",
+                "Ce que dit l'éditeur",
+                "Lieu annoncé"
+              ],
+              rows: [
+                [
+                  "EasyPhysio",
+                  "Scalingo, certifié HDS 2.0 (certificat n° 38436-2)",
+                  "France"
+                ],
+                [
+                  "Andrew",
+                  "Hébergement et exploitation certifiés HDS",
+                  "France"
+                ],
+                [
+                  "Axomove",
+                  "Hébergeur certifié HDS et ISO 27001",
+                  "France"
+                ],
+                [
+                  "KineHub",
+                  "Serveurs certifiés HDS",
+                  "France"
+                ],
+                [
+                  "MonAssistantKiné",
+                  "Hébergeur certifié HDS",
+                  "France"
+                ],
+                [
+                  "Physiom",
+                  "Hébergeurs certifiés HDS",
+                  "France et Europe"
+                ],
+                [
+                  "FullPhysio",
+                  "Certification HDS",
+                  "Union européenne"
+                ],
+                [
+                  "Hexfit",
+                  "Conforme HDS, sur AWS",
+                  "Europe pour les comptes européens"
+                ],
+                [
+                  "Kinevolu",
+                  "Hébergement certifié HDS",
+                  "Non précisé sur la page lue"
+                ]
+              ]
+            }
+          },
+          {
             heading: "Et les logiciels étrangers ?",
             paragraphs: [
               "Nous avons relevé les réponses publiques de quelques-uns : [Physitrack](/guides/alternative-physitrack) (Francfort), [Wibbi](/guides/alternative-wibbi-physiotec) (Allemagne), [Rehab My Patient](/guides/alternative-rehab-my-patient) (Londres). Le [comparatif des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine) ajoute les prix.",
@@ -3517,6 +3667,38 @@ export const GUIDES: Guide[] = [
           }
         ],
         sources: [
+          {
+            label: "KineHub : hébergement des données (page lue le 23/12/2026)",
+            url: "https://kinehub.fr"
+          },
+          {
+            label: "Kinevolu : hébergement des données (page lue le 23/12/2026)",
+            url: "https://kinevolu.fr"
+          },
+          {
+            label: "Physiom : hébergement des données (page lue le 23/12/2026)",
+            url: "https://physiom.tech"
+          },
+          {
+            label: "Andrew : hébergement des données (page lue le 23/12/2026)",
+            url: "https://andrewapp.com"
+          },
+          {
+            label: "FullPhysio : hébergement des données (page lue le 23/12/2026)",
+            url: "https://fullphysio.com"
+          },
+          {
+            label: "Axomove : hébergement des données (page lue le 23/12/2026)",
+            url: "https://axomove.com"
+          },
+          {
+            label: "MonAssistantKiné : hébergement des données (page lue le 23/12/2026)",
+            url: "https://monassistantkine.fr"
+          },
+          {
+            label: "Hexfit : hébergement des données (page lue le 23/12/2026)",
+            url: "https://hexfit.com"
+          },
           {
             label: "Agence du Numérique en Santé : liste des hébergeurs certifiés HDS (consultée le 20/12/2026)",
             url: "https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies"
@@ -3612,6 +3794,66 @@ export const GUIDES: Guide[] = [
             ]
           },
           {
+            heading: "Apps for follow-up between sessions: what their sites say",
+            paragraphs: [
+              "Eight apps used by physios in France, and ours, based on their public pages read on 23 December 2026. We have not checked their certificates: ask for the host's name, then look it up in the official list."
+            ],
+            table: {
+              columns: [
+                "App",
+                "What the vendor says",
+                "Stated location"
+              ],
+              rows: [
+                [
+                  "EasyPhysio",
+                  "Scalingo, HDS 2.0 certified (certificate no. 38436-2)",
+                  "France"
+                ],
+                [
+                  "Andrew",
+                  "HDS-certified hosting and operation",
+                  "France"
+                ],
+                [
+                  "Axomove",
+                  "Host certified HDS and ISO 27001",
+                  "France"
+                ],
+                [
+                  "KineHub",
+                  "HDS-certified servers",
+                  "France"
+                ],
+                [
+                  "MonAssistantKiné",
+                  "HDS-certified host",
+                  "France"
+                ],
+                [
+                  "Physiom",
+                  "HDS-certified hosts",
+                  "France and Europe"
+                ],
+                [
+                  "FullPhysio",
+                  "HDS certification",
+                  "European Union"
+                ],
+                [
+                  "Hexfit",
+                  "HDS compliant, on AWS",
+                  "Europe for European accounts"
+                ],
+                [
+                  "Kinevolu",
+                  "HDS-certified hosting",
+                  "Not stated on the page we read"
+                ]
+              ]
+            }
+          },
+          {
             heading: "What about foreign software?",
             paragraphs: [
               "We noted the public answers of a few vendors: [Physitrack](/guides/alternative-physitrack) (Frankfurt), [Wibbi](/guides/alternative-wibbi-physiotec) (Germany), [Rehab My Patient](/guides/alternative-rehab-my-patient) (London). The [exercise software comparison](/guides/comparatif-logiciel-exercices-kine) adds prices.",
@@ -3620,6 +3862,38 @@ export const GUIDES: Guide[] = [
           }
         ],
         sources: [
+          {
+            label: "KineHub: data hosting (page read on 23/12/2026)",
+            url: "https://kinehub.fr"
+          },
+          {
+            label: "Kinevolu: data hosting (page read on 23/12/2026)",
+            url: "https://kinevolu.fr"
+          },
+          {
+            label: "Physiom: data hosting (page read on 23/12/2026)",
+            url: "https://physiom.tech"
+          },
+          {
+            label: "Andrew: data hosting (page read on 23/12/2026)",
+            url: "https://andrewapp.com"
+          },
+          {
+            label: "FullPhysio: data hosting (page read on 23/12/2026)",
+            url: "https://fullphysio.com"
+          },
+          {
+            label: "Axomove: data hosting (page read on 23/12/2026)",
+            url: "https://axomove.com"
+          },
+          {
+            label: "MonAssistantKiné: data hosting (page read on 23/12/2026)",
+            url: "https://monassistantkine.fr"
+          },
+          {
+            label: "Hexfit: data hosting (page read on 23/12/2026)",
+            url: "https://hexfit.com"
+          },
           {
             label: "Agence du Numérique en Santé: list of HDS-certified hosts (checked 20/12/2026)",
             url: "https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies"

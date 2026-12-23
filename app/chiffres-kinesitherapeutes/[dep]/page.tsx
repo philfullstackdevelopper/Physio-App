@@ -25,6 +25,9 @@ export function generateStaticParams() {
   return DEPS.map((d) => ({ dep: depSlug(d) }));
 }
 
+/** « Corse (2A et 2B) » suivi de son code répéterait les numéros. */
+const depName = (d: DepStat) => (d.code === "20" ? "Corse" : d.name);
+
 const growth = (d: DepStat) => d.n2026 / d.n2017 - 1;
 
 function fmt(locale: Locale) {
@@ -46,7 +49,7 @@ export async function generateMetadata({ params }: Props) {
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations("home.kineStats.dep");
   const { n, code } = fmt(locale);
-  const args = { name: d.name, code: code(d), count: n(d.n2026), density: n(d.density, 1), national: n(NATIONAL.density, 1), region: d.region };
+  const args = { name: depName(d), code: code(d), count: n(d.n2026), density: n(d.density, 1), national: n(NATIONAL.density, 1), region: d.region };
   const { canonical } = bilingualAlternates(`${BASE}/${depSlug(d)}`, locale);
   return {
     title: { absolute: t("metaTitle", args) },
@@ -74,7 +77,7 @@ export default async function DepPage({ params }: Props) {
   const above = d.density >= NATIONAL.density;
   const gap = Math.round(Math.abs(d.density / NATIONAL.density - 1) * 100);
   const g = growth(d);
-  const base = { name: d.name, code: code(d), region: d.region, count: n(d.n2026), density: n(d.density, 1), national: n(NATIONAL.density, 1) };
+  const base = { name: depName(d), code: code(d), region: d.region, count: n(d.n2026), density: n(d.density, 1), national: n(NATIONAL.density, 1) };
   const cmp = { ...base, gap, rank: ord(rank), total };
 
   const region = DEPS.filter((x) => x.region === d.region).sort((a, b) => b.density - a.density);
@@ -111,7 +114,7 @@ export default async function DepPage({ params }: Props) {
           breadcrumbLd([
             { name: siteConfig.name, url: `${siteConfig.url}${localizedHref("/", locale)}` },
             { name: t("breadcrumb"), url: `${siteConfig.url}${localizedHref(BASE, locale)}` },
-            { name: `${d.name} (${code(d)})`, url },
+            { name: `${depName(d)} (${code(d)})`, url },
           ]),
           faqLd(faq),
         )}
@@ -120,7 +123,7 @@ export default async function DepPage({ params }: Props) {
         <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-sm text-slate-500">
           <Link href={localizedHref(BASE, locale)} className="hover:text-slate-900">{t("breadcrumb")}</Link>
           <ChevronRight className="h-3.5 w-3.5" aria-hidden />
-          <span className="text-slate-700">{d.name}</span>
+          <span className="text-slate-700">{depName(d)}</span>
         </nav>
         <header className="mt-4 max-w-3xl">
           <h1 className="font-display text-3xl font-semibold leading-[1.1] tracking-tight text-slate-900 sm:text-[2.4rem]">{t("heading", base)}</h1>
@@ -162,7 +165,7 @@ export default async function DepPage({ params }: Props) {
           <p className={`${p} max-w-3xl`}>{region.length > 1 ? t("regionRank", { rank: ord(regionRank), count: region.length }) : t("regionAlone", { region: d.region })}</p>
           <div className={`mt-6 grid gap-6 ${box ? "md:grid-cols-[minmax(0,20rem)_1fr]" : ""}`}>
             {box && (
-              <svg viewBox={box} role="img" aria-label={t("mapAlt", { region: d.region, name: d.name })} className="h-auto w-full max-w-sm rounded-2xl border border-slate-200/70 bg-white p-3 shadow-sm">
+              <svg viewBox={box} role="img" aria-label={t("mapAlt", { region: d.region, name: depName(d) })} className="h-auto w-full max-w-sm rounded-2xl border border-slate-200/70 bg-white p-3 shadow-sm">
                 {region.filter((x) => DEP_PATHS[x.code]).map((x) => (
                   <path key={x.code} d={DEP_PATHS[x.code]} fill={densityColor(x.density)} stroke="#ffffff" strokeWidth={0.8} />
                 ))}
@@ -183,7 +186,7 @@ export default async function DepPage({ params }: Props) {
                   {region.map((x) => (
                     <tr key={x.code} className={x.code === d.code ? "bg-blue-50/60" : undefined}>
                       <th scope="row" className="px-3 py-2.5 text-left font-medium text-slate-900">
-                        {x.code === d.code ? x.name : <Link href={href(x)} className={link}>{x.name}</Link>}{" "}
+                        {x.code === d.code ? depName(x) : <Link href={href(x)} className={link}>{depName(x)}</Link>}{" "}
                         <span className="font-normal text-slate-500">({code(x)})</span>
                       </th>
                       <td className="px-3 py-2.5 text-right">{n(x.n2026)}</td>
@@ -202,7 +205,7 @@ export default async function DepPage({ params }: Props) {
           <ul className="mt-4 space-y-2">
             {near.map((x) => (
               <li key={x.code} className="text-slate-700">
-                <Link href={href(x)} className={link}>{x.name} ({code(x)})</Link>
+                <Link href={href(x)} className={link}>{depName(x)} ({code(x)})</Link>
                 <span className="tabular-nums"> · {n(x.density, 1)} · {ord(depRank(x))}</span>
               </li>
             ))}

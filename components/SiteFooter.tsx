@@ -15,6 +15,7 @@ const COLUMNS = [
       { href: "/#comparaison", label: "comparison" },
       { href: "/fonctionnalites", label: "features" },
       { href: "/tarifs", label: "pricing" },
+      { href: "/a-propos", label: "about" },
       { href: "/guides", label: "guides" },
       // Démo sans compte : liée depuis toutes les pages publiques (SEO, 2026-11-25).
       { href: "/demo", label: "demo" },

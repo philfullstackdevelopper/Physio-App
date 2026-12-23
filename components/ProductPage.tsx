@@ -6,7 +6,7 @@ import GuidesShell, { GuideCta } from "@/components/GuidesShell";
 // dans le premier paragraphe, les titres sont les questions qu'on se pose.
 
 /** Date à avancer à chaque relecture des deux pages. */
-export const PRODUCT_PAGES_CHECKED = "2026-12-22";
+export const PRODUCT_PAGES_CHECKED = "2026-12-23";
 
 const BUTTON = "inline-flex items-center justify-center rounded-full px-6 py-3 font-medium transition active:scale-95";
 

@@ -61,6 +61,7 @@ test("guides", () => assertCovered(pagesUnder("app/guides"), GUIDES_MESSAGES));
 test("calculateurs intégrés", () => assertCovered(pagesUnder("app/embed"), GUIDES_MESSAGES));
 test("fonctionnalités", () => assertCovered(pagesUnder("app/fonctionnalites"), GUIDES_MESSAGES));
 test("pages par pays", () => assertCovered(pagesUnder("app/home-exercise-software"), GUIDES_MESSAGES));
+test("à propos", () => assertCovered(pagesUnder("app/a-propos"), GUIDES_MESSAGES));
 test("tarifs", () => assertCovered(pagesUnder("app/tarifs"), PRICING_MESSAGES));
 test("chiffres", () => assertCovered(pagesUnder("app/chiffres-kinesitherapeutes"), STATS_MESSAGES));
 test("connexion", () => assertCovered(pagesUnder("app/login"), LOGIN_MESSAGES));

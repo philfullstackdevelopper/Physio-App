@@ -22,6 +22,7 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [Réserver un premier appel (kinés)](https://easyphysio.fr/kine): présentation en visio pour les kinés, avec Philippe Maupain
 - [Fonctionnalités](https://easyphysio.fr/fonctionnalites): ce que l'appli fait et ne fait pas
 - [Tarifs](https://easyphysio.fr/tarifs): 0 € pour le kiné, prix du patient offre par offre
+- [À propos](https://easyphysio.fr/a-propos): fiche d'identité, prix, hébergement HDS, éditeur, avis et limites
 - [Guides](https://easyphysio.fr/guides): articles pour kinés et patients
 - [Logiciel d'exercices kiné gratuit](https://easyphysio.fr/guides/logiciel-exercices-kine-gratuit)
 - [Logiciel d'exercices kiné : comparatif des prix](https://easyphysio.fr/guides/comparatif-logiciel-exercices-kine)
@@ -66,6 +67,7 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [Book a first call, for physios (English)](https://easyphysio.fr/en/kine)
 - [Features (English)](https://easyphysio.fr/en/features): what the app does and does not do
 - [Pricing (English)](https://easyphysio.fr/en/pricing): free for the physio, what the patient pays
+- [About (English)](https://easyphysio.fr/en/about): key facts, pricing, data hosting, publisher, reviews and limits
 - [Home exercise software for UK physios](https://easyphysio.fr/en/home-exercise-software/uk): prices, UK GDPR, HCPC
 - [Home exercise software in Ireland](https://easyphysio.fr/en/home-exercise-software/ireland)
 - [HEP software for US physical therapists](https://easyphysio.fr/en/home-exercise-software/us): prices and HIPAA; EasyPhysio does not offer a BAA

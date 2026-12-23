@@ -17,7 +17,7 @@
   "footer": {
     "tagline": "Les programmes de rééducation de votre kiné, suivis sérieusement à la maison.",
     "hosting": "Vos données sont hébergées en France et ne sont jamais revendues.",
-    "changelog": "<b>Octobre 2026</b> · messagerie repensée, kinés vérifiés automatiquement par leur numéro RPPS.",
+    "changelog": "<b>Décembre 2026</b> · inscription ouverte aux kinés de la plupart des pays.",
     "columns": {
       "product": "Produit",
       "space": "Espace",
@@ -35,7 +35,8 @@
       "legalNotice": "Mentions légales",
       "guides": "Guides",
       "demo": "Démo sans inscription",
-      "features": "Fonctionnalités"
+      "features": "Fonctionnalités",
+      "about": "À propos"
     },
     "copyright": "© 2026 EasyPhysio · fait en France, entre deux séances de kiné",
     "illustrations": "Certaines illustrations :"
@@ -590,7 +591,7 @@
   },
   "productFeatures": {
     "metaTitle": "Fonctionnalités : ce que fait EasyPhysio pour le kiné",
-    "metaDescription": "Programmes d'exercices en vidéo, séance guidée sur le téléphone du patient, douleur et séances faites visibles par le kiné. Ce que l'appli fait, et ce qu'elle ne fait pas.",
+    "metaDescription": "Programmes d'exercices en vidéo, séance guidée sur le téléphone du patient, douleur et séances faites visibles par le kiné. Et ce que l'appli ne fait pas.",
     "title": "Que fait EasyPhysio ?",
     "answer": "EasyPhysio est une application web d'exercices à domicile pour les kinés. Vous composez un programme en vidéo, votre patient le suit sur son téléphone, et vous voyez les séances faites et la douleur notée. Elle est gratuite pour le kiné.",
     "demo": "Essayer la démo",
@@ -715,6 +716,78 @@
       "q4": {
         "q": "Et si mon patient n'est pas en France ?",
         "a": "Le prix est fixé en euros. À la page de paiement, Stripe peut l'afficher dans la monnaie du patient."
+      }
+    }
+  },
+  "productAbout": {
+    "metaTitle": "EasyPhysio, c'est quoi ? Prix, avis et données de santé",
+    "metaDescription": "Application de suivi à domicile pour kinés, ouverte depuis novembre 2026. Prix, hébergement HDS en France, avis, éditeur et limites, en une page.",
+    "title": "EasyPhysio, c'est quoi ?",
+    "answer": "EasyPhysio est une application web française qui permet au kiné de prescrire des exercices en vidéo et de suivre ce que son patient fait entre les séances. Elle est gratuite pour le kiné, sans limite de patients, et ses données de santé sont hébergées en France chez un hébergeur certifié HDS.",
+    "pilot": "Phase pilote : jusqu'au {date}, l'accès est gratuit pour tous les patients, sans carte bancaire.",
+    "updated": "Informations vérifiées le {date}",
+    "demo": "Essayer la démo",
+    "account": "Créer un compte",
+    "facts": {
+      "title": "La fiche en bref",
+      "what": "Ce que c'est",
+      "whatV": "Une application web pour kinés et patients, sur ordinateur, tablette et téléphone, en français et en anglais. Rien à installer.",
+      "open": "Ouverte ?",
+      "openV": "Oui. Les kinés peuvent créer leur compte depuis novembre 2026, en France et, depuis décembre 2026, dans la plupart des pays.",
+      "price": "Prix pour le kiné",
+      "priceV": "0 €, sans abonnement, sans commission et sans limite de patients.",
+      "pricePatient": "Prix pour le patient",
+      "pricePatientV": "De {low} € à {high} € par mois selon l'engagement, plus le programme du kiné, au prix que celui-ci fixe ({kine} € par défaut). <link>Le détail des tarifs</link>.",
+      "exercises": "Exercices",
+      "exercisesV": "{count} exercices filmés. Le kiné peut aussi ajouter les siens, avec sa vidéo.",
+      "data": "Données de santé",
+      "dataV": "Hébergées en France chez Scalingo, certifié HDS (certificat LNE n° 38436-2, valable jusqu'au 11 septembre 2028). <link>Comment vérifier un hébergeur HDS</link>.",
+      "limits": "Ce qu'elle ne fait pas",
+      "limitsV": "Pas de facturation SESAM-Vitale, pas d'agenda, pas de téléconsultation, pas d'analyse du mouvement par caméra. <link>Toutes les fonctionnalités</link>.",
+      "publisher": "Éditeur",
+      "publisherV": "Philippe Maupain, entreprise française créée en 2026, SIREN 132 628 306. <link>Mentions légales</link>.",
+      "contact": "Contact",
+      "contactV": "contact@easyphysio.fr"
+    },
+    "reviews": {
+      "title": "Quels sont les avis sur EasyPhysio ?",
+      "body": "Il n'y a pas encore d'avis publié : l'application a ouvert aux kinés en novembre 2026. Nous préférons l'écrire plutôt que d'afficher des témoignages invérifiables. Pour vous faire votre idée, la démo s'ouvre sans compte.",
+      "where": "Si vous l'utilisez, votre avis, bon ou mauvais, a sa place sur <g2>G2</g2>, <capterra>Capterra</capterra>, <getapp>GetApp</getapp> ou <advice>Software Advice</advice>."
+    },
+    "who": {
+      "title": "Qui est derrière EasyPhysio ?",
+      "body": "Philippe Maupain a créé EasyPhysio après sa rééducation du ligament croisé antérieur. Il n'est pas kiné : l'application ne pose aucun diagnostic, et c'est le kiné qui choisit les exercices de chaque patient.",
+      "names": "Des cabinets et des organismes de formation portent un nom proche, en France et à l'étranger. Ils n'ont pas de lien avec cette application, dont le site est easyphysio.fr."
+    },
+    "fit": {
+      "title": "À qui convient-elle ?",
+      "yes": "Elle convient si vous voulez",
+      "y1": "envoyer un programme d'exercices en vidéo sans payer d'abonnement ;",
+      "y2": "savoir quelles séances ont été faites, et avec quelle douleur ;",
+      "y3": "échanger avec le patient et ajuster son programme entre deux rendez-vous.",
+      "no": "Prenez un autre outil s'il vous faut",
+      "n1": "un logiciel de facturation ou de télétransmission ;",
+      "n2": "un agenda, un dossier patient complet ou la visio ;",
+      "n3": "une bibliothèque de plusieurs milliers d'exercices : la nôtre en compte {count} en vidéo.",
+      "more": "Pour les autres solutions, voir <link>notre comparatif des logiciels d'exercices pour kinés</link>, prix relevés à l'appui."
+    },
+    "faqTitle": "Questions fréquentes",
+    "faq": {
+      "q1": {
+        "q": "EasyPhysio est-elle vraiment gratuite pour le kiné ?",
+        "a": "Oui. Le kiné ne paie ni abonnement ni commission. EasyPhysio est financée par l'accès que paie le patient. Seuls les frais de carte de Stripe sont retenus quand un patient règle le programme de son kiné."
+      },
+      "q2": {
+        "q": "EasyPhysio est-elle déjà ouverte ?",
+        "a": "Oui, depuis novembre 2026. Le kiné crée son compte sur easyphysio.fr, puis invite ses patients. Le patient ne s'inscrit pas seul : il lui faut l'invitation de son kiné."
+      },
+      "q3": {
+        "q": "Où sont stockées les données des patients ?",
+        "a": "En France, chez Scalingo, hébergeur certifié HDS (hébergeur de données de santé). Elles ne sont pas revendues. Le patient peut exporter ses données ou supprimer son compte depuis l'application."
+      },
+      "q4": {
+        "q": "Y a-t-il une application sur l'App Store ou Google Play ?",
+        "a": "Pas encore. EasyPhysio s'utilise dans le navigateur du téléphone. Une version pour les deux magasins est en préparation."
       }
     }
   }

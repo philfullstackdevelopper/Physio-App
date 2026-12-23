@@ -36,8 +36,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...bilingual("/", seoPass, "monthly", 1),
     ...bilingual("/kine", new Date("2026-12-21"), "monthly", 0.9),
-    ...bilingual("/fonctionnalites", new Date("2026-12-22"), "monthly", 0.9),
+    ...bilingual("/fonctionnalites", new Date("2026-12-23"), "monthly", 0.9),
     ...bilingual("/tarifs", new Date("2026-12-22"), "monthly", 0.9),
+    ...bilingual("/a-propos", new Date("2026-12-23"), "monthly", 0.9),
     ...bilingual("/guides", seoPass, "weekly", 0.8),
     ...bilingual("/chiffres-kinesitherapeutes", new Date("2026-12-14"), "monthly", 0.8),
     // Une page par département (2026-12-16), en français seulement : la version

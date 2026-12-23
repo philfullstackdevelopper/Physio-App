@@ -212,3 +212,12 @@ Aucun guide n'avait d'image. Modèle suivi : Ahrefs (l'outil montré à chaque �
 **Changés** : `appli-kine-hebergement-hds`, `alternative-hep2go` (titre, titre Google, premier paragraphe), `fiche-bilan-kine-pdf` (premier paragraphe). Questions 5, 8 et 11 de `questions-ia.md`. Rien d'autre dans les pages.
 **À comparer** : vers le 22/01, en refaisant les questions. La page facturation (question 7) attend le 10/01.
 **Listes d'autres sites** : tool-advisor.fr exige 250 clients et 10 avis vérifiés pour l'annuaire gratuit. Ne pas demander avant.
+
+### 23/12/2026 : fiche « EasyPhysio, c'est quoi ? » et tableaux comparatifs (GEO)
+
+**Google, 28 jours (lu le 23/12)** : 47 clics, 3 150 affichages, position 21,6 (le 21/12 : 37, 2 290, 22,6).
+**Test IA du 23/12, dans Chrome** : Perplexity recommande EasyPhysio 2 fois sur 3 ; l'aperçu IA de Google 0 sur 5. Google nous croit encore en pré-lancement, sans prix publics, et nous confond avec « Easy Physio & Praxa Formation ».
+**Nouvelle page (FR et EN)** : `/a-propos` et `/en/about`, une fiche de faits datée : ouverture, prix, hébergeur, ce que l'application ne fait pas, avis.
+**Tableaux ajoutés** : `logiciel-exercices-kine-gratuit` (« Quelles applications kiné sont gratuites ? ») et `appli-kine-hebergement-hds` (ce que disent les sites des éditeurs). Relevés les 22 et 23/12, à revérifier chaque mois.
+**Aussi** : descriptions trop longues raccourcies (fonctionnalités, Royaume-Uni, Irlande, États-Unis), nom de la Corse corrigé dans les chiffres par département, `llms.txt`.
+**À comparer** : vers le 23/01, en reposant les mêmes questions. Guides en mesure jusqu'au 10/01 : non touchés.
