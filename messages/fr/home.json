@@ -239,6 +239,7 @@
     "openScreen": "Ouvrir cet écran dans la démo",
     "downloadPdf": "Télécharger le PDF",
     "downloadWord": "Version Word, modifiable",
+    "downloadExcel": "Version Excel, avec les totaux",
     "downloadLetter": "PDF au format US Letter",
     "copyCard": {
       "copy": "Copier",

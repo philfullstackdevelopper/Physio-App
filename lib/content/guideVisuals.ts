@@ -36,11 +36,11 @@ export type GuideVisual =
 /** Fiches vierges à télécharger (scripts/fiches-imprimables.mjs). Aperçu : guide-visuels/fiche-<id>-<langue>.webp */
 export type SheetId = "vierge" | "suivi" | "douleur" | "bilan";
 /** wide : paysage. word : existe aussi en .docx. letter : la version anglaise existe aussi en US Letter. */
-export const SHEETS: Record<SheetId, L & { wide?: boolean; word?: boolean; letter?: boolean }> = {
+export const SHEETS: Record<SheetId, L & { wide?: boolean; edit?: "docx" | "xlsx"; letter?: boolean }> = {
   vierge: { fr: "fiche-exercices-kine-vierge", en: "blank-home-exercise-sheet" },
-  suivi: { fr: "suivi-exercices-imprimer", en: "printable-exercise-log", wide: true, letter: true },
+  suivi: { fr: "suivi-exercices-imprimer", en: "printable-exercise-log", wide: true, edit: "xlsx", letter: true },
   douleur: { fr: "carnet-douleur-imprimer", en: "printable-pain-diary", letter: true },
-  bilan: { fr: "fiche-bilan-kine-vierge", en: "blank-physiotherapy-assessment-form", word: true, letter: true },
+  bilan: { fr: "fiche-bilan-kine-vierge", en: "blank-physiotherapy-assessment-form", edit: "docx", letter: true },
 };
 
 export interface GuideVisuals {
@@ -230,7 +230,7 @@ export const GUIDE_VISUALS: Record<string, GuideVisuals> = {
         { label: { fr: "Axomove Exercices", en: "Axomove Exercises" }, value: 30, display: { fr: "30 €", en: "€30" } },
         { label: { fr: "FullPhysio", en: "FullPhysio" }, value: 25, display: { fr: "25 €", en: "€25" } },
         { label: { fr: "Physiom", en: "Physiom" }, value: 24.9, display: { fr: "24,90 €", en: "€24.90" } },
-        { label: { fr: "Physitrack", en: "Physitrack" }, value: 23.99, display: { fr: "23,99 $ HT", en: "$23.99 excl. tax" } },
+        { label: { fr: "Physitrack", en: "Physitrack" }, value: 22.95, display: { fr: "22,95 € HT", en: "€22.95 excl. tax" } },
         { label: { fr: "KineHub Essentiel", en: "KineHub Essentiel" }, value: 19, display: { fr: "19 €", en: "€19" } },
         { label: { fr: "MonAssistantKiné", en: "MonAssistantKiné" }, value: 19, display: { fr: "19 €", en: "€19" } },
         { label: { fr: "SimpleSet", en: "SimpleSet" }, value: 14.24, display: { fr: "14,24 $ US", en: "US$14.24" } },
@@ -238,8 +238,8 @@ export const GUIDE_VISUALS: Record<string, GuideVisuals> = {
         { label: { fr: "EasyPhysio (nous)", en: "EasyPhysio (us)" }, value: 0, display: { fr: "Gratuit", en: "Free" }, ours: true },
       ],
       note: {
-        fr: "Prix affichés par les éditeurs entre le 25/11 et le 22/12/2026. Physitrack et SimpleSet sont en dollars. Avec EasyPhysio, c'est le patient qui paie s'il souscrit.",
-        en: "Prices shown by each vendor between 25/11 and 22/12/2026. Physitrack and SimpleSet are in dollars. With EasyPhysio, the patient pays if they subscribe.",
+        fr: "Prix affichés par les éditeurs entre le 25/11 et le 23/12/2026. SimpleSet est en dollars. Avec EasyPhysio, c'est le patient qui paie s'il souscrit.",
+        en: "Prices shown by each vendor between 25/11 and 23/12/2026. SimpleSet is in dollars. With EasyPhysio, the patient pays if they subscribe.",
       },
     },
     sections: {

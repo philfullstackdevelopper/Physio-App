@@ -130,7 +130,7 @@ export default async function GuideVisual({ visual: v, locale, className = "" }:
 
   const t = await getTranslations("home.guides");
   const sheet = v.sheet ?? "vierge";
-  const { wide, word, letter } = SHEETS[sheet];
+  const { wide, edit, letter } = SHEETS[sheet];
   const file = `/telechargements/${SHEETS[sheet][locale]}`;
   const usLetter = letter && locale === "en";
   return (
@@ -144,9 +144,9 @@ export default async function GuideVisual({ visual: v, locale, className = "" }:
           <Download className="h-4 w-4" strokeWidth={2} />
           {t("downloadPdf")}
         </a>
-        {(word || usLetter) && (
+        {(edit || usLetter) && (
           <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-            {word && <a href={`${file}.docx`} download className="font-medium text-blue-700 underline underline-offset-2 hover:text-blue-800">{t("downloadWord")}</a>}
+            {edit && <a href={`${file}.${edit}`} download className="font-medium text-blue-700 underline underline-offset-2 hover:text-blue-800">{t(edit === "docx" ? "downloadWord" : "downloadExcel")}</a>}
             {usLetter && <a href={`${file}-us-letter.pdf`} target="_blank" rel="noopener" className="font-medium text-blue-700 underline underline-offset-2 hover:text-blue-800">{t("downloadLetter")}</a>}
           </p>
         )}

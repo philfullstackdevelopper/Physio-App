@@ -29,7 +29,8 @@ Règle : pas de nouvelle page par variante de question. On complète la page qui
 - Hors nomenclature : « exemple facture hors nomenclature kiné », « comment facturer un acte hors nomenclature kiné ». À traiter dans le guide existant après le 10/01.
 - Bilan : « fiche bilan kiné pdf gratuit » + genou, épaule, gériatrie, avc, neuro, respiratoire. Contenu clinique : attendre le kiné partenaire.
 - « télésoin kiné, cotation, logiciel » : nous ne le proposons pas, ne rien laisser croire.
-- « physitrack pricing uk / australia », « hep2go not working », « what is hep2go » : à vérifier dans les deux guides « alternative » lors du prochain passage.
+- « physitrack pricing uk / australia » : fait le 23/12, tableau par pays. Prix lus dans le script de la page officielle (elle affiche le prix du pays du visiteur). L'ancien « 23,99 $, prix en euros non affiché » était périmé, corrigé partout.
+- « what is hep2go » : fait le 23/12, en FAQ. « hep2go not working » : laissé de côté, nous n'avons rien d'utile à dire sur leurs pannes.
 
 ## Prochain relevé
 

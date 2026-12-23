@@ -243,6 +243,7 @@
     "openScreen": "Open this screen in the demo",
     "downloadPdf": "Download the PDF",
     "downloadWord": "Word version, editable",
+    "downloadExcel": "Excel version, with totals",
     "downloadLetter": "US Letter PDF",
     "copyCard": {
       "copy": "Copy",

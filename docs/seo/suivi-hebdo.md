@@ -222,3 +222,10 @@ Aucun guide n'avait d'image. Modèle suivi : Ahrefs (l'outil montré à chaque �
 **Aussi** : descriptions trop longues raccourcies (fonctionnalités, Royaume-Uni, Irlande, États-Unis), nom de la Corse corrigé dans les chiffres par département, `llms.txt`.
 **Reste à faire au prochain passage** : demander à Google l'indexation de `/a-propos` et `/en/about` (refusée le 23/12 : quota du jour dépassé). IndexNow envoyé, pages présentes dans le sitemap. EasyPhysio figure sur la page « logiciels gratuits » de Capterra.
 **À comparer** : vers le 23/01, en reposant les mêmes questions. Guides en mesure jusqu'au 10/01 : non touchés.
+
+### 23/12/2026 (suite) : fiche Excel, prix de Physitrack par pays
+
+- `tableau-suivi-exercices-imprimer-pdf` : version Excel (FR et EN) qui compte les jours faits et la douleur moyenne.
+- `alternative-physitrack`, comparatif, Royaume-Uni, Irlande : prix relu le 23/12 (22,95 € HT en zone euro, £19.49 au Royaume-Uni, 23,99 $ aux États-Unis).
+- `alternative-hep2go` : question « C'est quoi, HEP2go ? ».
+- **À comparer** : vers le 22/01, avec les 15 questions IA.

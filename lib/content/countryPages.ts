@@ -48,7 +48,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
           rows: [
             ["Rehab My Patient", "£11.42 a month, or £123.34 a year", "14-day trial, no card"],
             ["Rehab Guru", "£12 a month excl. VAT, so £14.40 with 20% VAT", "Free trial, no card. Unlimited clients"],
-            ["Physitrack", "$23.99 a month excl. tax", "2-week trial"],
+            ["Physitrack", "£19.49 a month excl. VAT, so £23.39 with 20% VAT", "2-week trial"],
             ["EasyPhysio (ours)", "£0, no subscription", "Unlimited patients. The patient pays for access, in euros: see [pricing](/tarifs)"],
           ],
         },
@@ -93,7 +93,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
       { label: `HCPC: standards of conduct, performance and ethics (${CHECKED})`, url: "https://www.hcpc-uk.org/standards/standards-of-conduct-performance-and-ethics/" },
       { label: `Rehab My Patient: pricing (${CHECKED})`, url: "https://www.rehabmypatient.com/pricing" },
       { label: `Rehab Guru: pricing (${CHECKED})`, url: "https://www.rehabguru.com/pricing" },
-      { label: "Physitrack: pricing (checked 21/12/2026)", url: "https://www.physitrack.com/pricing" },
+      { label: "Physitrack: pricing (checked 23/12/2026)", url: "https://www.physitrack.com/pricing" },
     ],
   },
   {
@@ -106,12 +106,12 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
     sections: [
       {
         heading: "What does it cost in Ireland?",
-        paragraphs: ["Many exercise tools are priced in pounds or dollars, so the amount on your statement moves with the exchange rate. These are the prices each vendor shows for one physio."],
+        paragraphs: ["Several exercise tools are priced in pounds, so the amount on your statement moves with the exchange rate. These are the prices each vendor shows for one physio."],
         table: {
           columns: ["Software", "Price for the physio", "Currency"],
           rows: [
             ["Hexfit", "€50 a month (Solo plan)", "Euros"],
-            ["Physitrack", "$23.99 a month excl. tax", "Dollars. A euro price exists but isn't shown"],
+            ["Physitrack", "€22.95 a month excl. tax", "Euros"],
             ["Rehab Guru", "£12 a month excl. VAT", "Pounds"],
             ["Rehab My Patient", "£11.42 a month, or £123.34 a year", "Pounds"],
             ["EasyPhysio (ours)", "€0, no subscription", "Euros. The patient pays for access: see [pricing](/tarifs)"],
@@ -148,7 +148,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
       { label: `Revenue: qualifying health expenses (published 12 June 2026, ${CHECKED})`, url: "https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/health-and-age/health-expenses/what-are-qualifying-expenses.aspx" },
       { label: `Revenue: health expenses, rate of relief (${CHECKED})`, url: "https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/health-and-age/health-expenses/index.aspx" },
       { label: "Hexfit: pricing (checked 21/12/2026)", url: "https://hexfit.com/fr-fr/tarifs/" },
-      { label: "Physitrack: pricing (checked 21/12/2026)", url: "https://www.physitrack.com/pricing" },
+      { label: "Physitrack: pricing (checked 23/12/2026)", url: "https://www.physitrack.com/pricing" },
       { label: `Rehab Guru: pricing (${CHECKED})`, url: "https://www.rehabguru.com/pricing" },
       { label: `Rehab My Patient: pricing (${CHECKED})`, url: "https://www.rehabmypatient.com/pricing" },
     ],
@@ -206,7 +206,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
       { label: `16 CFR 318.1: FTC Health Breach Notification Rule (${CHECKED})`, url: "https://www.law.cornell.edu/cfr/text/16/318.1" },
       { label: `MedBridge: pricing for one clinician (${CHECKED})`, url: "https://www.medbridge.com/pricing" },
       { label: `MedBridge: pricing for practices (${CHECKED})`, url: "https://www.medbridge.com/pricing/business" },
-      { label: "Physitrack: pricing (checked 21/12/2026)", url: "https://www.physitrack.com/pricing" },
+      { label: "Physitrack: pricing (checked 23/12/2026)", url: "https://www.physitrack.com/pricing" },
       { label: `SimpleSet: pricing (${CHECKED})`, url: "https://www.simpleset.net/pricing" },
     ],
   },

@@ -1439,14 +1439,14 @@ export const GUIDES: Guide[] = [
     slug: "tableau-suivi-exercices-imprimer-pdf",
     audience: "kine",
     published: "2026-12-22",
-    updated: "2026-12-22",
+    updated: "2026-12-23",
     text: {
       fr: {
-        title: "Tableau de suivi d'exercices à imprimer : PDF gratuit, 4 semaines",
-        seoTitle: "Tableau de suivi d'exercices kiné à imprimer (PDF gratuit)",
-        seoDescription: "Tableau de suivi d'exercices en PDF gratuit : 7 exercices, 4 semaines, une case par jour et la douleur de 0 à 10. Et ce que valent les cases cochées.",
-        description: "Un tableau d'exercices à cocher sur 4 semaines, en PDF gratuit, et ce qu'une étude dit des carnets remplis à la maison.",
-        summary: "Le PDF tient sur une page : 7 exercices, 28 jours à cocher et une ligne pour la douleur. Lisez-le comme un début de conversation : dans une étude de 2018, les carnets indiquaient 220 exercices quand un capteur en comptait 176.",
+        title: "Tableau de suivi d'exercices à imprimer : PDF et Excel gratuits, 4 semaines",
+        seoTitle: "Tableau de suivi d'exercices kiné : PDF et Excel gratuits",
+        seoDescription: "Tableau de suivi d'exercices gratuit, en PDF et Excel : 7 exercices, 4 semaines, une case par jour et la douleur de 0 à 10. Et ce que valent les cases cochées.",
+        description: "Un tableau d'exercices à cocher sur 4 semaines, gratuit en PDF et en Excel, et ce qu'une étude dit des carnets remplis à la maison.",
+        summary: "Le PDF tient sur une page : 7 exercices, 28 jours à cocher et une ligne pour la douleur. La version Excel compte les jours faits et la douleur moyenne. Lisez-le comme un début de conversation : dans une étude de 2018, les carnets indiquaient 220 exercices quand un capteur en comptait 176.",
         sections: [
           {
             heading: "Comment remplir le tableau ?",
@@ -1476,16 +1476,17 @@ export const GUIDES: Guide[] = [
         faq: [
           { q: "Combien d'exercices mettre dans le tableau ?", a: "Il y a 7 lignes, mais rien n'oblige à les remplir. Voir [les 5 principes d'un programme à domicile](/guides/programme-exercices-domicile-patient)." },
           { q: "Existe-t-il une fiche avec la place pour dessiner les exercices ?", a: "Oui, la [fiche d'exercices vierge](/guides/fiche-exercices-kine-imprimer-pdf) : trois exercices, deux cadres de dessin chacun." },
+          { q: "Comment remplir la version Excel ?", a: "Mettez « x » les jours faits et « - » les jours sans exercice. Le total par exercice et la douleur moyenne se calculent seuls. Si le fichier porte le nom du patient, rangez-le comme le reste de son dossier." },
           { q: "Puis-je photocopier ce PDF pour mes patients ?", a: "Oui, librement, sans inscription et sans limite." },
         ],
         sources: [{ label: "Nicolson et al., JOSPT, 2018 : carnet comparé à un capteur (résumé lu le 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/30053792/" }],
       },
       en: {
-        title: "Physical therapy exercise log: free printable PDF for 4 weeks",
-        seoTitle: "Physical therapy exercise log: free printable PDF",
-        seoDescription: "Free printable physio exercise log (PDF): 7 exercises, 4 weeks, one box per day and a 0 to 10 pain row. Plus how far ticked boxes can be trusted.",
-        description: "A home exercise log to tick over 4 weeks, as a free PDF, and what one study found about diaries filled in at home.",
-        summary: "The PDF fits on one page: 7 exercises, 28 days to tick and a row for pain. Read it as the start of a conversation: in a 2018 study, diaries showed 220 exercises where a sensor counted 176.",
+        title: "Physical therapy exercise log: free printable PDF and Excel, 4 weeks",
+        seoTitle: "Physical therapy exercise log: free PDF and Excel",
+        seoDescription: "Free printable physio exercise log (PDF, Excel): 7 exercises, 4 weeks, one box per day and a 0 to 10 pain row. Plus how far ticked boxes can be trusted.",
+        description: "A home exercise log to tick over 4 weeks, free in PDF and Excel, and what one study found about diaries filled in at home.",
+        summary: "The PDF fits on one page: 7 exercises, 28 days to tick and a row for pain. The Excel version counts the days done and the average pain. Read it as the start of a conversation: in a 2018 study, diaries showed 220 exercises where a sensor counted 176.",
         sections: [
           {
             heading: "How do you fill in the log?",
@@ -1515,6 +1516,7 @@ export const GUIDES: Guide[] = [
         faq: [
           { q: "How many exercises should go on the log?", a: "There are 7 lines, but you don't have to fill them. See [the 5 principles of a home programme](/guides/programme-exercices-domicile-patient)." },
           { q: "Is there a sheet with space to draw the exercises?", a: "Yes, the [blank exercise sheet](/guides/fiche-exercices-kine-imprimer-pdf): three exercises, two drawing boxes each." },
+          { q: "How do I fill in the Excel version?", a: "Type \"x\" on days done and \"-\" on days off. The total per exercise and the average pain are worked out for you. If the file carries the patient's name, store it like the rest of their record." },
           { q: "Can I photocopy this PDF for my patients?", a: "Yes, freely, with no sign-up and no limit. It comes in A4 and in US Letter." },
         ],
         sources: [{ label: "Nicolson et al., JOSPT, 2018: diary compared with a sensor (abstract read 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/30053792/" }],
@@ -1741,7 +1743,7 @@ export const GUIDES: Guide[] = [
     slug: "comparatif-logiciel-exercices-kine",
     audience: "kine",
     published: "2026-11-25",
-    updated: "2026-12-22",
+    updated: "2026-12-23",
     text: {
       fr: {
         title: "Meilleur logiciel d'exercices kiné ? 12 logiciels comparés en 2026",
@@ -1773,7 +1775,7 @@ export const GUIDES: Guide[] = [
                 ["Kinedo", "Pro 49 € par mois", "Version gratuite jusqu'à 3 patients. 14 jours d'essai de la version Pro, sans carte bancaire"],
                 ["MonAssistantKiné", "19 € par mois ou 199 € par an, offre réservée aux 100 premiers inscrits", "14 jours d'essai, carte bancaire requise"],
                 ["Physiom", "24,90 € par mois, soit 298,80 € par an", "15 jours d'essai sans carte bancaire. Patients illimités, application patient comprise"],
-                ["Physitrack", "23,99 $ HT par praticien et par mois (moins de 20 praticiens), 10 % de moins en paiement annuel", "2 semaines d'essai. Application patient gratuite. Le prix en euros existe mais n'est pas affiché (relevé le 21/12/2026)"],
+                ["Physitrack", "22,95 € HT par praticien et par mois (moins de 20 praticiens), 10 % de moins en paiement annuel", "2 semaines d'essai. Application patient gratuite. Relevé le 23/12/2026"],
                 ["SimpleSet", "14,24 $ US par praticien et par mois (1 à 15 praticiens), 10 % de moins en paiement annuel", "14 jours d'essai, carte bancaire requise. Éditeur canadien, site en français"],
                 ["Weasyo", "Gratuit pour les professionnels de santé, selon sa page pro", "Abonnements Premium proposés aux patients, prix non affiché sur la page lue"],
                 ["EasyPhysio", "0 €, sans abonnement", "Patients illimités, [démo](/demo) sans inscription. Ce que paie le patient est détaillé sous le tableau"],
@@ -1945,7 +1947,7 @@ export const GUIDES: Guide[] = [
                 ],
                 [
                   "Physitrack",
-                  "$23.99 a month excl. tax, 10% less when paid yearly",
+                  "$23.99 a month in the US, £19.49 in the UK, €22.95 in the euro area, before tax. 10% less when paid yearly",
                   "2-week trial. Free patient app"
                 ],
                 [
@@ -2139,7 +2141,7 @@ export const GUIDES: Guide[] = [
             url: "https://www.phydeo.com/"
           },
           {
-            label: "Physitrack: pricing (official page, checked 21/12/2026)",
+            label: "Physitrack: pricing (official page, checked 23/12/2026)",
             url: "https://www.physitrack.com/pricing"
           },
           {
@@ -2202,26 +2204,26 @@ export const GUIDES: Guide[] = [
     slug: "alternative-physitrack",
     audience: "kine",
     published: "2026-12-09",
-    updated: "2026-12-21",
+    updated: "2026-12-23",
     text: {
       fr: {
         title: "Physitrack : prix 2026 et alternative gratuite pour les kinés",
         seoTitle: "Physitrack : prix 2026 et alternative gratuite pour kinés",
         summary: "EasyPhysio est une alternative gratuite à Physitrack pour le kiné : pas d'abonnement, pas de limite de patients, exercices filmés et suivi de la douleur, données hébergées en France (HDS).",
         faq: [
-          { q: "Combien coûte Physitrack ?", a: "Selon sa page de prix relevée le 21/12/2026, 23,99 $ HT par praticien et par mois pour les programmes d'exercices, 10 % de moins en paiement annuel. La téléconsultation est une option à 11,99 $ par praticien et par mois. Les prix peuvent changer : vérifiez sur le site de l'éditeur." },
+          { q: "Combien coûte Physitrack ?", a: "Selon sa page de prix relevée le 23/12/2026, 22,95 € HT par praticien et par mois pour les programmes d'exercices, 10 % de moins en paiement annuel. La téléconsultation est une option à 11,99 € par praticien et par mois. Les prix peuvent changer : vérifiez sur le site de l'éditeur." },
           { q: "Physitrack est-il gratuit ?", a: "Non : Physitrack propose un essai gratuit de 2 semaines, puis un abonnement par praticien. Seule l'application patient, PhysiApp, est gratuite." },
           { q: "Où Physitrack héberge-t-il les données des kinés français ?", a: "Selon sa page sécurité (mise à jour en février 2026), l'instance française est hébergée chez AWS à Francfort, en Allemagne. Elle cite les normes ISO 27001 et 27018 ; la certification HDS n'y est pas mentionnée." },
           { q: "Existe-t-il une alternative gratuite à Physitrack ?", a: "Oui : EasyPhysio est gratuit pour le kiné, sans abonnement ni limite de patients." },
           { q: "Peut-on passer de Physitrack à EasyPhysio progressivement ?", a: "Oui : commencez avec vos nouveaux patients sur EasyPhysio et gardez Physitrack pour les patients en cours le temps de comparer." },
         ],
         description:
-          "Physitrack coûte 23,99 $ par praticien et par mois. EasyPhysio est gratuit pour le kiné, en français, hébergé HDS en France. Ce qui change.",
+          "Physitrack coûte 22,95 € HT par praticien et par mois. EasyPhysio est gratuit pour le kiné, en français, hébergé HDS en France. Ce qui change.",
         sections: [
           {
             heading: "Combien coûte Physitrack en 2026 ?",
             paragraphs: [
-              "23,99 $ HT par praticien et par mois en dessous de 20 praticiens, 10 % de moins en paiement annuel, après 2 semaines d'essai gratuit. La téléconsultation s'ajoute : 11,99 $ par praticien et par mois (prix relevés le 21 décembre 2026).",
+              "22,95 € HT par praticien et par mois en dessous de 20 praticiens, 10 % de moins en paiement annuel, après 2 semaines d'essai gratuit. La téléconsultation s'ajoute : 11,99 € par praticien et par mois (prix relevés le 23 décembre 2026).",
               "Pour un kiné français, deux points peuvent peser : l'abonnement est dû chaque mois, même avec peu de patients actifs, et les données sont hébergées hors de France. Selon la page sécurité de Physitrack, l'instance française est chez AWS à Francfort ; la certification HDS n'y est pas mentionnée.",
             ],
           },
@@ -2231,10 +2233,10 @@ export const GUIDES: Guide[] = [
             table: {
               columns: ["Critère", "Physitrack", "EasyPhysio"],
               rows: [
-                ["Prix pour le kiné", "23,99 $ HT par praticien et par mois", "0 €"],
+                ["Prix pour le kiné", "22,95 € HT par praticien et par mois", "0 €"],
                 ["Ce que paie le patient", "Rien : l'application est gratuite", "L'accès à l'application et le programme de son kiné (détail plus bas)"],
                 ["Essayer", "2 semaines", "[Démo](/demo) sans inscription, puis compte gratuit sans limite de durée"],
-                ["Téléconsultation", "En option, 11,99 $ par praticien et par mois", "Non"],
+                ["Téléconsultation", "En option, 11,99 € par praticien et par mois", "Non"],
                 ["Données des patients français", "Chez AWS à Francfort ; certification HDS non mentionnée", "En France, [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds)"],
               ],
             },
@@ -2242,7 +2244,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Qui paie, avec chaque outil",
             paragraphs: [
-              "Avec Physitrack, le praticien paie son abonnement et l'application patient est gratuite : à 23,99 $ HT par mois, cela fait 287,88 $ HT par an et par praticien.",
+              "Avec Physitrack, le praticien paie son abonnement et l'application patient est gratuite : à 22,95 € HT par mois, cela fait 275,40 € HT par an et par praticien.",
               "Avec EasyPhysio, le kiné ne paie rien. Le patient qui souscrit au suivi paie l'accès à l'application ({low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai) et, à son kiné, le prix du programme fixé par celui-ci ({kine} € par mois par défaut), versé sur le compte du kiné sans commission. Le kiné peut donc être [rémunéré pour son suivi entre les séances](/guides/suivi-entre-seances-kine-remuneration).",
             ],
           },
@@ -2269,20 +2271,31 @@ export const GUIDES: Guide[] = [
         seoTitle: "Physitrack pricing 2026 and a free alternative",
         summary: "EasyPhysio is a free Physitrack alternative for physios: no subscription, no patient limit, filmed exercises and pain tracking, data hosted in France (HDS).",
         faq: [
-          { q: "How much does Physitrack cost?", a: "According to its pricing page checked on 21/12/2026, $23.99 per practitioner per month excluding tax for exercise programmes, 10% less when paid yearly. Telehealth is an add-on at $11.99 per practitioner per month. Prices may change: check the vendor's site." },
+          { q: "How much does Physitrack cost?", a: "For exercise programmes, per practitioner per month before tax: $23.99 in the US, £19.49 in the UK, A$30.99 in Australia, €22.95 in the euro area. Paying yearly takes 10% off. Prices read on its pricing page on 23/12/2026. Prices may change: check the vendor's site." },
           { q: "Is Physitrack free?", a: "No: Physitrack offers a 2-week free trial, then a per-practitioner subscription. Only the patient app, PhysiApp, is free." },
           { q: "Is there a free alternative to Physitrack?", a: "Yes: EasyPhysio is free for the physio, with no subscription and no patient limit." },
           { q: "Can I switch from Physitrack gradually?", a: "Yes: start new patients on EasyPhysio and keep Physitrack for current patients while you compare." },
         ],
         description:
-          "Physitrack costs $23.99 per practitioner per month. EasyPhysio is free for the physio, with unlimited patients and filmed exercises. What changes.",
+          "Physitrack costs $23.99 a month in the US, £19.49 in the UK, A$30.99 in Australia, before tax. EasyPhysio is free for the physio, with unlimited patients and filmed exercises. What changes.",
         sections: [
           {
             heading: "How much does Physitrack cost in 2026?",
             paragraphs: [
-              "$23.99 per practitioner per month excluding tax with fewer than 20 practitioners, 10% less when paid yearly, after a 2-week free trial. Telehealth is extra: $11.99 per practitioner per month (prices checked 21 December 2026).",
+              "It depends on your country: the pricing page shows each visitor their local price. These are the prices for one practitioner and exercise programmes only, read on 23 December 2026. Yearly payment takes 10% off, and there is a 2-week free trial.",
               "Two points can weigh against it: the fee is due every month, even with few active patients, and it grows with each practitioner.",
             ],
+            table: {
+              columns: ["Country", "Physitrack, per month", "Tax"],
+              rows: [
+                ["United Kingdom", "£19.49", "VAT extra"],
+                ["Ireland and the euro area", "€22.95", "Tax extra"],
+                ["United States", "$23.99", "Sales tax in New York State only"],
+                ["Canada", "CA$29.99", "Tax extra"],
+                ["Australia", "A$30.99", "No GST charged"],
+                ["New Zealand", "NZ$32.99", "Tax extra"],
+              ],
+            },
           },
           {
             heading: "Physitrack and EasyPhysio, point by point",
@@ -2290,10 +2303,10 @@ export const GUIDES: Guide[] = [
             table: {
               columns: ["Criterion", "Physitrack", "EasyPhysio"],
               rows: [
-                ["Price for the physio", "$23.99 per practitioner per month, excluding tax", "€0"],
+                ["Price for the physio", "$23.99, £19.49 or €22.95 per practitioner per month, before tax", "€0"],
                 ["What the patient pays", "Nothing: the app is free", "App access and their physio's programme (details below)"],
                 ["Trying it", "2 weeks", "[Demo](/demo) with no sign-up, then a free account with no time limit"],
-                ["Telehealth", "Add-on, $11.99 per practitioner per month", "No"],
+                ["Telehealth", "Add-on, $11.99, £11.99 or €11.99 per practitioner per month", "No"],
                 ["French patients' data", "On AWS in Frankfurt; HDS certification not mentioned", "In France, [certified health-data host (HDS)](/guides/appli-kine-hebergement-hds)"],
               ],
             },
@@ -2301,7 +2314,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Who pays, with each tool",
             paragraphs: [
-              "With Physitrack, the practitioner pays the subscription and the patient app is free: at $23.99 a month excluding tax, that is $287.88 a year per practitioner.",
+              "With Physitrack, the practitioner pays the subscription and the patient app is free: at £19.49 a month before VAT, that is £233.88 a year per practitioner, and at $23.99, $287.88.",
               "With EasyPhysio, the physio pays nothing. A patient who subscribes to follow-up pays for app access (€{low} to €{high} a month depending on commitment, after a {trial}-day trial) and, to their physio, the programme price the physio sets (€{kine} a month by default), paid into the physio's own account with no commission. The physio can therefore be [paid for follow-up between sessions](/guides/suivi-entre-seances-kine-remuneration).",
             ],
           },
@@ -2319,7 +2332,7 @@ export const GUIDES: Guide[] = [
           },
         ],
         sources: [
-          { label: "Physitrack: pricing (official page, checked 21/12/2026)", url: "https://www.physitrack.com/pricing" },
+          { label: "Physitrack: pricing (official page, price per country, checked 23/12/2026)", url: "https://www.physitrack.com/pricing" },
           { label: "Physitrack: security and hosting (official page, updated February 2026, checked 15/12/2026)", url: "https://www.physitrack.com/security" },
         ],
       },
@@ -2591,13 +2604,14 @@ export const GUIDES: Guide[] = [
     slug: "alternative-hep2go",
     audience: "kine",
     published: "2026-12-22",
-    updated: "2026-12-22",
+    updated: "2026-12-23",
     text: {
       fr: {
         title: "Alternative à HEP2go en français : prix, version gratuite, différences",
         seoTitle: "Alternative à HEP2go en français : gratuit ou payant ?",
         summary: "EasyPhysio est une alternative à HEP2go en français, gratuite pour le kiné : la séance arrive en vidéo sur le téléphone du patient, qui paie l'application après {trial} jours d'essai. HEP2go est en anglais. Sa version gratuite sert à imprimer ; l'envoi par e-mail ou SMS demande la version Pro, à 7 $ par mois.",
         faq: [
+          { q: "C'est quoi, HEP2go ?", a: "Un site américain qui sert à composer une fiche d'exercices à domicile. Le kiné choisit les exercices, puis imprime la fiche ou l'enregistre en PDF." },
           { q: "HEP2go est-il gratuit ?", a: "Oui, en partie. La version gratuite donne accès aux exercices, à l'impression et à 2 modèles enregistrés. Envoyer le programme par e-mail ou SMS est réservé à la version Pro (7 $ par mois)." },
           { q: "HEP2go existe-t-il en français ?", a: "Le site est en anglais. La version Pro peut traduire un programme avec Google Traduction, dans 95 langues selon l'éditeur. Relisez les consignes avant de les donner." },
           { q: "HEP2go montre-t-il si le patient a fait ses exercices ?", a: "Sa page d'offres, lue le 22 décembre 2026, n'en parle pas." },
@@ -2670,6 +2684,7 @@ export const GUIDES: Guide[] = [
         seoTitle: "Free HEP2go alternative for physios (2026 prices)",
         summary: "EasyPhysio is a HEP2go alternative that is free for the therapist. The patient follows the session on their phone and pays for the app after a {trial}-day trial. It isn't suitable for US clinics covered by HIPAA. HEP2go is free for printing; sending by email or text needs Pro, at $7 a month.",
         faq: [
+          { q: "What is HEP2go?", a: "A US website for building home exercise programs (HEP stands for home exercise program). The therapist picks exercises, then prints the handout or saves it as a PDF." },
           { q: "Is HEP2go free?", a: "Partly. The free version gives access to the exercises, printing and 2 saved routines. Sending a program by email or text is a Pro feature ($7 a month)." },
           { q: "Does HEP2go show whether patients did their exercises?", a: "Its plans page, read on 22 December 2026, doesn't mention it." },
           { q: "What is a free alternative to HEP2go?", a: "EasyPhysio, ours, is free for the therapist with unlimited patients, and shows sessions done and pain. The patient pays for app access after a free trial. It isn't suitable for US clinics covered by HIPAA, because we don't offer a business associate agreement." },
@@ -4464,7 +4479,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Autres options",
             paragraphs: [
-              "KineHub propose une formule gratuite sans limite de durée (Hub Free) ; Physitrack coûte 23,99 $ HT par praticien et par mois (voir [Physitrack : prix et alternative](/guides/alternative-physitrack)). Le [comparatif des prix des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine) détaille les autres. Pour EasyPhysio, la [démo](/demo) tourne avec des patients fictifs.",
+              "KineHub propose une formule gratuite sans limite de durée (Hub Free) ; Physitrack coûte 22,95 € HT par praticien et par mois (voir [Physitrack : prix et alternative](/guides/alternative-physitrack)). Le [comparatif des prix des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine) détaille les autres. Pour EasyPhysio, la [démo](/demo) tourne avec des patients fictifs.",
             ],
           },
         ],
@@ -4548,7 +4563,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Other options",
             paragraphs: [
-              "KineHub has a free plan with no time limit (Hub Free); Physitrack costs $23.99 per practitioner per month excluding tax (see [Physitrack pricing and alternative](/guides/alternative-physitrack)). The [exercise software price comparison](/guides/comparatif-logiciel-exercices-kine) covers the rest. For EasyPhysio, the [demo](/demo) runs with fictional patients.",
+              "KineHub has a free plan with no time limit (Hub Free); Physitrack costs $23.99 per practitioner per month before tax in the US and £19.49 in the UK (see [Physitrack pricing and alternative](/guides/alternative-physitrack)). The [exercise software price comparison](/guides/comparatif-logiciel-exercices-kine) covers the rest. For EasyPhysio, the [demo](/demo) runs with fictional patients.",
             ],
           },
         ],

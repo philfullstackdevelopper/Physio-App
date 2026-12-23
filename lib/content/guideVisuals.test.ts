@@ -17,7 +17,7 @@ function files(v: GuideVisual): string[] {
     case "sheet": {
       const s = SHEETS[v.sheet ?? "vierge"];
       return [
-        ...(["fr", "en"] as const).flatMap((l) => [`guide-visuels/fiche-${v.sheet ?? "vierge"}-${l}.webp`, `telechargements/${s[l]}.pdf`, ...(s.word ? [`telechargements/${s[l]}.docx`] : [])]),
+        ...(["fr", "en"] as const).flatMap((l) => [`guide-visuels/fiche-${v.sheet ?? "vierge"}-${l}.webp`, `telechargements/${s[l]}.pdf`, ...(s.edit ? [`telechargements/${s[l]}.${s.edit}`] : [])]),
         ...(s.letter ? [`telechargements/${s.en}-us-letter.pdf`] : []),
       ];
     }
