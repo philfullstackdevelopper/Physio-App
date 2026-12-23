@@ -207,9 +207,33 @@ export default async function Home() {
 
         </section>
 
+        {/* ── Exercices en vidéo ───────────────────────────────── */}
+        {/* Juste après l'ouverture, avant « Lundi matin » (Philippe, 2026-12-23) ;
+            c'était déjà l'ordre sur téléphone. */}
+        <Reveal className="max-sm:order-[-3]">
+        {/* Téléphone (Philippe, 2026-12-22) : pas de titre ni de phrase, les
+            vidéos se voient dès l'arrivée, juste sous les boutons. Le titre
+            reste lu par les lecteurs d'écran et les moteurs de recherche. */}
+        <section className="mt-16 max-sm:mt-3 sm:mt-24 phone-land:mt-12 phone-land:grid phone-land:grid-cols-[1fr_3fr] phone-land:items-center phone-land:gap-5">
+          <div className="max-sm:sr-only">
+            <h2 className="font-display max-w-2xl text-2xl font-semibold leading-tight text-slate-900 sm:text-3xl phone-land:text-xl">
+              {t("showcaseTitle")}
+            </h2>
+            <p className="mt-3 max-w-xl leading-relaxed text-slate-600 sm:short:mt-1 phone-land:hidden">
+              {t("showcaseBody")}
+            </p>
+          </div>
+          {/* Pas de FitToViewport : le bandeau a déjà une hauteur qui tient
+              sur un écran, et la réduction le rendait plus étroit que la page. */}
+          <div className="mt-8 max-sm:mt-0 sm:short:mt-4 phone-land:mt-0">
+            <ExerciseShowcase />
+          </div>
+        </section>
+        </Reveal>
+
         {/* ── Côté kiné : tableau de bord → patient → action ─────── */}
         <Reveal className="max-sm:order-[-2]">
-        <section id="cote-kine" className="mt-16 max-sm:mt-20 scroll-mt-24 sm:mt-24">
+        <section id="cote-kine" className="mt-24 max-sm:mt-20 scroll-mt-24 sm:mt-32">
           <div className="mx-auto max-w-2xl text-center sm:short:max-w-5xl">
             <h2 className="font-display text-xl font-semibold leading-tight text-slate-900 sm:text-3xl phone-land:text-xl">
               {t("kineTitle")}
@@ -272,28 +296,6 @@ export default async function Home() {
           <FitToViewport className="max-sm:mt-5 sm:mt-8 sm:short:mt-4 lg:mt-0 phone-land:mt-2">
             <ComparisonTable />
           </FitToViewport>
-        </section>
-        </Reveal>
-
-        {/* ── Témoignages ──────────────────────────────────────── */}
-        <Reveal className="max-sm:order-[-3]">
-        {/* Téléphone (Philippe, 2026-12-22) : pas de titre ni de phrase, les
-            vidéos se voient dès l'arrivée, juste sous les boutons. Le titre
-            reste lu par les lecteurs d'écran et les moteurs de recherche. */}
-        <section className="mt-24 max-sm:mt-3 sm:mt-32 phone-land:mt-12 phone-land:grid phone-land:grid-cols-[1fr_3fr] phone-land:items-center phone-land:gap-5">
-          <div className="max-sm:sr-only">
-            <h2 className="font-display max-w-2xl text-2xl font-semibold leading-tight text-slate-900 sm:text-3xl phone-land:text-xl">
-              {t("showcaseTitle")}
-            </h2>
-            <p className="mt-3 max-w-xl leading-relaxed text-slate-600 sm:short:mt-1 phone-land:hidden">
-              {t("showcaseBody")}
-            </p>
-          </div>
-          {/* Pas de FitToViewport : le bandeau a déjà une hauteur qui tient
-              sur un écran, et la réduction le rendait plus étroit que la page. */}
-          <div className="mt-8 max-sm:mt-0 sm:short:mt-4 phone-land:mt-0">
-            <ExerciseShowcase />
-          </div>
         </section>
         </Reveal>
 
