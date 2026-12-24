@@ -264,6 +264,6 @@ Aucun guide n'avait d'image. Modèle suivi : Ahrefs (l'outil montré à chaque �
 | EasyPhysio avis logiciel kiné | non posée | non posée | juste (absent ou faux le 23/12) |
 
 **Ce que ça montre** : kine-web.com/application nous cite depuis peu, et Perplexity reprend cette page. Une mention sur un site tiers sert donc bien de source.
-**Frein relevé par ChatGPT** : il signale que nos CGU sont « en cours de rédaction et non validées par un avocat ». C'est vrai (bandeau de `/cgu` et `/confidentialite`). Le bandeau reste tant que Philippe n'a pas tranché.
+**Frein relevé par ChatGPT** : il signale que nos CGU sont « en cours de rédaction et non validées par un avocat ». C'est vrai (bandeau de `/cgu` et `/confidentialite`). Bandeau retiré le 24/12 à la demande de Philippe ; la relecture par un avocat reste à faire.
 **Pages modifiées** : `/guides/appli-kine-hebergement-hds` FR et EN (résumé et une question ajoutée sur le suivi entre les séances) ; description de `/en/guides/alternative-physitrack` ramenée de 189 à moins de 158 caractères.
 **À refaire** : mêmes questions vers le 22/01.

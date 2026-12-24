@@ -10,8 +10,8 @@ export async function generateMetadata() {
 }
 
 // Renders legal/politique-confidentialite.md for the app. Keep the two in
-// sync by hand for now — this is still a DRAFT pending legal review (see the
-// banner below and the source file's own warning).
+// sync by hand for now — not reviewed by a lawyer yet
+// (banner removed 2026-12-24 at Philippe's request).
 // Textes : messages/<langue>/legal.json (« privacy ») ; la version anglaise est
 // un brouillon à faire relire par un avocat, d'où le bandeau hors français.
 export default async function ConfidentialitePage() {
@@ -28,11 +28,7 @@ export default async function ConfidentialitePage() {
         {locale !== "fr" && (
           <p className="mb-4 rounded-lg bg-warn-soft px-3 py-2 text-sm text-ink">{tCommon("reviewBanner")}</p>
         )}
-        <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
-          {t.rich("draft", { b: (c) => <strong>{c}</strong> })}
-        </div>
-
-        <h1 className="font-display mt-6 text-2xl font-semibold text-slate-900">
+        <h1 className="font-display text-2xl font-semibold text-slate-900">
           {t("title")}
         </h1>
 

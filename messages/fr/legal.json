@@ -8,7 +8,6 @@
     "legalNoticeDescription": "Éditeur, hébergeur et contact du site EasyPhysio."
   },
   "cgu": {
-    "draft": "<b>Brouillon.</b> Ce document est en cours de rédaction et n'a pas encore été validé par un avocat.",
     "title": "Conditions générales d'utilisation",
     "s1Title": "1. Objet",
     "s1": "Les présentes conditions générales d'utilisation régissent l'accès et l'usage de la plateforme EasyPhysio par les kinésithérapeutes et leurs patients.",
@@ -33,7 +32,6 @@
     "s3Pilot": "<b>Phase pilote :</b> jusqu'au {date} inclus, l'accès à la plateforme est gratuit pour tous les patients, sans carte bancaire ; aucun des deux paiements ci-dessus n'est prélevé pendant cette période. À son terme, l'accès se poursuit seulement si le patient choisit l'une des offres ; rien n'est prélevé sans ce choix."
   },
   "privacy": {
-    "draft": "<b>Brouillon.</b> Ce document est en cours de rédaction et n'a pas encore été validé par un avocat. Il ne constitue pas encore un engagement juridique définitif d'EasyPhysio.",
     "title": "Politique de confidentialité — EasyPhysio",
     "s1Title": "1. Qui sommes-nous",
     "s1": "EasyPhysio est un outil mis à disposition des masseurs-kinésithérapeutes pour le suivi d'exercices de leurs patients. Le kinésithérapeute reste le professionnel de santé responsable du suivi clinique ; EasyPhysio est l'éditeur de l'outil logiciel. EasyPhysio est édité par Philippe Maupain Moran, entrepreneur individuel (SIREN 132 628 306), 12 rue du Ponceau, 95000 Cergy, France — contact@easyphysio.fr.",
@@ -61,7 +59,6 @@
     "s11": "Pour toute question sur cette politique ou vos données, ou pour exercer vos droits, écrivez à contact@easyphysio.fr, ou contactez-nous depuis votre compte."
   },
   "legalNotice": {
-    "draft": "<b>Brouillon.</b> Les informations ci-dessous sont incomplètes et doivent être finalisées avant toute mise en ligne publique.",
     "title": "Mentions légales",
     "publisherTitle": "Éditeur du site",
     "publisher": "Philippe Maupain Moran, entrepreneur individuel (EI), exerçant sous le nom commercial EasyPhysio. SIREN 132 628 306, immatriculé au RCS de Pontoise. Adresse : 12 rue du Ponceau, 95000 Cergy, France. Directeur de la publication : Philippe Maupain Moran. Téléphone : 06 43 75 89 95. Contact : contact@easyphysio.fr. TVA non applicable, art. 293 B du CGI.",

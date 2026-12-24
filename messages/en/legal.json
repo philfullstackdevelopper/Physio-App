@@ -9,7 +9,6 @@
   },
   "cgu": {
     "_review": "Draft translation — needs review by a lawyer before launch",
-    "draft": "<b>Draft.</b> This document is still being written and has not yet been approved by a lawyer.",
     "title": "Terms of use",
     "s1Title": "1. Purpose",
     "s1": "These terms of use govern access to and use of the EasyPhysio platform by physiotherapists and their patients.",
@@ -35,7 +34,6 @@
   },
   "privacy": {
     "_review": "Draft translation — needs review by a lawyer before launch",
-    "draft": "<b>Draft.</b> This document is still being written and has not yet been approved by a lawyer. It does not yet constitute a final legal commitment by EasyPhysio.",
     "title": "Privacy policy — EasyPhysio",
     "s1Title": "1. Who we are",
     "s1": "EasyPhysio is a tool provided to physiotherapists (masseurs-kinésithérapeutes) for following their patients' exercises. The physiotherapist remains the healthcare professional responsible for clinical follow-up; EasyPhysio is the publisher of the software tool. EasyPhysio is published by Philippe Maupain Moran, sole trader (SIREN 132 628 306), 12 rue du Ponceau, 95000 Cergy, France — contact@easyphysio.fr.",
@@ -64,7 +62,6 @@
   },
   "legalNotice": {
     "_review": "Draft translation — needs review by a lawyer before launch",
-    "draft": "<b>Draft.</b> The information below is incomplete and must be finalised before any public launch.",
     "title": "Legal notice",
     "publisherTitle": "Site publisher",
     "publisher": "Philippe Maupain Moran, sole trader (entrepreneur individuel, EI) trading as EasyPhysio. SIREN 132 628 306, registered with the Pontoise Trade and Companies Register (RCS). Address: 12 rue du Ponceau, 95000 Cergy, France. Publication director: Philippe Maupain Moran. Phone: +33 6 43 75 89 95. Contact: contact@easyphysio.fr. VAT not applicable, art. 293 B of the French General Tax Code.",
