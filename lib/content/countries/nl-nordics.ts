@@ -36,6 +36,7 @@ export const NL_NORDICS_PAGES: readonly CountryPage[] = [
         paragraphs: [
           "Until {pilot}, nothing. After that, €{low} to €{high} a month for access, plus the price you set for your programme (€{kine} by default, and you can set it to €0). Payment is by bank card. After the pilot, a first subscription starts with {trial} free days.",
           "Treat this as a separate, out-of-pocket cost. EasyPhysio has no agreement with any Dutch health insurer and is not a way to declare treatments.",
+          "Be careful with insured treatment. In April 2023 the Dutch Healthcare Authority (NZa) stated that care providers may not ask patients for an extra contribution for insured care, even a voluntary one. It did not rule on apps. Set your programme price to €0 for those patients, and check with the NZa or your professional body whether the app's access fee is acceptable alongside their treatment.",
           "For the treatment itself, the basic health insurance covers physiotherapy only in some cases. Under 18, the first 9 treatments are covered, sometimes with an extension. From 18, only conditions on the chronic list are covered, and the patient pays the first 20 sessions. Supplementary insurance may cover more. Tariffs in physiotherapy are not fixed by the regulator, and you must tell patients clearly beforehand what care costs.",
         ],
       },
@@ -50,7 +51,7 @@ export const NL_NORDICS_PAGES: readonly CountryPage[] = [
       },
       {
         heading: "How do I sign up from the Netherlands?",
-        paragraphs: ["Choose Netherlands and enter your BIG number. Fysiotherapeut is a protected title: only people in the BIG register may use it. If you set a price for your programme, Stripe pays it into your bank account."],
+        paragraphs: ["Choose Netherlands and enter your BIG number as your professional registration number. Fysiotherapeut is a protected title: only people in the BIG register may use it. If you set a price for your programme, Stripe pays it into your bank account."],
       },
       {
         heading: "When is it the wrong choice?",
@@ -71,6 +72,7 @@ export const NL_NORDICS_PAGES: readonly CountryPage[] = [
     sources: [
       { label: `Rijksoverheid: is physiotherapy in the basic health insurance? (Dutch, ${CHECKED})`, url: "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/zorgverzekering/is-fysiotherapie-opgenomen-in-het-basispakket" },
       { label: `Ondernemersplein: tariffs and price information for independent care providers (Dutch, ${CHECKED})`, url: "https://ondernemersplein.overheid.nl/wetten-en-regels/tarieven-voor-vrije-beroepsbeoefenaren-in-de-zorg/" },
+      { label: "Radar (AVROTROS), 14/04/2023: the NZa on extra patient contributions (Dutch, checked 25/12/2026)", url: "https://radar.avrotros.nl/artikel/zorgaanbieders-hengelen-naar-eigen-bijdrage-patint-mag-dit-wel-54416" },
       { label: `Autoriteit Persoonsgegevens: securing health data (${CHECKED})`, url: "https://www.autoriteitpersoonsgegevens.nl/en/themes/health/using-and-sharing-health-data/securing-health-data" },
       { label: `Autoriteit Persoonsgegevens: data-processing agreement (Dutch, ${CHECKED})`, url: "https://www.autoriteitpersoonsgegevens.nl/themas/basis-avg/avg-algemeen/verwerkersovereenkomst" },
       { label: `IGJ: questions about NEN 7510 (Dutch, ${CHECKED})`, url: "https://www.igj.nl/documenten/vraag-en-antwoord/vragen-over-nen-7510" },
