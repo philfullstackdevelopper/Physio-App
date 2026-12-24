@@ -247,3 +247,5 @@ Aucun guide n'avait d'image. Modèle suivi : Ahrefs (l'outil montré à chaque �
 **Nouvelle page (FR et EN)** : `application-kine`, neuf applications par tâche, et l'arrêt de Kobus le 31/01/2027 (source : Cegedim Santé). Notes App Store lues le 24/12.
 **Liens ajoutés** : `logiciel-exercices-kine-gratuit`, `comparatif-logiciel-exercices-kine`, `fiche-bilan-kine-pdf`. Guides en mesure jusqu'au 10/01 : non touchés.
 **À comparer** : vers le 22/01, « application kiné » et les recherches avec « kobus ». Après le 31/01, passer la partie Kobus au passé.
+**Indexation demandée à Google le 24/12 (8 pages, quota du jour atteint)** : `/guides/application-kine` et sa version EN, `/a-propos`, `/en/about`, `/guides/alternative-physitrack` et sa version EN, `/en/guides/alternative-hep2go`, `/en/home-exercise-software/uk`.
+**Prochaines demandes, dans l'ordre** : `/guides/comparatif-logiciel-exercices-kine`, `/guides/alternative-hep2go`, `/en/home-exercise-software/ireland` puis `/us`, `/guides/alternative-medbridge`, `/guides/fiche-bilan-kine-pdf`, `/guides/tableau-suivi-exercices-imprimer-pdf`, `/guides/carnet-douleur-imprimer-pdf`.
