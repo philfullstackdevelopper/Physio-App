@@ -6,6 +6,7 @@ import ProductPage, { Bullets, PRODUCT_PAGES_CHECKED, ProductFaq, ProductLink, P
 import type { Locale } from "@/i18n/locales";
 import { STRIPE_CONNECT_COUNTRIES } from "@/lib/billing/countries";
 import { COUNTRY_PAGES, COUNTRY_PATH } from "@/lib/content/countryPages";
+import { COUNTRY_PAGES_FR, COUNTRY_PATH_FR } from "@/lib/content/countryPagesFr";
 import { PATIENT_SCREENS } from "@/lib/content/guideVisuals";
 import { FILMED_EXERCISE_NAMES } from "@/lib/exercise/filmedExercises";
 import { bilingualAlternates, localizedHref } from "@/lib/i18n/localizedPaths";
@@ -106,18 +107,16 @@ export default async function FeaturesPage() {
         <ProductSection title={t("abroad.title")}>
           <p className="mt-4 leading-relaxed text-slate-700">{t("abroad.body")}</p>
           <Bullets items={[t("abroad.b1", { payout: STRIPE_CONNECT_COUNTRIES.length }), t("abroad.b2"), t("abroad.b3")]} />
-          {locale === "en" && (
-            <p className="mt-4 leading-relaxed text-slate-700">
+          <p className="mt-4 leading-relaxed text-slate-700">
               {t("abroad.more")}{" "}
-              {COUNTRY_PAGES.map((c, i) => (
+              {(locale === "en" ? COUNTRY_PAGES : COUNTRY_PAGES_FR).map((c, i) => (
                 <span key={c.slug}>
                   {i > 0 && ", "}
-                  <ProductLink href={localizedHref(`${COUNTRY_PATH}/${c.slug}`, locale)}>{c.country}</ProductLink>
+                  <ProductLink href={localizedHref(`${locale === "en" ? COUNTRY_PATH : COUNTRY_PATH_FR}/${c.slug}`, locale)}>{c.country}</ProductLink>
                 </span>
               ))}
               .
             </p>
-          )}
         </ProductSection>
       </div>
 
