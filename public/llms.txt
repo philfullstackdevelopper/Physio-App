@@ -84,17 +84,17 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [Home exercise software in Malta](https://easyphysio.fr/en/home-exercise-software/malta): prices, CPCM code on advertising
 - [Home exercise software in Cyprus](https://easyphysio.fr/en/home-exercise-software/cyprus): next to GeSY sessions; no Greek version
 - [HEP software for US physical therapists](https://easyphysio.fr/en/home-exercise-software/us): prices and HIPAA; EasyPhysio does not offer a BAA
-- [Guides (English)](https://easyphysio.fr/en/guides): every guide above also exists in English at https://easyphysio.fr/en/guides/<same-slug>
-- [Free exercise software for physios](https://easyphysio.fr/en/guides/logiciel-exercices-kine-gratuit)
-- [A free Physitrack alternative for physiotherapists](https://easyphysio.fr/en/guides/alternative-physitrack)
-- [A free MedBridge alternative for physical therapists](https://easyphysio.fr/en/guides/alternative-medbridge)
-- [Free HEP2go alternative for physios: prices and differences](https://easyphysio.fr/en/guides/alternative-hep2go)
-- [Home exercise adherence statistics in physiotherapy](https://easyphysio.fr/en/guides/observance-exercices-domicile-chiffres)
-- [Physical therapy exercise log: free PDF and Excel](https://easyphysio.fr/en/guides/tableau-suivi-exercices-imprimer-pdf)
-- [Printable pain diary: free PDF template](https://easyphysio.fr/en/guides/carnet-douleur-imprimer-pdf)
-- [Physiotherapy assessment form: free blank PDF](https://easyphysio.fr/en/guides/fiche-bilan-kine-pdf)
-- [Physio exercise software: price comparison](https://easyphysio.fr/en/guides/comparatif-logiciel-exercices-kine)
-- [Sports physio: following return to sport remotely](https://easyphysio.fr/en/guides/kine-du-sport-suivi-retour-au-sport)
+- [Guides (English)](https://easyphysio.fr/en/guides): every guide above also exists in English; the list of addresses is on this page
+- [Free exercise software for physios](https://easyphysio.fr/en/guides/free-exercise-software-for-physios)
+- [A free Physitrack alternative for physiotherapists](https://easyphysio.fr/en/guides/physitrack-alternative)
+- [A free MedBridge alternative for physical therapists](https://easyphysio.fr/en/guides/medbridge-alternative)
+- [Free HEP2go alternative for physios: prices and differences](https://easyphysio.fr/en/guides/hep2go-alternative)
+- [Home exercise adherence statistics in physiotherapy](https://easyphysio.fr/en/guides/home-exercise-adherence-statistics)
+- [Physical therapy exercise log: free PDF and Excel](https://easyphysio.fr/en/guides/exercise-log-printable-pdf)
+- [Printable pain diary: free PDF template](https://easyphysio.fr/en/guides/pain-diary-printable-pdf)
+- [Physiotherapy assessment form: free blank PDF](https://easyphysio.fr/en/guides/physiotherapy-assessment-form-pdf)
+- [Physio exercise software: price comparison](https://easyphysio.fr/en/guides/best-home-exercise-program-software)
+- [Sports physio: following return to sport remotely](https://easyphysio.fr/en/guides/return-to-sport-remote-follow-up)
 - [Cost of a physio session in France in 2026](https://easyphysio.fr/en/guides/prix-seance-kine)
 - [French physio billing codes 2026: full NGAP table (95 codes) and free calculator](https://easyphysio.fr/en/guides/cotation-kine-ngap-2026)
 - [French physio billing software: 2026 prices](https://easyphysio.fr/en/guides/logiciel-facturation-kine-prix)
