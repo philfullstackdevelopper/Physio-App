@@ -2,7 +2,7 @@
 // leurs aperçus (public/guide-visuels/). Fiches vierges : aucun conseil de soin.
 // Usage : node scripts/fiches-imprimables.mjs   (Chrome installé)
 // Les PDF anglais existent aussi au format US Letter (<fichier>-us-letter.pdf) ;
-// « --letter » ne fabrique que ceux-là. Version Word du bilan : scripts/fiches-word.py.
+// « --letter » ne fabrique que ceux-là ; « --only=rdv,seance » ne refait que ces fiches. Version Word du bilan : scripts/fiches-word.py.
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -40,6 +40,14 @@ h2{font-size:11.5pt;color:#1d4ed8}
 .box{border:1px solid #cbd5e1;border-radius:2.5mm;padding:3mm 4mm;margin-top:3mm;display:flex;flex-direction:column}
 .box p{color:#475569;font-size:9pt;margin-top:.8mm;line-height:1.3}
 .two{display:flex;gap:4mm}.two .box{flex:1}
+a{color:inherit;text-decoration:none}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:8mm}
+.stamp{flex:none;width:62mm;height:27mm;border:1px dashed #94a3b8;border-radius:2.5mm;padding:2mm 3mm;color:#64748b;font-size:8.5pt}
+.todo{display:grid;grid-template-columns:1fr 1fr;gap:2.6mm 7mm;margin-top:3mm;list-style:none}
+.todo li{display:flex;gap:2.5mm;line-height:1.3}
+.todo li::before{content:"";flex:none;width:4mm;height:4mm;border:1.2px solid #2563eb;border-radius:.8mm}
+.half{flex:1;display:flex;flex-direction:column;min-height:0}
+.half+.half{border-top:1px dashed #94a3b8;margin-top:7mm;padding-top:8mm}
 .lines{flex:1 1 0;min-height:0;overflow:hidden}
 .lines i{display:block;height:7.4mm;border-bottom:1px solid #cbd5e1}
 `;
@@ -47,6 +55,21 @@ h2{font-size:11.5pt;color:#1d4ed8}
 const T = {
   fr: {
     free: "Fiche gratuite, easyphysio.fr",
+    rdv: {
+      file: "premier-rendez-vous-kine", title: "Mon premier rendez-vous chez&nbsp;le&nbsp;kiné", stamp: "Cabinet (tampon ou coordonnées)",
+      ids: [["Prénom et nom"], ["Date", "Heure", "Avec"]],
+      bring: ["À apporter", [
+        "Carte Vitale et carte de mutuelle", "Ordonnance, si vous en avez une",
+        "Radios, IRM et comptes rendus", "Liste des médicaments que vous prenez",
+        "Une tenue souple : short pour la jambe, débardeur pour l'épaule", "Vos lunettes de lecture, si vous en portez"]],
+      boxes: [["Ce qui m'amène", "Où, depuis quand, comment cela a commencé", 1.1], ["Ce que je n'arrive plus à faire", "À la maison, au travail, dans le sport", 1], ["Ce que j'aimerais refaire en premier", "", 0.75], ["Mes questions", "", 1.1]],
+      end: "Un empêchement ? Je préviens le cabinet au",
+    },
+    seance: {
+      file: "notes-seance-kine", title: "Ce que je retiens de ma séance", stamp: "Cabinet (tampon ou coordonnées)",
+      ids: ["Date", "Prochain rendez-vous"], cols: ["À faire à la maison", "Combien", "Quels jours"],
+      boxes: [["Ce que mon kiné m'a dit de surveiller", ""], ["Mes questions pour la prochaine fois", ""]],
+    },
     pain: {
       file: "carnet-douleur-imprimer", title: "Mon carnet de douleur", ids: ["Prénom", "Zone douloureuse", "Semaines du"],
       lo: "0 = aucune douleur", hi: "10 = la pire imaginable",
@@ -79,6 +102,21 @@ const T = {
   },
   en: {
     free: "Free sheet, easyphysio.fr",
+    rdv: {
+      file: "first-physio-appointment", title: "My first physio appointment", stamp: "Practice (stamp or contact details)",
+      ids: [["Name"], ["Date", "Time", "With"]],
+      bring: ["What to bring", [
+        "Referral or appointment letter, if you have one", "Insurance details, if you are using cover",
+        "Scan or X-ray reports, clinic letters", "List of the medicines you take",
+        "Loose clothes: shorts for a leg, a vest top for a shoulder", "Reading glasses, if you wear them"]],
+      boxes: [["Why I'm coming", "Where, since when, how it started", 1.1], ["What I can't do any more", "At home, at work, in sport", 1], ["What I'd like to get back to first", "", 0.75], ["My questions", "", 1.1]],
+      end: "Can't make it? I call the practice on",
+    },
+    seance: {
+      file: "physio-session-notes", title: "What to remember from my session", stamp: "Practice (stamp or contact details)",
+      ids: ["Date", "Next appointment"], cols: ["To do at home", "How many", "Which days"],
+      boxes: [["What my physio told me to watch for", ""], ["My questions for next time", ""]],
+    },
     pain: {
       file: "printable-pain-diary", title: "My pain diary", ids: ["Name", "Painful area", "Weeks starting"],
       lo: "0 = no pain", hi: "10 = worst imaginable",
@@ -154,6 +192,27 @@ function bdk(t, [w, h] = [210, 296.8]) {
       <p class="src">${t.src} · 2/2</p>`);
 }
 
+const head = (t) => `<div class="head"><h1>${t.title}</h1><div class="stamp">${t.stamp}</div></div>`;
+const credit = (free, lang) => `<p class="src"><a href="https://easyphysio.fr${lang === "en" ? "/en/patient-handouts" : "/fiches-patients"}">${free}</a></p>`;
+
+function rdv(t, free, lang, [w, h] = [210, 296.8]) {
+  return page(w, h, `${head(t)}${t.ids.map(ids).join("")}
+    <div class="box"><h2>${t.bring[0]}</h2><ul class="todo">${t.bring[1].map((b) => `<li>${b}</li>`).join("")}</ul></div>
+    <div style="flex:1;display:flex;flex-direction:column">${t.boxes.map(([a, b, f]) => box([a, b], f)).join("")}</div>
+    <div style="margin-top:3mm">${field(t.end)}</div>${credit(free, lang)}`);
+}
+
+/** Deux fois la même fiche sur la page : on coupe au milieu. */
+function seance(t, free, lang, [w, h] = [210, 296.8]) {
+  const half = `<div class="half">${head(t).replace("<h1>", '<h1 style="font-size:17pt">')}<div class="ids" style="margin-top:1mm">${t.ids.map(field).join("")}</div>
+    <table><colgroup><col style="width:58%"><col style="width:21%"><col style="width:21%"></colgroup><tr>${t.cols.map((c) => `<th>${c}</th>`).join("")}</tr>${'<tr style="height:7.6mm"><td></td><td></td><td></td></tr>'.repeat(4)}</table>
+    <div class="two" style="flex:1">${t.boxes.map((b) => box(b)).join("")}</div>${credit(free, lang).replace("3.5mm", "2mm")}</div>`;
+  return page(w, h, half + half);
+}
+
+const only = process.argv.find((a) => a.startsWith("--only="))?.slice(7).split(",");
+const wanted = (id) => !only || only.includes(id);
+
 const dir = mkdtempSync(join(tmpdir(), "fiches-"));
 const printPdf = (file, lang, title, size, body) => {
   const html = join(dir, `${file}.html`);
@@ -163,11 +222,13 @@ const printPdf = (file, lang, title, size, body) => {
   return html;
 };
 
-for (const [t, body, size] of [
-  [T.en.pain, pain(T.en.pain, T.en.free, LETTER, 12.4), "Letter"],
-  [T.en.log, log(T.en.log, T.en.free, [279.4, 215.7]), "Letter landscape"],
-  [T.en.bdk, bdk(T.en.bdk, LETTER), "Letter"],
-]) printPdf(`${t.file}-us-letter`, "en", t.title ?? t.p1, size, body);
+for (const [id, t, body, size] of [
+  ["douleur", T.en.pain, pain(T.en.pain, T.en.free, LETTER, 12.4), "Letter"],
+  ["suivi", T.en.log, log(T.en.log, T.en.free, [279.4, 215.7]), "Letter landscape"],
+  ["bilan", T.en.bdk, bdk(T.en.bdk, LETTER), "Letter"],
+  ["rdv", T.en.rdv, rdv(T.en.rdv, T.en.free, "en", LETTER), "Letter"],
+  ["seance", T.en.seance, seance(T.en.seance, T.en.free, "en", LETTER), "Letter"],
+]) if (wanted(id)) printPdf(`${t.file}-us-letter`, "en", t.title ?? t.p1, size, body);
 
 for (const lang of process.argv.includes("--letter") ? [] : ["fr", "en"]) {
   const t = T[lang];
@@ -175,7 +236,9 @@ for (const lang of process.argv.includes("--letter") ? [] : ["fr", "en"]) {
     ["douleur", t.pain, pain(t.pain, t.free), "A4"],
     ["suivi", t.log, log(t.log, t.free), "A4 landscape"],
     ["bilan", t.bdk, bdk(t.bdk), "A4"],
-  ];
+    ["rdv", t.rdv, rdv(t.rdv, t.free, lang), "A4"],
+    ["seance", t.seance, seance(t.seance, t.free, lang), "A4"],
+  ].filter(([id]) => wanted(id));
   for (const [id, { file, title, p1 }, body, size] of sheets) {
     const html = printPdf(file, lang, title ?? p1, size, body);
     // Aperçu : la première page, photographiée par Chrome, puis la vignette de la liste des guides.
@@ -183,7 +246,7 @@ for (const lang of process.argv.includes("--letter") ? [] : ["fr", "en"]) {
     const img = join(dir, `${file}.png`);
     execFileSync(CHROME, ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2", `--window-size=${land ? "1122,793" : "793,1121"}`, `--user-data-dir=${join(dir, "chrome")}`, `--screenshot=${img}`, pathToFileURL(html).href], { stdio: "ignore" });
     await sharp(img).resize({ width: land ? 1269 : 900 }).webp({ quality: 82 }).toFile(`public/guide-visuels/fiche-${id}-${lang}.webp`);
-    await sharp(img).resize({ width: 800 }).extract({ left: 0, top: 24, width: 800, height: 450 }).webp({ quality: 82 }).toFile(`public/guide-visuels/liste/${SLUG[id]}-${lang}.webp`);
+    if (SLUG[id]) await sharp(img).resize({ width: 800 }).extract({ left: 0, top: 24, width: 800, height: 450 }).webp({ quality: 82 }).toFile(`public/guide-visuels/liste/${SLUG[id]}-${lang}.webp`);
   }
 }
 rmSync(dir, { recursive: true, force: true, maxRetries: 5 });

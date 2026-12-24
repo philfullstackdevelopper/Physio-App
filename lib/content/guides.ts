@@ -1475,7 +1475,7 @@ export const GUIDES: Guide[] = [
         ],
         faq: [
           { q: "Combien d'exercices mettre dans le tableau ?", a: "Il y a 7 lignes, mais rien n'oblige à les remplir. Voir [les 5 principes d'un programme à domicile](/guides/programme-exercices-domicile-patient)." },
-          { q: "Existe-t-il une fiche avec la place pour dessiner les exercices ?", a: "Oui, la [fiche d'exercices vierge](/guides/fiche-exercices-kine-imprimer-pdf) : trois exercices, deux cadres de dessin chacun." },
+          { q: "Existe-t-il une fiche avec la place pour dessiner les exercices ?", a: "Oui, la [fiche d'exercices vierge](/guides/fiche-exercices-kine-imprimer-pdf) : trois exercices, deux cadres de dessin chacun. Les autres fiches pour vos patients sont sur [cette page](/fiches-patients)." },
           { q: "Comment remplir la version Excel ?", a: "Mettez « x » les jours faits et « - » les jours sans exercice. Le total par exercice et la douleur moyenne se calculent seuls. Si le fichier porte le nom du patient, rangez-le comme le reste de son dossier." },
           { q: "Puis-je photocopier ce PDF pour mes patients ?", a: "Oui, librement, sans inscription et sans limite." },
         ],
@@ -1515,7 +1515,7 @@ export const GUIDES: Guide[] = [
         ],
         faq: [
           { q: "How many exercises should go on the log?", a: "There are 7 lines, but you don't have to fill them. See [the 5 principles of a home programme](/guides/programme-exercices-domicile-patient)." },
-          { q: "Is there a sheet with space to draw the exercises?", a: "Yes, the [blank exercise sheet](/guides/fiche-exercices-kine-imprimer-pdf): three exercises, two drawing boxes each." },
+          { q: "Is there a sheet with space to draw the exercises?", a: "Yes, the [blank exercise sheet](/guides/fiche-exercices-kine-imprimer-pdf): three exercises, two drawing boxes each. The other sheets for your patients are on [this page](/fiches-patients)." },
           { q: "How do I fill in the Excel version?", a: "Type \"x\" on days done and \"-\" on days off. The total per exercise and the average pain are worked out for you. If the file carries the patient's name, store it like the rest of their record." },
           { q: "Can I photocopy this PDF for my patients?", a: "Yes, freely, with no sign-up and no limit. It comes in A4 and in US Letter." },
         ],

@@ -23,6 +23,7 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [Fonctionnalités](https://easyphysio.fr/fonctionnalites): ce que l'appli fait et ne fait pas
 - [Tarifs](https://easyphysio.fr/tarifs): 0 € pour le kiné, prix du patient offre par offre
 - [À propos](https://easyphysio.fr/a-propos): fiche d'identité, prix, hébergement HDS, éditeur, avis et limites
+- [Fiches patients à imprimer](https://easyphysio.fr/fiches-patients): quatre PDF gratuits pour les cabinets de kiné (premier rendez-vous, notes de séance, suivi d'exercices, carnet de douleur)
 - [Guides](https://easyphysio.fr/guides): articles pour kinés et patients
 - [Logiciel d'exercices kiné gratuit](https://easyphysio.fr/guides/logiciel-exercices-kine-gratuit)
 - [Applications kiné utiles, tâche par tâche, et fin de Kobus le 31/01/2027](https://easyphysio.fr/guides/application-kine)
@@ -69,6 +70,7 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [Features (English)](https://easyphysio.fr/en/features): what the app does and does not do
 - [Pricing (English)](https://easyphysio.fr/en/pricing): free for the physio, what the patient pays
 - [About (English)](https://easyphysio.fr/en/about): key facts, pricing, data hosting, publisher, reviews and limits
+- [Printable patient handouts](https://easyphysio.fr/en/patient-handouts): four free PDFs for physio practices (first appointment, session notes, exercise log, pain diary)
 - [Home exercise software for UK physios](https://easyphysio.fr/en/home-exercise-software/uk): prices, UK GDPR, HCPC
 - [Home exercise software in Ireland](https://easyphysio.fr/en/home-exercise-software/ireland)
 - [HEP software for US physical therapists](https://easyphysio.fr/en/home-exercise-software/us): prices and HIPAA; EasyPhysio does not offer a BAA

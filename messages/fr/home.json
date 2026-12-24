@@ -36,7 +36,8 @@
       "guides": "Guides",
       "demo": "Démo sans inscription",
       "features": "Fonctionnalités",
-      "about": "À propos"
+      "about": "À propos",
+      "handouts": "Fiches patients"
     },
     "copyright": "© 2026 EasyPhysio · fait en France, entre deux séances de kiné",
     "illustrations": "Certaines illustrations :"
@@ -720,6 +721,64 @@
       "q4": {
         "q": "Et si mon patient n'est pas en France ?",
         "a": "Le prix est fixé en euros. À la page de paiement, Stripe peut l'afficher dans la monnaie du patient."
+      }
+    }
+  },
+  "handouts": {
+    "metaTitle": "Fiches patients kiné à imprimer : 4 PDF gratuits pour votre cabinet",
+    "metaDescription": "Premier rendez-vous, notes de séance, suivi d'exercices, carnet de douleur : quatre PDF à imprimer ou à mettre sur le site de votre cabinet. Sans inscription.",
+    "title": "Quatre fiches patients à imprimer ou à mettre sur le site de votre cabinet",
+    "answer": "Vos patients préparent leur premier rendez-vous, notent ce qu'ils doivent faire chez eux et reviennent avec leurs questions. Les quatre PDF sont gratuits, sans inscription, et vous pouvez les proposer sur votre propre site.",
+    "previewAlt": "Aperçu de la fiche « {title} »",
+    "download": "Télécharger le PDF",
+    "letter": "Format US Letter",
+    "howTo": "Comment la remplir",
+    "sheets": {
+      "rdv": {
+        "title": "Mon premier rendez-vous chez le kiné",
+        "text": "À envoyer avec la confirmation du rendez-vous : ce qu'il faut apporter, ce qui amène la personne et ce qu'elle aimerait refaire en premier. Un cadre attend le tampon du cabinet."
+      },
+      "seance": {
+        "title": "Ce que je retiens de ma séance",
+        "text": "À remplir ensemble dans les deux dernières minutes : quoi faire à la maison, combien, quels jours. Deux fiches par page, à couper au milieu, avec un cadre pour le tampon."
+      },
+      "suivi": {
+        "title": "Tableau de suivi des exercices, 4 semaines",
+        "text": "Sept exercices, une case à cocher par jour et une ligne pour la douleur. Le patient le garde sur le frigo et le rapporte à la séance suivante."
+      },
+      "douleur": {
+        "title": "Carnet de douleur, 14 jours",
+        "text": "Une note de 0 à 10 le matin, une le soir, et ce que la personne faisait à ce moment-là. Une seule page pour deux semaines."
+      }
+    },
+    "code": {
+      "title": "Les ajouter à votre site",
+      "s1": "Copiez le code ci-dessous dans une page de votre site. Sur WordPress, ajoutez un bloc « HTML personnalisé » ; sur Wix, « Intégrer du code ».",
+      "s2": "Une fiche ne vous sert pas ? Supprimez sa ligne.",
+      "s3": "Sans code : téléchargez les PDF et déposez-les sur votre site comme n'importe quel fichier.",
+      "label": "Code à copier",
+      "copy": "Copier le code",
+      "copied": "Code copié",
+      "heading": "Fiches à imprimer",
+      "credit": "Fiches créées par"
+    },
+    "faqTitle": "Avant de les utiliser",
+    "faq": {
+      "q1": {
+        "q": "Faut-il citer EasyPhysio ?",
+        "a": "Non. La dernière ligne du code est un crédit facultatif : gardez-la si vous voulez, supprimez-la sinon. Les PDF portent une petite mention en bas de page."
+      },
+      "q2": {
+        "q": "Peut-on les imprimer en nombre ou les envoyer par e-mail ?",
+        "a": "Oui, pour vos patients, autant que vous voulez. La seule chose que nous demandons : ne pas les revendre."
+      },
+      "q3": {
+        "q": "Les fiches contiennent-elles des conseils médicaux ?",
+        "a": "Non. Elles sont vierges : c'est vous, ou votre patient avec vous, qui les remplissez."
+      },
+      "q4": {
+        "q": "Que devient ce que le patient écrit ?",
+        "a": "Cela reste sur sa feuille. Ces PDF n'envoient rien à EasyPhysio ni à personne d'autre."
       }
     }
   },

@@ -281,3 +281,9 @@ Aucun guide n'avait d'image. Modèle suivi : Ahrefs (l'outil montré à chaque �
 - Tarifs des 11 éditeurs du tableau français relus le 24/12 sur leurs pages officielles. Une erreur corrigée : Andrew Lite 39,90 € par mois (34,90 € en paiement annuel), Andrew Coach 59,90 € (49,90 €).
 - « Lequel choisir ? » passe avant les prix ; nouveau tableau des tailles de bibliothèque (FR et EN) ; deux captures de l'application.
 - À comparer vers le 22/01/2027.
+
+## 24/12/2026 : fiches patients pour les sites des cabinets
+
+- Nouvelle page `/fiches-patients` (EN `/en/patient-handouts`) : quatre PDF à imprimer ou à mettre sur le site du cabinet, dont deux nouveaux (premier rendez-vous, notes de séance).
+- Le code à copier porte un crédit facultatif, avec le seul nom EasyPhysio (règle de Google sur les liens dans les modules distribués).
+- À regarder vers le 22/01/2027 : affichages de la page et sites qui font un lien vers elle ou vers les PDF.

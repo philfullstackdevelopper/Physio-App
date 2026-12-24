@@ -17,6 +17,7 @@ const COLUMNS = [
       { href: "/tarifs", label: "pricing" },
       { href: "/a-propos", label: "about" },
       { href: "/guides", label: "guides" },
+      { href: "/fiches-patients", label: "handouts" },
       // Démo sans compte : liée depuis toutes les pages publiques (SEO, 2026-11-25).
       { href: "/demo", label: "demo" },
     ],

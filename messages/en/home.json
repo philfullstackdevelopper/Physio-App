@@ -36,7 +36,8 @@
       "guides": "Guides",
       "demo": "Demo, no sign-up",
       "features": "Features",
-      "about": "About"
+      "about": "About",
+      "handouts": "Patient handouts"
     },
     "copyright": "© 2026 EasyPhysio · made in France, between two physio sessions",
     "illustrations": "Some illustrations:"
@@ -726,6 +727,64 @@
       "q4": {
         "q": "Which currency are the prices in?",
         "a": "Euros, in every country. At checkout, Stripe can show the patient the amount in their own currency."
+      }
+    }
+  },
+  "handouts": {
+    "metaTitle": "Printable physio patient handouts: 4 free PDFs for your practice",
+    "metaDescription": "First appointment, session notes, exercise log, pain diary: four PDFs to print or put on your practice website. No sign-up.",
+    "title": "Four patient handouts to print or put on your practice website",
+    "answer": "Your patients prepare for their first appointment, write down what to do at home and come back with their questions. All four PDFs are free, need no sign-up, and can go on your own website.",
+    "previewAlt": "Preview of the “{title}” sheet",
+    "download": "Download the PDF",
+    "letter": "US Letter size",
+    "howTo": "How to fill it in",
+    "sheets": {
+      "rdv": {
+        "title": "My first physio appointment",
+        "text": "Send it with the booking confirmation: what to bring, what brings the person in and what they would like to get back to first. There is a box for your practice stamp."
+      },
+      "seance": {
+        "title": "What to remember from my session",
+        "text": "Fill it in together in the last two minutes: what to do at home, how many, on which days. Two sheets per page, cut down the middle, with a box for your stamp."
+      },
+      "suivi": {
+        "title": "Exercise log, 4 weeks",
+        "text": "Seven exercises, one box to tick per day and a row for pain. Patients keep it on the fridge and bring it to the next session."
+      },
+      "douleur": {
+        "title": "Pain diary, 14 days",
+        "text": "A score from 0 to 10 in the morning, another in the evening, and what the person was doing at the time. One page covers two weeks."
+      }
+    },
+    "code": {
+      "title": "Add them to your website",
+      "s1": "Copy the code below into a page of your site. In WordPress, add a “Custom HTML” block; in Wix, use “Embed Code”.",
+      "s2": "Don't need one of the sheets? Delete its line.",
+      "s3": "No code: download the PDFs and upload them to your site like any other file.",
+      "label": "Code to copy",
+      "copy": "Copy the code",
+      "copied": "Code copied",
+      "heading": "Printable sheets",
+      "credit": "Sheets made by"
+    },
+    "faqTitle": "Before you use them",
+    "faq": {
+      "q1": {
+        "q": "Do we have to credit EasyPhysio?",
+        "a": "No. The last line of the code is an optional credit: keep it if you like, delete it if not. The PDFs carry a small mention at the foot of the page."
+      },
+      "q2": {
+        "q": "Can we print lots of copies or email them?",
+        "a": "Yes, for your patients, as many as you want. The one thing we ask is that you don't resell them."
+      },
+      "q3": {
+        "q": "Do the sheets contain medical advice?",
+        "a": "No. They are blank: you fill them in, or your patient does with you."
+      },
+      "q4": {
+        "q": "What happens to what the patient writes?",
+        "a": "It stays on their sheet of paper. These PDFs send nothing to EasyPhysio or anyone else."
       }
     }
   },

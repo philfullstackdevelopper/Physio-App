@@ -20,7 +20,7 @@ export const FORCED_LOCALE_HEADER = "x-forced-locale";
  * Pages dont l'adresse anglaise est traduite (2026-12-22) : /tarifs devient
  * /en/pricing. Les autres gardent la même adresse derrière /en.
  */
-const EN_SLUGS: Record<string, string> = { "/fonctionnalites": "/features", "/tarifs": "/pricing", "/a-propos": "/about" };
+const EN_SLUGS: Record<string, string> = { "/fonctionnalites": "/features", "/tarifs": "/pricing", "/a-propos": "/about", "/fiches-patients": "/patient-handouts" };
 const FR_SLUGS = Object.fromEntries(Object.entries(EN_SLUGS).map(([fr, en]) => [en, fr]));
 
 /** Pages qui existent aussi à une adresse /en/… */
