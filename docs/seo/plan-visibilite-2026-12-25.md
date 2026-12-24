@@ -53,8 +53,8 @@ The "noindex" alert covers 4 addresses that are blocked on purpose (demo screen,
 
 ### February: do more of what worked
 - After 31/01: put the Kobus sentences in the past tense.
-- **Two physio interviews**, with their written consent, their real name and their own words. Their practice site can link to the page if they wish.
-- **Three demo videos of 60 to 90 seconds** on the EasyPhysio YouTube channel (create a programme, patient session, pain follow-up), placed on the matching pages. Video weighs a lot in Google's AI mode, very little in ChatGPT.
+- **Four physio interviews**, with their written consent, their real name and their own words. Their practice site can link to the page if they wish.
+- **Six demo videos of 60 to 90 seconds** on the EasyPhysio YouTube channel (create a programme, patient session, pain follow-up), placed on the matching pages. Video weighs a lot in Google's AI mode, very little in ChatGPT.
 - Offer the calculators and patient sheets to physiotherapy schools and professional groups, 15 messages a day at most.
 - 28/02: review. Keep the two methods that brought most; stop the rest.
 
@@ -82,16 +82,28 @@ The "noindex" alert covers 4 addresses that are blocked on purpose (demo screen,
 - 15 outreach e-mails a day at most for SEO, one follow-up, approved by Philippe.
 - Nothing clinical without the partner physio.
 
-## Targets for 28 February (estimates, not promises)
+## Targets, raised on 24/12 at Philippe's request
 
-| Measure | 24/12 | Target |
-|---|---|---|
-| Google clicks, 28 days | 51 | 150 to 200 |
-| ChatGPT names us | 5/15 | 8/15 |
-| Independent sites that present us | 1 | 5 |
-| Pricing and features pages in the index | not indexed | FR and EN indexed |
+These are goals to work towards, not forecasts. "Expected" is what the current trend plus the plan could reasonably give; "ambitious" is what we aim for.
 
-100 clicks a day is still the long-term goal. It is about 55 times today's level, so it will not be reached in February.
+| Measure | 24/12 | 31 January, ambitious | 28 February, expected | 28 February, ambitious |
+|---|---|---|---|---|
+| Google clicks, 28 days | 51 | 150 | 150 to 200 | 400 |
+| Impressions in Google's AI features, 28 days | not read separately (753 in 3 months) | 2,000 | 2,000 | 4,000 |
+| ChatGPT names us | 5/15 | 8/15 | 8/15 | 11/15 |
+| Google AI overview names us | 0/5 | 1/5 | 1/5 | 3/5 |
+| Independent sites that present us | 1 | 5 | 5 | 12 |
+| Pricing and features pages in the index | none | FR and EN | FR and EN | FR and EN |
+
+What has to be done to have a chance at the ambitious column (more contacts and better pages, not more pages):
+
+- Correction method: 40 sites checked in January instead of a handful, best 20 contacted after approval.
+- Survey: aim for 100 answers, never publish under 30.
+- Physio interviews: four instead of two.
+- Demo videos: six instead of three.
+- Every Monday: compare with this table. A method with no result after four weeks is replaced.
+
+The limits above do not move. 100 clicks a day (2,800 per 28 days) stays the long-term goal.
 
 ## Sources
 
