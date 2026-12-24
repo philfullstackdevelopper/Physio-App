@@ -7,6 +7,8 @@
 // Prix : mêmes relevés que le comparatif anglais (lib/content/guides.ts).
 // Marqueurs {low} {high} {kine} {trial} {pilot} : lib/billing/patientPlans.ts.
 
+import { NL_NORDICS_PAGES } from "./countries/nl-nordics";
+
 export interface CountrySection {
   heading: string;
   paragraphs?: string[];
@@ -210,6 +212,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
       { label: `SimpleSet: pricing (${CHECKED})`, url: "https://www.simpleset.net/pricing" },
     ],
   },
+  ...NL_NORDICS_PAGES,
 ];
 
 export const COUNTRY_PATH = "/home-exercise-software";
