@@ -42,13 +42,14 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
     sections: [
       {
         heading: "What does it cost in the UK?",
-        paragraphs: ["Prices for one physio, read on each vendor's own page. Check whether VAT is added on top."],
+        paragraphs: ["Prices for one physio, read on each vendor's own page. Check whether VAT is added on top. Two other companies also offer a way to pay nothing: MoveHealth, by VALD, is free, and Rehab Guru has a free plan limited to 6 clients."],
         table: {
           columns: ["Software", "Price for the physio", "Trial and conditions"],
           rows: [
             ["Rehab My Patient", "£11.42 a month, or £123.34 a year", "14-day trial, no card"],
-            ["Rehab Guru", "£12 a month excl. VAT, so £14.40 with 20% VAT", "Free trial, no card. Unlimited clients"],
+            ["Rehab Guru", "£12 a month excl. VAT, so £14.40 with 20% VAT", "30-day trial, no card. Free plan for up to 6 clients"],
             ["Physitrack", "£19.49 a month excl. VAT, so £23.39 with 20% VAT", "2-week trial"],
+            ["MoveHealth (VALD)", "£0", "Free account. More than 7,000 exercises listed"],
             ["EasyPhysio (ours)", "£0, no subscription", "Unlimited patients. The patient pays for access, in euros: see [pricing](/tarifs)"],
           ],
         },
@@ -81,7 +82,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
       },
     ],
     faq: [
-      { q: "Is there free exercise software for physios in the UK?", a: "Yes. EasyPhysio costs the physio nothing. Until {pilot}, patients don't pay either. After that, a patient pays €{low} to €{high} a month for access, plus the price you set for your programme." },
+      { q: "Is there free exercise software for physios in the UK?", a: "Yes. MoveHealth by VALD is free, Rehab Guru has a free plan for up to 6 clients, and EasyPhysio (ours) costs the physio nothing with no client limit. With EasyPhysio, patients don't pay until {pilot}. After that, a patient pays €{low} to €{high} a month for access, plus the price you set for your programme." },
       { q: "Will my patients pay in pounds?", a: "Prices are set in euros. At checkout, Stripe can show the patient the amount in pounds." },
       { q: "Do patients need to install anything?", a: "No. They open your link or QR code in their phone's browser." },
     ],
@@ -94,6 +95,8 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
       { label: `Rehab My Patient: pricing (${CHECKED})`, url: "https://www.rehabmypatient.com/pricing" },
       { label: `Rehab Guru: pricing (${CHECKED})`, url: "https://www.rehabguru.com/pricing" },
       { label: "Physitrack: pricing (checked 23/12/2026)", url: "https://www.physitrack.com/pricing" },
+      { label: "Rehab Guru: free trial length (checked 24/12/2026)", url: "https://www.rehabguru.com/faq" },
+      { label: "VALD: MoveHealth (checked 24/12/2026)", url: "https://valdperformance.com/products/movehealth" },
     ],
   },
   {
@@ -140,6 +143,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
       },
     ],
     faq: [
+      { q: "Is there other free exercise software I could use in Ireland?", a: "Yes. When we checked on 24/12/2026, VALD offered MoveHealth free, and Rehab Guru had a free plan for up to 6 clients. EasyPhysio has no client limit, but the patient pays for access after {pilot}." },
       { q: "Do patients pay to use it?", a: "Not until {pilot}. After that, €{low} to €{high} a month depending on commitment, plus the price you set for your programme (€{kine} by default). There is a {trial}-day free trial." },
       { q: "Is it in English?", a: "Yes. The whole app is in English and French, and each person picks their language." },
       { q: "Do patients need to install anything?", a: "No. They open your link or QR code in their phone's browser." },
@@ -151,6 +155,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
       { label: "Physitrack: pricing (checked 23/12/2026)", url: "https://www.physitrack.com/pricing" },
       { label: `Rehab Guru: pricing (${CHECKED})`, url: "https://www.rehabguru.com/pricing" },
       { label: `Rehab My Patient: pricing (${CHECKED})`, url: "https://www.rehabmypatient.com/pricing" },
+      { label: "VALD: MoveHealth (checked 24/12/2026)", url: "https://valdperformance.com/products/movehealth" },
     ],
   },
   {
