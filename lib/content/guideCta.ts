@@ -32,6 +32,9 @@ const TOPICS: Record<string, GuideTopic> = {
   "lexique-kine-abreviations": "office",
   "nouveau-tarif-physiotherapie-2027-suisse": "followUp",
   "kine-sans-prescription-belgique": "followUp",
+  "nombre-physiotherapeutes-dans-le-monde": "software",
+  "remboursement-kine-australie-medicare": "followUp",
+  "tarifs-acc-kine-nouvelle-zelande": "followUp",
 };
 
 /** Guide absent de la liste : « software » pour un kiné. */

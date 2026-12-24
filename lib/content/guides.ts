@@ -10,6 +10,8 @@
 //   {kine}, {low}, {high}, {trial} remplacés à l'affichage.
 // - Français = texte de référence ; l'anglais est une traduction de Claude.
 
+import { OVERSEAS_GUIDES } from "./guidesOverseas.ts";
+
 export type GuideLocale = "fr" | "en";
 
 export interface GuideSection {
@@ -6495,6 +6497,7 @@ export const GUIDES: Guide[] = [
       },
     },
   },
+  ...OVERSEAS_GUIDES,
 ];
 
 export function findGuide(slug: string): Guide | undefined {

@@ -45,7 +45,7 @@ export const OVERSEAS_ENGLISH_PAGES: readonly CountryPage[] = [
       },
       {
         heading: "Can patients claim it on Medicare?",
-        paragraphs: ["Don't tell them so. MBS item 10960 pays for a physiotherapy attendance of at least 20 minutes for eligible patients with a chronic condition plan. Its description does not mention exercise software."],
+        paragraphs: ["Don't tell them so. MBS item 10960 pays for a physiotherapy attendance of at least 20 minutes for eligible patients with a chronic condition plan. Its description does not mention exercise software. Amounts and conditions are in our [Medicare rebate guide](/en/guides/medicare-physiotherapy-rebate)."],
       },
       {
         heading: "When is it the wrong choice?",
@@ -146,7 +146,7 @@ export const OVERSEAS_ENGLISH_PAGES: readonly CountryPage[] = [
     sections: [
       {
         heading: "What does it cost?",
-        paragraphs: ["Read on each vendor's own page. MoveHealth and Physitrack also do things EasyPhysio does not."],
+        paragraphs: ["Read on each vendor's own page. MoveHealth and Physitrack also do things EasyPhysio does not. For what ACC pays per appointment, see [ACC physiotherapy rates](/en/guides/acc-physiotherapy-rates)."],
         table: {
           columns: ["Software", "Price for the physio", "What to know"],
           rows: [

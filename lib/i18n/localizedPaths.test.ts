@@ -14,7 +14,7 @@ test("chaque adresse anglaise traduite mène à une page", () => {
 test("chaque adresse anglaise de guide désigne un guide qui existe, sans collision", () => {
   const src = readFileSync("lib/i18n/localizedPaths.ts", "utf8");
   const pairs = [...src.match(/EN_GUIDE_SLUGS: Record<string, string> = \{([^}]*)\}/)![1].matchAll(/"([^"]+)": "([^"]+)"/g)];
-  const guides = readFileSync("lib/content/guides.ts", "utf8");
+  const guides = readFileSync("lib/content/guides.ts", "utf8") + readFileSync("lib/content/guidesOverseas.ts", "utf8");
   const slugs = [...guides.matchAll(/^ {4}slug: "([^"]+)"/gm)].map((m) => m[1]);
   assert.ok(pairs.length > 10);
   assert.equal(new Set(pairs.map((p) => p[2])).size, pairs.length);

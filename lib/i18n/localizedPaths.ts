@@ -41,6 +41,9 @@ const EN_GUIDE_SLUGS: Record<string, string> = {
   "alternative-medbridge": "medbridge-alternative",
   "alternative-hep2go": "hep2go-alternative",
   "alternative-wibbi-physiotec": "wibbi-physiotec-alternative",
+  "nombre-physiotherapeutes-dans-le-monde": "how-many-physiotherapists-are-there",
+  "remboursement-kine-australie-medicare": "medicare-physiotherapy-rebate",
+  "tarifs-acc-kine-nouvelle-zelande": "acc-physiotherapy-rates",
   "exercices-kine-a-la-maison": "how-to-keep-up-physio-exercises-at-home",
 };
 

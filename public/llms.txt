@@ -84,6 +84,9 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [Home exercise software in Malta](https://easyphysio.fr/en/home-exercise-software/malta): prices, CPCM code on advertising
 - [Home exercise software in Cyprus](https://easyphysio.fr/en/home-exercise-software/cyprus): next to GeSY sessions; no Greek version
 - [HEP software for US physical therapists](https://easyphysio.fr/en/home-exercise-software/us): prices and HIPAA; EasyPhysio does not offer a BAA
+- [How many physiotherapists are there](https://easyphysio.fr/en/guides/how-many-physiotherapists-are-there): official figures by country, dated
+- [Medicare physiotherapy rebate, item 10960](https://easyphysio.fr/en/guides/medicare-physiotherapy-rebate): Australia
+- [ACC physiotherapy rates](https://easyphysio.fr/en/guides/acc-physiotherapy-rates): New Zealand
 - [Guides (English)](https://easyphysio.fr/en/guides): every guide above also exists in English; the list of addresses is on this page
 - [Free exercise software for physios](https://easyphysio.fr/en/guides/free-exercise-software-for-physios)
 - [A free Physitrack alternative for physiotherapists](https://easyphysio.fr/en/guides/physitrack-alternative)
