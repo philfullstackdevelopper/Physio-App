@@ -321,7 +321,6 @@ export default async function KineTelephonePrototype({
       <PatientDetailView
         name={p.name}
         warning={highPain ? { label: t("highPain"), detail: t("highPainDetail", { score: f.stats.painLatest ?? 0 }) } : null}
-        adjusted={false}
         stats={f.stats}
         actionsMenu={
           <PatientActionsMenu

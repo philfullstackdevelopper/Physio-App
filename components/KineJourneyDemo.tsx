@@ -466,10 +466,16 @@ export default function KineJourneyDemo() {
                   </span>
                   <div className="mt-2"><PatientHeader /></div>
                   {ph.saved && (
-                    <p className="mt-2 flex items-center gap-1.5 rounded-lg bg-ok-soft px-3 py-2 text-xs font-medium text-ok">
-                      <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} />
-                      {t("adjustedNotice")}
-                    </p>
+                    <div className="mt-2 flex items-center justify-between gap-2 rounded-lg bg-ok-soft px-3 py-1.5 text-xs font-medium text-ok">
+                      <p className="flex items-center gap-1.5">
+                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
+                        {t("adjustedNotice")}
+                      </p>
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-line bg-surface px-2 py-1 text-ink">
+                        <MessageCircle className="h-3 w-3 text-ok" strokeWidth={2} />
+                        {t("notifyWhatsapp")}
+                      </span>
+                    </div>
                   )}
                   <div className="mt-3"><StatBar /></div>
                   <div className="mt-3 rounded-2xl border border-line bg-surface p-4 shadow-sm">

@@ -242,6 +242,10 @@
     "sincePrevious": "{n} since the previous session",
     "backToList": "Back to the list",
     "adjusted": "Session adjusted, the patient has been notified.",
+    "adjustedMailed": "Session adjusted, the patient is being notified by email.",
+    "assigned": "Session assigned.",
+    "assignedMailed": "Session assigned, the patient is being notified by email.",
+    "notifyWhatsapp": "Notify on WhatsApp",
     "pain": "Pain",
     "adherence": "Adherence",
     "lastSession": "Last session",
@@ -378,6 +382,13 @@
     "sending": "Sending",
     "send": "Send",
     "composerPlaceholder": "Write a message…"
+  },
+  "seanceNotice": {
+    "subject": "Something new in your EasyPhysio account",
+    "hello": "Hello,",
+    "helloName": "Hello {name},",
+    "body": "{greeting}\n\nThere is something new in your EasyPhysio account.\n\nTo see it, log in here:\n{url}\n\nYou receive this message at most once a day, only when something changes.\n\nThe EasyPhysio team\nhttps://easyphysio.fr",
+    "whatsapp": "{greeting}\n\nThere is something new in your EasyPhysio account. To see it:\n{url}"
   },
   "push": {
     "messageFromPhysio": "New message from your physio.",

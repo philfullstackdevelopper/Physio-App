@@ -26,7 +26,10 @@ import { platformExerciseName } from "@/lib/exercise/exerciseNames";
 import KineWeekProgramme, { type KineWorkoutSummary } from "@/components/KineWeekProgramme";
 import PatientActionsMenu from "@/components/PatientActionsMenu";
 import ConditionSelect from "@/components/ConditionSelect";
-import PatientDetailView from "@/components/PatientDetailView";
+import PatientDetailView, { type SeanceNotice } from "@/components/PatientDetailView";
+import { getLocaleByAppId } from "@/lib/db/locale";
+import { whatsappShareUrl } from "@/lib/patient/whatsapp";
+import { requestOrigin } from "@/lib/requestOrigin";
 import type { SessionDetail } from "@/components/WeekProgramme";
 import {
   assignCondition,
@@ -55,9 +58,9 @@ type Workout = {
 };
 
 const ACTIVITY_LEVELS = ["sedentary", "moderate", "active"];
-export default async function PatientDetailPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ error?: string; adjusted?: string }> }) {
+export default async function PatientDetailPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ error?: string; assigned?: string; mailed?: string; adjusted?: string }> }) {
   const { id } = await params;
-  const { error, adjusted } = await searchParams;
+  const { error, adjusted, assigned, mailed } = await searchParams;
   const supabase = await createClient();
   // Validation du compte vérifiée ICI aussi (audit du 2026-10-08) : le
   // layout ne se ré-exécute pas à chaque navigation (doc Next.js 16).
@@ -320,6 +323,22 @@ export default async function PatientDetailPage({ params, searchParams }: { para
     await supabase.from("patients").update({ feedback_seen_at: new Date().toISOString() }).eq("id", id);
   }
 
+  // Juste après une attribution ou un ajustement : confirmation + message
+  // WhatsApp prêt, dans la langue du patient. Texte neutre (ni séance ni
+  // pathologie) ; c'est le kiné qui choisit le contact et l'envoie.
+  let notice: SeanceNotice | null = null;
+  if (adjusted === "1" || assigned === "1") {
+    const tn = await getTranslations({ locale: await getLocaleByAppId(id), namespace: "dashboard.seanceNotice" });
+    const patientFirst = ((patient.full_name as string | null) ?? "").trim().split(/\s+/)[0];
+    notice = {
+      kind: adjusted === "1" ? "adjusted" : "assigned",
+      mailed: mailed === "1",
+      whatsappUrl: whatsappShareUrl(
+        tn("whatsapp", { greeting: patientFirst ? tn("helloName", { name: patientFirst }) : tn("hello"), url: `${await requestOrigin()}/patient` }),
+      ),
+    };
+  }
+
   return (
     <PatientDetailView
       name={(patient.full_name as string | null) ?? "Patient"}
@@ -337,7 +356,7 @@ export default async function PatientDetailPage({ params, searchParams }: { para
         />
       }
       error={error}
-      adjusted={adjusted === "1"}
+      notice={notice}
       stats={{
         painLatest: pain.latest,
         painPrevious: pain.previous,
