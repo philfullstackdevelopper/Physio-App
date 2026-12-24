@@ -708,6 +708,7 @@
       "b2": "The programme is paid straight to the physio. EasyPhysio takes no commission on it; only Stripe's card fees come off.",
       "b3": "The physio sets the price, from €0 to €500 a month. At €0, the patient only pays for access."
     },
+    "abroad": "Outside France, you pay in euros too. The app is in English and French. Local prices and rules:",
     "calcTitle": "And what do I receive?",
     "compare": "What about other software? <link>Compare prices, taken from each vendor's site</link>.",
     "faqTitle": "Frequently asked questions",
@@ -837,6 +838,7 @@
       "signature": "Philippe Maupain, founder of EasyPhysio"
     },
     "fit": {
+      "abroad": "EasyPhysio is in English and French, with prices in euros. Pages by country:",
       "title": "Who is it for?",
       "yes": "It fits if you want to",
       "y1": "send a video exercise programme without paying a subscription;",
