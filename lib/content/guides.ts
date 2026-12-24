@@ -2010,7 +2010,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "What does each tool cost in 2026?",
             paragraphs: [
-              "For one practitioner, in alphabetical order, with EasyPhysio last because it is ours. Prices were read on the vendors' own pages between 22 and 24 December 2026 and are shown in each vendor's currency. For local rules and prices: [UK](/home-exercise-software/uk), [Ireland](/home-exercise-software/ireland), [US](/home-exercise-software/us)."
+              "For one practitioner, in alphabetical order, with EasyPhysio last because it is ours. Prices were read on the vendors' own pages between 22 and 24 December 2026 and are shown in each vendor's currency. For local rules and prices: [UK](/home-exercise-software/uk), [Ireland](/home-exercise-software/ireland), [US](/home-exercise-software/us), [Australia](/home-exercise-software/australia), [Canada](/home-exercise-software/canada), [New Zealand](/home-exercise-software/new-zealand), [Singapore](/home-exercise-software/singapore)."
             ],
             table: {
               columns: [
@@ -2820,7 +2820,7 @@ export const GUIDES: Guide[] = [
             heading: "When does EasyPhysio make more sense?",
             paragraphs: [
               "When a handout is no longer enough: you want to know whether the session was done and whether it hurt, then change the program remotely.",
-              "The therapist pays nothing. A patient who subscribes pays for the app and for their physio's program (€{kine} a month by default, price set by the physio, no commission). Details are on the [pricing page](/tarifs). For local rules, see [UK](/home-exercise-software/uk), [Ireland](/home-exercise-software/ireland) and [US](/home-exercise-software/us). In the US, we don't offer a BAA.",
+              "The therapist pays nothing. A patient who subscribes pays for the app and for their physio's program (€{kine} a month by default, price set by the physio, no commission). Details are on the [pricing page](/tarifs). For local rules, see [UK](/home-exercise-software/uk), [Ireland](/home-exercise-software/ireland), [US](/home-exercise-software/us), [Australia](/home-exercise-software/australia), [Canada](/home-exercise-software/canada), [New Zealand](/home-exercise-software/new-zealand) and [Singapore](/home-exercise-software/singapore). In the US, we don't offer a BAA.",
             ],
           },
           {

@@ -12,6 +12,7 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - Pour le patient : sur invitation de son kiné. Phase pilote : accès gratuit pour tous les patients jusqu'au 31 mars 2027, sans carte bancaire, et aucun prix de programme prélevé (pilot phase: free for all patients until 31 March 2027, no card). Ensuite : après 10 jours d'essai, accès à l'application de 2,99 € à 6,99 € par mois selon l'engagement, plus le prix du programme fixé par son kiné (6 € par mois par défaut, de 0 à 500 €, parfois offert), versé directement au kiné sans commission pour EasyPhysio, uniquement les mois où le kiné met à jour le programme. Non remboursé par l'Assurance Maladie ; résiliable à tout moment.
 - Données de santé hébergées en France chez Scalingo, hébergeur certifié HDS (Hébergeur de Données de Santé).
 - EasyPhysio ne remplace pas le kiné : c'est le kiné qui choisit et adapte les exercices.
+- Langues et monnaie : appli en français et en anglais, prix en euros dans tous les pays (app in English and French only; prices in euros in every country).
 - Inscriptions des kinés ouvertes depuis novembre 2026, sur https://easyphysio.fr/signup
 - Créé par Philippe Maupain, après sa propre rééducation du ligament croisé antérieur.
 
@@ -74,6 +75,10 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [Features (English)](https://easyphysio.fr/en/features): what the app does and does not do
 - [Pricing (English)](https://easyphysio.fr/en/pricing): free for the physio, what the patient pays
 - [About (English)](https://easyphysio.fr/en/about): key facts, pricing, data hosting, publisher, reviews and limits
+- [Home exercise software for Australian physios](https://easyphysio.fr/en/home-exercise-software/australia): prices, Privacy Act, data hosted in France
+- [Home exercise software for physiotherapists in Canada](https://easyphysio.fr/en/home-exercise-software/canada): English and French, CAD prices of other tools, PIPEDA and PHIPA
+- [Home exercise software for New Zealand physios](https://easyphysio.fr/en/home-exercise-software/new-zealand): Health Information Privacy Code, records, prices
+- [Home exercise software for physiotherapists in Singapore](https://easyphysio.fr/en/home-exercise-software/singapore): PDPA transfer rule, record keeping
 - [Printable patient handouts](https://easyphysio.fr/en/patient-handouts): four free PDFs for physio practices (first appointment, session notes, exercise log, pain diary)
 - [Home exercise software for UK physios](https://easyphysio.fr/en/home-exercise-software/uk): prices, UK GDPR, HCPC
 - [Home exercise software in Ireland](https://easyphysio.fr/en/home-exercise-software/ireland)
