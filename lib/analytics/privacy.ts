@@ -40,6 +40,7 @@ const TRACKED_PREFIXES = [
   "/a-propos",
   "/fiches-patients",
   "/home-exercise-software",
+  "/logiciel-exercices-kine",
 ];
 
 export function isTrackedPath(pathname: string): boolean {

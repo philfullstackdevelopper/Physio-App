@@ -61,6 +61,7 @@ test("guides", () => assertCovered(pagesUnder("app/guides"), GUIDES_MESSAGES));
 test("calculateurs intégrés", () => assertCovered(pagesUnder("app/embed"), GUIDES_MESSAGES));
 test("fonctionnalités", () => assertCovered(pagesUnder("app/fonctionnalites"), GUIDES_MESSAGES));
 test("pages par pays", () => assertCovered(pagesUnder("app/home-exercise-software"), GUIDES_MESSAGES));
+test("pages par pays (français)", () => assertCovered(pagesUnder("app/logiciel-exercices-kine"), GUIDES_MESSAGES));
 test("à propos", () => assertCovered(pagesUnder("app/a-propos"), GUIDES_MESSAGES));
 test("fiches patients", () => assertCovered(pagesUnder("app/fiches-patients"), GUIDES_MESSAGES));
 test("tarifs", () => assertCovered(pagesUnder("app/tarifs"), PRICING_MESSAGES));

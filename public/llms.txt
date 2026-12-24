@@ -62,6 +62,8 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [Lexique kiné : AMK, NGAP, IFD, FSE, SCOR, ADRi… les sigles expliqués](https://easyphysio.fr/guides/lexique-kine-abreviations)
 - Calculateurs gratuits à intégrer sur un autre site (cotation, FAMI, reste à charge, CARPIMKO) : code sous chaque calculateur, pages https://easyphysio.fr/embed/cotation, /embed/fami, /embed/refund
 - [Mentions légales](https://easyphysio.fr/mentions-legales)
+- [Logiciel d'exercices pour kinés en Belgique](https://easyphysio.fr/logiciel-exercices-kine/belgique) : prix, tarifs INAMI 2026 et 2027, dossier patient
+- [Logiciel d'exercices pour physiothérapeutes en Suisse](https://easyphysio.fr/logiciel-exercices-kine/suisse) : prix, 9 séances par ordonnance, protection des données (LPD)
 
 ## English pages
 

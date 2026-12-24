@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site";
 import { GUIDES } from "@/lib/content/guides";
 import { COUNTRY_PAGES, COUNTRY_PATH } from "@/lib/content/countryPages";
+import { COUNTRY_PAGES_FR, COUNTRY_PATH_FR } from "@/lib/content/countryPagesFr";
 import { DEPS, depSlug } from "@/lib/content/kineStats";
 import { bilingualAlternates } from "@/lib/i18n/localizedPaths";
 
@@ -54,6 +55,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...COUNTRY_PAGES.map((c) => ({
       url: bilingualAlternates(`${COUNTRY_PATH}/${c.slug}`, "en").canonical,
       lastModified: new Date("2026-12-22"),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    // Belgique et Suisse, en français seulement (2026-12-24).
+    ...COUNTRY_PAGES_FR.map((c) => ({
+      url: bilingualAlternates(`${COUNTRY_PATH_FR}/${c.slug}`, "fr").canonical,
+      lastModified: new Date("2026-12-24"),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
