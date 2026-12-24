@@ -1,5 +1,7 @@
 # Suivi SEO easyphysio.fr
 
+> **Plan en cours : `docs/seo/plan-visibilite-2026-12-25.md`** (25/12/2026 → 28/02/2027). À lire avant de choisir quoi faire : ordre des demandes d'indexation, pages gelées jusqu'au 10/01, limites.
+
 Source : Google Search Console (`sc-domain:easyphysio.fr`), 28 jours glissants.
 
 ## 14/12/2026 (données du 15/11 au 12/12)
@@ -287,3 +289,9 @@ Aucun guide n'avait d'image. Modèle suivi : Ahrefs (l'outil montré à chaque �
 - Nouvelle page `/fiches-patients` (EN `/en/patient-handouts`) : quatre PDF à imprimer ou à mettre sur le site du cabinet, dont deux nouveaux (premier rendez-vous, notes de séance).
 - Le code à copier porte un crédit facultatif, avec le seul nom EasyPhysio (règle de Google sur les liens dans les modules distribués).
 - À regarder vers le 22/01/2027 : affichages de la page et sites qui font un lien vers elle ou vers les PDF.
+
+## 24/12/2026 : état de l'index et IA générative (Search Console)
+
+- IA générative, 3 mois : 753 affichages, 25 clics.
+- Index : 161 pages dedans. Lues mais écartées : `/tarifs`, `/fonctionnalites`, `/en/pricing`, `/en/features`, `/en/home-exercise-software/uk`. À redemander en premier, dès le 25/12.
+- 110 pages connues jamais lues, dont 101 pages de département (37 affichages et 1 clic en 3 mois pour toutes les pages de département).
