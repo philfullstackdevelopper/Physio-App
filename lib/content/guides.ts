@@ -98,7 +98,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Quelles applications kiné sont gratuites ?",
             paragraphs: [
-              "Cinq offres gratuites pour le kiné, relevées sur les sites des éditeurs les 22 et 23 décembre 2026. « Gratuit » n'y veut pas dire la même chose partout."
+              "Cinq offres gratuites pour le kiné, relevées sur les sites des éditeurs les 22 et 23 décembre 2026. « Gratuit » n'y veut pas dire la même chose partout. Pour la cotation, l'anatomie ou les remplacements, voir [les applications kiné utiles, tâche par tâche](/guides/application-kine)."
             ],
             table: {
               columns: [
@@ -208,7 +208,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Which physio apps are free?",
             paragraphs: [
-              "Five plans that cost the physio nothing, taken from the vendors' sites on 22 and 23 December 2026. All but EasyPhysio are mainly aimed at physios in France. \"Free\" doesn't mean the same thing everywhere."
+              "Five plans that cost the physio nothing, taken from the vendors' sites on 22 and 23 December 2026. All but EasyPhysio are mainly aimed at physios in France. \"Free\" doesn't mean the same thing everywhere. For billing codes, anatomy or locum work, see [useful physio apps in France, job by job](/guides/application-kine)."
             ],
             table: {
               columns: [
@@ -1670,7 +1670,7 @@ export const GUIDES: Guide[] = [
           },
         ],
         faq: [
-          { q: "Cette fiche de bilan est-elle obligatoire ?", a: "Non. La NGAP impose un contenu, pas un modèle. Vous pouvez utiliser votre logiciel, une feuille libre ou cette fiche." },
+          { q: "Cette fiche de bilan est-elle obligatoire ?", a: "Non. La NGAP impose un contenu, pas un modèle. Vous pouvez utiliser votre logiciel, une feuille libre ou cette fiche. Si votre logiciel est Kobus, il [s'arrête le 31 janvier 2027](/guides/application-kine)." },
           { q: "La fiche convient-elle à un bilan de genou, d'épaule ou neurologique ?", a: "Elle donne la trame commune. Les tests propres à chaque région ou à chaque pathologie sont à ajouter dans « Déficiences » : elle n'en propose aucun. La version Word permet de les écrire une fois pour toutes." },
           { q: "Le patient peut-il demander sa fiche ?", a: "Oui. La fiche synthétique est tenue à la disposition du patient, et du service médical à sa demande." },
         ],
@@ -1752,7 +1752,7 @@ export const GUIDES: Guide[] = [
         faq: [
           { q: "Ce comparatif est-il neutre ?", a: "Il est publié par EasyPhysio, qui figure dans le tableau : nous le disons clairement. Pour rester vérifiable, chaque prix vient de la page officielle de l'éditeur, avec la date de lecture, et nous ne classons pas les logiciels entre eux." },
           { q: "Quel est le meilleur logiciel d'exercices pour kiné ?", a: "Il n'y en a pas un pour tous. Pour ne rien payer : Weasyo ou EasyPhysio. Pour une très grande bibliothèque : Hexfit, qui annonce plus de 13 000 exercices. Pour le télésoin : Axomove ou Physitrack. EasyPhysio est notre logiciel : vérifiez par vous-même avec la démo." },
-          { q: "Quelle différence avec un logiciel de cabinet comme Vega ?", a: "Le logiciel de cabinet sert à facturer et télétransmettre ; le logiciel d'exercices sert à envoyer le programme à domicile et suivre le patient. Les deux se complètent." },
+          { q: "Quelle différence avec un logiciel de cabinet comme Vega ?", a: "Le logiciel de cabinet sert à facturer et télétransmettre ; le logiciel d'exercices sert à envoyer le programme à domicile et suivre le patient. Les deux se complètent. Voir [les applications utiles, tâche par tâche](/guides/application-kine)." },
           { q: "Le FAMI rembourse-t-il un logiciel d'exercices ?", a: "Pas directement : c'est une aide forfaitaire versée si le kiné remplit des indicateurs. Voir [le forfait FAMI](/guides/forfait-fami-kine)." },
         ],
         description:
@@ -3532,6 +3532,336 @@ export const GUIDES: Guide[] = [
           { label: "ameli.fr: FAMI for physiotherapists (official page, checked 09/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/vie-cabinet/forfait-d-aide-la-modernisation-et-l-informatisation-du-cabinet" },
           { label: "Assurance Maladie: FAMI 2026 methodological guide for physiotherapists (PDF, updated September 2026, read 16/12/2026)", url: "https://www.ameli.fr/sites/default/files/Documents/Guide_Methodologique_FAMI_2026%20MK.pdf" },
         ],
+      },
+    },
+  },
+  {
+    slug: "application-kine",
+    audience: "kine",
+    published: "2026-12-24",
+    updated: "2026-12-24",
+    text: {
+      fr: {
+        title: "Quelle application pour un kiné ? 9 applications utiles, tâche par tâche",
+        seoTitle: "Application kiné : 9 applis utiles, tâche par tâche (2026)",
+        seoDescription: "Cotation, bilans, exercices à domicile, remplacement, anatomie : 9 applications kiné avec leur note et leur dernière mise à jour. Et ce qui remplace Kobus.",
+        summary: "Aucune application ne fait tout. Pour la cotation : Ma Cotation Kiné. Pour se connecter aux services de santé : e-CPS. Pour les remplacements : Rempleo ou App'Ines. Pour les exercices à domicile : FullPhysio, ou EasyPhysio, la nôtre. Pour les bilans, Kobus s'arrête le 31 janvier 2027.",
+        description: "Neuf applications utiles à un kiné libéral en France, classées par tâche, avec éditeur, note et date de mise à jour relevés le 24 décembre 2026.",
+        faq: [
+          {
+            q: "Quelle est la meilleure application pour kiné ?",
+            a: "Cela dépend de la tâche. Ma Cotation Kiné sert à trouver un code, Rempleo à trouver un remplacement, FullPhysio ou EasyPhysio à envoyer des exercices. Aucune des neuf ne remplace un logiciel de facturation."
+          },
+          {
+            q: "Quelles applications kiné sont gratuites ?",
+            a: "Les huit applications de l'App Store citées ici se téléchargent gratuitement, mais certaines vendent un abonnement ensuite. Pour les exercices à domicile, voir [les offres gratuites et leurs limites](/guides/logiciel-exercices-kine-gratuit)."
+          },
+          {
+            q: "Kobus existe-t-il encore ?",
+            a: "Oui, jusqu'au 31 janvier 2027. Cegedim Santé, son éditeur, oriente ses utilisateurs vers Maiia Bilan et conseille d'exporter bilans et factures avant cette date."
+          },
+          {
+            q: "Je suis patient : quelle application utiliser ?",
+            a: "Celle que votre kiné utilise, car c'est lui qui choisit les exercices. En attendant, voir [comment faire ses exercices de kiné à la maison](/guides/exercices-kine-a-la-maison)."
+          }
+        ],
+        sections: [
+          {
+            heading: "Les neuf applications, par tâche",
+            paragraphs: [
+              "Notes et dates lues sur l'App Store français le 24 décembre 2026. EasyPhysio est notre application, placée en dernier. Elle s'ouvre dans le navigateur : elle n'a donc pas de note App Store."
+            ],
+            table: {
+              columns: [
+                "Pour quoi faire",
+                "Application",
+                "Éditeur",
+                "Note (avis)",
+                "Mise à jour"
+              ],
+              rows: [
+                [
+                  "Suivre l'Ordre, joindre son conseil départemental",
+                  "[Mon appli Kiné](https://apps.apple.com/fr/app/mon-appli-kin%C3%A9/id6470662141)",
+                  "Conseil national de l'Ordre",
+                  "3,6 (12)",
+                  "08/12/2026"
+                ],
+                [
+                  "Se connecter aux services de santé",
+                  "[e-CPS](https://apps.apple.com/fr/app/e-cps/id1469033607)",
+                  "Agence du Numérique en Santé",
+                  "2,6 (641)",
+                  "30/07/2026"
+                ],
+                [
+                  "Trouver un code de facturation",
+                  "[Ma Cotation Kiné](https://apps.apple.com/fr/app/ma-cotation-kin%C3%A9/id6478313137)",
+                  "FFMKR",
+                  "3,6 (31)",
+                  "05/11/2026"
+                ],
+                [
+                  "Remplacement, collaboration, cession",
+                  "[Rempleo](https://apps.apple.com/fr/app/rempleo-recrutement-kin%C3%A9/id1400554101)",
+                  "MyRempla",
+                  "4,8 (751)",
+                  "16/12/2026"
+                ],
+                [
+                  "Remplacement et emploi, tous soignants",
+                  "[App'Ines](https://apps.apple.com/fr/app/appines-recrutement-sant%C3%A9/id1439768840)",
+                  "App'Ines",
+                  "4,8 (372)",
+                  "21/12/2026"
+                ],
+                [
+                  "Montrer l'anatomie en 3D",
+                  "[Complete Anatomy](https://apps.apple.com/fr/app/complete-anatomy-pour-iphone/id1309253074)",
+                  "3D4Medical",
+                  "4,4 (163)",
+                  "09/12/2026"
+                ],
+                [
+                  "Montrer l'anatomie en 3D",
+                  "[Anatomie - Atlas 3D](https://apps.apple.com/fr/app/anatomie-atlas-3d/id1034069206)",
+                  "Catfish Animation Studio",
+                  "4,5 (995)",
+                  "23/11/2026"
+                ],
+                [
+                  "Exercices à domicile et formation",
+                  "[FullPhysio](https://apps.apple.com/fr/app/fullphysio-kin%C3%A9-r%C3%A9%C3%A9ducation/id6504520443)",
+                  "Fullphysio",
+                  "4,8 (29)",
+                  "16/12/2026"
+                ],
+                [
+                  "Exercices à domicile, séances faites et douleur",
+                  "[EasyPhysio](/fonctionnalites) (nous)",
+                  "EasyPhysio",
+                  "Site web",
+                  "En continu"
+                ]
+              ]
+            }
+          },
+          {
+            heading: "Kobus s'arrête le 31 janvier 2027 : que faire de vos bilans",
+            paragraphs: [
+              "Cegedim Santé l'écrit sur [sa page de transition](https://www.cegedim-sante.com/lp-maiia-bilan-kobus/) : l'accès reste ouvert jusqu'au 31 janvier 2027. L'éditeur propose de passer à Maiia Bilan, qui fonctionne dans le navigateur, et annonce que les trames personnalisées y seront transférées."
+            ],
+            bullets: [
+              "exportez vos bilans et vos factures depuis votre espace client, même si vous passez à Maiia Bilan ;",
+              "ouvrez deux ou trois fichiers exportés pour vérifier qu'ils sont lisibles ;",
+              "demandez à l'éditeur ce que deviennent les anciens bilans : la page parle des trames, pas des dossiers ;",
+              "demandez le prix par écrit : il n'est pas affiché sur cette page."
+            ]
+          },
+          {
+            heading: "En attendant de choisir un outil de bilan",
+            paragraphs: [
+              "Une [fiche de bilan à imprimer ou à remplir dans Word](/guides/fiche-bilan-kine-pdf) dépanne sans compte ni abonnement. EasyPhysio ne rédige pas de bilan kiné : il ne remplace pas Kobus."
+            ]
+          },
+          {
+            heading: "Exercices à domicile : ce qui change d'une application à l'autre",
+            paragraphs: [
+              "Presque toutes envoient des vidéos. La différence se voit après l'envoi : savez-vous si le patient a fait sa séance, et si elle a fait mal ?",
+              "Côté prix, FullPhysio affiche 25 € par mois, avec une version gratuite limitée à 3 patients. EasyPhysio ne coûte rien au kiné ; le patient qui souscrit paie son accès. Les autres sont dans [le comparatif des 12 logiciels](/guides/comparatif-logiciel-exercices-kine)."
+            ]
+          },
+          {
+            heading: "Trois vérifications avant d'installer",
+            paragraphs: [],
+            bullets: [
+              "la date de mise à jour : nous avons écarté deux applications pour kinés encore téléchargeables, sans mise à jour depuis 2019 et 2022 ;",
+              "le vrai prix : « gratuit » décrit le téléchargement. Cherchez la ligne « Achats intégrés » et la page de prix de l'éditeur ;",
+              "les données de vos patients : dès que vous saisissez un nom et un motif, demandez [qui héberge et avec quel certificat HDS](/guides/appli-kine-hebergement-hds). Une application d'anatomie n'en a pas besoin."
+            ]
+          },
+          {
+            heading: "Comment cette liste a été faite",
+            paragraphs: [
+              "Nous avons gardé des applications en français ou très utilisées, mises à jour en 2026, chacune pour une tâche précise d'un cabinet libéral. Nous ne les avons pas toutes testées au cabinet, et personne n'a payé pour y figurer. Les notes viennent de l'App Store ; celles d'Android peuvent différer. Une note sur 12 avis dit peu de chose."
+            ]
+          }
+        ],
+        sources: [
+          {
+            label: "App Store France : pages des huit applications, lues le 24/12/2026",
+            url: "https://apps.apple.com/fr/app/mon-appli-kin%C3%A9/id6470662141"
+          },
+          {
+            label: "Cegedim Santé : de Kobus vers Maiia Bilan, lu le 24/12/2026",
+            url: "https://www.cegedim-sante.com/lp-maiia-bilan-kobus/"
+          },
+          {
+            label: "Agence du Numérique en Santé : e-CPS",
+            url: "https://esante.gouv.fr/produits-services/e-cps"
+          }
+        ]
+      },
+      en: {
+        title: "Which apps do physios in France use? 9 useful ones, job by job",
+        seoTitle: "Physio apps in France: 9 useful ones, job by job (2026)",
+        seoDescription: "Billing codes, assessments, home exercises, locum work, anatomy: 9 apps for physios working in France, with ratings and last update. Plus the end of Kobus.",
+        summary: "No single app does everything. For billing codes: Ma Cotation Kiné. To log in to French health services: e-CPS. For locum work: Rempleo or App'Ines. For home exercises: FullPhysio, or EasyPhysio, which is ours. For assessments, Kobus stops on 31 January 2027.",
+        description: "Nine apps useful to a self-employed physio in France, sorted by job, with publisher, rating and last update read on 24 December 2026.",
+        faq: [
+          {
+            q: "What is the best app for a physio in France?",
+            a: "It depends on the job. Ma Cotation Kiné finds a billing code, Rempleo finds locum work, FullPhysio or EasyPhysio sends exercises. None of the nine replaces billing software."
+          },
+          {
+            q: "Which of these apps are free?",
+            a: "The eight App Store apps listed here are free to download, but some then sell a subscription. For home exercises, see [the free offers and their limits](/guides/logiciel-exercices-kine-gratuit)."
+          },
+          {
+            q: "Is Kobus still available?",
+            a: "Yes, until 31 January 2027. Its publisher, Cegedim Santé, points users to Maiia Bilan and advises exporting assessments and invoices before that date."
+          },
+          {
+            q: "I am a patient: which app should I use?",
+            a: "The one your physio uses, because they choose the exercises. Meanwhile, see [how to do your physio exercises at home](/guides/exercices-kine-a-la-maison)."
+          }
+        ],
+        sections: [
+          {
+            heading: "The nine apps, by job",
+            paragraphs: [
+              "Ratings and dates read on the French App Store on 24 December 2026. EasyPhysio is our app, listed last. It opens in the browser, so it has no App Store rating."
+            ],
+            table: {
+              columns: [
+                "Job",
+                "App",
+                "Publisher",
+                "Rating (reviews)",
+                "Last update"
+              ],
+              rows: [
+                [
+                  "News from the French regulator, finding your local council",
+                  "[Mon appli Kiné](https://apps.apple.com/fr/app/mon-appli-kin%C3%A9/id6470662141)",
+                  "Conseil national de l'Ordre",
+                  "3.6 (12)",
+                  "8 Dec 2026"
+                ],
+                [
+                  "Logging in to French health services",
+                  "[e-CPS](https://apps.apple.com/fr/app/e-cps/id1469033607)",
+                  "Agence du Numérique en Santé",
+                  "2.6 (641)",
+                  "30 Jul 2026"
+                ],
+                [
+                  "Finding a billing code",
+                  "[Ma Cotation Kiné](https://apps.apple.com/fr/app/ma-cotation-kin%C3%A9/id6478313137)",
+                  "FFMKR",
+                  "3.6 (31)",
+                  "5 Nov 2026"
+                ],
+                [
+                  "Locum, associate and practice-sale listings",
+                  "[Rempleo](https://apps.apple.com/fr/app/rempleo-recrutement-kin%C3%A9/id1400554101)",
+                  "MyRempla",
+                  "4.8 (751)",
+                  "16 Dec 2026"
+                ],
+                [
+                  "Locum work and jobs, all health professions",
+                  "[App'Ines](https://apps.apple.com/fr/app/appines-recrutement-sant%C3%A9/id1439768840)",
+                  "App'Ines",
+                  "4.8 (372)",
+                  "21 Dec 2026"
+                ],
+                [
+                  "Showing anatomy in 3D",
+                  "[Complete Anatomy](https://apps.apple.com/fr/app/complete-anatomy-pour-iphone/id1309253074)",
+                  "3D4Medical",
+                  "4.4 (163)",
+                  "9 Dec 2026"
+                ],
+                [
+                  "Showing anatomy in 3D",
+                  "[Anatomie - Atlas 3D](https://apps.apple.com/fr/app/anatomie-atlas-3d/id1034069206)",
+                  "Catfish Animation Studio",
+                  "4.5 (995)",
+                  "23 Nov 2026"
+                ],
+                [
+                  "Home exercises and training",
+                  "[FullPhysio](https://apps.apple.com/fr/app/fullphysio-kin%C3%A9-r%C3%A9%C3%A9ducation/id6504520443)",
+                  "Fullphysio",
+                  "4.8 (29)",
+                  "16 Dec 2026"
+                ],
+                [
+                  "Home exercises, sessions done and pain",
+                  "[EasyPhysio](/fonctionnalites) (us)",
+                  "EasyPhysio",
+                  "Website",
+                  "Continuous"
+                ]
+              ]
+            }
+          },
+          {
+            heading: "Kobus stops on 31 January 2027: what to do with your assessments",
+            paragraphs: [
+              "Cegedim Santé says so on [its transition page](https://www.cegedim-sante.com/lp-maiia-bilan-kobus/): access stays open until 31 January 2027. It offers a move to Maiia Bilan, which runs in the browser, and says custom assessment templates will be transferred."
+            ],
+            bullets: [
+              "export your assessments and invoices from your account, even if you move to Maiia Bilan;",
+              "open two or three exported files to check they are readable;",
+              "ask the publisher what happens to past assessments: the page mentions templates, not records;",
+              "ask for the price in writing: it is not shown on that page."
+            ]
+          },
+          {
+            heading: "While you choose an assessment tool",
+            paragraphs: [
+              "An [assessment form to print or fill in with Word](/guides/fiche-bilan-kine-pdf) will do for now, with no account or subscription. EasyPhysio does not write physio assessments, so it does not replace Kobus."
+            ]
+          },
+          {
+            heading: "Home exercises: how the apps differ",
+            paragraphs: [
+              "Nearly all of them send videos. The difference shows afterwards: do you know whether the patient did the session, and whether it hurt?",
+              "On price, FullPhysio shows €25 a month, with a free version limited to 3 patients. EasyPhysio costs the physio nothing; the patient who subscribes pays for access. The others are in [the comparison of 12 programs](/guides/comparatif-logiciel-exercices-kine)."
+            ]
+          },
+          {
+            heading: "Three checks before you install",
+            paragraphs: [],
+            bullets: [
+              "the last update: we left out two physio apps that can still be downloaded but have not been updated since 2019 and 2022;",
+              "the real price: \"free\" describes the download. Look for the \"In-App Purchases\" line and the publisher's price page;",
+              "your patients' data: as soon as you type a name and a reason for care, ask [who hosts it and under which HDS certificate](/guides/appli-kine-hebergement-hds). An anatomy app does not need one."
+            ]
+          },
+          {
+            heading: "How this list was made",
+            paragraphs: [
+              "We kept apps that are in French or widely used, updated in 2026, each with a precise job in a self-employed practice. We have not tested them all in a clinic, and nobody paid to be listed. Ratings come from the App Store; Android ratings may differ. A rating based on 12 reviews says little."
+            ]
+          }
+        ],
+        sources: [
+          {
+            label: "App Store France: pages of the eight apps, read on 24/12/2026",
+            url: "https://apps.apple.com/fr/app/mon-appli-kin%C3%A9/id6470662141"
+          },
+          {
+            label: "Cegedim Santé: from Kobus to Maiia Bilan (in French), read on 24/12/2026",
+            url: "https://www.cegedim-sante.com/lp-maiia-bilan-kobus/"
+          },
+          {
+            label: "Agence du Numérique en Santé: e-CPS (in French)",
+            url: "https://esante.gouv.fr/produits-services/e-cps"
+          }
+        ]
       },
     },
   },

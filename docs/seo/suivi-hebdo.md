@@ -238,3 +238,12 @@ Aucun guide n'avait d'image. Modèle suivi : Ahrefs (l'outil montré à chaque �
 **Non relevé** : PostHog /embed/, liens entrants, inspection d'indexation et demande d'indexation de /a-propos (pas faits ce passage).
 **Décision** : aucun changement de contenu. Les guides prix, cotation, ordonnance, FAMI sont en mesure jusqu'au 10/01 ; le titre Wibbi a 8 jours.
 **À regarder au prochain passage** : demander l'indexation de /a-propos et /en/about ; « kiné tiers payant » (59 aff., position 38) à revoir après le 10/01 ; mesure complète à partir du 10/01.
+
+### 24/12/2026 (suite) : position moyenne et page « application kiné »
+
+**Pourquoi la moyenne semble baisser** : sur 28 jours, 21,4 contre 17,8 les 28 jours d'avant, mais avec 3 680 affichages contre 31. Avant, Google ne nous montrait presque que sur notre nom. Sur 7 jours : 19,5 contre 27,2, donc mieux ; 30 clics contre 14.
+**Pages qui « baissent »** : elles apparaissent sur des recherches nouvelles et disputées (« logiciel kiné » 95, « logiciel kinésithérapie » 94, « application kiné » 88). Les recherches déjà présentes ne reculent pas (« meilleur logiciel kiné » 79,4 → 78,3).
+**Constat** : « application kiné » (35 affichages, position 65) se partage entre quatre pages, aucune ne répond. Google y montre des listes d'applications utiles.
+**Nouvelle page (FR et EN)** : `application-kine`, neuf applications par tâche, et l'arrêt de Kobus le 31/01/2027 (source : Cegedim Santé). Notes App Store lues le 24/12.
+**Liens ajoutés** : `logiciel-exercices-kine-gratuit`, `comparatif-logiciel-exercices-kine`, `fiche-bilan-kine-pdf`. Guides en mesure jusqu'au 10/01 : non touchés.
+**À comparer** : vers le 22/01, « application kiné » et les recherches avec « kobus ». Après le 31/01, passer la partie Kobus au passé.

@@ -278,6 +278,9 @@ export const GUIDE_VISUALS: Record<string, GuideVisuals> = {
   "alternative-rehab-my-patient": {
     sections: { 4: { kind: "app", screen: "accueil", caption: { fr: "Le tableau de bord de la démo : les patients à rappeler en premier.", en: "The demo dashboard: patients to contact first." } } },
   },
+  "application-kine": {
+    sections: { 3: { kind: "phones", screens: [SEANCE, DOULEUR] } },
+  },
   "appli-kine-hebergement-hds": {
     sections: {
       3: {
@@ -311,6 +314,7 @@ const CLIP_THUMBS: Record<string, string> = {
   "envoyer-exercices-video-patient": "straight-leg-raise",
   "kine-du-sport-suivi-retour-au-sport": "banded-clamshell",
   "exercices-kine-a-la-maison": "glute-bridge",
+  "application-kine": "salle-v-y-balance",
   "alternative-hep2go": "bird-dog",
   "observance-exercices-domicile-chiffres": "dead-bug",
 };
