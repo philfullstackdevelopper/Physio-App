@@ -1,6 +1,6 @@
 # EasyPhysio visibility: Australia, New Zealand, Canada, US, Singapore
 
-Read 25/12/2026. Companion list: `overseas-english.csv`. Research only: nothing was sent, submitted or published. Legal points are pointers, not legal advice.
+Read 25/12/2026. The ranking and plan were replaced by `overseas-english-audit.md` and `overseas-english-plan.md`. Companion list: `overseas-english.csv`. Research only: nothing was sent, submitted or published. Legal points are pointers, not legal advice.
 
 **Limits of this research.** The search tool is US based. Real local rankings, search volumes and "People also ask" boxes were not visible. The queries below are likely ones or autocomplete suggestions, not measured demand. Whether AI assistants cite these pages was not tested.
 
@@ -58,7 +58,7 @@ Read 25/12/2026. Companion list: `overseas-english.csv`. Research only: nothing 
 - **Licence:** state by state; with telehealth, the patient's state applies (https://help.ptcompact.org/hc/en-us/articles/42516132730523).
 - **Health data:** a cloud provider holding ePHI for a covered entity needs a BAA, wherever its servers are (https://www.hhs.gov/hipaa/for-professionals/special-topics/health-information-technology/cloud-computing/index.html). The FTC breach rule can cover health apps outside HIPAA (https://www.ftc.gov/business-guidance/resources/complying-ftcs-health-breach-notification-rule-0). Washington's My Health My Data Act has its own notice and consent duties (https://atg.wa.gov/protecting-washingtonians-personal-health-data-and-privacy); Nevada has a similar law.
 - **Cold e-mail (CAN-SPAM):** no prior opt-in, B2B included: honest headers and subject, identified as an ad, postal address, opt-out honoured within 10 business days (https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business).
-- **5 actions:** (1) SourceForge and AlternativeTo listings (need an account: owner's call); (2) re-check the Medbridge price on our US page (it shows $389, a $325 figure was read today); (3) state the limits at the top of every US page; (4) offer the fictional-patient demo to a student resource list; (5) lawyer check of Washington, Nevada and FTC points before any real US patient.
+- **5 actions:** (1) SourceForge listing (needs an account: owner's call; AlternativeTo is already submitted); (2) re-check the Medbridge price on our US page (it shows $389, a $325 figure was read today); (3) state the limits at the top of every US page; (4) offer the fictional-patient demo to a student resource list; (5) lawyer check of Washington, Nevada and FTC points before any real US patient.
 - **3 page ideas:** free HEP builders, what stays free (dated); practice tool for PT students and instructors with fictional patients; do cash-only practices need a BAA (HHS and FTC links, no conclusion).
 
 ## Singapore (not worth it now)
