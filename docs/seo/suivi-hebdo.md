@@ -274,3 +274,10 @@ Aucun guide n'avait d'image. Modèle suivi : Ahrefs (l'outil montré à chaque �
 - **Annuaires de logiciels : 4 fiches** (Capterra, GetApp, Software Advice, G2), zéro avis. **SaaSHub** : page visible, mais « Pending approval ».
 - **Registres automatiques** (sans valeur de recommandation) : societe.com, legalone.fr (annonce BODACC), listes techniques Afnic et dns.ninja.
 - Absent d'AlternativeTo (404). Bing n'a rien donné d'exploitable. Homonymes à ne pas compter : easyphysio.be (kiné belge), acadlabs.in.
+
+## 24/12/2026 : comparatif des logiciels d'exercices
+
+- Avant : 111 affichages en 28 jours, position moyenne 40,3.
+- Tarifs des 11 éditeurs du tableau français relus le 24/12 sur leurs pages officielles. Une erreur corrigée : Andrew Lite 39,90 € par mois (34,90 € en paiement annuel), Andrew Coach 59,90 € (49,90 €).
+- « Lequel choisir ? » passe avant les prix ; nouveau tableau des tailles de bibliothèque (FR et EN) ; deux captures de l'application.
+- À comparer vers le 22/01/2027.

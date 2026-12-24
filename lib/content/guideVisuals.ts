@@ -226,7 +226,7 @@ export const GUIDE_VISUALS: Record<string, GuideVisuals> = {
       bars: [
         { label: { fr: "Hexfit Solo", en: "Hexfit Solo" }, value: 50, display: { fr: "50 €", en: "€50" } },
         { label: { fr: "Kinedo Pro", en: "Kinedo Pro" }, value: 49, display: { fr: "49 €", en: "€49" } },
-        { label: { fr: "Andrew Lite", en: "Andrew Lite" }, value: 34.9, display: { fr: "34,90 €", en: "€34.90" } },
+        { label: { fr: "Andrew Lite", en: "Andrew Lite" }, value: 39.9, display: { fr: "39,90 €", en: "€39.90" } },
         { label: { fr: "Axomove Exercices", en: "Axomove Exercises" }, value: 30, display: { fr: "30 €", en: "€30" } },
         { label: { fr: "FullPhysio", en: "FullPhysio" }, value: 25, display: { fr: "25 €", en: "€25" } },
         { label: { fr: "Physiom", en: "Physiom" }, value: 24.9, display: { fr: "24,90 €", en: "€24.90" } },
@@ -238,12 +238,13 @@ export const GUIDE_VISUALS: Record<string, GuideVisuals> = {
         { label: { fr: "EasyPhysio (nous)", en: "EasyPhysio (us)" }, value: 0, display: { fr: "Gratuit", en: "Free" }, ours: true },
       ],
       note: {
-        fr: "Prix affichés par les éditeurs entre le 25/11 et le 23/12/2026. SimpleSet est en dollars. Avec EasyPhysio, c'est le patient qui paie s'il souscrit.",
-        en: "Prices shown by each vendor between 25/11 and 23/12/2026. SimpleSet is in dollars. With EasyPhysio, the patient pays if they subscribe.",
+        fr: "Prix affichés par les éditeurs le 24/12/2026. SimpleSet est en dollars. Avec EasyPhysio, c'est le patient qui paie s'il souscrit.",
+        en: "Prices shown by each vendor on 24/12/2026. SimpleSet is in dollars. With EasyPhysio, the patient pays if they subscribe.",
       },
     },
     sections: {
-      2: { kind: "app", screen: "fiche", caption: { fr: "Ce qu'il faut pouvoir voir entre deux rendez-vous. Ici, la démo d'EasyPhysio.", en: "What you should be able to see between appointments. Here, the EasyPhysio demo." } },
+      2: { kind: "app", screen: "editeur", caption: { fr: "Composer une séance dans la démo d'EasyPhysio, sans inscription.", en: "Building a session in the EasyPhysio demo, no sign-up." } },
+      4: { kind: "app", screen: "fiche", caption: { fr: "Ce qu'il faut pouvoir voir entre deux rendez-vous. Ici, la démo d'EasyPhysio.", en: "What you should be able to see between appointments. Here, the EasyPhysio demo." } },
     },
   },
   "alternative-physitrack": {

@@ -1743,15 +1743,15 @@ export const GUIDES: Guide[] = [
     slug: "comparatif-logiciel-exercices-kine",
     audience: "kine",
     published: "2026-11-25",
-    updated: "2026-12-23",
+    updated: "2026-12-24",
     text: {
       fr: {
         title: "Meilleur logiciel d'exercices kiné ? 12 logiciels comparés en 2026",
         seoTitle: "Meilleur logiciel d'exercices kiné : 12 prix en 2026",
-        summary: "Comptez souvent entre 19 et 50 € par mois, payés par le kiné. Weasyo et EasyPhysio sont gratuits pour lui ; FullPhysio et Kinedo ont une version gratuite limitée à 3 patients. Le bon choix dépend de votre budget, de la taille de bibliothèque voulue et du besoin de télésoin.",
+        summary: "Comptez souvent entre 19 et 50 € par mois, payés par le kiné. Weasyo et EasyPhysio sont gratuits pour lui ; FullPhysio et Kinedo ont une version gratuite limitée à 3 patients. Pour une très grande bibliothèque, regardez Physitrack (plus de 18 000 exercices) ; pour le télésoin, KineHub ou Axomove.",
         faq: [
           { q: "Ce comparatif est-il neutre ?", a: "Il est publié par EasyPhysio, qui figure dans le tableau : nous le disons clairement. Pour rester vérifiable, chaque prix vient de la page officielle de l'éditeur, avec la date de lecture, et nous ne classons pas les logiciels entre eux." },
-          { q: "Quel est le meilleur logiciel d'exercices pour kiné ?", a: "Il n'y en a pas un pour tous. Pour ne rien payer : Weasyo ou EasyPhysio. Pour une très grande bibliothèque : Hexfit, qui annonce plus de 13 000 exercices. Pour le télésoin : Axomove ou Physitrack. EasyPhysio est notre logiciel : vérifiez par vous-même avec la démo." },
+          { q: "Quel est le meilleur logiciel d'exercices pour kiné ?", a: "Il n'y en a pas un pour tous. Pour ne rien payer : Weasyo ou EasyPhysio. Pour une très grande bibliothèque : Physitrack, qui annonce plus de 18 000 exercices. Pour le télésoin : KineHub (35 € par mois), Axomove (60 €) ou Andrew Coach (59,90 €). EasyPhysio est notre logiciel : vérifiez par vous-même avec la démo." },
           { q: "Quelle différence avec un logiciel de cabinet comme Vega ?", a: "Le logiciel de cabinet sert à facturer et télétransmettre ; le logiciel d'exercices sert à envoyer le programme à domicile et suivre le patient. Les deux se complètent. Voir [les applications utiles, tâche par tâche](/guides/application-kine)." },
           { q: "Le FAMI rembourse-t-il un logiciel d'exercices ?", a: "Pas directement : c'est une aide forfaitaire versée si le kiné remplit des indicateurs. Voir [le forfait FAMI](/guides/forfait-fami-kine)." },
         ],
@@ -1760,32 +1760,9 @@ export const GUIDES: Guide[] = [
         seoDescription: "Prix 2026 de 12 logiciels d'exercices pour kiné, relevés sur leurs sites avec sources datées. Lequel choisir selon votre budget et vos patients.",
         sections: [
           {
-            heading: "Les prix affichés, relevés entre le 25 novembre et le 22 décembre 2026",
-            paragraphs: [
-              "Par ordre alphabétique, EasyPhysio en dernier parce que c'est nous. Chaque prix vient de la page officielle de l'éditeur, en lien plus bas.",
-            ],
-            table: {
-              columns: ["Logiciel", "Prix pour le kiné", "Essai et conditions"],
-              rows: [
-                ["Andrew", "Andrew Lite 34,90 € par mois ; Andrew Coach 49,90 € (19,90 € après remboursement FAMI)", "15 jours d'essai, carte bancaire requise. Andrew Lite : patients illimités"],
-                ["Axomove", "Pack Exercices 30 € TTC par mois (300 € par an) ; pack Télésoin 60 € par mois", "15 jours d'essai. Patients illimités"],
-                ["FullPhysio", "25 € TTC par mois, ou 249 € par an", "Version gratuite limitée à 3 patients. Abonnement : patients illimités"],
-                ["Hexfit", "Offre Solo pour thérapeutes, 50 € par mois", "14 jours d'essai sans carte bancaire. Jusqu'à 50 patients actifs"],
-                ["KineHub", "Hub Free gratuit ; Hub Essentiel, avec la prescription d'exercices, 19 € par mois (199 € par an)", "14 jours d'essai. Présenté comme remboursé par le FAMI. Gratuit pour le patient (relevé le 15/12/2026)"],
-                ["Kinedo", "Pro 49 € par mois", "Version gratuite jusqu'à 3 patients. 14 jours d'essai de la version Pro, sans carte bancaire"],
-                ["MonAssistantKiné", "19 € par mois ou 199 € par an, offre réservée aux 100 premiers inscrits", "14 jours d'essai, carte bancaire requise"],
-                ["Physiom", "24,90 € par mois, soit 298,80 € par an", "15 jours d'essai sans carte bancaire. Patients illimités, application patient comprise"],
-                ["Physitrack", "22,95 € HT par praticien et par mois (moins de 20 praticiens), 10 % de moins en paiement annuel", "2 semaines d'essai. Application patient gratuite. Relevé le 23/12/2026"],
-                ["SimpleSet", "14,24 $ US par praticien et par mois (1 à 15 praticiens), 10 % de moins en paiement annuel", "14 jours d'essai, carte bancaire requise. Éditeur canadien, site en français"],
-                ["Weasyo", "Gratuit pour les professionnels de santé, selon sa page pro", "Abonnements Premium proposés aux patients, prix non affiché sur la page lue"],
-                ["EasyPhysio", "0 €, sans abonnement", "Patients illimités, [démo](/demo) sans inscription. Ce que paie le patient est détaillé sous le tableau"],
-              ],
-            },
-          },
-          {
             heading: "Lequel choisir selon votre besoin ?",
             paragraphs: [
-              "D'après ce que chaque éditeur écrit sur son site."
+              "Partez de votre besoin principal, puis essayez deux logiciels avec un vrai programme. Ces réponses viennent de ce que chaque éditeur écrit sur son site."
             ],
             table: {
               columns: [
@@ -1811,18 +1788,83 @@ export const GUIDES: Guide[] = [
                 ],
                 [
                   "Une très grande bibliothèque",
-                  "Hexfit",
-                  "Plus de 13 000 exercices annoncés"
+                  "Physitrack",
+                  "Plus de 18 000 exercices annoncés"
                 ],
                 [
                   "Le télésoin en plus",
-                  "Axomove, Physitrack",
-                  "Pack ou option payante de téléconsultation"
+                  "KineHub, Axomove, Andrew Coach",
+                  "35 €, 60 € et 59,90 € par mois, télésoin compris"
                 ],
                 [
                   "Suivre séances et douleur sans abonnement",
                   "EasyPhysio (nous)",
                   "Gratuit pour le kiné. Bibliothèque plus courte, pas de télésoin : voir [ce que l'appli fait et ne fait pas](/fonctionnalites)"
+                ]
+              ]
+            }
+          },
+          {
+            heading: "Combien coûte chaque logiciel en décembre 2026 ?",
+            paragraphs: [
+              "Par ordre alphabétique, EasyPhysio en dernier parce que c'est nous. Chaque prix a été relu le 24 décembre 2026 sur la page officielle de l'éditeur, en lien plus bas. C'est le prix sans engagement annuel, sauf mention.",
+            ],
+            table: {
+              columns: ["Logiciel", "Prix pour le kiné", "Essai et conditions"],
+              rows: [
+                ["Andrew", "Andrew Lite 39,90 € par mois (34,90 € en paiement annuel) ; Andrew Coach 59,90 € (49,90 € en paiement annuel)", "15 jours d'essai, carte bancaire requise. Andrew Lite : patients illimités"],
+                ["Axomove", "Pack Exercices 30 € TTC par mois (300 € par an) ; pack Télésoin 60 € par mois", "15 jours d'essai. Patients illimités"],
+                ["FullPhysio", "25 € TTC par mois, ou 249 € par an", "Version gratuite limitée à 3 patients. Abonnement : patients illimités"],
+                ["Hexfit", "Offre Solo pour thérapeutes, 50 € par mois", "14 jours d'essai sans carte bancaire. Jusqu'à 50 patients actifs"],
+                ["KineHub", "Hub Free gratuit ; Hub Essentiel, avec la prescription d'exercices, 19 € par mois (199 € par an)", "14 jours d'essai. Hub Distance, avec le télésoin : 35 € par mois"],
+                ["Kinedo", "Pro 49 € par mois", "Version gratuite jusqu'à 3 patients. 14 jours d'essai de la version Pro, sans carte bancaire"],
+                ["MonAssistantKiné", "19 € par mois ou 199 € par an, offre réservée aux 100 premiers inscrits", "14 jours d'essai, carte bancaire requise"],
+                ["Physiom", "24,90 € par mois, soit 298,80 € par an", "15 jours d'essai sans carte bancaire. Patients illimités, application patient comprise"],
+                ["Physitrack", "22,95 € HT par praticien et par mois (moins de 20 praticiens), 10 % de moins en paiement annuel", "2 semaines d'essai. Application patient gratuite"],
+                ["SimpleSet", "14,24 $ US par praticien et par mois (1 à 15 praticiens), 10 % de moins en paiement annuel", "14 jours d'essai, carte bancaire requise. Éditeur canadien, site en français"],
+                ["Weasyo", "Gratuit pour les professionnels de santé, selon sa page pro", "Abonnements Premium proposés aux patients, prix non affiché sur la page lue"],
+                ["EasyPhysio", "0 €, sans abonnement", "Patients illimités, [démo](/demo) sans inscription. Ce que paie le patient est détaillé sous le tableau"],
+              ],
+            },
+          },
+          {
+            heading: "Quelle taille de bibliothèque ?",
+            paragraphs: [
+              "Les éditeurs ne comptent pas tous de la même façon : une grande banque n'aide que si vous retrouvez vite l'exercice voulu. Cherchez vos dix exercices les plus prescrits pendant l'essai. Le tableau ne reprend que les chiffres trouvés sur les sites des éditeurs."
+            ],
+            table: {
+              columns: [
+                "Logiciel",
+                "Exercices annoncés"
+              ],
+              rows: [
+                [
+                  "Physitrack",
+                  "Plus de 18 000"
+                ],
+                [
+                  "Hexfit",
+                  "Plus de 4 000 en vidéo dans l'offre thérapeute. Sa page d'accueil parle de 13 000 pour l'ensemble de sa banque"
+                ],
+                [
+                  "Axomove",
+                  "Plus de 1 800 en vidéo"
+                ],
+                [
+                  "KineHub",
+                  "Plus de 1 000, et vous ajoutez les vôtres en vidéo"
+                ],
+                [
+                  "Physiom",
+                  "500 vidéos dans l'application patient"
+                ],
+                [
+                  "Kinedo",
+                  "13 exercices fournis, vous créez les autres"
+                ],
+                [
+                  "EasyPhysio (nous)",
+                  "Une bibliothèque plus courte, et vous ajoutez vos propres exercices"
                 ]
               ]
             }
@@ -1873,19 +1915,19 @@ export const GUIDES: Guide[] = [
           },
         ],
         sources: [
-          { label: "Andrew : tarifs (page officielle, consultée le 21/12/2026)", url: "https://www.andrewapp.com/#tarifs" },
-          { label: "Axomove : offre kinésithérapeute (page officielle, consultée le 21/12/2026)", url: "https://www.axomove.com/kinesitherapeute" },
-          { label: "FullPhysio : tarifs (page officielle, consultée le 22/12/2026)", url: "https://fullphysio.com/fr/tarification" },
-          { label: "Kinedo : tarifs (page officielle, consultée le 22/12/2026)", url: "https://kinedo.app/pricing" },
-          { label: "MonAssistantKiné : tarifs (page officielle, consultée le 22/12/2026)", url: "https://www.monassistantkine.fr/tarifs" },
-          { label: "SimpleSet : tarifs (page officielle, consultée le 22/12/2026)", url: "https://www.simpleset.net/fr/pricing" },
-          { label: "Hexfit : bibliothèque d'exercices (page officielle, consultée le 22/12/2026)", url: "https://hexfit.com/fr/" },
-          { label: "Hexfit : tarifs (page officielle, consultée le 21/12/2026)", url: "https://hexfit.com/fr-fr/tarifs/" },
-          { label: "KineHub : tarifs (page officielle, consultée le 15/12/2026)", url: "https://www.kinehub.fr/pricing" },
-          { label: "Physiom : tarifs (page officielle, consultée le 21/12/2026)", url: "https://physiom.tech/#tarifs" },
-          { label: "Physitrack : tarifs (page officielle, consultée le 21/12/2026)", url: "https://www.physitrack.com/fr/physitrack-pricing" },
+          { label: "Andrew : tarifs (page officielle, consultée le 24/12/2026)", url: "https://www.andrewapp.com/#tarifs" },
+          { label: "Axomove : offre kinésithérapeute (page officielle, consultée le 24/12/2026)", url: "https://www.axomove.com/kinesitherapeute" },
+          { label: "FullPhysio : tarifs (page officielle, consultée le 24/12/2026)", url: "https://fullphysio.com/fr/tarification" },
+          { label: "Kinedo : tarifs (page officielle, consultée le 24/12/2026)", url: "https://kinedo.app/pricing" },
+          { label: "MonAssistantKiné : tarifs (page officielle, consultée le 24/12/2026)", url: "https://www.monassistantkine.fr/tarifs" },
+          { label: "SimpleSet : tarifs (page officielle, consultée le 24/12/2026)", url: "https://www.simpleset.net/fr/pricing" },
+          { label: "Hexfit : bibliothèque d'exercices (page officielle, consultée le 24/12/2026)", url: "https://hexfit.com/fr/" },
+          { label: "Hexfit : tarifs (page officielle, consultée le 24/12/2026)", url: "https://hexfit.com/fr-fr/tarifs/" },
+          { label: "KineHub : tarifs (page officielle, consultée le 24/12/2026)", url: "https://www.kinehub.fr/pricing" },
+          { label: "Physiom : tarifs (page officielle, consultée le 24/12/2026)", url: "https://physiom.tech/#tarifs" },
+          { label: "Physitrack : tarifs (page officielle, consultée le 24/12/2026)", url: "https://www.physitrack.com/fr/physitrack-pricing" },
           { label: "Physitrack : sécurité et hébergement (page officielle, mise à jour en février 2026, consultée le 15/12/2026)", url: "https://www.physitrack.com/security" },
-          { label: "Weasyo : espace professionnel (page officielle, consultée le 26/11/2026)", url: "https://weasyo.com/pro/" },
+          { label: "Weasyo : espace professionnel (page officielle, consultée le 24/12/2026)", url: "https://weasyo.com/pro/" },
         ],
       },
       en: {
@@ -1899,7 +1941,7 @@ export const GUIDES: Guide[] = [
           },
           {
             q: "What is the best HEP software for physical therapists?",
-            a: "There isn't one for everyone. To pay nothing: HEP2go for printed handouts, EasyPhysio to follow patients on their phone. For one practitioner in the UK: Rehab My Patient or Rehab Guru. For a US practice that needs continuing education or remote monitoring billing: MedBridge. For a very large library: Hexfit, which lists more than 13,000 exercises."
+            a: "There isn't one for everyone. To pay nothing: HEP2go for printed handouts, EasyPhysio to follow patients on their phone. For one practitioner in the UK: Rehab My Patient or Rehab Guru. For a US practice that needs continuing education or remote monitoring billing: MedBridge. For a very large library: Wibbi (more than 20,000 exercise videos listed) or Physitrack (more than 18,000)."
           },
           {
             q: "Is there free home exercise software for physiotherapists?",
@@ -1914,9 +1956,59 @@ export const GUIDES: Guide[] = [
         seoDescription: "HEP2go, MedBridge, Physitrack, Rehab My Patient, Rehab Guru and more: 2026 prices from each vendor's site, free trials, and which tool suits which practice.",
         sections: [
           {
+            heading: "Which one fits your practice?",
+            paragraphs: [
+              "Start from your main need, then try two tools with a real programme. These answers come from what each vendor states on its own site."
+            ],
+            table: {
+              columns: [
+                "What you need",
+                "Look at",
+                "Why"
+              ],
+              rows: [
+                [
+                  "Printed handouts, at no cost",
+                  "HEP2go",
+                  "Free to build and print"
+                ],
+                [
+                  "To follow patients without a subscription",
+                  "EasyPhysio (ours)",
+                  "Free for the therapist, the patient pays. Shorter library and no video calls: see [what it does and doesn't do](/fonctionnalites)"
+                ],
+                [
+                  "A low price for one practitioner",
+                  "Rehab My Patient, Rehab Guru, SimpleSet",
+                  "£11.42, £12 and US$14.24 a month"
+                ],
+                [
+                  "A US practice, with continuing education",
+                  "MedBridge",
+                  "Courses and remote therapeutic monitoring in the same platform"
+                ],
+                [
+                  "To film your own exercises",
+                  "Phydeo",
+                  "Built around the videos you record"
+                ],
+                [
+                  "A very large library",
+                  "Wibbi, Physitrack",
+                  "More than 20,000 and 18,000 exercises listed"
+                ],
+                [
+                  "Video consultations as well",
+                  "Physitrack",
+                  "Telehealth Pro, a paid add-on"
+                ]
+              ]
+            }
+          },
+          {
             heading: "What does each tool cost in 2026?",
             paragraphs: [
-              "For one practitioner, in alphabetical order, with EasyPhysio last because it is ours. Prices were read on the vendors' own pages between 21 and 22 December 2026 and are shown in each vendor's currency. For local rules and prices: [UK](/home-exercise-software/uk), [Ireland](/home-exercise-software/ireland), [US](/home-exercise-software/us)."
+              "For one practitioner, in alphabetical order, with EasyPhysio last because it is ours. Prices were read on the vendors' own pages between 22 and 24 December 2026 and are shown in each vendor's currency. For local rules and prices: [UK](/home-exercise-software/uk), [Ireland](/home-exercise-software/ireland), [US](/home-exercise-software/us)."
             ],
             table: {
               columns: [
@@ -1979,51 +2071,39 @@ export const GUIDES: Guide[] = [
             }
           },
           {
-            heading: "Which one fits your practice?",
+            heading: "How big is each exercise library?",
             paragraphs: [
-              "Based on what each vendor states on its own site."
+              "Vendors don't all count the same way, and a big library only helps if you can find the exercise you want. Search for your ten most prescribed exercises during the trial. The table only lists figures found on the vendors' own sites."
             ],
             table: {
               columns: [
-                "What you need",
-                "Look at",
-                "Why"
+                "Software",
+                "Exercises listed"
               ],
               rows: [
                 [
-                  "Printed handouts, at no cost",
-                  "HEP2go",
-                  "Free to build and print"
+                  "Wibbi",
+                  "More than 20,000 videos"
                 ],
                 [
-                  "To follow patients without a subscription",
-                  "EasyPhysio (ours)",
-                  "Free for the therapist, the patient pays. Shorter library and no video calls: see [what it does and doesn't do](/fonctionnalites)"
-                ],
-                [
-                  "A low price for one practitioner",
-                  "Rehab My Patient, Rehab Guru, SimpleSet",
-                  "£11.42, £12 and US$14.24 a month"
-                ],
-                [
-                  "A US practice, with continuing education",
-                  "MedBridge",
-                  "Courses and remote therapeutic monitoring in the same platform"
-                ],
-                [
-                  "To film your own exercises",
-                  "Phydeo",
-                  "Built around the videos you record"
-                ],
-                [
-                  "A very large library",
-                  "Hexfit",
-                  "More than 13,000 exercises listed"
-                ],
-                [
-                  "Video consultations as well",
                   "Physitrack",
-                  "Telehealth as a paid option"
+                  "More than 18,000"
+                ],
+                [
+                  "MedBridge",
+                  "More than 8,000"
+                ],
+                [
+                  "Rehab My Patient",
+                  "More than 5,500, with advice sheets"
+                ],
+                [
+                  "Hexfit",
+                  "More than 4,000 on video in the therapist plan. Its home page gives 13,000 for the whole library"
+                ],
+                [
+                  "EasyPhysio (ours)",
+                  "A shorter library, and you add your own exercises"
                 ]
               ]
             }
@@ -2067,7 +2147,7 @@ export const GUIDES: Guide[] = [
               rows: [
                 [
                   "Andrew",
-                  "Andrew Lite €34.90 a month; Andrew Coach €49.90",
+                  "Andrew Lite €39.90 a month (€34.90 paid yearly); Andrew Coach €59.90 (€49.90 paid yearly)",
                   "15-day trial, card required"
                 ],
                 [
@@ -2087,7 +2167,7 @@ export const GUIDES: Guide[] = [
                 ],
                 [
                   "KineHub",
-                  "Hub Essentiel €19 a month",
+                  "Hub Essentiel €19 a month; Hub Distance, with video consultations, €35",
                   "14-day trial"
                 ],
                 [
@@ -2121,11 +2201,11 @@ export const GUIDES: Guide[] = [
             url: "https://www.hep2go.com/register_options.php"
           },
           {
-            label: "Hexfit: pricing (official page, checked 21/12/2026)",
+            label: "Hexfit: pricing (official page, checked 24/12/2026)",
             url: "https://hexfit.com/fr-fr/tarifs/"
           },
           {
-            label: "Hexfit: exercise library (official page, checked 22/12/2026)",
+            label: "Hexfit: exercise library (official page, checked 24/12/2026)",
             url: "https://hexfit.com/fr/"
           },
           {
@@ -2141,7 +2221,7 @@ export const GUIDES: Guide[] = [
             url: "https://www.phydeo.com/"
           },
           {
-            label: "Physitrack: pricing (official page, checked 23/12/2026)",
+            label: "Physitrack: pricing (official page, checked 24/12/2026)",
             url: "https://www.physitrack.com/pricing"
           },
           {
@@ -2153,7 +2233,7 @@ export const GUIDES: Guide[] = [
             url: "https://www.rehabmypatient.com/pricing"
           },
           {
-            label: "SimpleSet: pricing (official page, checked 22/12/2026)",
+            label: "SimpleSet: pricing (official page, checked 24/12/2026)",
             url: "https://www.simpleset.net/pricing"
           },
           {
@@ -2161,35 +2241,35 @@ export const GUIDES: Guide[] = [
             url: "https://wibbi.com/fr/tarification/"
           },
           {
-            label: "Andrew: pricing (official page, checked 21/12/2026)",
+            label: "Andrew: pricing (official page, checked 24/12/2026)",
             url: "https://www.andrewapp.com/#tarifs"
           },
           {
-            label: "Axomove: physiotherapist offer (official page, checked 21/12/2026)",
+            label: "Axomove: physiotherapist offer (official page, checked 24/12/2026)",
             url: "https://www.axomove.com/kinesitherapeute"
           },
           {
-            label: "FullPhysio: pricing (official page, checked 22/12/2026)",
+            label: "FullPhysio: pricing (official page, checked 24/12/2026)",
             url: "https://fullphysio.com/fr/tarification"
           },
           {
-            label: "Kinedo: pricing (official page, checked 22/12/2026)",
+            label: "Kinedo: pricing (official page, checked 24/12/2026)",
             url: "https://kinedo.app/pricing"
           },
           {
-            label: "KineHub: pricing (official page, checked 15/12/2026)",
+            label: "KineHub: pricing (official page, checked 24/12/2026)",
             url: "https://www.kinehub.fr/pricing"
           },
           {
-            label: "MonAssistantKiné: pricing (official page, checked 22/12/2026)",
+            label: "MonAssistantKiné: pricing (official page, checked 24/12/2026)",
             url: "https://www.monassistantkine.fr/tarifs"
           },
           {
-            label: "Physiom: pricing (official page, checked 21/12/2026)",
+            label: "Physiom: pricing (official page, checked 24/12/2026)",
             url: "https://physiom.tech/#tarifs"
           },
           {
-            label: "Weasyo: professional page (official page, checked 26/11/2026)",
+            label: "Weasyo: professional page (official page, checked 24/12/2026)",
             url: "https://weasyo.com/pro/"
           }
         ]
