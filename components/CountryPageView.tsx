@@ -32,7 +32,7 @@ export default async function CountryPageView({ page, url, locale }: { page: Cou
     <ProductPage
       title={page.title}
       answer={page.answer}
-      updated={t("updated", { date: new Date(page.updated ?? PRODUCT_PAGES_CHECKED).toLocaleDateString(en ? "en-GB" : "fr-FR", { dateStyle: "long" }) })}
+      updated={t("updated", { date: new Date(page.checked ?? PRODUCT_PAGES_CHECKED).toLocaleDateString(en ? "en-GB" : "fr-FR", { dateStyle: "long" }) })}
       demo={t("demo")}
       account={t("account")}
       source={`country-${page.slug}`}

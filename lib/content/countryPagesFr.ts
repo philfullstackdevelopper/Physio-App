@@ -15,10 +15,11 @@ export const COUNTRY_PAGES_FR: readonly CountryPage[] = [
   {
     slug: "belgique",
     country: "Belgique",
+    checked: "2026-12-25",
     metaTitle: "Logiciel d'exercices kiné en Belgique : prix et règles 2027",
     description: "Prix des logiciels d'exercices pour kinés belges, tarifs INAMI 2026 et 2027, 18 séances par pathologie, dossier patient : ce qu'il faut savoir.",
     title: "Logiciel d'exercices pour kinés en Belgique : prix et règles",
-    answer: "Un kiné belge paie environ 14 à 30 € par mois pour un logiciel d'exercices à domicile. EasyPhysio est gratuit pour le kiné : vous composez un programme avec des exercices en vidéo, le patient le suit sur son téléphone, et vous voyez les séances faites et la douleur notée. Il ne remplace ni votre logiciel de cabinet ni l'attestation de soins.",
+    answer: "Pour un kiné belge, un logiciel d'exercices à domicile coûte 14,24 $ US par mois (SimpleSet), 22,95 € hors taxes (Physitrack) ou 30 € (Axomove, prix affiché en France). EasyPhysio est gratuit pour le kiné : vous composez un programme avec des exercices en vidéo, le patient le suit sur son téléphone, et vous voyez les séances faites et la douleur notée. Il ne remplace ni votre logiciel de cabinet ni l'attestation de soins.",
     sections: [
       {
         heading: "Combien coûte un logiciel d'exercices en Belgique ?",
@@ -51,7 +52,7 @@ export const COUNTRY_PAGES_FR: readonly CountryPage[] = [
       },
       {
         heading: "EasyPhysio permet-il les séances à distance de l'INAMI ?",
-        paragraphs: ["Non. Depuis le 1er juillet 2026, l'assurance rembourse des séances individuelles en vidéo (codes 568035 à 568293), avec deux séances à distance de suite au plus avant une séance en présence du patient. EasyPhysio ne fait pas d'appel vidéo. Un programme suivi à la maison n'est pas une séance : n'attestez rien pour lui."],
+        paragraphs: ["Non. Depuis le 1er juillet 2026, vous pouvez attester des séances individuelles en vidéo (codes 568035 à 568293), après une première séance en présence du patient, et jamais plus de deux séances à distance de suite. EasyPhysio ne fait pas d'appel vidéo. Un programme suivi à la maison n'est pas une séance : n'attestez rien pour lui."],
       },
       {
         heading: "Que demande la loi pour les données des patients ?",
@@ -79,10 +80,12 @@ export const COUNTRY_PAGES_FR: readonly CountryPage[] = [
       { q: "Existe-t-il un logiciel d'exercices gratuit pour les kinés belges ?", a: "Oui. EasyPhysio ne coûte rien au kiné. Jusqu'au {pilot}, le patient ne paie rien non plus. Ensuite, il paie {low} à {high} € par mois pour son accès, plus le prix que vous fixez pour votre programme." },
       { q: "La mutualité rembourse-t-elle EasyPhysio ?", a: "Non. L'accès à l'application n'est pas une prestation de l'INAMI. Dites-le au patient avant de l'inviter." },
       { q: "Le patient doit-il installer une application ?", a: "Non. Il ouvre votre lien ou votre QR code dans le navigateur de son téléphone." },
+      { q: "Un patient peut-il venir sans prescription ?", a: "Pas encore sous le nouveau régime. Le projet d'arrêté royal de septembre 2026 n'était pas publié au 25 décembre, à notre connaissance. Détails : [kiné sans prescription en Belgique](/guides/kine-sans-prescription-belgique)." },
       { q: "Combien de kinés belges sont conventionnés ?", a: "64,34 % ont adhéré à la convention 2025-2026, selon l'INAMI. Le tarif non conventionné peut être plus élevé et le remboursement plus bas." },
     ],
     sources: [
       { label: `INAMI : tarifs des kinésithérapeutes au 1er janvier 2026, PDF (${READ})`, url: "https://www.inami.fgov.be/SiteCollectionDocuments/tarif_kinesitherapeutes_20260101.pdf" },
+      { label: "INAMI : tarifs des kinésithérapeutes au 1er janvier 2027, PDF (lu le 25/12/2026)", url: "https://www.inami.fgov.be/SiteCollectionDocuments/tarif_kinesitherapeutes_20270701.pdf" },
       { label: `INAMI : honoraires, prix et remboursements, dont les tarifs 2027 (${READ})`, url: "https://www.inami.fgov.be/fr/themes/soins-de-sante-cout-et-remboursement/les-prestations-de-sante-que-vous-rembourse-votre-mutualite/prestations-de-soins-individuelles/honoraires-prix-et-remboursements/honoraires-prix-et-remboursements-des-kinesitherapeutes" },
       { label: `INAMI : prestations à distance (${READ})`, url: "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/kinesitherapeutes/kinesitherapeutes-prestations-a-distance" },
       { label: `INAMI : convention 2025-2026 (${READ})`, url: "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/kinesitherapeutes/convention-2025-2026-pour-les-kinesitherapeutes" },
@@ -94,10 +97,11 @@ export const COUNTRY_PAGES_FR: readonly CountryPage[] = [
   {
     slug: "suisse",
     country: "Suisse",
+    checked: "2026-12-25",
     metaTitle: "Logiciel d'exercices physio en Suisse : prix et règles 2027",
     description: "Logiciels d'exercices pour physiothérapeutes en Suisse : prix, 9 séances par ordonnance, nouveau tarif en attente et protection des données (LPD).",
     title: "Logiciel d'exercices pour physiothérapeutes en Suisse : prix et règles",
-    answer: "Un logiciel d'exercices à domicile coûte environ 14 à 24 $ US par mois à un physiothérapeute en Suisse. EasyPhysio est gratuit pour le physio : vous composez un programme avec des exercices en vidéo, le patient le suit sur son téléphone, et vous voyez les séances faites et la douleur notée. Il ne remplace pas votre logiciel de cabinet.",
+    answer: "Pour un physiothérapeute en Suisse, un logiciel d'exercices à domicile coûte 14,24 $ US par mois (SimpleSet) ou 23,99 $ US hors taxes (Physitrack). EasyPhysio est gratuit pour le physio : vous composez un programme avec des exercices en vidéo, le patient le suit sur son téléphone, et vous voyez les séances faites et la douleur notée. Il ne remplace pas votre logiciel de cabinet.",
     sections: [
       {
         heading: "Combien coûte un logiciel d'exercices en Suisse ?",
@@ -121,13 +125,13 @@ export const COUNTRY_PAGES_FR: readonly CountryPage[] = [
         paragraphs: ["Parce que chaque ordonnance est courte, et que le patient en paie souvent une partie. Trois règles de l'assurance de base à garder en tête :"],
         bullets: [
           "9 séances au plus par ordonnance, et la première dans les 5 semaines.",
-          "Au-delà de 36 séances, le médecin-conseil de l'assureur doit donner son accord.",
+          "Au-delà de 36 séances, le médecin traitant doit envoyer un rapport et une proposition motivée au médecin-conseil de l'assureur.",
           "L'adulte paie d'abord sa franchise, de 300 à 2500 CHF par an, puis 10 % des coûts, jusqu'à 700 CHF par an.",
         ],
       },
       {
         heading: "Le tarif de la physiothérapie change-t-il en 2027 ?",
-        paragraphs: ["Pas encore au 1er janvier. La nouvelle structure tarifaire, en unités de 5 minutes, a été déposée le 2 avril 2026. Physioswiss attend la décision du Conseil fédéral au premier trimestre 2027, donc une entrée en vigueur repoussée de quelques mois. En attendant, la structure de 2018 continue de s'appliquer, avec une valeur du point propre à chaque canton."],
+        paragraphs: ["Pas encore au 1er janvier. La nouvelle structure tarifaire, en unités de 5 minutes, a été déposée le 2 avril 2026. Physioswiss attend la décision du Conseil fédéral au premier trimestre 2027, donc une entrée en vigueur repoussée de quelques mois. En attendant, la structure de 2018 continue de s'appliquer, avec une valeur du point propre à chaque canton. Dans le projet, la position de téléconsultation exclut le contrôle des séquences d'exercice. Le détail : [nouveau tarif de la physiothérapie en 2027](/guides/nouveau-tarif-physiotherapie-2027-suisse)."],
       },
       {
         heading: "Puis-je confier les données de mes patients à un hébergeur en France ?",
@@ -158,10 +162,12 @@ export const COUNTRY_PAGES_FR: readonly CountryPage[] = [
       { q: "Le patient doit-il installer une application ?", a: "Non. Il ouvre votre lien ou votre QR code dans le navigateur de son téléphone." },
     ],
     sources: [
-      { label: `OPAS, article 5 : 9 séances par ordonnance (${READ})`, url: "https://juriup.ch/lois/opas/art-5/" },
+      { label: `OPAS, article 5 : 9 séances par ordonnance (${READ})`, url: "https://www.fedlex.admin.ch/eli/cc/1995/4964_4964_4964/fr#art_5" },
       { label: `FMH : questions sur la physiothérapie, PDF (${READ})`, url: "https://contens30.fmh.ch/files/pdf27/faq_physiotherapie_fr.pdf" },
       { label: `ch.ch : franchise et quote-part (${READ})`, url: "https://www.ch.ch/fr/assurances/assurance-maladie/couts-de-l-assurance-maladie/" },
       { label: `Physioswiss, 10 décembre 2026 : nouvelle structure tarifaire, en allemand (${READ})`, url: "https://physioswiss.ch/beitraege/neue-tarifstruktur-fuer-physiotherapie-auf-kurs/" },
+      { label: "OFSP : examen de la structure tarifaire (lu le 25/12/2026)", url: "https://www.bag.admin.ch/fr/modification-de-lordonnance-sur-la-fixation-et-ladaptation-de-structures-tarifaires-dans-lassurance-maladie-prestations-de-physiotherapie" },
+      { label: "Document explicatif de la structure tarifaire, PDF (lu le 25/12/2026)", url: "https://physioswiss.ch/fr/wp-content/uploads/sites/1/260225_fr_a01b_erlaeuterungsdokument_zur_tarifstruktur_v1.pdf" },
       { label: `Physioswiss : valeurs du point par canton, PDF en allemand (${READ})`, url: "https://physioswiss.ch/wp-content/uploads/sites/1/260309_de-liste-tpw.pdf" },
       { label: `LPD, articles 5 et 9 (${READ})`, url: "https://www.fedlex.admin.ch/eli/cc/2022/491/fr" },
       { label: `OPDo, annexe 1 : États au niveau de protection adéquat (${READ})`, url: "https://www.fedlex.admin.ch/eli/cc/2022/568/fr#annex_1" },

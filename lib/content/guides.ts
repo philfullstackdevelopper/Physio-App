@@ -1762,7 +1762,8 @@ export const GUIDES: Guide[] = [
           {
             heading: "Lequel choisir selon votre besoin ?",
             paragraphs: [
-              "Partez de votre besoin principal, puis essayez deux logiciels avec un vrai programme. Ces réponses viennent de ce que chaque éditeur écrit sur son site."
+              "Partez de votre besoin principal, puis essayez deux logiciels avec un vrai programme. Ces réponses viennent de ce que chaque éditeur écrit sur son site.",
+              "Hors de France, les prix et les règles changent : voir nos pages pour la [Belgique](/logiciel-exercices-kine/belgique) et la [Suisse](/logiciel-exercices-kine/suisse)."
             ],
             table: {
               columns: [
@@ -1958,7 +1959,8 @@ export const GUIDES: Guide[] = [
           {
             heading: "Which one fits your practice?",
             paragraphs: [
-              "Start from your main need, then try two tools with a real programme. These answers come from what each vendor states on its own site."
+              "Start from your main need, then try two tools with a real programme. These answers come from what each vendor states on its own site.",
+              "Prices and rules differ by country: see our pages for the [UK](/home-exercise-software/uk), [Ireland](/home-exercise-software/ireland), [Malta](/home-exercise-software/malta) and [Cyprus](/home-exercise-software/cyprus)."
             ],
             table: {
               columns: [
@@ -6257,6 +6259,238 @@ export const GUIDES: Guide[] = [
           { label: "ameli.fr: NGAP and contracted rates for physiotherapists", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs" },
           { label: "ameli.fr: tiers payant, how it works (physiotherapists)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/tiers-payant-mode-emploi" },
           { label: "CARPIMKO: contributions by income (2026)", url: "https://www.carpimko.com/je-suis-en-activite/cotisations/selon-mes-revenus" },
+        ],
+      },
+    },
+  },
+  {
+    // Statut du nouveau tarif suisse (2026-12-25) : question sans bonne page en
+    // français. À revoir dès la décision du Conseil fédéral (1er trimestre 2027).
+    slug: "nouveau-tarif-physiotherapie-2027-suisse",
+    audience: "kine",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    text: {
+      fr: {
+        title: "Nouveau tarif de la physiothérapie en Suisse en 2027 : où en est-on ?",
+        seoTitle: "Nouveau tarif physiothérapie 2027 en Suisse : le point",
+        summary: "Non, le nouveau tarif ne s'applique pas au 1er janvier 2027. Au 10 décembre 2026, Physioswiss attend la décision du Conseil fédéral au premier trimestre 2027, puis une entrée en vigueur repoussée de plusieurs mois. Aucune nouvelle date n'est fixée : la structure actuelle continue de s'appliquer.",
+        faq: [
+          { q: "Dois-je changer ma facturation en janvier 2027 ?", a: "Pas pour la nouvelle structure : elle n'est pas approuvée. Vérifiez la valeur du point de votre canton auprès de votre association." },
+          { q: "Le nouveau tarif est-il certain ?", a: "Non. Le Conseil fédéral doit encore l'approuver." },
+          { q: "La caisse maladie rembourse-t-elle une application d'exercices ?", a: "Pour la nôtre, ne comptez pas dessus : l'accès à l'application est un achat du patient, pas une séance." },
+        ],
+        description: "Le nouveau tarif LAMal des physiothérapeutes ne s'applique pas au 1er janvier 2027. Calendrier, unités de 5 minutes, téléconsultation et suivi des exercices.",
+        seoDescription: "Le nouveau tarif LAMal des physios ne s'applique pas au 1er janvier 2027. Calendrier, unités de 5 minutes, téléconsultation : le point au 25 décembre.",
+        sections: [
+          {
+            heading: "Quand le nouveau tarif entrera-t-il en vigueur ?",
+            paragraphs: ["Personne ne peut encore donner de date. L'OFSP examine la demande et ne communique pas sur l'avancement."],
+            table: {
+              columns: ["Date", "Étape"],
+              rows: [
+                ["2 avril 2026", "Physioswiss, H+ et prio.swiss déposent la nouvelle structure auprès du Conseil fédéral"],
+                ["1er trimestre 2027", "Décision attendue par Physioswiss"],
+                ["Date inconnue", "Entrée en vigueur, si la structure est approuvée"],
+              ],
+            },
+          },
+          {
+            heading: "Qu'est-ce qui changerait ?",
+            paragraphs: [
+              "La facturation passerait à des unités de 5 minutes. Selon les trois partenaires tarifaires (6 juillet 2026), le volume total des prestations reste inchangé, mais sa répartition entre les types de traitement change. L'effet sur le revenu ne sera connu qu'une fois les négociations tarifaires terminées.",
+              "La profession est divisée. Une nouvelle association, PROphysio, s'oppose au projet. Elle cite un sondage de l'institut Sotomo auprès de 2800 physiothérapeutes, rapporté par la RTS le 8 juillet 2026 : plus de 70 % jugeaient le nouveau tarif plutôt ou très négatif.",
+            ],
+          },
+          {
+            heading: "Vérifier les exercices d'un patient, est-ce une téléconsultation ?",
+            paragraphs: [
+              "Non, pas dans le projet. Son document explicatif prévoit une position de téléconsultation en vidéo, pour établir le tableau clinique et conseiller. Il en exclut le contrôle des séquences d'exercice, et la vidéo par une application mobile de type WhatsApp.",
+              "Avant de facturer quoi que ce soit en plus au patient, demandez à votre association cantonale comment la protection tarifaire de la LAMal s'applique à votre cas.",
+            ],
+          },
+          {
+            heading: "Comment suivre les exercices à domicile en attendant ?",
+            paragraphs: [
+              "Une feuille papier suffit à certains patients. Un outil en ligne ajoute les vidéos et le retour sur les séances faites. EasyPhysio, que nous éditons, est gratuit pour le physiothérapeute ; le patient paie son accès de {low} à {high} € par mois, plus le prix que vous fixez si vous en fixez un.",
+              "Ce n'est ni une position tarifaire, ni un outil de téléconsultation, ni un logiciel de facturation. L'application existe en français et en anglais, et les données de santé sont hébergées en France. Prix des autres logiciels, ordonnances et protection des données : [notre page pour la Suisse](/logiciel-exercices-kine/suisse).",
+            ],
+          },
+        ],
+        sources: [
+          { label: "Physioswiss, 10 décembre 2026 (en allemand)", url: "https://physioswiss.ch/beitraege/neue-tarifstruktur-fuer-physiotherapie-auf-kurs/" },
+          { label: "OFSP : modification de l'ordonnance sur les structures tarifaires, physiothérapie", url: "https://www.bag.admin.ch/fr/modification-de-lordonnance-sur-la-fixation-et-ladaptation-de-structures-tarifaires-dans-lassurance-maladie-prestations-de-physiotherapie" },
+          { label: "Communiqué des partenaires tarifaires, 6 juillet 2026 (PDF)", url: "https://physioswiss.ch/fr/wp-content/uploads/sites/1/260706_mm_tarifstruktur_physio_fakten_fr_final.pdf" },
+          { label: "Document explicatif de la structure tarifaire (PDF)", url: "https://physioswiss.ch/fr/wp-content/uploads/sites/1/260225_fr_a01b_erlaeuterungsdokument_zur_tarifstruktur_v1.pdf" },
+          { label: "RTS, 8 juillet 2026", url: "https://www.rts.ch/info/sante/2026/article/physiotherapie-la-future-tarification-divise-profondement-la-branche-29297730.html" },
+        ],
+      },
+      en: {
+        title: "New Swiss physiotherapy tariff in 2027: where does it stand?",
+        seoTitle: "New Swiss physiotherapy tariff 2027: current status",
+        summary: "No, the new tariff does not start on 1 January 2027. As of 10 December 2026, Physioswiss expects the Federal Council to decide in the first quarter of 2027, with the start pushed back by several months. No new date is set, so the current structure still applies.",
+        faq: [
+          { q: "Do I need to change my billing in January 2027?", a: "Not for the new structure: it has not been approved. Check your canton's point value with your association." },
+          { q: "Is the new tariff certain?", a: "No. The Federal Council still has to approve it." },
+          { q: "Does Swiss health insurance pay for an exercise app?", a: "For ours, don't count on it: app access is bought by the patient and is not a session." },
+        ],
+        description: "The new Swiss physiotherapy tariff does not start on 1 January 2027. Timeline, five-minute units, video consultations and home exercise follow-up.",
+        seoDescription: "The new Swiss physiotherapy tariff does not start on 1 January 2027. Timeline, five-minute units and video consultations, as of 25 December 2026.",
+        sections: [
+          {
+            heading: "When will the new tariff start?",
+            paragraphs: ["Nobody can give a date yet. The Federal Office of Public Health is examining the request and does not comment on progress."],
+            table: {
+              columns: ["Date", "Step"],
+              rows: [
+                ["2 April 2026", "Physioswiss, H+ and prio.swiss file the new structure with the Federal Council"],
+                ["First quarter of 2027", "Decision expected by Physioswiss"],
+                ["Unknown", "Start date, if the structure is approved"],
+              ],
+            },
+          },
+          {
+            heading: "What would change?",
+            paragraphs: [
+              "Billing would move to five-minute units. The three tariff partners said on 6 July 2026 that the total volume stays the same while its split between treatment types changes. The effect on income will only be known once tariff negotiations are over.",
+              "The profession is divided. A new association, PROphysio, opposes the plan. It cites a Sotomo survey of 2,800 physiotherapists, reported by RTS on 8 July 2026: more than 70% rated the new tariff rather or very negative.",
+            ],
+          },
+          {
+            heading: "Does checking a patient's exercises count as a video consultation?",
+            paragraphs: [
+              "Not in the proposal. Its explanatory document has a video consultation item for building the clinical picture and giving advice. It excludes checking exercise sequences, and video through a WhatsApp-type mobile app.",
+              "Before charging a patient anything extra, ask your cantonal association how tariff protection under the health insurance act applies to you.",
+            ],
+          },
+          {
+            heading: "How can you follow home exercises in the meantime?",
+            paragraphs: [
+              "Paper is enough for some patients. An online tool adds videos and shows which sessions were done. EasyPhysio, which we make, is free for the physiotherapist; the patient pays €{low} to €{high} a month for access, plus your own price if you set one.",
+              "It is not a tariff item, a video consultation tool or billing software. The app is in French and English, and health data is hosted in France. Prices and rules are on [our Switzerland page, in French](/logiciel-exercices-kine/suisse).",
+            ],
+          },
+        ],
+        sources: [
+          { label: "Physioswiss, 10 December 2026 (in German)", url: "https://physioswiss.ch/beitraege/neue-tarifstruktur-fuer-physiotherapie-auf-kurs/" },
+          { label: "Federal Office of Public Health: tariff structure ordinance, physiotherapy (in French)", url: "https://www.bag.admin.ch/fr/modification-de-lordonnance-sur-la-fixation-et-ladaptation-de-structures-tarifaires-dans-lassurance-maladie-prestations-de-physiotherapie" },
+          { label: "Tariff partners' release, 6 July 2026 (PDF, in French)", url: "https://physioswiss.ch/fr/wp-content/uploads/sites/1/260706_mm_tarifstruktur_physio_fakten_fr_final.pdf" },
+          { label: "Explanatory document of the tariff structure (PDF, in French)", url: "https://physioswiss.ch/fr/wp-content/uploads/sites/1/260225_fr_a01b_erlaeuterungsdokument_zur_tarifstruktur_v1.pdf" },
+          { label: "RTS, 8 July 2026 (in French)", url: "https://www.rts.ch/info/sante/2026/article/physiotherapie-la-future-tarification-divise-profondement-la-branche-29297730.html" },
+        ],
+      },
+    },
+  },
+  {
+    // Accès direct en Belgique (2026-12-25) : statut du projet d'arrêté royal.
+    // À revoir dès la publication au Moniteur belge.
+    slug: "kine-sans-prescription-belgique",
+    audience: "kine",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    text: {
+      fr: {
+        title: "Kiné sans prescription en Belgique : où en est-on en 2027 ?",
+        seoTitle: "Kiné sans prescription en Belgique : le point pour 2027",
+        summary: "Pas encore possible sous le nouveau régime, à notre connaissance au 25 décembre 2026. Le Conseil des ministres a approuvé un projet d'arrêté royal en septembre 2026, transmis au Conseil d'État pour avis. Nous n'avons trouvé ni publication au Moniteur belge ni date d'application.",
+        faq: [
+          { q: "Puis-je recevoir un patient sans prescription dès janvier 2027 sous ce nouveau régime ?", a: "Non, tant que l'arrêté n'est pas publié et entré en vigueur." },
+          { q: "Tous les kinés pourront-ils le faire ?", a: "Non. Le projet le réserve aux kinés qui remplissent des conditions de formation et d'expérience." },
+          { q: "Toutes les douleurs sont-elles concernées ?", a: "Non, le projet se limite à certaines affections musculosquelettiques." },
+        ],
+        description: "En Belgique, l'accès direct au kiné n'est pas encore en vigueur. Projet d'arrêté royal, conditions annoncées, limite de 7 séances et règles actuelles.",
+        seoDescription: "En Belgique, l'accès direct au kiné n'est pas encore en vigueur. Projet d'arrêté royal, conditions, limite de 7 séances et ce qui vaut aujourd'hui.",
+        sections: [
+          {
+            heading: "Que prévoit le projet d'arrêté royal ?",
+            paragraphs: ["Voici ce que la presse médicale belge en a rapporté en septembre 2026. Le texte peut encore changer."],
+            table: {
+              columns: ["", "Projet"],
+              rows: [
+                ["Domaine", "Certaines affections musculosquelettiques"],
+                ["Limite", "7 séances par an pour une même pathologie"],
+                ["Kinés concernés", "Master en deux ans et au moins deux ans d'expérience, sur une liste tenue par le SPF Santé publique"],
+                ["Médecin généraliste", "Informé au début, pendant et à la fin du traitement"],
+              ],
+            },
+          },
+          {
+            heading: "Qu'est-ce qui peut encore bouger ?",
+            paragraphs: ["Le Cartel, un syndicat de médecins, demande un lien formel entre le kiné et une pratique de médecine générale. Quant au remboursement précis des séances en accès direct, nous n'avons pas pu le vérifier."],
+          },
+          {
+            heading: "Qu'est-ce qui vaut déjà en 2027 ?",
+            bullets: [
+              "La séance de 30 minutes au cabinet (code 560011) d'un kiné conventionné passe à 32,27 € au 1er janvier 2027.",
+              "Depuis le 1er juillet 2026, un kiné peut attester des séances individuelles en vidéo, après au moins une séance en présence du patient et sans dépasser deux séances à distance de suite.",
+            ],
+            paragraphs: [],
+          },
+          {
+            heading: "Et les exercices entre les séances ?",
+            paragraphs: [
+              "Avec ou sans prescription, un programme suivi à la maison n'est pas une séance : n'attestez rien pour lui. EasyPhysio, que nous éditons, vous montre les séances faites et la douleur notée. Il est gratuit pour le kiné ; le patient paie son accès de {low} à {high} € par mois, plus le prix que vous fixez si vous en fixez un.",
+              "Vous êtes conventionné ? Demandez à votre union professionnelle ou à l'INAMI avant de fixer un prix, ou laissez-le à 0 €. L'application existe en français et en anglais, pas en néerlandais. Prix des autres logiciels et règles du dossier patient : [notre page pour la Belgique](/logiciel-exercices-kine/belgique).",
+            ],
+          },
+        ],
+        sources: [
+          { label: "Le Spécialiste, 11 septembre 2026 : projet approuvé et transmis au Conseil d'État", url: "https://www.lespecialiste.be/fr/actualites/bij-milde-klachten-kan-je-binnenkort-zonder-voorschrift-naar-kinesist.html" },
+          { label: "Le Spécialiste, 20 septembre 2026 : position du Cartel", url: "https://www.lespecialiste.be/fr/actualites/socio-professionnel/acces-direct-a-la-kinesitherapie-le-cartel-veut-preserver-le-role-central-du-generaliste.html" },
+          { label: "INAMI : tarifs des kinésithérapeutes 2027 (PDF)", url: "https://www.inami.fgov.be/SiteCollectionDocuments/tarif_kinesitherapeutes_20270701.pdf" },
+          { label: "INAMI : prestations à distance", url: "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/kinesitherapeutes/kinesitherapeutes-prestations-a-distance" },
+        ],
+      },
+      en: {
+        title: "Physiotherapy without a prescription in Belgium: where does it stand in 2027?",
+        seoTitle: "Physio without a prescription in Belgium: 2027 status",
+        summary: "Not yet possible under the new scheme, as far as we know on 25 December 2026. The Council of Ministers approved a draft royal decree in September 2026, now with the Council of State for its opinion. We found no publication in the Belgian official gazette and no start date.",
+        faq: [
+          { q: "Can I see a patient without a prescription from January 2027 under the new scheme?", a: "No, not until the decree is published and in force." },
+          { q: "Will every physiotherapist be able to?", a: "No. The draft limits it to physiotherapists who meet training and experience conditions." },
+          { q: "Does it cover every kind of pain?", a: "No, only certain musculoskeletal conditions." },
+        ],
+        description: "Direct access to physiotherapy is not yet in force in Belgium. The draft royal decree, its conditions, the seven-session limit and today's rules.",
+        seoDescription: "Direct access to physiotherapy is not yet in force in Belgium. The draft royal decree, its conditions, the seven-session limit and today's rules.",
+        sections: [
+          {
+            heading: "What does the draft royal decree say?",
+            paragraphs: ["This is what the Belgian medical press reported in September 2026. The text may still change."],
+            table: {
+              columns: ["", "Draft"],
+              rows: [
+                ["Scope", "Certain musculoskeletal conditions"],
+                ["Limit", "7 sessions a year for the same condition"],
+                ["Which physiotherapists", "Two-year master's degree and at least two years' experience, on a list kept by the federal health ministry"],
+                ["GP", "Informed at the start, during and at the end of treatment"],
+              ],
+            },
+          },
+          {
+            heading: "What could still change?",
+            paragraphs: ["The Cartel, a doctors' union, wants a formal link between the physiotherapist and a general practice. We could not verify how direct access sessions would be reimbursed."],
+          },
+          {
+            heading: "What already applies in 2027?",
+            bullets: [
+              "A 30-minute session at the practice (code 560011) with a contracted physiotherapist goes to €32.27 on 1 January 2027.",
+              "Since 1 July 2026, physiotherapists can bill individual video sessions, after at least one in-person session and with no more than two remote sessions in a row.",
+            ],
+            paragraphs: [],
+          },
+          {
+            heading: "What about exercises between sessions?",
+            paragraphs: [
+              "With or without a prescription, a home programme is not a session, so do not bill it as one. EasyPhysio, which we make, shows you which sessions were done and the pain score. It is free for the physiotherapist; the patient pays €{low} to €{high} a month for access, plus your own price if you set one.",
+              "Under contract with the national insurer? Ask your professional body or INAMI before setting a price, or leave it at €0. The app is in French and English, not Dutch. Prices and patient record rules are on [our Belgium page, in French](/logiciel-exercices-kine/belgique).",
+            ],
+          },
+        ],
+        sources: [
+          { label: "Le Spécialiste, 11 September 2026: draft approved and sent to the Council of State (in French)", url: "https://www.lespecialiste.be/fr/actualites/bij-milde-klachten-kan-je-binnenkort-zonder-voorschrift-naar-kinesist.html" },
+          { label: "Le Spécialiste, 20 September 2026: the Cartel's position (in French)", url: "https://www.lespecialiste.be/fr/actualites/socio-professionnel/acces-direct-a-la-kinesitherapie-le-cartel-veut-preserver-le-role-central-du-generaliste.html" },
+          { label: "INAMI: physiotherapy rates 2027 (PDF, in French)", url: "https://www.inami.fgov.be/SiteCollectionDocuments/tarif_kinesitherapeutes_20270701.pdf" },
+          { label: "INAMI: remote sessions (in French)", url: "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/kinesitherapeutes/kinesitherapeutes-prestations-a-distance" },
         ],
       },
     },

@@ -11,7 +11,7 @@ const CHECKED = "checked 25/12/2026";
 export const OVERSEAS_ENGLISH_PAGES: readonly CountryPage[] = [
   {
     slug: "australia",
-    updated: "2026-12-25",
+    checked: "2026-12-25",
     country: "Australia",
     metaTitle: "Physio exercise software in Australia: prices and privacy",
     description: "Home exercise software for Australian physios: what the Privacy Act asks when data is held overseas, what some tools cost, and a free option hosted in France.",
@@ -75,7 +75,7 @@ export const OVERSEAS_ENGLISH_PAGES: readonly CountryPage[] = [
   },
   {
     slug: "canada",
-    updated: "2026-12-25",
+    checked: "2026-12-25",
     country: "Canada",
     metaTitle: "Physio exercise software in Canada: English, French, prices",
     description: "Home exercise software for physiotherapists in Canada, in English and French: CAD prices of other tools, what PIPEDA and PHIPA say about data abroad.",
@@ -137,7 +137,7 @@ export const OVERSEAS_ENGLISH_PAGES: readonly CountryPage[] = [
   },
   {
     slug: "new-zealand",
-    updated: "2026-12-25",
+    checked: "2026-12-25",
     country: "New Zealand",
     metaTitle: "Physio exercise software in New Zealand: prices and privacy",
     description: "Home exercise software for New Zealand physios: what rule 12 of the Health Information Privacy Code means for data held overseas, record retention and prices.",
@@ -194,7 +194,7 @@ export const OVERSEAS_ENGLISH_PAGES: readonly CountryPage[] = [
   },
   {
     slug: "singapore",
-    updated: "2026-12-25",
+    checked: "2026-12-25",
     country: "Singapore",
     metaTitle: "Physio exercise software in Singapore: PDPA and records",
     description: "Home exercise software for physiotherapists in Singapore: the PDPA transfer rule for data held overseas, record keeping under the AHPC code, and the price.",
