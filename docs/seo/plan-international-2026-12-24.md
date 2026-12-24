@@ -68,7 +68,7 @@ These numbers are tiny. One click more or less means nothing yet.
 | 5–9 Jan | Overseas sign-up fix: treat the French territories as France | Claude, after Philippe's yes |
 | 5–12 Jan | Correct our listings (exercise count about 100, free for the physio). Submit SourceForge, refuse paid plans | Philippe signs in, Claude prepares |
 | 11–15 Jan | Rewrite the English MedBridge, SimpleSet and Physitrack alternative pages | Claude |
-| 11–15 Jan | First 12 messages below | Claude sends, after Philippe's yes |
+| 12–13 Jan | First 12 messages below | Claude sends (approved 25 Dec) |
 | 12–16 Jan | Publish the UK and Ireland page updates and the free-software article | Claude, after the merge is approved |
 | by 15 Jan | Ask a lawyer: may a Swiss, Belgian, Dutch or Luxembourg physio charge the optional monthly price? | Philippe |
 | 18–29 Jan | Messages to the Belgian and Swiss schools | Claude, after Philippe's yes |
@@ -100,9 +100,9 @@ These numbers are tiny. One click more or less means nothing yet.
 
 These are our own thresholds, not forecasts.
 
-## First 12 messages to approve
+## First 12 messages (approved by Philippe on 25 December 2026)
 
-Nothing has been sent. Proposed: six on 12 January and six on 13 January, in the morning. Addresses come from each organisation's public page. Web addresses stay as plain text, because the Gmail connector rewrites clickable links. All e-mails are signed "Philippe Maupain, EasyPhysio, contact@easyphysio.fr".
+Approved, not sent yet. Messages 1 to 6 go on 12 January and 7 to 12 on 13 January, in the morning. Addresses come from each organisation's public page. Web addresses stay as plain text, because the Gmail connector rewrites clickable links. All e-mails are signed "Philippe Maupain, EasyPhysio, contact@easyphysio.fr".
 
 ### 1. Physioing, UK directory (form, physioing.co.uk/contact)
 
