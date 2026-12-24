@@ -267,3 +267,10 @@ Aucun guide n'avait d'image. Modèle suivi : Ahrefs (l'outil montré à chaque �
 **Frein relevé par ChatGPT** : il signale que nos CGU sont « en cours de rédaction et non validées par un avocat ». C'est vrai (bandeau de `/cgu` et `/confidentialite`). Bandeau retiré le 24/12 à la demande de Philippe ; la relecture par un avocat reste à faire.
 **Pages modifiées** : `/guides/appli-kine-hebergement-hds` FR et EN (résumé et une question ajoutée sur le suivi entre les séances) ; description de `/en/guides/alternative-physitrack` ramenée de 189 à moins de 158 caractères.
 **À refaire** : mêmes questions vers le 22/01.
+
+## 24/12/2026 (soir) : qui parle de nous (Google + recherche web, hors nos pages et réseaux)
+
+- **Site indépendant qui nous présente : 1** (kine-web.com/application).
+- **Annuaires de logiciels : 4 fiches** (Capterra, GetApp, Software Advice, G2), zéro avis. **SaaSHub** : page visible, mais « Pending approval ».
+- **Registres automatiques** (sans valeur de recommandation) : societe.com, legalone.fr (annonce BODACC), listes techniques Afnic et dns.ninja.
+- Absent d'AlternativeTo (404). Bing n'a rien donné d'exploitable. Homonymes à ne pas compter : easyphysio.be (kiné belge), acadlabs.in.
