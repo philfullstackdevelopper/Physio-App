@@ -23,40 +23,43 @@ Goal: more physiotherapists find EasyPhysio through Google and AI assistants, wi
 
 The "noindex" alert covers 4 addresses that are blocked on purpose (demo screen, two English département pages, one embedded calculator). Nothing to fix.
 
-## Week by week
+## Week by week (fast version, 24/12)
 
-### 25 to 31 December: get the right pages read
-- Claude: request indexing each day, about 8 pages, in this order: `/tarifs`, `/fonctionnalites`, `/en/features`, `/en/pricing`, comparison guide FR and EN, `/fiches-patients` FR and EN; then `/guides/alternative-hep2go`, Ireland and US pages, `/guides/alternative-medbridge`, the printable guides, the HDS guide, then the 8 guides never read.
+Philippe asked for a faster pace. The work that was spread to the end of February is now done by the end of January. February is for repeating what worked.
+
+### 25 to 31 December
+- Daily, automatic, 12:07: Google indexing requests, 29 pages, pricing and features first, until Google's daily quota.
+- Claude: **correction method.** Check 40 French pages for outdated FAMI, CARPIMKO or NGAP figures, and for dead links to physio documents. Prepare the messages.
+- Claude: prepare the survey (five questions, form and results page) and the scripts of the six demo videos.
 - Claude: 29/12, check the AlternativeTo listing.
-- Philippe: sign in to Bing Webmaster Tools (its report shows which pages Copilot cites and for which searches); submit SourceForge.
+- Philippe: Bing Webmaster Tools sign-in, SourceForge, approve the correction messages.
 
-### 1 to 10 January: the 2027 figures, before everyone else
-- Claude (already scheduled 4 and 5 January): move the guides to 2027 from official sources. Only facts and dates change; titles and structure of the measured guides stay frozen until 10 January.
-- Claude: **the correction method.** Find French pages that still show old FAMI, CARPIMKO or NGAP figures. Prepare a short message for each with the right figure and the official document. This is what opened the door with Moja Conseils. Philippe approves the list before anything is sent.
-- Already scheduled 5 and 6 January: 19 e-mails and 2 forms. Nothing is added on those days.
-- Philippe, from 5 January: call K2S, 5th Line Studio, Audrey Faugoin, then the practice list.
+### 1 to 10 January
+- Scheduled 4 and 5 January: guides moved to the 2027 figures. Titles and structure of the measured guides stay frozen until 10 January, otherwise we cannot tell what worked.
+- Scheduled 5 and 6 January: 19 e-mails and 2 forms. Nothing is added on those two days.
+- From 7 January: correction messages, 15 a day at most, once approved.
+- Survey opens on 7 January. Philippe asks the questions during his calls (K2S, 5th Line Studio, Audrey Faugoin, then the practice list).
+- First three demo videos of 60 to 90 seconds, placed on the matching pages.
 
-### 11 to 17 January: repair what is still out
-- FAMI declarations are open from 11 January to 1 March 2027: the FAMI guide and calculator are the pages to put forward this week.
-- Claude: if the pricing and features pages are still out of the index, add what only we can show (real screens, a worked monthly example, limits) and link to them from the guides where a reader would want them.
-- Claude: take the département pages with no impressions out of the sitemap. They stay online.
-- Claude: end of the freeze. Review titles (Ordre fee, tiers payant, EN Wibbi, EN remboursement), separate "prix" from "remboursement", update the NGAP source.
-- Claude: has Moja Conseils corrected its page?
+### 11 to 17 January
+- FAMI declarations are open from 11 January to 1 March 2027: put the FAMI guide and calculator forward.
+- End of the freeze: review titles (Ordre fee, tiers payant, EN Wibbi, EN remboursement), separate "prix" from "remboursement", update the NGAP source.
+- Pricing and features pages still out of the index: add real screens, a worked monthly example, limits, and links from the guides.
+- Take the département pages with no impressions out of the sitemap. They stay online.
+- Three more demo videos. First two physio interviews, with written consent, real name and their own words.
+- Has Moja Conseils corrected its page?
 
-### 18 to 24 January: measure again
-- Claude: 22/01, ask the same 15 AI questions, several times each. Compare with 23 December, and note which sites are cited: they are the next ones to contact.
-- Claude: one follow-up, no more, to the 15 associations contacted in December. Text approved by Philippe first.
+### 18 to 31 January
+- 22/01: the same 15 AI questions, several times each. The sites cited are the next ones to contact.
+- Survey results published if there are at least 30 answers, with the number and the method, then sent to physio media.
+- Two more interviews. Calculators and patient sheets offered to schools and professional groups.
+- One follow-up, no more, to the 15 associations contacted in December, text approved first.
+- 31/01: review. Keep the two methods that brought most.
 
-### 25 to 31 January: publish something nobody else has
-- **Mini survey of French physios**: five questions on home exercises (how they give them, how they know they are done). Publish the results with the exact number of answers and the method, even if small. AI assistants and journalists need a source for this kind of figure. No publication under 30 answers.
-- Claude: prepare the form, the page and the press message. Philippe: ask the questions during his calls.
-
-### February: do more of what worked
+### February
+- Twice the effort on those two methods, the others stopped.
 - After 31/01: put the Kobus sentences in the past tense.
-- **Four physio interviews**, with their written consent, their real name and their own words. Their practice site can link to the page if they wish.
-- **Six demo videos of 60 to 90 seconds** on the EasyPhysio YouTube channel (create a programme, patient session, pain follow-up), placed on the matching pages. Video weighs a lot in Google's AI mode, very little in ChatGPT.
-- Offer the calculators and patient sheets to physiotherapy schools and professional groups, 15 messages a day at most.
-- 28/02: review. Keep the two methods that brought most; stop the rest.
+- 28/02: review.
 
 ## New ideas, sorted
 
@@ -84,26 +87,23 @@ The "noindex" alert covers 4 addresses that are blocked on purpose (demo screen,
 
 ## Targets, raised on 24/12 at Philippe's request
 
-These are goals to work towards, not forecasts. "Expected" is what the current trend plus the plan could reasonably give; "ambitious" is what we aim for.
+Google clicks over 28 days: 14 on 11 December, 22 on 16 December, 51 on 24 December. The start is fast, from a very small base; it can also slow down.
 
-| Measure | 24/12 | 31 January, ambitious | 28 February, expected | 28 February, ambitious |
-|---|---|---|---|---|
-| Google clicks, 28 days | 51 | 150 | 150 to 200 | 400 |
-| Impressions in Google's AI features, 28 days | not read separately (753 in 3 months) | 2,000 | 2,000 | 4,000 |
-| ChatGPT names us | 5/15 | 8/15 | 8/15 | 11/15 |
-| Google AI overview names us | 0/5 | 1/5 | 1/5 | 3/5 |
-| Independent sites that present us | 1 | 5 | 5 | 12 |
-| Pricing and features pages in the index | none | FR and EN | FR and EN | FR and EN |
+"Target" is what we work towards. "Floor" is the level under which the plan has to change. Neither is a promise.
 
-What has to be done to have a chance at the ambitious column (more contacts and better pages, not more pages):
+| Measure | 24/12 | 31 January, floor | 31 January, target | 28 February, floor | 28 February, target |
+|---|---|---|---|---|---|
+| Google clicks, 28 days | 51 | 120 | 400 | 200 | 1,000 |
+| ChatGPT names us | 5/15 | 6/15 | 9/15 | 8/15 | 12/15 |
+| Google AI overview names us | 0/5 | 0/5 | 2/5 | 1/5 | 3/5 |
+| Independent sites that present us | 1 | 3 | 8 | 5 | 15 |
+| Pricing and features pages in the index | none | FR | FR and EN | FR and EN | FR and EN |
 
-- Correction method: 40 sites checked in January instead of a handful, best 20 contacted after approval.
-- Survey: aim for 100 answers, never publish under 30.
-- Physio interviews: four instead of two.
-- Demo videos: six instead of three.
-- Every Monday: compare with this table. A method with no result after four weeks is replaced.
+1,000 clicks in 28 days is about 36 a day. 100 a day is the next step after that.
 
-The limits above do not move. 100 clicks a day (2,800 per 28 days) stays the long-term goal.
+Every Monday: compare with this table. A method with no result after four weeks is replaced.
+
+What cannot go faster: Google's daily indexing quota, the time Google takes to trust a young site, and the limits above. Mass-produced pages or mass e-mails would look faster for two weeks and could cost us the site's ranking.
 
 ## Sources
 
