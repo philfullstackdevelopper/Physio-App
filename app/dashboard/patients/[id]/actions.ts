@@ -21,6 +21,7 @@ import { getLibI18n } from "@/lib/dashboard/libI18n";
 
 import { doseColumnsFromForm, doseColumnsFromRow, type DoseColumns } from "@/lib/exercise/doseForm";
 import { notifyNewMessage } from "@/lib/push/notify";
+import { emailPatientAboutSeance } from "@/lib/patient/seanceEmail";
 import { applyEquipmentSwaps, loadPatientEquipment } from "@/lib/exercise/applyEquipmentSwaps";
 import { isPlatformSeance } from "@/lib/exercise/equipmentSwaps";
 
@@ -280,10 +281,13 @@ export async function addRecommendedWorkout(formData: FormData) {
     adjusted = result.changed;
   }
 
+  // Un seul e-mail, que la séance ait été modifiée au passage ou non.
+  const mailed = await emailPatientAboutSeance({ supabase, patientId, instructorId: user.id });
+
   revalidatePath(`/dashboard/patients/${patientId}`);
   revalidatePath("/dashboard/facturation");
   revalidatePath("/patient");
-  redirect(`/dashboard/patients/${patientId}${adjusted ? "?adjusted=1" : ""}`);
+  redirect(`/dashboard/patients/${patientId}?${adjusted ? "adjusted" : "assigned"}=1${mailed ? "&mailed=1" : ""}`);
 }
 
 // Unassigns the patient's recommended workout, with no replacement.
@@ -324,9 +328,11 @@ export async function adjustPatientWorkout(formData: FormData) {
   const result = await applySeanceChanges({ supabase, userId: user.id, patientId, workoutId, recId, formData });
   if ("error" in result) redirect(`/dashboard/patients/${patientId}?error=${encodeURIComponent(result.error)}`);
 
+  const mailed = result.changed && (await emailPatientAboutSeance({ supabase, patientId, instructorId: user.id }));
+
   revalidatePath(`/dashboard/patients/${patientId}`);
   revalidatePath("/patient");
-  redirect(`/dashboard/patients/${patientId}${result.changed ? "?adjusted=1" : ""}`);
+  redirect(`/dashboard/patients/${patientId}${result.changed ? `?adjusted=1${mailed ? "&mailed=1" : ""}` : ""}`);
 }
 
 /** Le formulaire porte-t-il des retraits, ajouts ou doses ? Modifier les

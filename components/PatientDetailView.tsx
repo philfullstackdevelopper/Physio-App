@@ -7,7 +7,7 @@
 // restante (une semaine par écran, voir KineWeekProgramme).
 
 import Link from "@/components/AppLink";
-import { Activity, AlertTriangle, ArrowDown, ArrowLeft, ArrowUp, CheckCircle2, Minus } from "lucide-react";
+import { Activity, AlertTriangle, ArrowDown, ArrowLeft, ArrowUp, CheckCircle2, MessageCircle, Minus } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 const TONE_TEXT = { ok: "text-ok", warn: "text-warn", danger: "text-danger", muted: "text-muted" } as const;
@@ -24,6 +24,14 @@ function PainDelta({ latest, previous }: { latest: number | null; previous: numb
       {t("sincePrevious", { n: Math.abs(d) })}
     </span>
   );
+}
+
+export interface SeanceNotice {
+  kind: "assigned" | "adjusted";
+  /** Un e-mail part au patient (au plus un par jour, voir lib/patient/seanceEmail.ts). */
+  mailed: boolean;
+  /** Ouvre WhatsApp avec le message prêt ; le kiné choisit le contact et envoie. */
+  whatsappUrl: string;
 }
 
 export interface PatientDetailStats {
@@ -48,7 +56,7 @@ export default function PatientDetailView({
   exerciseGrid,
   actionsMenu,
   error,
-  adjusted,
+  notice = null,
   stats,
   programme,
 }: {
@@ -61,7 +69,8 @@ export default function PatientDetailView({
   /** Le bouton « Gérer » (PatientActionsMenu), construit par la page. */
   actionsMenu: React.ReactNode;
   error?: string;
-  adjusted: boolean;
+  /** Séance qu'on vient d'attribuer ou d'ajuster : confirmation + « Prévenir par WhatsApp ». */
+  notice?: SeanceNotice | null;
   stats: PatientDetailStats;
   /** La frise (KineWeekProgramme), construite par la page. */
   programme: React.ReactNode;
@@ -72,7 +81,7 @@ export default function PatientDetailView({
     <main className="min-h-screen max-sm:flex max-sm:h-[calc(100dvh-var(--phone-chrome))] max-sm:min-h-0 max-sm:flex-col">
       {/* max-w-7xl comme la liste patients (Philippe, 2026-09-09 : « prendre
           toute la place ») — la frise a besoin de largeur. */}
-      <div className="mx-auto w-full px-6 py-5 max-sm:flex max-sm:min-h-0 max-sm:w-full max-sm:flex-1 max-sm:flex-col max-sm:px-4 max-sm:pb-3 max-sm:pt-1 sm:px-8 sm:py-6 short:sm:py-4">
+      <div className="relative mx-auto w-full px-6 py-5 max-sm:flex max-sm:min-h-0 max-sm:w-full max-sm:flex-1 max-sm:flex-col max-sm:px-4 max-sm:pb-3 max-sm:pt-1 sm:px-8 sm:py-6 short:sm:py-4">
         <Link href="/dashboard/patients" className="inline-flex items-center gap-1 text-sm text-muted hover:text-ink max-sm:hidden"><ArrowLeft className="h-4 w-4" strokeWidth={1.75} />{t("backToList")}</Link>
         {/* En-tête épuré (Philippe, 2026-10-01 : « trop d'information ») :
             le nom, les alertes et « Gérer ». Condition, profil déclaré et
@@ -112,7 +121,27 @@ export default function PatientDetailView({
         </div>
 
         {error && <p className="mt-4 rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger max-sm:mt-2 max-sm:py-2">{error}</p>}
-        {adjusted && <p className="mt-4 flex items-center gap-2 rounded-xl bg-ok-soft px-4 py-3 text-sm text-ok max-sm:mt-2 max-sm:py-2"><CheckCircle2 className="h-4 w-4" strokeWidth={1.75} />{t("adjusted")}</p>}
+        {/* Sur ordinateur, la confirmation se pose dans l'espace libre à droite de
+            « Retour à la liste » : elle n'ajoute aucune hauteur, l'écran tient
+            toujours sans défiler. */}
+        {notice && (
+          <div className="mt-4 flex items-center justify-between gap-3 rounded-xl bg-ok-soft px-4 py-2 text-sm text-ok max-sm:mt-2 max-sm:shrink-0 max-sm:px-3 lg:absolute lg:right-8 lg:top-3 lg:mt-0 lg:py-0.5 lg:pr-0.5 short:lg:top-1.5">
+            <p role="status" className="flex min-w-0 items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+              {t(notice.mailed ? `${notice.kind}Mailed` : notice.kind)}
+            </p>
+            <a
+              href={notice.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-1.5 font-medium text-ink transition hover:bg-app-bg lg:py-1"
+            >
+              <MessageCircle className="h-4 w-4 text-ok" strokeWidth={1.75} />
+              <span className="max-sm:hidden">{t("notifyWhatsapp")}</span>
+              <span className="sm:hidden">WhatsApp</span>
+            </a>
+          </div>
+        )}
 
         {/* Trois stats — une barre fine (valeur + détail sur la même ligne)
             plutôt que trois grandes cases, pour que la frise tienne à l'écran

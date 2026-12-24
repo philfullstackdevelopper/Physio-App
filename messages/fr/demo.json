@@ -238,6 +238,7 @@
     "programmeTitle": "Programme, semaine par semaine",
     "programmeHint": "Cliquez sur une semaine pour voir le détail jour par jour et changer la séance.",
     "adjustedNotice": "Séance ajustée, le patient a été prévenu.",
+    "notifyWhatsapp": "Prévenir par WhatsApp",
     "allWeeks": "Toutes les semaines",
     "sessionThisWeek": "Séance cette semaine",
     "seanceName": "Initiation genou",

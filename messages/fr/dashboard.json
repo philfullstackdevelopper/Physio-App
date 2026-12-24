@@ -242,6 +242,10 @@
     "sincePrevious": "{n} depuis la séance précédente",
     "backToList": "Retour à la liste",
     "adjusted": "Séance ajustée, le patient a été prévenu.",
+    "adjustedMailed": "Séance ajustée, le patient est prévenu par e-mail.",
+    "assigned": "Séance attribuée.",
+    "assignedMailed": "Séance attribuée, le patient est prévenu par e-mail.",
+    "notifyWhatsapp": "Prévenir par WhatsApp",
     "pain": "Douleur",
     "adherence": "Adhérence",
     "lastSession": "Dernière séance",
@@ -378,6 +382,13 @@
     "sending": "Envoi en cours",
     "send": "Envoyer",
     "composerPlaceholder": "Écrire un message…"
+  },
+  "seanceNotice": {
+    "subject": "Du nouveau sur votre espace EasyPhysio",
+    "hello": "Bonjour,",
+    "helloName": "Bonjour {name},",
+    "body": "{greeting}\n\nIl y a du nouveau sur votre espace EasyPhysio.\n\nPour le voir, connectez-vous ici :\n{url}\n\nVous recevez ce message au plus une fois par jour, seulement quand quelque chose change.\n\nL’équipe EasyPhysio\nhttps://easyphysio.fr",
+    "whatsapp": "{greeting}\n\nIl y a du nouveau sur votre espace EasyPhysio. Pour le voir :\n{url}"
   },
   "push": {
     "messageFromPhysio": "Nouveau message de votre kiné.",
