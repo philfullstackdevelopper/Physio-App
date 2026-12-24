@@ -106,13 +106,13 @@ Jane takes partners by application with a privacy and security review ([Jane](ht
 
 ## 8. Our own site
 
-1. No Canada or Australia page: drafts wait in `lib/content/countries/overseas-english.ts`, not registered in `COUNTRY_PAGES`.
-2. Country pages are reached only from `/fonctionnalites` and the sitemap; link them from the English home page or features page.
+1. Updated 25 December, on the branch and not live: pages for Australia, Canada, New Zealand and Singapore are now registered in `COUNTRY_PAGES`, so they are in the sitemap and linked from the features page and the guides.
+2. Country pages are reached from `/fonctionnalites`, the guides and the sitemap, not from the home page.
 3. No `en-AU`, `en-CA` or `en-US` signal beyond the URL; with one English page per country this is acceptable.
-4. `public/llms.txt` opens in French and lists no English pages.
+4. `public/llms.txt` opens in French; it does list the English pages, the new ones included.
 5. US page: it states the BAA limit well. Its MedBridge price needs a new check in a real browser.
 6. Listings and AI answers say about 300 animated exercises, but physios can currently pick only the filmed ones, about 100 (`ONLY_FILMED_EXERCISES`). Correct the listings. This matters most.
-7. No printable sheet in English for the "pdf" and "template" queries.
+7. Printables exist in English (`/en/patient-handouts`, blank programme sheet included). Watch their downloads; nothing to build.
 8. No published data processing agreement: the first thing a Canadian or Australian clinic will ask for.
 
 ## Not checked

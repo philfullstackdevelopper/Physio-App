@@ -54,7 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Une page par pays anglophone, en anglais seulement (2026-12-22).
     ...COUNTRY_PAGES.map((c) => ({
       url: bilingualAlternates(`${COUNTRY_PATH}/${c.slug}`, "en").canonical,
-      lastModified: new Date("2026-12-22"),
+      lastModified: new Date(c.updated ?? "2026-12-22"),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),

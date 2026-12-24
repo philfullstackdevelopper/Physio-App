@@ -7,6 +7,8 @@
 // Prix : mêmes relevés que le comparatif anglais (lib/content/guides.ts).
 // Marqueurs {low} {high} {kine} {trial} {pilot} : lib/billing/patientPlans.ts.
 
+import { OVERSEAS_ENGLISH_PAGES } from "./countries/overseas-english";
+
 export interface CountrySection {
   heading: string;
   paragraphs?: string[];
@@ -24,6 +26,8 @@ export interface CountryPage {
   note?: string;
   /** Pas de bouton « créer un compte » : démo d'abord (États-Unis, HIPAA). */
   demoOnly?: boolean;
+  /** Date de relecture des sources (ISO), si différente des autres pages produit. */
+  updated?: string;
   sections: CountrySection[];
   faq: { q: string; a: string }[];
   sources: { label: string; url: string }[];
@@ -210,6 +214,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
       { label: `SimpleSet: pricing (${CHECKED})`, url: "https://www.simpleset.net/pricing" },
     ],
   },
+  ...OVERSEAS_ENGLISH_PAGES,
 ];
 
 export const COUNTRY_PATH = "/home-exercise-software";
