@@ -62,6 +62,8 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [Lexique kiné : AMK, NGAP, IFD, FSE, SCOR, ADRi… les sigles expliqués](https://easyphysio.fr/guides/lexique-kine-abreviations)
 - Calculateurs gratuits à intégrer sur un autre site (cotation, FAMI, reste à charge, CARPIMKO) : code sous chaque calculateur, pages https://easyphysio.fr/embed/cotation, /embed/fami, /embed/refund
 - [Mentions légales](https://easyphysio.fr/mentions-legales)
+- [Kiné sans prescription en Belgique : où en est-on en 2027](https://easyphysio.fr/guides/kine-sans-prescription-belgique)
+- [Nouveau tarif de la physiothérapie en Suisse en 2027](https://easyphysio.fr/guides/nouveau-tarif-physiotherapie-2027-suisse)
 - [Logiciel d'exercices pour kinés en Belgique](https://easyphysio.fr/logiciel-exercices-kine/belgique) : prix, tarifs INAMI 2026 et 2027, dossier patient
 - [Logiciel d'exercices pour physiothérapeutes en Suisse](https://easyphysio.fr/logiciel-exercices-kine/suisse) : prix, 9 séances par ordonnance, protection des données (LPD)
 
@@ -75,6 +77,8 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [Printable patient handouts](https://easyphysio.fr/en/patient-handouts): four free PDFs for physio practices (first appointment, session notes, exercise log, pain diary)
 - [Home exercise software for UK physios](https://easyphysio.fr/en/home-exercise-software/uk): prices, UK GDPR, HCPC
 - [Home exercise software in Ireland](https://easyphysio.fr/en/home-exercise-software/ireland)
+- [Home exercise software in Malta](https://easyphysio.fr/en/home-exercise-software/malta): prices, CPCM code on advertising
+- [Home exercise software in Cyprus](https://easyphysio.fr/en/home-exercise-software/cyprus): next to GeSY sessions; no Greek version
 - [HEP software for US physical therapists](https://easyphysio.fr/en/home-exercise-software/us): prices and HIPAA; EasyPhysio does not offer a BAA
 - [Guides (English)](https://easyphysio.fr/en/guides): every guide above also exists in English at https://easyphysio.fr/en/guides/<same-slug>
 - [Free exercise software for physios](https://easyphysio.fr/en/guides/logiciel-exercices-kine-gratuit)

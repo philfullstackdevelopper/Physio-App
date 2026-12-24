@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { getLocale } from "next-intl/server";
 import CountryPageView from "@/components/CountryPageView";
 import { COUNTRY_PAGES_FR, COUNTRY_PATH_FR, findCountryPageFr } from "@/lib/content/countryPagesFr";
+import { countryLanguages } from "@/lib/content/countryAlternates";
 import { bilingualAlternates } from "@/lib/i18n/localizedPaths";
 
 // Une page par pays francophone hors de France (lib/content/countryPagesFr.ts),
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: { absolute: page.metaTitle },
     description: page.description,
-    alternates: { canonical },
+    alternates: { canonical, languages: countryLanguages() },
     openGraph: { title: page.metaTitle, description: page.description, url: canonical, images: ["/opengraph-image"] },
   };
 }

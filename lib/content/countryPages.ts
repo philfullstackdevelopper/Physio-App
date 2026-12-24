@@ -1,4 +1,4 @@
-// Pages « par pays » (2026-12-22) : /en/home-exercise-software/{uk,ireland,us}.
+// Pages « par pays » (2026-12-22) : /en/home-exercise-software/{uk,ireland,malta,cyprus,us}.
 // En anglais seulement (comme les pages département, en français seulement) :
 // un kiné qui y arrive cherche en anglais. Chaque page doit porter des faits
 // propres à SON pays ; trois copies avec le nom du pays changé seraient des
@@ -15,6 +15,8 @@ export interface CountrySection {
 }
 
 export interface CountryPage {
+  /** Date de relecture propre à la page (AAAA-MM-JJ) ; sinon celle des pages produit. */
+  checked?: string;
   slug: string;
   country: string;
   metaTitle: string;
@@ -151,6 +153,115 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
       { label: "Physitrack: pricing (checked 23/12/2026)", url: "https://www.physitrack.com/pricing" },
       { label: `Rehab Guru: pricing (${CHECKED})`, url: "https://www.rehabguru.com/pricing" },
       { label: `Rehab My Patient: pricing (${CHECKED})`, url: "https://www.rehabmypatient.com/pricing" },
+    ],
+  },
+  {
+    slug: "malta",
+    country: "Malta",
+    checked: "2026-12-25",
+    metaTitle: "Home exercise software for physios in Malta: free, in euros",
+    description: "Home exercise software for physios in Malta: free for the physio, in English, prices in euros. Vendor prices compared and what the CPCM code says on advertising.",
+    title: "Home exercise software for physios in Malta",
+    answer: "EasyPhysio is free for physiotherapists in Malta and works in English. You build a programme with exercise videos, your patient follows it on their phone, and you see the sessions done and the pain reported. There is no Maltese version.",
+    sections: [
+      {
+        heading: "What does it cost in Malta?",
+        paragraphs: ["The two tools below show their price in dollars or pounds on the pages we read. EasyPhysio charges in euros, and charges the patient rather than you."],
+        table: {
+          columns: ["Software", "Price for the physio", "Trial or conditions"],
+          rows: [
+            ["Physitrack", "US$23.99 a month for one physio, before tax", "2-week trial"],
+            ["Rehab My Patient", "£11.42 a month, or £123.34 a year", "14-day trial"],
+            ["EasyPhysio (ours)", "€0, no subscription", "The patient pays for access: see [pricing](/tarifs)"],
+          ],
+        },
+      },
+      {
+        heading: "Can you tell patients about it under the CPCM code?",
+        paragraphs: ["The code of conduct of the Council for the Professions Complementary to Medicine has a section for physiotherapists. It says advertising must be accurate and professionally restrained, and that claims should not extol the superiority of your skills, equipment or facilities. It also calls soliciting potential patients unethical.", "Handing a programme to someone you already treat is a different thing from advertising. If you mention the app on your website or on social media, keep it factual, and ask the Council if you are unsure."],
+      },
+      {
+        heading: "How are you paid from Malta?",
+        paragraphs: ["You can set a price for your monthly programme, or leave it at €0. The patient pays you in euros through Stripe, with no commission for EasyPhysio; Stripe's card fees apply. This is separate from your session fees. If a patient claims on private insurance, ask the insurer what it accepts before promising anything."],
+      },
+      {
+        heading: "Where does patient data go?",
+        paragraphs: ["To France, with a [host certified for health data](/guides/appli-kine-hebergement-hds). Malta and France are both in the EU, so the GDPR applies at both ends. You still need a written data-processing contract with any software company that handles patient data. We don't publish a ready-made one yet: write to contact@easyphysio.fr before inviting a real patient."],
+      },
+      {
+        heading: "When is it the wrong choice?",
+        bullets: [
+          "Your patients read Maltese or Italian only: the app is in English and French.",
+          "You want bookings, clinical notes or video consultations: EasyPhysio has none of them.",
+          "You need a library of thousands of exercises: ours is much smaller, though you can add your own videos.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Do patients pay to use it?", a: "Not until {pilot}. After that, €{low} to €{high} a month depending on commitment, plus the price you set for your programme (€{kine} by default, and it can be €0). There is a {trial}-day free trial." },
+      { q: "How many physiotherapists work in Malta?", a: "World Physiotherapy lists 724 practising physiotherapists, or 12.73 per 10,000 people. It also marks direct access as permitted, so a patient can see a physio without a referral." },
+      { q: "Do patients need to install anything?", a: "No. They open your link or QR code in their phone's browser." },
+    ],
+    sources: [
+      { label: "Council for the Professions Complementary to Medicine: code of professional and ethical conduct, physiotherapy section (read 25/12/2026)", url: "https://www.um.edu.mt/library/oar/bitstream/123456789/102791/1/code%20of%20professional%20and%20ethical%20conduct.pdf" },
+      { label: "World Physiotherapy: Malta (checked 25/12/2026)", url: "https://world.physio/membership/malta" },
+      { label: "Physitrack: pricing (checked 25/12/2026)", url: "https://www.physitrack.com/physitrack-pricing" },
+      { label: "Rehab My Patient: pricing (checked 25/12/2026)", url: "https://www.rehabmypatient.com/pricing" },
+    ],
+  },
+  {
+    slug: "cyprus",
+    country: "Cyprus",
+    checked: "2026-12-25",
+    metaTitle: "Home exercise software for physios in Cyprus, next to GeSY",
+    description: "GeSY covers a limited number of physio sessions. Free software in English to follow your patient's exercises at home in Cyprus, and what it doesn't do.",
+    title: "Home exercise software for physios in Cyprus",
+    answer: "EasyPhysio is free for physiotherapists in Cyprus. It covers what happens between sessions: you send a programme with exercise videos, and you see the sessions done and the pain reported. It is in English and French, not in Greek, and it does not handle GeSY referrals or claims.",
+    sections: [
+      {
+        heading: "Why does the home programme matter under GeSY?",
+        paragraphs: ["Sessions are counted. Politis reported on 31 May 2026 that the Health Insurance Organisation's guidelines give six sessions for mild musculoskeletal conditions, nine for more severe cases and 12 for neurological or serious diagnoses. These are indicative figures from a newspaper; check the current rules with the Organisation.", "With six sessions, most of the work happens at home. Knowing before the next visit whether the exercises were done tells you what to change."],
+      },
+      {
+        heading: "What does it cost in Cyprus?",
+        paragraphs: ["Prices each vendor shows for one physio."],
+        table: {
+          columns: ["Software", "Price for the physio", "Trial or conditions"],
+          rows: [
+            ["Physitrack", "US$23.99 a month for one physio, before tax", "2-week trial"],
+            ["Rehab My Patient", "£11.42 a month, or £123.34 a year", "14-day trial"],
+            ["EasyPhysio (ours)", "€0, no subscription", "The patient pays for access: see [pricing](/tarifs)"],
+          ],
+        },
+      },
+      {
+        heading: "Can you charge a GeSY patient for it?",
+        paragraphs: ["We have not found an official text that settles it. Before you ask a GeSY beneficiary for any extra payment, check your contract with the Health Insurance Organisation. Until then, leave your programme price at €0. After {pilot} the patient still pays EasyPhysio for access, which is a separate service."],
+      },
+      {
+        heading: "Where does patient data go?",
+        paragraphs: ["To France, with a [host certified for health data](/guides/appli-kine-hebergement-hds). Cyprus and France are both in the EU, so the GDPR applies at both ends. You still need a written data-processing contract with any software company that handles patient data. We don't publish a ready-made one yet: write to contact@easyphysio.fr before inviting a real patient."],
+      },
+      {
+        heading: "When is it the wrong choice?",
+        bullets: [
+          "Your patients read Greek only: the app is in English and French.",
+          "You are looking for GeSY billing, bookings or clinical notes: you need practice software for that.",
+          "You need a library of thousands of exercises: ours is much smaller, though you can add your own videos.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Do patients pay to use it?", a: "Not until {pilot}. After that, €{low} to €{high} a month depending on commitment, plus the price you set for your programme (€{kine} by default, and it can be €0). There is a {trial}-day free trial." },
+      { q: "Can a patient see a physio in Cyprus without a referral?", a: "In private practice, yes: World Physiotherapy marks direct access as permitted there only. For GeSY, Cyprus Profile wrote in 2021 that a personal doctor or a specialist must refer the patient." },
+      { q: "Do patients need to install anything?", a: "No. They open your link or QR code in their phone's browser." },
+    ],
+    sources: [
+      { label: "Politis: seven years of GeSY (31 May 2026, read 25/12/2026)", url: "https://en.politis.com.cy/news/health/1009202/seven-years-of-gesy-the-three-tests-of-the-day-after" },
+      { label: "Cyprus Profile: physiotherapists join the national health system (22 July 2021)", url: "https://www.cyprusprofile.com/articles/physiotherapists-join-national-health-system" },
+      { label: "World Physiotherapy: Cyprus (checked 25/12/2026)", url: "https://world.physio/membership/cyprus" },
+      { label: "Physitrack: pricing (checked 25/12/2026)", url: "https://www.physitrack.com/physitrack-pricing" },
+      { label: "Rehab My Patient: pricing (checked 25/12/2026)", url: "https://www.rehabmypatient.com/pricing" },
     ],
   },
   {

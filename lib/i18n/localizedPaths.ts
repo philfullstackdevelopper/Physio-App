@@ -72,6 +72,7 @@ export function bilingualAlternates(frPath: string, locale: Locale | string) {
   const en = `${siteConfig.url}${localizedHref(frPath, "en")}`;
   return {
     canonical: locale === "en" ? en : fr,
-    languages: { fr, en, "x-default": fr },
+    // Visiteur dont la langue n'est ni le français ni l'anglais : anglais.
+    languages: { fr, en, "x-default": en },
   };
 }
