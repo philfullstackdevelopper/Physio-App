@@ -1,6 +1,6 @@
 # Pages with outdated physio prices: list and messages
 
-Prepared 24 December 2026. **Nothing has been sent.** Every message waits for Philippe's yes, forms included. Sending starts on 7 January 2027, 15 a day at most, and each site gets one message only.
+Prepared 24 December 2026. **Approved by Philippe on 24 December 2026 ("Approve all 14"), forms included.** Sending: 7 January 2027, one message per site. Formatkine is sent by Philippe (anti-robot question). Nothing sent yet.
 
 **Why do it.** These pages come up when patients search for physio prices. A correct, sourced correction is useful to the site, and some will cite us or use our calculator. We don't ask for a link.
 
