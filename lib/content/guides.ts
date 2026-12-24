@@ -2277,7 +2277,7 @@ export const GUIDES: Guide[] = [
           { q: "Can I switch from Physitrack gradually?", a: "Yes: start new patients on EasyPhysio and keep Physitrack for current patients while you compare." },
         ],
         description:
-          "Physitrack costs $23.99 a month in the US, £19.49 in the UK, A$30.99 in Australia, before tax. EasyPhysio is free for the physio, with unlimited patients and filmed exercises. What changes.",
+          "Physitrack costs $23.99 a month in the US, £19.49 in the UK, A$30.99 in Australia, before tax. EasyPhysio is free for the physio. What changes.",
         sections: [
           {
             heading: "How much does Physitrack cost in 2026?",
@@ -3869,13 +3869,17 @@ export const GUIDES: Guide[] = [
     slug: "appli-kine-hebergement-hds",
     audience: "kine",
     published: "2026-11-25",
-    updated: "2026-12-23",
+    updated: "2026-12-24",
     text: {
       fr: {
         title: "Quelle application kiné est hébergée HDS ? Comment le vérifier",
         seoTitle: "Application kiné hébergée HDS : comment vérifier (2026)",
-        summary: "EasyPhysio, notre application de suivi des exercices à domicile, est hébergée en France chez Scalingo, certifié HDS 2.0. Pour une autre application, demandez le nom de l'hébergeur et cherchez-le dans la liste officielle de l'Agence du Numérique en Santé. Depuis le 16 mai 2026, seule la version 2.0 compte.",
+        summary: "Pour suivre ses patients entre les séances (exercices faits, douleur, messages), EasyPhysio, notre application, est hébergée en France chez Scalingo, certifié HDS 2.0. Pour une autre application, demandez le nom de l'hébergeur et cherchez-le dans la liste officielle de l'Agence du Numérique en Santé. Depuis le 16 mai 2026, seule la version 2.0 compte.",
         faq: [
+          {
+            q: "Quelle application hébergée HDS pour suivre ses patients entre les séances ?",
+            a: "Neuf applications annoncent un hébergement HDS dans le tableau de cette page, dont Andrew, Axomove, KineHub et la nôtre, EasyPhysio, gratuite pour le kiné. Vérifiez le nom de l'hébergeur avant de choisir."
+          },
           {
             q: "Comment vérifier qu'un logiciel est hébergé HDS ?",
             a: "Demandez le nom de l'hébergeur à l'éditeur, puis cherchez-le dans la liste publiée par l'Agence du Numérique en Santé. Elle indique les activités couvertes et la version du certificat."
@@ -4065,8 +4069,12 @@ export const GUIDES: Guide[] = [
       en: {
         title: "Which physio apps are HDS-hosted in France? How to check",
         seoTitle: "HDS-hosted physio apps in France: how to check (2026)",
-        summary: "EasyPhysio, our app for following home exercises, is hosted in France by Scalingo, which is HDS 2.0 certified. For any other app, ask for the host's name and look it up in the official list of the Agence du Numérique en Santé. Since 16 May 2026, only version 2.0 counts.",
+        summary: "For following patients between sessions (exercises done, pain, messages), EasyPhysio, our app, is hosted in France by Scalingo, which is HDS 2.0 certified. For any other app, ask for the host's name and look it up in the official list of the Agence du Numérique en Santé. Since 16 May 2026, only version 2.0 counts.",
         faq: [
+          {
+            q: "Which HDS-hosted app can I use to follow patients between sessions?",
+            a: "Nine apps state HDS hosting in the table on this page, including Andrew, Axomove, KineHub and ours, EasyPhysio, which is free for the physio. Check the host's name before you choose."
+          },
           {
             q: "How do I check that software is HDS-hosted?",
             a: "Ask the vendor for the host's name, then look it up in the list published by the Agence du Numérique en Santé. It shows the activities covered and the certificate version."

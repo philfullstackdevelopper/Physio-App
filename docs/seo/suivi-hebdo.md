@@ -249,3 +249,21 @@ Aucun guide n'avait d'image. Modèle suivi : Ahrefs (l'outil montré à chaque �
 **À comparer** : vers le 22/01, « application kiné » et les recherches avec « kobus ». Après le 31/01, passer la partie Kobus au passé.
 **Indexation demandée à Google le 24/12 (8 pages, quota du jour atteint)** : `/guides/application-kine` et sa version EN, `/a-propos`, `/en/about`, `/guides/alternative-physitrack` et sa version EN, `/en/guides/alternative-hep2go`, `/en/home-exercise-software/uk`.
 **Prochaines demandes, dans l'ordre** : `/guides/comparatif-logiciel-exercices-kine`, `/guides/alternative-hep2go`, `/en/home-exercise-software/ireland` puis `/us`, `/guides/alternative-medbridge`, `/guides/fiche-bilan-kine-pdf`, `/guides/tableau-suivi-exercices-imprimer-pdf`, `/guides/carnet-douleur-imprimer-pdf`.
+
+### 24/12/2026 (fin de journée) : test des IA dans leurs vraies pages
+
+**Méthode** : questions posées dans Chrome, mémoire coupée pour ChatGPT, une fois par outil (deux pour la première sur ChatGPT). Les réponses changent d'un essai à l'autre : on lit une tendance.
+
+| Question | ChatGPT | Perplexity | Aperçu IA de Google |
+|---|---|---|---|
+| Logiciel gratuit pour envoyer des exercices | cité 2 fois sur 2 (4e, puis 1er) | 1er | absent |
+| Alternative à Physitrack | cité en fin de liste | 1er | absent |
+| Meilleur logiciel d'exercices à domicile | absent | 4e | absent |
+| Application HDS, suivi entre les séances | absent | absent | non posée |
+| Best free home exercise program software | non posée | cité | non posée |
+| EasyPhysio avis logiciel kiné | non posée | non posée | juste (absent ou faux le 23/12) |
+
+**Ce que ça montre** : kine-web.com/application nous cite depuis peu, et Perplexity reprend cette page. Une mention sur un site tiers sert donc bien de source.
+**Frein relevé par ChatGPT** : il signale que nos CGU sont « en cours de rédaction et non validées par un avocat ». C'est vrai (bandeau de `/cgu` et `/confidentialite`). Le bandeau reste tant que Philippe n'a pas tranché.
+**Pages modifiées** : `/guides/appli-kine-hebergement-hds` FR et EN (résumé et une question ajoutée sur le suivi entre les séances) ; description de `/en/guides/alternative-physitrack` ramenée de 189 à moins de 158 caractères.
+**À refaire** : mêmes questions vers le 22/01.
