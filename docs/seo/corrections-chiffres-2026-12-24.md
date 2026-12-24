@@ -440,9 +440,9 @@ EasyPhysio
 contact@easyphysio.fr
 ```
 
-## Extra sites found on 24 December, evening: NOT YET APPROVED
+## Extra sites: approved by Philippe, to send on 8 January 2027 only
 
-Four more pages with an old franchise amount. Official page checked: ameli.fr/assure/remboursements/reste-charge/franchise-medicale (€1 per session, €70 a year, page dated 22 December 2026). No earlier contact found in Gmail or in our notes. **Do not send before Philippe's yes.** If approved: 8 January 2027, because the first batch already fills 7 January.
+Four more pages with an old franchise amount. Official page checked: ameli.fr/assure/remboursements/reste-charge/franchise-medicale (€1 per session, €70 a year, page dated 22 December 2026). No earlier contact found in Gmail or in our notes. **Approved by Philippe on 24 December 2026 ("Send all 4").** They go on 8 January 2027, not on 7 January, because the first batch already fills that day.
 
 ### MGEN
 
