@@ -75,6 +75,10 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [Features (English)](https://easyphysio.fr/en/features): what the app does and does not do
 - [Pricing (English)](https://easyphysio.fr/en/pricing): free for the physio, what the patient pays
 - [About (English)](https://easyphysio.fr/en/about): key facts, pricing, data hosting, publisher, reviews and limits
+- [Home exercise software for Australian physios](https://easyphysio.fr/en/home-exercise-software/australia): prices, Privacy Act, data hosted in France
+- [Home exercise software for physiotherapists in Canada](https://easyphysio.fr/en/home-exercise-software/canada): English and French, CAD prices of other tools, PIPEDA and PHIPA
+- [Home exercise software for New Zealand physios](https://easyphysio.fr/en/home-exercise-software/new-zealand): Health Information Privacy Code, records, prices
+- [Home exercise software for physiotherapists in Singapore](https://easyphysio.fr/en/home-exercise-software/singapore): PDPA transfer rule, record keeping
 - [Printable patient handouts](https://easyphysio.fr/en/patient-handouts): four free PDFs for physio practices (first appointment, session notes, exercise log, pain diary)
 - [Home exercise software for UK physios](https://easyphysio.fr/en/home-exercise-software/uk): prices, UK GDPR, HCPC
 - [Home exercise software in Ireland](https://easyphysio.fr/en/home-exercise-software/ireland)

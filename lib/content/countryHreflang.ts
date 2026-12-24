@@ -5,6 +5,10 @@ export const COUNTRY_HREFLANG: Record<string, string> = {
   us: "en-US",
   malta: "en-MT",
   cyprus: "en-CY",
+  australia: "en-AU",
+  canada: "en-CA",
+  "new-zealand": "en-NZ",
+  singapore: "en-SG",
   belgique: "fr-BE",
   suisse: "fr-CH",
 };

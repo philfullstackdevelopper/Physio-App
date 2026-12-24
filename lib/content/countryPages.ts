@@ -7,6 +7,8 @@
 // Prix : mêmes relevés que le comparatif anglais (lib/content/guides.ts).
 // Marqueurs {low} {high} {kine} {trial} {pilot} : lib/billing/patientPlans.ts.
 
+import { OVERSEAS_ENGLISH_PAGES } from "./countries/overseas-english.ts";
+
 export interface CountrySection {
   heading: string;
   paragraphs?: string[];
@@ -321,6 +323,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
       { label: `SimpleSet: pricing (${CHECKED})`, url: "https://www.simpleset.net/pricing" },
     ],
   },
+  ...OVERSEAS_ENGLISH_PAGES,
 ];
 
 export const COUNTRY_PATH = "/home-exercise-software";
