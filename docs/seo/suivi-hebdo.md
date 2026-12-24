@@ -229,3 +229,12 @@ Aucun guide n'avait d'image. Modèle suivi : Ahrefs (l'outil montré à chaque �
 - `alternative-physitrack`, comparatif, Royaume-Uni, Irlande : prix relu le 23/12 (22,95 € HT en zone euro, £19.49 au Royaume-Uni, 23,99 $ aux États-Unis).
 - `alternative-hep2go` : question « C'est quoi, HEP2go ? ».
 - **À comparer** : vers le 22/01, avec les 15 questions IA.
+
+### 24/12/2026 : passage de routine (mesure seule)
+
+**Google, 28 jours (25/11 → 22/12)** : 51 clics, 3 680 affichages, position 21,4 (23/12 : 47, 3 150, 21,6 ; départ du 16/12 : 22, 729, 27,7). Marque : « easy physio » 10 clics, « easyphysio » 8.
+**Avant / après du 15/12 (position, 28 jours)** : « wibbi » 6,6 → 7,9 (59 affichages, 0 clic ; titre réécrit le 16/12) ; « fami kiné » 16,7 (34 aff.), « fami kine » 10,6 ; « aide à la télétransmission kiné » 27,6 (avant 28–40) ; « prix séance kiné » 60,7, « prix seance kiné » 57,2, « physio prix » 50,3 (avant 41–77) ; « meilleur logiciel kiné » 75,7 (avant ~81) ; « logiciel vega kiné tarif » 57,8 ; « cotation kiné » 66,1 (mais « cotation ngap » 4,0 et la page cotation à 8,0 avec 435 affichages).
+**Pages** : accueil 24 clics ; cotation 5 clics / 435 aff. (8,0) ; prix-seance-kine 587 aff. (22,4, 1 clic) ; ordonnance 291 (11,0) ; FAMI 237 (13,7) ; tiers payant kiné 109 (23,0).
+**Non relevé** : PostHog /embed/, liens entrants, inspection d'indexation et demande d'indexation de /a-propos (pas faits ce passage).
+**Décision** : aucun changement de contenu. Les guides prix, cotation, ordonnance, FAMI sont en mesure jusqu'au 10/01 ; le titre Wibbi a 8 jours.
+**À regarder au prochain passage** : demander l'indexation de /a-propos et /en/about ; « kiné tiers payant » (59 aff., position 38) à revoir après le 10/01 ; mesure complète à partir du 10/01.
