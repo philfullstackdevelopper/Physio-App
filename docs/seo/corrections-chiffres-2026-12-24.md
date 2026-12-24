@@ -439,3 +439,105 @@ Philippe Maupain
 EasyPhysio
 contact@easyphysio.fr
 ```
+
+## Extra sites found on 24 December, evening: NOT YET APPROVED
+
+Four more pages with an old franchise amount. Official page checked: ameli.fr/assure/remboursements/reste-charge/franchise-medicale (€1 per session, €70 a year, page dated 22 December 2026). No earlier contact found in Gmail or in our notes. **Do not send before Philippe's yes.** If approved: 8 January 2027, because the first batch already fills 7 January.
+
+### MGEN
+
+E-mail: mgen@mgen.fr (general address, from the legal notice)  
+Page: mgen.fr/assurance-maladie-mgen/participation-forfaitaire-franchise-medicale/
+
+```text
+Objet : Votre page sur la franchise médicale : le plafond est passé à 70 €
+
+Bonjour,
+
+Votre page « Qu'est-ce que sont la participation forfaitaire et la franchise médicale ? » indique une franchise plafonnée à 50 € par an et par personne. Ce plafond est de 70 € depuis le 1er octobre 2026. Les autres montants n'ont pas changé pour les soins de kiné : 1 € par séance, 4 € maximum par jour.
+
+Pourriez-vous transmettre ce message à l'équipe qui s'occupe du site ?
+
+Source : la page « La franchise médicale » sur ameli.fr, mise à jour le 22 décembre 2026.
+
+Si cela vous est utile, notre calculateur de remboursement des séances de kiné est gratuit et peut être intégré à votre page : easyphysio.fr/guides/remboursement-seance-kine. Aucune contrepartie demandée.
+
+Bien cordialement,
+Philippe Maupain
+EasyPhysio
+contact@easyphysio.fr
+```
+
+### Partner Assurances
+
+E-mail: contact@partner-assurances.com  
+Page: partner-assurances.com/guides/remboursement-kine
+
+```text
+Objet : Votre guide kiné : le plafond de la franchise est passé à 70 €
+
+Bonjour,
+
+Votre guide sur le remboursement du kiné indique une franchise plafonnée à 50 € par an. Ce plafond est de 70 € depuis le 1er octobre 2026. La franchise reste de 1 € par séance, 4 € maximum par jour.
+
+Pour un exemple chiffré : une séance pour lombalgie commune coûte 17,88 € en métropole. L'Assurance maladie rembourse 60 %, soit 10,73 €, puis 9,73 € une fois la franchise retirée (nomenclature du 16 novembre 2026).
+
+Source : la page « La franchise médicale » sur ameli.fr, mise à jour le 22 décembre 2026.
+
+Si cela vous est utile, notre calculateur de remboursement des séances de kiné est gratuit et peut être intégré à votre page : easyphysio.fr/guides/remboursement-seance-kine. Aucune contrepartie demandée.
+
+Bien cordialement,
+Philippe Maupain
+EasyPhysio
+contact@easyphysio.fr
+```
+
+### Soutiain
+
+Form: soutiain.fr/contact  
+Page: soutiain.fr/kine-tiers-payant-remboursement/
+
+```text
+Objet : Votre article sur le tiers payant kiné : le plafond est passé à 70 €
+
+Bonjour,
+
+Votre article sur le tiers payant chez le kiné indique une franchise plafonnée à 50 € par an. Ce plafond est de 70 € depuis le 1er octobre 2026. Le reste est juste : 1 € par séance, 4 € maximum par jour.
+
+Votre exemple part d'une base de 20 €. Si vous voulez un tarif réel, une séance pour lombalgie commune coûte 17,88 € en métropole : 10,73 € remboursés, puis 9,73 € une fois la franchise retirée (nomenclature du 16 novembre 2026).
+
+Source : la page « La franchise médicale » sur ameli.fr, mise à jour le 22 décembre 2026.
+
+Si cela vous est utile, notre calculateur de remboursement des séances de kiné est gratuit et peut être intégré à votre page : easyphysio.fr/guides/remboursement-seance-kine. Aucune contrepartie demandée.
+
+Bien cordialement,
+Philippe Maupain
+EasyPhysio
+contact@easyphysio.fr
+```
+
+### Démarches Administratives
+
+Form: demarchesadministratives.fr/page/contact (it refused automatic reading; to be checked in a browser)  
+Page: demarchesadministratives.fr/guides/tout-savoir-sur-la-franchise-medicale-fonctionnement-montants-et-exonerations
+
+```text
+Objet : Votre guide sur la franchise médicale : deux montants ont changé
+
+Bonjour,
+
+Votre guide sur la franchise médicale donne 0,50 € par acte paramédical et un plafond de 50 € par an. Ces deux montants ont changé :
+- 1 € par acte paramédical, dont les séances de kiné, 4 € maximum par jour
+- 70 € maximum par an et par personne depuis le 1er octobre 2026
+
+Source : la page « La franchise médicale » sur ameli.fr, mise à jour le 22 décembre 2026.
+
+Si cela vous est utile, notre calculateur de remboursement des séances de kiné est gratuit et peut être intégré à votre page : easyphysio.fr/guides/remboursement-seance-kine. Aucune contrepartie demandée.
+
+Bien cordialement,
+Philippe Maupain
+EasyPhysio
+contact@easyphysio.fr
+```
+
+**Checked and left out:** César Patrimoine, GoodAssur, aide-sociale.fr and À propos d'assurance are correct. PRO BTP, MutuelleFacile, Physio Learning and Body House Kiné show €16.58, like ameli's patient table, with the right €70 cap. MDHP, ilassur, acommeassure and LeLynx could not be read.
