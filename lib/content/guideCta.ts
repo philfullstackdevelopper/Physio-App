@@ -32,6 +32,7 @@ const TOPICS: Record<string, GuideTopic> = {
   "lexique-kine-abreviations": "office",
   "nouveau-tarif-physiotherapie-2027-suisse": "followUp",
   "kine-sans-prescription-belgique": "followUp",
+  "kine-mycarenet-2027-belgique": "office",
   "nombre-physiotherapeutes-dans-le-monde": "software",
   "remboursement-kine-australie-medicare": "followUp",
   "tarifs-acc-kine-nouvelle-zelande": "followUp",
