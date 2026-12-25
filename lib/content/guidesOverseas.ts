@@ -2242,7 +2242,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
         sections: [
           {
             heading: "Où le portail fonctionne-t-il ?",
-            paragraphs: ["Au 7 décembre 2026, dans trois États : Himachal Pradesh, Gujarat et Karnataka. Un Conseil d'État peut figurer dans la liste du portail sans que le portail y soit encore opérationnel. Ailleurs, demandez à votre Conseil d'État quelle voie suivre : les pages officielles lues ne le disent pas."],
+            paragraphs: ["Au 7 décembre 2026, dans trois États : Himachal Pradesh, Gujarat et Karnataka. Un Conseil d'État peut figurer dans la liste du portail sans que le portail y soit encore opérationnel. Ailleurs, demandez à votre Conseil d'État quelle voie suivre : les pages officielles lues ne le disent pas.", "Le règlement d'enregistrement, publié au Journal officiel indien le 15 septembre 2026, ajoute deux points : on n'est autorisé à exercer une profession reconnue qu'après enregistrement, et les professionnels d'un État ou territoire sans conseil d'État en fonction peuvent s'inscrire directement au registre central."],
           },
           {
             heading: "Quelles pièces préparer (formulaire R-1) ?",
@@ -2275,6 +2275,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
           { label: "Communiqué du gouvernement indien sur Swasthya Sangam, 7 décembre 2026 (lu le 25/12/2026)", url: IN_PIB },
           { label: "Portail NCAHP : consignes de candidature (lu le 25/12/2026)", url: IN_PORTAL },
           { label: "NCAHP Act, 2021, Journal officiel (lu le 25/12/2026)", url: IN_ACT },
+          { label: "Communiqué du gouvernement indien sur le règlement d'enregistrement 2026, 7 octobre 2026 (lu le 25/12/2026)", url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2320314&reg=48&lang=2" },
         ],
       },
       en: {
@@ -2286,7 +2287,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
         sections: [
           {
             heading: "Which states are live?",
-            paragraphs: ["As of 7 December 2026, three: Himachal Pradesh, Gujarat and Karnataka. A State Council can appear in the portal's list without the portal being operational there yet. Elsewhere, ask your State Council which route to use: the official pages we read do not say."],
+            paragraphs: ["As of 7 December 2026, three: Himachal Pradesh, Gujarat and Karnataka. A State Council can appear in the portal's list without the portal being operational there yet. Elsewhere, ask your State Council which route to use: the official pages we read do not say.", "The registration regulations, gazetted on 15 September 2026, add two points: a person is entitled to practise a recognised profession only after registering, and professionals living in a State or Union Territory with no functioning State Council may register directly with the Central Register."],
           },
           {
             heading: "Which documents for Form R-1?",
@@ -2319,6 +2320,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
           { label: "Government of India release on Swasthya Sangam, 7 December 2026 (read 25/12/2026)", url: IN_PIB },
           { label: "NCAHP portal: application instructions (read 25/12/2026)", url: IN_PORTAL },
           { label: "NCAHP Act, 2021, official gazette (read 25/12/2026)", url: IN_ACT },
+          { label: "Government of India release on the 2026 registration regulations, 7 October 2026 (read 25/12/2026)", url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2320314&reg=48&lang=2" },
         ],
       },
     },

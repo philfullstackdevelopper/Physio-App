@@ -16,7 +16,7 @@ This chat covers five countries. By number of physiotherapists, India (about 52,
 | 4 | Guides 4 to 6: GST on a physiotherapy practice (official text), CGHS rates, clinic software vs exercise software | 15/01/2027 | Claude | 6 guides | official pages cannot be read: skip that one |
 | 5 | Send contacts, at most 15 e-mails a day across all chats; conferences first (IIPC is 23/01) | 08/01/2027 | Philippe's yes, Claude drafts | replies | 30 sent with no reply: change the message |
 | 6 | Submit free listings (SaaSHub, GoodFirms, Techjockey) | 15/01/2027 | Philippe (accounts and terms) | listed | paid only: skip |
-| 7 | Test 15 AI questions for India (ChatGPT, Perplexity, Google) | 05/01/2027, then monthly | Claude | who is named | never |
+| 7 | Test 15 AI questions for India (ChatGPT, Perplexity, Google) | done 25/12/2026 (0/15, india-questions-ia.md), then monthly once pages are online | Claude | who is named | never |
 | 8 | Printable sheet (reuse English sheets) linked from the India page | 31/01/2027 | Claude | link live | done |
 | 9 | Decide GST registration and the consent wording with a local adviser | before 01/03/2027 | Philippe | answer in hand | no adviser: keep patients free or block Indian paid access |
 | 10 | Review | 25/01/2027 | Claude | 40 clicks in 28 days from India (France's first step) | under 10 clicks after 60 days: stop adding India pages, keep contacts |

@@ -52,7 +52,13 @@ export const SOUTH_ASIA_ENGLISH_PAGES: readonly CountryPage[] = [
       },
       {
         heading: "Does it replace my clinic records?",
-        paragraphs: ["No. It shows the programme, the sessions done and the pain reported. Assessments, notes, bills and appointments stay in your own system."],
+        paragraphs: ["No. It shows the programme, the sessions done and the pain reported. Assessments, notes, bills and appointments stay in your own system.", "Read more: [software prices in India](/guides/logiciel-exercices-kine-inde), [patient data hosted abroad](/guides/donnees-patients-physiotherapie-inde) and [NCAHP registration](/guides/enregistrement-ncahp-physiotherapeutes)."],
+      },
+      {
+        heading: "Are there free printable sheets?",
+        paragraphs: [
+          "Yes: [four patient handouts](/fiches-patients) (first appointment, session notes, exercise log, pain diary) to print, free and without an account. They are in English.",
+        ],
       },
       {
         heading: "When is it the wrong choice?",
@@ -124,6 +130,12 @@ export const SOUTH_ASIA_ENGLISH_PAGES: readonly CountryPage[] = [
         paragraphs: [
           "Republic Act 10173 counts information about health as sensitive personal information. Processing it is prohibited except in listed cases, one of which is consent given before processing for a specific purpose.",
           "Under section 21 the controller stays responsible for personal information passed to a third party and is to use contracts or other reasonable means to keep comparable protection. EasyPhysio stores health data in France with a [host certified for French health data](/guides/appli-kine-hebergement-hds); that certification is French, not a Philippine approval. We don't publish a ready-made data-processing agreement yet: write to contact@easyphysio.fr before inviting a real patient.",
+        ],
+      },
+      {
+        heading: "Are there free printable sheets?",
+        paragraphs: [
+          "Yes: [four patient handouts](/fiches-patients) (first appointment, session notes, exercise log, pain diary) to print, free and without an account. They are in English.",
         ],
       },
       {

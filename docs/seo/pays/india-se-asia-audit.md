@@ -96,3 +96,12 @@ The detailed sources and confidence level of each legal line are in the research
 - Search volumes.
 - The GST rate and exemption, the CDSCO device scope.
 - IAP's current membership fee.
+
+## India: points checked again on official sources (25/12/2026)
+
+These replace the matching "open" notes above.
+
+- **GST.** A foreign online service (OIDAR) sold to unregistered people in India must register, with no threshold (CGST Act s.24(xi), IGST Act s.14, form REG-10). The rate in Notification 8/2017-IT(Rate), heading 9984, is 18%. Still open: later amendments (including 15/2025) not read; that EasyPhysio is OIDAR is our reading.
+- **Medical software.** CDSCO's guidance (CDSCO/MD/GD/MDSW/01/2026, listed 21/07/2026) covers software meant to treat, monitor or assist a disease, injury or disability. It names no physiotherapy or exercise example. **Risk (needs a lawyer):** presenting the app in India as treating or rehabilitating named conditions (for example chronic low back pain) could make it a regulated device. The India page names none; keep it that way.
+- **NCAHP.** Registration regulations gazetted 15/09/2026; fees paid online. State fees and deadlines still open (official site refused access); publish no figure.
+- Detail and links: notes of this session (india-verify-2.md).
