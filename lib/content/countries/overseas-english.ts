@@ -35,7 +35,7 @@ export const OVERSEAS_ENGLISH_PAGES: readonly CountryPage[] = [
         heading: "Can I use a service that stores data in France?",
         paragraphs: [
           "The Privacy Act applies to organisations that provide a health service and hold health information, whatever their turnover. Australian Privacy Principle 8 covers sending personal information overseas: before you disclose it, you must take reasonable steps so the overseas recipient does not breach the Australian Privacy Principles, and you can stay accountable if it does. There are exceptions, including informed consent with specific conditions.",
-          "EasyPhysio stores health data in France, with a [host certified for French health data](/guides/appli-kine-hebergement-hds). That certification is French. It is not an Australian approval, and it does not by itself satisfy APP 8. State and territory health privacy laws may also apply to you.",
+          "EasyPhysio stores health data in France, with a [host certified for French health data](/guides/appli-kine-hebergement-hds). That certification is French. It is not an Australian approval, and it does not by itself satisfy APP 8. State and territory health privacy laws may also apply to you. Read [what APP 8 asks before patient data goes overseas](/guides/donnees-patients-hors-australie).",
           "We don't publish a ready-made data-processing agreement yet: write to contact@easyphysio.fr before inviting a real patient.",
         ],
       },
@@ -108,7 +108,7 @@ export const OVERSEAS_ENGLISH_PAGES: readonly CountryPage[] = [
         paragraphs: ["No. In Ontario, the College of Physiotherapists requires records to be kept for at least 10 years, counted from the last patient encounter for adults, and from the 18th birthday for children. EasyPhysio is not a record system: keep your notes where you keep them today."],
       },
       {
-        heading: "Is it available in French?",
+        heading: "Is it available in French? Details in our [guide to patient data outside Canada](/guides/donnees-patients-hors-canada).",
         paragraphs: ["Yes. The whole app is in English, French, German and Dutch, and each person picks their own language, so you can work in one and your patient in the other. Exercise instructions you write yourself are not translated."],
       },
       {

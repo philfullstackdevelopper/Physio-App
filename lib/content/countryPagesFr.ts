@@ -1,6 +1,6 @@
 import type { CountryPage } from "@/lib/content/countryPages";
 
-// Pages « par pays » en français (2026-12-24) : /logiciel-exercices-kine/{belgique,suisse}.
+// Pages « par pays » en français (2026-12-24) : /logiciel-exercices-kine/{belgique,suisse,maroc}.
 // Même règle que les pages anglaises (countryPages.ts) : des faits propres au
 // pays, lus dans les textes officiels, sinon Google y voit des pages satellites.
 // Brouillon à relire par un juriste du pays. Tarifs INAMI : à revoir chaque
@@ -172,6 +172,74 @@ export const COUNTRY_PAGES_FR: readonly CountryPage[] = [
       { label: `LPD, articles 5 et 9 (${READ})`, url: "https://www.fedlex.admin.ch/eli/cc/2022/491/fr" },
       { label: `OPDo, annexe 1 : États au niveau de protection adéquat (${READ})`, url: "https://www.fedlex.admin.ch/eli/cc/2022/568/fr#annex_1" },
       { label: `PhysioApp : tarifs (${READ})`, url: "https://www.physioapp.ch/fr/tarifs" },
+    ],
+  },
+  {
+    slug: "maroc",
+    country: "Maroc",
+    code: "MA",
+    checked: "2026-12-25",
+    metaTitle: "Logiciel d'exercices kiné au Maroc : prix et règles CNDP",
+    description: "Prix des logiciels pour kinés au Maroc, formalités CNDP pour les données de santé et l'envoi en France, et ce qu'EasyPhysio fait ou ne fait pas.",
+    title: "Logiciel d'exercices pour kinés au Maroc : prix et règles",
+    answer: "EasyPhysio est gratuit pour le kiné au Maroc : vous composez un programme d'exercices en vidéo, le patient le suit sur son téléphone, et vous voyez les séances faites et la douleur notée. Les données sont stockées en France : avant d'inviter un vrai patient, des formalités auprès de la CNDP sont nécessaires, y compris pour ce transfert.",
+    sections: [
+      {
+        heading: "Combien coûte un logiciel pour kiné au Maroc ?",
+        paragraphs: ["Prix lus sur le site de chaque éditeur le 25 décembre 2026. Les trois premiers gèrent le cabinet (agenda, dossiers, paiements) et ajoutent des fiches ou un envoi d'exercices. EasyPhysio ne fait que le programme à domicile."],
+        table: {
+          columns: ["Logiciel", "Prix pour le kiné", "Conditions affichées"],
+          rows: [
+            ["ClicGest", "à partir de 199 DH par mois", "Réglé à l'année, installé sur ordinateur"],
+            ["KineSuite", "349 DH par mois ou 3 490 DH par an", "Premier mois offert"],
+            ["KineDoc", "2 000 DH, une seule fois", "Licence à vie"],
+            ["EasyPhysio (le nôtre)", "0 DH, sans abonnement", "Patients illimités"],
+          ],
+        },
+      },
+      {
+        heading: "Que paie le patient ?",
+        paragraphs: ["Rien jusqu'au {pilot}. Ensuite, il paie son accès à l'application, {low} à {high} € par mois selon la durée choisie, avec {trial} jours d'essai la première fois. Le paiement se fait en euros : il faut une carte bancaire qui permet de payer à l'étranger.", "Vous ne pouvez pas faire payer votre programme par EasyPhysio : notre prestataire de paiement ne verse pas d'argent au Maroc. Le programme que vous composez est donc gratuit sur l'application."],
+      },
+      {
+        heading: "Que demande la loi 09-08 pour les données de santé ?",
+        paragraphs: ["La santé fait partie des données sensibles (article 1). Le kiné qui suit ses patients est, à notre lecture, le responsable du traitement : les démarches lui reviennent."],
+        bullets: [
+          "Informer le patient et obtenir son consentement.",
+          "Faire les formalités auprès de la CNDP avant de commencer. La loi prévoit une déclaration pour les soins assurés par un praticien tenu au secret (article 22) ; le modèle CNDP de novembre 2025 pour le suivi des patients est une demande d'autorisation. Demandez à la CNDP quel régime s'applique à vous.",
+          "Déclarer le transfert vers la France. La France figure sur la liste des pays à protection suffisante (délibération 236-2015), mais le transfert doit être notifié, et le modèle de 2025 exige une autorisation préalable.",
+          "Signer un contrat avec l'éditeur en tant que sous-traitant (article 23). Nous n'en publions pas encore de modèle : écrivez à contact@easyphysio.fr avant d'inviter un patient.",
+        ],
+      },
+      {
+        heading: "Ce qu'EasyPhysio ne fait pas",
+        bullets: [
+          "Pas d'appel vidéo, pas d'agenda, pas de dossier patient ni de facturation.",
+          "Aucune démarche n'a été faite par nous auprès de la CNDP.",
+          "L'application existe en français, en anglais, en allemand et en néerlandais, pas en arabe.",
+          "La bibliothèque compte une centaine d'exercices filmés à choisir : c'est peu comparé aux grands logiciels.",
+          "Elle ne remplace pas la prescription médicale sur laquelle se fait la kinésithérapie.",
+        ],
+      },
+      {
+        heading: "Comment l'essayer ?",
+        paragraphs: ["La [démo](/demo) s'ouvre sans compte et sans vraies données. Pour vous inscrire, choisissez Maroc et indiquez votre numéro professionnel."],
+      },
+    ],
+    faq: [
+      { q: "Existe-t-il un logiciel d'exercices gratuit pour les kinés au Maroc ?", a: "Oui. EasyPhysio ne coûte rien au kiné. Jusqu'au {pilot}, le patient ne paie rien non plus. Ensuite, son accès coûte {low} à {high} € par mois." },
+      { q: "Les données de mes patients restent-elles au Maroc ?", a: "Non. Elles sont stockées en France, chez un hébergeur certifié pour les données de santé en droit français. Cette certification française ne remplace pas les formalités CNDP." },
+      { q: "Le patient doit-il installer une application ?", a: "Non. Il ouvre votre lien ou votre QR code dans le navigateur de son téléphone." },
+    ],
+    sources: [
+      { label: `Loi 09-08 sur la protection des données personnelles, PDF (lu le 25/12/2026)`, url: "https://adala.justice.gov.ma/api/uploads/2024/04/30/Protection%20des%20personnes%20physiques-1714464099884.pdf" },
+      { label: `CNDP : délibération 236-2015, pays à protection suffisante (lu le 25/12/2026)`, url: "https://www.cndp.ma/wp-content/uploads/2023/12/deliberation-n-236-2015-18-12-2015.pdf" },
+      { label: `CNDP : délibération D-941-2025, suivi des patients (lu le 25/12/2026)`, url: "https://www.cndp.ma/wp-content/uploads/2025/12/Deliberation-n%C2%B0-D-941-2025-du-28112025-relative-au-modele-de-demande-dautorisation-type-pour-les-traitements-de-suivi-des-patients-20251203.pdf" },
+      { label: `CNDP : notifier un transfert à l'étranger (lu le 25/12/2026)`, url: "https://www.cndp.ma/notifier-une-demande-de-transfert-a-letranger/" },
+      { label: `World Physiotherapy : la kinésithérapie au Maroc (lu le 25/12/2026)`, url: "https://world.physio/membership/morocco" },
+      { label: `ClicGest (lu le 25/12/2026)`, url: "https://www.clicgest.ma/" },
+      { label: `KineSuite : tarifs (lu le 25/12/2026)`, url: "https://www.kinesuite.com/en/pricing" },
+      { label: `KineDoc (lu le 25/12/2026)`, url: "https://www.kinedoc.com/" },
     ],
   },
 ];
