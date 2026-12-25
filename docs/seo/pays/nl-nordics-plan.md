@@ -30,6 +30,13 @@ population. The Nordics stay on the English site only.
    condition texts.
 3. Philippe approves migration `0106_more_locales.sql`, then `nl` is added to `READY_LOCALES`.
 4. The English Netherlands page says the app is not in Dutch: change that the same day.
+5. Five Dutch texts still say the app is in English and French (`home.json`: `productFeatures.facts.languagesV`,
+   `productFeatures.abroad.body`, `productPricing.abroad`, `productAbout.facts.whatV`,
+   `productAbout.fit.abroad`): update them the same day.
+
+Texts for human review (drafts): `messages/nl/legal.json`, `messages/nl/billing.json`, the consent
+screens in `messages/nl/patient.json` and `auth.json`, fee-note wording in `lib/billing/feeNotes.ts`,
+and all exercise, condition and session texts in `i18n/content/nl.json`.
 
 ## The English Netherlands page
 

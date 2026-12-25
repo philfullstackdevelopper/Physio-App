@@ -1,0 +1,873 @@
+{
+  "header": {
+    "nav": {
+      "practitioners": "Voor fysio’s",
+      "comparison": "Vergelijking",
+      "pricing": "Prijzen",
+      "faq": "FAQ",
+      "guides": "Gidsen"
+    },
+    "mySpace": "Mijn account",
+    "signIn": "Inloggen",
+    "createAccount": "Account maken",
+    "waitlist": "Wachtlijst",
+    "signingOut": "Uitloggen…",
+    "signOut": "Uitloggen"
+  },
+  "footer": {
+    "tagline": "De oefenprogramma’s van je fysio, thuis goed opgevolgd.",
+    "hosting": "Je gegevens staan in Frankrijk en worden nooit verkocht.",
+    "changelog": "<b>December 2026</b> · registratie geopend voor fysio’s in de meeste landen.",
+    "columns": {
+      "product": "Product",
+      "space": "Account",
+      "legal": "Juridisch"
+    },
+    "links": {
+      "comparison": "Vergelijking",
+      "pricing": "Prijzen",
+      "patientLogin": "Inloggen als patiënt",
+      "createKineAccount": "Fysio-account maken",
+      "waitlist": "Wachtlijst",
+      "faq": "FAQ",
+      "cgu": "Gebruiksvoorwaarden",
+      "privacy": "Privacyverklaring",
+      "legalNotice": "Juridische vermeldingen",
+      "guides": "Gidsen",
+      "demo": "Demo, zonder registratie",
+      "features": "Functies",
+      "about": "Over ons",
+      "handouts": "Patiëntenfolders"
+    },
+    "copyright": "© 2026 EasyPhysio · gemaakt in Frankrijk, tussen twee fysiosessies door",
+    "illustrations": "Enkele illustraties:"
+  },
+  "landing": {
+    "heroEyebrow": "Software voor huiswerkoefeningen, gratis voor de fysio",
+    "heroTitle": "“Ja hoor, ik heb mijn oefeningen gedaan.”",
+    "heroTitleNow": "Nu",
+    "heroTitleSee": "kun je het zien.",
+    "heroShort": "Je patiënten doen thuis hun begeleide oefeningen. Jij ziet wie ze heeft gedaan en wie pijn had.",
+    "tryDemo": "Probeer de demo",
+    "createAccount": "Account maken",
+    "notifyMe": "Houd me op de hoogte",
+    "heroLong": "Thuis volgen je patiënten het programma dat jij hebt gekozen, stap voor stap begeleid. Jij ziet wie het heeft gedaan en wie pijn had, nog vóór de volgende afspraak.",
+    "createKineAccount": "Fysio-account maken",
+    "joinWaitlist": "Op de wachtlijst",
+    "haveProgramme": "Ik heb al een programma",
+    "handNote": "wat je patiënt ziet",
+    "kineTitle": "Maandag, 8 uur: je weet al wie het werk heeft gedaan.",
+    "kineBody": "Wie zijn sessies deed, wie pijn meldde, wie de app niet heeft geopend. En in twee klikken pas je een programma aan.",
+    "comparisonTitle": "Een oefenblaadje belandt vaak achter in een la.",
+    "comparisonBody1": "Het laat de beweging niet zien en vertelt je niet of het pijn doet.",
+    "comparisonBody2": "Op de telefoon ziet de patiënt de oefening en laat je weten of iets pijn doet.",
+    "showcaseTitle": "Oefeningen die je patiënten in één keer begrijpen.",
+    "showcaseBody": "292 getekende en geanimeerde bewegingen, met de belangrijkste oefeningen gefilmd door een fysio.",
+    "testimonialsTitle1": "Gebruikt in de praktijk,",
+    "testimonialsTitle2": "en vooral thuis",
+    "pricingTitle": "“En hoe word ik betaald?”",
+    "faqTitle": "Veelgestelde vragen",
+    "finalTitleOpen": "Probeer het met één patiënt.",
+    "finalTitleWaitlist": "Hoor als eerste van de lancering.",
+    "finalBodyOpen": "Maak je account, stel een eerste programma samen, nodig een patiënt uit. Binnen een week zie je of het je consulten verandert.",
+    "finalBodyWaitlist": "EasyPhysio wordt getest en gaat binnenkort open. Laat je e-mailadres achter: we schrijven je zodra je een account kunt maken en je eerste patiënten kunt uitnodigen.",
+    "finalNote": "Jij stelt het programma samen en past het aan; de app verandert het nooit voor je.",
+    "signIn": "Inloggen",
+    "haveAccount": "Heb je al een account?"
+  },
+  "plans": {
+    "_review": "Conceptvertaling: de teksten over betalen moeten vóór de lancering door een jurist worden nagekeken",
+    "patientsFollowed": "Patiënten in opvolging",
+    "patientPays": "Elke patiënt betaalt na {trialDays} gratis dagen €{low} tot €{high} per maand, afhankelijk van de looptijd, in twee delen:",
+    "kineShare": "Jouw programma, voor de prijs die jij bepaalt, aan jou betaald",
+    "amount": "€{value}",
+    "platformShare": "Toegang tot de app, betaald aan EasyPhysio",
+    "range": "€{low} tot €{high}",
+    "feesNote": "Je honorarium wordt alleen in rekening gebracht in maanden waarin je het programma bijwerkt.",
+    "handNote": "en de app is gratis",
+    "forYou": "Voor jou, per maand",
+    "calc": "Bij de standaardprijs: {patients} patiënten × €{net} (€{fee} min kaartkosten). Jij bepaalt je prijs, van €0 tot €500. EasyPhysio houdt niets in op je honorarium. In Nederland en België: zet je prijs voorlopig op €0 (nog niet door een lokale jurist bevestigd).",
+    "createFreeAccount": "Maak mijn gratis account",
+    "joinWaitlist": "Op de wachtlijst",
+    "footnote": "Gratis registreren, zonder verplichtingen, onbeperkt aantal patiënten. Je betaalt nooit aan EasyPhysio.",
+    "pilot": "Pilotfase: gratis toegang voor je patiënten tot {date}, zonder bankkaart. Je honorarium start daarna.",
+    "patientPaysAfterPilot": "Daarna betaalt elke patiënt €{low} tot €{high} per maand, afhankelijk van de looptijd, in twee delen:"
+  },
+  "faq": {
+    "_review": "Conceptvertaling: moet vóór de lancering door een jurist (teksten over betalen) en de partner-fysio (teksten over veiligheid) worden nagekeken",
+    "q1": "Hoe ga ik weer sporten zonder kans op terugval?",
+    "a1": "Je programma gaat vooruit in fasen die je fysio bepaalt: je gaat pas naar de volgende als je de vorige beheerst. Meld je pijn, dan ziet je fysio dat en kan die het programma aanpassen.",
+    "q2": "Kan ik mijn oefeningen veilig alleen doen?",
+    "a2": "Elke oefening wordt met video of een geanimeerde tekening getoond, met geschreven instructies. Tijdens de sessie herinnert de app je eraan te stoppen bij scherpe pijn. Aan het eind geef je je pijn aan, en je fysio ziet dat.",
+    "q3": "Hoe kan mijn fysio me op afstand volgen?",
+    "a3": "Je fysio ziet je therapietrouw, voltooide sessies en meldingen over pijn of zwaarte in de tijd, en past je programma aan tussen de afspraken in de praktijk.",
+    "q4": "Heb ik thuis materiaal of een camera nodig?",
+    "a4": "Nee, een telefoon is genoeg: je volgt de oefeningen op het scherm, met de tekening en instructies voor je. Geen camera of smartwatch. Heeft een oefening een voorwerp nodig (weerstandsband, stoel), dan weet je fysio dat uit wat je hebt opgegeven.",
+    "q5": "Wat gebeurt er met mijn gezondheidsgegevens?",
+    "a5": "Ze worden alleen gebruikt voor je opvolging: je sessies en hoe je je voelde zijn zichtbaar voor jou en je behandelaar, en worden nooit verkocht of voor reclame gebruikt.",
+    "q6": "Wat kost de app mij als patiënt?",
+    "a6": "Na {trialDays} gratis dagen kies je een maandabonnement: {offers}. Elk totaal bestaat uit toegang tot de app (€{low} tot €{high}, afhankelijk van de looptijd), maandelijks betaald aan EasyPhysio, en de prijs van het programma van je fysio, die je fysio zelf bepaalt (standaard €{kine}, soms gratis), rechtstreeks aan je fysio betaald en alleen in maanden waarin die je programma bijwerkt. Je krijgt twee aparte facturen en je kunt op elk moment opzeggen in de app. Niet vergoed door de Franse ziektekostenverzekering (Assurance Maladie).",
+    "offerNoCommitment": "€{total} zonder looptijd",
+    "offerCommitmentFirst": "€{total} met een looptijd van {months} maanden",
+    "offerCommitment": "€{total} bij een looptijd van {months} maanden",
+    "offersJoin": "{head} of {last}",
+    "q7": "Ik ben behandelaar: hoe probeer ik het met mijn patiënten?",
+    "a7Open": "Maak je fysio-account, stel een eerste programma samen uit de oefenbibliotheek, koppel je Stripe-account om rechtstreeks door je patiënten te worden betaald, en nodig ze daarna uit. Ze krijgen toegang zonder iets anders te installeren dan de app op hun telefoon.",
+    "a7Waitlist": "EasyPhysio wordt getest: schrijf je onder aan deze pagina in op de wachtlijst, dan schrijven we je als we opengaan. Daarna maak je je fysio-account, stel je een eerste programma samen uit de oefenbibliotheek, koppel je je Stripe-account om rechtstreeks door je patiënten te worden betaald, en nodig je ze uit. Ze krijgen toegang zonder iets anders te installeren dan de app op hun telefoon.",
+    "a6Pilot": "Gratis toegang voor patiënten tot {date}: niets te betalen, geen bankkaart nodig. Daarna:"
+  },
+  "testimonials": {
+    "julien": {
+      "quote": "Ik zie wie zijn oefeningen heeft gedaan nog voor ik het dossier open. Ik begin het consult met wat er thuis is gebeurd.",
+      "role": "Fysiotherapeut",
+      "highlight": "Minder tijd kwijt aan het reconstrueren van de week van de patiënt."
+    },
+    "claire": {
+      "quote": "Eindelijk wist ik wat ik ’s avonds moest doen, en in welke volgorde. Door de demonstratie hoef ik tussen de afspraken niet naar de beweging te raden.",
+      "role": "Patiënt, schouderrevalidatie",
+      "highlight": "Minder twijfel tussen de afspraken."
+    },
+    "nadia": {
+      "quote": "Meldingen over pijn veranderen alles: ik pas het programma dezelfde dag aan in plaats van te wachten op de volgende afspraak.",
+      "role": "Fysiotherapeut",
+      "highlight": "Aanpassen op dezelfde dag, niet de week erna."
+    },
+    "trust1": "Gegevens in Frankrijk",
+    "trust2": "Gratis voor de fysio",
+    "trust3": "Gegevens nooit verkocht",
+    "portrait": "Portret van {name}",
+    "kines": "Fysio’s",
+    "patients": "Patiënten",
+    "illustrative": "Voorbeeldervaringen ter illustratie",
+    "previous": "Vorige ervaring",
+    "next": "Volgende ervaring"
+  },
+  "comparison": {
+    "easySub": "met je fysio",
+    "fitness": "Algemene fitnessapp",
+    "fitnessSub": "geen klinische opvolging",
+    "paper": "Blaadje papier",
+    "paperSub": "gekopieerd",
+    "rowDemos": "Duidelijke demonstraties en instructies",
+    "rowTracking": "Voortgang gevolgd door de fysio",
+    "rowPain": "Pijn direct melden",
+    "rowRemote": "Programma op afstand aanpassen",
+    "total": "Totaalscore"
+  },
+  "waitlist": {
+    "thanks": "Bedankt, je staat op de lijst. We schrijven je bij de lancering.",
+    "youAre": "Je bent",
+    "iAmKine": "Ik ben fysio",
+    "iAmPatient": "Ik ben patiënt",
+    "emailLabel": "Je e-mailadres",
+    "placeholder": "jij@email.nl",
+    "sending": "Versturen…",
+    "submit": "Meld me bij de lancering",
+    "privacyNote": "Je e-mailadres wordt alleen gebruikt om je over de lancering te berichten. <link>Privacy</link>",
+    "errors": {
+      "invalidEmail": "Dit e-mailadres lijkt niet te kloppen.",
+      "tooMany": "Te veel aanmeldingen op dit moment. Probeer het over een uur opnieuw.",
+      "failed": "Je aanmelding kon niet worden opgeslagen. Probeer het zo nog eens."
+    }
+  },
+  "showcase": {
+    "_review": "Conceptvertaling: de namen van de oefeningen moeten vóór de lancering door de partner-fysio worden nagekeken",
+    "label": "Gefilmde demonstratie: {name}",
+    "gluteBridge": {
+      "name": "Bekkenlift",
+      "zone": "Onderrug"
+    },
+    "pallofPress": {
+      "name": "Pallof press",
+      "zone": "Romp"
+    },
+    "clamshell": {
+      "name": "Clamshell met band",
+      "zone": "Heup"
+    },
+    "shoulderRotation": {
+      "name": "Exorotatie van de schouder",
+      "zone": "Schouder"
+    },
+    "straightLegRaise": {
+      "name": "Gestrekt been heffen",
+      "zone": "Knie"
+    },
+    "yBalance": {
+      "name": "Y-balans",
+      "zone": "Knie / enkel"
+    }
+  },
+  "intro": {
+    "tagline": "Je fysio-oefeningen, thuis"
+  },
+  "notFound": {
+    "metaTitle": "Pagina niet gevonden",
+    "title": "Deze pagina heeft zich net iets te ver gerekt.",
+    "body": "Ze bestaat niet, of niet meer. Aan jouw kant is niets kapot: we beginnen gewoon weer bij het begin.",
+    "back": "Terug naar de homepage"
+  },
+  "connectionError": {
+    "title": "Verbindingsprobleem",
+    "body": "We kunnen je sessie nu niet controleren, waarschijnlijk door een kort netwerkprobleem. Je bent zeer waarschijnlijk nog ingelogd en niets wat je al hebt opgeslagen is verloren."
+  },
+  "cookies": {
+    "_review": "Conceptvertaling: moet vóór de lancering door een jurist worden nagekeken",
+    "text": "Deze site gebruikt alleen cookies die nodig zijn om je ingelogd te houden, geen cookies voor reclame of bezoekersstatistieken. <link>Meer informatie</link>.",
+    "gotIt": "Begrepen"
+  },
+  "logo": {
+    "homeAria": "EasyPhysio: home"
+  },
+  "guides": {
+    "metaTitle": "Gidsen voor fysio’s en patiënten",
+    "metaDescription": "Gidsen van EasyPhysio: gratis oefensoftware voor fysio’s, prijsvergelijking, opvolging in de sportfysiotherapie, huiswerkoefeningen, HDS-hosting, thuis oefenen.",
+    "title": "Gidsen",
+    "intro": "Heldere uitleg over het opvolgen van oefeningen tussen fysiosessies, voor behandelaars en hun patiënten.",
+    "forKine": "Voor fysio’s",
+    "forPatient": "Voor patiënten",
+    "kineTools": "Patiënten opvolgen en een tool kiezen",
+    "kineRules": "Honorarium, regels en een praktijk runnen",
+    "read": "Lees de gids",
+    "updated": "Bijgewerkt op {date}",
+    "byline": "Door <link>{name}</link>, oprichter van EasyPhysio",
+    "sources": "Bronnen",
+    "authorTitle": "Wie schrijft deze gidsen",
+    "authorBody": "{name} maakte EasyPhysio na een eigen revalidatie van de voorste kruisband. Deze gidsen beschrijven de tool en hoe de opvolging tussen sessies is geregeld; ze vervangen het advies van je fysio niet.",
+    "authorMore": "Lees het verhaal",
+    "more": "Ook de moeite waard",
+    "heading": "Oefeningen opvolgen tussen fysiosessies, eenvoudig uitgelegd",
+    "breadcrumb": "Kruimelpad",
+    "inlineKineButton": "Gratis account maken",
+    "inlinePatientButton": "Bekijk het bericht voor mijn fysio",
+    "patientCtaNotInvited": "Nog niet uitgenodigd? Bekijk het bericht voor mijn fysio",
+    "openScreen": "Open dit scherm in de demo",
+    "downloadPdf": "Download de PDF",
+    "downloadWord": "Word-versie, bewerkbaar",
+    "downloadExcel": "Excel-versie, met totalen",
+    "downloadLetter": "PDF in US Letter",
+    "copyCard": {
+      "copy": "Kopiëren",
+      "copied": "Gekopieerd"
+    },
+    "onThisPage": "Op deze pagina ({count} onderdelen)",
+    "patientCtaTitle": "Heeft je fysio je uitgenodigd?",
+    "patientCtaBody": "Log in om je programma te vinden en de sessie van vandaag te doen.",
+    "tools": {
+      "fami": {
+        "title": "Bereken je FAMI",
+        "intro": "Vink aan waaraan je praktijk voldoet: het bedrag verschijnt volgens de schaal van de Franse ziektekostenverzekering.",
+        "required": "De 5 verplichte indicatoren ({amount})",
+        "req": {
+          "dmp": "Praktijksoftware die met het DMP werkt",
+          "sesam": "SESAM-Vitale-specificatie actueel op 31/12",
+          "scor": "Gebruik van SCOR",
+          "fse": "Minstens 70% elektronische declaraties",
+          "mss": "Beveiligde zorgmail"
+        },
+        "optional": "Optionele indicatoren",
+        "opt": {
+          "coord": "Gecoördineerde zorg (ESP, CPTS, MSP…)",
+          "devices": "Verbonden medische apparaten",
+          "video": "Apparatuur voor videoverbinding"
+        },
+        "total": "Je geschatte FAMI per jaar",
+        "missing": "De 5 verplichte indicatoren zijn voorwaarden: zonder die wordt de vergoeding niet uitbetaald.",
+        "disclaimer": "Indicatieve schatting op basis van ameli.fr (gecontroleerd op 09/12/2026). Je CPAM heeft het laatste woord over je bedrag.",
+        "source": "ameli.fr, FAMI-vergoeding (gecontroleerd op 09/12/2026)",
+        "howBase": "basisvergoeding, aan 5 indicatoren voldaan"
+      },
+      "refund": {
+        "title": "Bereken wat je zelf betaalt",
+        "intro": "Vul de prijs van je sessies in: de tool schat wat de ziektekostenverzekering, je aanvullende verzekeraar en jij betalen.",
+        "price": "Tarief per sessie (€)",
+        "extra": "Extra honorarium per sessie (€)",
+        "sessions": "Aantal sessies",
+        "full": "Ik word voor 100% vergoed (langdurige aandoening, zwangerschap, arbeidsongeval…)",
+        "mutuelle": "Mijn aanvullende verzekering (mutuelle) dekt de resterende 40%",
+        "paid": "Totaal betaald aan de fysio",
+        "insurance": "Vergoed door de Assurance Maladie",
+        "topUp": "Vergoed door je mutuelle",
+        "left": "Wat je zelf betaalt",
+        "franchise": "Inclusief {amount} medisch eigen risico (€1 per sessie, maximaal €70 per jaar), dat de mutuelle niet mag dekken.",
+        "disclaimer": "Indicatieve schatting (tarief van 60%, één sessie per dag, extra honorarium niet gedekt door de mutuelle). Je CPAM en je mutuelle hebben het laatste woord.",
+        "preset": "Soort sessie (tarief 2026, Europees Frankrijk)",
+        "presetCustom": "Ander tarief (hieronder ingevuld)",
+        "howInsurance": "Ziektekostenverzekering: {rate} × {price} × {n} sessies − {franchise} eigen risico = {amount}",
+        "howTopUp": "Aanvullende verzekering: {rate} × {price} × {n} sessies = {amount}",
+        "howLeft": "Zelf te betalen: {paid} betaald − vergoedingen = {amount}"
+      },
+      "cotation": {
+        "title": "Bereken een declaratiecode fysiotherapie",
+        "intro": "Kies de handeling: de tool geeft het bedrag per sessie volgens de Franse NGAP 2026, met reiskosten, toeslag en het vergoede deel.",
+        "act": "Handeling (NGAP-code en coëfficiënt)",
+        "zone": "Plaats van de praktijk",
+        "metro": "Europees Frankrijk",
+        "dom": "Overzeese departementen (Guadeloupe, Martinique, Frans-Guyana, Réunion, Mayotte)",
+        "surcharge": "Toeslag",
+        "surchargeNone": "Geen",
+        "surchargeSunday": "Zondag of feestdag ({amount})",
+        "surchargeNight": "Nacht ({amount})",
+        "home": "Huisbezoek",
+        "distance": "Kilometers heen en terug buiten de gemeente",
+        "mountain": "Berggebied",
+        "full": "100% vergoed (langdurige aandoening voor deze revalidatie, arbeidsongeval, zwangerschap…)",
+        "exempt": "Patiënt vrijgesteld van het eigen risico (onder 18, CSS, AME, zwangerschap vanaf de 6e maand)",
+        "rowAct": "Sessie {code} {coef}",
+        "rowTravel": "Reisvergoeding ({code})",
+        "rowIk": "Kilometervergoeding",
+        "rowSurcharge": "Toeslag",
+        "total": "Totaal gedeclareerd",
+        "insurance": "Deel van de ziektekostenverzekering ({rate}%, eigen risico ingehouden)",
+        "rest": "Rest (aanvullende verzekering of patiënt)",
+        "disclaimer": "Indicatieve schatting op basis van de NGAP zoals gepubliceerd door ameli.fr (versie geldig op 06/11/2026, gecontroleerd op 15/12/2026). Zonder uitzonderlijk extra honorarium; eigen risico maximaal €4 per dag en €70 per jaar. Je CPAM heeft het laatste woord.",
+        "howAct": "Sessie: {coef} ({code}) × {key} (waarde van de sleutelletter) = {amount}",
+        "howIk": "Kilometers: ({km} km − {ded} km aftrek) × {rate} per km = {amount}",
+        "howInsurance": "Ziektekostenverzekering: {rate} × {total} − {franchise} eigen risico = {amount}"
+      },
+      "carpimko": {
+        "title": "Bereken je CARPIMKO-premie 2026",
+        "intro": "Vul je inkomen als zelfstandig fysio in (nettowinst): de premie verschijnt per regeling, met de tarieven 2026 van CARPIMKO.",
+        "income": "Jaarinkomen als zelfstandige (€)",
+        "conv": "Gecontracteerd fysio (draagt bij aan de ASV)",
+        "base": "Basispensioenregeling",
+        "compl": "Aanvullende pensioenregeling",
+        "asv": "ASV (jouw deel)",
+        "id": "Arbeidsongeschiktheid en overlijden",
+        "total": "Geschat CARPIMKO-totaal voor het jaar",
+        "monthly": "Ongeveer {amount} per maand.",
+        "howBase": "Basis: 8,73% × {t1} + 1,87% × {t2} = {amount}",
+        "howCompl": "Aanvullend: 8,70% × {base} (grondslag tussen €24.030 en €144.180) = {amount}",
+        "howAsv": "ASV: €224 (deel van de fysio in het vaste bedrag van €671) + 0,40% × {income} = {amount}",
+        "howAsvNo": "ASV: niet verschuldigd als je niet gecontracteerd bent",
+        "howId": "Arbeidsongeschiktheid en overlijden: vast bedrag van €1.022",
+        "disclaimer": "Schatting bij een stabiel inkomen, op basis van de pagina van CARPIMKO (gelezen op 16/12/2026). Het ASV-deel van 0,40% is volledig getoond: de pagina zegt niet hoeveel de ziektekostenverzekering dekt. Urssaf-bijdragen (zorg, CSG-CRDS, kinderbijslag, CURPS) zijn niet inbegrepen. Je aanslag heeft het laatste woord.",
+        "source": "carpimko.com, premies naar inkomen (gelezen op 16/12/2026)"
+      },
+      "embed": {
+        "title": "Zet deze rekentool op je website",
+        "intro": "Gratis, zonder registratie: plak deze code in een pagina van je site (praktijk, blog, vereniging). De rekentool blijft actueel als tarieven veranderen.",
+        "copy": "Code kopiëren",
+        "copied": "Code gekopieerd",
+        "preview": "Bekijk het voorbeeld",
+        "poweredBy": "Rekentool van",
+        "credit": "Gratis rekentool"
+      },
+      "share": {
+        "copy": "Link naar deze berekening kopiëren",
+        "copied": "Link gekopieerd",
+        "how": "Zo wordt het berekend",
+        "source": "Bron: {source}",
+        "ngap": "NGAP geldig op 06/11/2026, ameli.fr (gelezen op 15/12/2026)"
+      },
+      "patientPrices": {
+        "title": "Prijs van een fysiosessie per reden",
+        "intro": "Tarieven 2026 in Europees Frankrijk bij een fysio die onder de landelijke overeenkomst valt. Dekt je aanvullende verzekering de eigen bijdrage (ticket modérateur), dan betaal je in alle gevallen €1.",
+        "colReason": "Reden",
+        "colPrice": "Prijs",
+        "colPaid": "Ziektekostenverzekering",
+        "colLeft": "Zelf zonder aanvullende",
+        "note": "Voorgeschreven sessies, 60% vergoed min het eigen risico van €1. De vergoeding kan 100% zijn bij langdurige aandoeningen (ALD), zwangerschap of arbeidsongevallen. Je fysio kiest de code die bij jouw situatie past: de prijs kan enkele centen verschillen. Bron: NGAP geldig op 6 november 2026, ameli.fr."
+      },
+      "ngapTable": {
+        "title": "Volledige tabel van Franse fysiotherapiecodes (NGAP) 2026",
+        "intro": "Alle {count} codes van Titel XIV van de NGAP geldig op 6 november 2026, met het bedrag in Europees Frankrijk (sleutelletter €2,21) en in de overzeese departementen (€2,43).",
+        "search": "Zoeken: schouder, RAM, VKB…",
+        "colAct": "Handeling",
+        "colCode": "Code",
+        "colMetro": "Europees",
+        "colDom": "Overzee",
+        "colDap": "Voorafgaande toestemming",
+        "dapFrom": "vanaf sessie {n}",
+        "dapBefore": "vóór de start",
+        "none": "-",
+        "noResult": "Geen code gevonden.",
+        "note": "Ingekorte omschrijvingen. Bij twijfel geldt de tekst van de NGAP op ameli.fr. Voorafgaande toestemming is aangegeven voor situaties die onder een protocol vallen. Bij lage rugpijn en nekpijn is die nodig vanaf de 16e sessie, of vanaf de 31e als er in de afgelopen 12 maanden al 30 sessies zijn vergoed."
+      }
+    },
+    "summary": "In het kort",
+    "faq": "Veelgestelde vragen",
+    "inlineKineCall": "Plan een eerste gesprek",
+    "tocTitle": "Op deze pagina",
+    "ctaDemo": "Open de demo",
+    "ctaPatientDemo": "Bekijk de patiëntenapp",
+    "cta": {
+      "software": {
+        "title": "Oordeel zelf",
+        "body": "De volledige fysio-omgeving, met fictieve patiënten. Zonder registratie."
+      },
+      "followUp": {
+        "title": "Kijk in een patiëntendossier",
+        "body": "Gedane sessies en pijnscores, week na week. Zonder registratie."
+      },
+      "video": {
+        "title": "Stel een sessie met video samen",
+        "body": "Kies oefeningen en zie wat de patiënt ontvangt. Zonder registratie."
+      },
+      "paid": {
+        "title": "Zie hoe je opvolging wordt betaald",
+        "body": "Bepaal je prijs en zie wat de patiënt betaalt. 0% commissie. Zonder registratie."
+      },
+      "office": {
+        "title": "En de oefeningen thuis?",
+        "body": "EasyPhysio laat zien wie ze heeft gedaan. Gratis voor de fysio, naast je declaratiesoftware."
+      },
+      "patient": {
+        "title": "Je programma, begeleid op je telefoon",
+        "body": "Je fysio nodigt je uit. Het bericht om te sturen staat al klaar."
+      }
+    }
+  },
+  "kineStats": {
+    "metaTitle": "Hoeveel fysio’s telt Frankrijk? 2026 per departement",
+    "metaDescription": "111.384 fysiotherapeuten in Frankrijk op 1 januari 2026, oftewel 161 per 100.000 inwoners. Kaart, tabel per departement en gegevens om te downloaden.",
+    "heading": "Hoeveel fysiotherapeuten zijn er in Frankrijk? Cijfers 2026 per departement",
+    "intro": "Op 1 januari 2026 werkten er 111.384 fysiotherapeuten in Frankrijk, oftewel 161 per 100.000 inwoners. Maar binnen Europees Frankrijk verschilt de dichtheid een factor vijf, van Seine-Saint-Denis tot Hautes-Alpes.",
+    "updated": "DREES-gegevens gepubliceerd op 2 juli 2026, bevolkingscijfers van Insee op 1 januari 2026. Pagina bijgewerkt op 14 december 2026.",
+    "fact1Value": "111.384",
+    "fact1Label": "werkzame fysio’s op 1 januari 2026",
+    "fact2Value": "+32%",
+    "fact2Label": "sinds 2017 (84.449 fysio’s), ongeveer 3% per jaar",
+    "fact3Value": "83%",
+    "fact3Label": "werkt zelfstandig, volledig of deels",
+    "fact4Value": "40%",
+    "fact4Label": "is jonger dan 35; de gemiddelde leeftijd is 40,2",
+    "mapTitle": "Fysiotherapeuten per 100.000 inwoners, 1 januari 2026",
+    "mapHint": "Beweeg over een departement of tik erop om de cijfers te zien.",
+    "mapActive": "{name}: {density} fysio’s per 100.000 inwoners ({count} fysio’s)",
+    "mapAlt": "Kaart van Frankrijk met het aantal fysiotherapeuten per 100.000 inwoners per departement in 2026. De cijfers staan ook in de tabel hieronder.",
+    "legend": "Per 100.000 inwoners",
+    "bin1": "minder dan 100",
+    "bin2": "100 tot 130",
+    "bin3": "130 tot 170",
+    "bin4": "170 tot 220",
+    "bin5": "220 en meer",
+    "overseas": "Overzee",
+    "tableTitle": "Cijfers per departement",
+    "search": "Zoek een departement",
+    "noResult": "Geen departement gevonden.",
+    "colDep": "Departement",
+    "colCount": "Fysio’s",
+    "colDensity": "Per 100.000",
+    "colLib": "Waarvan zelfstandig of gemengd",
+    "colGrowth": "Sinds 2017",
+    "readTitle": "Wat de cijfers laten zien",
+    "read1": "De best bediende departementen zijn Hautes-Alpes (364,7 fysio’s per 100.000 inwoners), Pyrénées-Orientales (324,2), Pyrénées-Atlantiques (311,6) en Hérault (287,2). De bergen en de zuidkust voeren de ranglijst aan.",
+    "read2": "Aan de andere kant hebben 23 departementen minder dan 100 fysio’s per 100.000 inwoners; daar wonen ongeveer 13 miljoen mensen. In Europees Frankrijk zijn de laagste dichtheden in Seine-Saint-Denis (69,5), Eure-et-Loir (70,9), Oise (72,6) en Aisne (73,6). Overzee liggen Frans-Guyana (56,3) en Mayotte (22,5) nog lager, terwijl Martinique, Réunion en Guadeloupe ruim boven het gemiddelde zitten.",
+    "read3": "Tussen 2017 en 2026 steeg het aantal fysio’s bijna overal. Slechts twee departementen hebben er iets minder dan in 2017: Nièvre (202, was 206) en Oise (600, was 611).",
+    "reuseTitle": "Deze gegevens hergebruiken",
+    "reuseBody": "De kaart en de tabel mag je vrij hergebruiken, ook in een artikel, scriptie of regionaal gezondheidsrapport, onder de Franse Open Licentie 2.0: vermeld gewoon de bronnen.",
+    "dlCsv": "Tabel (CSV)",
+    "dlPng": "Kaart (PNG, in het Frans)",
+    "dlSvg": "Kaart (SVG, in het Frans)",
+    "citation": "Om te citeren: “Aantal fysiotherapeuten per Frans departement op 1 januari 2026”, DREES (RPPS) en Insee, berekeningen door EasyPhysio, {url}",
+    "methodTitle": "Methode en beperkingen",
+    "method1": "De aantallen komen uit het bestand van de DREES (statistiekbureau van het ministerie van Volksgezondheid) op basis van het RPPS-register: beroepsbeoefenaars met minstens één actuele werkzaamheid, in loondienst of zelfstandig, inclusief waarnemers, geteld in het departement van hun meest recente werkzaamheid.",
+    "method2": "De dichtheden berekenen we zelf: aantal op 1 januari 2026 gedeeld door de Insee-bevolking op dezelfde datum. In het DREES-bestand dat op 14 december 2026 is gedownload, is de kolom met dichtheden 2026 gelijk aan die van 2025, dus die hebben we niet gebruikt. Toegepast op 2025 komt onze methode tot op 0,3% overeen met de dichtheden van de DREES.",
+    "method3": "De aantallen in loondienst voor 2026 zijn voorlopig en worden door de DREES herzien. De bevolking van Mayotte is een schatting van vóór de laatste volkstelling. Corsica wordt als één gebied getoond, zoals de DREES doet. Een dichtheid zegt niets over wachttijden of zorgbehoefte.",
+    "srcDrees": "DREES: demografie van zorgverleners sinds 2012 (bestand fysiotherapeuten, RPPS 2017-2026, in het Frans)",
+    "srcInsee": "Insee: bevolkingsschattingen op 1 januari 2026, per departement (in het Frans)",
+    "faqTitle": "Veelgestelde vragen",
+    "q1": "Hoeveel fysiotherapeuten zijn er in Frankrijk in 2026?",
+    "a1": "Op 1 januari 2026 werkten er 111.384 fysiotherapeuten, Europees en overzees Frankrijk samen, volgens de DREES. Dat is 32% meer dan in 2017.",
+    "q2": "Wat is de dichtheid van fysio’s in Frankrijk?",
+    "a2": "Gemiddeld 161 fysiotherapeuten per 100.000 inwoners op 1 januari 2026, binnen Europees Frankrijk van 69,5 in Seine-Saint-Denis tot 364,7 in Hautes-Alpes.",
+    "q3": "Welk Frans departement heeft de minste fysio’s?",
+    "a3": "Naar verhouding van de bevolking heeft Mayotte de laagste dichtheid (22,5 per 100.000 inwoners), gevolgd door Frans-Guyana (56,3). In Europees Frankrijk is dat Seine-Saint-Denis (69,5), daarna Eure-et-Loir (70,9).",
+    "q4": "Hoeveel Franse fysio’s werken zelfstandig?",
+    "a4": "81% werkt alleen zelfstandig (90.084) en 2,5% combineert zelfstandig werk met loondienst (2.812). De anderen zijn in loondienst, in ziekenhuizen of elders.",
+    "datasetDescription": "Aantal en dichtheid van fysiotherapeuten per Frans departement op 1 januari 2026, met de verandering sinds 2017. Bronnen: DREES (RPPS) en Insee, berekeningen door EasyPhysio.",
+    "guidesTeaser": "Hoeveel fysio’s per Frans departement? Kaart en cijfers 2026",
+    "dep": {
+      "metaTitle": "Fysio’s in {name} ({code}): cijfers 2026",
+      "metaDescription": "{name} ({code}): {count} fysiotherapeuten op 1 januari 2026, {density} per 100.000 inwoners (Frankrijk: {national}). Verandering sinds 2017, vergelijking in de regio.",
+      "breadcrumb": "Fysiocijfers",
+      "heading": "Fysiotherapeuten in {name} ({code}): cijfers 2026",
+      "intro": "{name} ({code}, regio {region}): {count} fysiotherapeuten op 1 januari 2026, oftewel {density} per 100.000 inwoners. Het Franse gemiddelde is {national} per 100.000.",
+      "updated": "Gegevens van DREES (RPPS) en Insee op 1 januari 2026, gepubliceerd in juli 2026.",
+      "factCount": "fysio’s op 1 januari 2026",
+      "factDensity": "per 100.000 inwoners (Frankrijk: {national})",
+      "factLib": "zelfstandige fysio’s per 100.000 (Frankrijk: {national})",
+      "factGrowth": "sinds 2017 (Frankrijk: {national})",
+      "compareTitle": "Vergeleken met de rest van Frankrijk",
+      "compareAbove": "Met {density} fysio’s per 100.000 inwoners ligt het departement {gap}% boven het landelijk gemiddelde. Qua dichtheid staat het op plaats {rank} van {total} (1e = meeste fysio’s per inwoner).",
+      "compareBelow": "Met {density} fysio’s per 100.000 inwoners ligt het departement {gap}% onder het landelijk gemiddelde. Qua dichtheid staat het op plaats {rank} van {total} (1e = meeste fysio’s per inwoner).",
+      "comparePop": "Op ongeveer {pop} inwoners is dat één fysio per {per} mensen (Frankrijk: één per {perNational}).",
+      "trendTitle": "Verandering sinds 2017",
+      "trendUp": "Het departement ging van {n2017} fysio’s in 2017 naar {n2026} in 2026, {growth}. In dezelfde periode kreeg Frankrijk er {national} bij.",
+      "trendDown": "Het departement ging van {n2017} fysio’s in 2017 naar {n2026} in 2026, {growth}: een van de weinige departementen die fysio’s verloren, terwijl Frankrijk er {national} bij kreeg.",
+      "trendFaster": "Dat is een snellere groei dan het landelijk gemiddelde.",
+      "trendSlower": "Dat is een tragere groei dan het landelijk gemiddelde.",
+      "regionTitle": "In de regio {region}",
+      "regionRank": "Binnen de regio staat het departement op plaats {rank} van {count} qua dichtheid van fysio’s.",
+      "regionAlone": "De regio {region} heeft in deze gegevens maar één departement.",
+      "mapAlt": "Kaart van de regio {region}: dichtheid van fysio’s per departement, {name} omlijnd.",
+      "colDep": "Departement",
+      "colCount": "Fysio’s 2026",
+      "colDensity": "Per 100.000",
+      "colGrowth": "Sinds 2017",
+      "neighboursTitle": "Departementen met een vergelijkbare dichtheid",
+      "patientTitle": "Wat deze cijfers voor patiënten betekenen",
+      "patientLow": "Met minder dan 100 fysio’s per 100.000 inwoners hoort het departement bij de minst bediende van Frankrijk: een eerste afspraak krijgen kan langer duren dan elders. In sommige settings (gezondheidscentra, deelnemende CPTS) kun je zonder verwijzing bij een fysio terecht.",
+      "patientMid": "De dichtheid ligt dicht bij het landelijk gemiddelde. Wachttijden verschillen vooral per plaats, en tussen stad en platteland.",
+      "patientHigh": "Het departement heeft duidelijk meer fysio’s per inwoner dan gemiddeld. Het aanbod verschilt nog wel tussen stad en platteland.",
+      "guidesTitle": "Nuttige gidsen",
+      "faq1q": "Hoeveel fysiotherapeuten zijn er in {name} ({code})?",
+      "faq1a": "{count} fysiotherapeuten op 1 januari 2026, volgens de DREES (RPPS-register), met {lib} zelfstandige fysio’s per 100.000 inwoners. In 2017 waren het er {n2017}.",
+      "faq2q": "Is er een tekort aan fysio’s in {name} ({code})?",
+      "faq2aBelow": "Met {density} fysio’s per 100.000 inwoners tegenover gemiddeld {national} ligt het departement {gap}% onder het landelijk gemiddelde ({rank} van {total}).",
+      "faq2aAbove": "Niet gemiddeld: met {density} fysio’s per 100.000 inwoners tegenover {national} in Frankrijk ligt het {gap}% erboven ({rank} van {total}). In sommige plaatsen kan het aanbod toch krap zijn.",
+      "allDeps": "Bekijk de kaart en tabel van alle {total} departementen",
+      "sourceNote": "Bronnen: DREES, La démographie des professionnels de santé (RPPS, gepubliceerd op 2 juli 2026, Licence Ouverte 2.0); bevolkingsschattingen van Insee op 1 januari 2026. Dichtheden berekend door EasyPhysio. Corsica samengevoegd (2A en 2B).",
+      "reuse": "Deze cijfers mag je vrij hergebruiken met bronvermelding: “DREES (RPPS) en Insee, berekening EasyPhysio, easyphysio.fr”.",
+      "listTitle": "Cijfers per departement"
+    }
+  },
+  "kineCall": {
+    "metaTitle": "Plan een eerste gesprek van 10 minuten",
+    "metaDescription": "Kies een dag en tijd: in 10 minuten stellen we samen het oefenprogramma van een van je patiënten samen. Gratis voor fysio’s.",
+    "title": "Plan een eerste gesprek.",
+    "lead": "Philippe, de oprichter van EasyPhysio, stelt samen met jou een programma samen voor een van je patiënten. Als je ophangt, is het klaar om te versturen. Het is gratis.",
+    "form": {
+      "pickTitle": "Kies een tijd",
+      "dayAria": "Dag van het gesprek",
+      "timeAria": "Tijd van het gesprek, {date}",
+      "zone": "10 min, tijd in Parijs",
+      "noSlots": "Alle tijden zijn bezet. Schrijf naar contact@easyphysio.fr, dan zoeken we een andere.",
+      "change": "Andere tijd",
+      "detailsTitle": "{date} om {time}, tijd in Parijs",
+      "phone": "Je telefoon, met landcode",
+      "phonePlaceholder": "+31 6 12345678",
+      "email": "Je e-mailadres",
+      "emailPlaceholder": "naam@praktijk.nl",
+      "submit": "Gesprek plannen",
+      "sending": "Plannen…",
+      "privacy": "Alleen gebruikt voor dit gesprek. <link>Privacy</link>",
+      "bookedTitle": "Afspraak vastgelegd: {date} om {time}, tijd in Parijs.",
+      "calendarFile": "Apple of Outlook",
+      "eventTitle": "Gesprek EasyPhysio",
+      "bookedChange": "Iets tussengekomen? Schrijf naar <mail>contact@easyphysio.fr</mail> vanaf {email}.",
+      "errors": {
+        "email": "Controleer het adres: misschien ontbreekt de @ of het einde (.com, .nl).",
+        "phone": "Controleer het nummer: het moet minstens 8 cijfers hebben.",
+        "taken": "Die tijd is niet meer vrij. Kies een andere, je gegevens blijven staan.",
+        "busy": "Te veel boekingen op dit moment. Probeer het over een uur opnieuw of schrijf naar contact@easyphysio.fr.",
+        "failed": "Het gesprek is niet ingepland. Probeer het opnieuw of schrijf naar contact@easyphysio.fr."
+      },
+      "calendarGoogle": "Aan Google Agenda toevoegen",
+      "zoneVideo": "Videogesprek, 10 min, tijd in Parijs",
+      "phoneBackup": "Telefoon, voor als het beeld uitvalt",
+      "bookedVideo": "De videolink is onderweg naar {email}. Niets ontvangen? Kijk in je spammap.",
+      "bookedVideoLink": "De e-mail is niet verstuurd: bewaar deze link, dit is die voor het videogesprek.",
+      "videoLink": "Link voor het videogesprek",
+      "bookedPhoneMailed": "Philippe belt je op {phone}. De bevestiging is onderweg naar {email}.",
+      "bookedPhone": "Philippe belt je op {phone}.",
+      "bookedInvite": "De uitnodiging is onderweg naar {email}, met de Google Meet-link. Niets ontvangen? Kijk in je spammap."
+    },
+    "questionsTitle": "Wat fysio’s ons vragen",
+    "questions": {
+      "pay": {
+        "q": "Wie betaalt?",
+        "aPilot": "Tot {date} niemand. Daarna betaalt de patiënt voor toegang tot EasyPhysio, van {low} tot {high} per maand, afhankelijk van de looptijd. Jij bepaalt vrij de prijs van je programma, ook €0, en wij houden daar niets van in. In Nederland en België: zet je prijs voorlopig op €0 (nog niet door een lokale jurist bevestigd).",
+        "a": "De patiënt betaalt voor toegang tot EasyPhysio, van {low} tot {high} per maand, afhankelijk van de looptijd. Jij bepaalt vrij de prijs van je programma, ook €0, en wij houden daar niets van in. In Nederland en België: zet je prijs voorlopig op €0 (nog niet door een lokale jurist bevestigd)."
+      },
+      "legal": {
+        "q": "Mag ik hiervoor geld vragen?",
+        "a": "In Frankrijk valt het buiten de vergoede tarieven en moet de patiënt de prijs weten voordat die akkoord gaat. Elders: controleer je eigen regels. Vraag je liever niets, zet je prijs dan op €0. <link>De Franse regels, tekst voor tekst</link>"
+      },
+      "tool": {
+        "q": "Ik gebruik al Wibbi of Physitrack",
+        "a": "Hun bibliotheek is veel groter dan de onze. Gebruik je die elke dag, houd die dan. EasyPhysio is het proberen waard als je oefeningen nog op papier of mondeling meegeeft."
+      },
+      "data": {
+        "q": "Waar gaan de gegevens van mijn patiënten heen?",
+        "a": "Naar Frankrijk, bij Scalingo, een host die gecertificeerd is voor gezondheidsgegevens (HDS). Ze worden nooit verkocht en geen andere fysio kan ze zien."
+      }
+    },
+    "endButton": "Plan mijn gesprek",
+    "mail": {
+      "subject": "Je gesprek met EasyPhysio, {date} om {time}",
+      "event": "Gesprek EasyPhysio",
+      "hello": "Hallo,",
+      "when": "Je gesprek staat gepland: {date} om {time}, tijd in Parijs. Het duurt 10 minuten.",
+      "video": "Zo kom je in het videogesprek:\n{link}",
+      "phone": "Ik bel je op {phone}.",
+      "prepare": "Denk aan een patiënt die al oefeningen van je krijgt: we stellen diens programma samen. De naam hoef je niet te noemen.",
+      "change": "Iets tussengekomen? Beantwoord deze e-mail.",
+      "sign": "Philippe\nEasyPhysio",
+      "backup": "Telefoon, voor als het beeld uitvalt: {phone}"
+    }
+  },
+  "productFeatures": {
+    "_review": "Conceptvertaling: de teksten over betalen en gegevens moeten door een mens worden nagekeken",
+    "metaTitle": "Oefensoftware voor fysio’s: functies van EasyPhysio",
+    "metaDescription": "Stel oefenprogramma’s met video samen, begeleid patiënten op hun telefoon, zie gedane sessies en gemelde pijn. Gratis voor fysio’s. Met de beperkingen.",
+    "title": "Wat doet EasyPhysio?",
+    "answer": "EasyPhysio is een webapp voor oefenprogramma’s thuis (HEP) voor fysiotherapeuten. Jij stelt een programma met oefenvideo’s samen, je patiënt volgt het op de telefoon en jij ziet de gedane sessies en de gemelde pijn. Het is gratis voor de therapeut, en gezondheidsgegevens staan in Frankrijk bij een gecertificeerde host voor gezondheidsgegevens (HDS).",
+    "demo": "Probeer de demo",
+    "account": "Account maken",
+    "updated": "Pagina gecontroleerd op {date}",
+    "build": {
+      "title": "Hoe stel je een programma samen?",
+      "body": "Begin met een kant-en-klare sessie of een lege pagina en stel daarna elke oefening af op die patiënt.",
+      "b1": "{count} oefeningen op video, met geschreven instructies",
+      "b2": "je eigen oefeningen, met je eigen video als je die hebt",
+      "b3": "sets, herhalingen en rusttijden bepaal je zelf",
+      "b4": "een sessie aanpassen voor één patiënt verandert niets voor de anderen",
+      "caption": "Het programma van Thomas, een fictieve patiënt in de demo."
+    },
+    "patient": {
+      "title": "Wat ziet de patiënt?",
+      "body": "De sessie van vandaag, oefening voor oefening. Aan het eind geeft de patiënt de pijn aan. Niets te installeren: de app opent in de browser van de telefoon."
+    },
+    "follow": {
+      "title": "Wat zie je vóór de afspraak?",
+      "body": "Gedane sessies, gemelde pijn en welke patiënten zijn afgehaakt. Je wijzigt het programma op afstand en de patiënt krijgt een bericht.",
+      "caption": "De pagina van een fictieve patiënt: diens sessies en pijn."
+    },
+    "facts": {
+      "title": "De feiten",
+      "price": "Prijs voor de therapeut",
+      "priceV": "€0, geen abonnement, onbeperkt aantal patiënten",
+      "pricePatient": "Prijs voor de patiënt",
+      "pricePatientV": "Zie de <link>prijzenpagina</link>",
+      "exercises": "Oefeningen",
+      "exercisesV": "{count} op video, plus die van jou",
+      "languages": "Talen",
+      "languagesV": "Engels en Frans, te kiezen per gebruiker",
+      "devices": "Apparaten",
+      "devicesV": "Browser op computer, tablet of telefoon",
+      "data": "Gezondheidsgegevens",
+      "dataV": "Opgeslagen in Frankrijk bij Scalingo, <link>gecertificeerd voor gezondheidsgegevens (HDS)</link>",
+      "countries": "Landen",
+      "countriesV": "Registratie geopend voor fysio’s in de meeste landen",
+      "publisher": "Gemaakt door",
+      "publisherV": "EasyPhysio, een Frans bedrijf, in 2026 opgericht door Philippe Maupain"
+    },
+    "limits": {
+      "title": "Wat doet EasyPhysio niet?",
+      "body": "Goed om te weten voordat je een account maakt.",
+      "b1": "geen declaraties bij verzekeraars",
+      "b2": "geen agenda of online afspraken",
+      "b3": "geen videoconsulten en geen bewegingsanalyse met camera",
+      "b4": "geen beslissingen namens jou: jij kiest en past de oefeningen aan",
+      "more": "Houd voor de rest je praktijksoftware. Om het af te wegen tegen andere tools, zie <link>de vergelijking van oefensoftware</link>."
+    },
+    "abroad": {
+      "title": "Kan ik het in mijn land gebruiken?",
+      "body": "Waarschijnlijk wel. De hele app is in het Engels en Frans, en fysio’s in de meeste landen kunnen zich registreren met hun beroepsregistratienummer.",
+      "b1": "In {payout} landen, waaronder het VK, Ierland, de VS, Canada, Australië en Nieuw-Zeeland, kun je voor je programma op je bankrekening worden uitbetaald.",
+      "b2": "Elders werkt de app hetzelfde, maar is je programma gratis voor de patiënt.",
+      "b3": "Gegevens worden in Frankrijk opgeslagen onder de AVG. We claimen geen HIPAA-conformiteit: controleer de regels van je eigen land voor gezondheidsgegevens voordat je een patiënt uitnodigt.",
+      "more": "Lokale regels en prijzen:"
+    },
+    "faqTitle": "Veelgestelde vragen",
+    "faq": {
+      "q1": {
+        "q": "Moet de patiënt een app installeren?",
+        "a": "Nee. Die opent de link of QR-code van de fysio in de browser van de telefoon."
+      },
+      "q2": {
+        "q": "Kan ik eigen oefeningen toevoegen?",
+        "a": "Ja. Je schrijft de instructies en kunt je eigen video toevoegen. De oefening werkt dan net als elke andere."
+      },
+      "q3": {
+        "q": "Past de app het programma zelf aan?",
+        "a": "De app kiest nooit oefeningen voor je. Meldt een patiënt pijn, dan kan de app de geplande opbouw vertragen, nooit versnellen."
+      },
+      "q4": {
+        "q": "Kan ik het proberen zonder account?",
+        "a": "Ja, de demo is voor iedereen open, met fictieve patiënten."
+      }
+    }
+  },
+  "productPricing": {
+    "_review": "Conceptvertaling: de teksten over betalen moeten door een mens worden nagekeken",
+    "metaTitle": "Prijzen EasyPhysio 2026: gratis voor fysiotherapeuten",
+    "metaDescription": "€0 voor de fysio, geen abonnement, onbeperkt aantal patiënten. Wat de patiënt betaalt per abonnement en wat de fysio ontvangt. Actuele prijzen in euro.",
+    "title": "Wat kost EasyPhysio?",
+    "answer": "EasyPhysio is gratis voor fysiotherapeuten: €0, geen abonnement, onbeperkt aantal patiënten. De patiënt betaalt voor toegang, €{low} tot €{high} per maand, afhankelijk van de looptijd, plus het programma van de fysio, voor de prijs die de fysio bepaalt (standaard €{kine}).",
+    "pilot": "Pilotfase: tot {date} is de toegang gratis voor elke patiënt, zonder bankkaart. De prijzen hieronder gelden daarna.",
+    "demo": "Probeer de demo",
+    "account": "Account maken",
+    "updated": "Prijzen gecontroleerd op {date}",
+    "table": {
+      "title": "Wat betaalt de patiënt?",
+      "offer": "Abonnement",
+      "access": "Toegang tot de app",
+      "programme": "Programma van de fysio",
+      "total": "Totaal per maand",
+      "none": "Zonder looptijd",
+      "months": "{months} maanden looptijd",
+      "amount": "€{value}",
+      "note": "Totaal berekend met de standaardprijs van het programma (€{kine}). Het programma wordt alleen in rekening gebracht in maanden waarin de fysio het bijwerkt. Gratis proefperiode van {trial} dagen. Geen btw in rekening gebracht (Franse vrijstelling voor kleine ondernemers, art. 293 B CGI)."
+    },
+    "who": {
+      "title": "Waar gaat het geld heen?",
+      "b1": "Toegang tot de app wordt aan EasyPhysio betaald.",
+      "b2": "Het programma wordt rechtstreeks aan de fysio betaald. EasyPhysio neemt er geen commissie op; alleen de kaartkosten van Stripe gaan eraf.",
+      "b3": "De fysio bepaalt de prijs, van €0 tot €500 per maand. Bij €0 betaalt de patiënt alleen voor toegang. In Nederland en België: zet je prijs voorlopig op €0 (nog niet door een lokale jurist bevestigd)."
+    },
+    "abroad": "Buiten Frankrijk betaal je ook in euro. De app is in het Engels en Frans. Lokale prijzen en regels:",
+    "calcTitle": "En wat ontvang ik?",
+    "compare": "En andere software? <link>Vergelijk prijzen, overgenomen van de site van elke aanbieder</link>.",
+    "faqTitle": "Veelgestelde vragen",
+    "faq": {
+      "q1": {
+        "q": "Zijn er verborgen kosten voor de fysio?",
+        "a": "Nee. Geen abonnement, geen opstartkosten, geen commissie. Betaalt een patiënt voor je programma, dan houdt Stripe zijn kaartkosten op die betaling in, ongeveer 1,5% + €0,25 voor een Europese kaart. Voor andere kaarten kunnen de kosten hoger zijn."
+      },
+      "q2": {
+        "q": "Kan de patiënt op elk moment stoppen?",
+        "a": "Ja, in de app. Bij een looptijd van 3 of 6 maanden blijft de toegang verschuldigd tot het einde van de gekozen periode. Daarna loopt die door voor dezelfde prijs, per maand."
+      },
+      "q3": {
+        "q": "Vergoedt de verzekering het?",
+        "a": "Niet door de Franse ziektekostenverzekering. Ga er elders van uit dat het niet wordt vergoed, tenzij de verzekeraar van je patiënt dat bevestigt."
+      },
+      "q4": {
+        "q": "In welke valuta zijn de prijzen?",
+        "a": "In euro, in elk land. Bij het betalen kan Stripe de patiënt het bedrag in de eigen valuta tonen."
+      }
+    }
+  },
+  "handouts": {
+    "metaTitle": "Printbare patiëntenfolders fysio: 4 gratis PDF’s",
+    "metaDescription": "Eerste afspraak, sessienotities, oefenlogboek, pijndagboek: vier PDF’s om te printen of op de website van je praktijk te zetten. Zonder registratie.",
+    "title": "Vier patiëntenfolders om te printen of op je praktijksite te zetten",
+    "answer": "Je patiënten bereiden hun eerste afspraak voor, noteren wat ze thuis moeten doen en komen terug met hun vragen. Alle vier de PDF’s zijn gratis, vragen geen registratie en mogen op je eigen website.",
+    "previewAlt": "Voorbeeld van het blad “{title}”",
+    "download": "Download de PDF",
+    "letter": "US Letter-formaat",
+    "howTo": "Zo vul je het in",
+    "sheets": {
+      "rdv": {
+        "title": "Mijn eerste afspraak bij de fysio",
+        "text": "Stuur het mee met de afspraakbevestiging: wat je meeneemt, waarvoor de patiënt komt en wat die als eerste weer wil kunnen. Er is een vak voor de stempel van je praktijk."
+      },
+      "seance": {
+        "title": "Wat ik van mijn sessie moet onthouden",
+        "text": "Vul het samen in tijdens de laatste twee minuten: wat thuis te doen, hoeveel, op welke dagen. Twee bladen per pagina, in het midden door te knippen, met een vak voor je stempel."
+      },
+      "suivi": {
+        "title": "Oefenlogboek, 4 weken",
+        "text": "Zeven oefeningen, per dag een vakje om aan te vinken en een regel voor pijn. Patiënten hangen het op de koelkast en nemen het mee naar de volgende sessie."
+      },
+      "douleur": {
+        "title": "Pijndagboek, 14 dagen",
+        "text": "Een score van 0 tot 10 ’s ochtends, nog een ’s avonds, en wat de patiënt op dat moment deed. Eén pagina beslaat twee weken."
+      }
+    },
+    "code": {
+      "title": "Zet ze op je website",
+      "s1": "Kopieer de code hieronder in een pagina van je site. Voeg in WordPress een blok “Aangepaste HTML” toe; gebruik in Wix “Embed Code”.",
+      "s2": "Heb je een van de bladen niet nodig? Verwijder de bijbehorende regel.",
+      "s3": "Zonder code: download de PDF’s en upload ze naar je site als elk ander bestand.",
+      "label": "Code om te kopiëren",
+      "copy": "Code kopiëren",
+      "copied": "Code gekopieerd",
+      "heading": "Printbare bladen",
+      "credit": "Bladen gemaakt door"
+    },
+    "faqTitle": "Voordat je ze gebruikt",
+    "faq": {
+      "q1": {
+        "q": "Moeten we EasyPhysio vermelden?",
+        "a": "Nee. De laatste regel van de code is een vrijblijvende vermelding: houd die als je wilt, verwijder die als je dat niet wilt. De PDF’s dragen een kleine vermelding onderaan de pagina."
+      },
+      "q2": {
+        "q": "Mogen we veel exemplaren printen of ze mailen?",
+        "a": "Ja, voor je patiënten, zoveel je wilt. We vragen alleen dat je ze niet doorverkoopt."
+      },
+      "q3": {
+        "q": "Staat er medisch advies op de bladen?",
+        "a": "Nee. Ze zijn blanco: jij vult ze in, of je patiënt doet dat samen met jou."
+      },
+      "q4": {
+        "q": "Wat gebeurt er met wat de patiënt opschrijft?",
+        "a": "Dat blijft op het eigen blad papier. Deze PDF’s sturen niets naar EasyPhysio of iemand anders."
+      }
+    }
+  },
+  "productAbout": {
+    "_review": "Conceptvertaling: de teksten over betalen moeten door een mens worden nagekeken",
+    "metaTitle": "Wat is EasyPhysio? Prijzen, reviews en gegevensopslag",
+    "metaDescription": "App voor huiswerkoefeningen voor fysio’s, open sinds november 2026. Prijzen, opslag van gezondheidsgegevens in Frankrijk, reviews, uitgever en beperkingen op één pagina.",
+    "title": "Wat is EasyPhysio?",
+    "answer": "EasyPhysio is een Franse webapp waarmee fysiotherapeuten oefeningen met video voorschrijven en zien wat patiënten tussen de sessies doen. De app is gratis voor de fysio, met onbeperkt aantal patiënten, en gezondheidsgegevens staan in Frankrijk bij een aanbieder die gecertificeerd is voor gezondheidsgegevens (HDS).",
+    "pilot": "Pilotfase: tot {date} is de toegang gratis voor elke patiënt, zonder bankkaart.",
+    "updated": "Informatie gecontroleerd op {date}",
+    "demo": "Probeer de demo",
+    "account": "Account maken",
+    "facts": {
+      "title": "De feiten",
+      "what": "Wat het is",
+      "whatV": "Een webapp voor fysio’s en patiënten, op computer, tablet en telefoon, in het Frans en Engels. Niets te installeren.",
+      "open": "Is het open?",
+      "openV": "Ja. Fysio’s kunnen sinds november 2026 in Frankrijk een account maken, en sinds december 2026 in de meeste landen.",
+      "price": "Prijs voor de fysio",
+      "priceV": "€0, zonder abonnement, zonder commissie en zonder limiet op patiënten.",
+      "pricePatient": "Prijs voor de patiënt",
+      "pricePatientV": "€{low} tot €{high} per maand, afhankelijk van de looptijd, plus het programma van de fysio, voor de prijs die de fysio bepaalt (standaard €{kine}). <link>Alle prijzen</link>.",
+      "exercises": "Oefeningen",
+      "exercisesV": "{count} gefilmde oefeningen. Fysio’s kunnen ook eigen oefeningen toevoegen, met eigen video.",
+      "data": "Gezondheidsgegevens",
+      "dataV": "Opgeslagen in Frankrijk door Scalingo, gecertificeerd volgens de Franse HDS-regeling voor gezondheidsgegevens (LNE-certificaat nr. 38436-2, geldig tot 11 september 2028). <link>Zo controleer je een HDS-host</link>.",
+      "limits": "Wat het niet doet",
+      "limitsV": "Geen declaraties, geen agenda, geen videoconsulten, geen bewegingsanalyse met camera. Geen Business Associate Agreement (BAA) voor praktijken in de VS. <link>Alle functies</link>.",
+      "publisher": "Uitgever",
+      "publisherV": "Philippe Maupain, een Frans bedrijf opgericht in 2026, bedrijfsnummer (SIREN) 132 628 306. <link>Juridische vermeldingen</link>.",
+      "contact": "Contact",
+      "contactV": "contact@easyphysio.fr"
+    },
+    "reviews": {
+      "title": "Wat zeggen reviews over EasyPhysio?",
+      "body": "Er zijn nog geen reviews gepubliceerd: de app ging in november 2026 open voor fysio’s. Dat zeggen we liever dan ervaringen te tonen die niemand kan controleren. Oordeel zelf: open de demo, zonder account.",
+      "where": "Gebruik je het, dan hoort je review, goed of slecht, op <g2>G2</g2>, <capterra>Capterra</capterra>, <getapp>GetApp</getapp> of <advice>Software Advice</advice>."
+    },
+    "who": {
+      "title": "Wie zit er achter EasyPhysio?",
+      "body": "Philippe Maupain maakte EasyPhysio na een eigen revalidatie van de voorste kruisband. Philippe is geen fysiotherapeut: de app stelt geen diagnose, en de fysio kiest de oefeningen van elke patiënt.",
+      "names": "Verschillende praktijken en opleidingsbedrijven hebben vergelijkbare namen, in Frankrijk en daarbuiten. Zij hebben niets met deze app te maken; de website ervan is easyphysio.fr."
+    },
+    "story": {
+      "title": "Waarom ik EasyPhysio maakte",
+      "p1": "Mijn revalidatie van de voorste kruisband duurde lang en was erg zwaar.",
+      "p2": "Ik zat veel thuis zonder te weten wat ik moest doen. Sessies bij de fysio zijn maar een deel van de revalidatie. Tussen twee afspraken sta je er alleen voor met je oefeningen.",
+      "p3": "Ik had graag een app gehad die me liet zien wat ik moest doen, met oefeningen die mijn fysio had gekozen. Dat doet EasyPhysio: de fysio maakt het programma, en de patiënt opent de sessie en volgt de video’s.",
+      "signature": "Philippe Maupain, oprichter van EasyPhysio"
+    },
+    "fit": {
+      "abroad": "EasyPhysio is in het Engels en Frans, met prijzen in euro. Pagina’s per land:",
+      "title": "Voor wie is het?",
+      "yes": "Het past als je wilt",
+      "y1": "een oefenprogramma met video sturen zonder abonnement te betalen;",
+      "y2": "weten welke sessies zijn gedaan en hoeveel pijn ze deden;",
+      "y3": "de patiënt een bericht sturen en het programma tussen afspraken aanpassen.",
+      "no": "Kies een andere tool als je nodig hebt",
+      "n1": "facturatie of declaraties bij verzekeraars;",
+      "n2": "een agenda, volledige patiëntendossiers of videogesprekken;",
+      "n3": "een bibliotheek van duizenden oefeningen: de onze heeft er {count} op video.",
+      "more": "Voor de alternatieven, zie <link>onze vergelijking van oefensoftware voor fysio’s</link>, met de prijzen die we vonden."
+    },
+    "faqTitle": "Veelgestelde vragen",
+    "faq": {
+      "q1": {
+        "q": "Is EasyPhysio echt gratis voor de fysio?",
+        "a": "Ja. De fysio betaalt geen abonnement en geen commissie. EasyPhysio wordt gefinancierd door de toegangsprijs die patiënten betalen. Alleen de kaartkosten van Stripe gaan eraf als een patiënt voor het programma van de fysio betaalt."
+      },
+      "q2": {
+        "q": "Is EasyPhysio al open?",
+        "a": "Ja, sinds november 2026. De fysio maakt een account op easyphysio.fr en nodigt daarna patiënten uit. Patiënten kunnen zich niet zelf registreren: ze hebben een uitnodiging van hun fysio nodig."
+      },
+      "q3": {
+        "q": "Waar worden patiëntgegevens opgeslagen?",
+        "a": "In Frankrijk, bij Scalingo, een host die gecertificeerd is volgens de Franse HDS-regeling. Ze worden nooit verkocht. Patiënten kunnen hun gegevens exporteren of hun account verwijderen in de app."
+      },
+      "q4": {
+        "q": "Is er een app in de App Store of Google Play?",
+        "a": "Nog niet. EasyPhysio draait in de browser van de telefoon. Een versie voor beide stores is in voorbereiding."
+      }
+    }
+  }
+}

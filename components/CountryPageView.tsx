@@ -63,7 +63,7 @@ export default async function CountryPageView({ page, url, locale }: { page: Cou
               ))}
             </ul>
           )}
-          {s.table && <CompareTable table={s.table} locale={locale} />}
+          {s.table && <CompareTable table={{ ...s.table, rows: s.table.rows.map((row) => row.map((cell) => fill(cell, locale))) }} locale={locale} />}
         </ProductSection>
       ))}
       <ProductSection title={t("faqTitle")}>

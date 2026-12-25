@@ -89,7 +89,9 @@ const CORE_PAGES = ["/", "/fonctionnalites", "/tarifs", "/a-propos"];
 
 /** Adresses traduites des pages principales ; sans traduction, l'adresse anglaise.
  *  À fixer avant d'ouvrir la langue : une adresse publiée ne change plus. */
-const LOCAL_SLUGS: Partial<Record<Locale, Record<string, string>>> = {};
+const LOCAL_SLUGS: Partial<Record<Locale, Record<string, string>>> = {
+  nl: { "/fonctionnalites": "/functies", "/tarifs": "/prijzen", "/a-propos": "/over-ons" },
+};
 
 const isExtra = (locale: string): locale is Locale =>
   locale !== "fr" && locale !== "en" && (VISIBLE_LOCALES as readonly string[]).includes(locale);
