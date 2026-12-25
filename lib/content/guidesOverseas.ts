@@ -511,7 +511,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
                 ],
                 [
                   "Manitoba",
-                  "Couvert à l'hôpital, pas en cabinet privé ; programme hanche et genou sans assurance privée"
+                  "Couvert à l'hôpital, pas en cabinet privé. Exception après une prothèse programmée de hanche ou de genou, sans assurance privée complète : jusqu'à 6 séances individuelles ou 10 en groupe"
                 ],
                 [
                   "Nouveau-Brunswick",
@@ -531,7 +531,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
                 ],
                 [
                   "Yukon",
-                  "Hôpital de Whitehorse, sur référence ; vous payez ce que le régime ne couvre pas"
+                  "Hôpital de Whitehorse, sur référence ; coût non précisé"
                 ],
                 [
                   "Territoires du Nord-Ouest",
@@ -619,6 +619,10 @@ export const OVERSEAS_GUIDES: Guide[] = [
             url: "https://www.gov.mb.ca/health/mhsip/healthcoverage.html"
           },
           {
+            label: "Manitoba: physiotherapy after hip and knee replacement (PDF)",
+            url: "https://wrha.mb.ca/files/joint-replacement-post-op-physio-faq.pdf"
+          },
+          {
             label: "Quebec: musculoskeletal clinics",
             url: "https://www.quebec.ca/en/health/health-system-and-services/service-organization/musculoskeletal-clinic"
           },
@@ -661,6 +665,10 @@ export const OVERSEAS_GUIDES: Guide[] = [
           {
             label: "Alberta: Care-First",
             url: "https://www.alberta.ca/care-first-for-health-care-practitioners"
+          },
+          {
+            label: "Alberta: Care-First start date",
+            url: "https://www.alberta.ca/care-first-auto-insurance"
           },
           {
             label: "WorkSafeBC fee schedules",
@@ -722,7 +730,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
                 ],
                 [
                   "Manitoba",
-                  "Hospital physiotherapy insured, private practice not. Hip and knee replacement program for people without private insurance"
+                  "Hospital physiotherapy insured, private practice not. Exception after elective hip or knee replacement, without full private insurance: up to 6 individual or 10 group sessions"
                 ],
                 [
                   "Quebec",
@@ -746,7 +754,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
                 ],
                 [
                   "Yukon",
-                  "Whitehorse hospital, with referral; you pay what Yukon Health Care does not cover"
+                  "Whitehorse hospital, with referral; cost not stated"
                 ],
                 [
                   "Northwest Territories",
@@ -843,6 +851,10 @@ export const OVERSEAS_GUIDES: Guide[] = [
             url: "https://www.gov.mb.ca/health/mhsip/healthcoverage.html"
           },
           {
+            label: "Manitoba: physiotherapy after hip and knee replacement (PDF)",
+            url: "https://wrha.mb.ca/files/joint-replacement-post-op-physio-faq.pdf"
+          },
+          {
             label: "Quebec: musculoskeletal clinics",
             url: "https://www.quebec.ca/en/health/health-system-and-services/service-organization/musculoskeletal-clinic"
           },
@@ -885,6 +897,10 @@ export const OVERSEAS_GUIDES: Guide[] = [
           {
             label: "Alberta: Care-First",
             url: "https://www.alberta.ca/care-first-for-health-care-practitioners"
+          },
+          {
+            label: "Alberta: Care-First start date",
+            url: "https://www.alberta.ca/care-first-auto-insurance"
           },
           {
             label: "WorkSafeBC fee schedules",
