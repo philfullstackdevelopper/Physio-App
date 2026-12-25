@@ -1,7 +1,10 @@
 # Adding a language to EasyPhysio
 
 Written 25 December 2026. The app runs in French and English. The code also accepts
-de, nl, es, it and pt, hidden from the public until each one is complete.
+de, nl, es, it, pt, ja, ko, zh (Traditional Chinese), th, vi, id, pl, cs, hu, ro, el and tr,
+hidden from the public until each one is complete. Arabic, Hebrew and other right-to-left languages
+need layout work first. The Stripe payment page shows English for every language except French:
+change `app/patient/suivi/actions.ts` when a language goes public.
 
 ## What to write
 
@@ -18,6 +21,23 @@ A missing text shows in English. Keep every `{variable}` and `<tag>` of the Engl
 
 Local pages are written in the language from local official sources, never translated in bulk.
 Prices use the markers `{kine}`, `{low}`, `{high}`, `{trial}` and `{pilot}`.
+
+## Prices by country (25 December 2026)
+
+Same model everywhere: free for the physio, the patient pays for access, the physio may charge an
+optional price of their own. Patients pay nothing during the pilot, until 31 March 2027. After that the
+amount follows the physio's country (`lib/billing/priceLevels.ts`, World Bank income per person against France):
+
+| Level | Access per month (no commitment / 3 months / 6 months) | Physio's suggested price | Examples |
+|---|---|---|---|
+| Standard | 6.99 / 3.99 / 2.99 euros | 6 euros | France, Germany, UK, Spain, Italy, US, Japan, Korea, Singapore, Hong Kong, Taiwan |
+| Medium | 5.99 / 3.49 / 2.69 euros | 5 euros | Portugal, Poland, Czechia, Greece, Romania, Turkey, Chile, Mexico |
+| Low | 4.99 / 2.99 / 2.29 euros | 4 euros | Thailand, Malaysia, Brazil, Serbia, Ukraine, South Africa |
+| Lowest | 2.99 / 1.99 / 1.49 euros | 2 euros | India, Vietnam, Philippines, Indonesia, Morocco, Egypt |
+
+On a country page, set `code: "PL"` and the markers `{low}`, `{high}` and `{kine}` show that country's amounts.
+Stripe can pay physios in 44 countries (`STRIPE_CONNECT_COUNTRIES`). Elsewhere, India included, the physio
+cannot charge through EasyPhysio yet: never write that they can.
 
 ## Look at it before it is public
 

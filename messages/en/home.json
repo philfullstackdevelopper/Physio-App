@@ -700,7 +700,8 @@
       "none": "No commitment",
       "months": "{months}-month commitment",
       "amount": "€{value}",
-      "note": "Total worked out with the default programme price (€{kine}). The programme is only charged in months when the physio updates it. {trial}-day free trial. No VAT charged (French small-business exemption, art. 293 B CGI)."
+      "note": "Total worked out with the default programme price (€{kine}). The programme is only charged in months when the physio updates it. {trial}-day free trial. No VAT charged (French small-business exemption, art. 293 B CGI).",
+      "countryNote": "These are the prices in France. The price depends on the physio's country: it is lower where average incomes are lower. The patient always sees the exact amount before paying."
     },
     "who": {
       "title": "Where does the money go?",

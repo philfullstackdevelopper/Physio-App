@@ -1,22 +1,55 @@
-# UK and Ireland: plan, 5 January to 31 March 2027
+# UK, Ireland, Malta and Cyprus: plan from 25 December 2026
 
-Evidence: [audit](uk-ireland-audit.md). Ranked by expected effect. Free only. Nothing is sent without Philippe's go-ahead.
+Minimum: [the France level](../niveau-france.md). Evidence: [audit](uk-ireland-audit.md), [search map](uk-ireland-carte.md). Free methods only. Nothing is sent, submitted or published without Philippe's yes.
 
-| # | Date | Action | Who | Measure | Stop when |
-|---|---|---|---|---|---|
-| 1 | 5 to 9 Jan | Link the two country pages from English pricing, about, footer and guides | Claude (after Philippe's OK to change those files) | Links live | Done |
-| 2 | 12 Jan | Request indexing of `/en/home-exercise-software/uk` and `/ireland` | Philippe | Search Console "indexed" | Both indexed. If not by 15 Feb, rewrite the opening and add one real source |
-| 3 | 12 to 16 Jan | Review and publish the [free software article](articles/free-physio-exercise-software-uk.md), linked both ways with the UK page | Claude, Philippe approves | Impressions on "free ... exercise software" queries | If the UK page and article compete for the same query on 15 Mar, merge the article into the page |
-| 4 | 12 to 30 Jan | List on G2, Capterra, SourceForge, SoftwareSuggest, GoodFirms (AlternativeTo check from 29 Dec) | Philippe signs in, Claude drafts the text | Listings live; referral visits | A site asks for payment or a fake review: drop it |
-| 5 | 5 to 23 Jan | Send the ten prepared [messages](uk-ireland.md), a few per week | Philippe | Replies, links, mentions | One polite follow-up after 10 days, then stop |
-| 6 | 2 to 13 Feb | Check how privatepracticesoftware.co.uk and similar UK comparisons add a product; ask only if free | Claude checks, Philippe asks | Listed or not | Paid only: stop |
-| 7 | 16 to 27 Feb | Offer the free printable handouts to a few university physiotherapy or student society pages through their public contact form | Philippe | Links to the handouts | No reply after one follow-up |
-| 8 | 1 to 5 Mar | Ask Physio First what a partner listing costs | Philippe | A written answer | Any cost: note it, do not pay |
-| 9 | Monthly | Ask the three AI questions again (Google, plus any tool that needs no sign-in) and read Search Console | Claude | EasyPhysio cited or not; impressions, clicks, UK and IE sign-ups | See below |
+## Progress on 25 December 2026
+
+| Item | France minimum | Done | Next date |
+|---|---|---|---|
+| Local searches mapped | 50 | 50 | 15 March, redo the top 15 |
+| Local guides | 35 | 5 drafts, not published | 5 January, next 3 |
+| Country pages | 1 per country | 4 live; Rehab Guru price corrected on UK and Ireland, not deployed | with the next deploy |
+| Home, features, pricing, comparison in English | 4 | exist on /en | none |
+| Printable sheets | 12 | English sheets reused from the site | none |
+| Figures page from official data | 1 national page | 0 | 16 February (UK, HCPC register figures, if the source allows) |
+| Checked contacts with their own message | 50 | 50 drafts, 0 sent | 12 January |
+| Free listings prepared | every free local one | [texts ready](uk-ireland-listings.md), 0 submitted | 12 January |
+| AI questions tested | 15 | 3 of 15 | 5 January |
+| Google clicks, 28 days | 40, then 400, then 1,000 | UK 1, Ireland 0 (read 25 December) | 25 January |
+
+## Split between the countries
+
+A judgement by market size, to revise on Search Console data: 25 guides for the UK, 8 for Ireland, 1 for Malta, 1 for Cyprus. The map has few questions for Malta and Cyprus; if there is nothing more to say there, their guide is dropped, not padded.
+
+## The five drafts
+
+| Guide (English address) | For |
+|---|---|
+| claim-physio-tax-relief-ireland | patient |
+| exercise-prescription-software-prices-uk | physio |
+| uk-physiotherapist-fees-hcpc-csp | physio |
+| sending-exercise-videos-to-patients-uk | physio |
+| coru-fee-physiotherapists-ireland | physio |
+
+A sixth draft, the [free software article](articles/free-physio-exercise-software-uk.md), overlaps the price guide: fold it into that guide rather than publish both.
+
+## Calendar
+
+| Date | Action | Who | Stop when |
+|---|---|---|---|
+| 5 January | Publish the 5 guides and the price correction (on Philippe's yes); test the 12 remaining AI questions | Claude | done |
+| 5 to 9 January | Link the country pages from English pricing, about, footer and guides | Claude, after Philippe's OK | links live |
+| 12 January | Request indexing of the new pages and country pages; submit free listings | Philippe | a listing asks for money or a fake review: drop it |
+| 12 January to 31 March | [Messages](uk-ireland.md): the 9 already planned on 12 and 13 January, then the other 41 within the 15 a day shared by all chats | Philippe approves each batch | one polite follow-up after 10 days |
+| 12 January to 31 March | 2 to 4 new guides a week, only for questions with a real local source | Claude | no question left with something new to say |
+| 2 to 13 February | Check how privatepracticesoftware.co.uk and similar UK comparisons add a product; ask only if free | Claude checks, Philippe asks | paid only |
+| 16 February | National figures page | Claude | no official figures usable |
+| 1 to 5 March | Ask Physio First what a partner listing costs (message 11) | Philippe | any cost: note it, do not pay |
+| Monthly | Search Console by country, AI questions, links obtained | Claude | |
 
 ## How we judge it on 31 March
 
-- **Working:** both pages indexed, at least 3 new links or listings, EasyPhysio named in at least one AI answer, at least one UK or Irish physio sign-up.
-- **Not working:** pages indexed but no impressions and no sign-up. Then keep the listings, stop outreach, and spend the time on other countries.
+- **Working:** pages indexed, at least 3 new links or listings, EasyPhysio named in at least one AI answer, at least one UK or Irish physio sign-up.
+- **Not working:** pages indexed but no impressions and no sign-up. Keep the listings, stop outreach, move the time to other regions.
 
-One thing to change in April: patients start paying after 31 March 2027. Update the pages and the article that day.
+Patients start paying after 31 March 2027: update the pages that day.
