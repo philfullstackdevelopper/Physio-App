@@ -56,7 +56,7 @@
     },
     "confirmWord": "ELIMINAR",
     "cancelFailed": "Não foi possível cancelar a tua subscrição neste momento. A tua conta está intacta: tenta novamente daqui a alguns minutos.",
-    "deleteKineAccount": "Esta conta é também uma conta de fisioterapeuta: não pode ser eliminada aqui. Pede a eliminação no teu espaço de fisioterapeuta (As minhas informações).",
+    "deleteKineAccount": "Esta conta é também uma conta de fisioterapeuta: não pode ser eliminada aqui. Pede a eliminação no teu espaço de fisioterapeuta (Os meus dados).",
     "twoPaymentsAmounts": "Dois pagamentos distintos: o acesso à aplicação, pago ao EasyPhysio (a partir de {platform} por mês), e o programa do teu fisioterapeuta ({kine}), pago diretamente a ele nos meses em que o atualiza.",
     "lineNoneAmount": "{days} dias grátis, depois a partir de {price} por mês (não reembolsado)",
     "twoPaymentsFree": "Pagas apenas o acesso à aplicação, ao EasyPhysio (a partir de {platform} por mês). O teu fisioterapeuta oferece o acompanhamento do teu programa gratuitamente.",
@@ -82,7 +82,7 @@
     "dateOfBirth": "Data de nascimento",
     "heightWeight": "Altura / peso",
     "activity": "Nível de atividade",
-    "equipment": "Material disponível"
+    "equipment": "Equipamento disponível"
   },
   "accountDeletion": {
     "requestedTitle": "Eliminação da conta pedida",
@@ -90,7 +90,7 @@
     "cancelRequest": "Cancelar o pedido",
     "deleteAccount": "Eliminar a minha conta",
     "warning": "A tua conta, as tuas sessões e o acesso dos teus pacientes serão eliminados. O EasyPhysio responde no prazo de 30 dias para concluir o processo, em particular quanto aos teus pacientes atuais.",
-    "reasonPlaceholder": "Porque sais? (opcional)",
+    "reasonPlaceholder": "Porque vais embora? (opcional)",
     "confirm": "Peço a eliminação da minha conta.",
     "sending": "A enviar…",
     "send": "Enviar o pedido",
@@ -123,7 +123,7 @@
     "steps": {
       "situation": "A tua situação",
       "profile": "O teu perfil",
-      "equipment": "Material e consentimento"
+      "equipment": "Equipamento e consentimento"
     },
     "bodyPartsQuestion": "Que parte(s) do corpo queres trabalhar?",
     "bodyPartsError": "Escolhe pelo menos uma zona.",
@@ -177,7 +177,7 @@
   },
   "consent": {
     "_review": "Tradução provisória: tem de ser revista por um advogado antes do lançamento",
-    "healthData": "Aceito que os meus dados de saúde (patologia, bem-estar, historial) sejam tratados pelo meu fisioterapeuta e pelo EasyPhysio para o meu acompanhamento, em conformidade com a <link>política de privacidade</link>.",
+    "healthData": "Aceito que os meus dados de saúde (patologia, como me sinto, historial) sejam tratados pelo meu fisioterapeuta e pelo EasyPhysio para o meu acompanhamento, em conformidade com a <link>política de privacidade</link>.",
     "required": "Assinala a caixa de consentimento para continuar.",
     "cguAccept": "Ao continuar, aceitas os <link>Termos de utilização</link> do EasyPhysio."
   },
@@ -224,7 +224,7 @@
     "_review": "Tradução provisória: tem de ser revista pelo fisioterapeuta parceiro antes do lançamento",
     "betterTitle": "Estás a melhorar",
     "betterText": "Os teus registos recentes mostram melhorias. O teu fisioterapeuta consegue vê-lo e vai ajustar o programa ao teu ritmo.",
-    "concernTitle": "O teu último registo foi transmitido",
+    "concernTitle": "O teu último registo foi enviado",
     "concernText": "O teu fisioterapeuta consegue ver como te sentes e pode adaptar o teu programa. Entretanto, vai com calma, não forces e fala com ele se a dor persistir."
   },
   "weekProgramme": {
@@ -277,7 +277,7 @@
     "t3": "Faz as sessões a uma hora fixa: passam depressa a ser um hábito e não um esforço de vontade.",
     "t4": "Bebe um copo de água antes de começar, sobretudo quando está calor.",
     "t5": "A qualidade do movimento é mais importante do que a velocidade: abranda se precisares.",
-    "t6": "Um chão estável e algum espaço livre chegam, sem material especial.",
+    "t6": "Um chão estável e algum espaço livre chegam, sem equipamento especial.",
     "t7": "Regista como te sentes depois da sessão: o teu fisioterapeuta tem isso em conta.",
     "t8": "A regularidade vale mais do que a intensidade: três sessões curtas são melhores do que uma longa de vez em quando.",
     "t9": "Alonga suavemente no fim da sessão para terminar de forma agradável."

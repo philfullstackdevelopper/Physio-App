@@ -100,7 +100,7 @@
     "q2": "Posso fazer os exercícios sozinho e em segurança?",
     "a2": "Cada exercício é mostrado em vídeo ou num desenho animado, com instruções escritas. Durante a sessão, um aviso lembra-te de parar se sentires uma dor aguda. No fim, indicas a tua dor e o teu fisioterapeuta vê.",
     "q3": "Como é que o meu fisioterapeuta me acompanha à distância?",
-    "a3": "Vê a tua adesão, as sessões feitas e o teu retorno sobre dor ou dificuldade ao longo do tempo, e ajusta o programa entre as consultas na clínica.",
+    "a3": "Vê a tua adesão, as sessões feitas e o que assinalaste sobre dor ou dificuldade ao longo do tempo, e ajusta o programa entre as consultas na clínica.",
     "q4": "Preciso de equipamento ou de uma câmara em casa?",
     "a4": "Não, basta um telemóvel: segues os exercícios no ecrã, com o desenho e as instruções à tua frente. Sem câmara nem relógio inteligente. Se um exercício precisar de um objeto (banda elástica, cadeira), o teu fisioterapeuta sabe pelo que declaraste.",
     "q5": "O que acontece aos meus dados de saúde?",
@@ -128,7 +128,7 @@
       "highlight": "Menos hesitação entre consultas."
     },
     "nadia": {
-      "quote": "O retorno sobre a dor muda tudo: ajusto o programa no próprio dia em vez de esperar pela consulta seguinte.",
+      "quote": "O registo da dor muda tudo: ajusto o programa no próprio dia em vez de esperar pela consulta seguinte.",
       "role": "Fisioterapeuta",
       "highlight": "Ajustes no próprio dia, não na semana seguinte."
     },

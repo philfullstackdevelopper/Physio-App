@@ -130,7 +130,7 @@
     "designation": "Designação",
     "amount": "Valor",
     "line": "Programa mensal fora da tabela da Segurança Social francesa, {period}",
-    "lineDetail": "Revisão das sessões e do retorno, ajuste do programa.",
+    "lineDetail": "Revisão das sessões e dos registos, ajuste do programa.",
     "total": "Total",
     "notReimbursed": "Não reembolsável pela Segurança Social francesa (acte non remboursable par l'Assurance Maladie).",
     "vat": "IVA não aplicável, art. 261-4-1.º do Código Geral dos Impostos francês (TVA non applicable, art. 261-4-1° du CGI).",
@@ -188,7 +188,7 @@
     "preparingTitle": "{kineName} está a preparar o teu programa",
     "preparingBody": "A tua inscrição está concluída. O teu fisioterapeuta ainda não escolheu as tuas sessões: assim que o fizer, inicias aqui o período experimental gratuito. Até lá nada te é pedido.",
     "preparingRefresh": "Verificar novamente",
-    "trialCancelTitle": "Não ficaste convencido?",
+    "trialCancelTitle": "Não te convenceu?",
     "trialCancelBody": "Cancela antes de {date}: nada será cobrado, nem pelo EasyPhysio nem pelo teu fisioterapeuta. Manténs o acesso até ao fim do período experimental.",
     "trialCancelButton": "Cancelar o período experimental",
     "breakdownKineFree": "acompanhamento por {kineName}, gratuito",
@@ -270,7 +270,7 @@
       "profession": "Fisioterapeuta",
       "id": "N.º GLN: {id}",
       "line": "Acompanhamento mensal de programa de exercícios em casa, {period}",
-      "lineDetail": "Revisão das sessões e do retorno, ajuste do programa. Pago diretamente pelo paciente, fora da tarifa LAMal/KVG.",
+      "lineDetail": "Revisão das sessões e dos registos, ajuste do programa. Pago diretamente pelo paciente, fora da tarifa LAMal/KVG.",
       "legal": "Não faturado ao seguro de saúde obrigatório (LAMal/KVG); preço previamente aceite por escrito pelo paciente.",
       "vat": "Isento de IVA (art. 21, n.º 2, ponto 3, da Lei do IVA; prestações de cuidados de saúde)."
     },
@@ -278,7 +278,7 @@
       "profession": "Fisioterapeuta",
       "id": "N.º INAMI/RIZIV: {id}",
       "line": "Acompanhamento mensal de programa de exercícios em casa, {period}",
-      "lineDetail": "Revisão das sessões e do retorno, ajuste do programa. Serviço privado fora da nomenclatura INAMI/RIZIV, pago diretamente pelo paciente.",
+      "lineDetail": "Revisão das sessões e dos registos, ajuste do programa. Serviço privado fora da nomenclatura INAMI/RIZIV, pago diretamente pelo paciente.",
       "legal": "Preço previamente aceite por escrito pelo paciente.",
       "vat": "Isento de IVA (cuidados de saúde, art. 44.º, § 1, do Código do IVA belga)."
     },
@@ -286,7 +286,7 @@
       "profession": "Fisioterapeuta",
       "id": "N.º CORU: {id}",
       "line": "Acompanhamento mensal de programa de exercícios em casa, {period}",
-      "lineDetail": "Revisão das sessões e do retorno, ajuste do programa. Serviço privado pago diretamente pelo paciente.",
+      "lineDetail": "Revisão das sessões e dos registos, ajuste do programa. Serviço privado pago diretamente pelo paciente.",
       "legal": "Preço previamente aceite por escrito pelo paciente.",
       "vat": "Isento de IVA (cuidados médicos, Value-Added Tax Consolidation Act 2010, Sch. 1)."
     },
@@ -294,7 +294,7 @@
       "profession": "Fisioterapeuta",
       "id": "N.º de inscrição: {id}",
       "line": "Acompanhamento mensal de programa de exercícios em casa, {period}",
-      "lineDetail": "Revisão das sessões e do retorno, ajuste do programa.",
+      "lineDetail": "Revisão das sessões e dos registos, ajuste do programa.",
       "legal": "Preço previamente aceite por escrito pelo paciente.",
       "vat": ""
     },
@@ -302,7 +302,7 @@
       "profession": "Fisioterapeuta (inscrito no HCPC)",
       "id": "N.º HCPC: {id}",
       "line": "Acompanhamento mensal de programa de exercícios em casa, {period}",
-      "lineDetail": "Revisão das sessões e do retorno, ajuste do programa. Serviço privado pago diretamente pelo paciente.",
+      "lineDetail": "Revisão das sessões e dos registos, ajuste do programa. Serviço privado pago diretamente pelo paciente.",
       "legal": "Serviço privado, fora do NHS; preço previamente aceite por escrito pelo paciente.",
       "vat": "Isento de IVA (cuidados por profissional de saúde inscrito, VATA 1994, Sch. 9, Group 7)."
     },
@@ -310,7 +310,7 @@
       "profession": "Fisioterapeuta",
       "id": "N.º de inscrição: {id}",
       "line": "Acompanhamento mensal de programa de exercícios em casa, {period}",
-      "lineDetail": "Revisão das sessões e do retorno, ajuste do programa. Serviço privado pago diretamente pelo paciente.",
+      "lineDetail": "Revisão das sessões e dos registos, ajuste do programa. Serviço privado pago diretamente pelo paciente.",
       "legal": "Preço previamente aceite por escrito pelo paciente.",
       "vat": "Serviço de fisioterapia isento de GST/HST (Excise Tax Act, Sch. V, Part II)."
     },
@@ -318,7 +318,7 @@
       "profession": "Fisioterapeuta",
       "id": "N.º de licença: {id}",
       "line": "Acompanhamento mensal de programa de exercícios em casa, {period}",
-      "lineDetail": "Revisão das sessões e do retorno, ajuste do programa. Serviço privado pago diretamente pelo paciente.",
+      "lineDetail": "Revisão das sessões e dos registos, ajuste do programa. Serviço privado pago diretamente pelo paciente.",
       "legal": "Preço previamente aceite por escrito pelo paciente; não faturado ao seguro.",
       "vat": ""
     }

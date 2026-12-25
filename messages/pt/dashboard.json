@@ -121,7 +121,7 @@
     "signOut": "Terminar sessão",
     "print": "Imprimir ou guardar em PDF",
     "myCabinet": "A minha clínica",
-    "myInfoTitle": "As minhas informações",
+    "myInfoTitle": "Os meus dados",
     "library": "Biblioteca",
     "account": "Conta",
     "joinCabinet": "Aderir a uma clínica"
@@ -228,9 +228,9 @@
     "age": "{years} anos",
     "activityLine": "Atividade: {level}",
     "activity": {
-      "sedentary": "Sedentário",
+      "sedentary": "Sedentária",
       "moderate": "Moderada",
-      "active": "Ativo"
+      "active": "Ativa"
     },
     "wantsToWork": "O paciente quer trabalhar: ",
     "progress": "Evolução:",
@@ -364,7 +364,7 @@
     "searchPlaceholder": "Procurar um paciente…",
     "search": "Procurar um paciente",
     "conversations": "Conversas",
-    "thread": "Fio da conversa",
+    "thread": "Conversa",
     "noPatient": "Ainda não há pacientes.",
     "backToConversations": "Voltar às conversas",
     "noCondition": "Sem patologia atribuída",
@@ -401,7 +401,7 @@
     "title": "Ou deixa-o ler o teu código QR",
     "intro": "Na clínica, o paciente lê-o com o telemóvel, indica o nome e o e-mail e recebe o convite.",
     "aria": "Código QR para aderir ao teu acompanhamento",
-    "download": "Transferir para imprimir",
+    "download": "Descarregar para imprimir",
     "atLaunch": "Ativo no lançamento, tal como os convites por e-mail."
   },
   "cabinet": {
@@ -459,7 +459,7 @@
     "intro": "Aparecem nas tuas notas de honorários.",
     "introPayments": "Aparecem nas tuas notas de honorários. Depois de guardares, avanças para a ativação dos pagamentos com o Stripe.",
     "save": "Guardar",
-    "saveAndPayments": "Guardar e ativar os meus pagamentos",
+    "saveAndPayments": "Guardar e ativar pagamentos",
     "saving": "A guardar…",
     "errorRequired": "Introduz o nome e a morada da clínica.",
     "errorRpps": "O número RPPS ou ADELI tem 9 a 11 algarismos (ou deixa em branco).",
