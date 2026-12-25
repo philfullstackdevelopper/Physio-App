@@ -43,6 +43,8 @@ const EN_GUIDE_SLUGS: Record<string, string> = {
   "alternative-wibbi-physiotec": "wibbi-physiotec-alternative",
   "nombre-physiotherapeutes-dans-le-monde": "how-many-physiotherapists-are-there",
   "remboursement-kine-australie-medicare": "medicare-physiotherapy-rebate",
+  "remboursement-kine-canada": "physiotherapy-coverage-canada",
+  "codes-suivi-a-distance-etats-unis": "rtm-cpt-codes-physical-therapy",
   "tarifs-acc-kine-nouvelle-zelande": "acc-physiotherapy-rates",
   "exercices-kine-a-la-maison": "how-to-keep-up-physio-exercises-at-home",
 };

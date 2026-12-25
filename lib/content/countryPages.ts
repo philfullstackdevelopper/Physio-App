@@ -310,7 +310,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
       },
       {
         heading: "What does EasyPhysio do?",
-        paragraphs: ["The therapist builds a program with exercise videos, the patient follows it on their phone, and the therapist sees the sessions done and the pain reported. See [all the features](/fonctionnalites), or compare [ten HEP tools](/guides/comparatif-logiciel-exercices-kine)."],
+        paragraphs: ["The therapist builds a program with exercise videos, the patient follows it on their phone, and the therapist sees the sessions done and the pain reported. See [all the features](/fonctionnalites), or compare [ten HEP tools](/guides/comparatif-logiciel-exercices-kine).", "If you bill Medicare, read [the 2027 RTM rules for physical therapists](/en/guides/rtm-cpt-codes-physical-therapy)."],
       },
     ],
     faq: [

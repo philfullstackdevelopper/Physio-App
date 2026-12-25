@@ -35,6 +35,7 @@ const TOPICS: Record<string, GuideTopic> = {
   "nombre-physiotherapeutes-dans-le-monde": "software",
   "remboursement-kine-australie-medicare": "followUp",
   "tarifs-acc-kine-nouvelle-zelande": "followUp",
+  "codes-suivi-a-distance-etats-unis": "followUp",
 };
 
 /** Guide absent de la liste : « software » pour un kiné. */
