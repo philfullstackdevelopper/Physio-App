@@ -15,6 +15,14 @@ Count in the CSV: 35 UK and Europe-wide, 10 Ireland, 3 Malta, 2 Cyprus. Malta an
 - ACPRC, ACPSEM, Physio First and the comparison sites sell partnerships or may earn commission: accept nothing paid without Philippe's approval.
 - Dropped as weak or unverified: CSP Frontline, Canterbury Christ Church library, RehabPilot, Plymouth NHS library.
 
+## Recheck of the first batch (25/12/2026)
+
+- **Do not send 1 (Physioing):** its form was already used from contact@easyphysio.fr on 15/12 (auto-reply only, no answer seen).
+- Gmail: no other earlier mail found for messages 2, 3 and 5-10.
+- Address read on the site today: 3 (hello@hmdg.co.uk), 9 (info@physio.buzz), 8 has a submission link (goeuropean.org/submit-an-alternative).
+- 5 (CPPP): the page shows **cppp@iscp.ie**, not info@cppp.ie. Use cppp@iscp.ie.
+- To check by eye before sending: 2 (address hidden from robots), 6 (no add form seen on the home page), 7 (the page points to /contact), 10 (library site refused the fetch).
+
 ## What ranks today (searches of 24/12/2026)
 
 - Physitrack's own "best software in the UK / Ireland" articles.
@@ -22,7 +30,7 @@ Count in the CSV: 35 UK and Europe-wide, 10 Ireland, 3 Malta, 2 Cyprus. Malta an
 - Software directories: Capterra, SourceForge, Software Advice, GetApp, AlternativeTo.
 - Physio First's software offers pages, and the NHS England MSK digital playbook (not a listing we can ask for).
 
-## 1. Physioing UK directory (form: physioing.co.uk/contact)
+## 1. Physioing UK directory (HELD: already contacted 15/12)
 
 Subject: A tool for your exercise handouts page
 
@@ -56,7 +64,7 @@ Your apply page takes founder applications from health software makers. We make 
 Would that suit an episode? A one-word "no" is a fine answer.
 [Name], EasyPhysio, contact@easyphysio.fr
 
-## 5. CPPP Ireland (info@cppp.ie)
+## 5. CPPP Ireland (cppp@iscp.ie)
 
 Subject: Free home exercise software for private practice
 
