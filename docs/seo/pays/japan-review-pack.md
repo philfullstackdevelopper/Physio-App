@@ -30,4 +30,4 @@ The five guides: `jishutore-kirokuhyo`, `jishutore-keizoku`, `jishutore-app-hika
 
 ## How to hand it over
 
-Japanese is hidden on the live site, so the reader needs the texts as a document (or a private preview). Claude can build one document with items 1 to 7 on request. Finding and contacting the reader needs Philippe's yes.
+Send [japan-review.docx](japan-review.docx). It holds **every** Japanese text: parts 1 to 3 are the two hours above, the rest is marked as optional reference. The questions are at the top, in Japanese. Finding and contacting the reader needs Philippe's yes.
