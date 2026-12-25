@@ -41,6 +41,7 @@ Price field: free for the practitioner; patient access paid in euros from April 
 | physioing.co.uk (UK) | sent 15 December | follow up 29 December |
 | Healthify NZ app library | not sent | yes to one request through its contact |
 | Physical Therapy Web software list (US) | not sent | yes to one request, signed as the founder |
+| SourceForge and Slashdot (https://sourceforge.net/software/vendors/new) | not started | create the account |
 | Product Hunt | not prepared as a launch | a launch day is his decision |
 
 Not proposed: paid placements, and vendor marketplaces that need a security review (Jane) or an
