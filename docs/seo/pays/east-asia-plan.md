@@ -40,15 +40,16 @@ Evidence: [east-asia-audit.md](east-asia-audit.md). Topic lists and the 15 AI qu
 
 | Work | Japan: done / target | Next date |
 |---|---|---|
-| Local guides | 3 / 29 written, hidden, not yet checked by a reader | 31 Jan |
+| Local guides | 5 / 29 written (one is the comparison page), hidden, not yet checked by a reader | 15 Jan |
 | Country page | 1 / 1 written, hidden | 15 Jan |
-| Home, features, pricing, comparison | 3 / 4 translated (not the comparison), hidden | 15 Jan |
+| Home, features, pricing, comparison | 4 / 4 written or translated, hidden | 15 Jan |
 | App screens and exercise texts | translated as drafts, hidden, never seen in a running app | 15 Jan (reader) |
 | Printable sheets | 0 / 10 | 31 Jan |
 | Figures page | 0 / 1 | 31 Mar |
 | Contacts | 40 / 40 listed (29 with e-mail, 11 forms), plus 11 for Taiwan; none sent | 31 Jan |
 | Free listings prepared | 0 | 31 Jan |
-| AI questions tested | 0 / 15 (questions written) | 8 Jan |
+| 15 questions, starting point | 15 / 15 in web search on 25 Dec, EasyPhysio named 0 times ([japan-ai-baseline.md](japan-ai-baseline.md)); ChatGPT, Gemini, Perplexity not tested | Mar 2027 |
+| File for a Japanese reader | ready ([japan-review-pack.md](japan-review-pack.md)), about 2 hours | 15 Jan |
 
 ## How we measure
 Monthly, on the 1st: Search Console for pages containing the country (clicks and queries), the same 15 questions in AI assistants, PostHog visits to the Japanese pages, sign-ups with country JP in `/admin`.

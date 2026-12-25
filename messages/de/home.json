@@ -1,0 +1,874 @@
+{
+  "header": {
+    "nav": {
+      "practitioners": "Für Physios",
+      "comparison": "Vergleich",
+      "pricing": "Preise",
+      "faq": "FAQ",
+      "guides": "Ratgeber"
+    },
+    "mySpace": "Mein Konto",
+    "signIn": "Anmelden",
+    "createAccount": "Konto erstellen",
+    "waitlist": "Warteliste",
+    "signingOut": "Abmeldung läuft",
+    "signOut": "Abmelden"
+  },
+  "footer": {
+    "tagline": "Die Übungsprogramme Ihres Physios, zu Hause richtig umgesetzt.",
+    "hosting": "Ihre Daten werden in Frankreich gehostet und niemals verkauft.",
+    "changelog": "<b>Dezember 2026</b> · Registrierung für Physios in den meisten Ländern geöffnet.",
+    "columns": {
+      "product": "Produkt",
+      "space": "Konto",
+      "legal": "Rechtliches"
+    },
+    "links": {
+      "comparison": "Vergleich",
+      "pricing": "Preise",
+      "patientLogin": "Patienten-Anmeldung",
+      "createKineAccount": "Physio-Konto erstellen",
+      "waitlist": "Warteliste",
+      "faq": "FAQ",
+      "cgu": "Nutzungsbedingungen",
+      "privacy": "Datenschutzerklärung",
+      "legalNotice": "Impressum",
+      "guides": "Ratgeber",
+      "demo": "Demo ohne Registrierung",
+      "features": "Funktionen",
+      "about": "Über uns",
+      "handouts": "Patientenblätter"
+    },
+    "copyright": "© 2026 EasyPhysio · gemacht in Frankreich, zwischen zwei Physiotherapie-Terminen",
+    "illustrations": "Einige Illustrationen:"
+  },
+  "landing": {
+    "heroEyebrow": "Heimübungs-Software für Physios, für sie kostenlos",
+    "heroTitle": "„Ja, ja, ich habe meine Übungen gemacht.“",
+    "heroTitleNow": "Jetzt",
+    "heroTitleSee": "sehen Sie es.",
+    "heroShort": "Ihre Patienten machen zu Hause ihre angeleiteten Übungen. Sie sehen, wer sie gemacht hat und wer Schmerzen hatte.",
+    "tryDemo": "Demo testen",
+    "createAccount": "Konto erstellen",
+    "notifyMe": "Informiert werden",
+    "heroLong": "Zu Hause folgen Ihre Patienten Schritt für Schritt dem Programm, das Sie ausgewählt haben. Sie sehen noch vor dem nächsten Termin, wer es gemacht hat und wer Schmerzen hatte.",
+    "createKineAccount": "Physio-Konto erstellen",
+    "joinWaitlist": "Auf die Warteliste",
+    "haveProgramme": "Ich habe schon ein Programm",
+    "handNote": "das sieht Ihr Patient",
+    "kineTitle": "Montag, 8 Uhr: Sie wissen schon, wer gearbeitet hat.",
+    "kineBody": "Wer seine Einheiten gemacht hat, wer Schmerzen gemeldet hat, wer die App nicht geöffnet hat. Und zwei Klicks, um ein Programm anzupassen.",
+    "comparisonTitle": "Ein Übungsblatt landet oft hinten in der Schublade.",
+    "comparisonBody1": "Es zeigt die Bewegung nicht und sagt Ihnen nicht, ob sie wehtut.",
+    "comparisonBody2": "Auf dem Handy sieht der Patient die Übung und meldet Ihnen seine Schmerzen.",
+    "showcaseTitle": "Übungen, die Ihre Patienten sofort verstehen.",
+    "showcaseBody": "292 gezeichnete und animierte Bewegungen, die wichtigsten Übungen von einem Physio gefilmt.",
+    "testimonialsTitle1": "In der Praxis genutzt,",
+    "testimonialsTitle2": "und vor allem zu Hause",
+    "pricingTitle": "„Und wie werde ich bezahlt?“",
+    "faqTitle": "Häufige Fragen",
+    "finalTitleOpen": "Probieren Sie es mit nur einem Patienten.",
+    "finalTitleWaitlist": "Erfahren Sie als Erste vom Start.",
+    "finalBodyOpen": "Erstellen Sie Ihr Konto, bauen Sie ein erstes Programm und laden Sie einen Patienten ein. Schon in der ersten Woche sehen Sie, ob es Ihre Termine verändert.",
+    "finalBodyWaitlist": "EasyPhysio wird gerade getestet und öffnet bald. Hinterlassen Sie Ihre E-Mail-Adresse: Wir schreiben Ihnen, sobald Sie Ihr Konto erstellen und Ihre ersten Patienten einladen können.",
+    "finalNote": "Sie erstellen das Programm und passen es an; die App ändert es nie für Sie.",
+    "signIn": "Anmelden",
+    "haveAccount": "Sie haben schon ein Konto?"
+  },
+  "plans": {
+    "_review": "Übersetzungsentwurf: Abrechnungsformulierungen müssen vor dem Start anwaltlich geprüft werden",
+    "patientsFollowed": "Betreute Patienten",
+    "patientPays": "Jeder Patient zahlt nach {trialDays} kostenlosen Tagen je nach Bindung {low} bis {high} € pro Monat, in zwei Teilen:",
+    "kineShare": "Ihr Programm zu dem von Ihnen festgelegten Preis, an Sie gezahlt",
+    "amount": "{value} €",
+    "platformShare": "Zugang zur App, an EasyPhysio gezahlt",
+    "range": "{low} bis {high} €",
+    "feesNote": "Ihr Honorar wird nur in Monaten berechnet, in denen Sie das Programm aktualisieren.",
+    "handNote": "und die App ist kostenlos",
+    "forYou": "Für Sie, jeden Monat",
+    "calc": "Zum Standardpreis: {patients} Patienten × {net} € ({fee} € abzüglich Kartengebühren). Sie legen Ihren Preis fest, von 0 bis 500 €. EasyPhysio nimmt nichts von Ihrem Honorar.",
+    "createFreeAccount": "Kostenloses Konto erstellen",
+    "joinWaitlist": "Auf die Warteliste",
+    "footnote": "Kostenlose Registrierung, keine Bindung, unbegrenzt viele Patienten. Sie zahlen nie etwas an EasyPhysio.",
+    "pilot": "Pilotphase: kostenloser Zugang für Ihre Patienten bis {date}, ohne Bankkarte. Ihr Honorar beginnt danach.",
+    "patientPaysAfterPilot": "Danach zahlt jeder Patient je nach Bindung {low} bis {high} € pro Monat, in zwei Teilen:"
+  },
+  "faq": {
+    "_review": "Übersetzungsentwurf: anwaltliche Prüfung (Abrechnung) und Prüfung durch den Partner-Physio (Sicherheitsformulierungen) vor dem Start nötig",
+    "q1": "Wie komme ich ohne Rückfallrisiko zurück zum Sport?",
+    "a1": "Ihr Programm schreitet in Stufen voran, die Ihr Physio festlegt: Zur nächsten geht es erst, wenn die vorherige sicher klappt. Wenn Sie Schmerzen melden, sieht Ihr Physio das und kann das Programm anpassen.",
+    "q2": "Kann ich meine Übungen allein und sicher machen?",
+    "a2": "Jede Übung wird als Video oder animierte Zeichnung mit schriftlicher Anleitung gezeigt. Während der Einheit erinnert Sie ein Hinweis daran, bei stechendem Schmerz aufzuhören. Am Ende bewerten Sie Ihre Schmerzen, und Ihr Physio sieht es.",
+    "q3": "Wie kann mein Physio mich aus der Ferne begleiten?",
+    "a3": "Ihr Physio sieht Ihre Regelmäßigkeit, die abgeschlossenen Einheiten und Ihre Rückmeldungen zu Schmerz und Schwierigkeit im Zeitverlauf und passt Ihr Programm zwischen den Terminen in der Praxis an.",
+    "q4": "Brauche ich zu Hause Geräte oder eine Kamera?",
+    "a4": "Nein, ein Handy genügt: Sie folgen den Übungen auf dem Bildschirm, mit Zeichnung und Anleitung vor sich. Keine Kamera und keine Smartwatch. Wenn eine Übung einen Gegenstand braucht (Widerstandsband, Stuhl), weiß Ihr Physio aus Ihren Angaben, was Sie haben.",
+    "q5": "Was passiert mit meinen Gesundheitsdaten?",
+    "a5": "Sie werden nur für Ihre Betreuung verwendet: Ihre Einheiten und Ihr Befinden sehen Sie und Ihre Physiotherapeutin oder Ihr Physiotherapeut. Sie werden nie verkauft oder für Werbung genutzt.",
+    "q6": "Was kostet mich die App als Patient?",
+    "a6": "Nach {trialDays} kostenlosen Tagen wählen Sie ein Monatsangebot: {offers}. Jeder Gesamtbetrag setzt sich zusammen aus dem Zugang zur App (je nach Bindung {low} bis {high} €), monatlich an EasyPhysio gezahlt, und dem Preis des Programms Ihres Physios, den Ihr Physio selbst festlegt (standardmäßig {kine} €, manchmal kostenlos), direkt an Ihren Physio gezahlt, nur in Monaten, in denen Ihr Programm aktualisiert wird. Sie erhalten zwei getrennte Rechnungen und können jederzeit in der App kündigen. Keine Erstattung durch die französische Krankenversicherung (Assurance Maladie).",
+    "offerNoCommitment": "{total} € ohne Bindung",
+    "offerCommitmentFirst": "{total} € bei {months} Monaten Bindung",
+    "offerCommitment": "{total} € bei {months} Monaten Bindung",
+    "offersJoin": "{head} oder {last}",
+    "q7": "Ich bin Physio: Wie kann ich es mit meinen Patienten testen?",
+    "a7Open": "Erstellen Sie Ihr Physio-Konto, bauen Sie aus der Übungsbibliothek ein erstes Programm, verbinden Sie Ihr Stripe-Konto, um direkt von Ihren Patienten bezahlt zu werden, und laden Sie sie dann ein. Sie erhalten Zugang und müssen auf dem Handy nichts außer der App installieren.",
+    "a7Waitlist": "EasyPhysio wird gerade getestet: Tragen Sie sich unten auf dieser Seite in die Warteliste ein, wir schreiben Ihnen zum Start. Dann erstellen Sie Ihr Physio-Konto, bauen aus der Übungsbibliothek ein erstes Programm, verbinden Ihr Stripe-Konto, um direkt von Ihren Patienten bezahlt zu werden, und laden sie ein. Sie erhalten Zugang und müssen auf dem Handy nichts außer der App installieren.",
+    "a6Pilot": "Kostenloser Zugang für Patienten bis {date}: nichts zu zahlen, keine Bankkarte nötig. Danach:"
+  },
+  "testimonials": {
+    "julien": {
+      "quote": "Ich sehe, wer seine Übungen gemacht hat, noch bevor ich die Akte öffne. Ich beginne den Termin mit dem, was zu Hause passiert ist.",
+      "role": "Physiotherapeut",
+      "highlight": "Weniger Zeit, um die Woche des Patienten zu rekonstruieren."
+    },
+    "claire": {
+      "quote": "Endlich wusste ich, was ich abends machen soll und in welcher Reihenfolge. Durch die Vorführung muss ich zwischen den Terminen die Bewegung nicht erraten.",
+      "role": "Patientin, Schulter-Reha",
+      "highlight": "Weniger Unsicherheit zwischen den Terminen."
+    },
+    "nadia": {
+      "quote": "Die Schmerzrückmeldungen ändern alles: Ich passe das Programm noch am selben Tag an, statt auf den nächsten Termin zu warten.",
+      "role": "Physiotherapeutin",
+      "highlight": "Anpassung am selben Tag, nicht erst in der Folgewoche."
+    },
+    "trust1": "Daten in Frankreich gehostet",
+    "trust2": "Für Physios kostenlos",
+    "trust3": "Daten werden nie verkauft",
+    "portrait": "Porträt von {name}",
+    "kines": "Physios",
+    "patients": "Patienten",
+    "illustrative": "Beispielhafte Erfahrungsberichte",
+    "previous": "Vorheriger Erfahrungsbericht",
+    "next": "Nächster Erfahrungsbericht"
+  },
+  "comparison": {
+    "easySub": "mit Ihrem Physio",
+    "fitness": "Allgemeine Fitness-App",
+    "fitnessSub": "ohne klinische Betreuung",
+    "paper": "Papierblatt",
+    "paperSub": "fotokopiert",
+    "rowDemos": "Klare Vorführungen und Anleitungen",
+    "rowTracking": "Fortschritt vom Physio verfolgt",
+    "rowPain": "Schmerzmeldung in Echtzeit",
+    "rowRemote": "Programmanpassung aus der Ferne",
+    "total": "Gesamtpunktzahl"
+  },
+  "waitlist": {
+    "thanks": "Danke, Sie stehen auf der Liste. Wir schreiben Ihnen zum Start.",
+    "youAre": "Sie sind",
+    "iAmKine": "Ich bin Physio",
+    "iAmPatient": "Ich bin Patient/in",
+    "emailLabel": "Ihre E-Mail-Adresse",
+    "placeholder": "name@email.de",
+    "sending": "Wird gesendet…",
+    "submit": "Zum Start benachrichtigen",
+    "privacyNote": "Ihre E-Mail-Adresse wird nur genutzt, um Sie über den Start zu informieren. <link>Datenschutz</link>",
+    "errors": {
+      "invalidEmail": "Diese E-Mail-Adresse scheint nicht gültig zu sein.",
+      "tooMany": "Gerade zu viele Anmeldungen. Versuchen Sie es in einer Stunde erneut.",
+      "failed": "Ihre Anmeldung konnte nicht gespeichert werden. Versuchen Sie es gleich noch einmal."
+    }
+  },
+  "showcase": {
+    "_review": "Übersetzungsentwurf: Übungsnamen müssen vor dem Start vom Partner-Physio geprüft werden",
+    "label": "Gefilmte Vorführung: {name}",
+    "gluteBridge": {
+      "name": "Schulterbrücke",
+      "zone": "Unterer Rücken"
+    },
+    "pallofPress": {
+      "name": "Pallof-Press",
+      "zone": "Rumpf"
+    },
+    "clamshell": {
+      "name": "Clamshell mit Band",
+      "zone": "Hüfte"
+    },
+    "shoulderRotation": {
+      "name": "Außenrotation der Schulter",
+      "zone": "Schulter"
+    },
+    "straightLegRaise": {
+      "name": "Gestrecktes Beinheben",
+      "zone": "Knie"
+    },
+    "yBalance": {
+      "name": "Y-Balance",
+      "zone": "Knie / Sprunggelenk"
+    }
+  },
+  "intro": {
+    "tagline": "Ihre Physio-Übungen, zu Hause"
+  },
+  "notFound": {
+    "metaTitle": "Seite nicht gefunden",
+    "title": "Diese Seite hat sich etwas zu weit gedehnt.",
+    "body": "Sie existiert nicht oder nicht mehr. Bei Ihnen ist nichts kaputt: Fangen wir von vorne an.",
+    "back": "Zurück zur Startseite"
+  },
+  "connectionError": {
+    "title": "Verbindungsproblem",
+    "body": "Wir können Ihre Sitzung gerade nicht prüfen, wahrscheinlich eine kurze Netzwerkstörung. Sie sind sehr wahrscheinlich noch angemeldet, und nichts bereits Gespeichertes geht verloren."
+  },
+  "cookies": {
+    "_review": "Übersetzungsentwurf: anwaltliche Prüfung vor dem Start nötig",
+    "text": "Diese Website verwendet nur Cookies, die für Ihre Anmeldung unbedingt erforderlich sind, keine Werbe- oder Reichweitenmessungs-Cookies. <link>Mehr erfahren</link>.",
+    "gotIt": "Verstanden"
+  },
+  "logo": {
+    "homeAria": "EasyPhysio, Startseite"
+  },
+  "guides": {
+    "metaTitle": "Ratgeber für Physios und Patienten",
+    "metaDescription": "EasyPhysio-Ratgeber: kostenlose Übungssoftware für Physios, Preisvergleich, Sportphysiotherapie-Betreuung, Heimübungen, HDS-Hosting, Übungen zu Hause.",
+    "title": "Ratgeber",
+    "intro": "Verständliche Erklärungen zur Übungsbetreuung zwischen den Physiotherapie-Terminen, für Behandelnde und ihre Patienten.",
+    "forKine": "Für Physios",
+    "forPatient": "Für Patienten",
+    "kineTools": "Patienten betreuen und ein Tool wählen",
+    "kineRules": "Honorare, Regeln und Praxisführung",
+    "read": "Ratgeber lesen",
+    "updated": "Aktualisiert am {date}",
+    "byline": "Von <link>{name}</link>, Gründer von EasyPhysio",
+    "sources": "Quellen",
+    "authorTitle": "Wer diese Ratgeber schreibt",
+    "authorBody": "{name} hat EasyPhysio nach seiner eigenen Reha des vorderen Kreuzbands entwickelt. Diese Ratgeber beschreiben das Tool und die Organisation der Betreuung zwischen den Einheiten; sie ersetzen nicht den Rat Ihres Physios.",
+    "authorMore": "Seine Geschichte lesen",
+    "more": "Auch lesenswert",
+    "heading": "Übungsbetreuung zwischen den Physio-Terminen, einfach erklärt",
+    "breadcrumb": "Brotkrumennavigation",
+    "inlineKineButton": "Kostenloses Konto erstellen",
+    "inlinePatientButton": "Nachricht an meinen Physio ansehen",
+    "patientCtaNotInvited": "Noch nicht eingeladen? Nachricht an meinen Physio ansehen",
+    "openScreen": "Diesen Bildschirm in der Demo öffnen",
+    "downloadPdf": "PDF herunterladen",
+    "downloadWord": "Word-Version, bearbeitbar",
+    "downloadExcel": "Excel-Version mit Summen",
+    "downloadLetter": "PDF im US-Letter-Format",
+    "copyCard": {
+      "copy": "Kopieren",
+      "copied": "Kopiert"
+    },
+    "onThisPage": "Auf dieser Seite ({count} Abschnitte)",
+    "patientCtaTitle": "Hat Ihr Physio Sie eingeladen?",
+    "patientCtaBody": "Melden Sie sich an, um Ihr Programm zu sehen und die Einheit von heute zu machen.",
+    "tools": {
+      "fami": {
+        "title": "FAMI berechnen",
+        "intro": "Kreuzen Sie an, was Ihre Praxis erfüllt: Der Betrag wird nach der von der französischen Krankenversicherung veröffentlichten Staffel angezeigt.",
+        "required": "Die 5 Pflichtindikatoren ({amount})",
+        "req": {
+          "dmp": "DMP-kompatible Praxissoftware",
+          "sesam": "SESAM-Vitale-Spezifikation am 31.12. aktuell",
+          "scor": "Nutzung von SCOR",
+          "fse": "Mindestens 70 % elektronische Abrechnungen",
+          "mss": "Sichere Gesundheits-Mailbox"
+        },
+        "optional": "Optionale Indikatoren",
+        "opt": {
+          "coord": "Koordinierte Versorgung (ESP, CPTS, MSP…)",
+          "devices": "Vernetzte Medizingeräte",
+          "video": "Ausrüstung zur Videoübertragung"
+        },
+        "total": "Ihr geschätzter FAMI pro Jahr",
+        "missing": "Die 5 Pflichtindikatoren sind Voraussetzung: Ohne sie wird die Pauschale nicht gezahlt.",
+        "disclaimer": "Unverbindliche Schätzung auf Grundlage von ameli.fr (geprüft am 09.12.2026). Über Ihren Betrag entscheidet Ihre CPAM.",
+        "source": "ameli.fr, FAMI-Pauschale (geprüft am 09.12.2026)",
+        "howBase": "Grundpauschale, 5 Indikatoren erfüllt"
+      },
+      "refund": {
+        "title": "Eigenanteil berechnen",
+        "intro": "Geben Sie den Preis Ihrer Einheiten ein: Das Tool schätzt, was die Krankenversicherung, Ihre Zusatzversicherung und Sie zahlen.",
+        "price": "Tarif pro Einheit (€)",
+        "extra": "Zuzahlung pro Einheit (€)",
+        "sessions": "Anzahl der Einheiten",
+        "full": "Ich bin zu 100 % abgesichert (Langzeiterkrankung, Mutterschaft, Arbeitsunfall…)",
+        "mutuelle": "Meine Zusatzversicherung (mutuelle) übernimmt die restlichen 40 %",
+        "paid": "Insgesamt an den Physio gezahlt",
+        "insurance": "Von der Assurance Maladie erstattet",
+        "topUp": "Von Ihrer mutuelle erstattet",
+        "left": "Ihr Eigenanteil",
+        "franchise": "Darin {amount} medizinischer Selbstbehalt (1 € pro Einheit, höchstens 70 € im Jahr), den die mutuelle nicht übernehmen darf.",
+        "disclaimer": "Unverbindliche Schätzung (Satz 60 %, eine Einheit pro Tag, Zuzahlungen nicht von der mutuelle übernommen). Maßgeblich sind Ihre CPAM und Ihre mutuelle.",
+        "preset": "Art der Einheit (Tarif 2026, französisches Mutterland)",
+        "presetCustom": "Anderer Tarif (unten eingeben)",
+        "howInsurance": "Krankenversicherung: {rate} × {price} × {n} Einheiten − {franchise} Selbstbehalt = {amount}",
+        "howTopUp": "Zusatzversicherung: {rate} × {price} × {n} Einheiten = {amount}",
+        "howLeft": "Restbetrag: {paid} gezahlt − Erstattungen = {amount}"
+      },
+      "cotation": {
+        "title": "Physio-Abrechnungsziffer berechnen",
+        "intro": "Wählen Sie die Leistung: Das Tool nennt den Betrag der Einheit nach der französischen NGAP 2026, mit Wegegeld, Zuschlag und erstattetem Anteil.",
+        "act": "Leistung (NGAP-Ziffer und Koeffizient)",
+        "zone": "Praxisstandort",
+        "metro": "Französisches Mutterland",
+        "dom": "Überseedépartements (Guadeloupe, Martinique, Französisch-Guayana, Réunion, Mayotte)",
+        "surcharge": "Zuschlag",
+        "surchargeNone": "Keiner",
+        "surchargeSunday": "Sonntag oder Feiertag ({amount})",
+        "surchargeNight": "Nacht ({amount})",
+        "home": "Hausbesuch",
+        "distance": "Kilometer außerhalb des Ortes (hin und zurück)",
+        "mountain": "Berggebiet",
+        "full": "Zu 100 % abgesichert (Langzeiterkrankung für diese Reha, Arbeitsunfall, Mutterschaft…)",
+        "exempt": "Patient vom Selbstbehalt befreit (unter 18, CSS, AME, Schwangerschaft ab dem 6. Monat)",
+        "rowAct": "Einheit {code} {coef}",
+        "rowTravel": "Wegepauschale ({code})",
+        "rowIk": "Kilometergeld",
+        "rowSurcharge": "Zuschlag",
+        "total": "Abgerechnet insgesamt",
+        "insurance": "Anteil der Krankenversicherung ({rate} %, abzüglich Selbstbehalt)",
+        "rest": "Restbetrag (Zusatzversicherung oder Patient)",
+        "disclaimer": "Unverbindliche Schätzung auf Grundlage der auf ameli.fr veröffentlichten NGAP (Fassung vom 06.11.2026, geprüft am 15.12.2026). Ohne außergewöhnliche Zuzahlung; Selbstbehalt auf 4 € pro Tag und 70 € pro Jahr begrenzt. Maßgeblich ist Ihre CPAM.",
+        "howAct": "Einheit: {coef} ({code}) × {key} (Wert des Buchstabenschlüssels) = {amount}",
+        "howIk": "Kilometergeld: ({km} km − {ded} km Abzug) × {rate} pro km = {amount}",
+        "howInsurance": "Krankenversicherung: {rate} × {total} − {franchise} Selbstbehalt = {amount}"
+      },
+      "carpimko": {
+        "title": "CARPIMKO-Beitrag 2026 berechnen",
+        "intro": "Geben Sie Ihr Einkommen aus selbstständiger Physio-Tätigkeit (Reingewinn) ein: Der Beitrag wird je Versorgungssystem mit den von der CARPIMKO veröffentlichten Sätzen 2026 angezeigt.",
+        "income": "Jahreseinkommen aus selbstständiger Tätigkeit (€)",
+        "conv": "Vertragsphysio (zahlt in die ASV ein)",
+        "base": "Basisrente",
+        "compl": "Zusatzrente",
+        "asv": "ASV (Ihr Anteil)",
+        "id": "Invaliditäts- und Todesfallschutz",
+        "total": "Geschätzter CARPIMKO-Gesamtbetrag für das Jahr",
+        "monthly": "Etwa {amount} pro Monat.",
+        "howBase": "Basis: 8,73 % × {t1} + 1,87 % × {t2} = {amount}",
+        "howCompl": "Zusatz: 8,70 % × {base} (Basis zwischen 24.030 € und 144.180 €) = {amount}",
+        "howAsv": "ASV: 224 € (Physio-Anteil der Pauschale von 671 €) + 0,40 % × {income} = {amount}",
+        "howAsvNo": "ASV: nicht fällig, wenn Sie keine Vertragspraxis sind",
+        "howId": "Invalidität und Todesfall: Pauschale 1.022 €",
+        "disclaimer": "Schätzung für ein gleichbleibendes Einkommen, basierend auf der CARPIMKO-Seite (gelesen am 16.12.2026). Der ASV-Anteil von 0,40 % ist voll ausgewiesen: Die Seite nennt nicht, wie viel die Krankenversicherung übernimmt. Urssaf-Beiträge (Krankenversicherung, CSG-CRDS, Familienzulagen, CURPS) sind nicht enthalten. Maßgeblich ist Ihr Beitragsbescheid.",
+        "source": "carpimko.com, Beiträge nach Einkommen (gelesen am 16.12.2026)"
+      },
+      "embed": {
+        "title": "Diesen Rechner auf Ihrer Website einbinden",
+        "intro": "Kostenlos und ohne Registrierung: Fügen Sie diesen Code in eine Seite Ihrer Website ein (Praxis, Blog, Verband). Der Rechner bleibt bei Tarifänderungen aktuell.",
+        "copy": "Code kopieren",
+        "copied": "Code kopiert",
+        "preview": "Vorschau ansehen",
+        "poweredBy": "Rechner von",
+        "credit": "Kostenloser Rechner"
+      },
+      "share": {
+        "copy": "Link zu dieser Berechnung kopieren",
+        "copied": "Link kopiert",
+        "how": "So wird gerechnet",
+        "source": "Quelle: {source}",
+        "ngap": "NGAP, Fassung vom 06.11.2026, ameli.fr (gelesen am 15.12.2026)"
+      },
+      "patientPrices": {
+        "title": "Preis einer Physio-Einheit je nach Anlass",
+        "intro": "Tarife 2026 im französischen Mutterland bei einem Vertragsphysio. Mit einer Zusatzversicherung, die den Ticket modérateur abdeckt, zahlen Sie in jedem Fall 1 €.",
+        "colReason": "Anlass",
+        "colPrice": "Preis",
+        "colPaid": "Krankenversicherung",
+        "colLeft": "Rest ohne Zusatz",
+        "note": "Ärztlich verordnete Einheiten, zu 60 % erstattet abzüglich 1 € Selbstbehalt. Die Erstattung kann bei Langzeiterkrankungen (ALD), Mutterschaft oder Arbeitsunfällen 100 % betragen. Ihr Physio wählt die Ziffer für Ihre Situation: Der Preis kann um wenige Cent abweichen. Quelle: NGAP in der Fassung vom 6. November 2026, ameli.fr."
+      },
+      "ngapTable": {
+        "title": "Vollständige Tabelle der französischen Physio-Ziffern (NGAP) 2026",
+        "intro": "Alle {count} Ziffern in Titel XIV der NGAP in der Fassung vom 6. November 2026, mit dem Betrag im französischen Mutterland (Buchstabenschlüssel zu 2,21 €) und in den Überseedépartements (2,43 €).",
+        "search": "Suchen: Schulter, RAM, VKB…",
+        "colAct": "Leistung",
+        "colCode": "Ziffer",
+        "colMetro": "Mutterland",
+        "colDom": "Übersee",
+        "colDap": "Vorabgenehmigung",
+        "dapFrom": "ab Einheit {n}",
+        "dapBefore": "vor Beginn",
+        "none": "-",
+        "noResult": "Keine passende Ziffer.",
+        "note": "Gekürzte Bezeichnungen. Im Zweifel gilt der NGAP-Text auf ameli.fr. Die Vorabgenehmigung wird für Situationen angegeben, die unter ein Protokoll fallen. Bei Kreuzschmerzen und Nackenschmerzen ist sie ab der 16. Einheit erforderlich, oder ab der 31., wenn in den vorangegangenen 12 Monaten bereits 30 Einheiten erstattet wurden."
+      }
+    },
+    "summary": "Kurz gesagt",
+    "faq": "Häufige Fragen",
+    "inlineKineCall": "Erstes Gespräch buchen",
+    "tocTitle": "Auf dieser Seite",
+    "ctaDemo": "Demo öffnen",
+    "ctaPatientDemo": "Patienten-App ansehen",
+    "cta": {
+      "software": {
+        "title": "Machen Sie sich selbst ein Bild",
+        "body": "Der komplette Physio-Bereich mit fiktiven Patienten. Ohne Registrierung."
+      },
+      "followUp": {
+        "title": "Ein Blick in die Patientenakte",
+        "body": "Absolvierte Einheiten und bewertete Schmerzen, Woche für Woche. Ohne Registrierung."
+      },
+      "video": {
+        "title": "Eine gefilmte Einheit zusammenstellen",
+        "body": "Übungen wählen und sehen, was der Patient erhält. Ohne Registrierung."
+      },
+      "paid": {
+        "title": "So wird Ihre Betreuung bezahlt",
+        "body": "Preis festlegen und sehen, was der Patient zahlt. 0 % Provision. Ohne Registrierung."
+      },
+      "office": {
+        "title": "Und die Übungen zu Hause?",
+        "body": "EasyPhysio zeigt Ihnen, wer sie gemacht hat. Für Physios kostenlos, neben Ihrer Abrechnungssoftware."
+      },
+      "patient": {
+        "title": "Ihr Programm, angeleitet auf dem Handy",
+        "body": "Ihr Physio lädt Sie ein. Die Nachricht an Ihren Physio ist schon formuliert."
+      }
+    }
+  },
+  "kineStats": {
+    "metaTitle": "Wie viele Physios gibt es in Frankreich? 2026 nach Département",
+    "metaDescription": "111.384 Physiotherapeutinnen und Physiotherapeuten in Frankreich am 1. Januar 2026, also 161 je 100.000 Einwohner. Karte, Tabelle nach Département und Daten zum Herunterladen.",
+    "heading": "Wie viele Physios gibt es in Frankreich? Zahlen 2026 nach Département",
+    "intro": "Am 1. Januar 2026 waren in Frankreich 111.384 Physiotherapeutinnen und Physiotherapeuten tätig, also 161 je 100.000 Einwohner. Innerhalb des französischen Mutterlands schwankt die Quote aber um das Fünffache, von Seine-Saint-Denis bis Hautes-Alpes.",
+    "updated": "Daten der DREES vom 2. Juli 2026, Insee-Einwohnerzahlen zum 1. Januar 2026. Seite aktualisiert am 14. Dezember 2026.",
+    "fact1Value": "111.384",
+    "fact1Label": "tätige Physios am 1. Januar 2026",
+    "fact2Value": "+32 %",
+    "fact2Label": "seit 2017 (84.449 Physios), also rund 3 % pro Jahr",
+    "fact3Value": "83 %",
+    "fact3Label": "arbeiten ganz oder teilweise in eigener Praxis",
+    "fact4Value": "40 %",
+    "fact4Label": "sind unter 35; das Durchschnittsalter beträgt 40,2 Jahre",
+    "mapTitle": "Physiotherapeutinnen und Physiotherapeuten je 100.000 Einwohner, 1. Januar 2026",
+    "mapHint": "Fahren Sie über ein Département oder tippen Sie darauf, um die Zahlen zu sehen.",
+    "mapActive": "{name}: {density} Physios je 100.000 Einwohner ({count} Physios)",
+    "mapAlt": "Karte Frankreichs mit den Physiotherapeutinnen und Physiotherapeuten je 100.000 Einwohner nach Département im Jahr 2026. Die Zahlen stehen auch in der Tabelle unten.",
+    "legend": "Je 100.000 Einwohner",
+    "bin1": "unter 100",
+    "bin2": "100 bis 130",
+    "bin3": "130 bis 170",
+    "bin4": "170 bis 220",
+    "bin5": "220 und mehr",
+    "overseas": "Übersee",
+    "tableTitle": "Zahlen nach Département",
+    "search": "Département suchen",
+    "noResult": "Kein passendes Département.",
+    "colDep": "Département",
+    "colCount": "Physios",
+    "colDensity": "Je 100.000",
+    "colLib": "Davon selbstständig oder gemischt",
+    "colGrowth": "Seit 2017",
+    "readTitle": "Was die Zahlen zeigen",
+    "read1": "Am besten versorgt sind die Départements Hautes-Alpes (364,7 Physios je 100.000 Einwohner), Pyrénées-Orientales (324,2), Pyrénées-Atlantiques (311,6) und Hérault (287,2). Berge und Südküste führen die Rangliste an.",
+    "read2": "Am anderen Ende haben 23 Départements weniger als 100 Physios je 100.000 Einwohner; dort leben rund 13 Millionen Menschen. Im Mutterland sind die Quoten in Seine-Saint-Denis (69,5), Eure-et-Loir (70,9), Oise (72,6) und Aisne (73,6) am niedrigsten. In Übersee liegen Französisch-Guayana (56,3) und Mayotte (22,5) noch darunter, während Martinique, Réunion und Guadeloupe deutlich über dem Durchschnitt liegen.",
+    "read3": "Zwischen 2017 und 2026 ist die Zahl der Physios fast überall gestiegen. Nur zwei Départements haben etwas weniger als 2017: Nièvre (202 statt 206) und Oise (600 statt 611).",
+    "reuseTitle": "Diese Daten weiterverwenden",
+    "reuseBody": "Karte und Tabelle dürfen frei weiterverwendet werden, auch in einem Artikel, einer Abschlussarbeit oder einem regionalen Gesundheitsbericht, unter der französischen Open Licence 2.0: Nennen Sie einfach die Quellen.",
+    "dlCsv": "Tabelle (CSV)",
+    "dlPng": "Karte (PNG, auf Französisch)",
+    "dlSvg": "Karte (SVG, auf Französisch)",
+    "citation": "Zitierweise: „Zahl der Physiotherapeutinnen und Physiotherapeuten nach französischem Département am 1. Januar 2026“, DREES (RPPS) und Insee, Berechnungen EasyPhysio, {url}",
+    "methodTitle": "Methode und Grenzen",
+    "method1": "Die Kopfzahlen stammen aus der Datei der DREES (Statistikamt des Gesundheitsministeriums) auf Grundlage des RPPS-Registers: Fachkräfte mit mindestens einer laufenden Tätigkeit, angestellt oder selbstständig, Vertretungen eingeschlossen, gezählt im Département ihrer letzten Tätigkeit.",
+    "method2": "Die Quoten berechnen wir selbst: Kopfzahl am 1. Januar 2026 geteilt durch die Insee-Einwohnerzahl zum selben Datum. In der am 14. Dezember 2026 heruntergeladenen DREES-Datei ist die Dichtespalte 2026 mit der von 2025 identisch, daher haben wir sie nicht verwendet. Auf 2025 angewandt, stimmt unsere Methode bis auf 0,3 % mit den DREES-Dichten überein.",
+    "method3": "Die Zahlen der Angestellten für 2026 sind vorläufig und werden von der DREES revidiert. Die Einwohnerzahl von Mayotte ist eine Schätzung aus der Zeit vor der letzten Volkszählung. Korsika wird wie bei der DREES als ein Gebiet ausgewiesen. Eine Dichte misst weder Wartezeiten noch Versorgungsbedarf.",
+    "srcDrees": "DREES: Demografie der Gesundheitsberufe seit 2012 (Datei Physiotherapie, RPPS 2017-2026, auf Französisch)",
+    "srcInsee": "Insee: Bevölkerungsschätzungen zum 1. Januar 2026 nach Département (auf Französisch)",
+    "faqTitle": "Häufige Fragen",
+    "q1": "Wie viele Physiotherapeutinnen und Physiotherapeuten gibt es 2026 in Frankreich?",
+    "a1": "Laut DREES waren am 1. Januar 2026 im Mutterland und in Übersee zusammen 111.384 Physiotherapeutinnen und Physiotherapeuten tätig. Das sind 32 % mehr als 2017.",
+    "q2": "Wie hoch ist die Physio-Dichte in Frankreich?",
+    "a2": "Im Durchschnitt 161 Physiotherapeutinnen und Physiotherapeuten je 100.000 Einwohner am 1. Januar 2026, innerhalb des Mutterlands von 69,5 in Seine-Saint-Denis bis 364,7 in Hautes-Alpes.",
+    "q3": "Welches französische Département hat die wenigsten Physios?",
+    "a3": "Im Verhältnis zur Bevölkerung hat Mayotte die niedrigste Quote (22,5 je 100.000 Einwohner), gefolgt von Französisch-Guayana (56,3). Im Mutterland ist es Seine-Saint-Denis (69,5), dann Eure-et-Loir (70,9).",
+    "q4": "Wie viele französische Physios arbeiten in eigener Praxis?",
+    "a4": "81 % arbeiten ausschließlich selbstständig (90.084), 2,5 % kombinieren Selbstständigkeit und Anstellung (2.812). Die übrigen sind angestellt, in Kliniken oder anderswo.",
+    "datasetDescription": "Zahl und Dichte der Physiotherapeutinnen und Physiotherapeuten nach französischem Département am 1. Januar 2026, mit Veränderung seit 2017. Quellen: DREES (RPPS) und Insee, Berechnungen EasyPhysio.",
+    "guidesTeaser": "Wie viele Physios gibt es in jedem französischen Département? Karte und Zahlen 2026",
+    "dep": {
+      "metaTitle": "Physios in {name} ({code}): Zahlen 2026",
+      "metaDescription": "{name} ({code}): {count} Physiotherapeutinnen und Physiotherapeuten am 1. Januar 2026, {density} je 100.000 Einwohner (Frankreich: {national}). Entwicklung seit 2017, Regionalvergleich.",
+      "breadcrumb": "Physio-Zahlen",
+      "heading": "Physiotherapeutinnen und Physiotherapeuten in {name} ({code}): Zahlen 2026",
+      "intro": "{name} ({code}, Region {region}): {count} Physiotherapeutinnen und Physiotherapeuten am 1. Januar 2026, also {density} je 100.000 Einwohner. Der französische Durchschnitt liegt bei {national} je 100.000.",
+      "updated": "Daten von DREES (RPPS) und Insee zum 1. Januar 2026, veröffentlicht im Juli 2026.",
+      "factCount": "Physios am 1. Januar 2026",
+      "factDensity": "je 100.000 Einwohner (Frankreich: {national})",
+      "factLib": "selbstständige Physios je 100.000 (Frankreich: {national})",
+      "factGrowth": "seit 2017 (Frankreich: {national})",
+      "compareTitle": "Im Vergleich zum übrigen Frankreich",
+      "compareAbove": "Mit {density} Physios je 100.000 Einwohner liegt das Département {gap} % über dem Landesdurchschnitt. Bei der Dichte belegt es Platz {rank} von {total} (1. = die meisten Physios je Einwohner).",
+      "compareBelow": "Mit {density} Physios je 100.000 Einwohner liegt das Département {gap} % unter dem Landesdurchschnitt. Bei der Dichte belegt es Platz {rank} von {total} (1. = die meisten Physios je Einwohner).",
+      "comparePop": "Bei rund {pop} Einwohnern entspricht das einem Physio je {per} Personen (Frankreich: einem je {perNational}).",
+      "trendTitle": "Entwicklung seit 2017",
+      "trendUp": "Im Département stieg die Zahl der Physios von {n2017} (2017) auf {n2026} (2026), {growth}. Im selben Zeitraum verzeichnete Frankreich {national}.",
+      "trendDown": "Im Département sank die Zahl der Physios von {n2017} (2017) auf {n2026} (2026), {growth}: eines der wenigen Départements mit Verlusten, während Frankreich {national} verzeichnete.",
+      "trendFaster": "Das ist ein schnelleres Wachstum als im Landesdurchschnitt.",
+      "trendSlower": "Das ist ein langsameres Wachstum als im Landesdurchschnitt.",
+      "regionTitle": "In der Region {region}",
+      "regionRank": "Innerhalb der Region belegt das Département bei der Physio-Dichte Platz {rank} von {count}.",
+      "regionAlone": "Die Region {region} hat in diesen Daten nur ein Département.",
+      "mapAlt": "Karte der Region {region}: Physio-Dichte nach Département, {name} hervorgehoben.",
+      "colDep": "Département",
+      "colCount": "Physios 2026",
+      "colDensity": "Je 100.000",
+      "colGrowth": "Seit 2017",
+      "neighboursTitle": "Départements mit ähnlicher Dichte",
+      "patientTitle": "Was diese Zahlen für Patienten bedeuten",
+      "patientLow": "Mit weniger als 100 Physios je 100.000 Einwohner gehört das Département zu den am schlechtesten versorgten in Frankreich: Bis zum ersten Termin kann es länger dauern als anderswo. In bestimmten Einrichtungen (Gesundheitszentren, teilnehmende CPTS) können Sie ohne Verordnung zum Physio.",
+      "patientMid": "Die Dichte liegt nahe am Landesdurchschnitt. Wartezeiten unterscheiden sich vor allem von Ort zu Ort und zwischen Stadt und Land.",
+      "patientHigh": "Das Département hat deutlich mehr Physios je Einwohner als der Durchschnitt. Das Angebot unterscheidet sich dennoch zwischen Städten und ländlichen Gebieten.",
+      "guidesTitle": "Nützliche Ratgeber",
+      "faq1q": "Wie viele Physiotherapeutinnen und Physiotherapeuten gibt es in {name} ({code})?",
+      "faq1a": "{count} Physiotherapeutinnen und Physiotherapeuten am 1. Januar 2026 laut DREES (RPPS-Register), davon {lib} selbstständige je 100.000 Einwohner. 2017 waren es {n2017}.",
+      "faq2q": "Gibt es in {name} ({code}) einen Physio-Mangel?",
+      "faq2aBelow": "Mit {density} Physios je 100.000 Einwohner gegenüber durchschnittlich {national} liegt das Département {gap} % unter dem Landesdurchschnitt ({rank} von {total}).",
+      "faq2aAbove": "Im Durchschnitt nicht: Mit {density} Physios je 100.000 Einwohner gegenüber {national} in Frankreich liegt es {gap} % darüber ({rank} von {total}). In manchen Orten kann das Angebot trotzdem dünn sein.",
+      "allDeps": "Karte und Tabelle aller {total} Départements ansehen",
+      "sourceNote": "Quellen: DREES, La démographie des professionnels de santé (RPPS, veröffentlicht am 2. Juli 2026, Licence Ouverte 2.0); Insee-Bevölkerungsschätzungen zum 1. Januar 2026. Dichten von EasyPhysio berechnet. Korsika zusammengefasst (2A und 2B).",
+      "reuse": "Diese Zahlen dürfen mit Quellenangabe frei weiterverwendet werden: „DREES (RPPS) und Insee, Berechnung EasyPhysio, easyphysio.fr“.",
+      "listTitle": "Zahlen nach Département"
+    }
+  },
+  "kineCall": {
+    "metaTitle": "Ein erstes 10-Minuten-Gespräch buchen",
+    "metaDescription": "Wählen Sie Tag und Uhrzeit: In 10 Minuten erstellen wir gemeinsam das Übungsprogramm eines Ihrer Patienten. Für Physios kostenlos.",
+    "title": "Erstes Gespräch buchen.",
+    "lead": "Philippe, der Gründer von EasyPhysio, erstellt mit Ihnen ein Programm für einen Ihrer Patienten. Wenn Sie auflegen, ist es versandfertig. Kostenlos.",
+    "form": {
+      "pickTitle": "Uhrzeit wählen",
+      "dayAria": "Tag des Gesprächs",
+      "timeAria": "Uhrzeit des Gesprächs, {date}",
+      "zone": "10 Min., Pariser Zeit",
+      "noSlots": "Alle Zeiten sind belegt. Schreiben Sie an contact@easyphysio.fr, wir finden eine andere.",
+      "change": "Uhrzeit ändern",
+      "detailsTitle": "{date} um {time} Uhr, Pariser Zeit",
+      "phone": "Ihre Telefonnummer mit Ländervorwahl",
+      "phonePlaceholder": "+49 1512 3456789",
+      "email": "Ihre E-Mail-Adresse",
+      "emailPlaceholder": "name@praxis.de",
+      "submit": "Gespräch buchen",
+      "sending": "Wird gebucht…",
+      "privacy": "Nur für dieses Gespräch verwendet. <link>Datenschutz</link>",
+      "bookedTitle": "Gebucht: {date} um {time} Uhr, Pariser Zeit.",
+      "calendarFile": "Apple oder Outlook",
+      "eventTitle": "EasyPhysio-Gespräch",
+      "bookedChange": "Etwas dazwischengekommen? Schreiben Sie von {email} an <mail>contact@easyphysio.fr</mail>.",
+      "errors": {
+        "email": "Prüfen Sie die Adresse: Vielleicht fehlt das @ oder die Endung (.de, .com).",
+        "phone": "Prüfen Sie die Nummer: Sie braucht mindestens 8 Ziffern.",
+        "taken": "Diese Zeit ist nicht mehr frei. Wählen Sie eine andere, Ihre Angaben bleiben erhalten.",
+        "busy": "Gerade zu viele Buchungen. Versuchen Sie es in einer Stunde erneut oder schreiben Sie an contact@easyphysio.fr.",
+        "failed": "Das Gespräch wurde nicht gebucht. Versuchen Sie es erneut oder schreiben Sie an contact@easyphysio.fr."
+      },
+      "calendarGoogle": "Zu Google Kalender hinzufügen",
+      "zoneVideo": "Videoanruf, 10 Min., Pariser Zeit",
+      "phoneBackup": "Telefon, falls das Video ausfällt",
+      "bookedVideo": "Der Video-Link ist unterwegs an {email}. Nichts da? Sehen Sie im Spam-Ordner nach.",
+      "bookedVideoLink": "Die E-Mail wurde nicht versendet: Bewahren Sie diesen Link auf, er ist der für den Videoanruf.",
+      "videoLink": "Link zum Videoanruf",
+      "bookedPhoneMailed": "Philippe ruft Sie unter {phone} an. Die Bestätigung ist unterwegs an {email}.",
+      "bookedPhone": "Philippe ruft Sie unter {phone} an.",
+      "bookedInvite": "Die Einladung mit dem Google-Meet-Link ist unterwegs an {email}. Nichts da? Sehen Sie im Spam-Ordner nach."
+    },
+    "questionsTitle": "Was Physios uns fragen",
+    "questions": {
+      "pay": {
+        "q": "Wer bezahlt?",
+        "aPilot": "Bis {date} niemand. Danach zahlt der Patient den Zugang zu EasyPhysio, je nach Bindung {low} bis {high} pro Monat. Den Preis Ihres Programms legen Sie frei fest, auch 0 €, und wir nehmen nichts davon.",
+        "a": "Der Patient zahlt den Zugang zu EasyPhysio, je nach Bindung {low} bis {high} pro Monat. Den Preis Ihres Programms legen Sie frei fest, auch 0 €, und wir nehmen nichts davon."
+      },
+      "legal": {
+        "q": "Darf ich dafür Geld verlangen?",
+        "a": "In Frankreich liegt das außerhalb des gesetzlichen Leistungskatalogs, und der Patient muss den Preis kennen, bevor er zustimmt. Anderswo prüfen Sie Ihre eigenen Regeln. Wenn Sie nichts berechnen möchten, setzen Sie Ihren Preis auf 0 €. <link>Die französischen Regeln, Text für Text</link>"
+      },
+      "tool": {
+        "q": "Ich nutze schon Wibbi oder Physitrack",
+        "a": "Deren Bibliothek ist viel größer als unsere. Wenn Sie sie täglich nutzen, behalten Sie sie. EasyPhysio lohnt einen Versuch, wenn Sie Übungen noch auf Papier oder mündlich mitgeben."
+      },
+      "data": {
+        "q": "Wohin gehen die Daten meiner Patienten?",
+        "a": "Nach Frankreich, zu Scalingo, einem für Gesundheitsdaten zertifizierten Hoster (HDS). Sie werden nie verkauft, und kein anderer Physio kann sie sehen."
+      }
+    },
+    "endButton": "Mein Gespräch buchen",
+    "mail": {
+      "subject": "Ihr EasyPhysio-Gespräch, {date} um {time} Uhr",
+      "event": "EasyPhysio-Gespräch",
+      "hello": "Guten Tag,",
+      "when": "Ihr Gespräch ist gebucht: {date} um {time} Uhr, Pariser Zeit. Es dauert 10 Minuten.",
+      "video": "So nehmen Sie per Video teil:\n{link}",
+      "phone": "Ich rufe Sie unter {phone} an.",
+      "prepare": "Denken Sie an einen Patienten, dem Sie bereits Übungen mitgeben: Wir erstellen sein Programm gemeinsam. Den Namen müssen Sie mir nicht nennen.",
+      "change": "Etwas dazwischengekommen? Antworten Sie auf diese E-Mail.",
+      "sign": "Philippe\nEasyPhysio",
+      "backup": "Telefon, falls das Video ausfällt: {phone}"
+    }
+  },
+  "productFeatures": {
+    "_review": "Übersetzungsentwurf: Formulierungen zu Abrechnung und Daten müssen geprüft werden",
+    "metaTitle": "Heimübungs-Software für Physios: die Funktionen von EasyPhysio",
+    "metaDescription": "Video-Übungsprogramme erstellen, Patienten auf dem Handy anleiten, absolvierte Einheiten und gemeldete Schmerzen sehen. Für Physios kostenlos. Mit Grenzen.",
+    "title": "Was macht EasyPhysio?",
+    "answer": "EasyPhysio ist eine Web-App für Heimübungsprogramme in der Physiotherapie. Sie erstellen ein Programm mit Übungsvideos, Ihr Patient folgt ihm auf dem Handy, und Sie sehen die absolvierten Einheiten und die gemeldeten Schmerzen. Für Physios ist sie kostenlos, und Gesundheitsdaten werden in Frankreich bei einem zertifizierten Gesundheitsdaten-Hoster (HDS) gespeichert.",
+    "demo": "Demo testen",
+    "account": "Konto erstellen",
+    "updated": "Seite geprüft am {date}",
+    "build": {
+      "title": "Wie erstellt man ein Programm?",
+      "body": "Beginnen Sie mit einer fertigen Einheit oder einer leeren Seite und stellen Sie dann jede Übung für diesen Patienten ein.",
+      "b1": "{count} Übungen auf Video, mit schriftlicher Anleitung",
+      "b2": "eigene Übungen, mit eigenem Video, wenn Sie eines haben",
+      "b3": "Sätze, Wiederholungen und Pausen legen Sie selbst fest",
+      "b4": "Änderungen an der Einheit eines Patienten wirken sich nicht auf die anderen aus",
+      "caption": "Das Programm von Thomas, einem fiktiven Patienten in der Demo."
+    },
+    "patient": {
+      "title": "Was sieht der Patient?",
+      "body": "Die Einheit von heute, eine Übung nach der anderen. Am Ende bewertet der Patient seine Schmerzen. Nichts zu installieren: Die App öffnet sich im Browser des Handys."
+    },
+    "follow": {
+      "title": "Was sehen Sie vor dem Termin?",
+      "body": "Absolvierte Einheiten, gemeldete Schmerzen und welche Patienten nicht mehr mitmachen. Sie ändern das Programm aus der Ferne, und eine Nachricht informiert den Patienten.",
+      "caption": "Die Seite eines fiktiven Patienten: seine Einheiten und seine Schmerzen."
+    },
+    "facts": {
+      "title": "Die wichtigsten Fakten",
+      "price": "Preis für Physios",
+      "priceV": "0 €, kein Abonnement, unbegrenzt viele Patienten",
+      "pricePatient": "Preis für Patienten",
+      "pricePatientV": "Siehe <link>Preisseite</link>",
+      "exercises": "Übungen",
+      "exercisesV": "{count} auf Video, dazu Ihre eigenen",
+      "languages": "Sprachen",
+      "languagesV": "Deutsch, Englisch, Französisch und Niederländisch, von jeder Person selbst gewählt",
+      "devices": "Geräte",
+      "devicesV": "Browser auf Computer, Tablet oder Handy",
+      "data": "Gesundheitsdaten",
+      "dataV": "In Frankreich bei Scalingo gespeichert, <link>für Gesundheitsdaten zertifiziert (HDS)</link>",
+      "countries": "Länder",
+      "countriesV": "Registrierung für Physios in den meisten Ländern möglich",
+      "publisher": "Entwickelt von",
+      "publisherV": "EasyPhysio, ein 2026 von Philippe Maupain gegründetes französisches Unternehmen"
+    },
+    "limits": {
+      "title": "Was macht EasyPhysio nicht?",
+      "body": "Besser, Sie wissen es, bevor Sie ein Konto erstellen.",
+      "b1": "keine Abrechnung mit Versicherungen oder Kassen",
+      "b2": "kein Kalender und keine Terminbuchung",
+      "b3": "keine Videosprechstunden und keine kamerabasierte Bewegungsanalyse",
+      "b4": "keine Entscheidungen an Ihrer Stelle: Sie wählen und passen die Übungen an",
+      "more": "Behalten Sie für den Rest Ihre Praxissoftware. Zum Vergleich mit anderen Tools siehe <link>den Vergleich von Heimübungs-Software</link>."
+    },
+    "abroad": {
+      "title": "Kann ich es in meinem Land nutzen?",
+      "body": "Sehr wahrscheinlich. Die gesamte App gibt es auf Deutsch, Englisch, Französisch und Niederländisch, und Physios in den meisten Ländern können sich mit ihrer beruflichen Registrierungsnummer anmelden.",
+      "b1": "In {payout} Ländern, darunter Großbritannien, Irland, USA, Kanada, Australien und Neuseeland, können Sie für Ihr Programm auf Ihr Bankkonto bezahlt werden.",
+      "b2": "Anderswo funktioniert die App genauso, aber Ihr Programm ist für den Patienten kostenlos.",
+      "b3": "Die Daten werden gemäß DSGVO in Frankreich gespeichert. Wir behaupten keine HIPAA-Konformität: Prüfen Sie die Gesundheitsdaten-Regeln Ihres Landes, bevor Sie einen Patienten einladen.",
+      "more": "Lokale Regeln und Preise:"
+    },
+    "faqTitle": "Häufige Fragen",
+    "faq": {
+      "q1": {
+        "q": "Muss der Patient eine App installieren?",
+        "a": "Nein. Patienten öffnen den Link oder QR-Code ihres Physios im Browser auf dem Handy."
+      },
+      "q2": {
+        "q": "Kann ich eigene Übungen hinzufügen?",
+        "a": "Ja. Sie schreiben die Anleitung und können ein eigenes Video anhängen. Die Übung funktioniert dann wie jede andere."
+      },
+      "q3": {
+        "q": "Ändert die App das Programm von selbst?",
+        "a": "Sie wählt nie Übungen für Sie aus. Meldet ein Patient Schmerzen, kann sie die geplante Steigerung verlangsamen, nie beschleunigen."
+      },
+      "q4": {
+        "q": "Kann ich es ohne Konto testen?",
+        "a": "Ja, die Demo steht allen offen, mit fiktiven Patienten."
+      }
+    }
+  },
+  "productPricing": {
+    "_review": "Übersetzungsentwurf: Abrechnungsformulierungen müssen geprüft werden",
+    "metaTitle": "EasyPhysio Preise 2026: für Physios kostenlos",
+    "metaDescription": "0 € für Physios, kein Abonnement, unbegrenzt viele Patienten. Was der Patient je Angebot zahlt und was der Physio erhält. Aktuelle Preise in Euro.",
+    "title": "Was kostet EasyPhysio?",
+    "answer": "EasyPhysio ist für Physios kostenlos: 0 €, kein Abonnement, unbegrenzt viele Patienten. Der Patient zahlt den Zugang, je nach Bindung {low} bis {high} € pro Monat, plus das Programm seines Physios zu dem Preis, den dieser festlegt (standardmäßig {kine} €).",
+    "pilot": "Pilotphase: Bis {date} ist der Zugang für alle Patienten kostenlos, ohne Bankkarte. Die Preise unten gelten danach.",
+    "demo": "Demo testen",
+    "account": "Konto erstellen",
+    "updated": "Preise geprüft am {date}",
+    "table": {
+      "title": "Was zahlt der Patient?",
+      "offer": "Angebot",
+      "access": "App-Zugang",
+      "programme": "Programm des Physios",
+      "total": "Monatlich gesamt",
+      "none": "Ohne Bindung",
+      "months": "{months} Monate Bindung",
+      "amount": "{value} €",
+      "note": "Gesamtbetrag mit dem Standardpreis des Programms ({kine} €). Das Programm wird nur in Monaten berechnet, in denen der Physio es aktualisiert. {trial} Tage kostenlose Testphase. Keine Umsatzsteuer ausgewiesen (französische Kleinunternehmerregelung, Art. 293 B CGI).",
+      "countryNote": "Dies sind die Preise in Frankreich. Der Preis richtet sich nach dem Land der Physiotherapiepraxis: Wo die Durchschnittseinkommen niedriger sind, ist er niedriger. Patientinnen und Patienten sehen immer den genauen Betrag, bevor sie bezahlen."
+    },
+    "who": {
+      "title": "Wohin fließt das Geld?",
+      "b1": "Der App-Zugang wird an EasyPhysio gezahlt.",
+      "b2": "Das Programm wird direkt an den Physio gezahlt. EasyPhysio nimmt keine Provision; nur die Kartengebühren von Stripe gehen ab.",
+      "b3": "Der Physio legt den Preis fest, von 0 bis 500 € pro Monat. Bei 0 € zahlt der Patient nur den Zugang."
+    },
+    "abroad": "Außerhalb Frankreichs zahlen Sie ebenfalls in Euro. Die App gibt es auf Deutsch, Englisch, Französisch und Niederländisch. Lokale Preise und Regeln:",
+    "calcTitle": "Und was erhalte ich?",
+    "compare": "Und andere Software? <link>Vergleichen Sie die Preise, entnommen von den Websites der Anbieter</link>.",
+    "faqTitle": "Häufige Fragen",
+    "faq": {
+      "q1": {
+        "q": "Gibt es versteckte Kosten für Physios?",
+        "a": "Nein. Kein Abonnement, keine Einrichtungsgebühr, keine Provision. Zahlt ein Patient für Ihr Programm, zieht Stripe von dieser Zahlung seine Kartengebühr ab, etwa 1,5 % + 0,25 € bei einer europäischen Karte. Bei anderen Karten können die Gebühren höher sein."
+      },
+      "q2": {
+        "q": "Kann der Patient jederzeit aufhören?",
+        "a": "Ja, in der App. Bei 3 oder 6 Monaten Bindung muss der Zugang bis zum Ende der gewählten Laufzeit bezahlt werden. Danach läuft er zum gleichen Preis Monat für Monat weiter."
+      },
+      "q3": {
+        "q": "Erstattet die Krankenversicherung die Kosten?",
+        "a": "Die französische Krankenversicherung nicht. Anderswo sollten Sie davon ausgehen, dass nicht, sofern der Versicherer Ihres Patienten nichts anderes bestätigt."
+      },
+      "q4": {
+        "q": "In welcher Währung sind die Preise?",
+        "a": "In Euro, in jedem Land. Beim Bezahlen kann Stripe dem Patienten den Betrag in seiner Währung anzeigen."
+      }
+    }
+  },
+  "handouts": {
+    "metaTitle": "Patientenblätter für die Physiotherapie zum Drucken: 4 kostenlose PDFs",
+    "metaDescription": "Erster Termin, Notizen zur Einheit, Übungsprotokoll, Schmerztagebuch: vier PDFs zum Drucken oder für die Praxis-Website. Ohne Registrierung.",
+    "title": "Vier Patientenblätter zum Drucken oder für Ihre Praxis-Website",
+    "answer": "Ihre Patienten bereiten ihren ersten Termin vor, notieren, was zu Hause zu tun ist, und kommen mit ihren Fragen zurück. Alle vier PDFs sind kostenlos, ohne Registrierung und dürfen auf Ihre eigene Website.",
+    "previewAlt": "Vorschau des Blatts „{title}“",
+    "download": "PDF herunterladen",
+    "letter": "Format US Letter",
+    "howTo": "So füllt man es aus",
+    "sheets": {
+      "rdv": {
+        "title": "Mein erster Physio-Termin",
+        "text": "Schicken Sie es mit der Terminbestätigung: was mitzubringen ist, weshalb die Person kommt und was sie zuerst wiedererlangen möchte. Mit einem Feld für Ihren Praxisstempel."
+      },
+      "seance": {
+        "title": "Was ich aus meiner Einheit mitnehme",
+        "text": "In den letzten zwei Minuten gemeinsam ausfüllen: was zu Hause zu tun ist, wie oft und an welchen Tagen. Zwei Blätter pro Seite, in der Mitte durchschneiden, mit einem Feld für Ihren Stempel."
+      },
+      "suivi": {
+        "title": "Übungsprotokoll, 4 Wochen",
+        "text": "Sieben Übungen, ein Kästchen pro Tag zum Ankreuzen und eine Zeile für Schmerzen. Patienten hängen es an den Kühlschrank und bringen es zur nächsten Einheit mit."
+      },
+      "douleur": {
+        "title": "Schmerztagebuch, 14 Tage",
+        "text": "Ein Wert von 0 bis 10 am Morgen, ein weiterer am Abend, und was die Person gerade tat. Eine Seite reicht für zwei Wochen."
+      }
+    },
+    "code": {
+      "title": "Auf Ihre Website einbinden",
+      "s1": "Kopieren Sie den Code unten in eine Seite Ihrer Website. In WordPress fügen Sie einen Block „Individuelles HTML“ hinzu; in Wix nutzen Sie „Code einbetten“.",
+      "s2": "Ein Blatt brauchen Sie nicht? Löschen Sie seine Zeile.",
+      "s3": "Ohne Code: Laden Sie die PDFs herunter und wie jede andere Datei auf Ihre Website hoch.",
+      "label": "Code zum Kopieren",
+      "copy": "Code kopieren",
+      "copied": "Code kopiert",
+      "heading": "Blätter zum Drucken",
+      "credit": "Blätter von"
+    },
+    "faqTitle": "Vor der Nutzung",
+    "faq": {
+      "q1": {
+        "q": "Müssen wir EasyPhysio nennen?",
+        "a": "Nein. Die letzte Zeile des Codes ist ein freiwilliger Hinweis: Behalten Sie ihn, wenn Sie möchten, sonst löschen Sie ihn. Die PDFs tragen unten eine kleine Angabe."
+      },
+      "q2": {
+        "q": "Dürfen wir viele Kopien drucken oder per E-Mail schicken?",
+        "a": "Ja, für Ihre Patienten so viele, wie Sie möchten. Wir bitten nur darum, sie nicht weiterzuverkaufen."
+      },
+      "q3": {
+        "q": "Enthalten die Blätter medizinische Ratschläge?",
+        "a": "Nein. Sie sind leer: Sie füllen sie aus, oder Ihr Patient mit Ihnen."
+      },
+      "q4": {
+        "q": "Was passiert mit dem, was der Patient einträgt?",
+        "a": "Es bleibt auf seinem Blatt Papier. Diese PDFs senden nichts an EasyPhysio oder sonst jemanden."
+      }
+    }
+  },
+  "productAbout": {
+    "_review": "Übersetzungsentwurf: Abrechnungsformulierungen müssen geprüft werden",
+    "metaTitle": "Was ist EasyPhysio? Preise, Bewertungen und Datenhosting",
+    "metaDescription": "Heimübungs-App für Physios, seit November 2026 verfügbar. Preise, Gesundheitsdaten-Hosting in Frankreich, Bewertungen, Anbieter und Grenzen auf einer Seite.",
+    "title": "Was ist EasyPhysio?",
+    "answer": "EasyPhysio ist eine französische Web-App, mit der Physiotherapeutinnen und Physiotherapeuten Video-Übungen verordnen und sehen, was Patienten zwischen den Einheiten tun. Sie ist für Physios kostenlos, mit unbegrenzt vielen Patienten, und Gesundheitsdaten werden in Frankreich bei einem für Gesundheitsdaten zertifizierten Anbieter (HDS) gehostet.",
+    "pilot": "Pilotphase: Bis {date} ist der Zugang für alle Patienten kostenlos, ohne Bankkarte.",
+    "updated": "Angaben geprüft am {date}",
+    "demo": "Demo testen",
+    "account": "Konto erstellen",
+    "facts": {
+      "title": "Die wichtigsten Fakten",
+      "what": "Was es ist",
+      "whatV": "Eine Web-App für Physios und Patienten, auf Computer, Tablet und Handy, auf Deutsch, Französisch, Englisch und Niederländisch. Nichts zu installieren.",
+      "open": "Ist die App verfügbar?",
+      "openV": "Ja. Physios können seit November 2026 in Frankreich und seit Dezember 2026 in den meisten Ländern ein Konto erstellen.",
+      "price": "Preis für Physios",
+      "priceV": "0 €, ohne Abonnement, ohne Provision und ohne Patientenlimit.",
+      "pricePatient": "Preis für Patienten",
+      "pricePatientV": "Je nach Bindung {low} bis {high} € pro Monat, plus das Programm des Physios zu dem Preis, den dieser festlegt (standardmäßig {kine} €). <link>Alle Preise</link>.",
+      "exercises": "Übungen",
+      "exercisesV": "{count} gefilmte Übungen. Physios können auch eigene hinzufügen, mit eigenem Video.",
+      "data": "Gesundheitsdaten",
+      "dataV": "In Frankreich bei Scalingo gehostet, zertifiziert nach dem französischen HDS-Schema für Gesundheitsdaten (LNE-Zertifikat Nr. 38436-2, gültig bis 11. September 2028). <link>So prüfen Sie einen HDS-Hoster</link>.",
+      "limits": "Was es nicht macht",
+      "limitsV": "Keine Abrechnung mit Versicherungen, kein Terminkalender, keine Videosprechstunden, keine kamerabasierte Bewegungsanalyse. Kein Business Associate Agreement (BAA) für US-Praxen. <link>Alle Funktionen</link>.",
+      "publisher": "Anbieter",
+      "publisherV": "Philippe Maupain, ein 2026 gegründetes französisches Unternehmen, Unternehmensnummer (SIREN) 132 628 306. <link>Impressum</link>.",
+      "contact": "Kontakt",
+      "contactV": "contact@easyphysio.fr"
+    },
+    "reviews": {
+      "title": "Was sagen Bewertungen über EasyPhysio?",
+      "body": "Es wurden noch keine Bewertungen veröffentlicht: Die App ist seit November 2026 für Physios verfügbar. Das sagen wir lieber, als Stimmen zu zeigen, die niemand prüfen kann. Machen Sie sich selbst ein Bild in der Demo, ohne Konto.",
+      "where": "Wenn Sie die App nutzen, gehört Ihre Bewertung, gut oder schlecht, auf <g2>G2</g2>, <capterra>Capterra</capterra>, <getapp>GetApp</getapp> oder <advice>Software Advice</advice>."
+    },
+    "who": {
+      "title": "Wer steht hinter EasyPhysio?",
+      "body": "Philippe Maupain hat EasyPhysio nach der eigenen Kreuzband-Reha entwickelt. Er ist kein Physiotherapeut: Die App stellt keine Diagnose, und der Physio wählt die Übungen für jeden Patienten aus.",
+      "names": "Mehrere Kliniken und Bildungsanbieter tragen ähnliche Namen, in Frankreich und im Ausland. Sie haben mit dieser App, deren Website easyphysio.fr ist, nichts zu tun."
+    },
+    "story": {
+      "title": "Warum ich EasyPhysio gegründet habe",
+      "p1": "Meine Kreuzband-Reha hat lange gedauert und war sehr schwierig.",
+      "p2": "Ich war oft zu Hause und wusste nicht, was ich tun sollte. Die Einheiten beim Physio sind nur ein Teil der Reha. Zwischen zwei Terminen ist man mit seinen Übungen allein.",
+      "p3": "Ich hätte mir eine App gewünscht, die mir zeigt, was zu tun ist, mit Übungen, die mein Physio ausgewählt hat. Genau das macht EasyPhysio: Der Physio bereitet das Programm vor, der Patient öffnet die Einheit und folgt den Videos.",
+      "signature": "Philippe Maupain, Gründer von EasyPhysio"
+    },
+    "fit": {
+      "abroad": "EasyPhysio gibt es auf Deutsch, Englisch, Französisch und Niederländisch, mit Preisen in Euro. Seiten nach Land:",
+      "title": "Für wen ist es gedacht?",
+      "yes": "Es passt, wenn Sie",
+      "y1": "ein Video-Übungsprogramm verschicken möchten, ohne ein Abonnement zu bezahlen;",
+      "y2": "wissen wollen, welche Einheiten gemacht wurden und wie stark sie geschmerzt haben;",
+      "y3": "dem Patienten schreiben und das Programm zwischen den Terminen anpassen wollen.",
+      "no": "Wählen Sie ein anderes Tool, wenn Sie Folgendes brauchen",
+      "n1": "Abrechnung oder Versicherungsanträge;",
+      "n2": "Terminkalender, vollständige Patientenakten oder Videoanrufe;",
+      "n3": "eine Bibliothek mit mehreren tausend Übungen: unsere hat {count} auf Video.",
+      "more": "Alternativen finden Sie in <link>unserem Vergleich von Übungssoftware für Physios</link>, mit den ermittelten Preisen."
+    },
+    "faqTitle": "Häufige Fragen",
+    "faq": {
+      "q1": {
+        "q": "Ist EasyPhysio für Physios wirklich kostenlos?",
+        "a": "Ja. Physios zahlen kein Abonnement und keine Provision. EasyPhysio finanziert sich über die Zugangsgebühr der Patienten. Nur die Kartengebühren von Stripe gehen ab, wenn ein Patient das Programm seines Physios bezahlt."
+      },
+      "q2": {
+        "q": "Ist EasyPhysio schon verfügbar?",
+        "a": "Ja, seit November 2026. Der Physio erstellt ein Konto auf easyphysio.fr und lädt dann Patienten ein. Patienten können sich nicht allein registrieren: Sie brauchen eine Einladung ihres Physios."
+      },
+      "q3": {
+        "q": "Wo werden die Patientendaten gespeichert?",
+        "a": "In Frankreich bei Scalingo, einem nach dem französischen HDS-Schema für Gesundheitsdaten zertifizierten Hoster. Sie werden nie verkauft. Patienten können in der App ihre Daten exportieren oder ihr Konto löschen."
+      },
+      "q4": {
+        "q": "Gibt es eine App im App Store oder bei Google Play?",
+        "a": "Noch nicht. EasyPhysio läuft im Browser des Handys. Eine Version für beide Stores ist in Vorbereitung."
+      }
+    }
+  }
+}

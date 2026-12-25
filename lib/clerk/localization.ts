@@ -74,10 +74,24 @@ const easyPhysioJA: Loc = {
   signUp: { ...ja.signUp, emailCode: { ...ja.signUp?.emailCode, formSubtitle: JA_CODE_HINT } },
   signIn: { ...ja.signIn, emailCode: { ...ja.signIn?.emailCode, subtitle: JA_CODE_HINT } },
 };
+// Néerlandais : les mêmes compléments qu'en français et en anglais.
+const nl = official(nlNL);
+const NL_CODE_HINT = "Voer de code uit je e-mail in. Niets ontvangen? Kijk in Reclame of spam.";
+const DE_CODE_HINT = "Geben Sie den Code aus unserer E-Mail ein. Nichts erhalten? Sehen Sie unter \u201eWerbung\u201c oder im Spam-Ordner nach.";
+const de = official(deDE);
 
 export const easyPhysioOthers = {
-  de: official(deDE),
-  nl: official(nlNL),
+  de: {
+    ...de,
+    signUp: { ...de.signUp, emailCode: { ...de.signUp?.emailCode, formSubtitle: DE_CODE_HINT } },
+    signIn: { ...de.signIn, emailCode: { ...de.signIn?.emailCode, subtitle: DE_CODE_HINT } },
+  },
+  nl: {
+    ...nl,
+    formFieldInputPlaceholder__signUpPassword: "Maak een wachtwoord aan",
+    signUp: { ...nl.signUp, emailCode: { ...nl.signUp?.emailCode, formSubtitle: NL_CODE_HINT } },
+    signIn: { ...nl.signIn, emailCode: { ...nl.signIn?.emailCode, subtitle: NL_CODE_HINT } },
+  },
   es: official(esES),
   it: official(itIT),
   pt: official(ptPT),

@@ -300,18 +300,22 @@ export default async function Home() {
         </Reveal>
 
         {/* ── Témoignages ──────────────────────────────────────── */}
-        <Reveal className="max-sm:order-[-1]">
-        <section className="mt-24 sm:mt-32 phone-land:mt-12 phone-land:grid phone-land:grid-cols-[1fr_3fr] phone-land:items-center phone-land:gap-5">
-          <h2 className="font-display max-w-xl text-2xl font-semibold leading-tight text-slate-900 sm:text-3xl phone-land:text-xl">
-            {t("testimonialsTitle1")}
-            <br className="sm:hidden" />{" "}
-            {t("testimonialsTitle2")}
-          </h2>
-          <FitToViewport>
-            <Testimonials />
-          </FitToViewport>
-        </section>
-        </Reveal>
+        {/* Ces témoignages sont des exemples (portraits générés, cabinets
+            français) : pas montrés aux lecteurs japonais. */}
+        {locale !== "ja" && (
+          <Reveal className="max-sm:order-[-1]">
+          <section className="mt-24 sm:mt-32 phone-land:mt-12 phone-land:grid phone-land:grid-cols-[1fr_3fr] phone-land:items-center phone-land:gap-5">
+            <h2 className="font-display max-w-xl text-2xl font-semibold leading-tight text-slate-900 sm:text-3xl phone-land:text-xl">
+              {t("testimonialsTitle1")}
+              <br className="sm:hidden" />{" "}
+              {t("testimonialsTitle2")}
+            </h2>
+            <FitToViewport>
+              <Testimonials />
+            </FitToViewport>
+          </section>
+          </Reveal>
+        )}
 
         {/* ── Tarifs ───────────────────────────────────────────── */}
         {/* Phase pilote (2026-12-07) : accès gratuit pour les patients jusqu'au

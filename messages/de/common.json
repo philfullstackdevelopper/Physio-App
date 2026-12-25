@@ -1,0 +1,38 @@
+{
+  "site": {
+    "homeTitle": "EasyPhysio: Heimübungs-App, kostenlos für Physios",
+    "tagline": "Reha, die zwischen den Terminen weitergeht",
+    "description": "Kostenlos für Physiotherapeuten, ohne Abonnement und ohne Patientenlimit: gefilmte Übungsprogramme, geführte Trainingseinheiten auf dem Handy, Schmerzverlauf.",
+    "descriptionPilot": "Kostenlos für Physiotherapeuten, ohne Abonnement oder Patientenlimit, und bis zum {date} auch für ihre Patienten: gefilmte Übungen, geführte Einheiten, Schmerzverlauf."
+  },
+  "language": {
+    "label": "Sprache",
+    "hint": "Sprache der App. Sie können sie jederzeit ändern.",
+    "saved": "Sprache gespeichert"
+  },
+  "error": {
+    "title": "Etwas ist schiefgelaufen",
+    "body": "Alles, was Sie bereits gespeichert haben, bleibt erhalten. Versuchen Sie es gleich noch einmal; wenn das Problem bestehen bleibt, laden Sie die Seite neu.",
+    "retry": "Erneut versuchen",
+    "home": "Zur Startseite"
+  },
+  "reviewBanner": "Übersetzung in Prüfung: Maßgeblich ist die französische Fassung.",
+  "webPush": {
+    "title": "Benachrichtigungen aktivieren",
+    "text": "Erhalten Sie Nachrichten Ihres Physios und Ihre Trainingserinnerung, auch bei geschlossener App.",
+    "enable": "Aktivieren",
+    "later": "Später"
+  },
+  "appSoon": {
+    "label": "Mobile App kommt bald",
+    "text": "Die EasyPhysio-App kommt bald für iPhone und Android.",
+    "notify": "Benachrichtigen",
+    "close": "Schließen",
+    "emailLabel": "Ihre E-Mail-Adresse",
+    "placeholder": "name@email.de",
+    "sending": "…",
+    "submit": "OK",
+    "thanks": "Notiert: Wir schreiben Ihnen, sobald die App da ist.",
+    "privacy": "Ihre E-Mail-Adresse wird nur genutzt, um Sie über den Start der App zu informieren."
+  }
+}

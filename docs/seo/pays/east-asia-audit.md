@@ -8,7 +8,7 @@ This is research by Claude from public pages, not legal advice. Everything marke
 
 ### How the law frames physiotherapists
 - A 理学療法士 (physiotherapist) is defined as someone who carries out physical therapy **under a physician's instruction** (医師の指示の下に). Physical therapy is defined for people with a physical disability, to restore basic movement ([理学療法士及び作業療法士法, art. 2](https://laws.e-gov.go.jp/law/340AC0000000137), read 25/12/2026).
-- A 2013 ministry notice (医政医発1127第3号) lets physios use their title for fall-prevention style guidance to people **without** a disability, where no medical treatment or assistance is involved ([summary in Arakawa City document](https://www.city.arakawa.tokyo.jp/documents/7383/251217rigakuryouhoushi.pdf); full text of the notice not read).
+- A 2013 ministry notice (医政医発1127第3号) lets physios use their title for fall-prevention style guidance to people **without** a disability, where no medical treatment or assistance is involved ([summary on PT-OT-ST.NET](https://www.pt-ot-st.net/index.php/topics/detail/380), a secondary source; the official text could not be read on 25/12/2026, the Arakawa City copy now returns 404).
 - Consequence: a physio working alone cannot treat patients with our tool. A physio in a hospital or clinic works inside the physician's instruction. A "self-pay studio" (自費リハビリ) must stay on the wellness side.
 
 ### Is a home exercise app medical device software (SaMD)? **Open, with a real risk**
