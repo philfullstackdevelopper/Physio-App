@@ -5,17 +5,29 @@
 
 import { VISIBLE_LOCALES, type Locale } from "@/i18n/locales";
 import type { CountryPage } from "@/lib/content/countryPages";
+import { cs } from "./cs";
 import { de } from "./de";
+import { el } from "./el";
 import { es } from "./es";
+import { hu } from "./hu";
+import { id } from "./id";
 import { it } from "./it";
+import { ja } from "./ja";
+import { ko } from "./ko";
 import { nl } from "./nl";
+import { pl } from "./pl";
 import { pt } from "./pt";
+import { ro } from "./ro";
+import { th } from "./th";
+import { tr } from "./tr";
+import { vi } from "./vi";
+import { zh } from "./zh";
 
 /** `hreflang` : langue + pays de la page principale d'un pays (« de-DE »). Une
  *  seule page par code ; les guides n'en ont pas. */
 export type LocalPage = CountryPage & { hreflang?: string };
 
-const PAGES: Partial<Record<Locale, LocalPage[]>> = { de, nl, es, it, pt };
+const PAGES: Partial<Record<Locale, LocalPage[]>> = { cs, de, el, es, hu, id, it, ja, ko, nl, pl, pt, ro, th, tr, vi, zh };
 
 export const LOCAL_PAGES = VISIBLE_LOCALES.flatMap((locale) => (PAGES[locale] ?? []).map((page) => ({ locale, page, path: `/${locale}/${page.slug}` })));
 

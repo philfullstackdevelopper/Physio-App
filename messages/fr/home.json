@@ -694,7 +694,8 @@
       "none": "Sans engagement",
       "months": "Engagement {months} mois",
       "amount": "{value} €",
-      "note": "Total calculé avec le prix par défaut du programme ({kine} €). Le programme n'est prélevé que les mois où le kiné le met à jour. Essai gratuit de {trial} jours. TVA non applicable, art. 293 B du CGI."
+      "note": "Total calculé avec le prix par défaut du programme ({kine} €). Le programme n'est prélevé que les mois où le kiné le met à jour. Essai gratuit de {trial} jours. TVA non applicable, art. 293 B du CGI.",
+      "countryNote": "Ces prix sont ceux de la France. Le montant dépend du pays du kiné : il est plus bas là où les revenus moyens sont plus bas. Le patient voit toujours le montant exact avant de payer."
     },
     "who": {
       "title": "Où va l'argent ?",

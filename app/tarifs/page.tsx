@@ -90,6 +90,7 @@ export default async function PricingPage() {
           </tbody>
         </table>
         <p className="mt-4 text-sm leading-relaxed text-slate-500">{t("table.note", { kine, trial: TRIAL_DAYS })}</p>
+        <p className="mt-2 text-sm leading-relaxed text-slate-500">{t("table.countryNote")}</p>
         <CountryLinks intro={t("abroad")} />
       </ProductSection>
 

@@ -1,0 +1,51 @@
+// =============================================================================
+// NIVEAU DE PRIX PAR PAYS (Philippe, 2026-12-25 : « fine tune price to make it
+// consistent relative to a specific country, without making differences too
+// outrageous between close countries »).
+//
+// Le modèle ne change pas : gratuit pour le kiné partout, le patient paie
+// l'accès, le kiné fixe son propre tarif s'il le souhaite. Seul le montant suit
+// le revenu du pays du KINÉ. Toujours en euros (Stripe affiche la monnaie du
+// patient). Rien n'est facturé pendant la phase pilote.
+//
+// Règle : revenu par habitant (Banque mondiale, RNB par habitant, 2025 ou
+// dernière année publiée, lu le 2026-12-25) comparé à la France.
+//   standard : 65 % et plus, territoires français et pays sans donnée
+//   medium   : 28 à 65 % ; un pays de l'Union européenne n'est jamais plus bas
+//   low      : 13 à 28 % ; un pays d'Europe n'est jamais plus bas
+//   lowest   : moins de 13 %
+// Un pays absent des listes est au niveau standard.
+// =============================================================================
+
+export type PriceLevel = "standard" | "medium" | "low" | "lowest";
+
+const COUNTRIES_BY_LEVEL: Record<Exclude<PriceLevel, "standard">, readonly string[]> = {
+  medium: [
+    "AG", "AR", "BB", "BG", "BH", "CL", "CN", "CR", "CW", "GR", "GY", "HR", "HU", "KN", "KZ", "LT", "LV", "ME",
+    "MU", "MX", "NR", "OM", "PA", "PL", "PT", "PW", "RO", "SC", "SK", "TR", "TT", "UY",
+  ],
+  low: [
+    "AL", "AM", "AZ", "BA", "BR", "BW", "BZ", "CO", "DM", "DO", "EC", "GA", "GD", "GE", "GT", "JM", "LC", "LY",
+    "MD", "MH", "MK", "MV", "MY", "PE", "PY", "RS", "TH", "TM", "TO", "TV", "UA", "VC", "ZA",
+  ],
+  lowest: [
+    "AF", "AO", "BD", "BF", "BI", "BJ", "BO", "BT", "CD", "CF", "CG", "CI", "CM", "CV", "DJ", "DZ", "EG", "ER",
+    "ET", "FJ", "FM", "GH", "GM", "GN", "GQ", "GW", "HN", "HT", "ID", "IN", "IQ", "JO", "KE", "KG", "KH", "KI",
+    "KM", "LA", "LB", "LK", "LR", "LS", "MA", "MG", "ML", "MM", "MN", "MR", "MW", "MZ", "NA", "NE", "NG", "NI",
+    "NP", "PG", "PH", "PK", "PS", "RW", "SB", "SD", "SL", "SN", "SO", "SR", "SS", "ST", "SV", "SZ", "TD", "TG",
+    "TJ", "TL", "TN", "TZ", "UG", "UZ", "VE", "VN", "VU", "WS", "YE", "ZM", "ZW",
+  ],
+};
+
+/** Centimes d'euro par mois : accès (1, 3, 6 mois d'engagement) et tarif conseillé du kiné. */
+export const LEVEL_PRICES: Record<Exclude<PriceLevel, "standard">, { platform: { plan_1m: number; plan_3m: number; plan_6m: number }; kineFollowUp: number }> = {
+  medium: { platform: { plan_1m: 599, plan_3m: 349, plan_6m: 269 }, kineFollowUp: 500 },
+  low: { platform: { plan_1m: 499, plan_3m: 299, plan_6m: 229 }, kineFollowUp: 400 },
+  lowest: { platform: { plan_1m: 299, plan_3m: 199, plan_6m: 149 }, kineFollowUp: 200 },
+};
+
+const LEVEL_OF = new Map(Object.entries(COUNTRIES_BY_LEVEL).flatMap(([level, codes]) => codes.map((c) => [c, level as Exclude<PriceLevel, "standard">] as const)));
+
+export function priceLevel(country: string): PriceLevel {
+  return LEVEL_OF.get(country) ?? "standard";
+}

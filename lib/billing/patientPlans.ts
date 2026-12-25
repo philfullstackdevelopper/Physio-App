@@ -30,6 +30,7 @@
 import { INTL_TAGS, type Locale } from "../../i18n/locales.ts";
 import { PATIENT_FREE_ACCESS_UNTIL } from "../launchFlags.ts";
 import { countryConfig, instructorCountry, kinePayoutsAvailable, type CurrencyCode } from "./countries.ts";
+import { LEVEL_PRICES, priceLevel } from "./priceLevels.ts";
 
 /** Programme du kiné, centimes, par mois où il met à jour le programme (honoraires). */
 export const KINE_FOLLOW_UP_CENTS = 600;
@@ -242,7 +243,10 @@ export function pricingForCountry(country: string | null | undefined): CountryPr
   if (!cfg?.enabled) return null;
   const prices = CURRENCY_PRICES[cfg.currency];
   if (!prices) return null;
-  return { ...prices, currency: cfg.currency, country: code, ...(cfg.kinePayouts ? {} : { kineFollowUp: 0 }) };
+  // Montant adapté au revenu du pays (lib/billing/priceLevels.ts) ; France inchangée.
+  const level = priceLevel(code);
+  const local = level === "standard" ? {} : LEVEL_PRICES[level];
+  return { ...prices, ...local, currency: cfg.currency, country: code, ...(cfg.kinePayouts ? {} : { kineFollowUp: 0 }) };
 }
 
 /** Montants France (euro) : valeur par défaut des écrans. */

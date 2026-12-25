@@ -43,7 +43,7 @@ These numbers are tiny. One click more or less means nothing yet.
 | Spain, Italy, Portugal | Later | No local language; decide on Spanish on 31 March |
 | Nordics, Central Europe, Greece | Not now | Language, strong local tools |
 | Morocco, Tunisia | Not now | Stripe can't pay physios there |
-| Japan, South Korea, China | Not now | Language and local rules |
+| Japan, India, South-East Asia, Korea, Taiwan | Open since 25 December | Philippe's decision; limits by country in `pays/asia.md` |
 
 ## What works almost everywhere
 
