@@ -43,7 +43,7 @@ export const de: LocalPage[] = [
     hreflang: "de-DE",
     checked: "2026-12-25",
     country: "Deutschland",
-    metaTitle: "Heimübungsprogramm-Software für Physios in Deutschland: Preise und Regeln",
+    metaTitle: "Heimübungsprogramm-Software in Deutschland: Preise, Regeln",
     description: "Was Software für Heimübungen kostet, was § 393 SGB V für Cloud-Dienste verlangt und eine Lösung, die für die Praxis kostenlos ist.",
     title: "Software für Heimübungsprogramme in Deutschland: Preise, Regeln, Grenzen",
     answer: "Für Software, mit der Sie Patienten ein Übungsprogramm für zu Hause geben, zahlen Sie in Deutschland je nach Anbieter rund 18 bis 39 € im Monat zuzüglich Mehrwertsteuer. EasyPhysio ist für die Praxis kostenlos. Vor dem Einsatz bei gesetzlich Versicherten klären Sie bitte die Frage zu § 393 SGB V weiter unten.",

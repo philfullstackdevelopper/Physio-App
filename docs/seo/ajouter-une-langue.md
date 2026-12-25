@@ -31,7 +31,7 @@ amount follows the physio's country (`lib/billing/priceLevels.ts`, World Bank in
 | Level | Access per month (no commitment / 3 months / 6 months) | Physio's suggested price | Examples |
 |---|---|---|---|
 | Standard | 6.99 / 3.99 / 2.99 euros | 6 euros | France, Germany, UK, Spain, Italy, US, Japan, Korea, Singapore, Hong Kong, Taiwan |
-| Medium | 5.99 / 3.49 / 2.69 euros | 5 euros | Portugal, Poland, Czechia, Greece, Romania, Turkey, Chile, Mexico |
+| Medium | 5.99 / 3.49 / 2.69 euros | 5 euros | Portugal, Poland, Greece, Romania, Turkey, Chile, Mexico |
 | Low | 4.99 / 2.99 / 2.29 euros | 4 euros | Thailand, Malaysia, Brazil, Serbia, Ukraine, South Africa |
 | Lowest | 2.99 / 1.99 / 1.49 euros | 2 euros | India, Vietnam, Philippines, Indonesia, Morocco, Egypt |
 

@@ -3,7 +3,7 @@
     "homeTitle": "EasyPhysio: oefenapp voor thuis, gratis voor fysiotherapeuten",
     "tagline": "Revalidatie die doorgaat tussen de afspraken",
     "description": "Gratis voor fysiotherapeuten, zonder abonnement en zonder patiëntenlimiet: gefilmde oefenprogramma’s, begeleide sessies op de telefoon, pijn bijhouden.",
-    "descriptionPilot": "Gratis voor fysiotherapeuten, zonder abonnement of patiëntenlimiet, en gratis voor hun patiënten tot {date}: gefilmde oefeningen, begeleide sessies, pijn bijhouden."
+    "descriptionPilot": "Gratis voor fysiotherapeuten, zonder abonnement of patiëntenlimiet, en tot {date} ook voor patiënten: gefilmde oefeningen, begeleide sessies, pijnverloop."
   },
   "language": {
     "label": "Taal",
