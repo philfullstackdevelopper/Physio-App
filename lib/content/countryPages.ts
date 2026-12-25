@@ -8,6 +8,7 @@
 // Marqueurs {low} {high} {kine} {trial} {pilot} : lib/billing/patientPlans.ts.
 
 import { OVERSEAS_ENGLISH_PAGES } from "./countries/overseas-english.ts";
+import { NL_NORDICS_PAGES } from "./countries/nl-nordics.ts";
 
 export interface CountrySection {
   heading: string;
@@ -329,6 +330,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
     ],
   },
   ...OVERSEAS_ENGLISH_PAGES,
+  ...NL_NORDICS_PAGES,
 ];
 
 export const COUNTRY_PATH = "/home-exercise-software";
