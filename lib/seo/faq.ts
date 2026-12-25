@@ -9,6 +9,7 @@ import {
   pilotFreeAccessActive,
 } from "@/lib/billing/patientPlans";
 import { SIGNUPS_OPEN } from "@/lib/launchFlags";
+import type { Locale } from "@/i18n/locales";
 
 // Questions et réponses de la FAQ de l'accueil (messages/<langue>/home.json,
 // home.faq). Une seule fonction pour l'affichage (components/FaqSection.tsx)
@@ -30,7 +31,7 @@ export function buildFaq(t: Translate, intlTag: string): { question: string; ans
   // Phase pilote (2026-12-07) : « Accès gratuit … Ensuite : après 10 jours offerts… ».
   const withPilot = (answer: string) =>
     pilotFreeAccessActive()
-      ? `${t("a6Pilot", { date: pilotEndLabel(intlTag.startsWith("en") ? "en" : "fr") })} ${answer.charAt(0).toLowerCase()}${answer.slice(1)}`
+      ? `${t("a6Pilot", { date: pilotEndLabel(intlTag.slice(0, 2) as Locale) })} ${answer.charAt(0).toLowerCase()}${answer.slice(1)}`
       : answer;
   const offers = t("offersJoin", { head: parts.slice(0, -1).join(", "), last: parts[parts.length - 1] });
   return [

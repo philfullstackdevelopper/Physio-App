@@ -77,7 +77,7 @@ export default async function CountryPageView({ page, url, locale }: { page: Cou
           {faq.map((f) => (
             <div key={f.question}>
               <h3 className="font-semibold text-slate-900">{f.question}</h3>
-              <p className="mt-1.5 leading-relaxed text-slate-600">{f.answer}</p>
+              <p className="mt-1.5 leading-relaxed text-slate-600"><RichText text={f.answer} locale={locale} /></p>
             </div>
           ))}
         </div>

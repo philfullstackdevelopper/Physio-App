@@ -276,7 +276,7 @@ export const de: LocalPage[] = [
     metaTitle: "Therapietreue bei Heimübungen: Was Studien wirklich messen",
     description: "Wie viele Patienten üben zu Hause? Zahlen aus Studien mit 21 bis 71 %, ihre Definitionen, ihre Grenzen und was damit zusammenhängt.",
     title: "Wie viele Patienten machen ihre Heimübungen? Die Zahlen aus den Studien",
-    answer: "Zwischen 21 und 71 %, je nach Studie und Definition. Eine einzige gültige Zahl gibt es nicht: 21 % befolgen in 23 Studien zur Sturzvorbeugung das ganze Programm, 35 % von 300 Patienten erreichen 70 %, und 61 % halten bei Nacken- oder Rückenschmerzen die Häufigkeit ein.",
+    answer: "Zwischen 21 und 71 %, je nach Studie und Definition. Eine einzige gültige Zahl gibt es nicht: 21 % befolgen in 23 Studien zur Sturzvorbeugung das ganze Programm, 35 % von 300 Patienten erreichen 70 %, und 61 % halten bei Nacken- oder Rückenschmerzen die Häufigkeit ein (71 % die Dauer).",
     sections: [
       {
         heading: "Die Studien im Vergleich",

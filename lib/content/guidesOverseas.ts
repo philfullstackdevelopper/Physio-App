@@ -2796,3 +2796,652 @@ OVERSEAS_GUIDES.push(
     },
   },
 );
+
+OVERSEAS_GUIDES.push(
+  {
+    slug: "prix-seance-kine-prive-royaume-uni",
+    audience: "patient",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    text: {
+      fr: {
+        title: "Prix d'une séance de kiné privée au Royaume-Uni",
+        seoTitle: "Prix d'un kiné privé au Royaume-Uni (2026)",
+        seoDescription: "Hors Londres, 9 tarifs publiés : premier bilan de 45 minutes entre 65 et 82,50 £, suivi de 30 minutes entre 49 et 60 £. Lu le 25/12/2026.",
+        description: "Les tarifs publiés par neuf structures en Angleterre, en Écosse, au pays de Galles et en Irlande du Nord.",
+        summary: "Hors Londres, dans les tarifs lus le 25/12/2026, un premier rendez-vous de 45 minutes coûte 65 à 82,50 £ et un suivi de 30 minutes 49 à 60 £. La physiothérapie du NHS est gratuite, avec parfois une longue attente.",
+        sections: [
+          {
+            heading: "Les tarifs lus",
+            paragraphs: [
+              "Neuf structures qui publient leurs prix. Ce n'est pas une moyenne nationale."
+            ],
+            table: {
+              columns: [
+                "Structure",
+                "Premier rendez-vous",
+                "Suivi"
+              ],
+              rows: [
+                [
+                  "Complete Physio, London",
+                  "£125 (45 min)",
+                  "£95 (30 min)"
+                ],
+                [
+                  "Loughborough University clinic",
+                  "£66 (environ 45 min)",
+                  "£54 (30 min)"
+                ],
+                [
+                  "Edinburgh Sports + Spinal",
+                  "£80 (45 min)",
+                  "£60 (30 min)"
+                ],
+                [
+                  "Prime Sports Physio, Edinburgh area",
+                  "£75 (jusqu'à 45 min)",
+                  "£55 (jusqu'à 30 min)"
+                ],
+                [
+                  "Nuffield Health Cardiff Bay",
+                  "£72 (45 min), non-adhérent",
+                  "£49 (30 min)"
+                ],
+                [
+                  "The Independent Physiotherapy Service, Wales",
+                  "£82.50 (45 min)",
+                  "£55 (30 min)"
+                ],
+                [
+                  "Belfast Back Care",
+                  "£65 (45 min)",
+                  "£49 (30 min)"
+                ],
+                [
+                  "Lower Limb Clinic, Belfast",
+                  "£70 (45 min)",
+                  "£55 (30 min)"
+                ],
+                [
+                  "Kingsbridge at Queen's PEC, Belfast",
+                  "£59 (durée non indiquée)",
+                  "£54"
+                ]
+              ]
+            }
+          },
+          {
+            heading: "Passer par le NHS",
+            paragraphs: [
+              "Le NHS indique que la physiothérapie y est gratuite, mais que la liste d'attente peut être longue. Dans de nombreuses zones, on peut s'adresser au service musculo-squelettique sans passer par son médecin généraliste."
+            ]
+          },
+          {
+            heading: "Avant de réserver",
+            paragraphs: [],
+            bullets: [
+              "Demandez la durée du premier rendez-vous et du suivi : elle change d'une structure à l'autre.",
+              "Si vous avez une assurance santé, demandez à l'assureur quels praticiens il reconnaît avant de réserver.",
+              "Vérifiez [l'inscription du praticien au registre](/guides/verifier-inscription-physiotherapeute-royaume-uni-irlande)."
+            ]
+          }
+        ],
+        faq: [
+          {
+            q: "Combien coûte un kiné privé au Royaume-Uni ?",
+            a: "Hors Londres, 65 à 82,50 £ pour un premier rendez-vous de 45 minutes dans les tarifs lus le 25/12/2026. Le cabinet londonien lu demande 125 £."
+          },
+          {
+            q: "La kinésithérapie est-elle gratuite au NHS ?",
+            a: "Oui, selon le NHS, avec parfois une longue attente."
+          }
+        ],
+        sources: [
+          {
+            label: "Complete Physio, London : page des tarifs (lue le 25/12/2026)",
+            url: "https://complete-physio.co.uk/pricing/"
+          },
+          {
+            label: "Loughborough University clinic : page des tarifs (lue le 25/12/2026)",
+            url: "https://www.lboro.ac.uk/sport/physiotherapy-clinic/prices/"
+          },
+          {
+            label: "Edinburgh Sports + Spinal : page des tarifs (lue le 25/12/2026)",
+            url: "https://physiotherapistsedinburgh.co.uk/prices-2026/"
+          },
+          {
+            label: "Prime Sports Physio, Edinburgh area : page des tarifs (lue le 25/12/2026)",
+            url: "https://primesportsphysio.co.uk/pricing/"
+          },
+          {
+            label: "Nuffield Health Cardiff Bay : page des tarifs (lue le 25/12/2026)",
+            url: "https://www.nuffieldhealth.com/physiotherapy/cardiff-bay"
+          },
+          {
+            label: "The Independent Physiotherapy Service, Wales : page des tarifs (lue le 25/12/2026)",
+            url: "https://www.theips.co.uk/fees.html"
+          },
+          {
+            label: "Belfast Back Care : page des tarifs (lue le 25/12/2026)",
+            url: "http://www.belfastbackcare.com/pricing/"
+          },
+          {
+            label: "Lower Limb Clinic, Belfast : page des tarifs (lue le 25/12/2026)",
+            url: "https://www.lower-limb.com/services/physiotherapy"
+          },
+          {
+            label: "Kingsbridge at Queen's PEC, Belfast : page des tarifs (lue le 25/12/2026)",
+            url: "https://kingsbridgeprivatehospital.com/services/sports-injury-clinic/"
+          },
+          {
+            label: "NHS : physiothérapie (page revue le 3 avril 2025, lue le 25/12/2026)",
+            url: "https://www.nhs.uk/tests-and-treatments/physiotherapy/"
+          }
+        ]
+      },
+      en: {
+        title: "How much does private physiotherapy cost in the UK?",
+        seoTitle: "Private physio prices in the UK (2026)",
+        seoDescription: "Outside London, 9 published price lists: £65 to £82.50 for a 45 minute first visit, £49 to £60 for a 30 minute follow-up. Read 25/12/2026.",
+        description: "Published prices from nine providers in England, Scotland, Wales and Northern Ireland.",
+        summary: "Outside London, in the price lists read on 25/12/2026, a 45 minute first appointment costs £65 to £82.50 and a 30 minute follow-up £49 to £60. NHS physiotherapy is free, sometimes with a long wait.",
+        sections: [
+          {
+            heading: "Published prices",
+            paragraphs: [
+              "Nine providers that publish their prices. This is a sample, not a national average."
+            ],
+            table: {
+              columns: [
+                "Provider",
+                "First appointment",
+                "Follow-up"
+              ],
+              rows: [
+                [
+                  "Complete Physio, London",
+                  "£125 (45 min)",
+                  "£95 (30 min)"
+                ],
+                [
+                  "Loughborough University clinic",
+                  "£66 (about 45 min)",
+                  "£54 (30 min)"
+                ],
+                [
+                  "Edinburgh Sports + Spinal",
+                  "£80 (45 min)",
+                  "£60 (30 min)"
+                ],
+                [
+                  "Prime Sports Physio, Edinburgh area",
+                  "£75 (up to 45 min)",
+                  "£55 (up to 30 min)"
+                ],
+                [
+                  "Nuffield Health Cardiff Bay",
+                  "£72 (45 min), non-member",
+                  "£49 (30 min)"
+                ],
+                [
+                  "The Independent Physiotherapy Service, Wales",
+                  "£82.50 (45 min)",
+                  "£55 (30 min)"
+                ],
+                [
+                  "Belfast Back Care",
+                  "£65 (45 min)",
+                  "£49 (30 min)"
+                ],
+                [
+                  "Lower Limb Clinic, Belfast",
+                  "£70 (45 min)",
+                  "£55 (30 min)"
+                ],
+                [
+                  "Kingsbridge at Queen's PEC, Belfast",
+                  "£59 (length not shown)",
+                  "£54"
+                ]
+              ]
+            }
+          },
+          {
+            heading: "Going through the NHS",
+            paragraphs: [
+              "The NHS says physiotherapy is free on the NHS but there may be a long waiting list. In many areas you can refer yourself to community musculoskeletal services without seeing a GP first."
+            ]
+          },
+          {
+            heading: "Before you book",
+            paragraphs: [],
+            bullets: [
+              "Ask how long the first and follow-up appointments last: it differs between providers.",
+              "If you have health insurance, ask the insurer which practitioners it recognises before you book.",
+              "Check [that the physiotherapist is registered](/guides/verifier-inscription-physiotherapeute-royaume-uni-irlande)."
+            ]
+          }
+        ],
+        faq: [
+          {
+            q: "How much is a private physio appointment in the UK?",
+            a: "Outside London, £65 to £82.50 for a 45 minute first appointment in the price lists read on 25/12/2026. The London clinic we read charges £125."
+          },
+          {
+            q: "Is physiotherapy free on the NHS?",
+            a: "Yes, according to the NHS, though there may be a long waiting list."
+          }
+        ],
+        sources: [
+          {
+            label: "Complete Physio, London: price page (read 25/12/2026)",
+            url: "https://complete-physio.co.uk/pricing/"
+          },
+          {
+            label: "Loughborough University clinic: price page (read 25/12/2026)",
+            url: "https://www.lboro.ac.uk/sport/physiotherapy-clinic/prices/"
+          },
+          {
+            label: "Edinburgh Sports + Spinal: price page (read 25/12/2026)",
+            url: "https://physiotherapistsedinburgh.co.uk/prices-2026/"
+          },
+          {
+            label: "Prime Sports Physio, Edinburgh area: price page (read 25/12/2026)",
+            url: "https://primesportsphysio.co.uk/pricing/"
+          },
+          {
+            label: "Nuffield Health Cardiff Bay: price page (read 25/12/2026)",
+            url: "https://www.nuffieldhealth.com/physiotherapy/cardiff-bay"
+          },
+          {
+            label: "The Independent Physiotherapy Service, Wales: price page (read 25/12/2026)",
+            url: "https://www.theips.co.uk/fees.html"
+          },
+          {
+            label: "Belfast Back Care: price page (read 25/12/2026)",
+            url: "http://www.belfastbackcare.com/pricing/"
+          },
+          {
+            label: "Lower Limb Clinic, Belfast: price page (read 25/12/2026)",
+            url: "https://www.lower-limb.com/services/physiotherapy"
+          },
+          {
+            label: "Kingsbridge at Queen's PEC, Belfast: price page (read 25/12/2026)",
+            url: "https://kingsbridgeprivatehospital.com/services/sports-injury-clinic/"
+          },
+          {
+            label: "NHS: physiotherapy (page reviewed 3 April 2025, read 25/12/2026)",
+            url: "https://www.nhs.uk/tests-and-treatments/physiotherapy/"
+          }
+        ]
+      }
+    }
+  },
+  {
+    slug: "reconnaissance-assureurs-physiotherapeute-royaume-uni",
+    audience: "kine",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    text: {
+      fr: {
+        title: "Se faire reconnaître par les assureurs santé au Royaume-Uni (physiothérapeutes)",
+        seoTitle: "Physio au Royaume-Uni : reconnaissance assureurs",
+        seoDescription: "Bupa, AXA Health, Aviva, Vitality, WPA : qui demande quoi aux physiothérapeutes. Pages des assureurs lues le 25/12/2026.",
+        description: "Ce que les pages officielles de cinq assureurs demandent à un physiothérapeute qui veut être reconnu.",
+        summary: "Bupa reconnaît le cabinet, avec un responsable inscrit à la CSP et au HCPC et cinq ans d'exercice. AXA Health reconnaît la personne après un an d'inscription HCPC. Aviva et Vitality passent par Healthcode.",
+        sections: [
+          {
+            heading: "En un tableau",
+            paragraphs: [],
+            table: {
+              columns: [
+                "Assureur",
+                "Ce que dit sa page"
+              ],
+              rows: [
+                [
+                  "Bupa",
+                  "Reconnaissance du cabinet. Responsable inscrit à la CSP et au HCPC, 5 ans d'exercice à temps plein. Chaque physio : CSP, HCPC, assurance professionnelle, vérification d'antécédents."
+                ],
+                [
+                  "AXA Health",
+                  "Personne. Au moins 1 an d'inscription complète au HCPC sans restriction, assurance professionnelle, factures électroniques."
+                ],
+                [
+                  "Aviva",
+                  "Nouvelles demandes seulement via le Private Practice Register de Healthcode."
+                ],
+                [
+                  "Vitality",
+                  "Demande via Healthcode ; accepter ses honoraires et ses conditions. Dans un cabinet, chaque praticien a sa propre reconnaissance."
+                ],
+                [
+                  "WPA",
+                  "Publie des conditions de reconnaissance, version de septembre 2024."
+                ]
+              ]
+            }
+          },
+          {
+            heading: "Ce qui revient",
+            paragraphs: [],
+            bullets: [
+              "Un numéro HCPC à jour.",
+              "Une assurance de responsabilité professionnelle en cours.",
+              "Un profil Healthcode, demandé ou recommandé par AXA Health, Aviva et Vitality."
+            ]
+          },
+          {
+            heading: "Ce que nous n'avons pas vérifié",
+            paragraphs: [
+              "Ces pages ne disent pas toutes si les réseaux acceptent de nouvelles demandes en ce moment. Demandez à l'assureur avant de compter dessus. Les honoraires acceptés sont fixés par chaque assureur."
+            ]
+          },
+          {
+            heading: "Et les exercices à domicile ?",
+            paragraphs: [
+              "EasyPhysio, que nous fabriquons, sert à envoyer des programmes d'exercices en vidéo ; il ne facture pas les assureurs. [Détails pour le Royaume-Uni](/en/home-exercise-software/uk). Voir aussi les [cotisations HCPC et CSP](/guides/cotisations-physiotherapeute-royaume-uni)."
+            ]
+          }
+        ],
+        faq: [
+          {
+            q: "Faut-il être membre de la CSP pour Bupa ?",
+            a: "Oui : la page Bupa demande l'inscription à la CSP et au HCPC à tous les physiothérapeutes du cabinet."
+          },
+          {
+            q: "Combien d'ancienneté pour AXA Health ?",
+            a: "Au moins un an d'inscription complète au HCPC, selon sa page lue le 25/12/2026."
+          }
+        ],
+        sources: [
+          {
+            label: "Bupa : réseau physiothérapie (lu le 25/12/2026)",
+            url: "https://www.bupa.co.uk/healthcare-professionals/for-your-role/therapists/physio-network"
+          },
+          {
+            label: "AXA Health : reconnaissance individuelle (lu le 25/12/2026)",
+            url: "https://provider.axahealth.co.uk/individual-provider-recognition"
+          },
+          {
+            label: "Aviva : praticiens (lu le 25/12/2026)",
+            url: "https://www.aviva.co.uk/health-insurance/providers/practitioners/"
+          },
+          {
+            label: "Vitality : thérapeutes (lu le 25/12/2026)",
+            url: "https://www.vitality.co.uk/healthcare-providers/i-am-a-therapist/"
+          },
+          {
+            label: "WPA : conditions de reconnaissance (lu le 25/12/2026)",
+            url: "https://www.wpa.org.uk/healthcare-providers/terms-of-recognition"
+          }
+        ]
+      },
+      en: {
+        title: "Insurer recognition for physiotherapists in the UK",
+        seoTitle: "UK physio insurer recognition: who asks what",
+        seoDescription: "Bupa, AXA Health, Aviva, Vitality and WPA: what each asks of a physiotherapist. Insurer pages read 25/12/2026.",
+        description: "What the official pages of five health insurers ask of a physiotherapist who wants to be recognised.",
+        summary: "Bupa recognises the practice, with a lead who is CSP and HCPC registered with five years' experience. AXA Health recognises individuals after one year of HCPC registration. Aviva and Vitality work through Healthcode.",
+        sections: [
+          {
+            heading: "At a glance",
+            paragraphs: [],
+            table: {
+              columns: [
+                "Insurer",
+                "What its page says"
+              ],
+              rows: [
+                [
+                  "Bupa",
+                  "Recognises the practice. Lead clinician registered with the CSP and HCPC, 5 years full time after qualifying. Every physio: CSP, HCPC, indemnity insurance, criminal record check."
+                ],
+                [
+                  "AXA Health",
+                  "Individuals. At least 1 year of full HCPC registration with a clean record, indemnity insurance, electronic invoices."
+                ],
+                [
+                  "Aviva",
+                  "New registrations only through Healthcode's Private Practice Register."
+                ],
+                [
+                  "Vitality",
+                  "Apply through Healthcode and accept its fees and terms. In a clinic, each therapist holds their own recognition."
+                ],
+                [
+                  "WPA",
+                  "Publishes terms of recognition, revised September 2024."
+                ]
+              ]
+            }
+          },
+          {
+            heading: "What keeps coming up",
+            paragraphs: [],
+            bullets: [
+              "A current HCPC registration.",
+              "Current professional indemnity insurance.",
+              "A Healthcode profile, required or recommended by AXA Health, Aviva and Vitality."
+            ]
+          },
+          {
+            heading: "What we did not check",
+            paragraphs: [
+              "These pages do not all say whether the networks are taking new applications now. Ask the insurer before you count on it. Each insurer sets the fees it accepts."
+            ]
+          },
+          {
+            heading: "What about home exercises?",
+            paragraphs: [
+              "EasyPhysio, which we make, sends video exercise programmes; it does not bill insurers. [Details for the UK](/en/home-exercise-software/uk). See also [HCPC and CSP fees](/guides/cotisations-physiotherapeute-royaume-uni)."
+            ]
+          }
+        ],
+        faq: [
+          {
+            q: "Do you need CSP membership for Bupa?",
+            a: "Yes: the Bupa page asks for CSP and HCPC registration from all physiotherapists at the practice."
+          },
+          {
+            q: "How much experience does AXA Health ask for?",
+            a: "At least one year of full HCPC registration, on its page read 25/12/2026."
+          }
+        ],
+        sources: [
+          {
+            label: "Bupa: physiotherapy network (read 25/12/2026)",
+            url: "https://www.bupa.co.uk/healthcare-professionals/for-your-role/therapists/physio-network"
+          },
+          {
+            label: "AXA Health: individual provider recognition (read 25/12/2026)",
+            url: "https://provider.axahealth.co.uk/individual-provider-recognition"
+          },
+          {
+            label: "Aviva: health practitioners (read 25/12/2026)",
+            url: "https://www.aviva.co.uk/health-insurance/providers/practitioners/"
+          },
+          {
+            label: "Vitality: therapists (read 25/12/2026)",
+            url: "https://www.vitality.co.uk/healthcare-providers/i-am-a-therapist/"
+          },
+          {
+            label: "WPA: terms of recognition (read 25/12/2026)",
+            url: "https://www.wpa.org.uk/healthcare-providers/terms-of-recognition"
+          }
+        ]
+      }
+    }
+  },
+  {
+    slug: "verifier-inscription-physiotherapeute-royaume-uni-irlande",
+    audience: "patient",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    text: {
+      fr: {
+        title: "Vérifier qu'un physiothérapeute est bien inscrit, au Royaume-Uni et en Irlande",
+        seoTitle: "Vérifier un physio au Royaume-Uni et en Irlande",
+        seoDescription: "Registre HCPC au Royaume-Uni, registre CORU en Irlande : comment chercher, ce que « Chartered » veut dire, où signaler. Lu le 25/12/2026.",
+        description: "Où vérifier l'inscription d'un physiothérapeute, ce que montre le registre et où faire un signalement.",
+        summary: "Au Royaume-Uni, cherchez la personne au registre du HCPC ; en Irlande, au registre de CORU. « Chartered » désigne l'adhésion à l'association professionnelle, en plus de l'inscription obligatoire.",
+        sections: [
+          {
+            heading: "Royaume-Uni : le registre HCPC",
+            paragraphs: [
+              "Choisissez la profession puis saisissez le nom de famille ou le numéro d'inscription. La fiche montre le nom, le statut, le numéro et une zone géographique approximative. « Registered » signifie sans restriction, avertissement ni condition d'exercice.",
+              "Une personne non inscrite n'apparaît pas. Le HCPC signale qu'elle peut exercer sous un autre nom ou avoir été radiée."
+            ]
+          },
+          {
+            heading: "Irlande : le registre CORU",
+            paragraphs: [
+              "Le titre « Physiotherapist » est protégé par la loi. Pour exercer en Irlande, il faut être inscrit chez CORU. Le lien « Check the Register » est sur la page d'accueil de coru.ie."
+            ]
+          },
+          {
+            heading: "Que veut dire « Chartered » ?",
+            paragraphs: [
+              "Au Royaume-Uni, un « chartered physiotherapist » est membre de la Chartered Society of Physiotherapy (CSP), en plus de son inscription au HCPC. En Irlande, le titre « Chartered Physiotherapist » est réservé aux membres de l'ISCP, dont l'annuaire permet de vérifier."
+            ]
+          },
+          {
+            heading: "Signaler un problème",
+            paragraphs: [],
+            bullets: [
+              "HCPC : toute personne peut signaler un doute sur l'aptitude d'un inscrit à exercer.",
+              "HCPC, usage abusif d'un titre : par écrit, avec des éléments, à ftp@hcpc-uk.org.",
+              "CORU : formulaire de plainte contre un praticien inscrit."
+            ]
+          }
+        ],
+        faq: [
+          {
+            q: "Comment vérifier un physio au Royaume-Uni ?",
+            a: "Sur le registre du HCPC, avec le nom de famille ou le numéro d'inscription."
+          },
+          {
+            q: "Un « chartered physiotherapist » est-il différent ?",
+            a: "C'est un physiothérapeute qui est aussi membre de son association professionnelle (CSP ou ISCP)."
+          }
+        ],
+        sources: [
+          {
+            label: "HCPC : comment consulter le registre (lu le 25/12/2026)",
+            url: "https://www.hcpc-uk.org/check-the-register/how-to-check/"
+          },
+          {
+            label: "HCPC : signaler un problème (lu le 25/12/2026)",
+            url: "https://www.hcpc-uk.org/concerns/raising-concerns/"
+          },
+          {
+            label: "HCPC : usage abusif d'un titre (lu le 25/12/2026)",
+            url: "https://www.hcpc-uk.org/concerns/what-we-investigate/misuse-of-title/"
+          },
+          {
+            label: "CSP : pourquoi un chartered physiotherapist (lu le 25/12/2026)",
+            url: "https://www.csp.org.uk/public-patient/find-physiotherapist/why-chartered-physiotherapist"
+          },
+          {
+            label: "CORU : questions fréquentes (lu le 25/12/2026)",
+            url: "https://www.coru.ie/public-protection/frequently-asked-questions/"
+          },
+          {
+            label: "CORU : faire une plainte (lu le 25/12/2026)",
+            url: "https://www.coru.ie/public-protection/fitness-to-practise/how-to-make-a-complaint-service-user-member-of-the-public/"
+          },
+          {
+            label: "ISCP : devenir membre (lu le 25/12/2026)",
+            url: "https://www.iscp.ie/become-a-member/"
+          },
+          {
+            label: "ISCP : trouver un physiothérapeute (lu le 25/12/2026)",
+            url: "https://www.iscp.ie/find-a-physio/"
+          }
+        ]
+      },
+      en: {
+        title: "How to check a physiotherapist is registered in the UK and Ireland",
+        seoTitle: "Check a physio is registered: UK and Ireland",
+        seoDescription: "HCPC register in the UK, CORU register in Ireland: how to search, what chartered means, where to report. Read 25/12/2026.",
+        description: "Where to check a physiotherapist's registration, what the register shows and where to raise a concern.",
+        summary: "In the UK, look the person up on the HCPC register; in Ireland, on the CORU register. Chartered means membership of the professional body on top of the compulsory registration.",
+        sections: [
+          {
+            heading: "UK: the HCPC register",
+            paragraphs: [
+              "Choose the profession, then enter the surname or registration number. The entry shows the name, status, number and approximate area of work. Registered means no restrictions, cautions or conditions of practice.",
+              "Someone who is not registered does not show. The HCPC notes they may be using a different name or may have been removed."
+            ]
+          },
+          {
+            heading: "Ireland: the CORU register",
+            paragraphs: [
+              "The title Physiotherapist is protected by law. To work as a physiotherapist in Ireland you must be registered with CORU. The Check the Register link is on the coru.ie home page."
+            ]
+          },
+          {
+            heading: "What does chartered mean?",
+            paragraphs: [
+              "In the UK, a chartered physiotherapist is a member of the Chartered Society of Physiotherapy (CSP), as well as being registered with the HCPC. In Ireland, only ISCP members may use the title Chartered Physiotherapist, and its directory lets you check."
+            ]
+          },
+          {
+            heading: "Raising a concern",
+            paragraphs: [],
+            bullets: [
+              "HCPC: anyone can raise a concern about a registrant's fitness to practise.",
+              "HCPC, misuse of a title: in writing, with evidence, to ftp@hcpc-uk.org.",
+              "CORU: a complaint form for registered practitioners."
+            ]
+          }
+        ],
+        faq: [
+          {
+            q: "How do I check a physiotherapist in the UK?",
+            a: "On the HCPC register, with their surname or registration number."
+          },
+          {
+            q: "Is a chartered physiotherapist different?",
+            a: "They are a physiotherapist who is also a member of the professional body (CSP or ISCP)."
+          }
+        ],
+        sources: [
+          {
+            label: "HCPC: how to check the register (read 25/12/2026)",
+            url: "https://www.hcpc-uk.org/check-the-register/how-to-check/"
+          },
+          {
+            label: "HCPC: raising concerns (read 25/12/2026)",
+            url: "https://www.hcpc-uk.org/concerns/raising-concerns/"
+          },
+          {
+            label: "HCPC: misuse of title (read 25/12/2026)",
+            url: "https://www.hcpc-uk.org/concerns/what-we-investigate/misuse-of-title/"
+          },
+          {
+            label: "CSP: why see a chartered physiotherapist (read 25/12/2026)",
+            url: "https://www.csp.org.uk/public-patient/find-physiotherapist/why-chartered-physiotherapist"
+          },
+          {
+            label: "CORU: frequently asked questions (read 25/12/2026)",
+            url: "https://www.coru.ie/public-protection/frequently-asked-questions/"
+          },
+          {
+            label: "CORU: how to make a complaint (read 25/12/2026)",
+            url: "https://www.coru.ie/public-protection/fitness-to-practise/how-to-make-a-complaint-service-user-member-of-the-public/"
+          },
+          {
+            label: "ISCP: become a member (read 25/12/2026)",
+            url: "https://www.iscp.ie/become-a-member/"
+          },
+          {
+            label: "ISCP: find a physio (read 25/12/2026)",
+            url: "https://www.iscp.ie/find-a-physio/"
+          }
+        ]
+      }
+    }
+  },
+);
