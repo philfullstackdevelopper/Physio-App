@@ -17,7 +17,7 @@ export const SOUTH_ASIA_ENGLISH_PAGES: readonly CountryPage[] = [
     metaTitle: "Physiotherapy exercise software in India: prices",
     description: "Home exercise software for physiotherapists in India: prices of Indian and foreign tools, patient data hosted abroad, and a free option made in France.",
     title: "Home exercise software for physiotherapists in India",
-    answer: "EasyPhysio is free for the physiotherapist: you build a programme with exercise videos, your patient follows it on their phone, and you see the sessions done and the pain reported. It is in English only, health data is stored in France, and patients pay for access in euros from 1 April 2027.",
+    answer: "EasyPhysio is free for the physiotherapist: you build a programme with exercise videos, your patient follows it on their phone, and you see the sessions done and the pain reported. It runs in English, health data is stored in France, and patients pay for access in euros from 1 April 2027.",
     sections: [
       {
         heading: "What does the software cost?",
@@ -65,7 +65,7 @@ export const SOUTH_ASIA_ENGLISH_PAGES: readonly CountryPage[] = [
         paragraphs: [],
         bullets: [
           "You need billing, GST invoices, records or appointments in the same tool.",
-          "Your patients need Hindi or another Indian language: the app is in English only for now.",
+          "Your patients need Hindi or another Indian language: the app is in English, French, German and Dutch only.",
           "You need thousands of exercises: we have about 100, plus the ones you film yourself.",
           "You or your patient require the data to stay in India.",
         ],
@@ -143,7 +143,7 @@ export const SOUTH_ASIA_ENGLISH_PAGES: readonly CountryPage[] = [
         paragraphs: [],
         bullets: [
           "You need billing, records or appointments in the same tool.",
-          "Your patients need Filipino or another local language: the app is in English only for now.",
+          "Your patients need Filipino or another local language: the app is in English, French, German and Dutch only.",
           "You need thousands of exercises: we have about 100, plus the ones you film yourself.",
           "You or your patient require the data to stay in the Philippines.",
         ],

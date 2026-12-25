@@ -53,6 +53,11 @@ const EN_GUIDE_SLUGS: Record<string, string> = {
   "cotisations-physiotherapeute-royaume-uni": "uk-physiotherapist-fees-hcpc-csp",
   "envoyer-videos-patient-royaume-uni": "sending-exercise-videos-to-patients-uk",
   "frais-coru-physiotherapeute-irlande": "coru-fee-physiotherapists-ireland",
+  "donnees-patients-hors-australie": "physio-patient-data-overseas-australia",
+  "donnees-patients-hors-canada": "physio-patient-data-outside-canada",
+  "alternative-movehealth": "movehealth-alternative",
+  "acces-direct-kine-hong-kong": "hong-kong-physiotherapy-referral",
+  "logiciel-exercices-hipaa-baa": "home-exercise-software-hipaa-baa",
   "kine-mycarenet-2027-belgique": "mycarenet-belgium-physiotherapists-2027",
   "logiciel-exercices-kine-inde": "physiotherapy-exercise-software-india",
   "donnees-patients-physiotherapie-inde": "physiotherapy-patient-data-consent-india",
@@ -98,7 +103,10 @@ const CORE_PAGES = ["/", "/fonctionnalites", "/tarifs", "/a-propos"];
 
 /** Adresses traduites des pages principales ; sans traduction, l'adresse anglaise.
  *  À fixer avant d'ouvrir la langue : une adresse publiée ne change plus. */
-const LOCAL_SLUGS: Partial<Record<Locale, Record<string, string>>> = {};
+const LOCAL_SLUGS: Partial<Record<Locale, Record<string, string>>> = {
+  de: { "/fonctionnalites": "/funktionen", "/tarifs": "/preise", "/a-propos": "/ueber-uns" },
+  nl: { "/fonctionnalites": "/functies", "/tarifs": "/prijzen", "/a-propos": "/over-ons" },
+};
 
 const isExtra = (locale: string): locale is Locale =>
   locale !== "fr" && locale !== "en" && (VISIBLE_LOCALES as readonly string[]).includes(locale);

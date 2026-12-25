@@ -634,7 +634,7 @@
       "exercises": "Exercises",
       "exercisesV": "{count} on video, plus your own",
       "languages": "Languages",
-      "languagesV": "English and French, chosen by each user",
+      "languagesV": "English, French, German and Dutch, chosen by each user",
       "devices": "Devices",
       "devicesV": "Browser on a computer, tablet or phone",
       "data": "Health data",
@@ -655,7 +655,7 @@
     },
     "abroad": {
       "title": "Can I use it in my country?",
-      "body": "Most likely. The whole app is in English and French, and physios in most countries can sign up with their professional registration number.",
+      "body": "Most likely. The whole app is in English, French, German and Dutch, and physios in most countries can sign up with their professional registration number.",
       "b1": "In {payout} countries, including the UK, Ireland, the US, Canada, Australia and New Zealand, you can be paid for your programme into your bank account.",
       "b2": "Elsewhere the app works the same way, but your programme is free for the patient.",
       "b3": "Data is stored in France under the GDPR. We make no HIPAA compliance claim: check your own country's health-data rules before inviting a patient.",
@@ -709,7 +709,7 @@
       "b2": "The programme is paid straight to the physio. EasyPhysio takes no commission on it; only Stripe's card fees come off.",
       "b3": "The physio sets the price, from €0 to €500 a month. At €0, the patient only pays for access."
     },
-    "abroad": "Outside France, you pay in euros too. The app is in English and French. Local prices and rules:",
+    "abroad": "Outside France, you pay in euros too. The app is in English, French, German and Dutch. Local prices and rules:",
     "calcTitle": "And what do I receive?",
     "compare": "What about other software? <link>Compare prices, taken from each vendor's site</link>.",
     "faqTitle": "Frequently asked questions",
@@ -803,7 +803,7 @@
     "facts": {
       "title": "Key facts",
       "what": "What it is",
-      "whatV": "A web app for physios and patients, on computer, tablet and phone, in French and English. Nothing to install.",
+      "whatV": "A web app for physios and patients, on computer, tablet and phone, in French, English, German and Dutch. Nothing to install.",
       "open": "Is it open?",
       "openV": "Yes. Physios have been able to create an account since November 2026 in France, and since December 2026 in most countries.",
       "price": "Price for the physio",
@@ -839,7 +839,7 @@
       "signature": "Philippe Maupain, founder of EasyPhysio"
     },
     "fit": {
-      "abroad": "EasyPhysio is in English and French, with prices in euros. Pages by country:",
+      "abroad": "EasyPhysio is in English, French, German and Dutch, with prices in euros. Pages by country:",
       "title": "Who is it for?",
       "yes": "It fits if you want to",
       "y1": "send a video exercise programme without paying a subscription;",

@@ -10,8 +10,11 @@ export const COUNTRY_HREFLANG: Record<string, string> = {
   canada: "en-CA",
   "new-zealand": "en-NZ",
   singapore: "en-SG",
+  "hong-kong": "en-HK",
+  malaysia: "en-MY",
   india: "en-IN",
   philippines: "en-PH",
   belgique: "fr-BE",
   suisse: "fr-CH",
+  maroc: "fr-MA",
 };
