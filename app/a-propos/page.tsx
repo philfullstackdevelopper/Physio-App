@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
+import CountryLinks from "@/components/CountryLinks";
 import JsonLd from "@/components/JsonLd";
 import ProductPage, { Bullets, PRODUCT_PAGES_CHECKED, ProductFaq, ProductLink, ProductSection } from "@/components/ProductPage";
 import type { Locale } from "@/i18n/locales";
@@ -132,6 +133,7 @@ export default async function AboutPage() {
         <p className="mt-6 leading-relaxed text-slate-700">
           {t.rich("fit.more", { link: (c) => <ProductLink href={localizedHref("/guides/comparatif-logiciel-exercices-kine", locale)}>{c}</ProductLink> })}
         </p>
+        <CountryLinks intro={t("fit.abroad")} />
       </ProductSection>
 
       <ProductFaq title={t("faqTitle")} items={faq} />
