@@ -629,7 +629,7 @@
       "exercises": "Exercices",
       "exercisesV": "{count} en vidéo, plus les vôtres",
       "languages": "Langues",
-      "languagesV": "Français et anglais, au choix de chaque utilisateur",
+      "languagesV": "Français, anglais et allemand, au choix de chaque utilisateur",
       "devices": "Appareils",
       "devicesV": "Navigateur sur ordinateur, tablette ou téléphone",
       "data": "Données de santé",
@@ -650,7 +650,7 @@
     },
     "abroad": {
       "title": "Peut-on l'utiliser hors de France ?",
-      "body": "Oui. L'appli existe en français et en anglais, et les kinés de la plupart des pays peuvent s'inscrire avec leur numéro professionnel.",
+      "body": "Oui. L'appli existe en français, en anglais et en allemand, et les kinés de la plupart des pays peuvent s'inscrire avec leur numéro professionnel.",
       "b1": "Dans {payout} pays, le kiné peut recevoir le prix de son programme sur son compte bancaire.",
       "b2": "Ailleurs, l'appli fonctionne de la même façon, mais son programme est offert au patient.",
       "b3": "Les données restent hébergées en France, sous le RGPD. Vérifiez les règles de votre pays sur les données de santé avant d'inviter un patient.",
@@ -703,7 +703,7 @@
       "b2": "Le programme est payé directement au kiné. EasyPhysio ne prend aucune commission dessus ; seuls restent les frais de carte de Stripe.",
       "b3": "Le kiné fixe son prix, de 0 à 500 € par mois. À 0 €, le patient ne paie que l'accès."
     },
-    "abroad": "Hors de France, les prix sont aussi en euros. L'appli est en français et en anglais. Règles et prix locaux :",
+    "abroad": "Hors de France, les prix sont aussi en euros. L'appli est en français, en anglais et en allemand. Règles et prix locaux :",
     "calcTitle": "Et moi, combien je touche ?",
     "compare": "Et les autres logiciels ? <link>Les prix comparés, relevés sur leurs sites</link>.",
     "faqTitle": "Questions fréquentes",
@@ -796,7 +796,7 @@
     "facts": {
       "title": "La fiche en bref",
       "what": "Ce que c'est",
-      "whatV": "Une application web pour kinés et patients, sur ordinateur, tablette et téléphone, en français et en anglais. Rien à installer.",
+      "whatV": "Une application web pour kinés et patients, sur ordinateur, tablette et téléphone, en français, en anglais et en allemand. Rien à installer.",
       "open": "Ouverte ?",
       "openV": "Oui. Les kinés peuvent créer leur compte depuis novembre 2026, en France et, depuis décembre 2026, dans la plupart des pays.",
       "price": "Prix pour le kiné",
@@ -832,7 +832,7 @@
       "signature": "Philippe Maupain, fondateur d'EasyPhysio"
     },
     "fit": {
-      "abroad": "EasyPhysio existe en français et en anglais, avec des prix en euros. Pages par pays :",
+      "abroad": "EasyPhysio existe en français, en anglais et en allemand, avec des prix en euros. Pages par pays :",
       "title": "À qui convient-elle ?",
       "yes": "Elle convient si vous voulez",
       "y1": "envoyer un programme d'exercices en vidéo sans payer d'abonnement ;",

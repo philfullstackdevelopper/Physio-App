@@ -700,7 +700,8 @@
       "none": "Ohne Bindung",
       "months": "{months} Monate Bindung",
       "amount": "{value} €",
-      "note": "Gesamtbetrag mit dem Standardpreis des Programms ({kine} €). Das Programm wird nur in Monaten berechnet, in denen der Physio es aktualisiert. {trial} Tage kostenlose Testphase. Keine Umsatzsteuer ausgewiesen (französische Kleinunternehmerregelung, Art. 293 B CGI)."
+      "note": "Gesamtbetrag mit dem Standardpreis des Programms ({kine} €). Das Programm wird nur in Monaten berechnet, in denen der Physio es aktualisiert. {trial} Tage kostenlose Testphase. Keine Umsatzsteuer ausgewiesen (französische Kleinunternehmerregelung, Art. 293 B CGI).",
+      "countryNote": "Dies sind die Preise in Frankreich. Der Preis richtet sich nach dem Land der Physiotherapiepraxis: Wo die Durchschnittseinkommen niedriger sind, ist er niedriger. Patientinnen und Patienten sehen immer den genauen Betrag, bevor sie bezahlen."
     },
     "who": {
       "title": "Wohin fließt das Geld?",

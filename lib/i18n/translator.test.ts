@@ -13,6 +13,6 @@ test("intlTag", () => assert.equal(intlTag("en"), "en-GB"));
 
 test("langue du navigateur : français", () => assert.equal(guess("fr-BE,fr;q=0.9,en;q=0.8"), "fr"));
 test("langue du navigateur : anglais", () => assert.equal(guess("en-GB,en;q=0.9"), "en"));
-test("langue du navigateur : allemand → anglais", () => assert.equal(guess("de-CH,de;q=0.9"), "en"));
+test("langue du navigateur : allemand", () => assert.equal(guess("de-CH,de;q=0.9"), "de"));
 test("langue du navigateur : néerlandais puis anglais → anglais", () => assert.equal(guess("nl-BE,nl;q=0.9,en;q=0.5"), "en"));
 test("langue du navigateur : rien → français", () => assert.equal(guess(null), "fr"));
