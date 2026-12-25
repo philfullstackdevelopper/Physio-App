@@ -6744,6 +6744,128 @@ export const GUIDES: Guide[] = [
       },
     },
   },
+  {
+    // Obligation MyCareNet du 1er janvier 2027 (pages INAMI relues le 25/12/2026).
+    // À revoir en janvier 2027 : le titre et le futur deviennent caducs.
+    slug: "kine-mycarenet-2027-belgique",
+    audience: "kine",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    text: {
+      fr: {
+        title: "Kinés en Belgique : ce qui devient obligatoire au 1er janvier 2027",
+        seoTitle: "eAttest, eFact, eAgreement : kinés au 1er janvier 2027",
+        summary: "À partir du 1er janvier 2027, les kinés doivent utiliser quatre services MyCareNet : eFact, eAttest, eAgreement et Member Data. Ceux qui ont 67 ans ou plus à cette date en sont dispensés.",
+        description: "eFact, eAttest, eAgreement et Member Data deviennent obligatoires pour les kinés belges : à quoi sert chaque service, qui est dispensé, quoi vérifier.",
+        seoDescription: "eFact, eAttest, eAgreement et Member Data deviennent obligatoires le 1er janvier 2027 pour les kinés. Qui est dispensé, ce qu'il faut vérifier.",
+        faq: [
+          { q: "eAttest est-il obligatoire en tiers payant ?", a: "Non. L'INAMI indique qu'eAttest sera obligatoire si vous n'appliquez pas le tiers payant. Le tiers payant passe par eFact." },
+          { q: "Puis-je envoyer l'attestation par eAttest et remettre aussi un papier ?", a: "Non, pas pour la même prestation : l'INAMI l'interdit." },
+          { q: "Que risque-t-on sans ces services ?", a: "Les deux pages de l'INAMI citées plus bas, lues le 25 décembre 2026, n'indiquent pas de sanction." },
+        ],
+        sections: [
+          {
+            heading: "Quels services, et pour quoi ?",
+            paragraphs: ["D'après l'INAMI, pages lues le 25 décembre 2026. Jusqu'au 31 décembre, eAttest reste volontaire."],
+            table: {
+              columns: ["Service", "Quand il vous concerne"],
+              rows: [
+                ["eFact", "Facturation en tiers payant"],
+                ["eAttest", "Attestation de soins quand vous n'appliquez pas le tiers payant"],
+                ["eAgreement", "Demandes d'accord"],
+                ["Member Data", "Consultation des données d'assurabilité du patient"],
+              ],
+            },
+          },
+          {
+            heading: "Qui est dispensé ?",
+            bullets: [
+              "Les kinés âgés de 67 ans ou plus au 1er janvier 2027.",
+              "Au cas par cas : facturation hors du cabinet quand l'électronique est techniquement impossible, ou force majeure.",
+              "Les kinés hospitaliers qui facturent par le système central de l'hôpital.",
+            ],
+            paragraphs: ["En dehors de ces situations, l'INAMI n'accorde aucune dérogation individuelle. Dans ces cas, le papier reste possible."],
+          },
+          {
+            heading: "Que vérifier avant le 1er janvier ?",
+            bullets: [
+              "Demandez à l'éditeur de votre logiciel s'il gère les quatre services, et depuis quelle version.",
+              "Faites un essai avec votre certificat eHealth avant le premier jour de soins de janvier.",
+              "Décidez à l'avance quoi faire en cas de panne.",
+            ],
+            paragraphs: [],
+          },
+          {
+            heading: "Et les programmes d'exercices ?",
+            paragraphs: [
+              "Ces obligations concernent la facturation, pas les exercices à domicile. EasyPhysio, que nous éditons, ne facture rien aux mutuelles et ne remplace pas votre logiciel de cabinet : il sert à envoyer un programme d'exercices filmés et à voir si le patient le suit. Il est gratuit pour le kiné ; le patient paie son accès de {low} à {high} € par mois, plus le prix que vous fixez, que vous pouvez laisser à 0 €.",
+              "[Voir la démo](/demo) ou [notre page pour la Belgique](/logiciel-exercices-kine/belgique).",
+            ],
+          },
+        ],
+        sources: [
+          { label: "INAMI : MyCareNet pour les kinésithérapeutes (lu le 25 décembre 2026)", url: "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/kinesitherapeutes/mycarenet-pour-les-kinesitherapeutes" },
+          { label: "INAMI : attester les soins avec eAttest (lu le 25 décembre 2026)", url: "https://www.inami.fgov.be/fr/professionnels/info-pour-tous/attester-les-soins-de-maniere-electronique-avec-eattest" },
+        ],
+      },
+      en: {
+        title: "Physiotherapists in Belgium: what becomes compulsory on 1 January 2027",
+        seoTitle: "MyCareNet: compulsory for Belgian physios from 2027",
+        summary: "From 1 January 2027, physiotherapists must use four MyCareNet services: eFact, eAttest, eAgreement and Member Data. Those aged 67 or over on that date are exempt.",
+        description: "eFact, eAttest, eAgreement and Member Data become compulsory for Belgian physiotherapists: what each does, who is exempt, what to check.",
+        seoDescription: "eFact, eAttest, eAgreement and Member Data are compulsory for Belgian physios from 1 January 2027. Who is exempt and what to check.",
+        faq: [
+          { q: "Is eAttest compulsory under third-party payment?", a: "No. The health insurance institute (INAMI) says eAttest is compulsory if you do not apply third-party payment. Third-party billing goes through eFact." },
+          { q: "Can I send the certificate by eAttest and also hand over a paper one?", a: "No, not for the same treatment: INAMI forbids it." },
+          { q: "What happens without these services?", a: "The two INAMI pages cited below, read on 25 December 2026, state no penalty." },
+        ],
+        sections: [
+          {
+            heading: "Which services, and for what?",
+            paragraphs: ["According to INAMI, pages read on 25 December 2026. Until 31 December, eAttest is still voluntary."],
+            table: {
+              columns: ["Service", "When it applies to you"],
+              rows: [
+                ["eFact", "Third-party payment billing"],
+                ["eAttest", "Treatment certificate when you do not apply third-party payment"],
+                ["eAgreement", "Requests for approval"],
+                ["Member Data", "Looking up the patient's insurance status"],
+              ],
+            },
+          },
+          {
+            heading: "Who is exempt?",
+            bullets: [
+              "Physiotherapists aged 67 or over on 1 January 2027.",
+              "Case by case: billing outside your practice when electronic billing is technically impossible, or force majeure.",
+              "Hospital physiotherapists who bill through the hospital's central system.",
+            ],
+            paragraphs: ["Outside these situations, INAMI grants no individual exemption. In these cases paper is still possible."],
+          },
+          {
+            heading: "What should you check before 1 January?",
+            bullets: [
+              "Ask your software publisher whether it handles all four services, and from which version.",
+              "Run a test with your eHealth certificate before your first day of treatment in January.",
+              "Decide in advance what to do if something fails.",
+            ],
+            paragraphs: [],
+          },
+          {
+            heading: "What about exercise programmes?",
+            paragraphs: [
+              "These rules are about billing, not home exercises. EasyPhysio, which we make, bills nothing to insurers and does not replace your practice software: it sends a programme of filmed exercises and shows whether the patient follows it. It is free for the physiotherapist; the patient pays €{low} to €{high} a month for access, plus your own price, which you can leave at €0.",
+              "[Try the demo](/demo). The app is in French and English, not Dutch.",
+            ],
+          },
+        ],
+        sources: [
+          { label: "INAMI: MyCareNet for physiotherapists (in French, read 25 December 2026)", url: "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/kinesitherapeutes/mycarenet-pour-les-kinesitherapeutes" },
+          { label: "INAMI: certifying treatment with eAttest (in French, read 25 December 2026)", url: "https://www.inami.fgov.be/fr/professionnels/info-pour-tous/attester-les-soins-de-maniere-electronique-avec-eattest" },
+        ],
+      },
+    },
+  },
   ...OVERSEAS_GUIDES,
 ];
 

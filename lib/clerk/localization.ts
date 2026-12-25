@@ -4,7 +4,7 @@
 // production) et un « Create a password » en anglais.
 // On part de la traduction officielle frFR, on y remplace partout le nom
 // d'application par « EasyPhysio », et on complète ce qui manque.
-import { deDE, enGB, esES, frFR, itIT, nlNL, ptPT } from "@clerk/localizations";
+import { csCZ, deDE, elGR, enGB, esES, frFR, huHU, idID, itIT, jaJP, koKR, nlNL, plPL, ptPT, roRO, thTH, trTR, viVN, zhTW } from "@clerk/localizations";
 
 type Loc = typeof frFR;
 
@@ -70,4 +70,16 @@ export const easyPhysioOthers = {
   es: official(esES),
   it: official(itIT),
   pt: official(ptPT),
+  ja: official(jaJP),
+  ko: official(koKR),
+  zh: official(zhTW),
+  th: official(thTH),
+  vi: official(viVN),
+  id: official(idID),
+  pl: official(plPL),
+  cs: official(csCZ),
+  hu: official(huHU),
+  ro: official(roRO),
+  el: official(elGR),
+  tr: official(trTR),
 };

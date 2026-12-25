@@ -942,6 +942,1088 @@ export const OVERSEAS_GUIDES: Guide[] = [
       }
     }
   },
+  {
+    slug: "remboursement-kine-irlande-impots-assurance",
+    audience: "patient",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    text: {
+      fr: {
+        title: "Kiné en Irlande : se faire rembourser (impôts et assurance)",
+        seoTitle: "Kiné en Irlande : remboursement impôts et assurance",
+        seoDescription: "Déduction Revenue de 20 %, délais des assureurs Vhi, Laya, Irish Life et Level Health, reçus à garder. Sources officielles, 25/12/2026.",
+        description: "En Irlande, la kiné peut donner droit à 20 % d'allègement d'impôt sur la part que l'assurance ne rembourse pas.",
+        sections: [
+          {
+            heading: "La réponse",
+            paragraphs: [
+              "Si la séance vous a été prescrite, adressée ou conseillée par un praticien au sens de Revenue (un médecin, par exemple), la part que vous avez payée et que personne ne rembourse donne en général droit à un allègement de 20 %. Vos reçus servent deux fois : à l'assureur d'abord, à Revenue ensuite pour le reste."
+            ]
+          },
+          {
+            heading: "La condition de Revenue",
+            paragraphs: [
+              "Revenue range la physiothérapie parmi les dépenses admises « if you are prescribed, referred or advised to, by a practitioner » (si elle vous est prescrite, adressée ou conseillée par un praticien). La page cite comme praticiens le médecin et le dentiste. Si vous avez pris rendez-vous de vous-même, vérifiez ce point avant de compter sur l'allègement."
+            ],
+            bullets: [
+              "pas d'allègement sur ce qu'une assurance, le HSE ou une indemnisation rembourse ;",
+              "demande en ligne avec myAccount (salariés) ou ROS ;",
+              "quatre ans en arrière, chaque année à part ;",
+              "gardez les reçus originaux six ans, sans les envoyer."
+            ]
+          },
+          {
+            heading: "Les délais des assureurs",
+            paragraphs: [
+              "Le plus souvent, vous payez la séance puis vous demandez le remboursement. Votre contrat peut prévoir un reste à charge annuel avant tout remboursement et un nombre limité de séances : regardez votre tableau de garanties. La Health Insurance Authority indique ces délais, après la fin de l'année du contrat :"
+            ],
+            table: {
+              columns: [
+                "Assureur",
+                "Délai pour les soins courants"
+              ],
+              rows: [
+                [
+                  "Vhi",
+                  "3 ans"
+                ],
+                [
+                  "Laya",
+                  "12 mois"
+                ],
+                [
+                  "Irish Life Health",
+                  "6 mois"
+                ],
+                [
+                  "Level Health",
+                  "6 mois"
+                ]
+              ]
+            }
+          },
+          {
+            heading: "Ce que doit montrer le reçu",
+            paragraphs: [
+              "Vhi demande le nom, la date, le détail du soin et du praticien, et rappelle que le praticien doit être enregistré selon ses conditions. Demandez un reçu à chaque séance et photographiez-le : Vhi et Laya acceptent la photo dans leur application."
+            ]
+          },
+          {
+            heading: "Vous êtes kiné ?",
+            paragraphs: [
+              "Nous faisons EasyPhysio, une appli de programmes d'exercices à domicile : [ce qu'elle fait et coûte en Irlande](/en/home-exercise-software/ireland)."
+            ]
+          }
+        ],
+        faq: [
+          {
+            q: "Faut-il une ordonnance pour déduire la kiné en Irlande ?",
+            a: "Revenue exige que la kiné soit prescrite, adressée ou conseillée par un praticien. La page ne demande pas un formulaire précis pour la physiothérapie."
+          },
+          {
+            q: "Peut-on cumuler assurance et allègement ?",
+            a: "Oui, mais seulement sur la part que l'assurance n'a pas remboursée."
+          },
+          {
+            q: "Jusqu'où peut-on remonter ?",
+            a: "Revenue permet de demander sur les quatre dernières années."
+          }
+        ],
+        sources: [
+          {
+            label: "Revenue : dépenses de santé admises (lu le 25/12/2026)",
+            url: "https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/health-and-age/health-expenses/what-are-qualifying-expenses.aspx"
+          },
+          {
+            label: "Revenue : comment demander (lu le 25/12/2026)",
+            url: "https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/health-and-age/health-expenses/how-do-you-claim-health-expenses.aspx"
+          },
+          {
+            label: "Revenue : allègement sur les frais de santé (lu le 25/12/2026)",
+            url: "https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/health-and-age/health-expenses/index.aspx"
+          },
+          {
+            label: "Health Insurance Authority : remboursements et reste à charge (lu le 25/12/2026)",
+            url: "https://www.hia.ie/information/claims-and-excesses"
+          },
+          {
+            label: "Vhi : claims (lu le 25/12/2026)",
+            url: "https://www1.vhi.ie/claims"
+          },
+          {
+            label: "Laya : how to claim (lu le 25/12/2026)",
+            url: "https://www.layahealthcare.ie/howtoclaim"
+          }
+        ]
+      },
+      en: {
+        title: "Physio in Ireland: claiming back tax relief and insurance",
+        seoTitle: "Claim physio tax relief and insurance in Ireland",
+        seoDescription: "20% tax relief from Revenue, claim deadlines for Vhi, Laya, Irish Life and Level Health, receipts to keep. Official sources, 25/12/2026.",
+        description: "In Ireland, physio can qualify for 20% tax relief on the part your insurer does not pay.",
+        sections: [
+          {
+            heading: "The short answer",
+            paragraphs: [
+              "If a practitioner such as your doctor prescribed, referred or advised the physio, the part you paid and nobody refunded generally gets 20% tax relief. Use the same receipts twice: with your insurer first, then with Revenue for what is left."
+            ]
+          },
+          {
+            heading: "Revenue's condition",
+            paragraphs: [
+              "Revenue lists physiotherapy as a qualifying expense \"if you are prescribed, referred or advised to, by a practitioner\". The page names a doctor or a dentist as examples of a registered practitioner. If you booked on your own, check this before you count on the relief."
+            ],
+            bullets: [
+              "no relief on anything refunded by an insurer, the HSE or compensation;",
+              "claim online with myAccount (PAYE) or ROS;",
+              "you can go back four years, each year separately;",
+              "keep the original receipts for six years; you don't send them in."
+            ]
+          },
+          {
+            heading: "Insurer claim deadlines",
+            paragraphs: [
+              "You usually pay the physio and claim afterwards. Your plan may have a yearly out-patient excess and a limit on visits, so check your table of benefits. The Health Insurance Authority gives these deadlines, counted from the end of the policy year:"
+            ],
+            table: {
+              columns: [
+                "Insurer",
+                "Out-patient claim deadline"
+              ],
+              rows: [
+                [
+                  "Vhi",
+                  "3 years"
+                ],
+                [
+                  "Laya",
+                  "12 months"
+                ],
+                [
+                  "Irish Life Health",
+                  "6 months"
+                ],
+                [
+                  "Level Health",
+                  "6 months"
+                ]
+              ]
+            }
+          },
+          {
+            heading: "What the receipt should show",
+            paragraphs: [
+              "Vhi asks for the name, date, treatment and practitioner details, and says practitioners must be registered as its terms require. Ask for a receipt at every visit and photograph it: Vhi and Laya take photos in their apps."
+            ]
+          },
+          {
+            heading: "Are you a physiotherapist?",
+            paragraphs: [
+              "We make EasyPhysio, a home exercise programme app: [what it does and costs in Ireland](/en/home-exercise-software/ireland)."
+            ]
+          }
+        ],
+        faq: [
+          {
+            q: "Do I need a referral to get tax relief on physio in Ireland?",
+            a: "Revenue requires the physio to be prescribed, referred or advised by a practitioner. The page names no specific form for physiotherapy."
+          },
+          {
+            q: "Can I claim on both my insurance and my tax?",
+            a: "Yes, but tax relief only applies to the part your insurer did not pay."
+          },
+          {
+            q: "How far back can I claim?",
+            a: "Revenue allows claims for the last four years."
+          }
+        ],
+        sources: [
+          {
+            label: "Revenue: qualifying health expenses (read 25/12/2026)",
+            url: "https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/health-and-age/health-expenses/what-are-qualifying-expenses.aspx"
+          },
+          {
+            label: "Revenue: how to claim (read 25/12/2026)",
+            url: "https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/health-and-age/health-expenses/how-do-you-claim-health-expenses.aspx"
+          },
+          {
+            label: "Revenue: tax relief on health expenses (read 25/12/2026)",
+            url: "https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/health-and-age/health-expenses/index.aspx"
+          },
+          {
+            label: "Health Insurance Authority: claims and excesses (read 25/12/2026)",
+            url: "https://www.hia.ie/information/claims-and-excesses"
+          },
+          {
+            label: "Vhi: claims (read 25/12/2026)",
+            url: "https://www1.vhi.ie/claims"
+          },
+          {
+            label: "Laya: how to claim (read 25/12/2026)",
+            url: "https://www.layahealthcare.ie/howtoclaim"
+          }
+        ]
+      }
+    }
+  },
+  {
+    slug: "prix-logiciel-exercices-kine-royaume-uni",
+    audience: "kine",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    text: {
+      fr: {
+        title: "Logiciels d'exercices pour kinés au Royaume-Uni : les prix en livres",
+        seoTitle: "Prix des logiciels d'exercices kiné au Royaume-Uni",
+        seoDescription: "Physitrack, Rehab My Patient, Rehab Guru, Wibbi, MoveHealth : prix en livres lus chez chaque éditeur le 25/12/2026, TVA comprise quand elle s'ajoute.",
+        description: "Pour un kiné seul, de 0 £ à environ 250 £ par an selon l'outil.",
+        sections: [
+          {
+            heading: "La réponse",
+            paragraphs: [
+              "Pour un seul kiné, les prix publiés vont de 0 £ à environ 250 £ par an. Attention à la TVA : Physitrack et Rehab Guru affichent des prix hors taxes, et 20 % s'ajoutent."
+            ],
+            table: {
+              columns: [
+                "Outil",
+                "Prix publié pour un kiné",
+                "Sur un an, payé à l'année"
+              ],
+              rows: [
+                [
+                  "Physitrack",
+                  "19,49 £ HT par mois ou 210,49 £ HT par an",
+                  "252,59 £ TTC"
+                ],
+                [
+                  "Rehab My Patient",
+                  "11,42 £ par mois payé à l'année (TVA non précisée)",
+                  "123,34 £ affichés"
+                ],
+                [
+                  "Rehab Guru Basic",
+                  "10 £ HT par mois ou 100 £ HT par an",
+                  "120 £ TTC"
+                ],
+                [
+                  "Rehab Guru Pro",
+                  "20 £ HT par mois ou 200 £ HT par an",
+                  "240 £ TTC"
+                ],
+                [
+                  "Wibbi",
+                  "sur devis, essai gratuit",
+                  "non publié"
+                ],
+                [
+                  "MoveHealth (VALD)",
+                  "gratuit",
+                  "0 £"
+                ],
+                [
+                  "EasyPhysio (le nôtre)",
+                  "gratuit pour le kiné ; le patient paie l'accès",
+                  "0 £"
+                ]
+              ]
+            }
+          },
+          {
+            heading: "Ce que les prix ne disent pas",
+            paragraphs: [
+              "Nous fabriquons l'un de ces outils : comparez avant de nous croire."
+            ],
+            bullets: [
+              "Essai : 14 jours sans carte chez Rehab My Patient ; essai de l'offre Pro chez Rehab Guru.",
+              "Offre gratuite de Rehab Guru : limitée (la page cite 6 clients), sans les options rendez-vous, paiements et notes.",
+              "Cabinets à plusieurs : Rehab My Patient annonce à partir de 14,42 £ par mois pour deux kinés ou plus ."
+            ]
+          },
+          {
+            heading: "Où EasyPhysio se place",
+            paragraphs: [
+              "EasyPhysio est gratuit pour le kiné, sans limite de clients : environ 100 exercices filmés, des séances cochées par le patient, sa douleur et la messagerie. Il n'y a ni visio, ni agenda, ni dossier clinique, ni facturation aux assureurs. Le patient paie l'accès en euros ({low} à {high} € par mois selon l'engagement, après {trial} jours d'essai) : [détails pour le Royaume-Uni](/en/home-exercise-software/uk). [Voir la démo](/demo)."
+            ]
+          },
+          {
+            heading: "Comment choisir",
+            paragraphs: [],
+            bullets: [
+              "Il vous faut rendez-vous, notes ou facturation : regardez les options de Rehab Guru, EasyPhysio ne le fait pas.",
+              "Vous ne voulez rien payer et le patient non plus : MoveHealth.",
+              "Vous voulez un grand catalogue et un éditeur établi : Physitrack ou Rehab My Patient.",
+              "Dans tous les cas, vérifiez où sont stockées les données et demandez le contrat de sous-traitance (voir [envoyer des vidéos à un patient au Royaume-Uni](/guides/envoyer-videos-patient-royaume-uni))."
+            ]
+          }
+        ],
+        faq: [
+          {
+            q: "Combien coûte Physitrack au Royaume-Uni ?",
+            a: "19,49 £ hors TVA par mois et par praticien, ou 210,49 £ hors TVA par an, selon le centre d'aide de Physitrack lu le 25/12/2026."
+          },
+          {
+            q: "Existe-t-il un logiciel gratuit ?",
+            a: "MoveHealth de VALD est gratuit, Rehab Guru a une offre gratuite limitée, et EasyPhysio est gratuit pour le kiné (le patient paie l'accès)."
+          }
+        ],
+        sources: [
+          {
+            label: "Physitrack : prix par pays (lu le 25/12/2026)",
+            url: "https://support.physitrack.com/article/159-how-much-does-physitrack-cost"
+          },
+          {
+            label: "Rehab My Patient : tarifs (lu le 25/12/2026)",
+            url: "https://www.rehabmypatient.com/pricing"
+          },
+          {
+            label: "Rehab Guru : tarifs (lu le 25/12/2026)",
+            url: "https://www.rehabguru.com/pricing"
+          },
+          {
+            label: "Wibbi : tarifs (lu le 25/12/2026)",
+            url: "https://wibbi.com/pricing/"
+          },
+          {
+            label: "VALD : MoveHealth (lu le 24/12/2026)",
+            url: "https://valdperformance.com/products/movehealth"
+          }
+        ]
+      },
+      en: {
+        title: "Exercise prescription software for UK physios: prices in pounds",
+        seoTitle: "UK exercise prescription software prices (2027)",
+        seoDescription: "Physitrack, Rehab My Patient, Rehab Guru, Wibbi, MoveHealth: prices in pounds read on each vendor's page on 25/12/2026, with VAT where it is added.",
+        description: "For one physio, from £0 to about £250 a year depending on the tool.",
+        sections: [
+          {
+            heading: "The short answer",
+            paragraphs: [
+              "For a single physio, published prices run from £0 to about £250 a year. Watch the VAT: Physitrack and Rehab Guru show prices before tax, so 20% is added."
+            ],
+            table: {
+              columns: [
+                "Tool",
+                "Published price for one physio",
+                "Over a year, paid yearly"
+              ],
+              rows: [
+                [
+                  "Physitrack",
+                  "£19.49 + VAT a month or £210.49 + VAT a year",
+                  "£252.59 incl. VAT"
+                ],
+                [
+                  "Rehab My Patient",
+                  "£11.42 a month, billed yearly (VAT not stated)",
+                  "£123.34 as shown"
+                ],
+                [
+                  "Rehab Guru Basic",
+                  "£10 + VAT a month or £100 + VAT a year",
+                  "£120 incl. VAT"
+                ],
+                [
+                  "Rehab Guru Pro",
+                  "£20 + VAT a month or £200 + VAT a year",
+                  "£240 incl. VAT"
+                ],
+                [
+                  "Wibbi",
+                  "quote only, free trial",
+                  "not published"
+                ],
+                [
+                  "MoveHealth (VALD)",
+                  "free",
+                  "£0"
+                ],
+                [
+                  "EasyPhysio (ours)",
+                  "free for the physio; the patient pays for access",
+                  "£0"
+                ]
+              ]
+            }
+          },
+          {
+            heading: "What the prices don't tell you",
+            paragraphs: [
+              "We make one of these tools, so check before you take our word."
+            ],
+            bullets: [
+              "Trials: 14 days with no card at Rehab My Patient; a trial of the Pro plan at Rehab Guru.",
+              "Rehab Guru's free plan is limited (the page lists 6 clients) and has no bookings, payments or notes add-ons.",
+              "For teams: Rehab My Patient shows from £14.42 a month for two or more practitioners."
+            ]
+          },
+          {
+            heading: "Where EasyPhysio fits",
+            paragraphs: [
+              "EasyPhysio is free for the physio with no client limit: about 100 filmed exercises, sessions ticked off by the patient, pain reports and messaging. It has no video calls, diary, clinical records or insurer billing. The patient pays for access in euros (€{low} to €{high} a month depending on commitment, after a {trial}-day trial): [details for the UK](/en/home-exercise-software/uk). [See the demo](/demo)."
+            ]
+          },
+          {
+            heading: "How to choose",
+            paragraphs: [],
+            bullets: [
+              "If you need bookings, notes or billing, look at Rehab Guru's add-ons; EasyPhysio does not do this.",
+              "If neither you nor your patients should pay: MoveHealth.",
+              "If you want a large library from an established vendor: Physitrack or Rehab My Patient.",
+              "Whatever you pick, check where data is stored and ask for the processor contract (see [sending videos to patients in the UK](/guides/envoyer-videos-patient-royaume-uni))."
+            ]
+          }
+        ],
+        faq: [
+          {
+            q: "How much does Physitrack cost in the UK?",
+            a: "£19.49 plus VAT per practitioner a month, or £210.49 plus VAT a year, according to Physitrack's help centre read on 25/12/2026."
+          },
+          {
+            q: "Is there free exercise software for physios?",
+            a: "MoveHealth by VALD is free, Rehab Guru has a limited free plan, and EasyPhysio is free for the physio (the patient pays for access)."
+          }
+        ],
+        sources: [
+          {
+            label: "Physitrack: price by country (read 25/12/2026)",
+            url: "https://support.physitrack.com/article/159-how-much-does-physitrack-cost"
+          },
+          {
+            label: "Rehab My Patient: pricing (read 25/12/2026)",
+            url: "https://www.rehabmypatient.com/pricing"
+          },
+          {
+            label: "Rehab Guru: pricing (read 25/12/2026)",
+            url: "https://www.rehabguru.com/pricing"
+          },
+          {
+            label: "Wibbi: pricing (read 25/12/2026)",
+            url: "https://wibbi.com/pricing/"
+          },
+          {
+            label: "VALD: MoveHealth (read 24/12/2026)",
+            url: "https://valdperformance.com/products/movehealth"
+          }
+        ]
+      }
+    }
+  },
+  {
+    slug: "cotisations-physiotherapeute-royaume-uni",
+    audience: "kine",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    text: {
+      fr: {
+        title: "Physiothérapeute au Royaume-Uni : ce que coûtent HCPC et CSP",
+        seoTitle: "Cotisations physio au Royaume-Uni : HCPC et CSP",
+        seoDescription: "HCPC 246,68 £ pour deux ans, CSP 480,84 £ en 2027, déduction fiscale HMRC. Montants lus sur les pages officielles le 25/12/2026.",
+        description: "Un physiothérapeute en exercice paie environ 604 £ par an pour le HCPC et la CSP en 2027, avant déduction fiscale.",
+        sections: [
+          {
+            heading: "La réponse",
+            paragraphs: [
+              "L'inscription au HCPC coûte 246,68 £ pour deux ans, soit 123,34 £ par an. La cotisation CSP 2027 d'un membre en exercice au Royaume-Uni est de 480,84 £ par an (40,07 £ par mois). Ensemble : 604,18 £ par an. Le HCPC est obligatoire pour porter le titre de physiotherapist ; la CSP est un choix."
+            ]
+          },
+          {
+            heading: "HCPC",
+            paragraphs: [
+              "Le renouvellement se paie en une fois ou par prélèvement. Un nouveau diplômé d'une formation britannique agréée paie moitié prix les deux premières années professionnelles (123,34 £ au total, 61,67 £ par an)."
+            ]
+          },
+          {
+            heading: "CSP, du 1er janvier au 31 décembre 2027",
+            paragraphs: [],
+            table: {
+              columns: [
+                "Catégorie",
+                "Par an"
+              ],
+              rows: [
+                [
+                  "En exercice au Royaume-Uni (chartered)",
+                  "480,84 £"
+                ],
+                [
+                  "Sans exercer",
+                  "220,92 £"
+                ],
+                [
+                  "En exercice à l'étranger",
+                  "300,48 £"
+                ],
+                [
+                  "Associate",
+                  "149,52 £"
+                ],
+                [
+                  "Jeune diplômé",
+                  "71,88 £"
+                ],
+                [
+                  "Étudiant",
+                  "49,92 £"
+                ]
+              ]
+            }
+          },
+          {
+            heading: "La déduction HMRC",
+            paragraphs: [
+              "HMRC permet un allègement sur les cotisations professionnelles obligatoires pour exercer et sur les abonnements à des organismes agréés (sa liste 3, où figurent le HCPC et la Chartered Society of Physiotherapy). Rien si votre employeur paie. La demande porte sur l'année en cours et les quatre précédentes. L'allègement porte sur votre impôt : il ne rembourse pas la cotisation entière."
+            ]
+          },
+          {
+            heading: "À prévoir aussi",
+            paragraphs: [
+              "Selon votre activité, la cotisation de protection des données à l'ICO : 52 £ ou 78 £ par an pour la plupart des structures. L'assurance responsabilité est à vérifier selon votre statut et votre adhésion."
+            ]
+          },
+          {
+            heading: "Côté logiciel",
+            paragraphs: [
+              "EasyPhysio, que nous fabriquons, ne coûte rien au kiné : [détails pour le Royaume-Uni](/en/home-exercise-software/uk)."
+            ]
+          }
+        ],
+        faq: [
+          {
+            q: "Combien coûte le HCPC pour un physiothérapeute ?",
+            a: "246,68 £ pour un cycle de deux ans, selon la page du HCPC lue le 25/12/2026."
+          },
+          {
+            q: "La cotisation CSP est-elle déductible ?",
+            a: "La Chartered Society of Physiotherapy figure sur la liste des organismes agréés par HMRC. La déduction suppose que vous ayez payé vous-même et que l'adhésion soit liée à votre métier."
+          }
+        ],
+        sources: [
+          {
+            label: "HCPC : renouvellement et prélèvement (lu le 25/12/2026)",
+            url: "https://www.hcpc-uk.org/registration/registration-renewals/paying-your-fees-by-direct-debit/"
+          },
+          {
+            label: "CSP : cotisations 2027 (lu le 25/12/2026)",
+            url: "https://www.csp.org.uk/join-csp/2027-membership-rates"
+          },
+          {
+            label: "GOV.UK : allègement sur les cotisations (lu le 25/12/2026)",
+            url: "https://www.gov.uk/tax-relief-for-employees/professional-fees-and-subscriptions"
+          },
+          {
+            label: "GOV.UK : organismes agréés, liste 3 (lu le 25/12/2026)",
+            url: "https://www.gov.uk/government/publications/professional-bodies-approved-for-tax-relief-list-3/approved-professional-organisations-and-learned-societies"
+          },
+          {
+            label: "GOV.UK : cotisation de protection des données (lu le 25/12/2026)",
+            url: "https://www.gov.uk/data-protection-register-notify-ico-personal-data"
+          }
+        ]
+      },
+      en: {
+        title: "UK physiotherapist fees in 2027: HCPC, CSP and tax relief",
+        seoTitle: "UK physio fees 2027: HCPC, CSP and tax relief",
+        seoDescription: "HCPC £246.68 for two years, CSP £480.84 in 2027, and HMRC tax relief. Figures read on official pages on 25/12/2026.",
+        description: "A practising physiotherapist pays about £604 a year for HCPC and CSP in 2027, before tax relief.",
+        sections: [
+          {
+            heading: "The short answer",
+            paragraphs: [
+              "HCPC registration costs £246.68 for two years, or £123.34 a year. The 2027 CSP fee for a chartered member practising in the UK is £480.84 a year (£40.07 a month). Together: £604.18 a year. HCPC registration is required to use the title physiotherapist; CSP membership is your choice."
+            ]
+          },
+          {
+            heading: "HCPC",
+            paragraphs: [
+              "You can pay the renewal in one go or by direct debit. New graduates of an approved UK course pay half for their first two professional years (£123.34 in total, £61.67 a year)."
+            ]
+          },
+          {
+            heading: "CSP, 1 January to 31 December 2027",
+            paragraphs: [],
+            table: {
+              columns: [
+                "Category",
+                "A year"
+              ],
+              rows: [
+                [
+                  "Chartered, practising in the UK",
+                  "£480.84"
+                ],
+                [
+                  "Non-practising",
+                  "£220.92"
+                ],
+                [
+                  "Practising overseas",
+                  "£300.48"
+                ],
+                [
+                  "Associate",
+                  "£149.52"
+                ],
+                [
+                  "Graduate",
+                  "£71.88"
+                ],
+                [
+                  "Student",
+                  "£49.92"
+                ]
+              ]
+            }
+          },
+          {
+            heading: "HMRC tax relief",
+            paragraphs: [
+              "HMRC gives relief on professional fees you must pay to do your job and on subscriptions to approved bodies (its List 3, which includes HCPC and the Chartered Society of Physiotherapy). No relief if your employer pays. You can claim for this tax year and the four before. Relief reduces your tax: it does not refund the whole fee."
+            ]
+          },
+          {
+            heading: "Also budget for",
+            paragraphs: [
+              "Depending on your work, the ICO data protection fee: £52 or £78 a year for most organisations. Indemnity insurance depends on your status and memberships, so check yours."
+            ]
+          },
+          {
+            heading: "Software",
+            paragraphs: [
+              "EasyPhysio, which we make, costs the physio nothing: [details for the UK](/en/home-exercise-software/uk)."
+            ]
+          }
+        ],
+        faq: [
+          {
+            q: "How much is HCPC registration for physiotherapists?",
+            a: "£246.68 for a two-year cycle, according to the HCPC page read on 25/12/2026."
+          },
+          {
+            q: "Can I claim tax relief on my CSP membership?",
+            a: "The Chartered Society of Physiotherapy is on HMRC's approved list. Relief requires that you paid it yourself and that membership is relevant to your job."
+          }
+        ],
+        sources: [
+          {
+            label: "HCPC: renewal fees (read 25/12/2026)",
+            url: "https://www.hcpc-uk.org/registration/registration-renewals/paying-your-fees-by-direct-debit/"
+          },
+          {
+            label: "CSP: 2027 membership rates (read 25/12/2026)",
+            url: "https://www.csp.org.uk/join-csp/2027-membership-rates"
+          },
+          {
+            label: "GOV.UK: tax relief on professional fees (read 25/12/2026)",
+            url: "https://www.gov.uk/tax-relief-for-employees/professional-fees-and-subscriptions"
+          },
+          {
+            label: "GOV.UK: approved bodies, List 3 (read 25/12/2026)",
+            url: "https://www.gov.uk/government/publications/professional-bodies-approved-for-tax-relief-list-3/approved-professional-organisations-and-learned-societies"
+          },
+          {
+            label: "GOV.UK: data protection fee (read 25/12/2026)",
+            url: "https://www.gov.uk/data-protection-register-notify-ico-personal-data"
+          }
+        ]
+      }
+    }
+  },
+  {
+    slug: "envoyer-videos-patient-royaume-uni",
+    audience: "kine",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    text: {
+      fr: {
+        title: "Royaume-Uni : envoyer des vidéos d'exercices à un patient",
+        seoTitle: "Envoyer des vidéos à un patient au Royaume-Uni",
+        seoDescription: "Ce que disent les standards du HCPC sur la confidentialité et les réseaux, et ce que demande le UK GDPR. Lu le 25/12/2026. Pas un avis juridique.",
+        description: "Aucune règle du HCPC lue n'interdit une application précise ; vous restez responsable de la confidentialité et de vos dossiers.",
+        sections: [
+          {
+            heading: "La réponse",
+            paragraphs: [
+              "Les standards du HCPC que nous avons lus ne nomment aucune application. Ils vous demandent d'utiliser les réseaux de partage de façon responsable, de protéger la vie privée du patient et de garder des dossiers sûrs. Le UK GDPR classe les données de santé à part. Ceci est un résumé, pas un avis juridique : faites valider votre façon de faire."
+            ]
+          },
+          {
+            heading: "Ce que disent les standards du HCPC",
+            paragraphs: [],
+            table: {
+              columns: [
+                "Standard",
+                "En bref"
+              ],
+              rows: [
+                [
+                  "2.10",
+                  "utiliser les réseaux de partage de médias de façon responsable"
+                ],
+                [
+                  "2.12",
+                  "garder des limites professionnelles et protéger la vie privée"
+                ],
+                [
+                  "5.1",
+                  "traiter les informations sur le patient comme confidentielles"
+                ],
+                [
+                  "5.2",
+                  "ne les divulguer qu'avec accord ou dans les cas prévus"
+                ],
+                [
+                  "10.1",
+                  "tenir des dossiers complets et exacts"
+                ],
+                [
+                  "10.3",
+                  "protéger les dossiers contre la perte et l'accès indu"
+                ]
+              ]
+            }
+          },
+          {
+            heading: "Côté UK GDPR",
+            paragraphs: [
+              "L'article 9 range les données concernant la santé parmi les catégories particulières, avec des conditions en plus. L'article 28 demande un contrat écrit avec tout prestataire qui traite ces données pour vous (le logiciel d'envoi, par exemple)."
+            ]
+          },
+          {
+            heading: "Avant d'envoyer",
+            paragraphs: [],
+            bullets: [
+              "Séparez vidéo générique et vidéo du patient : filmer un patient ajoute des données de santé à protéger.",
+              "Évitez le nom du patient ou de sa pathologie dans les messages et les noms de fichiers.",
+              "Notez dans votre dossier ce que vous avez envoyé et quand.",
+              "Demandez au prestataire où sont les données, le contrat de sous-traitance et comment les supprimer."
+            ]
+          },
+          {
+            heading: "Avec EasyPhysio",
+            paragraphs: [
+              "EasyPhysio, que nous fabriquons, donne au patient ses séances avec vidéos dans un espace à connexion. Vous pouvez filmer un mouvement pour votre bibliothèque, jamais le patient lui-même, avec l'accord de la personne filmée. Nos données sont hébergées en France chez un hébergeur certifié pour la santé au sens français : cela ne prouve pas à lui seul que vous respectez vos obligations britanniques. [Détails pour le Royaume-Uni](/en/home-exercise-software/uk)."
+            ]
+          }
+        ],
+        faq: [
+          {
+            q: "Peut-on envoyer une vidéo d'exercice par WhatsApp ?",
+            a: "Les standards du HCPC lus ne l'interdisent ni ne l'autorisent nommément. Vous devez protéger la confidentialité, garder une trace dans le dossier et pouvoir justifier l'outil au titre du UK GDPR."
+          },
+          {
+            q: "Faut-il l'accord du patient ?",
+            a: "Pour divulguer des informations confidentielles, le standard 5.2 cite la permission parmi les cas possibles. La base juridique du traitement est une question distincte à vérifier."
+          }
+        ],
+        sources: [
+          {
+            label: "HCPC : standards de conduite (lu le 25/12/2026)",
+            url: "https://www.hcpc-uk.org/standards/standards-of-conduct-performance-and-ethics/"
+          },
+          {
+            label: "UK GDPR, article 9 (lu le 25/12/2026)",
+            url: "https://www.legislation.gov.uk/eur/2016/679/article/9"
+          },
+          {
+            label: "UK GDPR, article 28 (lu le 25/12/2026)",
+            url: "https://www.legislation.gov.uk/eur/2016/679/article/28"
+          }
+        ]
+      },
+      en: {
+        title: "Sending exercise videos to patients in the UK",
+        seoTitle: "Sending exercise videos to patients: UK rules",
+        seoDescription: "What the HCPC standards say on confidentiality and media sharing, and what UK GDPR asks. Read 25/12/2026. Not legal advice.",
+        description: "No HCPC standard we read bans a particular app; you remain responsible for confidentiality and your records.",
+        sections: [
+          {
+            heading: "The short answer",
+            paragraphs: [
+              "The HCPC standards we read name no app. They ask you to use media-sharing networks responsibly, protect the patient's privacy and keep records secure. UK GDPR treats health data as a special category. This is a summary, not legal advice: have your own process checked."
+            ]
+          },
+          {
+            heading: "What the HCPC standards say",
+            paragraphs: [],
+            table: {
+              columns: [
+                "Standard",
+                "In short"
+              ],
+              rows: [
+                [
+                  "2.10",
+                  "use media-sharing and social networks responsibly"
+                ],
+                [
+                  "2.12",
+                  "keep professional boundaries and protect privacy"
+                ],
+                [
+                  "5.1",
+                  "treat information about service users as confidential"
+                ],
+                [
+                  "5.2",
+                  "disclose it only with permission or in the listed cases"
+                ],
+                [
+                  "10.1",
+                  "keep full, clear and accurate records"
+                ],
+                [
+                  "10.3",
+                  "protect records from loss and inappropriate access"
+                ]
+              ]
+            }
+          },
+          {
+            heading: "On the UK GDPR side",
+            paragraphs: [
+              "Article 9 puts data concerning health in the special categories, which need extra conditions. Article 28 requires a written contract with any provider that processes it for you, such as the software you send videos with."
+            ]
+          },
+          {
+            heading: "Before you send",
+            paragraphs: [],
+            bullets: [
+              "Keep generic videos and videos of the patient apart: filming a patient creates more health data to protect.",
+              "Leave the patient's name and condition out of messages and file names.",
+              "Record in your notes what you sent and when.",
+              "Ask the provider where data is kept, for the processor contract and how deletion works."
+            ]
+          },
+          {
+            heading: "With EasyPhysio",
+            paragraphs: [
+              "EasyPhysio, which we make, shows patients their sessions and videos behind their own login. You can film a movement for your library, never the patient themselves, with the consent of the person filmed. Data is hosted in France by a host certified for health data under French rules; that does not by itself show you meet your UK duties. [Details for the UK](/en/home-exercise-software/uk)."
+            ]
+          }
+        ],
+        faq: [
+          {
+            q: "Can a physio send exercise videos by WhatsApp?",
+            a: "The HCPC standards we read neither ban nor approve it by name. You must protect confidentiality, keep a record in the notes and be able to justify the tool under UK GDPR."
+          },
+          {
+            q: "Do I need the patient's permission?",
+            a: "For disclosing confidential information, standard 5.2 lists permission as one route. The legal basis for processing is a separate question to check."
+          }
+        ],
+        sources: [
+          {
+            label: "HCPC: standards of conduct, performance and ethics (read 25/12/2026)",
+            url: "https://www.hcpc-uk.org/standards/standards-of-conduct-performance-and-ethics/"
+          },
+          {
+            label: "UK GDPR, article 9 (read 25/12/2026)",
+            url: "https://www.legislation.gov.uk/eur/2016/679/article/9"
+          },
+          {
+            label: "UK GDPR, article 28 (read 25/12/2026)",
+            url: "https://www.legislation.gov.uk/eur/2016/679/article/28"
+          }
+        ]
+      }
+    }
+  },
+  {
+    slug: "frais-coru-physiotherapeute-irlande",
+    audience: "kine",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    text: {
+      fr: {
+        title: "Physiothérapeute en Irlande : frais CORU et forfait déductible",
+        seoTitle: "Frais CORU du physio en Irlande et déduction",
+        seoDescription: "CORU : 100 € par an, renouvellement au 30 septembre. Forfait Revenue 2026 des physiothérapeutes de 64 à 410 €. Lu le 25/12/2026.",
+        description: "CORU coûte 100 € par an ; Revenue en tient compte dans le forfait de frais des physiothérapeutes.",
+        sections: [
+          {
+            heading: "La réponse",
+            paragraphs: [
+              "Les frais annuels CORU sont de 100 €. La demande d'inscription (100 €) couvre le reste de l'année d'inscription. Les physiothérapeutes renouvellent au plus tard le 30 septembre."
+            ]
+          },
+          {
+            heading: "Salariés : le forfait de frais",
+            paragraphs: [
+              "Revenue publie un forfait de frais (flat rate expense) pour les physiothérapeutes. Il se déduit de votre revenu imposable : ce n'est pas un remboursement. Si votre situation donne un forfait, c'est lui qu'il faut demander, et non la cotisation à part."
+            ],
+            table: {
+              columns: [
+                "Votre situation (salarié)",
+                "Forfait 2026"
+              ],
+              rows: [
+                [
+                  "Uniformes à votre charge, achat et lavage, et vous payez CORU",
+                  "410 €"
+                ],
+                [
+                  "Uniformes à fournir sans les laver, et vous payez CORU",
+                  "352 €"
+                ],
+                [
+                  "Uniformes fournis à laver, et vous payez CORU",
+                  "158 €"
+                ],
+                [
+                  "Vous payez seulement CORU",
+                  "100 €"
+                ],
+                [
+                  "Uniformes fournis et lavés par l'hôpital",
+                  "64 €"
+                ]
+              ]
+            }
+          },
+          {
+            heading: "Indépendants",
+            paragraphs: [
+              "Le manuel de Revenue indique que les frais statutaires annuels CORU peuvent être déduits du bénéfice de l'activité, s'ils sont engagés entièrement pour elle."
+            ]
+          },
+          {
+            heading: "Si votre employeur rembourse",
+            paragraphs: [
+              "Vous ne pouvez alors ni les déduire ni les inclure dans un forfait. Demande par myAccount, ou Form 11 sur ROS."
+            ]
+          },
+          {
+            heading: "Et pour les exercices à domicile ?",
+            paragraphs: [
+              "EasyPhysio, que nous fabriquons, est gratuit pour le kiné : [détails pour l'Irlande](/en/home-exercise-software/ireland). Voir aussi [ce que vos patients peuvent déduire](/guides/remboursement-kine-irlande-impots-assurance)."
+            ]
+          }
+        ],
+        faq: [
+          {
+            q: "Combien coûte CORU pour un physiothérapeute ?",
+            a: "100 € par an, selon la FAQ de CORU lue le 25/12/2026."
+          },
+          {
+            q: "Quand renouveler ?",
+            a: "Au plus tard le 30 septembre de chaque année pour les physiothérapeutes."
+          }
+        ],
+        sources: [
+          {
+            label: "CORU : FAQ sur le renouvellement (lu le 25/12/2026)",
+            url: "https://www.coru.ie/health-and-social-care-professionals/registration/registration-faqs/registration-renewals-faqs/"
+          },
+          {
+            label: "CORU : dates de renouvellement (lu le 25/12/2026)",
+            url: "https://www.coru.ie/health-and-social-care-professionals/registration/registration-renewals/renewal-dates-per-profession/"
+          },
+          {
+            label: "Revenue : forfaits de frais 2020 à 2026 (lu le 25/12/2026)",
+            url: "https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/documents/flat-rate-expenses.pdf"
+          },
+          {
+            label: "Revenue : manuel 05-02-17, frais CORU (lu le 25/12/2026)",
+            url: "https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-05/05-02-17.pdf"
+          }
+        ]
+      },
+      en: {
+        title: "CORU fees for physiotherapists in Ireland and what you can deduct",
+        seoTitle: "CORU fee for physios and the Revenue allowance",
+        seoDescription: "CORU: €100 a year, renewal by 30 September. Revenue's 2026 flat rate expense for physiotherapists runs from €64 to €410. Read 25/12/2026.",
+        description: "CORU costs €100 a year; Revenue builds it into the flat rate expense for physiotherapists.",
+        sections: [
+          {
+            heading: "The short answer",
+            paragraphs: [
+              "The CORU annual fee is €100. The €100 application fee covers the rest of the year you join. Physiotherapists renew by 30 September each year."
+            ]
+          },
+          {
+            heading: "Employees: the flat rate expense",
+            paragraphs: [
+              "Revenue publishes a flat rate expense allowance for physiotherapists. It comes off your taxable income, so it is not a refund. Where the fee is built into the allowance, you claim the allowance and not the fee separately."
+            ],
+            table: {
+              columns: [
+                "Your situation (employee)",
+                "2026 allowance"
+              ],
+              rows: [
+                [
+                  "You supply and launder your uniforms and pay CORU",
+                  "€410"
+                ],
+                [
+                  "You supply uniforms but don't launder them, and pay CORU",
+                  "€352"
+                ],
+                [
+                  "You launder supplied uniforms and pay CORU",
+                  "€158"
+                ],
+                [
+                  "You only pay CORU",
+                  "€100"
+                ],
+                [
+                  "Uniforms supplied and laundered by the hospital",
+                  "€64"
+                ]
+              ]
+            }
+          },
+          {
+            heading: "Self-employed",
+            paragraphs: [
+              "Revenue's manual says CORU annual statutory registration fees may be deducted from trading profits where they are incurred wholly and exclusively for the business."
+            ]
+          },
+          {
+            heading: "If your employer pays it back",
+            paragraphs: [
+              "Then you can claim neither the fee nor an allowance for it. Claims go through myAccount, or Form 11 on ROS."
+            ]
+          },
+          {
+            heading: "And for home exercises?",
+            paragraphs: [
+              "EasyPhysio, which we make, is free for the physio: [details for Ireland](/en/home-exercise-software/ireland). See also [what your patients can claim back](/guides/remboursement-kine-irlande-impots-assurance)."
+            ]
+          }
+        ],
+        faq: [
+          {
+            q: "How much is CORU registration for physiotherapists?",
+            a: "€100 a year, according to CORU's FAQ read on 25/12/2026."
+          },
+          {
+            q: "When is the renewal date?",
+            a: "30 September each year for physiotherapists."
+          }
+        ],
+        sources: [
+          {
+            label: "CORU: renewal FAQs (read 25/12/2026)",
+            url: "https://www.coru.ie/health-and-social-care-professionals/registration/registration-faqs/registration-renewals-faqs/"
+          },
+          {
+            label: "CORU: renewal dates per profession (read 25/12/2026)",
+            url: "https://www.coru.ie/health-and-social-care-professionals/registration/registration-renewals/renewal-dates-per-profession/"
+          },
+          {
+            label: "Revenue: flat rate expense allowances 2020 to 2026 (read 25/12/2026)",
+            url: "https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/documents/flat-rate-expenses.pdf"
+          },
+          {
+            label: "Revenue: manual 05-02-17, CORU fees (read 25/12/2026)",
+            url: "https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-05/05-02-17.pdf"
+          }
+        ]
+      }
+    }
+  },
 ];
 
 // ---------------------------------------------------------------------------

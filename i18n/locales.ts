@@ -1,7 +1,7 @@
 // Langues de l'interface (Philippe, 2026-11-06, élargi le 2026-12-25). Pour en
 // traduire une : docs/seo/ajouter-une-langue.md.
 
-export const LOCALES = ["fr", "en", "de", "nl", "es", "it", "pt"] as const;
+export const LOCALES = ["fr", "en", "de", "nl", "es", "it", "pt", "ja", "ko", "zh", "th", "vi", "id", "pl", "cs", "hu", "ro", "el", "tr"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = "fr";
@@ -35,6 +35,18 @@ export const LOCALE_LABELS: Record<Locale, string> = {
   es: "Español",
   it: "Italiano",
   pt: "Português",
+  ja: "日本語",
+  ko: "한국어",
+  zh: "繁體中文",
+  th: "ไทย",
+  vi: "Tiếng Việt",
+  id: "Bahasa Indonesia",
+  pl: "Polski",
+  cs: "Čeština",
+  hu: "Magyar",
+  ro: "Română",
+  el: "Ελληνικά",
+  tr: "Türkçe",
 };
 
 // Étiquette complète pour Intl (dates, montants). Anglais britannique :
@@ -48,6 +60,18 @@ export const INTL_TAGS: Record<Locale, string> = {
   es: "es-ES",
   it: "it-IT",
   pt: "pt-PT",
+  ja: "ja-JP",
+  ko: "ko-KR",
+  zh: "zh-TW",
+  th: "th-TH",
+  vi: "vi-VN",
+  id: "id-ID",
+  pl: "pl-PL",
+  cs: "cs-CZ",
+  hu: "hu-HU",
+  ro: "ro-RO",
+  el: "el-GR",
+  tr: "tr-TR",
 };
 
 // Première visite, aucun choix encore fait (Philippe, 2026-11-06 : adapter
