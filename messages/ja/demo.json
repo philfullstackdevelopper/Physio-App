@@ -1,0 +1,391 @@
+{
+  "actionDisabled": "プレビューのため、この操作はできません。",
+  "meta": {
+    "entry": "デモを試す",
+    "entryDescription": "EasyPhysioを登録なしで無料でお試しいただけます。架空の患者さんを使った理学療法士の画面と患者さんの画面です。何も保存されません。",
+    "kine": "デモ · 理学療法士の画面",
+    "patient": "デモ · 患者さんの画面",
+    "previewHome": "患者さんのホーム画面のプレビュー",
+    "previewMessages": "患者さんのメッセージ画面のプレビュー",
+    "previewKine": "理学療法士のダッシュボードのプレビュー",
+    "previewPatient": "患者さんの画面のプレビュー"
+  },
+  "entry": {
+    "intro": "EasyPhysioは、理学療法の通院の合間に自主トレーニングをフォローするためのアプリで、理学療法士は無料で利用できます。このデモは登録なしで使えます。理学療法士の画面(患者さん一覧、経過のタイムライン、セッションの調整、メッセージ)と、患者さんの画面(今週のプログラム、動画付きのガイドセッション、セッション後の痛みの報告)をご覧いただけます。患者さんは架空で、何も保存されません。",
+    "homeAria": "EasyPhysioのホーム",
+    "space": "体験する画面",
+    "kineTitle": "理学療法士向け",
+    "kineText": "患者さんの一覧、一人ひとりの経過、セッションの調整、メッセージ。",
+    "patientTitle": "患者さん向け",
+    "patientText": "今週のプログラム、ガイドセッション、これまでの記録。",
+    "try": "試してみる",
+    "footer": "架空の患者さんによるデモです。アカウントは不要で、何も保存されません。",
+    "back": "ホームに戻る"
+  },
+  "shell": {
+    "toastIntro": "サンプルデータを使ったデモです。何も保存されません。",
+    "unavailable": "この画面はデモではご利用いただけません。",
+    "nothingSaved": "デモでは何も保存されません。",
+    "guideTitle": "デモガイド",
+    "guideSubtitle": "{side, select, kine {理学療法士} other {患者さん}}の画面 · サンプルデータのため、何も保存されません。",
+    "collapseGuide": "ガイドを折りたたむ",
+    "nextScreen": "次の画面:{title}",
+    "seeOtherSide": "{side, select, kine {理学療法士} other {患者さん}}の画面を見る",
+    "exit": "デモを終了",
+    "closeGuide": "ガイドを閉じる",
+    "guideButton": "デモガイド · {side, select, kine {理学療法士} other {患者さん}}",
+    "tour": {
+      "kine": {
+        "accueil": {
+          "title": "ダッシュボード",
+          "hint": "順調な人と、気にかけたい人がわかります。"
+        },
+        "patients": {
+          "title": "担当患者さん",
+          "hint": "すべての患者さんを整理して表示します。"
+        },
+        "fiche": {
+          "title": "患者さんの画面",
+          "hint": "週ごとの経過です。「セッションを調整・変更」を試してみてください。"
+        },
+        "revenus": {
+          "title": "フォローアップと請求",
+          "hint": "加入中の患者さんと料金:患者さん1人につき月€6。",
+          "hintPilot": "試験運用期間:患者さんは無料で利用できます。料金はその後に適用されます。"
+        },
+        "seances": {
+          "title": "自分のセッション",
+          "hint": "自分のセッションと運動ライブラリ。"
+        },
+        "exercices": {
+          "title": "自分の運動",
+          "hint": "動画付きの運動です。「運動を作成」を試してみてください。"
+        },
+        "messages": {
+          "title": "メッセージ",
+          "hint": "患者さんとの会話。"
+        }
+      },
+      "patient": {
+        "accueil": {
+          "title": "ホーム",
+          "hint": "今週のプログラムがひと目でわかります。"
+        },
+        "seance": {
+          "title": "ガイドセッション",
+          "hint": "運動を1つずつ案内します。"
+        },
+        "progres": {
+          "title": "これまでの記録",
+          "hint": "タイムラインと痛みの変化。"
+        },
+        "messages": {
+          "title": "メッセージ",
+          "hint": "担当の理学療法士に送れます。"
+        },
+        "suivi": {
+          "title": "ご利用プラン",
+          "hint": "10日間のお試し後、アプリと担当の理学療法士のプログラムを利用できます。",
+          "hintPilot": "試験運用期間中は無料、その後は通常のプランになります。"
+        }
+      }
+    },
+    "signup": "無料アカウントを作成",
+    "guideShort": "ガイド"
+  },
+  "kinePreview": {
+    "iframeTitle": "理学療法士の画面のデモ、お試しください",
+    "hint": "画面をタップしてお試しください。何も保存されません。"
+  },
+  "phone": {
+    "tabHome": "ホーム",
+    "tabProgress": "記録",
+    "tabMessages": "メッセージ",
+    "tabSettings": "設定",
+    "hello": "{name}さん、こんにちは",
+    "homeDate": "10月7日(水)",
+    "week": "第{n}週",
+    "workoutName": "全身の筋力トレーニング レベル2",
+    "workoutSubtitle": "残り2セッション · 約20分",
+    "sessionsCount": "1/3回",
+    "seeProgramme": "プログラムを見る",
+    "youAreHere": "現在地",
+    "weekRange": "(10月5日〜10月11日)",
+    "sessionsDone": "実施したセッション",
+    "dayLetters": "月火水木金土日",
+    "weekShort": "週",
+    "nextWeekStart": "(10/12〜",
+    "myProgramme": "プログラム",
+    "currentSession": "現在のセッション",
+    "workoutNameShort": "全身の筋力トレーニング Lv2",
+    "thisWeek": "今週 1 / 3 · 20分",
+    "yourExercises": "あなたの運動",
+    "startSession": "このセッションを始める",
+    "videoLabel": "実演動画:{name}",
+    "quit": "終了",
+    "exerciseN": "運動 {n}",
+    "pallofInstructions": "バンドを体の横に固定します。上体がねじれないように両手を前に押し出し、ゆっくり戻します。",
+    "setsReps": "3セット · 12回",
+    "doneExercise": "この運動を終えました",
+    "exercises": {
+      "pallof": "パロフプレス",
+      "bridge": "ヒップリフト",
+      "coreBracing": "体幹の固定",
+      "quadruped": "四つ這い運動"
+    }
+  },
+  "journey": {
+    "captions": {
+      "list": "1. 患者さん一覧。",
+      "fiche": "2. Marcさんの画面。",
+      "week": "3. 1週間を日ごとに確認。",
+      "adjust": "4. セッションを調整。",
+      "done": "完了。",
+      "painSignal": "Marcさんは前回のセッションで痛み7/10を報告しました。",
+      "opensMarc": "理学療法士がMarcさんの画面を開きます。",
+      "ficheIntro": "痛み、実施率、前回のセッション、週ごとのプログラム。",
+      "weekRed": "今週が赤くなっているので、理学療法士が開きます。",
+      "highPainWed": "水曜日:セッション中に強い痛み。",
+      "clicksAdjust": "理学療法士が「セッションを調整・変更」をクリックします。",
+      "adjustIntro": "Marcさんだけのために、運動を1つ外して1つ追加します。",
+      "squatToRemove": "補助付きスクワットは痛みが強かったため、クリックして外します。",
+      "squatRemoved": "補助付きスクワットは痛みが強かったため、外しました。",
+      "clickBridge": "代わりに「ヒップリフト」をクリックして追加します。",
+      "bridgeReplaces": "補助付きスクワットの代わりに、ヒップリフトになりました。",
+      "clickSave": "理学療法士が「変更を保存」をクリックします。",
+      "notified": "Marcさんに通知が届き、次にログインしたときに新しいセッションが表示されます。"
+    },
+    "exercises": {
+      "kneeExt": "座位での膝伸ばし",
+      "stepUp": "ステップアップ",
+      "squat": "補助付きスクワット",
+      "splitSquat": "スプリットスクワット",
+      "bridge": "ヒップリフト",
+      "hamCurl": "立位での膝曲げ"
+    },
+    "rows": {
+      "gonarthrosis": "変形性膝関節症",
+      "shoulderTendinopathy": "肩の腱障害",
+      "chronicLowBack": "慢性腰痛",
+      "ankleSprain": "足首の捻挫",
+      "today": "今日",
+      "daysAgo4": "4日前",
+      "yesterday": "昨日",
+      "pain7": "痛みの報告 7/10",
+      "lastSession4": "最後のセッションは4日前",
+      "upToDate": "問題なし"
+    },
+    "sidebar": {
+      "dashboard": "ダッシュボード",
+      "patients": "担当患者さん",
+      "messages": "メッセージ",
+      "sessions": "自分のセッション",
+      "exercises": "自分の運動",
+      "billing": "フォローアップと請求"
+    },
+    "physiotherapist": "理学療法士",
+    "exitDemo": "デモを終了",
+    "pain": "痛み",
+    "painUp": "↑ 前回のセッションから+2",
+    "adherence": "実施率",
+    "good": "良好",
+    "lastSession": "前回のセッション",
+    "manage": "管理",
+    "days": {
+      "mon": "月曜日",
+      "tue": "火曜日",
+      "wed": "水曜日",
+      "thu": "木曜日",
+      "fri": "金曜日",
+      "sat": "土曜日",
+      "sun": "日曜日"
+    },
+    "dayLabels": {
+      "done": "実施",
+      "notDone": "未実施",
+      "highPain": "強い痛み"
+    },
+    "weekRange": "9月{from}日〜{to}日",
+    "dateSept": "9月{d}日",
+    "bodyParts": {
+      "knee": "膝",
+      "hip": "股関節",
+      "ankle": "足首",
+      "back": "背中・腰",
+      "shoulder": "肩",
+      "neck": "首"
+    },
+    "thisWeek": "今週",
+    "weekN": "第{n}週",
+    "badge": "操作できるデモ",
+    "patientsSubtitle": "すべての患者さんをフォローし、数回のクリックで対応できます。",
+    "addPatient": "患者さんを追加",
+    "searchPatient": "患者さんを検索…",
+    "segAll": "すべて(4)",
+    "segWatch": "要確認(2)",
+    "segUpToDate": "問題なし(2)",
+    "segLapsed": "支払い停止(0)",
+    "filters": "絞り込み",
+    "colPatient": "患者さん",
+    "colPhase": "フェーズ",
+    "colSignal": "状況",
+    "phaseN": "フェーズ{n}",
+    "colSessions": "セッション",
+    "headerAdjust": "セッションを調整",
+    "headerWrite": "{name}さんにメッセージ",
+    "weekDoneOf": "/ {target}(今週)",
+    "backToList": "一覧に戻る",
+    "programmeTitle": "週ごとのプログラム",
+    "programmeHint": "週をクリックすると、日ごとの確認とセッションの変更ができます。",
+    "adjustedNotice": "セッションを調整しました。患者さんに通知しました。",
+    "notifyWhatsapp": "WhatsAppで知らせる",
+    "allWeeks": "すべての週",
+    "sessionThisWeek": "今週のセッション",
+    "seanceName": "膝のはじめのセッション",
+    "adjustOrChange": "セッションを調整・変更",
+    "adjustTitle": "セッションを調整",
+    "adjustSubtitle": "{seance} · {name}さんのみ",
+    "changeSession": "セッションを変更",
+    "currentSessionTitle": "現在のセッション",
+    "exerciseCount": "{n}種目",
+    "clickToRemove": "運動をクリックすると外せます。",
+    "toRemove": "外す",
+    "added": "追加済み",
+    "addExercise": "運動を追加",
+    "searchExercise": "運動を検索…",
+    "removeSession": "このセッションを削除",
+    "oneRemoved": "1件を削除",
+    "oneAdded": "1件を追加",
+    "cancel": "キャンセル",
+    "saveChanges": "変更を保存"
+  },
+  "patientMessages": {
+    "title": "メッセージ",
+    "subtitle": "{name}さんとのやり取り。",
+    "yourPhysio": "担当の理学療法士",
+    "placeholder": "{name}さんにメッセージ…",
+    "m1": "Léaさん、こんにちは。\n\n今週の新しいプログラムです。わからないことがあれば、遠慮なくお知らせください。",
+    "m2": "ありがとうございます。さっそく見てみます。",
+    "m3": "昨日のセッションの後、調子はいかがですか?",
+    "m4": "とても良いです。少し筋肉痛がありますが、大丈夫です。",
+    "m5": "よかったです。よくあることです。今週は同じペースで続けましょう。"
+  },
+  "samples": {
+    "_review": "下訳(サンプルの運動の説明は、公開前に協力理学療法士の確認が必要)",
+    "homeSubtitle": "残り2セッション · 約20分",
+    "homeCta": "今日のセッションを始める",
+    "conditions": {
+      "lowBack": "慢性腰痛",
+      "kneeReplacement": "人工膝関節",
+      "painfulShoulder": "肩の痛み"
+    },
+    "kineMessages": {
+      "m1": "こんにちは。昨日のセッションの後、膝の痛みが強くなりました。よくあることですか?",
+      "m2": "毎回セッションの後にアイシングをしてください。",
+      "m3": "新しいプログラムをありがとうございます。",
+      "m4": "不在にしていたので、明日から再開します。",
+      "m5": "とてもいいですね。この調子で続けましょう。"
+    },
+    "bodyParts": {
+      "genou": "膝・脚",
+      "dos": "背中・腰",
+      "epaule": "肩",
+      "hanche": "股関節・お尻",
+      "cheville": "足首・足",
+      "cervicales": "首",
+      "poignet": "手首・手・肘",
+      "tronc": "体幹・腹部",
+      "equilibre": "バランス・全身"
+    },
+    "exerciseInstructions": {
+      "quadSet": "仰向けになり、脚を伸ばして床につけます。脚は動かさず、膝の裏を床に押しつけるようにして太ももの筋肉にしっかり力を入れ、数秒保ってから力を抜きます。",
+      "heelSlide": "仰向けになり、脚を伸ばします。かかとをお尻の方へゆっくり滑らせ、強い痛みが出ない範囲でできるだけ膝を曲げてから、脚を伸ばします。",
+      "straightLegRaise": "仰向けになり、両肘で上体を支えます。太ももに力を入れて膝を固定し、伸ばした脚を約45°まで上げてから、ゆっくり下ろします。",
+      "terminalKneeExt": "立った姿勢で、前に固定したバンドを前脚の膝の裏にかけます。膝を軽く曲げた状態から、バンドを押すようにして完全に伸ばします。",
+      "bodyweightSquat": "足を腰幅に開いて立ちます。膝と足の向きをそろえ、お尻を後ろに引きながら腰を落とし、かかとで床を押して戻ります。",
+      "wallSit": "背中を壁につけ、膝がつらくない高さまで腰を下ろし、落ち着いて呼吸しながら姿勢を保ちます。",
+      "gluteBridge": "仰向けになり、膝を曲げて足を床につけます。お尻に力を入れて腰を持ち上げ、ゆっくり下ろします。",
+      "bandedClamshell": "横向きに寝て、膝のすぐ上にバンドを巻き、膝を曲げて足をそろえます。骨盤が後ろに倒れないように上の膝を開き、ゆっくり閉じます。",
+      "deadBug": "仰向けになり、両腕を天井に向けて伸ばし、股関節と膝を90°に曲げます。腰を床から浮かさないように片腕と反対側の脚をゆっくり伸ばし、戻して左右を入れ替えます。",
+      "birdDog": "四つ這いになり、背中を平らにします。腰を反らさないように片腕を前へ、反対側の脚を後ろへ伸ばし、戻して左右を入れ替えます。",
+      "catCow": "四つ這いになります。あごを引きながら背中を天井の方へ丸め、次に頭を上げながら軽く反らします。ゆっくり交互に行います。",
+      "codman": "片手を机について前かがみになり、もう片方の腕は力を抜いて垂らします。振り子のようにやさしく揺らします。",
+      "bandExternalRotation": "肘を90°に曲げて脇につけ、手にバンドを持ちます。肘を浮かせずに前腕を外側へ回し、ゆっくり戻します。",
+      "wallSlides": "壁に向かい、前腕を壁につけます。肩がすくまないようにしながら上へ滑らせ、下ろします。",
+      "chinTuck": "背筋を伸ばして座ります。二重あごを作るように頭をまっすぐ後ろに引いてあごを引き、数秒保ちます。",
+      "singleLegCalfRaise": "片手を壁につき、片脚で立ちます。できるだけ高くつま先立ちになり、ゆっくり下ろします。",
+      "plank": "前腕とつま先で体を支え、足首から頭まで一直線にします。呼吸をしながら姿勢を保ちます。",
+      "singleLegStance": "両手を腰に当てて立ちます。片足を上げ、もう片方の脚の膝を軽くゆるめてバランスをとります。"
+    },
+    "seances": {
+      "kneeGentle": "膝のやさしい筋力トレーニング",
+      "lowBackMorning": "腰の朝のストレッチ",
+      "shoulderReturn": "肩、動きを取り戻すセッション",
+      "kneePhase1": "膝 フェーズ1",
+      "kneePhase2": "膝 フェーズ2",
+      "kneeReturnToSport": "膝、スポーツへの復帰",
+      "lowBackCore": "腰、軽い体幹トレーニング",
+      "lowBackPhase1": "腰痛 フェーズ1",
+      "lowBackPhase2": "腰痛 フェーズ2",
+      "kneePhase1B": "膝 フェーズ1 · B"
+    },
+    "painOnWaking": "起床時の痛み",
+    "lastNone": "なし",
+    "today": "今日",
+    "yesterday": "昨日",
+    "daysAgo": "{n}日前",
+    "workoutDescription": "痛みのない範囲で、段階的に行う筋力トレーニング。",
+    "adherenceGood": "良好",
+    "adherenceAverage": "ふつう",
+    "adherenceLow": "低い",
+    "lastSessionDetail": "20分 · 4種目",
+    "exerciseCount": "{n}種目",
+    "myExercises": "自分の運動",
+    "highPain": "強い痛み",
+    "highPainDetail": "最近、痛み{score}/10の報告がありました。",
+    "patientInstructions": {
+      "gluteBridge": "仰向けになり、膝を曲げます。お尻に力を入れて腰を持ち上げ、ゆっくり下ろします。",
+      "bodyweightSquat": "足を腰幅に開いて立ち、膝がつま先より前に出ないように軽く曲げます。",
+      "straightLegRaise": "仰向けになり、両肘で上体を支え、反対の脚は床に平らに置きます。太ももに力を入れて膝を固定し、膝を曲げずに伸ばした脚を約45°まで上げ、ゆっくり下ろします。",
+      "terminalKneeExt": "足を前後に開いて立ち、前に膝の高さで固定したバンドを前脚の膝の裏にかけます。膝を軽く曲げた状態から、バンドに逆らって完全に伸ばし、ゆっくり戻します。"
+    },
+    "kneeL2": "膝の筋力トレーニング レベル2",
+    "kneeL2Description": "太ももの前側とお尻のやさしい筋力トレーニング。",
+    "kneeLeg": "膝・脚",
+    "info": {
+      "zonesLabel": "対象の部位",
+      "zones": "膝・脚、股関節・お尻",
+      "stageLabel": "回復の段階",
+      "stage": "中間の時期、少しずつ再開",
+      "progressLabel": "リハビリの経過",
+      "progress": "2週間前から松葉杖なしで歩いていますが、階段はまだ少し大変です。",
+      "historyLabel": "これまでの経緯",
+      "history": "2か月前に右膝の人工関節手術。",
+      "birthLabel": "生年月日",
+      "birth": "1962年3月14日",
+      "sizeLabel": "身長・体重",
+      "activityLabel": "活動レベル",
+      "activity": "ふつう(定期的に体を動かしている)",
+      "equipmentLabel": "使える器具",
+      "equipment": "マット、トレーニングバンド、椅子"
+    },
+    "historyDate": "9月28日(月)18:15",
+    "historyNotes": "最初は少しこわばりましたが、終わる頃には楽になりました。",
+    "programmeTip": "たまに長く行うより、短くても定期的に続けましょう。",
+    "contribExercises": {
+      "lateralStepUp": "コントロールしながらのステップアップ",
+      "reverseLunge": "コントロールしながらのリバースランジ",
+      "singleLegBridgeBand": "バンドを使った片脚ヒップリフト",
+      "quadrupedThoracicRotation": "四つ這いでの胸椎回旋"
+    },
+    "plans": {
+      "plan_1m": "期間の縛りなし",
+      "plan_3m": "3か月の契約期間",
+      "plan_6m": "6か月の契約期間"
+    },
+    "freeTrial": "無料お試し",
+    "contributorTitle": "EasyPhysio協力者",
+    "followUpLine": "3か月 · 2月4日に更新",
+    "backHome": "ホーム"
+  }
+}
