@@ -1,5 +1,7 @@
 # Germany, Austria, German-speaking Switzerland: data hosting and law (25/12/2026)
 
+**Owner decision, 25 December 2026:** Philippe will launch in Germany with the current French HDS hosting and does not ask for a C5 check first. The questions below stay open and were not sent. French HDS certification is not shown to satisfy § 393 SGB V, so pages must not claim that EasyPhysio meets it.
+
 Working note, not legal advice. Nothing here says EasyPhysio complies.
 
 What EasyPhysio has today: health data hosted in France by an HDS-certified host (Scalingo); login by Clerk (US, no health data); exercise videos on Cloudflare R2; no C5 attestation, no office in Germany, Austria or Switzerland, no published processing agreement (AVV).

@@ -57,3 +57,14 @@ No target numbers: we have no baseline.
 ## Not doing
 
 Cold e-mail, forum posts, paid listings, congresses, clinical content.
+
+## Going live with German (decided 25 December 2026, not done yet)
+
+Philippe decided the hosting question does not block the German launch. Still to do, in this order:
+
+1. Apply `supabase/migrations/0106_more_locales.sql` to the live database, with Philippe's yes. Without it, saving German on an account fails.
+2. Add `"de"` to `READY_LOCALES` in `i18n/locales.ts`.
+3. Add German to the "English and French" sentences in `messages/fr/home.json` and `messages/en/home.json` (`languagesV`, `abroad.body`, the pricing `abroad` line, `productAbout`).
+4. Merge into `main` (this deploys).
+
+Legal, consent, billing and exercise texts are unreviewed drafts and keep their review banner.
