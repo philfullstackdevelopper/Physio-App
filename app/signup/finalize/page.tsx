@@ -10,6 +10,7 @@ import { createCabinet, joinCabinetByInvite, requestJoinCabinet } from "@/lib/db
 import { splitPostalCity } from "@/lib/cabinet/address";
 import { parsePendingCabinet, pendingFullName, type PendingCabinet } from "@/lib/cabinet/pendingCabinet";
 import { professionalIdAutoApproves } from "@/lib/instructor/professionalId";
+import { instructorCountry } from "@/lib/billing/countries";
 
 /** France (comme avant) ou numéro étranger au format vérifié, sans revue admin imposée. */
 function autoApprovable(c: PendingCabinet): boolean {
@@ -201,7 +202,7 @@ async function destination(): Promise<string> {
   if ((existing.status ?? "approved") !== "pending") return ("/dashboard");
   // Resté « en attente » d'avant l'inscription libre, cabinet renseigné : validé
   // — sauf un kiné hors France dont le numéro attend la revue de l'admin.
-  if (existing.cabinet_name && ((existing.country as string | null) ?? "FR") === "FR") {
+  if (existing.cabinet_name && instructorCountry(existing.country as string | null) === "FR") {
     try {
       await setInstructorStatus(appId, "approved");
     } catch (e) {

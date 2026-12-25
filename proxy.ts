@@ -2,7 +2,7 @@ import { clerkMiddleware } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 import { isAppPath, nativePlatformFromUserAgent } from "@/lib/app/nativeApp";
 import { LOCALE_COOKIE, LOCALE_GUESSED_COOKIE, localeFromAcceptLanguage } from "@/i18n/locales";
-import { FORCED_LOCALE_HEADER, stripEnPrefix } from "@/lib/i18n/localizedPaths";
+import { FORCED_LOCALE_HEADER, renamedEnPath, stripEnPrefix } from "@/lib/i18n/localizedPaths";
 
 // Next.js 16 renamed Middleware → Proxy (same job: runs before each request).
 // clerkMiddleware() makes the Clerk session available to Server Components and
@@ -72,6 +72,12 @@ export default clerkMiddleware(async (auth, req) => {
   // que soit le cookie, pour que les moteurs de recherche voient l'anglais.
   // Un visiteur dont la langue n'était que devinée passe en anglais pour la
   // suite de sa visite (il a choisi une adresse anglaise).
+  // Anciennes adresses anglaises des guides (slug français, 2026-12-25).
+  const moved = renamedEnPath(req.nextUrl.pathname);
+  if (moved) {
+    return withHostRules(NextResponse.redirect(new URL(`${moved}${req.nextUrl.search}`, req.url), 301), host);
+  }
+
   const enInner = stripEnPrefix(req.nextUrl.pathname);
   if (enInner) {
     requestHeaders.set(FORCED_LOCALE_HEADER, "en");

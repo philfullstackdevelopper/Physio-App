@@ -1,5 +1,6 @@
 "use client";
 
+import { localizedHref } from "@/lib/i18n/localizedPaths";
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Calculator, Check as CheckIcon, Link2 } from "lucide-react";
@@ -104,7 +105,7 @@ function shareUrl(tool: Tool): string {
   const { origin, pathname, search } = window.location;
   const embedded = pathname.match(/^(\/en)?\/embed\//);
   if (!embedded) return `${origin}${pathname}${search}`;
-  return `${origin}${embedded[1] ?? ""}/guides/${TOOL_GUIDE[tool]}${search}`;
+  return `${origin}${localizedHref(`/guides/${TOOL_GUIDE[tool]}`, embedded[1] ? "en" : "fr")}${search}`;
 }
 
 function Box({ title, children }: { title: string; children: React.ReactNode }) {

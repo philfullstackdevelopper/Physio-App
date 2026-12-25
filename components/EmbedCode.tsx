@@ -1,5 +1,6 @@
 "use client";
 
+import { localizedHref } from "@/lib/i18n/localizedPaths";
 import { useState } from "react";
 import { Check, Code2, Copy } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -18,7 +19,7 @@ export default function EmbedCode({ tool, slug, title }: { tool: keyof typeof HE
   const en = useLocale() === "en";
   const [copied, setCopied] = useState(false);
   const src = `${SITE}${en ? "/en" : ""}/embed/${tool}`;
-  const guide = `${SITE}${en ? "/en" : ""}/guides/${slug}`;
+  const guide = `${SITE}${localizedHref(`/guides/${slug}`, en ? "en" : "fr")}`;
   const safeTitle = title.replace(/"/g, "&quot;");
   const code = [
     `<iframe src="${src}" title="${safeTitle}" width="100%" height="${HEIGHT[tool]}" style="border:0;max-width:720px" loading="lazy"></iframe>`,
