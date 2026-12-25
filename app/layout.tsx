@@ -38,7 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
   // Phase pilote : la description Google dit aussi que c'est gratuit pour les
   // patients (le résumé IA de Google annonçait des prix patients, 2026-12-09).
   const description = pilotFreeAccessActive()
-    ? t("descriptionPilot", { date: pilotEndLabel(locale === "fr" ? "fr" : "en") })
+    ? t("descriptionPilot", { date: pilotEndLabel(locale) })
     : t("description");
   return {
     metadataBase: new URL(siteConfig.url),
