@@ -148,7 +148,7 @@ export const pt: LocalPage[] = [
         url: "https://diariodarepublica.pt/dr/detalhe/regulamento/457-2023-211911954",
       },
       {
-        label: "Regulamento n.º 19/2023, inscrição na Ordem (texto consultado na vLex a 25/12/2026)",
+        label: "Regulamento n.º 19/2023, inscrição na Ordem (texto consultado na vLex a 25/12/2026; parece alterado pelo Regulamento 734/2026, a confirmar)",
         url: "https://diariodarepublica.pt/dr/detalhe/regulamento/19-2023-205929072",
       },
       {
