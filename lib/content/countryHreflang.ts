@@ -14,4 +14,5 @@ export const COUNTRY_HREFLANG: Record<string, string> = {
   malaysia: "en-MY",
   belgique: "fr-BE",
   suisse: "fr-CH",
+  maroc: "fr-MA",
 };

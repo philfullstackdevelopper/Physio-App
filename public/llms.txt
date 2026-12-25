@@ -67,6 +67,7 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [Nouveau tarif de la physiothérapie en Suisse en 2027](https://easyphysio.fr/guides/nouveau-tarif-physiotherapie-2027-suisse)
 - [Logiciel d'exercices pour kinés en Belgique](https://easyphysio.fr/logiciel-exercices-kine/belgique) : prix, tarifs INAMI 2026 et 2027, dossier patient
 - [Logiciel d'exercices pour physiothérapeutes en Suisse](https://easyphysio.fr/logiciel-exercices-kine/suisse) : prix, 9 séances par ordonnance, protection des données (LPD)
+- [Logiciel d'exercices pour kinés au Maroc](https://easyphysio.fr/logiciel-exercices-kine/maroc) : prix, données de santé et formalités CNDP
 
 ## English pages
 
