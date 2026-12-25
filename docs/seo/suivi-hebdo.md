@@ -309,3 +309,8 @@ Aucun guide n'avait d'image. Modèle suivi : Ahrefs (l'outil montré à chaque �
   5. `/guides/remboursement-kine-australie-medicare`, `/guides/tarifs-acc-kine-nouvelle-zelande`, `/guides/codes-suivi-a-distance-etats-unis`, `/guides/remboursement-kine-canada`, `/guides/kine-sans-prescription-belgique`
   6. Reste (EN) : `how-to-keep-up-physio-exercises-at-home`, `home-exercise-programme-principles`, `getting-paid-for-follow-up-between-sessions`, `return-to-sport-remote-follow-up`, `how-many-physiotherapists-are-there`, `kine-sans-prescription-belgique`, `nouveau-tarif-physiotherapie-2027-suisse`, `exercise-log-printable-pdf`, `pain-diary-printable-pdf`, `physiotherapy-assessment-form-pdf`, `kine-tiers-payant`, `logiciel-facturation-kine-prix`
 - Pages de département : non vérifiées une par une (101 « détectées, jamais lues » au 21/12).
+
+## 25/12, pays anglophones : publié
+- En ligne : pages Hong Kong et Malaisie, cinq guides (données hors Australie, données hors Canada, MoveHealth, orientation à Hong Kong, HIPAA), liens internes, llms.txt. IndexNow : 15 adresses reçues (200).
+- À ajouter à la file « demander une indexation », après les points ci-dessus : `/en/home-exercise-software/hong-kong`, `/en/home-exercise-software/malaysia`, `/en/guides/physio-patient-data-overseas-australia`, `/en/guides/physio-patient-data-outside-canada`, `/en/guides/movehealth-alternative`, `/en/guides/hong-kong-physiotherapy-referral`, `/en/guides/home-exercise-software-hipaa-baa`.
+- Textes juridiques (données, HIPAA) non relus par un juriste.
