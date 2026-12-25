@@ -1365,7 +1365,7 @@ export const OVERSEAS_GUIDE_DRAFTS: Guide[] = [
           },
           {
             heading: "Et EasyPhysio ?",
-            paragraphs: ["EasyPhysio ne signe pas de BAA aux États-Unis. Si la HIPAA s'applique à votre activité, n'y mettez pas d'informations de santé protégées : choisissez un éditeur qui signe cet accord."],
+            paragraphs: ["EasyPhysio ne signe pas de BAA aux États-Unis et ne convient pas à la facturation du suivi à distance (RTM). Si la HIPAA s'applique à votre activité, n'y mettez pas d'informations de santé protégées : choisissez un éditeur qui signe cet accord."],
           },
         ],
         faq: [
@@ -1402,7 +1402,7 @@ export const OVERSEAS_GUIDE_DRAFTS: Guide[] = [
           },
           {
             heading: "What about EasyPhysio?",
-            paragraphs: ["EasyPhysio does not sign BAAs in the United States. If HIPAA applies to your practice, do not put protected health information in it: choose a vendor that signs one."],
+            paragraphs: ["EasyPhysio does not sign BAAs in the United States and is not for billing remote therapeutic monitoring (RTM). If HIPAA applies to your practice, do not put protected health information in it: choose a vendor that signs one."],
           },
         ],
         faq: [
