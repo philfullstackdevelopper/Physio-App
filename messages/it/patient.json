@@ -42,7 +42,7 @@
     "fuRefusedBadge": "Pagamento rifiutato",
     "fuRefusedCta": "Paga ora",
     "fuNoneCta": "Attiva",
-    "twoPayments": "Due pagamenti separati: l'accesso all'app, pagato a EasyPhysio (da {platform} € al mese), e il programma del tuo fisioterapista ({kine} €), pagato direttamente a lui nei mesi in cui lo aggiorna.",
+    "twoPayments": "Due pagamenti separati: l'accesso all'app, pagato a EasyPhysio (da {platform} € al mese), e il programma del tuo fisioterapista ({kine} €), che paghi direttamente al fisioterapista nei mesi in cui lo aggiorna.",
     "lineAccessUntil": "Accesso fino al {date}",
     "lineTrialUntil": "Prova gratuita fino al {date}",
     "lineNextMonth": "{offer} · prossimo mese il {date}",
@@ -57,7 +57,7 @@
     "confirmWord": "ELIMINA",
     "cancelFailed": "Al momento non è possibile annullare il tuo abbonamento. Il tuo account è intatto: riprova tra qualche minuto.",
     "deleteKineAccount": "Questo account è anche un account fisioterapista: non può essere eliminato da qui. Richiedi l'eliminazione dal tuo spazio fisioterapista (Le mie informazioni).",
-    "twoPaymentsAmounts": "Due pagamenti separati: l'accesso all'app, pagato a EasyPhysio (da {platform} al mese), e il programma del tuo fisioterapista ({kine}), pagato direttamente a lui nei mesi in cui lo aggiorna.",
+    "twoPaymentsAmounts": "Due pagamenti separati: l'accesso all'app, pagato a EasyPhysio (da {platform} al mese), e il programma del tuo fisioterapista ({kine}), che paghi direttamente al fisioterapista nei mesi in cui lo aggiorna.",
     "lineNoneAmount": "{days} giorni gratis, poi da {price} al mese (non rimborsato)",
     "twoPaymentsFree": "Paghi solo l'accesso all'app, a EasyPhysio (da {platform} al mese). Il tuo fisioterapista ti offre gratuitamente il monitoraggio del programma.",
     "fuFreeBadge": "Gratis",
@@ -170,22 +170,22 @@
   "situation": {
     "_review": "Bozza di traduzione: da far rivedere al fisioterapista partner prima del lancio",
     "activity": {
-      "sedentary": "Sedentario (poco o nessuno sport)",
-      "moderate": "Moderato (attività regolare)",
-      "active": "Attivo (sport frequente)"
+      "sedentary": "Vita sedentaria (poco o nessuno sport)",
+      "moderate": "Attività moderata (regolare)",
+      "active": "Vita attiva (sport frequente)"
     }
   },
   "consent": {
     "_review": "Bozza di traduzione: da far rivedere a un avvocato prima del lancio",
-    "healthData": "Acconsento al trattamento dei miei dati sanitari (patologia, sensazioni, storia) da parte del mio fisioterapista e di EasyPhysio per il mio monitoraggio, secondo l'<link>informativa sulla privacy</link>.",
+    "healthData": "Acconsento al trattamento dei miei dati sanitari (patologia, sensazioni, storia clinica) da parte del mio fisioterapista e di EasyPhysio per il mio monitoraggio, secondo l'<link>informativa sulla privacy</link>.",
     "required": "Spunta la casella del consenso per continuare.",
     "cguAccept": "Continuando, accetti le <link>Condizioni d'uso</link> di EasyPhysio."
   },
   "welcome": {
     "welcome": "Ti diamo il benvenuto",
     "welcomeExcl": "Ti diamo il benvenuto!",
-    "invitedBy": "<b>{name}</b> ti ha iscritto a EasyPhysio per seguire il tuo programma di esercizi.",
-    "invitedByPhysio": "Il tuo fisioterapista ti ha iscritto a EasyPhysio per seguire il tuo programma di esercizi.",
+    "invitedBy": "<b>{name}</b> ha creato il tuo profilo su EasyPhysio per seguire il tuo programma di esercizi.",
+    "invitedByPhysio": "Il tuo fisioterapista ha creato il tuo profilo su EasyPhysio per seguire il tuo programma di esercizi.",
     "oneStepLeft": "Manca un solo passaggio prima di iniziare.",
     "accept": "Accetto e continuo"
   },
@@ -198,7 +198,7 @@
     "deletedText": "Elimina questo accesso per liberare il tuo indirizzo e-mail: un fisioterapista potrà poi invitarti di nuovo.",
     "deleting": "Eliminazione in corso…",
     "deleteLogin": "Elimina questo accesso",
-    "kineTitle": "Sei un fisioterapista?",
+    "kineTitle": "Fai il fisioterapista?",
     "kineText": "Crea il mio spazio fisioterapista con questo account."
   },
   "actions": {
@@ -280,7 +280,7 @@
     "t6": "Bastano un pavimento stabile e un po' di spazio libero, senza attrezzatura particolare.",
     "t7": "Annota come ti senti dopo la seduta: il tuo fisioterapista ne tiene conto.",
     "t8": "La costanza conta più dell'intensità: tre sedute brevi sono meglio di una lunga ogni tanto.",
-    "t9": "Fai un po' di stretching dolce a fine seduta per chiudere in modo piacevole."
+    "t9": "Fai un po' di stretching leggero a fine seduta per chiudere in modo piacevole."
   },
   "history": {
     "weekOf": "Settimana del {date}",

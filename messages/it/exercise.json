@@ -122,7 +122,7 @@
     "timerStart": "Avvia il timer ({time})",
     "timerStop": "{time} · Ferma",
     "timerDone": "Tempo scaduto · Ricomincia",
-    "resumed": "Riprendi da dove avevi interrotto.",
+    "resumed": "Hai ripreso da dove avevi interrotto.",
     "startOver": "Ricomincia da capo",
     "videoAria": "Video: {name}. Tocca per avviare o mettere in pausa.",
     "demo": "Dimostrazione",

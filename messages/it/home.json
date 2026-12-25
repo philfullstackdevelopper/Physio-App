@@ -70,7 +70,7 @@
     "finalTitleOpen": "Provalo con un solo paziente.",
     "finalTitleWaitlist": "Sappi per primo del lancio.",
     "finalBodyOpen": "Crea il tuo account, prepara un primo programma, invita un paziente. Entro la prima settimana vedrai se cambia le tue visite.",
-    "finalBodyWaitlist": "EasyPhysio è in fase di test e aprirà presto. Lascia la tua email: ti scriveremo appena potrai creare il tuo account e invitare i primi pazienti.",
+    "finalBodyWaitlist": "EasyPhysio è in fase di test e aprirà presto. Lascia la tua e-mail: ti scriveremo appena potrai creare il tuo account e invitare i primi pazienti.",
     "finalNote": "Il programma lo crei e lo modifichi tu; l'app non lo cambia mai al posto tuo.",
     "signIn": "Accedi",
     "haveAccount": "Hai già un account?"
@@ -159,13 +159,13 @@
     "youAre": "Sei",
     "iAmKine": "Sono un fisioterapista",
     "iAmPatient": "Sono un paziente",
-    "emailLabel": "Il tuo indirizzo email",
+    "emailLabel": "Il tuo indirizzo e-mail",
     "placeholder": "tu@email.com",
     "sending": "Invio in corso…",
     "submit": "Avvisami al lancio",
-    "privacyNote": "La tua email serve solo ad avvisarti del lancio. <link>Privacy</link>",
+    "privacyNote": "La tua e-mail serve solo ad avvisarti del lancio. <link>Privacy</link>",
     "errors": {
-      "invalidEmail": "Questo indirizzo email non sembra valido.",
+      "invalidEmail": "Questo indirizzo e-mail non sembra valido.",
       "tooMany": "Troppe iscrizioni in questo momento. Riprova tra un'ora.",
       "failed": "Non è stato possibile salvare l'iscrizione. Riprova tra poco."
     }
@@ -538,7 +538,7 @@
       "detailsTitle": "{date} alle {time}, ora di Parigi",
       "phone": "Il tuo telefono, con prefisso internazionale",
       "phonePlaceholder": "+39 312 345 6789",
-      "email": "La tua email",
+      "email": "La tua e-mail",
       "emailPlaceholder": "nome@studio.it",
       "submit": "Prenota questa chiamata",
       "sending": "Prenotazione in corso…",
@@ -558,7 +558,7 @@
       "zoneVideo": "Videochiamata, 10 min, ora di Parigi",
       "phoneBackup": "Telefono, in caso di problemi con il video",
       "bookedVideo": "Il link video sta arrivando a {email}. Non lo vedi? Controlla la posta indesiderata.",
-      "bookedVideoLink": "L'email non è partita: conserva questo link, è quello della videochiamata.",
+      "bookedVideoLink": "L'e-mail non è partita: conserva questo link, è quello della videochiamata.",
       "videoLink": "Link della videochiamata",
       "bookedPhoneMailed": "Philippe ti chiamerà al {phone}. La conferma sta arrivando a {email}.",
       "bookedPhone": "Philippe ti chiamerà al {phone}.",
@@ -593,7 +593,7 @@
       "video": "Per raggiungermi in video:\n{link}",
       "phone": "Ti chiamerò al {phone}.",
       "prepare": "Pensa a un paziente a cui dai già degli esercizi: prepareremo insieme il suo programma. Non serve dirmi il suo nome.",
-      "change": "Un imprevisto? Rispondi a questa email.",
+      "change": "Un imprevisto? Rispondi a questa e-mail.",
       "sign": "Philippe\nEasyPhysio",
       "backup": "Telefono, in caso di problemi con il video: {phone}"
     }
@@ -777,7 +777,7 @@
         "a": "No. L'ultima riga del codice è un credito facoltativo: tienila se vuoi, cancellala se non ti serve. I PDF riportano una piccola menzione a piè di pagina."
       },
       "q2": {
-        "q": "Possiamo stampare molte copie o inviarle per email?",
+        "q": "Possiamo stampare molte copie o inviarle per e-mail?",
         "a": "Sì, ai tuoi pazienti, quante ne vuoi. L'unica cosa che chiediamo è di non rivenderle."
       },
       "q3": {
