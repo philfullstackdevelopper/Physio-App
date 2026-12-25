@@ -13,7 +13,7 @@ export const pt: LocalPage[] = [
       "Programas de exercícios em casa com vídeo, registo da dor e mensagens. O EasyPhysio é gratuito para o fisioterapeuta.",
     title: "Exercícios que o paciente faz em casa, acompanhados por si",
     answer:
-      "O EasyPhysio é um software de exercícios em casa para fisioterapeutas: prepara as sessões, o paciente segue exercícios filmados, assinala o que fez, indica a dor e envia-lhe mensagens. Para o fisioterapeuta é gratuito.",
+      "O EasyPhysio é um software de exercícios em casa para fisioterapeutas. Prepara as sessões, e o paciente segue exercícios filmados, assinala o que fez, indica a dor e pode enviar-lhe mensagens. Para o fisioterapeuta é gratuito.",
     sections: [
       {
         heading: "O que faz",
@@ -31,7 +31,7 @@ export const pt: LocalPage[] = [
         paragraphs: [
           "Não faz videochamadas, não gere agenda nem ficha clínica, não emite faturas, não trata participações de seguros ou subsistemas e não faz diagnósticos. Não é um dispositivo médico. Se procura um programa de gestão para a clínica, precisa de outra ferramenta.",
           "A biblioteca tem hoje cerca de 100 exercícios à escolha. Se precisa de milhares, este não é o produto certo.",
-          "A aplicação está por agora disponível em francês e inglês. A versão em português está em preparação.",
+          "Por agora, a aplicação está disponível em francês e inglês. A versão em português está em preparação.",
         ],
       },
       {
@@ -46,15 +46,15 @@ export const pt: LocalPage[] = [
         },
         paragraphs: [
           "Os pacientes não pagam nada até {pilot}. Depois, o acesso custa entre {low} € e {high} € por mês, conforme a fidelização escolhida, com um período experimental gratuito de {trial} dias na primeira subscrição.",
-          "À parte, pode cobrar o seu programa: escolhe o preço, de 0 a 500 € por mês (o proposto é {kine} €), cobrado apenas nos meses em que atualiza o programa do paciente. Com 0 €, o paciente não paga nada pela sua parte. Os pagamentos passam pela Stripe, disponível para fisioterapeutas em Portugal.",
-          "Antes de cobrar, leia as guias sobre [IVA e faturação](/pt/iva-fisioterapeuta-fatura) e [registo na ERS](/pt/registo-ers-fisioterapeuta).",
+          "À parte, pode cobrar o seu programa: escolhe o preço, de 0 a 500 € por mês (o valor sugerido é {kine} €), cobrado apenas nos meses em que atualiza o programa do paciente. Com 0 €, o paciente não paga nada pela sua parte. Os pagamentos passam pela Stripe, disponível para fisioterapeutas em Portugal.",
+          "Antes de cobrar, leia os guias sobre [IVA e faturação](/pt/iva-fisioterapeuta-fatura) e [registo na ERS](/pt/registo-ers-fisioterapeuta).",
         ],
       },
       {
         heading: "Dados de saúde",
         paragraphs: [
           "Os dados de saúde dos pacientes são alojados em França, por um fornecedor com certificação HDS para o alojamento de dados de saúde. É uma certificação francesa: por si só, não demonstra o cumprimento das obrigações portuguesas.",
-          "Ainda não publicamos um contrato pronto para o tratamento de dados. Antes de convidar um paciente real, escreva para contact@easyphysio.fr. Sobre as suas obrigações, leia a guia [RGPD e dados de saúde](/pt/rgpd-fisioterapeuta-dados-de-saude).",
+          "Ainda não publicamos um contrato de subcontratação de dados pronto a assinar. Antes de convidar um paciente real, escreva para contact@easyphysio.fr. Sobre as suas obrigações, leia o guia [RGPD e dados de saúde](/pt/rgpd-fisioterapeuta-dados-de-saude).",
         ],
       },
       {
@@ -89,14 +89,14 @@ export const pt: LocalPage[] = [
       "O que diz o Código Deontológico sobre o acesso direto ao fisioterapeuta e quando a ADSE continua a pedir prescrição médica.",
     title: "Posso fazer fisioterapia sem prescrição médica?",
     answer:
-      "Sim, o Código Deontológico dos fisioterapeutas prevê que o fisioterapeuta receba pacientes por iniciativa destes, sem encaminhamento. Mas quem quer reembolso, por exemplo da ADSE em regime livre, continua a precisar de prescrição médica.",
+      "Sim. O Código Deontológico dos fisioterapeutas prevê que o fisioterapeuta receba pacientes por iniciativa destes, sem encaminhamento. Mas quem quer reembolso, por exemplo da ADSE em regime livre, continua a precisar de prescrição médica.",
     sections: [
       {
         heading: "O que muda conforme o pagamento",
         table: {
           columns: ["Situação", "Prescrição médica", "Fonte"],
           rows: [
-            ["O paciente procura o fisioterapeuta por si", "Não é condição para ser recebido", "Código Deontológico, Regulamento n.º 457/2023"],
+            ["O paciente procura o fisioterapeuta por iniciativa própria", "Não é exigida para o atender", "Código Deontológico, Regulamento n.º 457/2023"],
             ["Reembolso ADSE em regime livre", "Necessária", "ADSE"],
             ["Seguro de saúde", "Depende da apólice: confirme com a seguradora", "Contrato de seguro"],
           ],
@@ -114,9 +114,9 @@ export const pt: LocalPage[] = [
         heading: "Regras da ADSE no regime livre",
         bullets: [
           "Cada prescrição vale no máximo para um mês de tratamento, com acompanhamento médico em intervalos não superiores a um mês.",
-          "São admitidos até 5 tratamentos diferentes por dia.",
+          "A ADSE comparticipa até 5 tratamentos diferentes por dia.",
           "Os tratamentos são registados um a um, com as respetivas datas.",
-          "O pedido de reembolso tem prazo: confirme-o na página da ADSE antes de entregar os documentos ao paciente.",
+          "Antes de entregar os documentos ao paciente, confirme junto da ADSE o prazo para pedir o reembolso.",
         ],
       },
       {
@@ -128,7 +128,7 @@ export const pt: LocalPage[] = [
       {
         heading: "E os exercícios em casa?",
         paragraphs: [
-          "Depois da avaliação, o programa de exercícios pode seguir por uma aplicação. O [EasyPhysio](/pt/software-exercicios-fisioterapia) serve para isso: não avalia o paciente, não prescreve e não substitui a consulta. Se cobrar o programa, veja primeiro o [IVA e a fatura](/pt/iva-fisioterapeuta-fatura).",
+          "Depois da avaliação, o programa de exercícios pode ser acompanhado numa aplicação. O [EasyPhysio](/pt/software-exercicios-fisioterapia) serve para isso: não avalia o paciente, não prescreve e não substitui a consulta. Se cobrar o programa, veja primeiro o [IVA e a fatura](/pt/iva-fisioterapeuta-fatura).",
         ],
       },
     ],
@@ -170,7 +170,7 @@ export const pt: LocalPage[] = [
       "Quando a fisioterapia está isenta pelo artigo 9.º do CIVA, quando não está, e o que escrever na fatura ou fatura-recibo.",
     title: "O fisioterapeuta cobra IVA?",
     answer:
-      "Em regra, não: a fisioterapia com finalidade terapêutica, prestada por fisioterapeuta legalmente habilitado, está isenta de IVA pelo artigo 9.º, n.º 1, do Código do IVA. A fatura sai sem imposto, com a menção «IVA - Isento art.º 9.º».",
+      "Em regra, não: a fisioterapia com finalidade terapêutica, prestada por fisioterapeuta legalmente habilitado, está isenta de IVA pelo artigo 9.º, n.º 1, do Código do IVA. A fatura é emitida sem IVA, com a menção «IVA - Isento art.º 9.º».",
     sections: [
       {
         heading: "Isento ou não",
@@ -200,7 +200,7 @@ export const pt: LocalPage[] = [
       {
         heading: "Programas de exercícios à distância",
         paragraphs: [
-          "O ofício não trata em particular dos programas de exercícios à distância pagos por mês. Se cobrar um, confirme o enquadramento com o seu contabilista ou peça uma informação vinculativa à Autoridade Tributária.",
+          "O ofício não trata especificamente dos programas de exercícios à distância pagos por mês. Se cobrar um, confirme o enquadramento com o seu contabilista ou peça uma informação vinculativa à Autoridade Tributária.",
           "No [EasyPhysio](/pt/software-exercicios-fisioterapia), o acesso à aplicação e o seu programa são dois pagamentos separados. A nota de honorários que a aplicação gera segue regras francesas: não é uma fatura portuguesa. Emita a sua fatura no Portal das Finanças ou num programa de faturação.",
         ],
       },
@@ -243,7 +243,7 @@ export const pt: LocalPage[] = [
       "Quem tem de se registar na ERS antes de atender, incluindo domicílios e telemedicina, e quanto custa a taxa de registo.",
     title: "Um fisioterapeuta tem de se registar na ERS?",
     answer:
-      "Sim, se presta cuidados como responsável, por exemplo quando emite as suas próprias faturas ou tem convenções. O registo é feito antes de começar a atender, também para domicílios e cuidados à distância.",
+      Sim, se for o responsável pela prestação de cuidados, por exemplo se emitir faturas próprias aos utentes ou tiver acordos ou convenções. O registo é feito antes de começar a atender, também para domicílios e cuidados à distância.",
     sections: [
       {
         heading: "Quem e o quê",
@@ -274,7 +274,7 @@ export const pt: LocalPage[] = [
         heading: "Programas de exercícios à distância",
         paragraphs: [
           "Se acompanha pacientes à distância e cobra por isso em nome próprio, coloque à ERS, por escrito, a questão do registo de telemedicina antes de começar. Não encontrámos um texto que trate especificamente dos programas de exercícios por aplicação.",
-          "O [EasyPhysio](/pt/software-exercicios-fisioterapia) é a ferramenta: o registo e as obrigações de prestador de cuidados são seus. Ao anunciar os seus serviços, o número de registo na ERS conta: veja as regras de [publicidade em saúde](/pt/publicidade-saude-fisioterapeuta).",
+          "O [EasyPhysio](/pt/software-exercicios-fisioterapia) é apenas a ferramenta: o registo e as obrigações de prestador de cuidados são seus. Se anunciar os seus serviços, veja as regras de [publicidade em saúde](/pt/publicidade-saude-fisioterapeuta).",
         ],
       },
     ],
@@ -319,7 +319,7 @@ export const pt: LocalPage[] = [
             ["Informação ao paciente sobre o que se faz com os dados", "RGPD, art. 13.º"],
             ["Contrato com cada fornecedor que trata dados por sua conta", "RGPD, art. 28.º"],
             ["Registo das atividades de tratamento", "RGPD, art. 30.º"],
-            ["Comunicação de violações de dados à CNPD", "RGPD, art. 33.º"],
+            ["Notificação à CNPD de violações de dados que impliquem riscos", "RGPD, art. 33.º"],
           ],
         },
       },
@@ -328,7 +328,7 @@ export const pt: LocalPage[] = [
         paragraphs: ["O artigo 29.º da Lei n.º 58/2019 trata do acesso a dados de saúde e genéticos:"],
         bullets: [
           "O acesso faz-se segundo o princípio da necessidade de conhecer a informação.",
-          "O tratamento cabe a um profissional obrigado a sigilo ou a outra pessoa sujeita a confidencialidade, com segurança adequada.",
+          "Nos cuidados de saúde, o tratamento cabe a um profissional obrigado a sigilo ou a outra pessoa sujeita a confidencialidade, com segurança adequada.",
           "O acesso é exclusivamente eletrónico, salvo impossibilidade técnica ou indicação expressa em contrário do titular.",
           "O pessoal e os prestadores de serviços do responsável pelo tratamento ficam obrigados a sigilo.",
           "O titular dos dados deve ser notificado de qualquer acesso aos seus dados, cabendo ao responsável assegurar o mecanismo de rastreabilidade e notificação.",
@@ -376,15 +376,15 @@ export const pt: LocalPage[] = [
       "O que a ERS exige em anúncios, sites e redes sociais: identificação, preços, ofertas «grátis» e tamanho mínimo de letra.",
     title: "Publicidade de fisioterapia: o que a ERS exige",
     answer:
-      "Qualquer publicidade em saúde tem de identificar quem presta o serviço, com nome ou firma e NIF, ou o número de registo na ERS. As regras estão no Decreto-Lei n.º 238/2015 e no Regulamento da ERS n.º 1058/2016, e valem também para sites e redes sociais.",
+      "Qualquer publicidade em saúde tem de identificar quem presta o serviço, com o nome ou a firma e o NIF. Para quem está registado, o número de registo na ERS pode substituir o NIF. As regras estão no Decreto-Lei n.º 238/2015 e no Regulamento da ERS n.º 1058/2016, e valem também para sites e redes sociais.",
     sections: [
       {
         heading: "O que tem de aparecer",
         table: {
-          columns: ["Se o anúncio", "Tem de indicar"],
+          columns: ["Caso", "Tem de indicar"],
           rows: [
-            ["Existe", "Nome ou firma e NIF (ou o número de registo na ERS)"],
-            ["Se refere a um profissional de saúde", "Número de cédula, entidade que a emitiu e qualificações"],
+            ["Qualquer anúncio", "Nome ou firma e NIF (ou o número de registo na ERS)"],
+            ["Refere um profissional de saúde", "Número de cédula, entidade que a emitiu e qualificações"],
             ["Mostra preços", "Os atos incluídos e o preço total em euros, com impostos"],
             ["Diz «grátis», «sem encargos», «com desconto» ou «promoção»", "Que atos ou serviços estão abrangidos"],
             ["É uma campanha por tempo limitado", "As datas"],
@@ -399,7 +399,7 @@ export const pt: LocalPage[] = [
         heading: "Onde se aplica",
         bullets: [
           "Em qualquer suporte: site, redes sociais, boletins, cartões de visita, SMS, cartazes.",
-          "A quem beneficia da publicidade e a quem participa na sua conceção ou difusão.",
+          "As regras abrangem quem beneficia da publicidade e quem participa na sua conceção ou difusão.",
           "Letra mínima de 9 pontos em texto escrito, internet e e-mail, e de 30 pontos em cartazes no interior.",
           "As infrações são punidas nos termos do artigo 8.º do Decreto-Lei n.º 238/2015.",
         ],
