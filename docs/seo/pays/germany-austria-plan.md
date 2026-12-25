@@ -12,7 +12,7 @@ Counts for the region; split by market size DE / AT / CH.
 | Country pages | 1 each, plus home, features, pricing, comparison | 1 | 1 | 1 | 3 | home/features/pricing screens translated with the app; comparison page missing |
 | Printable sheets | 12 | | | | 0 | only a copy-paste template inside one guide |
 | National figures page | 1 | 0 | 0 | 0 | 0 | not started |
-| Checked contacts with own message | 50 | | | | 26 | being extended |
+| Checked contacts with own message | 50 | 17 | 12 | 19 (+4 shared) | 52 | drafts in germany-austria-messages.md, none sent; no earlier mail found in Gmail |
 | Free listings | every free local one | | | | text ready | 0 submitted |
 | AI questions | 15, monthly | | | | 15 written | no baseline |
 | Google clicks, 28 days | 40, then 400, 1,000 | | | | not measured | |
