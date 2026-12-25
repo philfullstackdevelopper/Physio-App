@@ -33,9 +33,9 @@ const growth = (d: DepStat) => d.n2026 / d.n2017 - 1;
 function fmt(locale: Locale) {
   const tag = intlTag(locale);
   const n = (v: number, digits = 0) => v.toLocaleString(tag, { minimumFractionDigits: digits, maximumFractionDigits: digits });
-  const pct = (v: number) => `${v >= 0 ? "+" : "−"}${n(Math.abs(v * 100), 0)}${locale === "en" ? "%" : " %"}`;
+  const pct = (v: number) => `${v >= 0 ? "+" : "−"}${n(Math.abs(v * 100), 0)}${locale === "fr" ? " %" : "%"}`;
   const ord = (r: number) => {
-    if (locale !== "en") return r === 1 ? "1er" : `${r}e`;
+    if (locale === "fr") return r === 1 ? "1er" : `${r}e`;
     const s = r % 100 >= 11 && r % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[r % 10] ?? "th";
     return `${r}${s}`;
   };
@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: Props) {
     // texte presque identique, que personne ne cherche en anglais. Pas de
     // hreflang entre les deux versions, puisque l'une n'est pas indexable ; ne
     // pas la bloquer dans robots.txt, sinon Google ne lirait pas ce « noindex ».
-    ...(locale === "en" ? { robots: { index: false, follow: true } } : {}),
+    ...(locale !== "fr" ? { robots: { index: false, follow: true } } : {}),
     alternates: { canonical },
     openGraph: { url: canonical, title: t("metaTitle", args), description: t("metaDescription", args), images: [{ url: "/donnees/carte-kines-par-departement-2026.png", width: 2000, height: 1560 }] },
   };

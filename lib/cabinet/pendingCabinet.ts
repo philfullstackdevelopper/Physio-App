@@ -30,7 +30,7 @@ export type PendingCabinet = {
   professionalId: string | null;
 };
 
-import { DEFAULT_COUNTRY, isCountryEnabled } from "../billing/countries.ts";
+import { DEFAULT_COUNTRY, instructorCountry, isCountryEnabled } from "../billing/countries.ts";
 import { checkProfessionalId } from "../instructor/professionalId.ts";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -58,8 +58,9 @@ export function parsePendingCabinet(raw: unknown): PendingCabinet | null {
   const inviteToken = typeof r.inviteToken === "string" && TOKEN.test(r.inviteToken) ? r.inviteToken : null;
   const country = r.country === undefined || r.country === null ? DEFAULT_COUNTRY : str(r.country, 2).toUpperCase();
   if (!isCountryEnabled(country)) return null;
+  const isFrance = instructorCountry(country) === "FR";
   let professionalId: string | null = null;
-  if (country !== "FR") {
+  if (!isFrance) {
     const check = checkProfessionalId(country, typeof r.professionalId === "string" ? r.professionalId : "");
     if (!check.ok || !check.value) return null;
     professionalId = check.value;
@@ -73,8 +74,8 @@ export function parsePendingCabinet(raw: unknown): PendingCabinet | null {
     cabinetName,
     cabinetAddress,
     phone,
-    rppsNumber: country === "FR" && /^\d{9,11}$/.test(rpps) ? rpps : null,
-    siret: country === "FR" && /^\d{14}$/.test(siret) ? siret : null,
+    rppsNumber: isFrance && /^\d{9,11}$/.test(rpps) ? rpps : null,
+    siret: isFrance && /^\d{14}$/.test(siret) ? siret : null,
     firstName,
     lastName,
     inviteToken: mode === "join" ? inviteToken : null,

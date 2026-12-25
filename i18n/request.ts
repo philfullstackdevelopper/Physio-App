@@ -8,8 +8,8 @@ import { DEFAULT_LOCALE, LOCALE_COOKIE, isLocale, type Locale } from "./locales"
 // app/apres-connexion). Pas de langue dans l'adresse des pages.
 //
 // Les textes sont rangés par zone (messages/<langue>/<zone>.json). Une clé
-// absente en anglais retombe sur le français : une traduction oubliée
-// affiche le texte d'origine au lieu de casser la page.
+// absente en anglais retombe sur le français, une clé absente dans une autre
+// langue retombe sur l'anglais : une traduction oubliée ne casse pas la page.
 
 const AREAS = ["common", "home", "auth", "legal", "patient", "dashboard", "billing", "exercise", "admin", "demo"] as const;
 
@@ -17,7 +17,15 @@ type Messages = Record<string, unknown>;
 
 async function load(locale: Locale): Promise<Messages> {
   const parts = await Promise.all(
-    AREAS.map(async (area) => [area, (await import(`../messages/${locale}/${area}.json`)).default] as const),
+    AREAS.map(async (area) => {
+      try {
+        return [area, (await import(`../messages/${locale}/${area}.json`)).default] as const;
+      } catch (e) {
+        // Langue en cours de traduction : une zone pas encore écrite.
+        if (locale === "fr" || locale === "en") throw e;
+        return [area, {}] as const;
+      }
+    }),
   );
   return Object.fromEntries(parts);
 }
@@ -51,7 +59,11 @@ export default getRequestConfig(async ({ locale: explicit }) => {
         ? fromCookie
         : DEFAULT_LOCALE;
   const fr = await load("fr");
-  const messages = locale === "fr" ? fr : deepMerge(fr, await load(locale));
+  // Repli : français → anglais → langue demandée. Un texte pas encore traduit
+  // s'affiche en anglais.
+  let messages = fr;
+  if (locale !== "fr") messages = deepMerge(messages, await load("en"));
+  if (locale !== "fr" && locale !== "en") messages = deepMerge(messages, await load(locale));
   return {
     locale,
     messages,

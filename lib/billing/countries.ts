@@ -81,7 +81,21 @@ export const WORLD_COUNTRIES: readonly string[] = [
   "VG", "VI", "VN", "VU", "WF", "WS", "YE", "YT", "ZA", "ZM", "ZW",
 ];
 
-const STRIPE_SET = new Set(STRIPE_CONNECT_COUNTRIES);
+/**
+ * Territoires français traités comme la France (paiements, RPPS, SIRET, note
+ * d'honoraires) : Guadeloupe, Martinique, Guyane, La Réunion, Mayotte,
+ * Saint-Martin. Stripe les accepte à condition de créer le compte avec le pays
+ * « France » (vérifié le 2026-12-25 :
+ * support.stripe.com/questions/stripe-availability-for-outlying-territories-of-supported-countries).
+ * Le code du territoire reste enregistré sur la fiche du kiné.
+ * PAS dans la liste, car Stripe les refuse : Saint-Barthélemy (BL),
+ * Saint-Pierre-et-Miquelon (PM), Polynésie (PF), Wallis-et-Futuna (WF),
+ * Nouvelle-Calédonie (NC).
+ * La TVA de ces territoires n'a pas été vérifiée par un comptable.
+ */
+export const FRENCH_TERRITORIES: readonly string[] = ["GP", "MQ", "GF", "RE", "YT", "MF"];
+
+const STRIPE_SET = new Set([...STRIPE_CONNECT_COUNTRIES, ...FRENCH_TERRITORIES]);
 
 /** France d'abord, puis les autres (l'écran les trie par nom dans la langue du visiteur). */
 export const COUNTRIES: readonly CountryConfig[] = ["FR", ...WORLD_COUNTRIES.filter((c) => c !== "FR")].map((code) => ({
@@ -103,9 +117,14 @@ export function isCountryEnabled(code: string | null | undefined): boolean {
   return countryConfig(code)?.enabled ?? false;
 }
 
-/** Pays du kiné tel que lu en base : vide (anciennes fiches) = France. */
+/**
+ * Pays dont les règles s'appliquent au kiné (compte Stripe, RPPS, note
+ * d'honoraires), à partir du code lu en base : vide (anciennes fiches) =
+ * France ; territoire français de FRENCH_TERRITORIES = France.
+ */
 export function instructorCountry(code: string | null | undefined): string {
-  return (code ?? DEFAULT_COUNTRY).toUpperCase();
+  const c = (code ?? DEFAULT_COUNTRY).toUpperCase();
+  return FRENCH_TERRITORIES.includes(c) ? "FR" : c;
 }
 
 export const ENABLED_COUNTRY_CODES: readonly string[] = COUNTRIES.filter((x) => x.enabled).map((x) => x.code);

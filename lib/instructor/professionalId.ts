@@ -1,5 +1,5 @@
 // Numéro professionnel demandé à l'inscription, selon le pays du kiné
-// (2026-11-18). Sans dépendance : lu par le formulaire (navigateur) et par le
+// (2026-11-18). Lu par le formulaire (navigateur) et par le
 // serveur (app/signup/finalize, app/signup/onboarding).
 //
 //  - France : RPPS (ou ADELI), FACULTATIF comme avant, vérifié ensuite par
@@ -13,6 +13,8 @@
 // Règles et sources : docs/international-billing.md. Un format correct ne
 // prouve PAS que la personne est ce kiné : Philippe peut vérifier le numéro
 // dans le registre public (lien `lookupUrl`).
+
+import { instructorCountry } from "../billing/countries.ts";
 
 export type ProfessionalIdRule = {
   country: string;
@@ -64,7 +66,7 @@ export const PROFESSIONAL_ID_RULES: readonly ProfessionalIdRule[] = [
 
 /** Règle du pays ; un pays sans règle demande un numéro libre, revu par l'admin. */
 export function professionalIdRule(country: string): ProfessionalIdRule {
-  const code = (country || "FR").toUpperCase();
+  const code = instructorCountry(country || null);
   return PROFESSIONAL_ID_RULES.find((r) => r.country === code) ?? { country: code, key: "other", required: true };
 }
 
@@ -94,7 +96,7 @@ export function checkProfessionalId(country: string, raw: string | null | undefi
  * vérifier le numéro dans le registre vaut la peine.
  */
 export function professionalIdAutoApproves(country: string, raw: string | null | undefined): boolean {
-  const code = (country || "FR").toUpperCase();
+  const code = instructorCountry(country || null);
   if (code === "FR") return true;
   return checkProfessionalId(code, raw).ok;
 }

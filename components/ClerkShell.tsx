@@ -1,13 +1,13 @@
 import { ClerkProvider } from "@clerk/nextjs";
 import { getLocale } from "next-intl/server";
-import { easyPhysioEN, easyPhysioFR } from "@/lib/clerk/localization";
+import { easyPhysioEN, easyPhysioFR, easyPhysioOthers } from "@/lib/clerk/localization";
 import type { Locale } from "@/i18n/locales";
 import ClientMessages from "@/components/ClientMessages";
 import AppBridge from "@/components/AppBridge";
 import WebPushPrompt from "@/components/WebPushPrompt";
 
 // Pack de textes Clerk (connexion, création de compte) pour chaque langue.
-const CLERK_LOCALIZATION = { fr: easyPhysioFR, en: easyPhysioEN } satisfies Record<Locale, unknown>;
+const CLERK_LOCALIZATION = { fr: easyPhysioFR, en: easyPhysioEN, ...easyPhysioOthers } satisfies Record<Locale, unknown>;
 
 // Bleu et logo du site sur toutes les cartes Clerk : sans cela, bouton noir et
 // logo « A » par défaut de Clerk (2026-12-22).

@@ -4,7 +4,7 @@ import { useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { Languages } from "lucide-react";
-import { LOCALES, LOCALE_LABELS, type Locale } from "@/i18n/locales";
+import { LOCALE_LABELS, VISIBLE_LOCALES, type Locale } from "@/i18n/locales";
 import { changeLocale } from "@/lib/i18n/actions";
 import { switchLocalePath } from "@/lib/i18n/localizedPaths";
 
@@ -42,7 +42,25 @@ export default function LanguageSwitcher({
     });
   }
 
-  const buttons = LOCALES.map((l) => {
+  // Plus de trois langues : une liste déroulante, les pastilles ne tiendraient
+  // pas sur un téléphone.
+  const list = VISIBLE_LOCALES.length > 3 && (
+    <select
+      aria-label={t("label")}
+      value={current}
+      disabled={pending}
+      onChange={(e) => pick(e.target.value as Locale)}
+      className={`rounded-full px-2.5 py-1.5 text-xs font-semibold ${tone === "light" ? "bg-white/10 text-white" : "bg-surface text-ink ring-1 ring-line"} ${variant === "compact" ? className : ""}`}
+    >
+      {VISIBLE_LOCALES.map((l) => (
+        <option key={l} value={l} lang={l} className="text-ink">
+          {LOCALE_LABELS[l]}
+        </option>
+      ))}
+    </select>
+  );
+
+  const buttons = VISIBLE_LOCALES.map((l) => {
     const active = l === current;
     const base =
       variant === "compact"
@@ -72,6 +90,7 @@ export default function LanguageSwitcher({
   });
 
   if (variant === "compact") {
+    if (list) return list;
     return (
       <div
         role="group"
@@ -92,9 +111,11 @@ export default function LanguageSwitcher({
           <p className="truncate text-xs text-muted">{t("hint")}</p>
         </div>
       </div>
-      <div role="group" aria-label={t("label")} className={`flex shrink-0 gap-1 rounded-xl bg-app-bg p-1 ${pending ? "opacity-60" : ""}`}>
-        {buttons}
-      </div>
+      {list || (
+        <div role="group" aria-label={t("label")} className={`flex shrink-0 gap-1 rounded-xl bg-app-bg p-1 ${pending ? "opacity-60" : ""}`}>
+          {buttons}
+        </div>
+      )}
     </div>
   );
 }

@@ -1,12 +1,22 @@
-// Langues de l'interface (Philippe, 2026-11-06). Pour en ajouter une plus
-// tard : l'ajouter ici, créer messages/<code>/ (copie de messages/en/ à
-// traduire), élargir la contrainte app_users_locale_check (nouvelle
-// migration) et le pack Clerk dans app/layout.tsx.
+// Langues de l'interface (Philippe, 2026-11-06, élargi le 2026-12-25). Pour en
+// traduire une : docs/seo/ajouter-une-langue.md.
 
-export const LOCALES = ["fr", "en"] as const;
+export const LOCALES = ["fr", "en", "de", "nl", "es", "it", "pt"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = "fr";
+
+// Langues que les visiteurs voient. Une langue de LOCALES reste invisible
+// tant qu'elle n'est pas ici : pas de bouton, pas d'adresse, pas de devinette.
+// Pour l'ajouter : messages/<code>/ et i18n/content/<code>.json complets
+// (vérifié par lib/i18n/languages.test.ts), migration 0106 appliquée.
+export const READY_LOCALES: readonly Locale[] = ["fr", "en"];
+
+// Aperçu d'une langue en cours de traduction, sur un ordinateur de
+// développement seulement : NEXT_PUBLIC_PREVIEW_LOCALES="de,nl".
+const PREVIEW = process.env.NODE_ENV === "production" ? [] : (process.env.NEXT_PUBLIC_PREVIEW_LOCALES ?? "").split(",").map((s) => s.trim());
+
+export const VISIBLE_LOCALES: readonly Locale[] = LOCALES.filter((l) => READY_LOCALES.includes(l) || PREVIEW.includes(l));
 
 // Copie rapide du choix, lue à chaque page sans interroger la base.
 export const LOCALE_COOKIE = "NEXT_LOCALE";
@@ -20,6 +30,11 @@ export const LOCALE_GUESSED_COOKIE = "NEXT_LOCALE_GUESSED";
 export const LOCALE_LABELS: Record<Locale, string> = {
   fr: "Français",
   en: "English",
+  de: "Deutsch",
+  nl: "Nederlands",
+  es: "Español",
+  it: "Italiano",
+  pt: "Português",
 };
 
 // Étiquette complète pour Intl (dates, montants). Anglais britannique :
@@ -28,6 +43,11 @@ export const LOCALE_LABELS: Record<Locale, string> = {
 export const INTL_TAGS: Record<Locale, string> = {
   fr: "fr-FR",
   en: "en-GB",
+  de: "de-DE",
+  nl: "nl-NL",
+  es: "es-ES",
+  it: "it-IT",
+  pt: "pt-PT",
 };
 
 // Première visite, aucun choix encore fait (Philippe, 2026-11-06 : adapter
@@ -57,5 +77,5 @@ export function localeFromAcceptLanguage(header: string | null | undefined): Loc
 }
 
 export function isLocale(value: unknown): value is Locale {
-  return typeof value === "string" && (LOCALES as readonly string[]).includes(value);
+  return typeof value === "string" && (VISIBLE_LOCALES as readonly string[]).includes(value);
 }

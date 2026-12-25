@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { professionalIdRule } from "@/lib/instructor/professionalId";
+import { instructorCountry } from "@/lib/billing/countries";
 import { UserCheck } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { requireUser } from "@/lib/supabase/require-user";
@@ -323,7 +324,7 @@ export default async function AdminPage({
                     {(() => {
                       // Kiné hors France : pays, numéro et lien vers le registre public.
                       const c = countryOf.get(p.id as string);
-                      if (!c || c.country === "FR") return null;
+                      if (!c || instructorCountry(c.country) === "FR") return null;
                       const rule = professionalIdRule(c.country);
                       return (
                         <div className="mt-1 text-amber-700">

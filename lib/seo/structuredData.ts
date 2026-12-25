@@ -48,14 +48,14 @@ export function organizationLd() {
   };
 }
 
-export function websiteLd(locale: "fr" | "en") {
+export function websiteLd(locale: string) {
   return {
     "@type": "WebSite",
     "@id": SITE_ID,
     name: siteConfig.name,
     alternateName: ["Easy Physio", "easyphysio.fr"],
     url: `${siteConfig.url}/`,
-    inLanguage: locale === "en" ? "en" : "fr-FR",
+    inLanguage: locale === "fr" ? "fr-FR" : locale,
     publisher: { "@id": ORG_ID },
   };
 }
@@ -114,7 +114,7 @@ export function articleLd(a: { url: string; title: string; description: string; 
     mainEntityOfPage: a.url,
     datePublished: a.published,
     dateModified: a.updated,
-    inLanguage: a.locale === "en" ? "en" : "fr-FR",
+    inLanguage: a.locale === "fr" ? "fr-FR" : a.locale,
     author: { "@type": "Person", name: "Philippe Maupain", url: `${siteConfig.url}${a.locale === "en" ? "/en/about" : "/a-propos"}`, worksFor: { "@id": ORG_ID } },
     publisher: { "@id": ORG_ID },
     image: `${siteConfig.url}/opengraph-image`,
@@ -133,7 +133,7 @@ export function calculatorLd(c: { url: string; name: string; description: string
     operatingSystem: "Web",
     browserRequirements: "Requires JavaScript",
     isAccessibleForFree: true,
-    inLanguage: c.locale === "en" ? "en" : "fr-FR",
+    inLanguage: c.locale === "fr" ? "fr-FR" : c.locale,
     offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
     publisher: { "@id": ORG_ID },
   };

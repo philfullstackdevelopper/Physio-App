@@ -16,7 +16,7 @@ const OVERSEAS = DEPS.filter((d) => !DEP_PATHS[d.code]);
 
 export default function KineStatsExplorer() {
   const t = useTranslations("home.kineStats");
-  const locale = useLocale() === "en" ? "en" : "fr";
+  const locale = useLocale() === "fr" ? "fr" : "en";
   const tag = intlTag(locale);
   const [active, setActive] = useState<string | null>(null);
   const [sort, setSort] = useState<{ key: SortKey; asc: boolean }>({ key: "density", asc: false });

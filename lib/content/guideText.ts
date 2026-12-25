@@ -11,7 +11,7 @@ import type { Guide, GuideLocale, GuideText } from "@/lib/content/guides";
 
 /** Texte d'un guide dans la langue voulue, montants remplis depuis patientPlans. */
 export function guideText(guide: Guide, locale: string): GuideText {
-  const lang: GuideLocale = locale === "en" ? "en" : "fr";
+  const lang: GuideLocale = locale === "fr" ? "fr" : "en";
   const tag = intlTag(lang);
   const euros = (c: number) => (c / 100).toLocaleString(tag, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const values: Record<string, string> = {

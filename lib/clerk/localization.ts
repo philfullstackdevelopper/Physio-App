@@ -4,7 +4,7 @@
 // production) et un « Create a password » en anglais.
 // On part de la traduction officielle frFR, on y remplace partout le nom
 // d'application par « EasyPhysio », et on complète ce qui manque.
-import { enGB, frFR } from "@clerk/localizations";
+import { deDE, enGB, esES, frFR, itIT, nlNL, ptPT } from "@clerk/localizations";
 
 type Loc = typeof frFR;
 
@@ -59,4 +59,15 @@ export const easyPhysioEN: typeof enGB = {
   formFieldInputPlaceholder__signUpPassword: "Create a password",
   signUp: { ...en.signUp, emailCode: { ...en.signUp?.emailCode, formSubtitle: EN_CODE_HINT } },
   signIn: { ...en.signIn, emailCode: { ...en.signIn?.emailCode, subtitle: EN_CODE_HINT } },
+};
+
+// Autres langues (2026-12-25) : pack officiel de Clerk, avec « EasyPhysio ».
+// Le conseil « regardez dans les spams » est à ajouter avec la traduction.
+const official = (pack: unknown): Loc => withAppName(usedScreens(pack as Loc));
+export const easyPhysioOthers = {
+  de: official(deDE),
+  nl: official(nlNL),
+  es: official(esES),
+  it: official(itIT),
+  pt: official(ptPT),
 };

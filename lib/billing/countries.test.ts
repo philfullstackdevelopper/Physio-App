@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { COUNTRIES, ENABLED_COUNTRY_CODES, STRIPE_CONNECT_COUNTRIES, instructorCountry, isCountryEnabled, kinePayoutsAvailable } from "./countries.ts";
+import { COUNTRIES, ENABLED_COUNTRY_CODES, FRENCH_TERRITORIES, STRIPE_CONNECT_COUNTRIES, instructorCountry, isCountryEnabled, kinePayoutsAvailable } from "./countries.ts";
 import {
   CURRENCY_PRICES,
   FRANCE_PRICING,
@@ -61,6 +61,36 @@ test("tous les pays ouverts (hors sanctions), en euros ; kiné payé là où Str
   assert.ok(COUNTRIES.every((c) => /^[A-Z]{2}$/.test(c.code)));
   assert.equal(new Set(COUNTRIES.map((c) => c.code)).size, COUNTRIES.length);
   assert.deepEqual(Object.keys(CURRENCY_PRICES), ["eur"]);
+});
+
+test("territoires français payés par Stripe : traités comme la France", () => {
+  assert.deepEqual([...FRENCH_TERRITORIES].sort(), ["GF", "GP", "MF", "MQ", "RE", "YT"]);
+  const cabinet = { mode: "create", cabinetName: "Kiné", cabinetAddress: "1 rue X, 97400 Saint-Denis", phone: "0262000000" };
+  for (const code of FRENCH_TERRITORIES) {
+    assert.ok(ENABLED_COUNTRY_CODES.includes(code), code); // toujours proposé sous son nom
+    assert.equal(instructorCountry(code), "FR", code); // compte Stripe, note, RPPS
+    assert.equal(instructorCountry(code.toLowerCase()), "FR", code);
+    assert.equal(countryConfig(code)?.kinePayouts, true, code);
+    assert.equal(kinePayoutsAvailable(code), true, code);
+    assert.deepEqual(pricingForCountry(code), FRANCE_PRICING, code);
+    assert.equal(withKinePrice(pricingForCountry(code)!, 2500).kineFollowUp, 2500, code);
+    // RPPS facultatif, aucun numéro étranger demandé.
+    assert.equal(professionalIdRule(code).key, "FR", code);
+    assert.deepEqual(checkProfessionalId(code, ""), { ok: true, value: null, formatChecked: false }, code);
+    assert.equal(professionalIdAutoApproves(code, null), true, code);
+    // Le territoire reste enregistré ; RPPS et SIRET gardés, comme en France.
+    const p = parsePendingCabinet({ ...cabinet, country: code, rppsNumber: "10001234567", siret: "12345678901234" });
+    assert.equal(p?.country, code);
+    assert.equal(p?.rppsNumber, "10001234567", code);
+    assert.equal(p?.siret, "12345678901234", code);
+    assert.equal(p?.professionalId, null, code);
+  }
+  // Refusés par Stripe : inchangés.
+  for (const code of ["BL", "PM", "PF", "WF", "NC"]) {
+    assert.equal(instructorCountry(code), code);
+    assert.equal(kinePayoutsAvailable(code), false, code);
+    assert.equal(professionalIdAutoApproves(code, ""), false, code);
+  }
 });
 
 test("GLN suisse : chiffre de contrôle GS1", () => {
@@ -125,7 +155,7 @@ test("chaque pays ouvert est complet (montants, facture, numéro, note) en FR et
     const p = pricingForCountry(code)!;
     assert.equal(p.currency, countryConfig(code)!.currency, code);
     assert.ok(platformInvoiceFooter(code), `${code} : mention de facture`);
-    if (code === "FR") continue;
+    if (instructorCountry(code) === "FR") continue; // France et territoires : textes français, pas ceux de l'étranger
     const key = professionalIdRule(code).key;
     for (const lang of ["fr", "en"] as const) {
       assert.ok(msgs[lang].auth.cabinet.proId[key]?.label, `${code}/${lang} : libellé du numéro`);

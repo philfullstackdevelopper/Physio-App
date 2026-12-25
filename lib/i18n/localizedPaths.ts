@@ -10,7 +10,7 @@
 //
 // N'ajouter ici que des pages publiques sans données personnelles.
 
-import type { Locale } from "@/i18n/locales";
+import { VISIBLE_LOCALES, type Locale } from "@/i18n/locales";
 import { siteConfig } from "@/lib/site";
 
 export const EN_PREFIX = "/en";
@@ -20,12 +20,55 @@ export const FORCED_LOCALE_HEADER = "x-forced-locale";
  * Pages dont l'adresse anglaise est traduite (2026-12-22) : /tarifs devient
  * /en/pricing. Les autres gardent la même adresse derrière /en.
  */
-const EN_SLUGS: Record<string, string> = { "/fonctionnalites": "/features", "/tarifs": "/pricing", "/a-propos": "/about", "/fiches-patients": "/patient-handouts" };
+/**
+ * Guides dont l'adresse anglaise est en anglais (2026-12-25). L'ancienne
+ * adresse /en/guides/<slug français> est redirigée (proxy.ts).
+ */
+const EN_GUIDE_SLUGS: Record<string, string> = {
+  "logiciel-exercices-kine-gratuit": "free-exercise-software-for-physios",
+  "programme-exercices-domicile-patient": "home-exercise-programme-principles",
+  "suivi-entre-seances-kine-remuneration": "getting-paid-for-follow-up-between-sessions",
+  "kine-du-sport-suivi-retour-au-sport": "return-to-sport-remote-follow-up",
+  "observance-exercices-domicile-chiffres": "home-exercise-adherence-statistics",
+  "savoir-si-patient-fait-ses-exercices": "is-my-patient-doing-their-exercises",
+  "envoyer-exercices-video-patient": "send-exercise-videos-to-patients",
+  "fiche-exercices-kine-imprimer-pdf": "printable-physio-exercise-sheets",
+  "tableau-suivi-exercices-imprimer-pdf": "exercise-log-printable-pdf",
+  "carnet-douleur-imprimer-pdf": "pain-diary-printable-pdf",
+  "fiche-bilan-kine-pdf": "physiotherapy-assessment-form-pdf",
+  "comparatif-logiciel-exercices-kine": "best-home-exercise-program-software",
+  "alternative-physitrack": "physitrack-alternative",
+  "alternative-medbridge": "medbridge-alternative",
+  "alternative-simpleset": "simpleset-alternative",
+  "alternative-hep2go": "hep2go-alternative",
+  "alternative-wibbi-physiotec": "wibbi-physiotec-alternative",
+  "nombre-physiotherapeutes-dans-le-monde": "how-many-physiotherapists-are-there",
+  "remboursement-kine-australie-medicare": "medicare-physiotherapy-rebate",
+  "remboursement-kine-canada": "physiotherapy-coverage-canada",
+  "codes-suivi-a-distance-etats-unis": "rtm-cpt-codes-physical-therapy",
+  "tarifs-acc-kine-nouvelle-zelande": "acc-physiotherapy-rates",
+  "exercices-kine-a-la-maison": "how-to-keep-up-physio-exercises-at-home",
+};
+
+const EN_SLUGS: Record<string, string> = {
+  "/fonctionnalites": "/features",
+  "/tarifs": "/pricing",
+  "/a-propos": "/about",
+  "/fiches-patients": "/patient-handouts",
+  ...Object.fromEntries(Object.entries(EN_GUIDE_SLUGS).map(([fr, en]) => [`/guides/${fr}`, `/guides/${en}`])),
+};
 const FR_SLUGS = Object.fromEntries(Object.entries(EN_SLUGS).map(([fr, en]) => [en, fr]));
 
 /** Pages qui existent aussi à une adresse /en/… */
 export function isLocalizablePath(path: string): boolean {
   return path in EN_SLUGS || path === "/" || path === "/kine" || path.startsWith("/home-exercise-software/") || path === "/guides" || path.startsWith("/guides/") || path === "/chiffres-kinesitherapeutes" || path.startsWith("/chiffres-kinesitherapeutes/") || path.startsWith("/embed/");
+}
+
+/** Ancienne adresse anglaise (slug français) → nouvelle ; null sinon. */
+export function renamedEnPath(path: string): string | null {
+  if (!path.startsWith(`${EN_PREFIX}/`)) return null;
+  const moved = EN_SLUGS[path.slice(EN_PREFIX.length)];
+  return moved ? `${EN_PREFIX}${moved}` : null;
 }
 
 /** « /en/guides/x » → « /guides/x » ; null si l'adresse n'est pas une adresse anglaise connue. */
@@ -37,18 +80,49 @@ export function stripEnPrefix(path: string): string | null {
   return isLocalizablePath(inner) && !(inner in EN_SLUGS) ? inner : null;
 }
 
+// ── Autres langues (allemand, néerlandais…, 2026-12-25) ─────────────────────
+// Les pages principales ont une adresse par langue : « /de », « /de/pricing »…
+// Les pages écrites pour un pays (lib/content/local/<code>.ts) sont à
+// « /de/<slug> ». Le reste (guides…) n'existe qu'en français et en anglais :
+// on y envoie vers l'adresse anglaise.
+const CORE_PAGES = ["/", "/fonctionnalites", "/tarifs", "/a-propos"];
+
+/** Adresses traduites des pages principales ; sans traduction, l'adresse anglaise.
+ *  À fixer avant d'ouvrir la langue : une adresse publiée ne change plus. */
+const LOCAL_SLUGS: Partial<Record<Locale, Record<string, string>>> = {};
+
+const isExtra = (locale: string): locale is Locale =>
+  locale !== "fr" && locale !== "en" && (VISIBLE_LOCALES as readonly string[]).includes(locale);
+
+const localCoreHref = (frPath: string, locale: Locale) =>
+  frPath === "/" ? `/${locale}` : `/${locale}${LOCAL_SLUGS[locale]?.[frPath] ?? EN_SLUGS[frPath]}`;
+
+/**
+ * « /de/pricing » → { locale: "de", inner: "/tarifs", core: true } ;
+ * « /de/<page locale> » → la page interne /local/de/<slug> (404 si elle
+ * n'existe pas) ; null si l'adresse n'est pas dans une autre langue visible.
+ */
+export function stripLocalPrefix(path: string): { locale: Locale; inner: string; core: boolean } | null {
+  const [, locale, slug, ...rest] = path.split("/");
+  if (!locale || !isExtra(locale) || rest.length > 0) return null;
+  const core = CORE_PAGES.find((p) => localCoreHref(p, locale) === path);
+  if (core) return { locale, inner: core, core: true };
+  return slug ? { locale, inner: `/local/${locale}/${slug}`, core: false } : null;
+}
+
 /**
  * Lien vers une page dans la langue voulue : en anglais, « /guides » devient
  * « /en/guides » et « /#faq » devient « /en#faq ». Les autres liens
  * (connexion, démo, inscription…) ne changent pas.
  */
 export function localizedHref(href: string, locale: Locale | string): string {
-  if (locale !== "en" || !href.startsWith("/")) return href;
+  if ((locale !== "en" && !isExtra(locale)) || !href.startsWith("/")) return href;
   const hashAt = href.indexOf("#");
   const path = (hashAt === -1 ? href : href.slice(0, hashAt)) || "/";
   const hash = hashAt === -1 ? "" : href.slice(hashAt);
   if (path.startsWith(`${EN_PREFIX}/`) || path === EN_PREFIX) return href;
   if (!isLocalizablePath(path)) return href;
+  if (isExtra(locale) && CORE_PAGES.includes(path)) return localCoreHref(path, locale) + hash;
   return (path === "/" ? EN_PREFIX : `${EN_PREFIX}${EN_SLUGS[path] ?? path}`) + hash;
 }
 
@@ -57,10 +131,13 @@ export function localizedHref(href: string, locale: Locale | string): string {
  * null quand la page n'a pas d'adresse propre à chaque langue.
  */
 export function switchLocalePath(currentPath: string, target: Locale): string | null {
-  const inner = stripEnPrefix(currentPath);
-  if (inner) return target === "en" ? currentPath : inner;
-  if (isLocalizablePath(currentPath)) return target === "en" ? localizedHref(currentPath, "en") : currentPath;
-  return null;
+  const local = stripLocalPrefix(currentPath);
+  // Page écrite pour un seul pays : l'accueil dans la langue choisie.
+  const inner = local ? (local.core ? local.inner : "/") : (stripEnPrefix(currentPath) ?? (isLocalizablePath(currentPath) ? currentPath : null));
+  if (!inner) return null;
+  // Guides, etc. n'existent pas dans les autres langues : leur accueil.
+  if (isExtra(target) && !CORE_PAGES.includes(inner)) return `/${target}`;
+  return localizedHref(inner, target);
 }
 
 /**
@@ -70,8 +147,12 @@ export function switchLocalePath(currentPath: string, target: Locale): string | 
 export function bilingualAlternates(frPath: string, locale: Locale | string) {
   const fr = `${siteConfig.url}${frPath === "/" ? "/" : frPath}`;
   const en = `${siteConfig.url}${localizedHref(frPath, "en")}`;
+  const extra = CORE_PAGES.includes(frPath)
+    ? Object.fromEntries(VISIBLE_LOCALES.filter(isExtra).map((l) => [l, `${siteConfig.url}${localCoreHref(frPath, l)}`]))
+    : {};
   return {
-    canonical: locale === "en" ? en : fr,
-    languages: { fr, en, "x-default": fr },
+    canonical: locale === "fr" ? fr : (extra[locale] ?? en),
+    // Visiteur dont la langue n'est ni le français ni l'anglais : anglais.
+    languages: { ...extra, fr, en, "x-default": en },
   };
 }

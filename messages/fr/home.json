@@ -131,7 +131,7 @@
       "highlight": "Des ajustements le jour même, pas la semaine suivante."
     },
     "trust1": "Données hébergées en France",
-    "trust2": "Kinés vérifiés par leur numéro RPPS",
+    "trust2": "Gratuit pour le kiné",
     "trust3": "Données jamais revendues",
     "portrait": "Portrait de {name}",
     "kines": "Kinés",
@@ -702,6 +702,7 @@
       "b2": "Le programme est payé directement au kiné. EasyPhysio ne prend aucune commission dessus ; seuls restent les frais de carte de Stripe.",
       "b3": "Le kiné fixe son prix, de 0 à 500 € par mois. À 0 €, le patient ne paie que l'accès."
     },
+    "abroad": "Hors de France, les prix sont aussi en euros. L'appli est en français et en anglais. Règles et prix locaux :",
     "calcTitle": "Et moi, combien je touche ?",
     "compare": "Et les autres logiciels ? <link>Les prix comparés, relevés sur leurs sites</link>.",
     "faqTitle": "Questions fréquentes",
@@ -830,6 +831,7 @@
       "signature": "Philippe Maupain, fondateur d'EasyPhysio"
     },
     "fit": {
+      "abroad": "EasyPhysio existe en français et en anglais, avec des prix en euros. Pages par pays :",
       "title": "À qui convient-elle ?",
       "yes": "Elle convient si vous voulez",
       "y1": "envoyer un programme d'exercices en vidéo sans payer d'abonnement ;",

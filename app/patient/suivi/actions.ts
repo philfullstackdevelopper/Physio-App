@@ -109,7 +109,7 @@ export async function startPlan(formData: FormData) {
   const offer = platformOfferIn(key as PlatformOfferKey, pricing!);
   const stripe = getStripe();
   // Langue de la page de paiement Stripe = celle du patient.
-  const locale = (await getLocale()) === "en" ? "en" : "fr";
+  const locale = (await getLocale()) === "fr" ? "fr" : "en";
   let url: string | null = null;
   let alreadyLive = false;
   try {
@@ -352,7 +352,7 @@ export async function changeCard() {
       customer: customerId,
       payment_method_types: ["card"],
       metadata: cardChangeMetadata(user.id, subscriptionId),
-      locale: (await getLocale()) === "en" ? "en" : "fr",
+      locale: (await getLocale()) === "fr" ? "fr" : "en",
       success_url: `${base}/patient/suivi/carte?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${base}/patient/suivi`,
     });
@@ -374,7 +374,7 @@ export async function openInvoices() {
     const session = await getStripe().billingPortal.sessions.create({
       customer: customerId,
       configuration: await patientPortalConfigurationId(),
-      locale: (await getLocale()) === "en" ? "en" : "fr",
+      locale: (await getLocale()) === "fr" ? "fr" : "en",
       return_url: `${base}/patient/suivi`,
     });
     url = session.url;
@@ -426,7 +426,7 @@ export async function payReview(formData: FormData) {
   let settled: "paid" | "pending" | null = null;
   try {
     const base = await requestOrigin();
-    const locale = (await getLocale()) === "en" ? "en" : "fr";
+    const locale = (await getLocale()) === "fr" ? "fr" : "en";
     const period = review!.period as string;
     const reviewId = review!.id as string;
     const amountCents = review!.amount_cents as number;
@@ -493,7 +493,7 @@ export async function acceptKinePrice(formData: FormData) {
   // Le montant affiché au patient est revérifié ici : un tarif changé entre
   // l'affichage et le clic n'est pas accepté à sa place.
   if (Number(formData.get("kine_cents")) !== pricing.kineFollowUp) fail(t("priceChanged"));
-  const locale = (await getLocale()) === "en" ? "en" : "fr";
+  const locale = (await getLocale()) === "fr" ? "fr" : "en";
   await recordBillingAcceptance({
     patientId: user.id,
     offerKey: plan!,

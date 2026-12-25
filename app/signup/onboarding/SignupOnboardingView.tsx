@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { ChevronDown } from "lucide-react";
 import AuthFrame from "@/components/AuthFrame";
 import SubmitButton from "@/components/SubmitButton";
+import { instructorCountry } from "@/lib/billing/countries";
 import { checkProfessionalId, professionalIdRule } from "@/lib/instructor/professionalId";
 import { WAITLIST_HREF } from "@/lib/launchFlags";
 
@@ -39,7 +40,7 @@ export default function SignupOnboardingView({
   const [country, setCountry] = useState(defaults.country);
   const [proId, setProId] = useState("");
   const [localError, setLocalError] = useState<string | null>(null);
-  const abroad = country !== "" && country !== "FR" && country !== OTHER_COUNTRY;
+  const abroad = country !== "" && instructorCountry(country) !== "FR" && country !== OTHER_COUNTRY;
   const rule = professionalIdRule(country);
   const shownError = localError ?? error;
 

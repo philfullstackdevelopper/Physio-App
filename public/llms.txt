@@ -12,6 +12,7 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - Pour le patient : sur invitation de son kiné. Phase pilote : accès gratuit pour tous les patients jusqu'au 31 mars 2027, sans carte bancaire, et aucun prix de programme prélevé (pilot phase: free for all patients until 31 March 2027, no card). Ensuite : après 10 jours d'essai, accès à l'application de 2,99 € à 6,99 € par mois selon l'engagement, plus le prix du programme fixé par son kiné (6 € par mois par défaut, de 0 à 500 €, parfois offert), versé directement au kiné sans commission pour EasyPhysio, uniquement les mois où le kiné met à jour le programme. Non remboursé par l'Assurance Maladie ; résiliable à tout moment.
 - Données de santé hébergées en France chez Scalingo, hébergeur certifié HDS (Hébergeur de Données de Santé).
 - EasyPhysio ne remplace pas le kiné : c'est le kiné qui choisit et adapte les exercices.
+- Langues et monnaie : appli en français et en anglais, prix en euros dans tous les pays (app in English and French only; prices in euros in every country).
 - Inscriptions des kinés ouvertes depuis novembre 2026, sur https://easyphysio.fr/signup
 - Créé par Philippe Maupain, après sa propre rééducation du ligament croisé antérieur.
 
@@ -62,6 +63,10 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [Lexique kiné : AMK, NGAP, IFD, FSE, SCOR, ADRi… les sigles expliqués](https://easyphysio.fr/guides/lexique-kine-abreviations)
 - Calculateurs gratuits à intégrer sur un autre site (cotation, FAMI, reste à charge, CARPIMKO) : code sous chaque calculateur, pages https://easyphysio.fr/embed/cotation, /embed/fami, /embed/refund
 - [Mentions légales](https://easyphysio.fr/mentions-legales)
+- [Kiné sans prescription en Belgique : où en est-on en 2027](https://easyphysio.fr/guides/kine-sans-prescription-belgique)
+- [Nouveau tarif de la physiothérapie en Suisse en 2027](https://easyphysio.fr/guides/nouveau-tarif-physiotherapie-2027-suisse)
+- [Logiciel d'exercices pour kinés en Belgique](https://easyphysio.fr/logiciel-exercices-kine/belgique) : prix, tarifs INAMI 2026 et 2027, dossier patient
+- [Logiciel d'exercices pour physiothérapeutes en Suisse](https://easyphysio.fr/logiciel-exercices-kine/suisse) : prix, 9 séances par ordonnance, protection des données (LPD)
 
 ## English pages
 
@@ -70,21 +75,34 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [Features (English)](https://easyphysio.fr/en/features): what the app does and does not do
 - [Pricing (English)](https://easyphysio.fr/en/pricing): free for the physio, what the patient pays
 - [About (English)](https://easyphysio.fr/en/about): key facts, pricing, data hosting, publisher, reviews and limits
+- [Home exercise software for Australian physios](https://easyphysio.fr/en/home-exercise-software/australia): prices, Privacy Act, data hosted in France
+- [Home exercise software for physiotherapists in Canada](https://easyphysio.fr/en/home-exercise-software/canada): English and French, CAD prices of other tools, PIPEDA and PHIPA
+- [Home exercise software for New Zealand physios](https://easyphysio.fr/en/home-exercise-software/new-zealand): Health Information Privacy Code, records, prices
+- [Home exercise software for physiotherapists in Singapore](https://easyphysio.fr/en/home-exercise-software/singapore): PDPA transfer rule, record keeping
 - [Printable patient handouts](https://easyphysio.fr/en/patient-handouts): four free PDFs for physio practices (first appointment, session notes, exercise log, pain diary)
 - [Home exercise software for UK physios](https://easyphysio.fr/en/home-exercise-software/uk): prices, UK GDPR, HCPC
 - [Home exercise software in Ireland](https://easyphysio.fr/en/home-exercise-software/ireland)
+- [Home exercise software for physios in the Netherlands](https://easyphysio.fr/en/home-exercise-software/netherlands): for patients treated in English; no Dutch version; NEN 7510, prices
+- [Home exercise software in Malta](https://easyphysio.fr/en/home-exercise-software/malta): prices, CPCM code on advertising
+- [Home exercise software in Cyprus](https://easyphysio.fr/en/home-exercise-software/cyprus): next to GeSY sessions; no Greek version
 - [HEP software for US physical therapists](https://easyphysio.fr/en/home-exercise-software/us): prices and HIPAA; EasyPhysio does not offer a BAA
-- [Guides (English)](https://easyphysio.fr/en/guides): every guide above also exists in English at https://easyphysio.fr/en/guides/<same-slug>
-- [Free exercise software for physios](https://easyphysio.fr/en/guides/logiciel-exercices-kine-gratuit)
-- [A free Physitrack alternative for physiotherapists](https://easyphysio.fr/en/guides/alternative-physitrack)
-- [A free MedBridge alternative for physical therapists](https://easyphysio.fr/en/guides/alternative-medbridge)
-- [Free HEP2go alternative for physios: prices and differences](https://easyphysio.fr/en/guides/alternative-hep2go)
-- [Home exercise adherence statistics in physiotherapy](https://easyphysio.fr/en/guides/observance-exercices-domicile-chiffres)
-- [Physical therapy exercise log: free PDF and Excel](https://easyphysio.fr/en/guides/tableau-suivi-exercices-imprimer-pdf)
-- [Printable pain diary: free PDF template](https://easyphysio.fr/en/guides/carnet-douleur-imprimer-pdf)
-- [Physiotherapy assessment form: free blank PDF](https://easyphysio.fr/en/guides/fiche-bilan-kine-pdf)
-- [Physio exercise software: price comparison](https://easyphysio.fr/en/guides/comparatif-logiciel-exercices-kine)
-- [Sports physio: following return to sport remotely](https://easyphysio.fr/en/guides/kine-du-sport-suivi-retour-au-sport)
+- [How many physiotherapists are there](https://easyphysio.fr/en/guides/how-many-physiotherapists-are-there): official figures by country, dated
+- [Medicare physiotherapy rebate, item 10960](https://easyphysio.fr/en/guides/medicare-physiotherapy-rebate): Australia
+- [Physiotherapy coverage in Canada](https://easyphysio.fr/en/guides/physiotherapy-coverage-canada): by province, car insurance and work injury rates
+- [RTM CPT codes for physical therapists](https://easyphysio.fr/en/guides/rtm-cpt-codes-physical-therapy): United States, 2027 Medicare rules
+- [ACC physiotherapy rates](https://easyphysio.fr/en/guides/acc-physiotherapy-rates): New Zealand
+- [Guides (English)](https://easyphysio.fr/en/guides): every guide above also exists in English; the list of addresses is on this page
+- [Free exercise software for physios](https://easyphysio.fr/en/guides/free-exercise-software-for-physios)
+- [A free Physitrack alternative for physiotherapists](https://easyphysio.fr/en/guides/physitrack-alternative)
+- [MedBridge alternatives in 2026: prices and who each one suits](https://easyphysio.fr/en/guides/medbridge-alternative)
+- [SimpleSet alternatives in 2026 for small physio clinics](https://easyphysio.fr/en/guides/simpleset-alternative)
+- [Free HEP2go alternative for physios: prices and differences](https://easyphysio.fr/en/guides/hep2go-alternative)
+- [Home exercise adherence statistics in physiotherapy](https://easyphysio.fr/en/guides/home-exercise-adherence-statistics)
+- [Physical therapy exercise log: free PDF and Excel](https://easyphysio.fr/en/guides/exercise-log-printable-pdf)
+- [Printable pain diary: free PDF template](https://easyphysio.fr/en/guides/pain-diary-printable-pdf)
+- [Physiotherapy assessment form: free blank PDF](https://easyphysio.fr/en/guides/physiotherapy-assessment-form-pdf)
+- [Physio exercise software: price comparison](https://easyphysio.fr/en/guides/best-home-exercise-program-software)
+- [Sports physio: following return to sport remotely](https://easyphysio.fr/en/guides/return-to-sport-remote-follow-up)
 - [Cost of a physio session in France in 2026](https://easyphysio.fr/en/guides/prix-seance-kine)
 - [French physio billing codes 2026: full NGAP table (95 codes) and free calculator](https://easyphysio.fr/en/guides/cotation-kine-ngap-2026)
 - [French physio billing software: 2026 prices](https://easyphysio.fr/en/guides/logiciel-facturation-kine-prix)
