@@ -25,6 +25,23 @@ const BPM = "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downl
 const CPM = "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/clm104c05.pdf";
 const CMS_THERAPY = "https://www.cms.gov/medicare/coding-billing/therapy-services";
 
+const IN_PLUS = "https://www.plusphysio.com/pricing";
+const IN_SMARTPT = "https://www.smartpt.in/pricing";
+const IN_PCARE = "https://physiocarepms.com/pricing";
+const IN_ADRINE = "https://adrine.in/pricing";
+const IN_PDESK = "https://physiodesk.org/pricing";
+const RMP = "https://www.rehabmypatient.com/pricing";
+const RGURU = "https://www.rehabguru.com/pricing";
+const SIMPLESET = "https://www.simpleset.net/pricing";
+const PHYSITRACK = "https://www.physitrack.com/pricing";
+const HEP2GO = "https://www.hep2go.com/";
+const IN_SPDI = "https://www.wipo.int/edocs/lexdocs/laws/en/in/in098en.pdf";
+const IN_DPDP = "https://indiacode.gov.in/server/api/core/bitstreams/52f9ecbb-b927-4ba6-ae6f-ca2fac50d4df/content";
+
+const IN_PIB = "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2346613";
+const IN_PORTAL = "https://swasthyasangam.ncahp.gov.in/ncahp/ApplicationInstructions";
+const IN_ACT = "https://cdnbbsr.s3waas.gov.in/s3feecee9f1643651799ede2740927317a/uploads/2025/07/202507151122014282.pdf";
+
 export const OVERSEAS_GUIDES: Guide[] = [
   {
     slug: "nombre-physiotherapeutes-dans-le-monde",
@@ -2023,6 +2040,290 @@ export const OVERSEAS_GUIDES: Guide[] = [
         ]
       }
     }
+  },
+  {
+    slug: "logiciel-exercices-kine-inde",
+    audience: "kine",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    text: {
+      fr: {
+        title: "Logiciels d'exercices pour physiothérapeutes en Inde : les prix relevés",
+        seoTitle: "Logiciels de physiothérapie en Inde : prix",
+        summary: "En Inde, les logiciels de cabinet que nous avons lus commencent autour de 699 à 1 099 roupies par mois ; les outils d'exercices étrangers se paient en livres ou en dollars. EasyPhysio est gratuit pour le physiothérapeute ; l'application est en anglais, sans langue indienne.",
+        description: "Prix affichés par PlusPhysio, SmartPT, PhysioCare PMS, Adrine, PhysioDesk et les outils étrangers, relevés le 25 décembre 2026.",
+        seoDescription: "Prix des logiciels de physiothérapie en Inde, indiens et étrangers, relevés sur le site de chaque éditeur le 25/12/2026.",
+        sections: [
+          {
+            heading: "Les prix affichés",
+            paragraphs: ["Relevés sur la page de chaque éditeur. Les taxes et les limites varient : vérifiez avant d'acheter."],
+            table: {
+              columns: ["Logiciel", "Prix affiché"],
+              rows: [
+                ["PlusPhysio", "Gratuit pour 10 dossiers patients ; 9 948 ₹ par an, ou 24 900 ₹"],
+                ["SmartPT", "1 099 ₹ par mois, ou 5 999 ₹ pour 12 mois"],
+                ["PhysioCare PMS", "à partir de 699 ₹ par mois, GST comprise"],
+                ["Adrine", "999 ₹ par mois pour un cabinet"],
+                ["PhysioDesk", "gratuit pour 3 patients, puis 15, 25 ou 40 US$ par mois"],
+                ["Rehab My Patient", "à partir de 11,42 £ par mois, payé à l'année"],
+                ["Rehab Guru", "10 ou 20 £ par mois"],
+                ["SimpleSet", "14,24 US$ par utilisateur et par mois"],
+                ["Physitrack", "23,99 US$ par praticien et par mois"],
+                ["HEP2go", "inscription gratuite proposée"],
+                ["EasyPhysio (le nôtre)", "gratuit pour le physiothérapeute"],
+              ],
+            },
+          },
+          {
+            heading: "Gestion de cabinet ou exercices à domicile ?",
+            paragraphs: ["Plusieurs outils indiens servent surtout à la facturation, aux dossiers et aux rendez-vous. Si c'est votre besoin, EasyPhysio ne convient pas : il ne fait que le programme d'exercices, le suivi des séances et de la douleur, et la messagerie. Voyez la [page pour l'Inde](/home-exercise-software/india) (en anglais) pour ses limites et le prix côté patient."],
+          },
+        ],
+        sources: [
+          { label: "PlusPhysio : tarifs (lu le 25/12/2026)", url: IN_PLUS },
+          { label: "SmartPT : tarifs (lu le 25/12/2026)", url: IN_SMARTPT },
+          { label: "PhysioCare PMS : tarifs (lu le 25/12/2026)", url: IN_PCARE },
+          { label: "Adrine : tarifs (lu le 25/12/2026)", url: IN_ADRINE },
+          { label: "PhysioDesk : tarifs (lu le 25/12/2026)", url: IN_PDESK },
+          { label: "Rehab My Patient : tarifs (lu le 25/12/2026)", url: RMP },
+          { label: "Rehab Guru : tarifs (lu le 25/12/2026)", url: RGURU },
+          { label: "SimpleSet : tarifs (lu le 25/12/2026)", url: SIMPLESET },
+          { label: "Physitrack : tarifs (lu le 25/12/2026)", url: PHYSITRACK },
+          { label: "HEP2go (lu le 25/12/2026)", url: HEP2GO },
+        ],
+      },
+      en: {
+        title: "Physiotherapy exercise software in India: what it costs",
+        seoTitle: "Physiotherapy software in India: prices",
+        summary: "The Indian clinic tools we read start at about ₹699 to ₹1,099 a month; foreign exercise tools are priced in pounds or US dollars. EasyPhysio is free for the physiotherapist; the app has English but no Indian language.",
+        description: "Prices shown by PlusPhysio, SmartPT, PhysioCare PMS, Adrine, PhysioDesk and foreign tools, read on 25 December 2026.",
+        seoDescription: "Physiotherapy software prices in India, Indian and foreign tools, read on each vendor's own page on 25/12/2026.",
+        sections: [
+          {
+            heading: "Prices as each vendor shows them",
+            paragraphs: ["Read on each vendor's own page. Taxes and limits differ, so check before you buy."],
+            table: {
+              columns: ["Software", "Price shown"],
+              rows: [
+                ["PlusPhysio", "Free for 10 patient records; ₹9,948 or ₹24,900 a year"],
+                ["SmartPT", "₹1,099 a month, or ₹5,999 for 12 months"],
+                ["PhysioCare PMS", "from ₹699 a month, GST included"],
+                ["Adrine", "₹999 a month for a clinic"],
+                ["PhysioDesk", "free for 3 patients, then US$15, 25 or 40 a month"],
+                ["Rehab My Patient", "from £11.42 a month, paid yearly"],
+                ["Rehab Guru", "£10 or £20 a month"],
+                ["SimpleSet", "US$14.24 per seat a month"],
+                ["Physitrack", "US$23.99 per practitioner a month"],
+                ["HEP2go", "free sign-up offered"],
+                ["EasyPhysio (ours)", "free for the physiotherapist"],
+              ],
+            },
+          },
+          {
+            heading: "Clinic management or home exercise?",
+            paragraphs: ["Several Indian tools are mainly for billing, records and appointments. If that is what you need, EasyPhysio is the wrong choice: it covers the exercise programme, session and pain follow-up, and messages. The [India page](/home-exercise-software/india) sets out its limits and what patients pay."],
+          },
+          {
+            heading: "Four questions before you pick",
+            paragraphs: [],
+            bullets: [
+              "Can your patient use it in the language they read? Ours is in English, French, German and Dutch, with no Indian language.",
+              "Where is patient data stored? Ours is in France.",
+              "Who pays, and in what currency?",
+              "Can you add your own exercise videos?",
+            ],
+          },
+        ],
+        sources: [
+          { label: "PlusPhysio: pricing (read 25/12/2026)", url: IN_PLUS },
+          { label: "SmartPT: pricing (read 25/12/2026)", url: IN_SMARTPT },
+          { label: "PhysioCare PMS: pricing (read 25/12/2026)", url: IN_PCARE },
+          { label: "Adrine: pricing (read 25/12/2026)", url: IN_ADRINE },
+          { label: "PhysioDesk: pricing (read 25/12/2026)", url: IN_PDESK },
+          { label: "Rehab My Patient: pricing (read 25/12/2026)", url: RMP },
+          { label: "Rehab Guru: pricing (read 25/12/2026)", url: RGURU },
+          { label: "SimpleSet: pricing (read 25/12/2026)", url: SIMPLESET },
+          { label: "Physitrack: pricing (read 25/12/2026)", url: PHYSITRACK },
+          { label: "HEP2go (read 25/12/2026)", url: HEP2GO },
+        ],
+      },
+    },
+  },
+  {
+    slug: "donnees-patients-physiotherapie-inde",
+    audience: "kine",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    text: {
+      fr: {
+        title: "Inde : données de santé des patients et logiciel hébergé à l'étranger",
+        seoTitle: "Inde : données patients hébergées à l'étranger",
+        summary: "En Inde, les données de santé sont « sensibles » : les envoyer à l'étranger est possible si le destinataire les protège autant et si c'est nécessaire à un contrat ou accepté par la personne. Recueillez un accord écrit et dites où les données sont stockées.",
+        description: "Ce que disent les règles de 2011 et la loi DPDP de 2023 pour un physiothérapeute indien qui utilise un logiciel hébergé hors d'Inde.",
+        seoDescription: "Données de santé en Inde et logiciel hébergé à l'étranger : règles SPDI de 2011, loi DPDP, et quoi demander au patient.",
+        sections: [
+          {
+            heading: "Ce qui s'applique aujourd'hui",
+            paragraphs: ["Les règles de 2011 sur les données personnelles sensibles classent les informations de santé parmi elles. Elles autorisent le transfert hors d'Inde seulement si le destinataire assure le même niveau de protection, et si le transfert est nécessaire à l'exécution d'un contrat ou si la personne y a consenti."],
+          },
+          {
+            heading: "La loi DPDP de 2023",
+            paragraphs: ["Elle permet au gouvernement de restreindre par notification les transferts vers certains pays. Ses règles entrent en vigueur par étapes, les principales environ à la mi-mai 2027. Au 25 décembre 2026 nous n'avons trouvé aucune liste de pays restreints."],
+          },
+          {
+            heading: "En pratique",
+            paragraphs: [],
+            bullets: [
+              "Demandez un accord écrit au patient avant de l'inviter.",
+              "Dites le pays de stockage et le nom de l'outil.",
+              "Ne notez que ce qui sert au programme d'exercices.",
+              "Vérifiez de nouveau avant mai 2027, avec un conseil indien.",
+            ],
+          },
+          {
+            heading: "Et EasyPhysio ?",
+            paragraphs: ["Les données de santé sont stockées en France chez un [hébergeur certifié pour les données de santé](/guides/appli-kine-hebergement-hds). Cette certification est française : elle ne vaut pas approbation indienne. Nous ne publions pas encore de contrat de sous-traitance type ; écrivez à contact@easyphysio.fr avant d'inviter un vrai patient."],
+          },
+        ],
+        sources: [
+          { label: "Règles IT sur les données sensibles, 2011, copie de l'OMPI (lu le 25/12/2026)", url: IN_SPDI },
+          { label: "Digital Personal Data Protection Act, 2023, India Code (lu le 25/12/2026)", url: IN_DPDP },
+        ],
+      },
+      en: {
+        title: "India: patient health data in software hosted abroad",
+        seoTitle: "India: patient data in software hosted abroad",
+        summary: "In India health information is sensitive personal data: it may be sent abroad where the receiver protects it to the same level and the transfer is needed for a contract or the person has consented. Get written consent and say where the data is stored.",
+        description: "What India's 2011 rules and the DPDP Act, 2023 say for a physiotherapist using software hosted outside India.",
+        seoDescription: "Patient health data in India and software hosted abroad: the 2011 SPDI rules, the DPDP Act, and what to ask your patient.",
+        sections: [
+          {
+            heading: "What applies today",
+            paragraphs: ["The 2011 rules on sensitive personal data count health information among it. They allow it to be sent outside India only where the receiver ensures the same level of data protection, and where the transfer is necessary to perform a contract or the person has consented."],
+          },
+          {
+            heading: "The DPDP Act, 2023",
+            paragraphs: ["It lets the government restrict, by notification, transfers to named countries. Its rules are being phased in, the main ones around mid-May 2027. On 25 December 2026 we found no list of restricted countries."],
+          },
+          {
+            heading: "In practice",
+            paragraphs: [],
+            bullets: [
+              "Ask your patient for written consent before you invite them.",
+              "Name the tool and the country where the data is stored.",
+              "Record only what the exercise programme needs.",
+              "Check again before May 2027, with an Indian adviser.",
+            ],
+          },
+          {
+            heading: "What about EasyPhysio?",
+            paragraphs: ["Health data is stored in France with a [host certified for French health data](/guides/appli-kine-hebergement-hds). That certification is French: it is not an Indian approval. We don't publish a ready-made data-processing agreement yet; write to contact@easyphysio.fr before inviting a real patient."],
+          },
+        ],
+        sources: [
+          { label: "IT rules on sensitive personal data, 2011, WIPO copy (read 25/12/2026)", url: IN_SPDI },
+          { label: "Digital Personal Data Protection Act, 2023, India Code (read 25/12/2026)", url: IN_DPDP },
+        ],
+      },
+    },
+  },
+  {
+    slug: "enregistrement-ncahp-physiotherapeutes",
+    audience: "kine",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    text: {
+      fr: {
+        title: "Inde : s'enregistrer comme physiothérapeute sur Swasthya Sangam (NCAHP)",
+        seoTitle: "Inde : enregistrement NCAHP des physiothérapeutes",
+        summary: "Le portail Swasthya Sangam a été lancé le 7 décembre 2026. Au lancement il ne fonctionne que dans l'Himachal Pradesh, le Gujarat et le Karnataka ; les autres États suivront. On dépose le formulaire R-1 dans l'État où l'on est domicilié, et l'enregistrement vaut cinq ans.",
+        description: "Qui est concerné, dans quels États le portail fonctionne, quelles pièces préparer et ce que la loi de 2021 dit de l'exercice indépendant.",
+        seoDescription: "Physiothérapeutes en Inde : portail Swasthya Sangam, États ouverts, pièces du formulaire R-1 et validité de l'enregistrement.",
+        sections: [
+          {
+            heading: "Où le portail fonctionne-t-il ?",
+            paragraphs: ["Au 7 décembre 2026, dans trois États : Himachal Pradesh, Gujarat et Karnataka. Un Conseil d'État peut figurer dans la liste du portail sans que le portail y soit encore opérationnel. Ailleurs, demandez à votre Conseil d'État quelle voie suivre : les pages officielles lues ne le disent pas.", "Le règlement d'enregistrement, publié au Journal officiel indien le 15 septembre 2026, ajoute deux points : on n'est autorisé à exercer une profession reconnue qu'après enregistrement, et les professionnels d'un État ou territoire sans conseil d'État en fonction peuvent s'inscrire directement au registre central."],
+          },
+          {
+            heading: "Quelles pièces préparer (formulaire R-1) ?",
+            paragraphs: ["Le formulaire R-1 concerne les ressortissants indiens diplômés en Inde."],
+            bullets: [
+              "Photo sur fond blanc et pièce d'identité (Aadhaar, passeport ou carte d'électeur).",
+              "Certificats de la 10e et de la 12e année.",
+              "Diplôme de physiothérapie et relevé de notes.",
+              "Certificat médical d'aptitude, lorsqu'il s'applique.",
+              "Selon le cas : justificatif de domicile, attestation de stage, expérience, changement de nom.",
+            ],
+          },
+          {
+            heading: "Combien ça coûte et jusqu'à quand ?",
+            paragraphs: ["Des frais sont prévus et ne sont en principe pas remboursables. Les pages officielles lues n'indiquent ni leur montant ni une date limite ; la loi laisse les frais à chaque État. Ne vous fiez pas aux montants qui circulent sans les vérifier auprès de votre Conseil."],
+          },
+          {
+            heading: "Que dit la loi de 2021 ?",
+            paragraphs: [
+              "Elle décrit le physiothérapeute comme un praticien qui peut exercer de façon indépendante ou en équipe, avec au minimum un diplôme de niveau licence.",
+              "Elle réserve l'exercice des professions reconnues aux personnes enregistrées, et prévoit pour celles qui exerçaient déjà une inscription provisoire dans un délai fixé par règlement (article 38). Au 11 novembre 2026, le règlement sur l'inscription provisoire était encore un projet. Faites vérifier votre situation.",
+            ],
+          },
+          {
+            heading: "Et les exercices à domicile de vos patients ?",
+            paragraphs: ["EasyPhysio est gratuit pour le physiothérapeute : programme en vidéo, suivi des séances et de la douleur. Il ne s'occupe pas de l'enregistrement professionnel et n'est pas lié au NCAHP. Voir [les logiciels d'exercices en Inde](/guides/logiciel-exercices-kine-inde)."],
+          },
+        ],
+        sources: [
+          { label: "Communiqué du gouvernement indien sur Swasthya Sangam, 7 décembre 2026 (lu le 25/12/2026)", url: IN_PIB },
+          { label: "Portail NCAHP : consignes de candidature (lu le 25/12/2026)", url: IN_PORTAL },
+          { label: "NCAHP Act, 2021, Journal officiel (lu le 25/12/2026)", url: IN_ACT },
+          { label: "Communiqué du gouvernement indien sur le règlement d'enregistrement 2026, 7 octobre 2026 (lu le 25/12/2026)", url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2320314&reg=48&lang=2" },
+        ],
+      },
+      en: {
+        title: "NCAHP registration for physiotherapists: the Swasthya Sangam portal",
+        seoTitle: "NCAHP registration for physiotherapists (2026)",
+        summary: "The Swasthya Sangam portal opened on 7 December 2026. At launch it works only in Himachal Pradesh, Gujarat and Karnataka, with other states to follow. You file Form R-1 through the state where you are domiciled, and registration is valid for five years.",
+        description: "Who it covers, which states the portal works in, which documents to prepare and what the 2021 Act says about independent practice.",
+        seoDescription: "NCAHP registration for physiotherapists: which states are live on Swasthya Sangam, Form R-1 documents and how long it lasts.",
+        sections: [
+          {
+            heading: "Which states are live?",
+            paragraphs: ["As of 7 December 2026, three: Himachal Pradesh, Gujarat and Karnataka. A State Council can appear in the portal's list without the portal being operational there yet. Elsewhere, ask your State Council which route to use: the official pages we read do not say.", "The registration regulations, gazetted on 15 September 2026, add two points: a person is entitled to practise a recognised profession only after registering, and professionals living in a State or Union Territory with no functioning State Council may register directly with the Central Register."],
+          },
+          {
+            heading: "Which documents for Form R-1?",
+            paragraphs: ["Form R-1 is regular registration for Indian nationals with an Indian qualification."],
+            bullets: [
+              "A photo on a white background and an ID (Aadhaar, passport or voter ID).",
+              "Class 10 and class 12 certificates.",
+              "Your physiotherapy qualification certificate and transcript.",
+              "A medical fitness certificate, wherever applicable.",
+              "Where applicable: proof of residence, internship or practice certificate, experience, name change.",
+            ],
+          },
+          {
+            heading: "What is the fee, and is there a deadline?",
+            paragraphs: ["There is a fee, non-refundable except as otherwise provided. The official pages we read show neither the amount nor a deadline, and the Act leaves fees to each state. Check any figure you see with your State Council."],
+          },
+          {
+            heading: "What does the 2021 Act say?",
+            paragraphs: [
+              "It describes a physiotherapy professional who can practise independently or as part of a multi-disciplinary team, with at least a bachelor's degree.",
+              "It also limits practice in the recognised categories to registered professionals, and lets people already practising be provisionally registered within a period set by regulations (section 38). On 11 November 2026 the provisional registration rules were still a draft. Check your own position.",
+            ],
+          },
+          {
+            heading: "And your patients' home exercises?",
+            paragraphs: ["EasyPhysio is free for the physiotherapist: video programmes, sessions done and pain reported. It does not handle professional registration and has no link with NCAHP. See [physiotherapy exercise software in India](/guides/logiciel-exercices-kine-inde)."],
+          },
+        ],
+        sources: [
+          { label: "Government of India release on Swasthya Sangam, 7 December 2026 (read 25/12/2026)", url: IN_PIB },
+          { label: "NCAHP portal: application instructions (read 25/12/2026)", url: IN_PORTAL },
+          { label: "NCAHP Act, 2021, official gazette (read 25/12/2026)", url: IN_ACT },
+          { label: "Government of India release on the 2026 registration regulations, 7 October 2026 (read 25/12/2026)", url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2320314&reg=48&lang=2" },
+        ],
+      },
+    },
   },
 ];
 

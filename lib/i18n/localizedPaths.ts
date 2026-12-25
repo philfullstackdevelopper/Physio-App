@@ -62,6 +62,9 @@ const EN_GUIDE_SLUGS: Record<string, string> = {
   "acces-direct-kine-hong-kong": "hong-kong-physiotherapy-referral",
   "logiciel-exercices-hipaa-baa": "home-exercise-software-hipaa-baa",
   "kine-mycarenet-2027-belgique": "mycarenet-belgium-physiotherapists-2027",
+  "logiciel-exercices-kine-inde": "physiotherapy-exercise-software-india",
+  "donnees-patients-physiotherapie-inde": "physiotherapy-patient-data-consent-india",
+  "enregistrement-ncahp-physiotherapeutes": "ncahp-registration-physiotherapists",
 };
 
 const EN_SLUGS: Record<string, string> = {
