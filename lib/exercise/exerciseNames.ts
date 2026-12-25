@@ -17,6 +17,7 @@
 import raw from "../../i18n/content/fr-exercise-names.json" with { type: "json" };
 import rawEs from "../../i18n/content/es-exercise-names.json" with { type: "json" };
 import rawIt from "../../i18n/content/it-exercise-names.json" with { type: "json" };
+import rawPt from "../../i18n/content/pt-exercise-names.json" with { type: "json" };
 
 function nameMap(json: Record<string, string>): ReadonlyMap<string, string> {
   return new Map(Object.entries(json).filter(([k]) => !k.startsWith("_")));
@@ -30,6 +31,7 @@ const BY_LOCALE: Record<string, ReadonlyMap<string, string>> = {
   fr: EN_TO_FR,
   es: nameMap(rawEs),
   it: nameMap(rawIt),
+  pt: nameMap(rawPt),
 };
 const TO_EN = Object.values(BY_LOCALE).map(reverse);
 
