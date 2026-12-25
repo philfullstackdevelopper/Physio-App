@@ -177,3 +177,13 @@ Nothing sent. Only the public routes below. Sign each message "[your name]". Thi
 - Stopped or not relevant: Physio Chats Singapore (last episode 2021), The PhysioFuturist (last episode 2025).
 - Charges to list: the APTA digital health library.
 - Refused or missing pages: CPA's software chart page (403), Singapore Institute of Technology guide (404).
+
+## 8. Article writers in the US and Canada (searched 25 December 2026, nothing sent)
+
+No recent, independent, physio-written software list that openly takes suggestions was found.
+
+- **Morgan Meese, PT**, software for cash-based solo practices (last updated 25 Sept 2025 per its page): https://www.morganmeese.com/post/top-4-emrs-for-a-cash-based-physical-therapy-solo-practice-2021 ; hello@morganmeese.com. Best fit. Say plainly that we do not sign a BAA. Never contacted. Recheck the page before writing.
+- **PTProgress, Tim Fraticelli, DPT**, home program article listing MedBridge only, affiliate link: https://www.ptprogress.com/best-physical-therapy-home-exercise-program/ ; form https://www.ptprogress.com/contact/. Low odds, may ask for money (then stop). Never contacted.
+- **MyOTSpot**: already written to on 15 and 22 December 2026. No further follow-up.
+- **WelcomeAide** (Canada): covers insurance, no physio author. Weak.
+- Skip: The Non-Clinical PT (refuses guest posts), The Physio Press (paid), remote monitoring articles (we cannot be used for that billing).
