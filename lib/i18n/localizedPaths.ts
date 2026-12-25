@@ -48,6 +48,12 @@ const EN_GUIDE_SLUGS: Record<string, string> = {
   "codes-suivi-a-distance-etats-unis": "rtm-cpt-codes-physical-therapy",
   "tarifs-acc-kine-nouvelle-zelande": "acc-physiotherapy-rates",
   "exercices-kine-a-la-maison": "how-to-keep-up-physio-exercises-at-home",
+  "remboursement-kine-irlande-impots-assurance": "claim-physio-tax-relief-ireland",
+  "prix-logiciel-exercices-kine-royaume-uni": "exercise-prescription-software-prices-uk",
+  "cotisations-physiotherapeute-royaume-uni": "uk-physiotherapist-fees-hcpc-csp",
+  "envoyer-videos-patient-royaume-uni": "sending-exercise-videos-to-patients-uk",
+  "frais-coru-physiotherapeute-irlande": "coru-fee-physiotherapists-ireland",
+  "kine-mycarenet-2027-belgique": "mycarenet-belgium-physiotherapists-2027",
 };
 
 const EN_SLUGS: Record<string, string> = {
@@ -90,6 +96,7 @@ const CORE_PAGES = ["/", "/fonctionnalites", "/tarifs", "/a-propos"];
 /** Adresses traduites des pages principales ; sans traduction, l'adresse anglaise.
  *  À fixer avant d'ouvrir la langue : une adresse publiée ne change plus. */
 const LOCAL_SLUGS: Partial<Record<Locale, Record<string, string>>> = {
+  de: { "/fonctionnalites": "/funktionen", "/tarifs": "/preise", "/a-propos": "/ueber-uns" },
   nl: { "/fonctionnalites": "/functies", "/tarifs": "/prijzen", "/a-propos": "/over-ons" },
 };
 

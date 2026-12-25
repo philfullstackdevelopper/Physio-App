@@ -634,7 +634,7 @@
       "exercises": "Oefeningen",
       "exercisesV": "{count} op video, plus die van jou",
       "languages": "Talen",
-      "languagesV": "Engels en Frans, te kiezen per gebruiker",
+      "languagesV": "Nederlands, Engels, Frans en Duits, te kiezen per gebruiker",
       "devices": "Apparaten",
       "devicesV": "Browser op computer, tablet of telefoon",
       "data": "Gezondheidsgegevens",
@@ -655,7 +655,7 @@
     },
     "abroad": {
       "title": "Kan ik het in mijn land gebruiken?",
-      "body": "Waarschijnlijk wel. De hele app is in het Engels en Frans, en fysio’s in de meeste landen kunnen zich registreren met hun beroepsregistratienummer.",
+      "body": "Waarschijnlijk wel. De hele app is in het Nederlands, Engels, Frans en Duits, en fysio’s in de meeste landen kunnen zich registreren met hun beroepsregistratienummer.",
       "b1": "In {payout} landen, waaronder het VK, Ierland, de VS, Canada, Australië en Nieuw-Zeeland, kun je voor je programma op je bankrekening worden uitbetaald.",
       "b2": "Elders werkt de app hetzelfde, maar is je programma gratis voor de patiënt.",
       "b3": "Gegevens worden in Frankrijk opgeslagen onder de AVG. We claimen geen HIPAA-conformiteit: controleer de regels van je eigen land voor gezondheidsgegevens voordat je een patiënt uitnodigt.",
@@ -700,7 +700,8 @@
       "none": "Zonder looptijd",
       "months": "{months} maanden looptijd",
       "amount": "€{value}",
-      "note": "Totaal berekend met de standaardprijs van het programma (€{kine}). Het programma wordt alleen in rekening gebracht in maanden waarin de fysio het bijwerkt. Gratis proefperiode van {trial} dagen. Geen btw in rekening gebracht (Franse vrijstelling voor kleine ondernemers, art. 293 B CGI)."
+      "note": "Totaal berekend met de standaardprijs van het programma (€{kine}). Het programma wordt alleen in rekening gebracht in maanden waarin de fysio het bijwerkt. Gratis proefperiode van {trial} dagen. Geen btw in rekening gebracht (Franse vrijstelling voor kleine ondernemers, art. 293 B CGI).",
+      "countryNote": "Dit zijn de prijzen voor Frankrijk. De prijs hangt af van het land van de fysio: hij is lager waar de gemiddelde inkomens lager zijn. De patiënt ziet altijd het exacte bedrag vóór het betalen."
     },
     "who": {
       "title": "Waar gaat het geld heen?",
@@ -708,7 +709,7 @@
       "b2": "Het programma wordt rechtstreeks aan de fysio betaald. EasyPhysio neemt er geen commissie op; alleen de kaartkosten van Stripe gaan eraf.",
       "b3": "De fysio bepaalt de prijs, van €0 tot €500 per maand. Bij €0 betaalt de patiënt alleen voor toegang. In Nederland en België: zet je prijs voorlopig op €0 (nog niet door een lokale jurist bevestigd)."
     },
-    "abroad": "Buiten Frankrijk betaal je ook in euro. De app is in het Engels en Frans. Lokale prijzen en regels:",
+    "abroad": "Buiten Frankrijk betaal je ook in euro. De app is in het Nederlands, Engels, Frans en Duits. Lokale prijzen en regels:",
     "calcTitle": "En wat ontvang ik?",
     "compare": "En andere software? <link>Vergelijk prijzen, overgenomen van de site van elke aanbieder</link>.",
     "faqTitle": "Veelgestelde vragen",
@@ -802,7 +803,7 @@
     "facts": {
       "title": "De feiten",
       "what": "Wat het is",
-      "whatV": "Een webapp voor fysio’s en patiënten, op computer, tablet en telefoon, in het Frans en Engels. Niets te installeren.",
+      "whatV": "Een webapp voor fysio’s en patiënten, op computer, tablet en telefoon, in het Nederlands, Frans, Engels en Duits. Niets te installeren.",
       "open": "Is het open?",
       "openV": "Ja. Fysio’s kunnen sinds november 2026 in Frankrijk een account maken, en sinds december 2026 in de meeste landen.",
       "price": "Prijs voor de fysio",
@@ -838,7 +839,7 @@
       "signature": "Philippe Maupain, oprichter van EasyPhysio"
     },
     "fit": {
-      "abroad": "EasyPhysio is in het Engels en Frans, met prijzen in euro. Pagina’s per land:",
+      "abroad": "EasyPhysio is in het Nederlands, Engels, Frans en Duits, met prijzen in euro. Pagina’s per land:",
       "title": "Voor wie is het?",
       "yes": "Het past als je wilt",
       "y1": "een oefenprogramma met video sturen zonder abonnement te betalen;",

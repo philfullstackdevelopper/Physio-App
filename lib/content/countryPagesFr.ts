@@ -70,7 +70,7 @@ export const COUNTRY_PAGES_FR: readonly CountryPage[] = [
       {
         heading: "Quand choisir autre chose ?",
         bullets: [
-          "Vos patients parlent néerlandais ou allemand : l'application existe en français et en anglais seulement.",
+          "Vos patients parlent une autre langue que le français, le néerlandais, l'allemand ou l'anglais.",
           "Vous cherchez un seul outil pour l'agenda, l'attestation et les exercices.",
           "Vous voulez des milliers d'exercices : notre bibliothèque est bien plus petite que celle de Physitrack.",
         ],
@@ -149,7 +149,7 @@ export const COUNTRY_PAGES_FR: readonly CountryPage[] = [
       {
         heading: "Quand choisir autre chose ?",
         bullets: [
-          "Vos patients parlent allemand ou italien : l'application existe en français et en anglais seulement.",
+          "Vos patients parlent italien : l'application existe en français, en allemand, en anglais et en néerlandais seulement.",
           "Vous exigez un hébergement en Suisse : le nôtre est en France.",
           "Vous voulez des prix en francs suisses : les nôtres sont en euros.",
           "Vous voulez des milliers d'exercices : notre bibliothèque est bien plus petite que celle de Physitrack.",

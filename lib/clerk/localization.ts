@@ -4,7 +4,7 @@
 // production) et un « Create a password » en anglais.
 // On part de la traduction officielle frFR, on y remplace partout le nom
 // d'application par « EasyPhysio », et on complète ce qui manque.
-import { deDE, enGB, esES, frFR, itIT, nlNL, ptPT } from "@clerk/localizations";
+import { csCZ, deDE, elGR, enGB, esES, frFR, huHU, idID, itIT, jaJP, koKR, nlNL, plPL, ptPT, roRO, thTH, trTR, viVN, zhTW } from "@clerk/localizations";
 
 type Loc = typeof frFR;
 
@@ -67,8 +67,15 @@ const official = (pack: unknown): Loc => withAppName(usedScreens(pack as Loc));
 // Néerlandais : les mêmes compléments qu'en français et en anglais.
 const nl = official(nlNL);
 const NL_CODE_HINT = "Voer de code uit je e-mail in. Niets ontvangen? Kijk in Reclame of spam.";
+const DE_CODE_HINT = "Geben Sie den Code aus unserer E-Mail ein. Nichts erhalten? Sehen Sie unter \u201eWerbung\u201c oder im Spam-Ordner nach.";
+const de = official(deDE);
+
 export const easyPhysioOthers = {
-  de: official(deDE),
+  de: {
+    ...de,
+    signUp: { ...de.signUp, emailCode: { ...de.signUp?.emailCode, formSubtitle: DE_CODE_HINT } },
+    signIn: { ...de.signIn, emailCode: { ...de.signIn?.emailCode, subtitle: DE_CODE_HINT } },
+  },
   nl: {
     ...nl,
     formFieldInputPlaceholder__signUpPassword: "Maak een wachtwoord aan",
@@ -78,4 +85,16 @@ export const easyPhysioOthers = {
   es: official(esES),
   it: official(itIT),
   pt: official(ptPT),
+  ja: official(jaJP),
+  ko: official(koKR),
+  zh: official(zhTW),
+  th: official(thTH),
+  vi: official(viVN),
+  id: official(idID),
+  pl: official(plPL),
+  cs: official(csCZ),
+  hu: official(huHU),
+  ro: official(roRO),
+  el: official(elGR),
+  tr: official(trTR),
 };

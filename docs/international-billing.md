@@ -378,3 +378,11 @@ Philippe's decision (2026-11-19): « like most SaaS, one currency, automatic con
 - **Invoice mention:** the French one everywhere (« TVA non applicable, art. 293 B du CGI »).
 
 The country-specific tax/legal obligations listed above (UK VAT from the first pound, US HIPAA/sales tax, Canada GST/QST, local physio rules) do **not** depend on the currency and remain Philippe's business decision; a merchant of record (Paddle, Lemon Squeezy, or Stripe's own) is the usual way to have foreign VAT handled for the EasyPhysio subscription.
+
+## Price levels and Asia (25 December 2026)
+
+Amounts now follow the physio's country: `lib/billing/priceLevels.ts`. Still in euros.
+Before charging patients from 1 April 2027, ask an accountant about India (18% GST from the first sale)
+and the Philippines (12% VAT, registration even below the threshold), then Japan and Thailand.
+Sources: `docs/seo/pays/asia.md`. The terms of use (`legal.json`, s3Platform and s3Total) still quote the
+French amounts: wording to review before 1 April 2027.

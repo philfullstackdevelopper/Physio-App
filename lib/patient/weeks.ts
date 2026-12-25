@@ -20,6 +20,18 @@ const WEEK_WORD: Record<Locale, string> = {
   es: "Semana",
   it: "Settimana",
   pt: "Semana",
+  ja: "週",
+  ko: "주",
+  zh: "週",
+  th: "สัปดาห์",
+  vi: "Tuần",
+  id: "Minggu",
+  pl: "Tydzień",
+  cs: "Týden",
+  hu: "Hét",
+  ro: "Săptămâna",
+  el: "Εβδομάδα",
+  tr: "Hafta",
 };
 
 function mondayOf(d: Date): Date {

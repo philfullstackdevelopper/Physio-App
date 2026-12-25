@@ -3,7 +3,8 @@ import { CompareTable, RichText } from "@/components/GuideText";
 import JsonLd from "@/components/JsonLd";
 import ProductPage, { PRODUCT_PAGES_CHECKED, ProductSection } from "@/components/ProductPage";
 import { INTL_TAGS, type Locale } from "@/i18n/locales";
-import { eurosFR, HIGHEST_PLATFORM_CENTS, KINE_FOLLOW_UP_CENTS, LOWEST_PLATFORM_CENTS, pilotEndLabel, TRIAL_DAYS } from "@/lib/billing/patientPlans";
+import { eurosFR, FRANCE_PRICING, pilotEndLabel, TRIAL_DAYS } from "@/lib/billing/patientPlans";
+import { LEVEL_PRICES, priceLevel } from "@/lib/billing/priceLevels";
 import type { CountryPage } from "@/lib/content/countryPages";
 import { bilingualAlternates } from "@/lib/i18n/localizedPaths";
 import { breadcrumbLd, faqLd, graph } from "@/lib/seo/structuredData";
@@ -12,20 +13,25 @@ import { siteConfig } from "@/lib/site";
 // Rendu commun des pages « par pays » : anglais (/en/home-exercise-software/…)
 // et français (/logiciel-exercices-kine/…). Chaque page n'existe que dans une langue.
 
-const fill = (text: string, locale: Locale) =>
-  text
-    .replaceAll("{low}", eurosFR(LOWEST_PLATFORM_CENTS, locale))
-    .replaceAll("{high}", eurosFR(HIGHEST_PLATFORM_CENTS, locale))
-    .replaceAll("{kine}", eurosFR(KINE_FOLLOW_UP_CENTS, locale))
+const fillWith = (code: string | undefined, locale: Locale) => {
+  const level = code ? priceLevel(code) : "standard";
+  const prices = level === "standard" ? FRANCE_PRICING : LEVEL_PRICES[level];
+  const access = Object.values(prices.platform);
+  return (text: string) => text
+    .replaceAll("{low}", eurosFR(Math.min(...access), locale))
+    .replaceAll("{high}", eurosFR(Math.max(...access), locale))
+    .replaceAll("{kine}", eurosFR(prices.kineFollowUp, locale))
     .replaceAll("{trial}", String(TRIAL_DAYS))
     .replaceAll("{pilot}", pilotEndLabel(locale));
+};
 
 const plain = (text: string) => text.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1");
 
 export default async function CountryPageView({ page, url, locale }: { page: CountryPage; url: string; locale: Locale }) {
   const t = await getTranslations("home.productFeatures");
   const tg = await getTranslations("home.guides");
-  const faq = page.faq.map((f) => ({ question: f.q, answer: fill(f.a, locale) }));
+  const fill = fillWith(page.code, locale);
+  const faq = page.faq.map((f) => ({ question: f.q, answer: fill(f.a) }));
   const text = "mt-4 max-w-3xl leading-relaxed text-slate-700";
 
   return (
@@ -51,19 +57,19 @@ export default async function CountryPageView({ page, url, locale }: { page: Cou
       {page.sections.map((s) => (
         <ProductSection key={s.heading} title={s.heading}>
           {s.paragraphs?.map((p) => (
-            <p key={p} className={text}><RichText text={fill(p, locale)} locale={locale} /></p>
+            <p key={p} className={text}><RichText text={fill(p)} locale={locale} /></p>
           ))}
           {s.bullets && (
             <ul className="mt-4 max-w-3xl space-y-2.5">
               {s.bullets.map((b) => (
                 <li key={b} className="flex gap-3 leading-relaxed text-slate-700">
                   <span aria-hidden className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500" />
-                  <span><RichText text={fill(b, locale)} locale={locale} /></span>
+                  <span><RichText text={fill(b)} locale={locale} /></span>
                 </li>
               ))}
             </ul>
           )}
-          {s.table && <CompareTable table={{ ...s.table, rows: s.table.rows.map((row) => row.map((cell) => fill(cell, locale))) }} locale={locale} />}
+          {s.table && <CompareTable table={{ columns: s.table.columns, rows: s.table.rows.map((r) => r.map((c) => fill(c))) }} locale={locale} />}
         </ProductSection>
       ))}
       <ProductSection title={t("faqTitle")}>
