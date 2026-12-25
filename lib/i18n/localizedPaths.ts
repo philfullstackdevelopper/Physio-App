@@ -39,6 +39,7 @@ const EN_GUIDE_SLUGS: Record<string, string> = {
   "comparatif-logiciel-exercices-kine": "best-home-exercise-program-software",
   "alternative-physitrack": "physitrack-alternative",
   "alternative-medbridge": "medbridge-alternative",
+  "alternative-simpleset": "simpleset-alternative",
   "alternative-hep2go": "hep2go-alternative",
   "alternative-wibbi-physiotec": "wibbi-physiotec-alternative",
   "nombre-physiotherapeutes-dans-le-monde": "how-many-physiotherapists-are-there",

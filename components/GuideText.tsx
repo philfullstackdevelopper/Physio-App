@@ -30,10 +30,13 @@ export function RichText({ text, locale }: { text: string; locale: Locale }) {
 export function CompareTable({ table, locale }: { table: { columns: string[]; rows: string[][] }; locale: Locale }) {
   // Deux colonnes seulement : la réponse prend toute la largeur du téléphone.
   const wide = table.columns.length === 2 ? "max-sm:col-span-2" : "";
+  // Trois colonnes de valeurs courtes (des prix) : côte à côte sur le téléphone aussi.
+  const grid =
+    table.columns.length === 4 && table.rows.every((r) => r.slice(1).every((c) => c.length <= 14)) ? "max-sm:grid-cols-3" : "max-sm:grid-cols-2";
   return (
     <table className="mt-6 w-full border-collapse text-left text-[0.95rem] leading-snug text-slate-700 max-sm:block">
       <thead className="max-sm:block">
-        <tr className="border-b border-slate-300 align-bottom text-slate-900 max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-4">
+        <tr className={`border-b border-slate-300 align-bottom text-slate-900 max-sm:grid max-sm:gap-x-4 ${grid}`}>
           {table.columns.map((c, i) => (
             <th key={c} scope="col" className={`py-2.5 pr-4 font-semibold max-sm:pr-0 ${i === 0 ? "w-[28%] max-sm:sr-only" : wide}`}>{c}</th>
           ))}
@@ -41,10 +44,10 @@ export function CompareTable({ table, locale }: { table: { columns: string[]; ro
       </thead>
       <tbody className="max-sm:block">
         {table.rows.map((r) => (
-          <tr key={r.join()} className="border-b border-slate-200 align-top max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-4 max-sm:py-3">
+          <tr key={r.join()} className={`border-b border-slate-200 align-top max-sm:grid max-sm:gap-x-4 max-sm:py-3 ${grid}`}>
             {r.map((cell, i) =>
               i === 0 ? (
-                <th key={i} scope="row" className="py-3 pr-4 font-medium text-slate-900 max-sm:col-span-2 max-sm:pb-1.5 max-sm:pr-0 max-sm:pt-0 max-sm:text-sm max-sm:text-slate-500">{cell}</th>
+                <th key={i} scope="row" className="py-3 pr-4 font-medium text-slate-900 max-sm:col-span-full max-sm:pb-1.5 max-sm:pr-0 max-sm:pt-0 max-sm:text-sm max-sm:text-slate-500">{cell}</th>
               ) : (
                 <td key={i} className={`py-3 pr-4 max-sm:p-0 ${wide}`}><RichText text={cell} locale={locale} /></td>
               ),
