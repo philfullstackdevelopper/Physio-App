@@ -1,31 +1,28 @@
-# South Europe: plan, 5 January to 31 March 2027
+# South Europe: plan and progress
 
-Written 25 December 2026. Evidence: [south-europe-audit.md](south-europe-audit.md). Small on purpose: no country is "go", and the French actions of early January come first. Everything is free. Nothing is sent without Philippe's OK.
+Updated 25 December 2026. Replaces the earlier small plan of the same day, after Philippe asked every region to reach at least France's level ([niveau-france.md](../niveau-france.md)). Evidence for demand is in [south-europe-audit.md](south-europe-audit.md): it is weak, so the counts below are work delivered, not expected traffic.
 
-## Actions, ranked by expected effect
+The dated steps and open decisions are in [south-europe-suivi.md](south-europe-suivi.md).
 
-| # | Date | Action | Who | How measured | Stop or drop when |
-|---|---|---|---|---|---|
-| 1 | 12 to 16 January | Add to `/en/pricing` and `llms.txt`: app in English and French, prices in euros, physios in Spain, Italy and Portugal can sign up. Say the guides are about France | Claude (a separate approved change), Philippe OKs publishing | Page live; Search Console shows `/en/pricing` indexed by 28 February | Done once |
-| 2 | By 23 January | G2 profile with English text. Check on the form whether it also feeds Capterra and GetApp. Choose the free option only | Claude drafts, Philippe creates the account | Profile live; visits from G2 in PostHog | Drop if listing needs payment |
-| 3 | 26 January | One request to Physiotutors through its own contact route (draft in [south-europe.md](south-europe.md)) | Philippe sends | Reply or mention by 28 February | One message, no follow-up beyond one after 3 weeks |
-| 4 | 31 January, 28 February, 31 March | Count, per country: visits (PostHog), search impressions (Search Console), sign-ups, written language requests | Claude | Table of four numbers per country | Never stops while the decision is open |
-| 5 | 1 to 12 February | Portugal: lawyer question on writing to organisations, then decide on one e-mail to APFISIO | Philippe asks, Claude drafts the question | Answer received; if yes, one e-mail and its reply | Drop if no lawyer answer by 1 March |
-| 6 | 9 March | Ask ChatGPT, signed out, one question in Spanish and one in Portuguese, same wording as the audit. Do not sign in or bypass anything | Claude | EasyPhysio named or not | If the tool asks to sign in, record "not tested" |
-| 7 | 16 March | Re-read the two Italian comparison lists and softwaredoit: is there a free, open way to ask for inclusion? | Claude | Yes or no, with link | No route: close |
+## Done / France minimum
 
-## Spanish: the decision on 31 March
+| Item | France minimum | Done (drafts, nothing public) | Next date |
+|---|---|---|---|
+| App in the language | yes | Spanish, Italian, Portuguese: interface and exercise content, hidden | Reviews by 15 January |
+| Country page | 1 per country | 3 of 3 | Publish after review |
+| Home, features, pricing, comparison pages | 4 per language | Home follows the interface; features, pricing, comparison: 0 | Spain 12 January |
+| Local guides | 35 across the three | 15 (5 Spain, 5 Italy, 5 Portugal) | Spain 19 January |
+| Printable sheets | 12 per language | 0 | Spain 8 January |
+| National figures page | 1 | 0 | 15 March |
+| Checked contacts with a draft | 50 | 60 (Spain 28, Italy 15, Portugal 17) | Sending needs Philippe's yes |
+| AI questions | 15 per language | 45 written, not yet tested | First test in January |
+| Free software listings | every one | Texts prepared, none submitted | Submitting needs Philippe's yes |
+| Google clicks, 28 days | 40, then 400 | 0 counted (nothing public) | After publication |
 
-Start Spanish only if at least one of these is true:
+## Split by country
 
-- three physios in Spain asked for Spanish in writing;
-- three physios registered in Spain signed up and at least one added a real patient;
-- a Spanish-speaking physio offers to review the clinical text and use the app.
+Guides: Spain 15, Italy 15, Portugal 5 (35). Basis: physiotherapists, Spain 74,990 (INE, 2025), Italy over 75,000 (FNOFI), Portugal 14,485 (a search result, not confirmed on an official page). Portugal gets more than 5 only if real questions with official sources support it.
 
-If yes: patient screens first, then exercise content, then the physio dashboard, billing and legal (lawyer), and only then the public page and one printable sheet. Details and word counts are in the audit.
+## Order
 
-If no, and each country shows under 10 visits a month and no sign-up: **stop all south Europe work** after action 4 and look again in September 2027.
-
-## Not doing
-
-Paid listings, fairs and congresses, cold e-mails to physios or clinics, forum posts, Italian, Spanish or Portuguese pages without an app in that language.
+Spanish is switched on first, then Italian, then Portuguese, each only after its texts are reviewed. Nothing is sent, submitted or published without Philippe's own yes.
