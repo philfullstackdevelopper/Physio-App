@@ -3,5 +3,6 @@
 // alourdir les pages de ceux qui n'en ont pas besoin.
 import en from "./en.json" with { type: "json" };
 import es from "./es.json" with { type: "json" };
+import it from "./it.json" with { type: "json" };
 
-export const CONTENT: Record<string, Record<string, string>> = { en, es };
+export const CONTENT: Record<string, Record<string, string>> = { en, es, it };

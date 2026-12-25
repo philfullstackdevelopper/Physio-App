@@ -4,6 +4,7 @@ import { libTranslator } from "../i18n/translator";
 import fr from "../../messages/fr/patient.json";
 import en from "../../messages/en/patient.json";
 import es from "../../messages/es/patient.json";
+import it from "../../messages/it/patient.json";
 
 // Same "one per day, same for everyone" pattern as quoteOfTheDay — practical
 // rehab habits rather than motivational lines, for the "Conseil du jour" card
@@ -19,6 +20,6 @@ function dateHash(dateKey: string, salt: string): number {
 }
 
 export function tipOfTheDay(now: Date = new Date(), locale: Locale = "fr"): string {
-  const t = libTranslator(locale, { fr, en, es }, "tips");
+  const t = libTranslator(locale, { fr, en, es, it }, "tips");
   return t(`t${dateHash(localDateKey(now), "tip") % TIP_COUNT}`);
 }
