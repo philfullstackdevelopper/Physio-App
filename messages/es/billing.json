@@ -25,7 +25,7 @@
     "emptyText": "Tus pacientes activan su seguimiento en la app, justo tras registrarse ({days} días gratis).",
     "rowRefused": "pago rechazado",
     "rowCancelled": "anulada, termina el {date}",
-    "rowNext": "próximo mes el {date}",
+    "rowNext": "siguiente mensualidad el {date}",
     "badgeActive": "Activa",
     "badgeCancelled": "Anulada",
     "badgeRefused": "Rechazada",
@@ -145,8 +145,8 @@
   },
   "suivi": {
     "_review": "Borrador de traducción: debe revisarlo un abogado antes del lanzamiento",
-    "kineFallback": "tu fisio",
-    "kineFallbackCap": "Tu fisio",
+    "kineFallback": "tu fisioterapeuta",
+    "kineFallbackCap": "Tu fisioterapeuta",
     "breakdownPlatform": "acceso a la plataforma EasyPhysio, cada mes (pagado a EasyPhysio)",
     "breakdownKine": "seguimiento de {kineName}, solo en los meses en que actualiza tu programa (pagado a tu fisioterapeuta)",
     "commitment": "Acceso con permanencia de {months} meses; luego al mismo precio, cancela cuando quieras.",
@@ -256,7 +256,7 @@
     "reviewNotPayable": "Este pago ya no es necesario.",
     "reviewKineUnavailable": "Tu fisioterapeuta no puede recibir pagos en línea ahora mismo.",
     "reviewProductName": "Programa mensual (fuera del baremo francés): {period}",
-    "priceChanged": "La tarifa de tu fisio acaba de cambiar: revisa el nuevo importe."
+    "priceChanged": "La tarifa de tu fisioterapeuta acaba de cambiar: revisa el nuevo importe."
   },
   "reviewPayment": {
     "actionRequired": "Tu banco te pide confirmar el pago de los honorarios de {kineName} de {period} ({amount}).",

@@ -19,7 +19,7 @@
     "myInfoHint": "Perfil, situación, contacto",
     "myInfoPhoneHint": "Mis datos · perfil, situación, contacto",
     "dangerZone": "Zona de riesgo",
-    "deleteWarning": "Eliminar tu cuenta es definitivo: se borrarán tu perfil, sesiones y mensajes.",
+    "deleteWarning": "Eliminar tu cuenta es definitivo: se borrarán tu perfil, tus sesiones y tus mensajes.",
     "deleteWarningShort": "Definitivo: se borran perfil, sesiones y mensajes.",
     "confirmPlaceholder": "Escribe ELIMINAR para confirmar",
     "confirmPlaceholderShort": "Escribe ELIMINAR",
@@ -56,7 +56,7 @@
     },
     "confirmWord": "ELIMINAR",
     "cancelFailed": "No se puede anular tu suscripción ahora. Tu cuenta está intacta: inténtalo en unos minutos.",
-    "deleteKineAccount": "Esta cuenta también es de fisioterapeuta: no se puede eliminar desde aquí. Pide la baja desde tu espacio de fisio (Mis datos).",
+    "deleteKineAccount": "Esta cuenta también es de fisioterapeuta: no se puede eliminar desde aquí. Pide la baja desde tu espacio de fisioterapeuta (Mis datos).",
     "twoPaymentsAmounts": "Dos pagos separados: el acceso a la app, a EasyPhysio (desde {platform} al mes), y el programa de tu fisioterapeuta ({kine}), que le pagas directamente los meses en que lo actualiza.",
     "lineNoneAmount": "{days} días gratis y luego desde {price} al mes (sin reembolso)",
     "twoPaymentsFree": "Solo pagas el acceso a la app, a EasyPhysio (desde {platform} al mes). Tu fisioterapeuta te ofrece gratis el seguimiento de tu programa.",
@@ -78,7 +78,7 @@
     "bodyParts": "Zonas trabajadas",
     "stage": "Fase de recuperación",
     "rehabProgress": "Avance de la rehabilitación",
-    "history": "Qué pasó",
+    "history": "Qué te pasó",
     "dateOfBirth": "Fecha de nacimiento",
     "heightWeight": "Altura / peso",
     "activity": "Nivel de actividad",
@@ -199,7 +199,7 @@
     "deleting": "Eliminando…",
     "deleteLogin": "Borrar este acceso",
     "kineTitle": "¿Eres fisioterapeuta?",
-    "kineText": "Crear mi espacio de fisio con esta cuenta."
+    "kineText": "Crear mi espacio de fisioterapeuta con esta cuenta."
   },
   "actions": {
     "acceptFailed": "No se ha podido guardar tu aceptación. Comprueba tu conexión e inténtalo de nuevo.",
@@ -224,8 +224,8 @@
     "_review": "Borrador de traducción: debe revisarlo el fisioterapeuta colaborador antes del lanzamiento",
     "betterTitle": "Vas mejorando",
     "betterText": "Tus últimas respuestas muestran mejoría. Tu fisioterapeuta lo ve y ajustará tu programa a tu ritmo.",
-    "concernTitle": "Se han transmitido tus últimas respuestas",
-    "concernText": "Tu fisioterapeuta ve cómo te sientes y puede adaptar tu programa. Mientras, ve con calma, no fuerces, y habla con él si el dolor continúa."
+    "concernTitle": "Hemos enviado tus últimas respuestas",
+    "concernText": "Tu fisioterapeuta ve cómo te sientes y puede adaptar tu programa. Mientras, ve con calma, no fuerces, y coméntaselo si el dolor continúa."
   },
   "weekProgramme": {
     "youAreHere": "Estás aquí",
@@ -239,7 +239,7 @@
     "editSituation": "Mientras, actualizar mi situación",
     "title": "Mi programa, semana a semana",
     "hintTouch": "Toca una semana para ver cada día.",
-    "hintClick": "Pulsa una semana para ver el detalle por días.",
+    "hintClick": "Haz clic en una semana para ver el detalle por días.",
     "prevWeeks": "Semanas anteriores",
     "nextWeeks": "Semanas siguientes",
     "today": "Hoy",
@@ -285,11 +285,11 @@
   "history": {
     "weekOf": "Semana del {date}",
     "slotDone": "Sesión hecha",
-    "slotMissed": "Sesión perdida",
+    "slotMissed": "Sesión sin hacer",
     "slotTodo": "Sesión pendiente",
     "slotTitle": "{label}: {name}",
     "legendDone": "Hecha",
-    "legendMissed": "Perdida",
+    "legendMissed": "No hecha",
     "legendTodo": "Pendiente",
     "title": "Historial",
     "subtitle": "Tus sesiones, semana a semana.",

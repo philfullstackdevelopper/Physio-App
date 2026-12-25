@@ -27,7 +27,7 @@
       "comparison": "Comparativa",
       "pricing": "Precios",
       "patientLogin": "Acceso de pacientes",
-      "createKineAccount": "Crear cuenta de profesional",
+      "createKineAccount": "Crear cuenta de fisioterapeuta",
       "waitlist": "Lista de espera",
       "faq": "Preguntas frecuentes",
       "cgu": "Condiciones de uso",
@@ -52,7 +52,7 @@
     "createAccount": "Crear cuenta",
     "notifyMe": "Avisarme",
     "heroLong": "En casa, tus pacientes siguen el programa que tú has elegido, guiados paso a paso. Ves quién lo ha hecho y quién ha tenido dolor antes de la siguiente cita.",
-    "createKineAccount": "Crear cuenta de profesional",
+    "createKineAccount": "Crear cuenta de fisioterapeuta",
     "joinWaitlist": "Apuntarme a la lista de espera",
     "haveProgramme": "Ya tengo un programa",
     "handNote": "lo que ve tu paciente",
@@ -79,7 +79,7 @@
     "_review": "Borrador de traducción: un abogado debe revisar los textos de facturación antes del lanzamiento",
     "patientsFollowed": "Pacientes en seguimiento",
     "patientPays": "Cada paciente paga de {low} € a {high} € al mes según su permanencia, tras {trialDays} días gratis, en dos partes:",
-    "kineShare": "Tu programa, al precio que tú fijas, pagado a ti",
+    "kineShare": "Tu programa, al precio que tú fijas, que cobras tú",
     "amount": "{value} €",
     "platformShare": "Acceso a la app, pagado a EasyPhysio",
     "range": "{low} € a {high} €",
@@ -104,16 +104,16 @@
     "q4": "¿Necesito material o una cámara en casa?",
     "a4": "No, basta con un móvil: sigues los ejercicios en la pantalla, con el dibujo y las instrucciones delante. Sin cámara ni reloj inteligente. Si un ejercicio necesita algún objeto (goma elástica, silla), tu fisioterapeuta lo sabe por lo que has declarado.",
     "q5": "¿Qué pasa con mis datos de salud?",
-    "a5": "Solo se usan para tu seguimiento: tus sesiones y cómo te has sentido los ves tú y tu profesional, y nunca se venden ni se usan para publicidad.",
+    "a5": "Solo se usan para tu seguimiento: tus sesiones y cómo te has sentido los veis tú y tu fisioterapeuta, y nunca se venden ni se usan para publicidad.",
     "q6": "¿Cuánto me cuesta la app como paciente?",
-    "a6": "Tras {trialDays} días gratis, eliges un plan mensual: {offers}. Cada total combina el acceso a la app (de {low} € a {high} € según la permanencia), pagado cada mes a EasyPhysio, y el precio del programa de tu fisioterapeuta, que fija tu fisioterapeuta ({kine} € por defecto, a veces gratis) y que se le paga directamente, solo en los meses en que actualiza tu programa. Recibes dos facturas separadas y puedes cancelar en cualquier momento desde la app. No lo reembolsa el seguro de enfermedad francés (Assurance Maladie).",
+    "a6": "Tras {trialDays} días gratis, eliges un plan mensual: {offers}. Cada total combina el acceso a la app (de {low} € a {high} € según la permanencia), pagado cada mes a EasyPhysio, y el precio del programa, que fija tu fisioterapeuta ({kine} € por defecto, a veces gratis) y que se le paga directamente, solo en los meses en que actualiza tu programa. Recibes dos facturas separadas y puedes cancelar en cualquier momento desde la app. No lo reembolsa el seguro de enfermedad francés (Assurance Maladie).",
     "offerNoCommitment": "{total} € sin permanencia",
     "offerCommitmentFirst": "{total} € con una permanencia de {months} meses",
     "offerCommitment": "{total} € con permanencia de {months} meses",
     "offersJoin": "{head} o {last}",
-    "q7": "Soy profesional: ¿cómo puedo probarlo con mis pacientes?",
-    "a7Open": "Crea tu cuenta de profesional, monta un primer programa con la biblioteca de ejercicios, conecta tu cuenta de Stripe para que tus pacientes te paguen directamente y envíales la invitación. Tendrán acceso sin instalar nada más que la app en su móvil.",
-    "a7Waitlist": "EasyPhysio está en pruebas: apúntate a la lista de espera al final de esta página y te escribiremos cuando abramos. Entonces crea tu cuenta de profesional, monta un primer programa con la biblioteca de ejercicios, conecta tu cuenta de Stripe para que tus pacientes te paguen directamente y envíales la invitación. Tendrán acceso sin instalar nada más que la app en su móvil.",
+    "q7": "Soy fisioterapeuta: ¿cómo puedo probarlo con mis pacientes?",
+    "a7Open": "Crea tu cuenta de fisioterapeuta, monta un primer programa con la biblioteca de ejercicios, conecta tu cuenta de Stripe para que tus pacientes te paguen directamente y envíales la invitación. Tendrán acceso sin instalar nada más que la app en su móvil.",
+    "a7Waitlist": "EasyPhysio está en pruebas: apúntate a la lista de espera al final de esta página y te escribiremos cuando abramos. Entonces crea tu cuenta de fisioterapeuta, monta un primer programa con la biblioteca de ejercicios, conecta tu cuenta de Stripe para que tus pacientes te paguen directamente y envíales la invitación. Tendrán acceso sin instalar nada más que la app en su móvil.",
     "a6Pilot": "Acceso gratuito para pacientes hasta el {date}: no hay que pagar nada ni dar una tarjeta. Después:"
   },
   "testimonials": {
@@ -123,7 +123,7 @@
       "highlight": "Menos tiempo reconstruyendo la semana del paciente."
     },
     "claire": {
-      "quote": "Por fin sabía qué hacer por la tarde y en qué orden. La demostración me evita adivinar el movimiento entre citas.",
+      "quote": "Por fin sabía qué hacer por la tarde y en qué orden. Con la demostración ya no tengo que adivinar el movimiento entre citas.",
       "role": "Paciente, rehabilitación de hombro",
       "highlight": "Menos dudas entre citas."
     },
@@ -149,7 +149,7 @@
     "paper": "Hoja de papel",
     "paperSub": "fotocopiada",
     "rowDemos": "Demostraciones e instrucciones claras",
-    "rowTracking": "Progreso seguido por el fisioterapeuta",
+    "rowTracking": "El fisioterapeuta sigue el progreso",
     "rowPain": "Aviso de dolor en tiempo real",
     "rowRemote": "Ajuste del programa a distancia",
     "total": "Puntuación total"
@@ -298,7 +298,7 @@
         "howLeft": "Por pagar: {paid} pagado − reembolsos = {amount}"
       },
       "cotation": {
-        "title": "Calcular un código de facturación de fisioterapia",
+        "title": "Calcula un código de facturación de fisioterapia",
         "intro": "Elige el acto: la herramienta da el importe de la sesión según la NGAP francesa de 2026, con desplazamiento, recargo y parte reembolsada.",
         "act": "Acto (código y coeficiente NGAP)",
         "zone": "Lugar de ejercicio",

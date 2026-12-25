@@ -26,7 +26,7 @@
       "noneLabel": "Sin sesión esta semana",
       "noneDetail": "No hay ninguna sesión asignada esta semana: abre la semana actual para elegir una.",
       "staleLabel": "Misma sesión desde hace {weeks} semanas",
-      "staleDetail": "La misma sesión lleva {weeks} semanas y no hay nada previsto: plantéate progresarla en las próximas semanas."
+      "staleDetail": "La misma sesión lleva {weeks} semanas y no hay nada previsto: plantéate hacerla avanzar en las próximas semanas."
     },
     "home": {
       "painReported": "Dolor indicado"
@@ -69,7 +69,7 @@
       "todo": "por hacer",
       "patient": "Añade tu primer paciente",
       "patientHint": "Por correo o con tu código QR",
-      "patientClosed": "Invitaciones al lanzamiento",
+      "patientClosed": "Invitaciones con el lanzamiento",
       "payments": "Activa tus cobros",
       "paymentsHint": "Cuenta de Stripe a tu nombre",
       "cabinetNone": "Únete a una consulta o créala",
@@ -94,7 +94,7 @@
     "pendingTitle": "Cuenta pendiente de aprobación",
     "suspendedTitle": "Cuenta suspendida",
     "rejectedTitle": "Cuenta no aprobada",
-    "pendingBody": "Revisamos cada cuenta nueva de profesional antes de activarla. Vuelve pronto.",
+    "pendingBody": "Revisamos cada cuenta nueva de fisioterapeuta antes de activarla. Vuelve pronto.",
     "suspendedBody": "Se ha suspendido tu acceso a EasyPhysio. Contáctanos si crees que es un error.",
     "rejectedBody": "Tu solicitud no se ha aprobado. Contáctanos si crees que es un error.",
     "signOut": "Cerrar sesión",
@@ -139,7 +139,7 @@
     },
     "billing": {
       "label": "Seguimiento y facturación",
-      "hint": "Valoraciones del mes, precio, documentos"
+      "hint": "Revisiones del mes, precio, documentos"
     },
     "deletion": {
       "confirmRequired": "Marca la casilla para confirmar.",
@@ -180,7 +180,7 @@
     "fullName": "Nombre completo",
     "email": "Correo electrónico",
     "send": "Enviar invitación",
-    "atLaunch": "Disponible al lanzamiento",
+    "atLaunch": "Disponible con el lanzamiento",
     "otherSessions": "Otras sesiones",
     "phaseSession": "Fase {n} · {name}",
     "invitationsClosed": "Las invitaciones a pacientes se abrirán con el lanzamiento de EasyPhysio. Hasta entonces, puedes explorar todo lo demás.",
@@ -196,7 +196,7 @@
   "patientActions": {
     "fillAll": "Rellena todos los campos.",
     "prepareFailed": "No se ha podido preparar la cuenta del paciente. Inténtalo de nuevo en un momento.",
-    "duplicate": "Ya existe una cuenta con esta dirección. Si esta persona eliminó su antigua cuenta de EasyPhysio, pídele que inicie sesión una vez: la app le propondrá borrar el acceso antiguo y podrás invitarla.",
+    "duplicate": "Ya existe una cuenta con esta dirección. Si esta persona eliminó su antigua cuenta de EasyPhysio, pídele que inicie sesión una vez: la app le propondrá borrar el acceso antiguo y podrás enviarle la invitación.",
     "pendingInvite": "Ya hay una invitación pendiente para esta dirección.",
     "inviteFailed": "No se ha podido invitar a este paciente.",
     "emailTaken": "Otra cuenta de EasyPhysio ya usa esta dirección de correo.",
@@ -348,7 +348,7 @@
     "finishedAt": "Terminada a las {time}",
     "painScore": "Dolor {score}/10",
     "difficultyScore": "Dificultad {score}/10",
-    "nextPhase": "Pasar a fase {n}",
+    "nextPhase": "Pasar a la fase {n}",
     "nextSession": "Siguiente sesión",
     "nextPhaseShort": "Fase {n}",
     "nextShort": "Siguiente",
@@ -402,7 +402,7 @@
     "intro": "En la consulta, el paciente lo escanea con su móvil, escribe su nombre y correo y recibe su invitación.",
     "aria": "Código QR para unirse a tu seguimiento",
     "download": "Descargar para imprimir",
-    "atLaunch": "Activo al lanzamiento, como las invitaciones por correo."
+    "atLaunch": "Activo con el lanzamiento, como las invitaciones por correo."
   },
   "cabinet": {
     "title": "Mi consulta",

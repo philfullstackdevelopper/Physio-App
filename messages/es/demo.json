@@ -3,11 +3,11 @@
   "meta": {
     "entry": "Probar la demo",
     "entryDescription": "Prueba EasyPhysio gratis y sin registro: el espacio del fisioterapeuta y el del paciente con pacientes ficticios. No se guarda nada.",
-    "kine": "Demo · espacio fisio",
+    "kine": "Demo · espacio del fisioterapeuta",
     "patient": "Demo · espacio paciente",
     "previewHome": "Vista previa del inicio del paciente",
     "previewMessages": "Vista previa de mensajes del paciente",
-    "previewKine": "Vista previa del panel del fisio",
+    "previewKine": "Vista previa del panel del fisioterapeuta",
     "previewPatient": "Vista previa de pantallas del paciente"
   },
   "entry": {
@@ -27,10 +27,10 @@
     "unavailable": "Esta pantalla no está disponible en la demo.",
     "nothingSaved": "En la demo no se guarda nada.",
     "guideTitle": "Guía de la demo",
-    "guideSubtitle": "Espacio {side, select, kine {fisio} other {paciente}} · datos de ejemplo, no se guarda nada.",
+    "guideSubtitle": "Espacio {side, select, kine {del fisioterapeuta} other {del paciente}} · datos de ejemplo, no se guarda nada.",
     "collapseGuide": "Plegar la guía",
     "nextScreen": "Siguiente pantalla: {title}",
-    "seeOtherSide": "Ver el espacio {side, select, kine {fisio} other {paciente}}",
+    "seeOtherSide": "Ver el espacio {side, select, kine {del fisioterapeuta} other {del paciente}}",
     "exit": "Salir de la demo",
     "closeGuide": "Cerrar la guía",
     "guideButton": "Guía · {side, select, kine {fisio} other {paciente}}",
@@ -81,11 +81,11 @@
         },
         "messages": {
           "title": "Mensajes",
-          "hint": "Escribe a tu fisio."
+          "hint": "Escribe a tu fisioterapeuta."
         },
         "suivi": {
           "title": "La suscripción",
-          "hint": "10 días de prueba y luego acceso a la app y al programa de tu fisio.",
+          "hint": "10 días de prueba y luego acceso a la app y al programa de tu fisioterapeuta.",
           "hintPilot": "Acceso gratis en la fase piloto; después, las ofertas normales."
         }
       }
@@ -94,7 +94,7 @@
     "guideShort": "Guía"
   },
   "kinePreview": {
-    "iframeTitle": "Demo del espacio fisio, pruébala",
+    "iframeTitle": "Demo del espacio del fisioterapeuta: pruébala",
     "hint": "Toca la pantalla para probar: no se guarda nada."
   },
   "phone": {
@@ -142,17 +142,17 @@
       "adjust": "4. Ajustar la sesión.",
       "done": "Listo.",
       "painSignal": "Marc indicó un dolor de 7/10 en su última sesión.",
-      "opensMarc": "El fisio abre la ficha de Marc.",
+      "opensMarc": "El fisioterapeuta abre la ficha de Marc.",
       "ficheIntro": "Dolor, adherencia, última sesión y su programa semana a semana.",
-      "weekRed": "La semana actual está en rojo: el fisio la abre.",
+      "weekRed": "La semana actual está en rojo: el fisioterapeuta la abre.",
       "highPainWed": "Miércoles: dolor alto durante la sesión.",
-      "clicksAdjust": "El fisio pulsa «Ajustar / cambiar la sesión».",
+      "clicksAdjust": "El fisioterapeuta pulsa «Ajustar / cambiar la sesión».",
       "adjustIntro": "Quitar un ejercicio y añadir otro, solo para Marc.",
       "squatToRemove": "La sentadilla asistida le dolió demasiado: pulsa para quitarla.",
       "squatRemoved": "La sentadilla asistida le dolió demasiado: quitada.",
       "clickBridge": "Pulsa «Puente de glúteos» para añadirlo en su lugar.",
       "bridgeReplaces": "El puente de glúteos sustituye a la sentadilla asistida.",
-      "clickSave": "El fisio pulsa «Guardar cambios».",
+      "clickSave": "El fisioterapeuta pulsa «Guardar cambios».",
       "notified": "Marc recibe el aviso y ve su sesión actualizada la próxima vez que entre."
     },
     "exercises": {
@@ -161,7 +161,7 @@
       "squat": "Sentadilla asistida",
       "splitSquat": "Zancada estática",
       "bridge": "Puente de glúteos",
-      "hamCurl": "Flexión de isquios de pie"
+      "hamCurl": "Curl femoral de pie"
     },
     "rows": {
       "gonarthrosis": "Artrosis de rodilla",
