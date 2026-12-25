@@ -295,3 +295,17 @@ Aucun guide n'avait d'image. Modèle suivi : Ahrefs (l'outil montré à chaque �
 - IA générative, 3 mois : 753 affichages, 25 clics.
 - Index : 161 pages dedans. Lues mais écartées : `/tarifs`, `/fonctionnalites`, `/en/pricing`, `/en/features`, `/en/home-exercise-software/uk`. À redemander en premier, dès le 25/12.
 - 110 pages connues jamais lues, dont 101 pages de département (37 affichages et 1 clic en 3 mois pour toutes les pages de département).
+
+## 25/12/2026 : vérification page par page dans Search Console
+
+- Le rapport d'indexation datait du 21/12 : beaucoup de pages sont entrées depuis (US, Canada, Australie, Royaume-Uni, tarifs, fonctionnalités en FR et EN).
+- Sitemap renvoyé (Google en connaissait 188 pages sur 215). Les 215 pages envoyées à IndexNow (Bing, Yandex).
+- Technique : les 215 pages répondent en 200, canonique, titre, description, H1 et langue corrects, aucun lien cassé. Seul écart : titre de `/fiches-patients` à 67 caractères.
+- « Demander une indexation » : quota du jour déjà dépassé, aucune demande passée. À refaire dès le 26/12, environ 10 par jour, dans cet ordre :
+  1. `/en/home-exercise-software/singapore`, `/en/home-exercise-software/cyprus`, `/en/home-exercise-software/netherlands`
+  2. `/en/guides/medicare-physiotherapy-rebate`, `/en/guides/rtm-cpt-codes-physical-therapy`, `/en/guides/acc-physiotherapy-rates`, `/en/guides/physiotherapy-coverage-canada`
+  3. `/en/guides/physitrack-alternative`, `/en/guides/hep2go-alternative`, `/en/guides/send-exercise-videos-to-patients`
+  4. `/kine`, `/en/guides/home-exercise-adherence-statistics`, `/guides/fiche-exercices-kine-imprimer-pdf`
+  5. `/guides/remboursement-kine-australie-medicare`, `/guides/tarifs-acc-kine-nouvelle-zelande`, `/guides/codes-suivi-a-distance-etats-unis`, `/guides/remboursement-kine-canada`, `/guides/kine-sans-prescription-belgique`
+  6. Reste (EN) : `how-to-keep-up-physio-exercises-at-home`, `home-exercise-programme-principles`, `getting-paid-for-follow-up-between-sessions`, `return-to-sport-remote-follow-up`, `how-many-physiotherapists-are-there`, `kine-sans-prescription-belgique`, `nouveau-tarif-physiotherapie-2027-suisse`, `exercise-log-printable-pdf`, `pain-diary-printable-pdf`, `physiotherapy-assessment-form-pdf`, `kine-tiers-payant`, `logiciel-facturation-kine-prix`
+- Pages de département : non vérifiées une par une (101 « détectées, jamais lues » au 21/12).
