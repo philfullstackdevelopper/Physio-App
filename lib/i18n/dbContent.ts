@@ -107,7 +107,7 @@ export async function canonicalizeDbJson<T>(data: T, fromLocale: Locale): Promis
 export async function localizeDbText(text: string, locale: Locale): Promise<string> {
   // D'abord retrouver le français (si `text` est une traduction connue)…
   let fr = text;
-  for (const l of ["en"] as const) {
+  for (const l of ["en", "ja"] as const) {
     const back = (await reverseDictionaryFor(l)).get(text);
     if (back !== undefined) {
       fr = back;

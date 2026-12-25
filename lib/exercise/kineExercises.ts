@@ -117,9 +117,11 @@ export function fitsPatient(ex: { patient_id?: unknown }, patientId: string | nu
  *  (lib/exercise/steps.ts découpe à chaque « . »). */
 export function stepsToInstructions(steps: string[]): string | null {
   const clean = steps
-    .map((s) => s.trim().replace(/\s+/g, " ").replace(/[.\s]+$/, ""))
+    .map((s) => s.trim().replace(/\s+/g, " ").replace(/[.。\s]+$/, ""))
     .filter(Boolean);
-  return clean.length ? clean.map((s) => `${s}.`).join(" ") : null;
+  // Une étape écrite en japonais ou en chinois se termine par « 。 », sans espace.
+  const sentences = clean.map((s) => (/[\u3040-\u30ff\u4e00-\u9fff]/.test(s) ? `${s}。` : `${s}. `));
+  return clean.length ? sentences.join("").trimEnd() : null;
 }
 
 /** Recherche de doublons avant de créer : mots du nom en commun. */
