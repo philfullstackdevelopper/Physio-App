@@ -1,6 +1,25 @@
-# Germany and Austria: plan, 5 January to 31 March 2027
+# Germany, Austria, German-speaking Switzerland: plan (updated 25/12/2026)
 
-Evidence: [germany-austria-audit.md](germany-austria-audit.md). Messages: [germany-austria.md](germany-austria.md). Both markets are rated "later": this quarter is about removing blockers and taking free listings. Nothing here is sent or published without Philippe.
+Goal since 25/12/2026: at least the France level (docs/seo/niveau-france.md). The earlier "wait for 3 German-speaking physios" rule is dropped. The legal question stays open ([germany-austria-droit.md](germany-austria-droit.md)). Nothing is sent or published without Philippe.
+
+## Done / France minimum
+
+Counts for the region; split by market size DE / AT / CH.
+
+| Work | Minimum | DE | AT | CH | Total done | State |
+|---|---|---|---|---|---|---|
+| Guides | 35 local | shared | shared | 0 own | 5 | written, German hidden |
+| Country pages | 1 each, plus home, features, pricing, comparison | 1 | 1 | 1 | 3 | home/features/pricing screens translated with the app; comparison page missing |
+| Printable sheets | 12 | | | | 0 | only a copy-paste template inside one guide |
+| National figures page | 1 | 0 | 0 | 0 | 0 | not started |
+| Checked contacts with own message | 50 | | | | 26 | being extended |
+| Free listings | every free local one | | | | text ready | 0 submitted |
+| AI questions | 15, monthly | | | | 15 written | no baseline |
+| Google clicks, 28 days | 40, then 400, 1,000 | | | | not measured | |
+
+## Pace for the missing 30 guides
+
+2 to 4 a week from January, about 8 to 15 weeks. Next: (1) Blankoverordnung und Heimprogramm, (2) Selbstzahler-Leistungen nach der Verordnung, (3) Wahltherapie Österreich und Heimprogramm, (4) Physiotherapie ohne ärztliche Anordnung nach Land, (5) Videotherapie und Heimprogramm (GKV), (6) Auftragsverarbeitungsvertrag: Checkliste, (7) Physitrack-Alternativen, (8) Kosten einer Praxissoftware. Each only if it answers a searched question with an official source.
 
 ## Actions, by expected effect
 
@@ -16,7 +35,7 @@ Evidence: [germany-austria-audit.md](germany-austria-audit.md). Messages: [germa
 | 8 | 2 Feb | Physiotutors and Science of Physio | Philippe | Reply |
 | 9 | 2 Feb | Add a German and Austrian hint to the registration-number field (separate change, own approval) | Claude | DE/AT sign-ups completed |
 | 10 | 15 Feb | Test the three AI questions from the audit, if a tool opens without an account | Claude | Sources cited |
-| 11 | 1 Mar | **Gate.** If actions 1–3 are done with a usable answer for Austria: publish the German Austria page, add `de` hreflang, submit it in Search Console | Claude, Philippe approves | Impressions from Austria |
+| 11 | 1 Mar | Gate: If actions 1–3 are done with a usable answer for Austria: publish the German Austria page, add `de` hreflang, submit it in Search Console | Claude, Philippe approves | Impressions from Austria |
 | 12 | 1–31 Mar | Only after the page: IFK, up, Physio Austria | Philippe | Replies |
 
 ## How we measure
@@ -32,9 +51,9 @@ No target numbers: we have no baseline.
 
 - **Germany:** if the legal answer says § 393 applies and needs C5 or a German establishment, stop all German work beyond the existing listings.
 - **Austria:** if on 31 March there is a page but no impression, sign-up or reply, do not translate the app.
-- **Translation (about 31,000 words):** start only after at least 3 German-speaking physios say they would use it in German. That number is our own threshold, not data.
+- **Translation:** done as a draft on 25/12/2026; public only after a native speaker review and the legal answers.
 - **Outreach:** one follow-up at most, only on a form or request we sent; never to individuals.
 
 ## Not doing
 
-Cold e-mail, forum posts, paid listings, congresses, clinical content, a German app.
+Cold e-mail, forum posts, paid listings, congresses, clinical content.
