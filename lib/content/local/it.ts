@@ -7,28 +7,28 @@ export const it: LocalPage[] = [
     hreflang: "it-IT",
     slug: "software-esercizi-fisioterapia",
     country: "Italia",
-    metaTitle: "Software esercizi fisioterapia, gratis per chi cura",
+    metaTitle: "Software esercizi fisioterapia, gratis per il fisioterapista",
     description:
-      "Programmi di esercizi a casa con video, dolore riferito e messaggi. EasyPhysio è gratis per il fisioterapista.",
-    title: "Un'app per gli esercizi a casa dei tuoi pazienti",
+      "Programmi di esercizi a casa con video, dolore segnalato e messaggi. EasyPhysio è gratis per il fisioterapista.",
+    title: "Un'app per gli esercizi che i pazienti fanno a casa",
     answer:
-      "EasyPhysio è un software di esercizi a casa per fisioterapisti: tu prepari le sedute, il paziente le segue con esercizi filmati, segna cosa ha fatto, indica il dolore e ti scrive. Per te è gratis.",
+      "EasyPhysio è un software di esercizi a domicilio per fisioterapisti: tu prepari le sedute, il paziente le segue con esercizi filmati, segna cosa ha fatto, indica il dolore e ti scrive. Per te è gratis.",
     sections: [
       {
         heading: "Cosa fa",
         bullets: [
           "Assegni a ogni paziente una patologia, le sedute e gli esercizi.",
-          "Puoi adattare una seduta per un solo paziente senza cambiare il tuo modello.",
+          "Puoi adattare una seduta per un solo paziente senza modificare la seduta di base.",
           "Il paziente segue gli esercizi filmati e segna ciò che ha fatto.",
           "Alla fine indica se ha avuto dolore, quanto e in quale esercizio.",
-          "Vedi la sua aderenza e gli rispondi nei messaggi.",
+          "Vedi la sua aderenza e rispondi ai suoi messaggi.",
           "Puoi creare i tuoi esercizi e filmarli con il telefono.",
         ],
       },
       {
         heading: "Cosa non fa",
         paragraphs: [
-          "Non fa videochiamate, non gestisce l'agenda né la cartella clinica, non emette fatture, non invia dati al Sistema Tessera Sanitaria e non propone diagnosi. Non è un dispositivo medico. Se cerchi un gestionale per lo studio, ti serve un altro strumento.",
+          "Non fa videochiamate, non gestisce l'agenda né la cartella clinica, non emette fatture, non invia dati al Sistema Tessera Sanitaria e non fa diagnosi. Non è un dispositivo medico. Se cerchi un gestionale per lo studio, ti serve un altro strumento.",
           "Oggi la libreria di esercizi offre circa 100 esercizi tra cui scegliere. Se te ne servono migliaia, guarda il [confronto tra app di esercizi](/it/confronto-app-esercizi-fisioterapia).",
         ],
       },
@@ -44,20 +44,20 @@ export const it: LocalPage[] = [
         },
         paragraphs: [
           "I tuoi pazienti non pagano nulla fino al {pilot}. Dopo, l'accesso costa tra {low} € e {high} € al mese in base al vincolo scelto, con {trial} giorni di prova gratuita al primo abbonamento.",
-          "A parte, puoi far pagare il tuo programma: scegli il prezzo, da 0 a 500 € al mese (di base {kine} €), addebitato solo nei mesi in cui aggiorni il programma del paziente. Con 0 € il paziente non paga nulla per la tua parte. I pagamenti passano da Stripe, disponibile per i fisioterapisti in Italia.",
+          "A parte, puoi far pagare il tuo programma: scegli il prezzo, da 0 a 500 € al mese (quello proposto è {kine} €), addebitato solo nei mesi in cui aggiorni il programma del paziente. Con 0 € il paziente non paga nulla per la tua parte. I pagamenti passano da Stripe, disponibile per i fisioterapisti in Italia.",
         ],
       },
       {
         heading: "Dati sanitari",
         paragraphs: [
-          "I dati sanitari dei pazienti sono ospitati in Francia, da un fornitore con la certificazione francese HDS per l'hosting di dati sanitari. È una certificazione francese: da sola non dimostra che rispetti gli obblighi italiani.",
+          "I dati sanitari dei pazienti sono ospitati in Francia, da un fornitore certificato HDS per l'hosting di dati sanitari. È una certificazione francese: da sola non dimostra che rispetti gli obblighi italiani.",
           "Non pubblichiamo ancora un contratto pronto per il trattamento dei dati: prima di invitare un paziente vero, scrivi a contact@easyphysio.fr. Per i tuoi obblighi leggi la guida su [privacy e fisioterapia](/it/privacy-gdpr-fisioterapista).",
         ],
       },
       {
         heading: "Per iniziare",
         paragraphs: [
-          "Puoi guardare la [demo senza creare un account](/demo). Le [funzioni](/fonctionnalites) e i [prezzi](/tarifs) hanno le loro pagine. Se segui i pazienti a distanza, leggi prima la guida sulla [teleriabilitazione](/it/teleriabilitazione-linee-guida-fisioterapisti).",
+          "Puoi guardare la [demo senza creare un account](/demo). Trovi i dettagli nelle pagine [funzioni](/fonctionnalites) e [prezzi](/tarifs). Se segui i pazienti a distanza, leggi prima la guida sulla [teleriabilitazione](/it/teleriabilitazione-linee-guida-fisioterapisti).",
         ],
       },
     ],
@@ -99,7 +99,7 @@ export const it: LocalPage[] = [
             ["Idoneità del paziente", "Decisa caso per caso; le valutazioni del team multidisciplinare si fanno sempre in presenza"],
             ["Modalità", "Sincrona, asincrona o mista, con obiettivi, frequenza, durata e verifica dei risultati"],
             ["Informazione e consenso", "Il paziente è informato prima, anche sui dati; il consenso si conserva ed è revocabile"],
-            ["Strutture", "A carico del SSN solo se accreditate; il privato che eroga privatamente deve avere l'autorizzazione sanitaria prevista"],
+            ["Strutture", "A carico del SSN solo se accreditate; la struttura privata che eroga in regime privatistico deve avere l'autorizzazione sanitaria"],
             ["Tecnologie", "Rispetto della protezione dei dati e della destinazione d'uso dei dispositivi medici; professionisti formati"],
           ],
         },
@@ -111,8 +111,8 @@ export const it: LocalPage[] = [
         heading: "Prima di seguire un paziente a distanza",
         bullets: [
           "Valuta di persona se quel paziente è adatto e scrivi la decisione.",
-          "Definisci obiettivi, frequenza, durata e come controlli i risultati.",
-          "Spiega al paziente come funziona, anche per i dati, e conserva il consenso con la sua documentazione.",
+          "Definisci obiettivi, frequenza, durata e come verificherai i risultati.",
+          "Spiega al paziente come funziona e come vengono trattati i suoi dati, e conserva il consenso con la sua documentazione.",
           "Se revoca il consenso, rivedi il progetto.",
           "Controlla autorizzazioni regionali, assicurazione e contratti con i fornitori.",
         ],
@@ -120,14 +120,14 @@ export const it: LocalPage[] = [
       {
         heading: "Dove si colloca EasyPhysio",
         paragraphs: [
-          "EasyPhysio copre solo la parte asincrona degli esercizi a casa: video, aderenza, dolore riferito e messaggi scritti. Non fa videochiamate, non è la tua cartella clinica e usarlo non dimostra che il tuo servizio segue queste indicazioni. Guarda il [software di esercizi](/it/software-esercizi-fisioterapia) o la [demo](/demo).",
+          "EasyPhysio copre solo la parte asincrona degli esercizi a casa: video, aderenza, dolore segnalato e messaggi scritti. Non fa videochiamate, non è la tua cartella clinica e usarlo non dimostra che il tuo servizio segue queste indicazioni. Guarda il [software di esercizi](/it/software-esercizi-fisioterapia) o la [demo](/demo).",
         ],
       },
     ],
     faq: [
       {
         q: "La teleriabilitazione può sostituire le sedute in studio?",
-        a: "Le indicazioni la prevedono in continuità, in integrazione o in alternativa ai metodi tradizionali. La scelta va fatta sul singolo paziente.",
+        a: "Le indicazioni la prevedono in continuità, in integrazione o in alternativa ai metodi tradizionali. Si decide paziente per paziente.",
       },
       {
         q: "Serve un consenso specifico?",
@@ -151,7 +151,7 @@ export const it: LocalPage[] = [
     country: "Italia",
     metaTitle: "Fattura fisioterapista: IVA, Sistema TS, e-fattura",
     description:
-      "Prestazioni sanitarie esenti IVA, niente fattura elettronica via SdI per i dati destinati al Sistema TS, invio entro il 1° febbraio 2027.",
+      "Prestazioni sanitarie esenti IVA, niente e-fattura via SdI se i dati vanno al Sistema TS, invio entro il 1° febbraio 2027.",
     title: "Fattura del fisioterapista: IVA e Sistema Tessera Sanitaria",
     answer:
       "Le prestazioni sanitarie di diagnosi, cura e riabilitazione alla persona sono esenti IVA. Per le fatture i cui dati vanno al Sistema Tessera Sanitaria non si emette fattura elettronica tramite SdI, e i dati delle spese pagate nel 2026 vanno inviati entro il 1° febbraio 2027.",
@@ -163,7 +163,7 @@ export const it: LocalPage[] = [
           rows: [
             ["IVA fino al 31 dicembre 2026", "Esenzione per le prestazioni sanitarie", "DPR 633/1972, art. 10, n. 18"],
             ["IVA dal 1° gennaio 2027", "La stessa esenzione passa nel nuovo testo unico IVA", "D.Lgs. 10/2026, art. 37, comma 1, lettera t)"],
-            ["Fattura elettronica", "Vietata tramite SdI per le fatture da inviare al Sistema TS, senza più scadenza del divieto", "DL 119/2018, art. 10-bis; D.Lgs. 81/2025, art. 2"],
+            ["Fattura elettronica", "Vietata tramite SdI se i dati della fattura vanno al Sistema TS; il divieto non ha più scadenza", "DL 119/2018, art. 10-bis; D.Lgs. 81/2025, art. 2"],
             ["Spese pagate nel 2026", "Invio al Sistema TS entro il 1° febbraio 2027", "Calendario Sistema TS, DM 29/10/2025"],
           ],
         },
@@ -189,18 +189,18 @@ export const it: LocalPage[] = [
       {
         heading: "Se usi EasyPhysio e fai pagare il tuo programma",
         paragraphs: [
-          "EasyPhysio produce un documento di riepilogo del tuo compenso, pensato secondo regole francesi: non considerarlo una fattura italiana e non invia nulla al Sistema TS. Decidi con il commercialista come fatturare quel compenso. L'accesso del paziente all'app è un servizio separato, venduto da EasyPhysio. Vedi il [software di esercizi](/it/software-esercizi-fisioterapia).",
+          "EasyPhysio produce un documento di riepilogo del tuo compenso, pensato secondo regole francesi: non considerarlo una fattura italiana. EasyPhysio non invia nulla al Sistema TS. Decidi con il commercialista come fatturare quel compenso. L'accesso del paziente all'app è un servizio separato, venduto da EasyPhysio. Vedi il [software di esercizi](/it/software-esercizi-fisioterapia).",
         ],
       },
     ],
     faq: [
       {
         q: "Un fisioterapista deve applicare l'IVA?",
-        a: "Sulle prestazioni sanitarie di diagnosi, cura e riabilitazione rese alla persona no, sono esenti. Per altre attività chiedi al commercialista.",
+        a: "Sulle prestazioni sanitarie di diagnosi, cura e riabilitazione rese alla persona no: sono esenti. Per altre attività chiedi al commercialista.",
       },
       {
         q: "Posso fare la fattura elettronica al paziente?",
-        a: "Non tramite SdI, per le fatture i cui dati vanno al Sistema Tessera Sanitaria. Il D.Lgs. 81/2025 ha tolto il limite degli anni a questo divieto.",
+        a: "Non tramite SdI, per le fatture i cui dati vanno al Sistema Tessera Sanitaria. Il D.Lgs. 81/2025 ha tolto la scadenza a questo divieto.",
       },
       {
         q: "Entro quando invio le spese del 2026?",
@@ -238,16 +238,16 @@ export const it: LocalPage[] = [
       "Per i trattamenti necessari alla cura, chi è tenuto al segreto professionale non deve più chiedere il consenso privacy al paziente. Restano l'informativa, il registro dei trattamenti, la sicurezza e i contratti con i fornitori.",
     sections: [
       {
-        heading: "Domande e risposte brevi",
+        heading: "In breve",
         table: {
           columns: ["Domanda", "Risposta", "Fonte"],
           rows: [
             ["Serve il consenso per curare?", "No, per i trattamenti necessari alla prestazione sanitaria", "Garante, provv. 55/2019"],
             ["Serve un DPO se lavoro da solo?", "No, per il singolo professionista sulla propria attività", "Garante, provv. 55/2019"],
             ["Serve il registro dei trattamenti?", "Sì, i professionisti sanitari non sono esentati", "Garante, provv. 55/2019"],
-            ["Cosa scrivo nell'informativa?", "Testo breve, chiaro e accessibile, con tempi di conservazione o criteri", "Garante, provv. 55/2019"],
-            ["Cosa firmo con il fornitore del software?", "Un contratto sul trattamento dei dati per tuo conto", "GDPR, art. 28"],
-            ["E se c'è una violazione?", "Notifica al Garante, ove possibile entro 72 ore, salvo che il rischio sia improbabile", "GDPR, art. 33"],
+            ["Cosa scrivo nell'informativa?", "Informazioni concise, chiare e facilmente accessibili, con tempi di conservazione o criteri", "Garante, provv. 55/2019"],
+            ["Cosa firmo con il fornitore del software?", "Un contratto per il trattamento dei dati per tuo conto", "GDPR, art. 28"],
+            ["E se c'è una violazione?", "Notifica al Garante, ove possibile entro 72 ore, salvo che un rischio per le persone sia improbabile", "GDPR, art. 33"],
           ],
         },
       },
@@ -258,7 +258,7 @@ export const it: LocalPage[] = [
         ],
       },
       {
-        heading: "Domande da fare a ogni software",
+        heading: "Domande da fare a ogni fornitore di software",
         bullets: [
           "Dove sono i dati e chi altro li tratta?",
           "Mi date un contratto sul trattamento dei dati e l'elenco dei subfornitori?",
@@ -268,9 +268,9 @@ export const it: LocalPage[] = [
         ],
       },
       {
-        heading: "Cosa possiamo dire di EasyPhysio",
+        heading: "E con EasyPhysio?",
         paragraphs: [
-          "I dati sanitari sono ospitati in Francia da un fornitore certificato HDS, una certificazione francese. Il paziente può esportare i suoi dati o cancellare il suo account. Non pubblichiamo ancora un contratto pronto sul trattamento dei dati: scrivi a contact@easyphysio.fr prima di invitare un paziente vero. Di più nella pagina [software di esercizi](/it/software-esercizi-fisioterapia).",
+          "I dati sanitari sono ospitati in Francia da un fornitore certificato HDS, una certificazione francese. Il paziente può esportare i suoi dati o cancellare il suo account. Non pubblichiamo ancora un contratto pronto sul trattamento dei dati: scrivi a contact@easyphysio.fr prima di invitare un paziente vero. Altri dettagli nella pagina [software di esercizi](/it/software-esercizi-fisioterapia).",
         ],
       },
     ],
@@ -281,11 +281,11 @@ export const it: LocalPage[] = [
       },
       {
         q: "Posso mandare gli esercizi con una chat personale?",
-        a: "Quel canale tratta dati sulla salute. Senza sapere dove finiscono e senza un contratto con il fornitore è difficile giustificarlo: usa uno strumento che puoi documentare.",
+        a: "Meglio evitarlo: quel canale tratta dati sulla salute. Senza sapere dove finiscono e senza un contratto con il fornitore è difficile giustificarlo: usa uno strumento che puoi documentare.",
       },
       {
         q: "L'informativa va data anche se non chiedo il consenso?",
-        a: "Sì. Sono due obblighi distinti: l'assenza del consenso non toglie l'informativa.",
+        a: "Sì. Sono due obblighi distinti: anche quando il consenso non serve, l'informativa resta obbligatoria.",
       },
     ],
     sources: [
@@ -320,7 +320,7 @@ export const it: LocalPage[] = [
       {
         heading: "Controlla prima di pubblicare",
         table: {
-          columns: ["Elemento", "Cosa fare", "Da dove viene"],
+          columns: ["Elemento", "Cosa fare", "Fonte"],
           rows: [
             ["Sconti, offerte, promozioni", "Toglili", "Legge 145/2018, comma 525"],
             ["Promesse di guarigione o risultati", "Non creare false aspettative", "Codice deontologico AIFI, art. 8"],
@@ -343,11 +343,11 @@ export const it: LocalPage[] = [
     faq: [
       {
         q: "Posso offrire la prima seduta gratis o scontata?",
-        a: "Non promuoverla: la legge esclude dalle comunicazioni offerte, sconti e promozioni. Per casi particolari di prestazioni gratuite chiedi al tuo Ordine.",
+        a: "Non pubblicizzarla: la legge esclude dalle comunicazioni offerte, sconti e promozioni. Per casi particolari di prestazioni gratuite chiedi al tuo Ordine.",
       },
       {
         q: "Vale anche per i social?",
-        a: "La legge parla di comunicazioni informative, senza distinguere il mezzo. Tratta sito, social e volantini con la stessa prudenza.",
+        a: "Sì: la legge parla di comunicazioni informative, senza distinguere il mezzo. Tratta sito, social e volantini con la stessa prudenza.",
       },
       {
         q: "Posso pubblicare le recensioni dei pazienti?",
@@ -381,7 +381,7 @@ export const it: LocalPage[] = [
       {
         heading: "Prezzi pubblicati",
         table: {
-          columns: ["Prodotto", "Prezzo annunciato", "Prova o piano gratuito", "Da sapere"],
+          columns: ["Prodotto", "Prezzo pubblicato", "Prova o piano gratuito", "Da sapere"],
           rows: [
             ["Physiopass", "Pro a 14,99 € al mese", "Piano gratuito con limiti su esercizi, programmi e video personali", "Sito in italiano; il paziente non crea un account"],
             ["Corpore", "Standard 9,99 € e Premium 19,99 € al mese", "14 giorni", "Sito in italiano; agenda e logo nel Premium"],
@@ -391,22 +391,22 @@ export const it: LocalPage[] = [
           ],
         },
         paragraphs: [
-          "Valuta, imposte e offerte possono dipendere dal paese: controlla l'importo finale sul sito del fornitore.",
+          "La valuta, le imposte e le offerte possono cambiare da un paese all'altro: controlla l'importo finale sul sito del fornitore.",
         ],
       },
       {
         heading: "Come scegliere",
         bullets: [
-          "Vuoi provare senza spendere e dare una scheda con QR: il piano gratuito di Physiopass.",
+          "Vuoi provare senza spendere e consegnare una scheda con codice QR: il piano gratuito di Physiopass.",
           "Vuoi anche l'agenda insieme alle schede: guarda il Premium di Corpore.",
           "Vuoi seguire aderenza e dolore e scrivere al paziente, senza pagare tu: EasyPhysio, accettando che il paziente paghi l'accesso e che la libreria sia più piccola.",
-          "Ti serve un gestionale con fatture e Sistema TS: nessuna riga di questa tabella è stata scelta per questo, cerca un software gestionale.",
+          "Ti serve un gestionale con fatture e Sistema TS: questa tabella non confronta gestionali, cercane uno a parte.",
         ],
       },
       {
         heading: "Il costo per il paziente",
         paragraphs: [
-          "Con EasyPhysio i pazienti non pagano nulla fino al {pilot}. Dopo, l'accesso costa tra {low} € e {high} € al mese in base al vincolo, con {trial} giorni di prova al primo abbonamento. Se scegli un prezzo per il tuo programma (di base {kine} €), si paga a parte nei mesi in cui lo aggiorni.",
+          "Con EasyPhysio i pazienti non pagano nulla fino al {pilot}. Dopo, l'accesso costa tra {low} € e {high} € al mese in base al vincolo, con {trial} giorni di prova al primo abbonamento. Se scegli un prezzo per il tuo programma (quello proposto è {kine} €), si paga a parte nei mesi in cui lo aggiorni.",
           "Prima di scegliere, fai a ogni fornitore le domande della guida su [privacy e fisioterapia](/it/privacy-gdpr-fisioterapista). Per vedere la nostra app, apri la [demo](/demo).",
         ],
       },
@@ -414,7 +414,7 @@ export const it: LocalPage[] = [
     faq: [
       {
         q: "Esiste un'app di esercizi per fisioterapisti gratis?",
-        a: "Physiopass annuncia un piano gratuito con dei limiti. EasyPhysio è gratis per il fisioterapista; il paziente non paga nella fase pilota, poi paga il suo accesso.",
+        a: "Sì: Physiopass pubblicizza un piano gratuito con dei limiti. EasyPhysio è gratis per il fisioterapista; il paziente non paga nella fase pilota, poi paga il suo accesso.",
       },
       {
         q: "Perché non ci sono altri prodotti?",
