@@ -29,3 +29,35 @@ Paid ads or sponsorships, congresses, Reddit or forum posting (rules unread), Al
 ## Weekly, 20 minutes
 
 Look at Search Console by country and note any new query. Re-date a price table only after opening the vendor page again.
+
+## Done against the France minimum (25 December 2026)
+
+The seven markets (US, Canada, Australia, New Zealand, Singapore, Hong Kong, Malaysia) share one
+France minimum, split by market size.
+
+| Item | France minimum | Done | Not done yet | Next date |
+| --- | --- | --- | --- | --- |
+| Local guides | 35 | 5 online, 5 drafts | 25; only about 29 honest topics found so far | 2 a week from 12 January: 35 is not before mid April, so say 29 by 31 March |
+| Country pages | 1 per country | 4 online (AU, CA, NZ, SG), 2 drafts (HK, MY) | US | HK and MY on Philippe's yes |
+| Printable sheets | 12 | English sheets reused | none specific | no date |
+| National figures page | 1 per region | world physiotherapist numbers guide | no page per market | April |
+| Checked contacts with drafts | 50 | 50: 17 scheduled, 27 drafts, 6 forms | 33 new ones not yet sent or filled | after Philippe's yes, 15 a day across all chats |
+| Free listings | every local one | prepared text; see overseas-english-listings.md | phone numbers, SourceForge, Healthify, Physical Therapy Web | January |
+| AI questions | 15, monthly | 15 mapped, 4 asked in Perplexity | 11, and ChatGPT | 25 January |
+| Google clicks, 28 days | 40, then 400, 1,000 (target) | US 0, Canada 0, Australia 0 (Search Console, 25 December) | NZ, SG, HK, MY not read | 25 January |
+
+## Split by market
+
+| Market | Guides (of 35) | Contacts (of 50), target | Contacts found | Honest guide topics found |
+| --- | --- | --- | --- | --- |
+| US | 25 | 36 | 15 | 4 |
+| Australia | 5 | 7 | 10 | 7 |
+| Canada | 3 | 4 | 11 | 6 |
+| New Zealand | 1 | 1 | 5 | 3 |
+| Hong Kong | 1 | 1 | 4 | 3 |
+| Malaysia | 0 | 1 | 3 | 1 |
+| Singapore | 0 | 0 | 2 | 2 |
+| Several markets | | | | 3 |
+
+A strict split puts most of the work on the US, where we offer no HIPAA business associate agreement
+and no RTM billing. We recommend following the found topics instead: Australia and Canada first.

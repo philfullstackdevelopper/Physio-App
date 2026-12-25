@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { localizedHref } from "@/lib/i18n/localizedPaths";
+import { LOCAL_PAGES } from "@/lib/content/local";
 import { LogoLockup } from "@/components/Logo";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { SIGNUPS_OPEN, WAITLIST_HREF } from "@/lib/launchFlags";
@@ -45,6 +46,9 @@ const COLUMNS = [
 export default function SiteFooter() {
   const t = useTranslations("home.footer");
   const locale = useLocale();
+  // Articles écrits dans la langue affichée (/de, /nl…) : sans ce lien, aucune
+  // page du site ne menait à eux et Google les voyait à peine (2026-12-25).
+  const articles = LOCAL_PAGES.filter((p) => p.locale === locale);
   return (
     <footer className="border-t border-slate-200/70 bg-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
@@ -91,6 +95,21 @@ export default function SiteFooter() {
           </div>
         ))}
       </div>
+
+      {articles.length > 0 && (
+        <nav aria-label={t("links.guides")} className="mx-auto max-w-6xl px-6 pb-10">
+          <p className="text-xs font-semibold uppercase tracking-[0.15em] text-slate-400">{t("links.guides")}</p>
+          <ul className="mt-4 grid gap-x-10 gap-y-2.5 sm:grid-cols-2">
+            {articles.map(({ path, page }) => (
+              <li key={path}>
+                <Link href={path} prefetch={false} className="text-sm text-slate-600 transition hover:text-blue-700">
+                  {page.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       <div className="border-t border-slate-100 py-5">
         <div className="mx-auto flex max-w-6xl flex-col gap-1 px-6 sm:flex-row sm:items-center sm:justify-between">
