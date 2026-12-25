@@ -2437,7 +2437,7 @@ export const GUIDES: Guide[] = [
         faq: [
           { q: "Combien coûte MedBridge ?", a: "Selon sa page de prix pour les cabinets relevée le 25/12/2026 : 169 $ par praticien et par an pour Care Essentials (100 programmes inclus, puis 1,50 $ chacun) et 209 $ pour Care Elite (programmes illimités). Avec la formation continue, 329 $ et 369 $." },
           { q: "MedBridge a-t-il une formule gratuite ?", a: "Aucune formule gratuite n'est affichée sur sa page de prix. EasyPhysio, lui, est gratuit pour le kiné." },
-          { q: "MedBridge est-il adapté à un kiné en France ?", a: "MedBridge est pensé pour les États-Unis. Il dit pouvoir être utilisé partout, mais ses formules pour cabinets n'acceptent que les paiements d'organisations situées aux États-Unis, au Canada ou en Australie (page consultée le 25/12/2026). EasyPhysio est fait en France, en français et en anglais, avec des données hébergées en France." },
+          { q: "MedBridge est-il adapté à un kiné en France ?", a: "MedBridge est pensé pour les États-Unis. Il dit pouvoir être utilisé partout, mais ses formules pour cabinets n'acceptent que les paiements d'organisations situées aux États-Unis, au Canada ou en Australie (page consultée le 25/12/2026). EasyPhysio est fait en France, en français, en anglais, en allemand et en néerlandais, avec des données hébergées en France." },
         ],
         description:
           "MedBridge : dès 169 $ par praticien et par an, avec 100 programmes inclus. EasyPhysio est gratuit pour le kiné, sans limite de patients. Les différences.",
@@ -2950,7 +2950,7 @@ export const GUIDES: Guide[] = [
                 ["Price for the patient", "No price shown", "€{low} to €{high} a month, plus their physio's program, after a {trial}-day trial"],
                 ["On the patient's phone", "Pro version", "Yes, guided session with video"],
                 ["Sessions done and pain", "Not mentioned on the plans page", "Yes"],
-                ["Languages", "English, automatic translation in Pro", "English and French"],
+                ["Languages", "English, automatic translation in Pro", "English, French, German and Dutch"],
                 ["Trying it", "Free account", "[Demo](/demo) with no sign-up"],
               ],
             },
@@ -2997,7 +2997,7 @@ export const GUIDES: Guide[] = [
         faq: [
           { q: "Combien coûte SimpleSet ?", a: "Selon sa page de prix relevée le 25/12/2026 : 14,24 $ US par praticien et par mois (formule Standard, 1 à 15 praticiens), 10 % de remise en annuel." },
           { q: "SimpleSet est-il gratuit ?", a: "Seulement pour les étudiants. Pour les kinés en exercice, il y a un essai de 14 jours avec carte bancaire. EasyPhysio est gratuit pour le kiné." },
-          { q: "SimpleSet est-il en français ?", a: "Oui, SimpleSet est disponible en 12 langues dont le français. EasyPhysio est en français et en anglais." },
+          { q: "SimpleSet est-il en français ?", a: "Oui, SimpleSet est disponible en 12 langues dont le français. EasyPhysio est en français, en anglais, en allemand et en néerlandais." },
         ],
         "description": "SimpleSet coûte 14,24 $ US par praticien et par mois. EasyPhysio est gratuit pour le kiné, sans limite de patients. Les différences, honnêtement.",
         "sections": [
@@ -3033,7 +3033,7 @@ export const GUIDES: Guide[] = [
           {
             "heading": "Ce que SimpleSet fait mieux",
             "paragraphs": [
-              "SimpleSet propose des bibliothèques spécialisées que nous n'avons pas, des mesures de résultats intégrées, 12 langues et la synchronisation avec Jane, très utilisé au Canada. EasyPhysio a une bibliothèque plus courte, centrée sur des exercices filmés, en français et en anglais seulement. Pour un cabinet canadien déjà sur Jane, SimpleSet est un choix cohérent."
+              "SimpleSet propose des bibliothèques spécialisées que nous n'avons pas, des mesures de résultats intégrées, 12 langues et la synchronisation avec Jane, très utilisé au Canada. EasyPhysio a une bibliothèque plus courte, centrée sur des exercices filmés, en français, en anglais, en allemand et en néerlandais. Pour un cabinet canadien déjà sur Jane, SimpleSet est un choix cohérent."
             ]
           },
           {
@@ -3074,7 +3074,7 @@ export const GUIDES: Guide[] = [
           },
           {
             "q": "Which alternatives work in French?",
-            "a": "SimpleSet itself does: it lists 12 languages, including French. EasyPhysio is fully available in French and English."
+            "a": "SimpleSet itself does: it lists 12 languages, including French. EasyPhysio is fully available in English, French, German and Dutch."
           }
         ],
         "description": "What SimpleSet and its alternatives cost for 1, 4 and 10 clinicians, which ones you can try without a card, and when to keep SimpleSet.",
@@ -3166,7 +3166,7 @@ export const GUIDES: Guide[] = [
                 [
                   "No software cost for the clinic",
                   "EasyPhysio (ours)",
-                  "Patients pay for access. English and French"
+                  "Patients pay for access. English, French, German and Dutch"
                 ]
               ]
             }
@@ -3179,7 +3179,7 @@ export const GUIDES: Guide[] = [
             "bullets": [
               "you book and chart in Jane, because SimpleSet syncs with it and we don't;",
               "you treat children, perinatal patients or amputees, because it has dedicated libraries for them;",
-              "your patients need more than English and French;",
+              "your patients need a language other than English, French, German and Dutch;",
               "you want outcome measures in the same tool."
             ]
           },

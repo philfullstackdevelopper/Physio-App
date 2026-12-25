@@ -605,7 +605,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
           {
             heading: "Pour les physiothérapeutes",
             paragraphs: [
-              "Nous éditons EasyPhysio, une application de programmes d'exercices en français et en anglais : voir [ce qu'elle fait et coûte au Canada](/en/home-exercise-software/canada)."
+              "Nous éditons EasyPhysio, une application de programmes d'exercices en français, en anglais, en allemand et en néerlandais : voir [ce qu'elle fait et coûte au Canada](/en/home-exercise-software/canada)."
             ]
           }
         ],
@@ -849,7 +849,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
           {
             heading: "For physiotherapists",
             paragraphs: [
-              "We make EasyPhysio, a home exercise program app in English and French: see [what it does and costs in Canada](/en/home-exercise-software/canada)."
+              "We make EasyPhysio, a home exercise program app in English, French, German and Dutch: see [what it does and costs in Canada](/en/home-exercise-software/canada)."
             ]
           }
         ],
