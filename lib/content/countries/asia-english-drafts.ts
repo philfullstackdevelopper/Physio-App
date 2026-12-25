@@ -64,6 +64,7 @@ export const ASIA_ENGLISH_DRAFTS: readonly CountryPage[] = [
     slug: "malaysia",
     checked: "2026-12-25",
     country: "Malaysia",
+    code: "MY",
     metaTitle: "Physio exercise software in Malaysia: PDPA and price",
     description: "Home exercise software for physiotherapists in Malaysia: the PDPA conditions for sending patient data abroad, what it costs and its limits.",
     title: "Home exercise software for physiotherapists in Malaysia",
@@ -79,7 +80,7 @@ export const ASIA_ENGLISH_DRAFTS: readonly CountryPage[] = [
       },
       {
         heading: "What does it cost?",
-        paragraphs: ["The physiotherapist pays nothing: no subscription and no patient limit. Until {pilot} patients pay nothing either. After that each patient pays for access, in euros: see [pricing](/tarifs). Compare that amount with your own session fee before you offer it."],
+        paragraphs: ["The physiotherapist pays nothing: no subscription and no patient limit. Until {pilot} patients pay nothing either. After that each patient pays for access, €{low} to €{high} a month depending on commitment, plus the price you set for your own programme (€{kine} suggested, and it can be €0). Compare that total with your own session fee before you offer it."],
       },
       {
         heading: "When is it the wrong choice?",
