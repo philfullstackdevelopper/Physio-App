@@ -161,7 +161,7 @@ export const de: LocalPage[] = [
       },
       {
         heading: "KVG, Verordnung und Selbstzahler",
-        paragraphs: ["Physiotherapie zulasten der Grundversicherung braucht eine ärztliche Anordnung. EasyPhysio rechnet weder mit Versicherern noch nach Tarif ab. Ein Heimprogramm mit eigenem Preis ist eine Vereinbarung zwischen Ihnen und dem Patienten. Klären Sie, ob das neben Leistungen nach KVG zulässig ist. Die Preise werden in Euro angezeigt; Stripe kann beim Bezahlen den Betrag in Franken anzeigen."],
+        paragraphs: ["Physiotherapie zulasten der Grundversicherung braucht eine ärztliche Anordnung. EasyPhysio rechnet weder mit Versicherern noch nach Tarif ab. Ob Sie für ein Heimprogramm neben Leistungen nach KVG einen eigenen Preis verlangen dürfen, ist nicht geklärt. Setzen Sie Ihren Preis in EasyPhysio deshalb auf 0 €, bis Sie das geprüft haben (voreingestellt sind {kine} €). Die Preise werden in Euro angezeigt; Stripe kann beim Bezahlen den Betrag in Franken anzeigen."],
       },
       { heading: "Wie melde ich mich aus der Schweiz an?", paragraphs: ["Wählen Sie Schweiz und geben Sie Ihre GLN ein, die 13 Ziffern beginnend mit 76."] },
       {
