@@ -2288,7 +2288,7 @@ export const GUIDES: Guide[] = [
     slug: "alternative-physitrack",
     audience: "kine",
     published: "2026-12-09",
-    updated: "2026-12-23",
+    updated: "2026-12-25",
     text: {
       fr: {
         title: "Physitrack : prix 2026 et alternative gratuite pour les kinés",
@@ -2351,24 +2351,22 @@ export const GUIDES: Guide[] = [
         ],
       },
       en: {
-        title: "Physitrack pricing 2026 and a free alternative for physiotherapists",
-        seoTitle: "Physitrack pricing 2026 and a free alternative",
-        summary: "EasyPhysio is a free Physitrack alternative for physios: no subscription, no patient limit, filmed exercises and pain tracking, data hosted in France (HDS).",
+        title: "Physitrack pricing in 2026, and what the alternatives cost",
+        seoTitle: "Physitrack pricing 2026 and cheaper alternatives",
+        seoDescription: "Physitrack costs $23.99, £19.49 or €22.95 per practitioner a month, with no team discount. Yearly totals for 1, 4 and 10, next to four alternatives.",
+        summary: "Physitrack costs $23.99 a month per practitioner in the US, £19.49 in the UK and €22.95 in the euro area, before tax, with 10% off if you pay yearly. There is no team discount below 20 practitioners. SimpleSet, Exercise Pro Live and Rehab My Patient all cost less per person. EasyPhysio, ours, is free for the physio because the patient pays for access.",
+        description: "What Physitrack costs in six countries, what 1, 4 and 10 practitioners pay in a year, which alternatives are cheaper, and when to keep Physitrack.",
         faq: [
-          { q: "How much does Physitrack cost?", a: "For exercise programmes, per practitioner per month before tax: $23.99 in the US, £19.49 in the UK, A$30.99 in Australia, €22.95 in the euro area. Paying yearly takes 10% off. Prices read on its pricing page on 23/12/2026. Prices may change: check the vendor's site." },
-          { q: "Is Physitrack free?", a: "No: Physitrack offers a 2-week free trial, then a per-practitioner subscription. Only the patient app, PhysiApp, is free." },
-          { q: "Is there a free alternative to Physitrack?", a: "Yes: EasyPhysio is free for the physio, with no subscription and no patient limit." },
-          { q: "Can I switch from Physitrack gradually?", a: "Yes: start new patients on EasyPhysio and keep Physitrack for current patients while you compare." },
+          { q: "How much does Physitrack cost?", a: "For exercise programmes, per practitioner per month before tax: $23.99 in the US, £19.49 in the UK, A$30.99 in Australia, €22.95 in the euro area. Paying yearly takes 10% off. The euro price was read on its pricing page on 25 December 2026, the others on 23 December." },
+          { q: "Is Physitrack free?", a: "No. Physitrack offers a 2-week free trial, then a subscription for each practitioner. Only the patient app, PhysiApp, is free." },
+          { q: "Does Physitrack get cheaper with more practitioners?", a: "Not in the online calculator: on 25 December 2026, ten practitioners cost ten times the price of one. From 20 practitioners, the page asks you to get in touch." },
+          { q: "What is the difference between Physitrack HEP and Physitrack EMR?", a: "HEP is the exercise programme tool. EMR is the newer plan with scheduling, charting and patient payments. It was shown at €20.99 a month instead of €29.99 for practices that join before 1 January 2027." },
+          { q: "Is there a free alternative to Physitrack?", a: "HEP2go has a free version for printed handouts. EasyPhysio, ours, is free for the physio with no patient limit; the patient pays for app access after a {trial}-day trial. It isn't suitable for US clinics covered by HIPAA, because we don't offer a business associate agreement." },
         ],
-        description:
-          "Physitrack costs $23.99 a month in the US, £19.49 in the UK, A$30.99 in Australia, before tax. EasyPhysio is free for the physio. What changes.",
         sections: [
           {
-            heading: "How much does Physitrack cost in 2026?",
-            paragraphs: [
-              "It depends on your country: the pricing page shows each visitor their local price. These are the prices for one practitioner and exercise programmes only, read on 23 December 2026. Yearly payment takes 10% off, and there is a 2-week free trial.",
-              "Two points can weigh against it: the fee is due every month, even with few active patients, and it grows with each practitioner.",
-            ],
+            heading: "How much does Physitrack cost in your country?",
+            paragraphs: ["The pricing page shows each visitor their local price. These are for one practitioner and exercise programmes only, read on 23 December 2026 (we checked the euro price again on 25 December). The free trial lasts 2 weeks."],
             table: {
               columns: ["Country", "Physitrack, per month", "Tax"],
               rows: [
@@ -2382,42 +2380,77 @@ export const GUIDES: Guide[] = [
             },
           },
           {
-            heading: "Physitrack and EasyPhysio, point by point",
-            paragraphs: ["Where Physitrack bills each practitioner every month, EasyPhysio costs the physio nothing. You also see [whether your patient does their exercises](/guides/savoir-si-patient-fait-ses-exercices)."],
+            heading: "What 1, 4 or 10 practitioners pay in a year",
+            paragraphs: ["We worked out these totals from the US prices on each vendor's own page, read between 23 and 25 December 2026. They are before tax and use the yearly price. We make EasyPhysio, so it comes last."],
             table: {
-              columns: ["Criterion", "Physitrack", "EasyPhysio"],
+              columns: ["Tool", "1 practitioner", "4 practitioners", "10 practitioners"],
               rows: [
-                ["Price for the physio", "$23.99, £19.49 or €22.95 per practitioner per month, before tax", "€0"],
-                ["What the patient pays", "Nothing: the app is free", "App access and their physio's programme (details below)"],
-                ["Trying it", "2 weeks", "[Demo](/demo) with no sign-up, then a free account with no time limit"],
-                ["Telehealth", "Add-on, $11.99, £11.99 or €11.99 per practitioner per month", "No"],
-                ["French patients' data", "On AWS in Frankfurt; HDS certification not mentioned", "In France, [certified health-data host (HDS)](/guides/appli-kine-hebergement-hds)"],
+                ["Physitrack", "US$259", "US$1,036", "US$2,591"],
+                ["SimpleSet", "US$154", "US$615", "US$1,538"],
+                ["Exercise Pro Live", "US$134", "US$356", "US$790"],
+                ["EasyPhysio (ours)", "€0", "€0", "€0"],
               ],
             },
           },
           {
-            heading: "Who pays, with each tool",
+            heading: "And in the UK?",
+            paragraphs: ["One practitioner paying yearly comes to about £210 with Physitrack, before VAT. Rehab My Patient lists £123.34 a year for one practitioner, and from £14.42 a month for a clinic of two or more: see [Rehab My Patient](/guides/alternative-rehab-my-patient)."],
+          },
+          {
+            heading: "Which alternative fits you?",
+            paragraphs: ["Start from the reason you are looking:"],
+            table: {
+              columns: ["What you want", "Look at", "Good to know"],
+              rows: [
+                ["A lower bill for a team", "Exercise Pro Live", "US$79 per user a year for 6 to 10 users"],
+                ["Clinic software from Jane", "SimpleSet", "Syncs with Jane: see [SimpleSet alternatives](/guides/alternative-simpleset)"],
+                ["A UK vendor with telehealth included", "Rehab My Patient", "14-day trial, no card needed"],
+                ["Printed handouts", "HEP2go", "Free to print, US$7 a month to email or text: see [HEP2go](/guides/alternative-hep2go)"],
+                ["Courses for US clinicians", "MedBridge", "See [MedBridge alternatives](/guides/alternative-medbridge)"],
+                ["No software cost for the physio", "EasyPhysio (ours)", "Patients pay for access. English, French, German and Dutch"],
+              ],
+            },
+          },
+          {
+            heading: "Physitrack or EasyPhysio: who pays?",
             paragraphs: [
-              "With Physitrack, the practitioner pays the subscription and the patient app is free: at £19.49 a month before VAT, that is £233.88 a year per practitioner, and at $23.99, $287.88.",
-              "With EasyPhysio, the physio pays nothing. A patient who subscribes to follow-up pays for app access (€{low} to €{high} a month depending on commitment, after a {trial}-day trial) and, to their physio, the programme price the physio sets (€{kine} a month by default), paid into the physio's own account with no commission. The physio can therefore be [paid for follow-up between sessions](/guides/suivi-entre-seances-kine-remuneration).",
+              "With Physitrack the practitioner pays and the patient app is free. With EasyPhysio it is the other way round. A patient who chooses follow-up pays €{low} to €{high} a month for app access, depending on commitment, after a {trial}-day trial.",
+              "You can also charge for your programme, €{kine} a month by default, or set it to zero. It goes to your own account and we take no commission. If your patients shouldn't pay anything, choose one of the other tools.",
+            ],
+            table: {
+              columns: ["Criterion", "Physitrack", "EasyPhysio"],
+              rows: [
+                ["Exercises", "18,000+ according to the vendor", "A much shorter library of filmed exercises, plus your own"],
+                ["Trying it", "2 weeks", "[Demo](/demo) with no sign-up, then a free account"],
+                ["Telehealth", "Add-on, $11.99, £11.99 or €11.99 per practitioner per month", "No"],
+                ["Following the patient", "Progress tracking", "[Sessions done and pain](/guides/savoir-si-patient-fait-ses-exercices)"],
+              ],
+            },
+          },
+          {
+            heading: "When you should keep Physitrack",
+            paragraphs: ["We would stay if one of these is true:"],
+            bullets: [
+              "you use a wide range of exercises: ours is a far smaller library;",
+              "you run video consultations from the same tool;",
+              "your patients need a language other than English, French, German and Dutch;",
+              "you want booking, notes and exercises from one vendor, which its EMR plan now offers.",
             ],
           },
           {
-            heading: "What Physitrack does better today",
+            heading: "How to switch without losing a patient",
             paragraphs: [
-              "Its exercise library is far larger, it is translated into many languages, and it offers video telehealth. EasyPhysio has a shorter library focused on filmed exercises, and no telehealth. If you need one of those, keep Physitrack.",
-            ],
-          },
-          {
-            heading: "Switching from Physitrack to EasyPhysio",
-            paragraphs: [
-              "Start with one new patient and keep Physitrack for the others while you compare. The [demo](/demo) opens without signing up, with fictional patients. The [exercise software price comparison](/guides/comparatif-logiciel-exercices-kine) covers other options.",
+              "Leave current patients where they are and start one new patient on the other tool. Compare after two weeks: did they open it, and did you spend less time on it?",
+              "Our [demo](/demo) shows the physio side and the patient side with fictional patients. For more tools, see the [full price comparison](/guides/comparatif-logiciel-exercices-kine).",
             ],
           },
         ],
         sources: [
-          { label: "Physitrack: pricing (official page, price per country, checked 23/12/2026)", url: "https://www.physitrack.com/pricing" },
-          { label: "Physitrack: security and hosting (official page, updated February 2026, checked 15/12/2026)", url: "https://www.physitrack.com/security" },
+          { label: "Physitrack: pricing (price per country, checked 23 and 25/12/2026)", url: "https://www.physitrack.com/pricing" },
+          { label: "SimpleSet: pricing (checked 25/12/2026)", url: "https://www.simpleset.net/pricing" },
+          { label: "Exercise Pro Live: pricing (checked 25/12/2026)", url: "https://www.exerciseprolive.com/hep-software-pricing/" },
+          { label: "Rehab My Patient: pricing (checked 25/12/2026)", url: "https://www.rehabmypatient.com/pricing" },
+          { label: "HEP2go: plans and prices (checked 25/12/2026)", url: "https://www.hep2go.com/register_options.php" },
         ],
       },
     },
@@ -2834,7 +2867,7 @@ export const GUIDES: Guide[] = [
     slug: "alternative-hep2go",
     audience: "kine",
     published: "2026-12-22",
-    updated: "2026-12-23",
+    updated: "2026-12-25",
     text: {
       fr: {
         title: "Alternative à HEP2go en français : prix, version gratuite, différences",
@@ -2910,22 +2943,22 @@ export const GUIDES: Guide[] = [
         ],
       },
       en: {
-        title: "Free HEP2go alternative for physios: prices and differences",
-        seoTitle: "Free HEP2go alternative for physios (2026 prices)",
-        summary: "EasyPhysio is a HEP2go alternative that is free for the therapist. The patient follows the session on their phone and pays for the app after a {trial}-day trial. It isn't suitable for US clinics covered by HIPAA. HEP2go is free for printing; sending by email or text needs Pro, at $7 a month.",
+        title: "HEP2go alternatives in 2026: free and paid options compared",
+        seoTitle: "HEP2go alternatives in 2026: free and paid",
+        seoDescription: "HEP2go is free to print, $7 a month to email or text a program. What the alternatives cost per year, what they add, and when HEP2go is enough.",
+        summary: "HEP2go is hard to beat on price: free for printed handouts, and $7 a month or $70 a year to send programs by email or text. People usually leave it for video, or to see whether the patient did the work. Exercise Pro Live ($134 a year) and SimpleSet (about $154) are the next steps up. EasyPhysio, ours, is free for the therapist and paid for by the patient, but isn't suitable for US clinics covered by HIPAA.",
+        description: "What HEP2go gives you for free, what Pro adds for $7 a month, what the alternatives cost in a year, and when HEP2go is all you need.",
         faq: [
           { q: "What is HEP2go?", a: "A US website for building home exercise programs (HEP stands for home exercise program). The therapist picks exercises, then prints the handout or saves it as a PDF." },
-          { q: "Is HEP2go free?", a: "Partly. The free version gives access to the exercises, printing and 2 saved routines. Sending a program by email or text is a Pro feature ($7 a month)." },
-          { q: "Does HEP2go show whether patients did their exercises?", a: "Its plans page, read on 22 December 2026, doesn't mention it." },
-          { q: "What is a free alternative to HEP2go?", a: "EasyPhysio, ours, is free for the therapist with unlimited patients, and shows sessions done and pain. The patient pays for app access after a free trial. It isn't suitable for US clinics covered by HIPAA, because we don't offer a business associate agreement." },
+          { q: "Is HEP2go free?", a: "Partly. The free version gives access to the exercises, printing and 2 saved routines. Sending a program by email, text or QR code is a Pro feature, at $7 a month or $70 a year." },
+          { q: "Does HEP2go show whether patients did their exercises?", a: "Its plans page, read on 25 December 2026, doesn't mention it." },
+          { q: "What is a free alternative to HEP2go?", a: "MoveHealth, from VALD, is advertised as free for the practitioner, with patient apps. EasyPhysio, ours, is free for the therapist and the patient pays for app access after a {trial}-day trial. We don't offer a business associate agreement, so it isn't suitable for US clinics covered by HIPAA." },
+          { q: "Does HEP2go have a plan for clinics?", a: "Yes. Group plans let one administrator pay for staff and add or remove them. Discounts apply when you upgrade several members, but the page doesn't give the rates." },
         ],
-        description: "HEP2go free: exercises, printing, 2 saved routines. Email, text and QR code: $7 a month. How EasyPhysio differs, and when to stay with HEP2go.",
         sections: [
           {
             heading: "What do you get with HEP2go for free?",
-            paragraphs: [
-              "HEP2go is a US website for building home exercise handouts. These are its two individual plans, read on the vendor's page on 22 December 2026. Group rates exist too.",
-            ],
+            paragraphs: ["Enough for paper. These are the two individual plans on the vendor's page, read on 25 December 2026."],
             table: {
               columns: ["Feature", "Free", "Pro ($7 a month or $70 a year)"],
               rows: [
@@ -2941,45 +2974,54 @@ export const GUIDES: Guide[] = [
             },
           },
           {
-            heading: "How do HEP2go and EasyPhysio compare?",
-            paragraphs: ["HEP2go makes a handout. EasyPhysio follows the patient between two appointments."],
+            heading: "What do the alternatives cost in a year?",
+            paragraphs: ["For one therapist, before tax, at the yearly price when there is one. We read each vendor's own page between 23 and 25 December 2026. We make EasyPhysio, so it comes last."],
             table: {
-              columns: ["Criterion", "HEP2go", "EasyPhysio"],
+              columns: ["Tool", "One year, one therapist", "Good to know"],
               rows: [
-                ["Price for the therapist", "$0, or $7 a month for Pro", "€0"],
-                ["Price for the patient", "No price shown", "€{low} to €{high} a month, plus their physio's program, after a {trial}-day trial"],
-                ["On the patient's phone", "Pro version", "Yes, guided session with video"],
-                ["Sessions done and pain", "Not mentioned on the plans page", "Yes"],
-                ["Languages", "English, automatic translation in Pro", "English, French, German and Dutch"],
-                ["Trying it", "Free account", "[Demo](/demo) with no sign-up"],
+                ["HEP2go Pro", "US$70", "Handouts by email, text or QR code"],
+                ["MoveHealth (VALD)", "Advertised as free", "iPhone and Android apps for patients: see [MoveHealth](/guides/alternative-movehealth)"],
+                ["Exercise Pro Live", "US$134", "Includes RTM features. From 2 users, US$89 each"],
+                ["SimpleSet", "US$154", "Outcome measures, syncs with Jane: see [SimpleSet](/guides/alternative-simpleset)"],
+                ["Physitrack", "US$259", "18,000+ exercises according to the vendor: see [Physitrack pricing](/guides/alternative-physitrack)"],
+                ["EasyPhysio (ours)", "€0", "The patient pays for access. No BAA, so not for US clinics covered by HIPAA"],
               ],
             },
           },
           {
-            heading: "When should you stay with HEP2go?",
-            paragraphs: ["HEP2go is the better choice if:"],
+            heading: "When is HEP2go all you need?",
+            paragraphs: ["We would stay with it if:"],
             bullets: [
-              "you mostly hand out paper sheets;",
+              "you mostly hand out paper and your patients are happy with it;",
               "you want the patient to pay nothing;",
-              "you need a larger library than ours.",
+              "you see most patients every few days, so you hear directly how the exercises went.",
             ],
           },
           {
-            heading: "When does EasyPhysio make more sense?",
+            heading: "When does a handout stop being enough?",
             paragraphs: [
-              "When a handout is no longer enough: you want to know whether the session was done and whether it hurt, then change the program remotely.",
-              "The therapist pays nothing. A patient who subscribes pays for the app and for their physio's program (€{kine} a month by default, price set by the physio, no commission). Details are on the [pricing page](/tarifs). For local rules, see [UK](/home-exercise-software/uk), [Ireland](/home-exercise-software/ireland), [US](/home-exercise-software/us), [Australia](/home-exercise-software/australia), [Canada](/home-exercise-software/canada), [New Zealand](/home-exercise-software/new-zealand) and [Singapore](/home-exercise-software/singapore). In the US, we don't offer a BAA.",
+              "Usually when you see patients less often. A sheet can't tell you that someone stopped on day three because it hurt, and you find out two weeks later.",
+              "If that sounds familiar, look for a tool that records sessions. In EasyPhysio, the patient follows a filmed session on their phone and rates their pain at the end. You see both, and you can change the program before the next visit.",
             ],
           },
           {
-            heading: "What about the other tools?",
+            heading: "What EasyPhysio costs, and who pays",
             paragraphs: [
-              "The [HEP software comparison](/guides/comparatif-logiciel-exercices-kine) lists ten tools with prices read on each vendor's site. To stay on paper, our [blank printable sheet](/guides/fiche-exercices-kine-imprimer-pdf) is free, with no sign-up.",
+              "You pay nothing. A patient who chooses follow-up pays €{low} to €{high} a month for app access, depending on commitment, after a {trial}-day trial. You can also charge for your program, €{kine} a month by default, or set it to zero. We take no commission.",
+              "Our exercise library is short, so check yours are there in the [demo](/demo), which needs no sign-up. For local rules, see [UK](/home-exercise-software/uk), [Ireland](/home-exercise-software/ireland), [US](/home-exercise-software/us), [Australia](/home-exercise-software/australia), [Canada](/home-exercise-software/canada), [New Zealand](/home-exercise-software/new-zealand) and [Singapore](/home-exercise-software/singapore).",
             ],
+          },
+          {
+            heading: "Staying on paper?",
+            paragraphs: ["You can print our [blank exercise sheet](/guides/fiche-exercices-kine-imprimer-pdf) for free, with no sign-up. For more tools, see the [full price comparison](/guides/comparatif-logiciel-exercices-kine)."],
           },
         ],
         sources: [
-          { label: "HEP2go: plans and prices (official page, checked 22/12/2026)", url: "https://www.hep2go.com/register_options.php" },
+          { label: "HEP2go: plans and prices (checked 25/12/2026)", url: "https://www.hep2go.com/register_options.php" },
+          { label: "Exercise Pro Live: pricing (checked 25/12/2026)", url: "https://www.exerciseprolive.com/hep-software-pricing/" },
+          { label: "SimpleSet: pricing (checked 25/12/2026)", url: "https://www.simpleset.net/pricing" },
+          { label: "Physitrack: pricing (US price checked 23/12/2026)", url: "https://www.physitrack.com/pricing" },
+          { label: "VALD: MoveHealth product page (checked 25/12/2026)", url: "https://valdperformance.com/products/movehealth" },
         ],
       },
     },
