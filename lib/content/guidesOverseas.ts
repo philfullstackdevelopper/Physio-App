@@ -943,3 +943,476 @@ export const OVERSEAS_GUIDES: Guide[] = [
     }
   },
 ];
+
+// ---------------------------------------------------------------------------
+// BROUILLONS, PAS EN LIGNE (2026-12-25). Ce tableau n'est PAS ajouté à
+// guides.ts : rien ne s'affiche tant que Philippe n'a pas dit oui. Pour publier
+// un guide, le déplacer dans OVERSEAS_GUIDES. Les deux guides « données des
+// patients » et le guide HIPAA touchent au droit : les faire relire avant.
+const APP8 = "https://www.legislation.gov.au/C2004A03712/latest/text";
+const OPC = "https://www.priv.gc.ca/en/privacy-topics/personal-information-transferred-across-borders/gl_dab_090127/";
+const IPC_FAQ = "https://www.ipc.on.ca/sites/default/files/legacy/2015/11/phipa-faq.pdf";
+const MOVEHEALTH = "https://valdperformance.com/products/movehealth";
+const VALD_PRIVACY = "https://www.vald.com/privacy-policy";
+const HK_ORD = "https://www.legco.gov.hk/yr2025/english/ord/2025ord033-e.pdf";
+const HK_LEGCO = "https://www.legco.gov.hk/yr2026/english/panels/hs/papers/hs20260320cb3-199-3-e.pdf";
+const HK_GUIDE = "https://www.healthbureau.gov.hk/phcc/rfs/assets/pdf/home/discipline-based_guidelines/clinical_guideline_on_first_contact_assessment_and_cross-disciplinary_management_approach_for_common_msk_problems.pdf";
+const CFR_BA = "https://www.law.cornell.edu/cfr/text/45/160.103";
+const CFR_DISCLOSE = "https://www.law.cornell.edu/cfr/text/45/164.502";
+
+export const OVERSEAS_GUIDE_DRAFTS: Guide[] = [
+  {
+    slug: "donnees-patients-hors-australie",
+    audience: "kine",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    text: {
+      fr: {
+        title: "Physiothérapeute en Australie : envoyer des données de patients hors du pays",
+        seoTitle: "Kiné en Australie : données de santé à l'étranger (APP 8)",
+        seoDescription: "Ce que l'Australian Privacy Principle 8 demande avant d'envoyer des données de patients à l'étranger, et les questions à poser à un logiciel.",
+        description: "La règle australienne sur la communication de données à l'étranger (APP 8), et ce qu'un physiothérapeute doit vérifier avant d'utiliser un logiciel hébergé hors d'Australie.",
+        summary: "Ce n'est pas interdit. L'APP 8.1 demande, avant de communiquer des données à un destinataire étranger, des mesures raisonnables pour qu'il respecte les principes australiens, et le cabinet peut rester responsable de ses manquements (article 16C).",
+        sections: [
+          {
+            heading: "Qui est concerné",
+            paragraphs: ["La loi fédérale dispense une partie des petites entreprises, mais pas celles qui fournissent un service de santé et détiennent des informations de santé (Privacy Act 1988, article 6D). Un cabinet de physiothérapie entre dans ce cas, quelle que soit sa taille. Des lois propres aux États peuvent s'ajouter : cette page ne les traite pas."],
+          },
+          {
+            heading: "Ce que demande l'APP 8",
+            paragraphs: [
+              "Avant de communiquer une donnée personnelle à un destinataire qui n'est pas en Australie, il faut prendre les mesures raisonnables pour qu'il ne manque pas aux principes australiens (APP 8.1).",
+              "L'article 16C ajoute une responsabilité : dans les cas prévus, un manquement du destinataire étranger est traité comme le vôtre.",
+              "Il existe des exceptions. Par exemple si vous avez des raisons de penser que le destinataire est soumis à une loi protégeant les données de façon au moins comparable, avec un recours pour la personne. Ou si la personne consent après avoir été informée que l'APP 8.1 ne s'appliquera plus.",
+            ],
+          },
+          {
+            heading: "Les questions à poser à un logiciel",
+            paragraphs: ["Posez-les par écrit et gardez les réponses :"],
+            bullets: [
+              "Dans quel pays sont les données de santé, et les sauvegardes ?",
+              "Quels sous-traitants les voient, et depuis quels pays ?",
+              "Proposez-vous un contrat de traitement des données ?",
+              "Comment récupérer puis supprimer les données d'un patient ?",
+            ],
+          },
+          {
+            heading: "Et EasyPhysio ?",
+            paragraphs: [
+              "Les données de santé et de suivi sont hébergées en France, sous le RGPD, chez un [hébergeur certifié pour les données de santé](/guides/appli-kine-hebergement-hds). La connexion (nom et adresse e-mail) passe par Clerk, une société américaine, et les paiements par Stripe.",
+              "Deux limites : nous ne proposons pas de contrat de traitement prêt à signer adapté au droit australien, et nous n'affirmons pas que le droit français remplit l'exception de l'APP 8.2. C'est à vous, ou à votre conseil, d'en juger.",
+            ],
+          },
+        ],
+        faq: [
+          { q: "Puis-je utiliser un logiciel dont les données sont en Europe ?", a: "La loi ne l'interdit pas en soi. Elle vous demande des mesures raisonnables avant de communiquer les données, et peut vous tenir responsable des manquements du destinataire." },
+          { q: "Le consentement du patient suffit-il ?", a: "Seulement sous les conditions de l'APP 8.2(b) : l'informer expressément que l'APP 8.1 ne s'appliquera pas, puis obtenir son accord. Demandez conseil avant de vous y fier." },
+        ],
+        sources: [{ label: "Privacy Act 1988, APP 8 et articles 6D et 16C (lu le 25/12/2026)", url: APP8 }],
+      },
+      en: {
+        title: "Physiotherapists in Australia: sending patient data overseas",
+        seoTitle: "Physio patient data overseas: what APP 8 asks",
+        seoDescription: "What Australian Privacy Principle 8 asks before patient data goes overseas, and the questions to put to any physio software vendor.",
+        description: "Australia's rule on disclosing personal information overseas (APP 8), and what a physiotherapist should check before using software hosted outside the country.",
+        summary: "It is not banned. APP 8.1 asks you to take reasonable steps, before disclosing information to an overseas recipient, so that the recipient does not breach the Australian Privacy Principles, and your practice can be held accountable for what they do (section 16C).",
+        sections: [
+          {
+            heading: "Who it applies to",
+            paragraphs: ["The Privacy Act exempts many small businesses, but not one that provides a health service and holds health information (Privacy Act 1988, section 6D). A physiotherapy practice falls in that group whatever its size. State and territory laws may also apply; this page does not cover them."],
+          },
+          {
+            heading: "What APP 8 asks",
+            paragraphs: [
+              "Before disclosing personal information to a recipient who is not in Australia, you must take such steps as are reasonable in the circumstances to ensure the recipient does not breach the Australian Privacy Principles (APP 8.1).",
+              "Section 16C adds accountability: in the cases it describes, a breach by the overseas recipient is treated as yours.",
+              "There are exceptions. One is where you reasonably believe the recipient is bound by a law that protects the information in a way at least substantially similar, and the person can enforce it. Another is where the person consents after being told that APP 8.1 will then not apply.",
+            ],
+          },
+          {
+            heading: "Questions to put to a software vendor",
+            paragraphs: ["Ask in writing and keep the answers:"],
+            bullets: [
+              "In which country are health data and backups held?",
+              "Which subprocessors can see them, and from which countries?",
+              "Do you offer a data processing agreement?",
+              "How do we export, then delete, one patient's data?",
+            ],
+          },
+          {
+            heading: "What about EasyPhysio?",
+            paragraphs: [
+              "Health and follow-up data are held in France, under the GDPR, with a [host certified for health data](/guides/appli-kine-hebergement-hds). Sign-in (name and e-mail address) is handled by Clerk, a United States company, and payments by Stripe.",
+              "Two limits: we have no ready-made processing agreement drafted for Australian law, and we do not claim that French law meets the APP 8.2 exception. That is for you or your adviser to judge.",
+            ],
+          },
+        ],
+        faq: [
+          { q: "Can I use software that keeps data in Europe?", a: "The Act does not ban it as such. It asks for reasonable steps before you disclose the information, and can hold you accountable for the recipient's breaches." },
+          { q: "Is patient consent enough?", a: "Only on the terms of APP 8.2(b): you tell the person expressly that APP 8.1 will not apply, and they then consent. Take advice before relying on it." },
+        ],
+        sources: [{ label: "Privacy Act 1988, APP 8 and sections 6D and 16C (read 25/12/2026)", url: APP8 }],
+      },
+    },
+  },
+  {
+    slug: "donnees-patients-hors-canada",
+    audience: "kine",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    text: {
+      fr: {
+        title: "Physiothérapeute au Canada : héberger des données de patients hors du pays",
+        seoTitle: "Physio au Canada : données de santé à l'étranger",
+        seoDescription: "Ce que disent le Commissariat fédéral et celui de l'Ontario sur les données de santé traitées hors du Canada, et quoi vérifier.",
+        description: "La position du Commissariat à la protection de la vie privée du Canada et du commissaire de l'Ontario sur le traitement de données hors du pays.",
+        summary: "La loi fédérale (LPRPDE) et la loi ontarienne sur les renseignements de santé n'exigent pas, selon les textes lus ici, que les données restent au Canada. Vous restez responsable, il faut un contrat ou des garanties, et informer les patients.",
+        sections: [
+          {
+            heading: "La règle fédérale",
+            paragraphs: [
+              "Selon le Commissariat à la protection de la vie privée du Canada, confier des données à un sous-traitant pour les traiter est une « utilisation » et non une communication : si l'usage reste le même, un nouveau consentement n'est pas exigé.",
+              "L'organisation reste responsable des données transférées, le contrat est le principal moyen de les protéger, et les personnes doivent savoir clairement que leurs données peuvent être traitées à l'étranger et y être accessibles aux autorités. Ces lignes directrices datent de 2009.",
+            ],
+          },
+          {
+            heading: "En Ontario, pour les renseignements de santé",
+            paragraphs: [
+              "Le commissaire à l'information et à la protection de la vie privée de l'Ontario écrit que la loi (PHIPA) n'impose pas de conserver les renseignements de santé en Ontario ou au Canada. Le dépositaire reste responsable de son mandataire et doit s'assurer de garanties administratives, physiques et techniques, par exemple par contrat.",
+              "La communication à une personne hors de l'Ontario est, elle, réservée à certains cas. Lisez la question correspondante du document avant de partager des données avec un tiers.",
+            ],
+          },
+          {
+            heading: "Les autres provinces",
+            paragraphs: ["Le Québec, l'Alberta, la Colombie-Britannique et d'autres ont leurs propres textes. Cette page ne les couvre pas : vérifiez auprès de votre ordre et du commissaire de votre province avant de choisir un outil."],
+          },
+          {
+            heading: "Et EasyPhysio ?",
+            paragraphs: [
+              "Les données de santé et de suivi sont en France, chez un [hébergeur certifié pour les données de santé](/guides/appli-kine-hebergement-hds) (certification française, pas canadienne). La connexion (nom et e-mail) passe par Clerk, aux États-Unis, et les paiements par Stripe. Nous n'avons pas de contrat de traitement prêt à signer adapté à une loi canadienne. L'application existe en français et en anglais.",
+            ],
+          },
+        ],
+        faq: [
+          { q: "Dois-je demander le consentement pour un hébergement à l'étranger ?", a: "Selon les lignes directrices fédérales, pas de nouveau consentement si l'usage ne change pas, mais les personnes doivent être informées clairement. Des règles provinciales peuvent être plus strictes." },
+        ],
+        sources: [
+          { label: "Commissariat à la protection de la vie privée du Canada : traitement transfrontalier (2009, lu le 25/12/2026)", url: OPC },
+          { label: "IPC Ontario : questions fréquentes sur la PHIPA (lu le 25/12/2026)", url: IPC_FAQ },
+        ],
+      },
+      en: {
+        title: "Physiotherapists in Canada: keeping patient data outside the country",
+        seoTitle: "Canadian physio: patient data stored abroad",
+        seoDescription: "What the federal and Ontario privacy commissioners say about health information processed outside Canada, and what to check in any tool.",
+        description: "The position of the Privacy Commissioner of Canada and Ontario's commissioner on processing personal and health information outside the country.",
+        summary: "Neither the federal guidance nor Ontario's health privacy FAQ read here says the data must stay in Canada. You stay accountable, you need contractual or other safeguards, and patients should be told.",
+        sections: [
+          {
+            heading: "The federal position",
+            paragraphs: [
+              "According to the Office of the Privacy Commissioner of Canada, a transfer to a company that processes information for you is a “use”, not a disclosure: if the purpose stays the same, no new consent is required.",
+              "Your organisation remains accountable for the information, a contract is the primary means of protecting it, and people should be told in plain language that their information may be processed abroad and accessed by authorities there. The guidelines date from 2009.",
+            ],
+          },
+          {
+            heading: "Ontario health information",
+            paragraphs: [
+              "The Information and Privacy Commissioner of Ontario states that PHIPA does not require personal health information to be stored in Ontario or Canada. The custodian remains accountable for its agent and must be satisfied that administrative, physical and technical safeguards are in place, for example through contracts.",
+              "Disclosing information to someone outside Ontario is different and allowed only in certain situations. Read that part of the FAQ before sharing data with a third party.",
+            ],
+          },
+          {
+            heading: "Other provinces",
+            paragraphs: ["Quebec, Alberta, British Columbia and others have their own laws. This page does not cover them: check with your college and your provincial commissioner before choosing a tool."],
+          },
+          {
+            heading: "What about EasyPhysio?",
+            paragraphs: [
+              "Health and follow-up data are held in France with a [host certified for health data](/guides/appli-kine-hebergement-hds) (a French certification, not a Canadian one). Sign-in (name and e-mail) goes through Clerk in the United States, and payments through Stripe. We have no ready-made processing agreement drafted for a Canadian law. The app is available in English and French.",
+            ],
+          },
+        ],
+        faq: [
+          { q: "Do I need consent to host data abroad?", a: "Under the federal guidelines, no new consent if the purpose does not change, but people must be clearly informed. Provincial rules may be stricter." },
+        ],
+        sources: [
+          { label: "Office of the Privacy Commissioner of Canada: processing personal data across borders (2009, read 25/12/2026)", url: OPC },
+          { label: "IPC Ontario: PHIPA frequently asked questions (read 25/12/2026)", url: IPC_FAQ },
+        ],
+      },
+    },
+  },
+  {
+    slug: "alternative-movehealth",
+    audience: "kine",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    text: {
+      fr: {
+        title: "Alternative à MoveHealth (VALD) : deux outils gratuits pour le kiné, comparés",
+        seoTitle: "Alternative à MoveHealth : comparaison honnête",
+        seoDescription: "MoveHealth et EasyPhysio sont gratuits pour le praticien. Bibliothèque, appli, coût pour le patient, lieu des données : ce qui les sépare.",
+        description: "MoveHealth de VALD et EasyPhysio ne coûtent rien au praticien. Voici ce qui les sépare, y compris là où MoveHealth est nettement devant.",
+        summary: "Si vous voulez une très grande bibliothèque et des questionnaires, sans rien faire payer au patient, MoveHealth est le choix le plus simple. EasyPhysio convient si vous voulez des données de santé hébergées en France et un programme que le patient peut vous payer.",
+        sections: [
+          {
+            heading: "La comparaison",
+            paragraphs: ["Les informations sur MoveHealth viennent de la page de l'éditeur et de sa politique de confidentialité, lues le 25/12/2026. Nous n'avons pas testé le produit."],
+            table: {
+              columns: ["Critère", "MoveHealth (VALD)", "EasyPhysio"],
+              rows: [
+                ["Prix pour le praticien", "annoncé gratuit", "gratuit"],
+                ["Prix pour le patient", "l'éditeur n'en annonce pas", "rien jusqu'au 31 mars 2027, puis un accès payant en euros"],
+                ["Bibliothèque", "plus de 7 000 exercices annoncés", "une centaine d'exercices filmés, plus les vôtres"],
+                ["Questionnaires de résultats", "oui", "non (douleur après la séance seulement)"],
+                ["Côté patient", "applications iPhone et Android", "navigateur du téléphone (applications pas encore publiées)"],
+                ["Lieu des données", "peuvent être traitées en Australie, au Royaume-Uni, aux États-Unis et dans l'EEE", "données de santé en France, connexion gérée aux États-Unis"],
+              ],
+            },
+          },
+          {
+            heading: "Choisissez MoveHealth si",
+            paragraphs: [],
+            bullets: [
+              "vous voulez la plus grande bibliothèque ;",
+              "vous suivez des questionnaires validés ou des normes intégrées ;",
+              "vos patients ne doivent rien payer.",
+            ],
+          },
+          {
+            heading: "Choisissez EasyPhysio si",
+            paragraphs: [],
+            bullets: [
+              "vous préférez des données de santé hébergées en France ;",
+              "vous voulez que le patient ouvre un lien sans installer d'application ;",
+              "vous voulez fixer un prix pour le suivi du programme (encaissement possible dans les pays couverts par Stripe).",
+            ],
+          },
+        ],
+        faq: [
+          { q: "MoveHealth est-il vraiment gratuit ?", a: "La page de l'éditeur le dit à plusieurs reprises et n'affiche pas de formule payante (lue le 25/12/2026). Vérifiez les conditions au moment de vous inscrire." },
+        ],
+        sources: [
+          { label: "VALD : page MoveHealth (lue le 25/12/2026)", url: MOVEHEALTH },
+          { label: "VALD : politique de confidentialité, mise à jour d'octobre 2026 (lue le 25/12/2026)", url: VALD_PRIVACY },
+        ],
+      },
+      en: {
+        title: "MoveHealth alternative: two free tools for physios compared",
+        seoTitle: "MoveHealth alternative: an honest comparison",
+        seoDescription: "MoveHealth and EasyPhysio are both free for the practitioner. Library, patient app, patient cost and data location: where they differ.",
+        description: "VALD's MoveHealth and EasyPhysio cost the practitioner nothing. Here is where they differ, including where MoveHealth is clearly ahead.",
+        summary: "If you want a very large library and questionnaires, with nothing for the patient to pay, MoveHealth is the simpler choice. EasyPhysio suits you if you want health data held in France and a programme your patient can pay you for.",
+        sections: [
+          {
+            heading: "Side by side",
+            paragraphs: ["MoveHealth details come from the vendor's product page and privacy policy, read on 25/12/2026. We have not tested the product."],
+            table: {
+              columns: ["Criterion", "MoveHealth (VALD)", "EasyPhysio"],
+              rows: [
+                ["Price for the practitioner", "advertised as free", "free"],
+                ["Price for the patient", "none announced by the vendor", "nothing until 31 March 2027, then paid access in euros"],
+                ["Exercise library", "over 7,000 exercises advertised", "about a hundred filmed exercises, plus your own"],
+                ["Outcome questionnaires", "yes", "no (pain after the session only)"],
+                ["Patient side", "iPhone and Android apps", "the phone's browser (apps not published yet)"],
+                ["Data location", "may be processed in Australia, the UK, the US and the EEA", "health data in France, sign-in handled in the US"],
+              ],
+            },
+          },
+          {
+            heading: "Choose MoveHealth if",
+            paragraphs: [],
+            bullets: [
+              "you want the largest library;",
+              "you track validated questionnaires or built-in norms;",
+              "your patients should pay nothing.",
+            ],
+          },
+          {
+            heading: "Choose EasyPhysio if",
+            paragraphs: [],
+            bullets: [
+              "you prefer health data held in France;",
+              "you want patients to open a link without installing an app;",
+              "you want to set a price for the programme (you can be paid in countries Stripe covers).",
+            ],
+          },
+        ],
+        faq: [
+          { q: "Is MoveHealth really free?", a: "The vendor page says so repeatedly and shows no paid tier (read 25/12/2026). Check the terms when you sign up." },
+        ],
+        sources: [
+          { label: "VALD: MoveHealth product page (read 25/12/2026)", url: MOVEHEALTH },
+          { label: "VALD: privacy policy, updated October 2026 (read 25/12/2026)", url: VALD_PRIVACY },
+        ],
+      },
+    },
+  },
+  {
+    slug: "acces-direct-kine-hong-kong",
+    audience: "patient",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    text: {
+      fr: {
+        title: "Kiné à Hong Kong : faut-il encore une ordonnance ?",
+        seoTitle: "Accès direct au physiothérapeute à Hong Kong",
+        seoDescription: "Depuis le 25 juillet 2025, on peut voir un physiothérapeute sans lettre d'adressage à Hong Kong, dans certaines circonstances seulement.",
+        description: "Ce que l'ordonnance de 2025 a changé à Hong Kong, et les circonstances où un patient peut consulter un physiothérapeute sans adressage.",
+        summary: "Pas toujours. Depuis le 25 juillet 2025, la loi permet de consulter un physiothérapeute sans adressage, mais seulement dans des circonstances précises.",
+        sections: [
+          {
+            heading: "Ce qui a changé",
+            paragraphs: ["La Supplementary Medical Professions (Amendment) Ordinance 2025 (ordonnance 33 de 2025) est entrée en vigueur le 25 juillet 2025, selon un document du Conseil législatif de mars 2026. La loi s'appelle désormais Allied Health Professions Ordinance."],
+          },
+          {
+            heading: "Les circonstances",
+            paragraphs: ["D'après les recommandations de la Primary Healthcare Commission de décembre 2025, l'accès sans adressage vaut dans ces cas :"],
+            bullets: [
+              "vous avez un certificat d'un médecin ou d'un praticien de médecine chinoise avec un diagnostic de moins de 12 mois, pour ce problème ;",
+              "votre problème est couvert par une recommandation clinique reconnue ;",
+              "le physiothérapeute travaille dans un dispositif de collaboration de la Primary Healthcare Commission ;",
+              "il s'agit d'une urgence ou d'un service communautaire prévu par le code de pratique.",
+            ],
+          },
+          {
+            heading: "Avant de prendre rendez-vous",
+            paragraphs: [
+              "Demandez au cabinet si votre situation entre dans l'un de ces cas. Sans adressage ne veut pas dire sans diagnostic.",
+              "Votre assurance privée peut encore exiger une lettre d'un médecin pour rembourser : vérifiez votre contrat. En cas de douleur intense, de traumatisme ou de symptôme inquiétant, consultez un médecin ou les urgences.",
+            ],
+          },
+        ],
+        faq: [
+          { q: "Puis-je aller directement chez un physiothérapeute à Hong Kong ?", a: "Oui dans certaines circonstances seulement, par exemple avec un diagnostic datant de moins de 12 mois ou pour un problème couvert par une recommandation reconnue." },
+        ],
+        sources: [
+          { label: "Conseil législatif : document du Panel on Health Services, mars 2026 (lu le 25/12/2026)", url: HK_LEGCO },
+          { label: "Ordonnance 33 de 2025 (lue le 25/12/2026)", url: HK_ORD },
+          { label: "Primary Healthcare Commission : recommandation pour les physiothérapeutes de premier contact, décembre 2025 (lue le 25/12/2026)", url: HK_GUIDE },
+        ],
+      },
+      en: {
+        title: "Physiotherapy in Hong Kong: do you still need a referral?",
+        seoTitle: "Direct access to physiotherapy in Hong Kong",
+        seoDescription: "Since 25 July 2025 you can see a physiotherapist in Hong Kong without a referral, but only in specified circumstances. What they are.",
+        description: "What the 2025 ordinance changed in Hong Kong, and when a patient can see a physiotherapist without a referral.",
+        summary: "Not always. Since 25 July 2025 the law lets you see a physiotherapist without a referral, but only in specified circumstances.",
+        sections: [
+          {
+            heading: "What changed",
+            paragraphs: ["The Supplementary Medical Professions (Amendment) Ordinance 2025 (Ordinance 33 of 2025) came into effect on 25 July 2025, according to a Legislative Council paper of March 2026. The law is now called the Allied Health Professions Ordinance."],
+          },
+          {
+            heading: "The circumstances",
+            paragraphs: ["The Primary Healthcare Commission's guideline of December 2025 lists these:"],
+            bullets: [
+              "you hold a certificate from a doctor or Chinese medicine practitioner with a diagnosis made within the past 12 months, for that condition;",
+              "your condition is covered by a recognised clinical guideline;",
+              "the physiotherapist works within a Primary Healthcare Commission collaboration arrangement;",
+              "it is an emergency or a community service set out in the code of practice.",
+            ],
+          },
+          {
+            heading: "Before you book",
+            paragraphs: [
+              "Ask the clinic whether your situation falls under one of these. Without a referral does not mean without a diagnosis.",
+              "Your private insurer may still ask for a doctor's letter before paying a claim: check your policy. For severe pain, an injury or a worrying symptom, see a doctor or go to emergency care.",
+            ],
+          },
+        ],
+        faq: [
+          { q: "Can I go straight to a physiotherapist in Hong Kong?", a: "Only in specified circumstances, for example with a diagnosis less than 12 months old or for a condition covered by a recognised guideline." },
+        ],
+        sources: [
+          { label: "Legislative Council: Panel on Health Services paper, March 2026 (read 25/12/2026)", url: HK_LEGCO },
+          { label: "Ordinance 33 of 2025 (read 25/12/2026)", url: HK_ORD },
+          { label: "Primary Healthcare Commission: guideline for first-contact physiotherapists, December 2025 (read 25/12/2026)", url: HK_GUIDE },
+        ],
+      },
+    },
+  },
+  {
+    slug: "logiciel-exercices-hipaa-baa",
+    audience: "kine",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    text: {
+      fr: {
+        title: "États-Unis : faut-il un BAA pour un logiciel d'exercices à domicile ?",
+        seoTitle: "Logiciel d'exercices et HIPAA : faut-il un BAA ?",
+        seoDescription: "Quand un éditeur de logiciel d'exercices est un business associate au sens de la HIPAA, et pourquoi EasyPhysio n'est pas fait pour ce cas.",
+        description: "La définition du business associate dans la réglementation HIPAA, et ce qu'elle implique pour un logiciel qui envoie des programmes à vos patients.",
+        summary: "Si vous êtes une « covered entity » et qu'un éditeur reçoit ou conserve pour vous des informations de santé protégées, il est en principe votre business associate et il vous faut un accord écrit (BAA). EasyPhysio n'en signe pas.",
+        sections: [
+          {
+            heading: "La définition",
+            paragraphs: [
+              "La réglementation (45 CFR 160.103) appelle business associate la personne qui, pour le compte d'une covered entity et sans faire partie de son personnel, crée, reçoit, conserve ou transmet des informations de santé protégées. Les sous-traitants de cette personne en sont aussi.",
+              "La covered entity ne peut lui confier ces informations que si elle obtient des garanties suffisantes (45 CFR 164.502(e)), consignées dans un contrat ou un accord écrit : c'est le Business Associate Agreement.",
+            ],
+          },
+          {
+            heading: "Ce qu'il faut demander à un éditeur",
+            paragraphs: [],
+            bullets: [
+              "Signez-vous un BAA, et avec quelle formule ?",
+              "Vos sous-traitants en ont-ils signé un avec vous ?",
+              "Que contient chaque e-mail ou notification envoyé au patient ?",
+              "Comment récupérer les données et les faire détruire à la fin ?",
+            ],
+          },
+          {
+            heading: "Et EasyPhysio ?",
+            paragraphs: ["EasyPhysio ne signe pas de BAA aux États-Unis. Si la HIPAA s'applique à votre activité, n'y mettez pas d'informations de santé protégées : choisissez un éditeur qui signe cet accord."],
+          },
+        ],
+        faq: [
+          { q: "Un logiciel gratuit doit-il signer un BAA ?", a: "Le prix ne change pas la définition : ce qui compte, c'est qu'il reçoive ou conserve pour vous des informations de santé protégées." },
+        ],
+        sources: [
+          { label: "45 CFR 160.103, définitions, sur Cornell LII (lu le 25/12/2026)", url: CFR_BA },
+          { label: "45 CFR 164.502, usages et communications, sur Cornell LII (lu le 25/12/2026)", url: CFR_DISCLOSE },
+        ],
+      },
+      en: {
+        title: "Do you need a BAA for home exercise program software?",
+        seoTitle: "HIPAA and exercise software: do you need a BAA?",
+        seoDescription: "When a home exercise software vendor is a business associate under HIPAA, what to ask it, and why EasyPhysio is not built for that case.",
+        description: "How the HIPAA rules define a business associate, and what that means for software that sends exercise programmes to your patients.",
+        summary: "If you are a covered entity and a vendor receives or keeps protected health information for you, it is generally your business associate and you need a written agreement (a BAA). EasyPhysio does not sign one.",
+        sections: [
+          {
+            heading: "The definition",
+            paragraphs: [
+              "The rules (45 CFR 160.103) call a business associate a person who, on behalf of a covered entity and not as a member of its workforce, creates, receives, maintains or transmits protected health information. That person's subcontractors are business associates too.",
+              "A covered entity may only let it do so if it obtains satisfactory assurance that the information will be safeguarded (45 CFR 164.502(e)), documented in a written contract or agreement: the Business Associate Agreement.",
+            ],
+          },
+          {
+            heading: "What to ask a vendor",
+            paragraphs: [],
+            bullets: [
+              "Do you sign a BAA, and on which plan?",
+              "Have your subcontractors signed one with you?",
+              "What does each e-mail or notification to the patient contain?",
+              "How do we get the data back and have it destroyed at the end?",
+            ],
+          },
+          {
+            heading: "What about EasyPhysio?",
+            paragraphs: ["EasyPhysio does not sign BAAs in the United States. If HIPAA applies to your practice, do not put protected health information in it: choose a vendor that signs one."],
+          },
+        ],
+        faq: [
+          { q: "Does free software need a BAA?", a: "Price does not change the definition: what matters is whether it receives or keeps protected health information for you." },
+        ],
+        sources: [
+          { label: "45 CFR 160.103, definitions, on Cornell LII (read 25/12/2026)", url: CFR_BA },
+          { label: "45 CFR 164.502, uses and disclosures, on Cornell LII (read 25/12/2026)", url: CFR_DISCLOSE },
+        ],
+      },
+    },
+  },
+];
