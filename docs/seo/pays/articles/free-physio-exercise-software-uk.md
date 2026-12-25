@@ -9,7 +9,7 @@ Prices and plans were read on vendors' own pages on 24 December 2026. Check them
 | Software | What the physio pays | The catch | Source |
 |---|---|---|---|
 | MoveHealth (VALD) | £0, free account | Check it has the exercises and patient features you need. VALD lists more than 7,000 exercises | [VALD](https://valdperformance.com/products/movehealth) |
-| Rehab Guru free plan | £0 | Up to 6 clients. After that the paid plan is £12 a month excl. VAT (£14.40 with 20% VAT) | [Rehab Guru](https://www.rehabguru.com/pricing) |
+| Rehab Guru free plan | £0 | Up to 6 clients. After that the paid plan is £10 a month excl. VAT (£12 with 20% VAT) for Basic, £20 for Pro | [Rehab Guru](https://www.rehabguru.com/pricing) |
 | EasyPhysio (ours) | £0, no subscription | The patient pays. Free until 31 March 2027, then €2.99 to €6.99 a month depending on commitment, plus your monthly programme price (€6 by default, you can set €0) in months you update the programme. Small video library | [EasyPhysio pricing](https://easyphysio.fr/en/pricing) |
 
 ## A free trial is not a free plan

@@ -45,7 +45,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
     metaTitle: "Physio exercise software UK 2026: prices and UK GDPR",
     description: "Home exercise software for UK physios: what Rehab My Patient, Rehab Guru and Physitrack cost, what UK GDPR asks of you, and a free option.",
     title: "Home exercise software for UK physios: prices and UK GDPR",
-    answer: "UK physios can expect to pay about £11 to £20 a month for home exercise software. EasyPhysio is free for the physio: you build a programme with exercise videos, the patient follows it on their phone, and you see the sessions done and the pain reported. It is made for private practice, not for NHS services.",
+    answer: "UK physios can expect to pay about £10 to £20 a month, before any VAT, for home exercise software. EasyPhysio is free for the physio: you build a programme with exercise videos, the patient follows it on their phone, and you see the sessions done and the pain reported. It is made for private practice, not for NHS services.",
     sections: [
       {
         heading: "What does it cost in the UK?",
@@ -54,7 +54,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
           columns: ["Software", "Price for the physio", "Trial and conditions"],
           rows: [
             ["Rehab My Patient", "£11.42 a month, or £123.34 a year", "14-day trial, no card"],
-            ["Rehab Guru", "£12 a month excl. VAT, so £14.40 with 20% VAT", "30-day trial, no card. Free plan for up to 6 clients"],
+            ["Rehab Guru", "Basic £10 a month excl. VAT (£12 with 20% VAT), Pro £20", "30-day trial, no card. Free plan for up to 6 clients"],
             ["Physitrack", "£19.49 a month excl. VAT, so £23.39 with 20% VAT", "2-week trial"],
             ["MoveHealth (VALD)", "£0", "Free account. More than 7,000 exercises listed"],
             ["EasyPhysio (ours)", "£0, no subscription", "Unlimited patients. The patient pays for access, in euros: see [pricing](/tarifs)"],
@@ -100,7 +100,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
       { label: `GOV.UK: data protection fee (${CHECKED})`, url: "https://www.gov.uk/data-protection-register-notify-ico-personal-data" },
       { label: `HCPC: standards of conduct, performance and ethics (${CHECKED})`, url: "https://www.hcpc-uk.org/standards/standards-of-conduct-performance-and-ethics/" },
       { label: `Rehab My Patient: pricing (${CHECKED})`, url: "https://www.rehabmypatient.com/pricing" },
-      { label: `Rehab Guru: pricing (${CHECKED})`, url: "https://www.rehabguru.com/pricing" },
+      { label: "Rehab Guru: pricing (checked 25/12/2026)", url: "https://www.rehabguru.com/pricing" },
       { label: "Physitrack: pricing (checked 23/12/2026)", url: "https://www.physitrack.com/pricing" },
       { label: "Rehab Guru: free trial length (checked 24/12/2026)", url: "https://www.rehabguru.com/faq" },
       { label: "VALD: MoveHealth (checked 24/12/2026)", url: "https://valdperformance.com/products/movehealth" },
@@ -122,7 +122,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
           rows: [
             ["Hexfit", "€50 a month (Solo plan)", "Euros"],
             ["Physitrack", "€22.95 a month excl. tax", "Euros"],
-            ["Rehab Guru", "£12 a month excl. VAT", "Pounds"],
+            ["Rehab Guru", "From £10 a month excl. VAT", "Pounds"],
             ["Rehab My Patient", "£11.42 a month, or £123.34 a year", "Pounds"],
             ["EasyPhysio (ours)", "€0, no subscription", "Euros. The patient pays for access: see [pricing](/tarifs)"],
           ],
@@ -160,7 +160,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
       { label: `Revenue: health expenses, rate of relief (${CHECKED})`, url: "https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/health-and-age/health-expenses/index.aspx" },
       { label: "Hexfit: pricing (checked 21/12/2026)", url: "https://hexfit.com/fr-fr/tarifs/" },
       { label: "Physitrack: pricing (checked 23/12/2026)", url: "https://www.physitrack.com/pricing" },
-      { label: `Rehab Guru: pricing (${CHECKED})`, url: "https://www.rehabguru.com/pricing" },
+      { label: "Rehab Guru: pricing (checked 25/12/2026)", url: "https://www.rehabguru.com/pricing" },
       { label: `Rehab My Patient: pricing (${CHECKED})`, url: "https://www.rehabmypatient.com/pricing" },
       { label: "VALD: MoveHealth (checked 24/12/2026)", url: "https://valdperformance.com/products/movehealth" },
     ],
