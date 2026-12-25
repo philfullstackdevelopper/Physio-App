@@ -87,6 +87,8 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [HEP software for US physical therapists](https://easyphysio.fr/en/home-exercise-software/us): prices and HIPAA; EasyPhysio does not offer a BAA
 - [How many physiotherapists are there](https://easyphysio.fr/en/guides/how-many-physiotherapists-are-there): official figures by country, dated
 - [Medicare physiotherapy rebate, item 10960](https://easyphysio.fr/en/guides/medicare-physiotherapy-rebate): Australia
+- [Physiotherapy coverage in Canada](https://easyphysio.fr/en/guides/physiotherapy-coverage-canada): by province, car insurance and work injury rates
+- [RTM CPT codes for physical therapists](https://easyphysio.fr/en/guides/rtm-cpt-codes-physical-therapy): United States, 2027 Medicare rules
 - [ACC physiotherapy rates](https://easyphysio.fr/en/guides/acc-physiotherapy-rates): New Zealand
 - [Guides (English)](https://easyphysio.fr/en/guides): every guide above also exists in English; the list of addresses is on this page
 - [Free exercise software for physios](https://easyphysio.fr/en/guides/free-exercise-software-for-physios)

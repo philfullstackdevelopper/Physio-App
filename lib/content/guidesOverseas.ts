@@ -18,6 +18,13 @@ const MBS_REF = "https://www.mbsonline.gov.au/internet/mbsonline/publishing.nsf/
 const ACC_REG = "https://www.acc.co.nz/assets/provider/ACC1523-Specified-treatment-provider-costs.pdf";
 const ACC_AHS = "https://www.acc.co.nz/assets/contracts/allied-health-services-service-schedule.pdf";
 
+const R27 = "https://www.govinfo.gov/content/pkg/FR-2026-11-09/html/2026-22743.htm";
+const R26 = "https://www.govinfo.gov/content/pkg/FR-2025-11-05/html/2025-19787.htm";
+const R22 = "https://www.govinfo.gov/content/pkg/FR-2021-11-19/html/2021-23972.htm";
+const BPM = "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf";
+const CPM = "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/clm104c05.pdf";
+const CMS_THERAPY = "https://www.cms.gov/medicare/coding-billing/therapy-services";
+
 export const OVERSEAS_GUIDES: Guide[] = [
   {
     slug: "nombre-physiotherapeutes-dans-le-monde",
@@ -322,5 +329,577 @@ export const OVERSEAS_GUIDES: Guide[] = [
         ],
       },
     },
+  },
+  {
+    slug: "codes-suivi-a-distance-etats-unis",
+    audience: "kine",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    text: {
+      fr: {
+        title: "Kinés aux États-Unis : les codes de suivi à distance (RTM) en 2027",
+        seoTitle: "Codes RTM 2027 pour les kinés aux États-Unis",
+        summary: "En 2027, Medicare réserve le suivi thérapeutique à distance (RTM) aux patients déjà suivis, sous un plan de soins, après une visite où le suivi a été discuté. L'appareil utilisé doit répondre à la définition de dispositif médical de la FDA.",
+        faq: [
+          { q: "Un kiné peut-il facturer le RTM ?", a: "Oui, avec le modificateur GP. À partir de 2027, le patient doit être déjà suivi et sous un plan de soins." },
+        ],
+        description: "Codes CPT du suivi thérapeutique à distance musculo-squelettique, règles Medicare 2027, modificateurs et seuil KX, avec les textes officiels.",
+        seoDescription: "Codes RTM 98975 à 98985, règles Medicare 2027, dispositif FDA et seuil KX 2 540 $. Sources officielles.",
+        sections: [
+          {
+            heading: "Les codes pour le musculo-squelettique",
+            paragraphs: ["Les montants ne sont pas donnés ici : ils changent selon la zone, consultez le barème officiel de CMS."],
+            table: {
+              columns: ["Code", "Ce qu'il couvre"],
+              rows: [
+                ["98975", "Installation et éducation du patient"],
+                ["98985", "Fourniture de l'appareil, 2 à 15 jours de données sur 30 jours"],
+                ["98977", "Fourniture de l'appareil, 16 à 30 jours de données sur 30 jours"],
+                ["98979", "Gestion du traitement, 10 premières minutes du mois"],
+                ["98980", "Gestion du traitement, 20 premières minutes du mois"],
+                ["98981", "Chaque tranche de 20 minutes en plus"],
+              ],
+            },
+          },
+          {
+            heading: "Les règles à connaître en 2027",
+            paragraphs: [],
+            bullets: [
+              "patient déjà suivi, sous un plan de soins de thérapie ;",
+              "visite en cabinet ou en téléconsultation où le suivi est discuté (les patients suivis avant le 1er janvier 2027 en sont dispensés) ;",
+              "un échange en direct avec le patient est exigé pour la gestion du traitement ;",
+              "un seul code de fourniture par paire (98985 ou 98977) ; 98979 et 98980 ne se cumulent pas ;",
+              "les thérapeutes ajoutent le modificateur GP (kinés) ou GO (ergothérapeutes) ;",
+              "seuil KX 2027 : 2 540 $ pour la kinésithérapie et l'orthophonie réunies.",
+            ],
+          },
+          {
+            heading: "Et le temps passé seul sur une application ?",
+            paragraphs: ["Les codes chronométrés comptent le temps en tête à tête, et un exercice que le patient peut faire seul n'est pas un soin qualifié selon le manuel Medicare. Nous en déduisons que ce temps ne se facture pas en 97110 ou 97530 ; les textes cités ne nomment pas les applications."],
+          },
+          {
+            heading: "EasyPhysio",
+            paragraphs: ["Ne facturez pas de RTM du seul fait que vous utilisez EasyPhysio, que nous éditons : nous ne le présentons pas comme un dispositif médical au sens de la FDA, et nous ne signons pas de Business Associate Agreement (HIPAA)."],
+          },
+        ],
+        sources: [
+          { label: "Federal Register : règle finale Medicare 2027 (en anglais)", url: R27 },
+          { label: "Federal Register : règle finale 2026", url: R26 },
+          { label: "Federal Register : règle finale 2022 (définition du dispositif)", url: R22 },
+          { label: "CMS : Benefit Policy Manual, chapitre 15 (PDF)", url: BPM },
+          { label: "CMS : Claims Processing Manual, chapitre 5 (PDF)", url: CPM },
+          { label: "CMS : Therapy services", url: CMS_THERAPY },
+        ],
+      },
+      en: {
+        title: "RTM CPT codes for physical therapists: what changes in 2027",
+        seoTitle: "RTM CPT codes 2027 for physical therapists",
+        summary: "From 2027, Medicare limits remote therapeutic monitoring to established patients, under a therapy plan of care, after a visit where RTM is discussed. The device must meet the FDA definition of a medical device.",
+        faq: [
+          { q: "What are the RTM codes for musculoskeletal patients?", a: "98975 for setup and education, 98985 (2 to 15 days of data) or 98977 (16 to 30 days) for device supply, and 98979, 98980 and 98981 for treatment management." },
+          { q: "Can a physical therapist bill RTM?", a: "Yes. Therapists add the GP modifier for physical therapy. From 2027 the patient must be established and under a therapy plan of care." },
+          { q: "What is the 2027 KX modifier threshold?", a: "$2,540 for physical therapy and speech-language pathology combined, with a separate $2,540 for occupational therapy." },
+        ],
+        description: "Musculoskeletal remote therapeutic monitoring codes, the 2027 Medicare rules, modifiers and the KX threshold, sourced to the official texts.",
+        seoDescription: "RTM codes 98975 to 98985, new 2027 Medicare rules, FDA device requirement and the $2,540 KX threshold.",
+        sections: [
+          {
+            heading: "The musculoskeletal codes",
+            paragraphs: ["Payment amounts are not listed here: they vary by locality, so read them in CMS's Physician Fee Schedule lookup. Descriptions below are our own summaries, not CPT text."],
+            table: {
+              columns: ["Code", "What it covers"],
+              rows: [
+                ["98975", "Initial setup and patient education"],
+                ["98985", "Device supply, 2 to 15 days of data in 30 days"],
+                ["98977", "Device supply, 16 to 30 days of data in 30 days"],
+                ["98979", "Treatment management, first 10 minutes in a month"],
+                ["98980", "Treatment management, first 20 minutes in a month"],
+                ["98981", "Each additional 20 minutes"],
+              ],
+            },
+          },
+          {
+            heading: "What the 2027 final rule requires",
+            paragraphs: ["Published 9 November 2026."],
+            bullets: [
+              "RTM is for established patients only, under a therapy plan of care for PT, OT and speech therapy.",
+              "There must be an in-person or telehealth visit where RTM is discussed. Patients already monitored before 1 January 2027 are exempt.",
+              "From 1 January 2029, clinical staff must be direct employees of the practice. Outside software and devices remain allowed.",
+            ],
+          },
+          {
+            heading: "Billing rules that carry over",
+            paragraphs: [],
+            bullets: [
+              "Treatment management needs a live, two-way conversation with the patient; it does not have to fill all the time.",
+              "Bill one device supply code of each pair, not both. 98979 and 98980 do not stack.",
+              "Therapists always add the GP (PT) or GO (OT) modifier.",
+              "The CQ assistant modifier can apply to treatment management such as 98979, not to the device supply codes.",
+              "The device must meet the FDA definition of a medical device. Data can be reported by the patient.",
+              "2027 KX modifier threshold: $2,540 for PT and SLP combined ($2,480 in 2026).",
+            ],
+          },
+          {
+            heading: "Can you bill the time a patient spends on a home program?",
+            paragraphs: ["Timed codes count direct one-on-one minutes, and the Medicare manual says a service a patient can safely do alone is not skilled therapy. Our reading: unattended home exercise or app time cannot be billed as 97110 or 97530. Neither passage names apps."],
+          },
+          {
+            heading: "Where EasyPhysio stands",
+            paragraphs: ["Don't bill RTM because you use EasyPhysio, which we make: we do not present it as an FDA-defined medical device, and we do not sign HIPAA business associate agreements. If you only need to hand out and follow home programs, compare on [our US page](/en/home-exercise-software/us)."],
+          },
+        ],
+        sources: [
+          { label: "Federal Register: CY2027 Physician Fee Schedule final rule", url: R27 },
+          { label: "Federal Register: CY2026 final rule", url: R26 },
+          { label: "Federal Register: CY2022 final rule (device definition)", url: R22 },
+          { label: "CMS: Benefit Policy Manual, chapter 15 (PDF)", url: BPM },
+          { label: "CMS: Claims Processing Manual, chapter 5 (PDF)", url: CPM },
+          { label: "CMS: therapy services", url: CMS_THERAPY },
+        ],
+      },
+    },
+  },
+  {
+    slug: "remboursement-kine-canada",
+    audience: "patient",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    text: {
+      fr: {
+        title: "La physiothérapie est-elle couverte au Canada ? Public, auto et accidents du travail",
+        seoTitle: "Physiothérapie au Canada : ce qui est couvert (2026)",
+        summary: "Cela dépend de la province et de la raison des soins. Les régimes publics couvrent surtout la physiothérapie à l'hôpital et dans les établissements publics ; en clinique privée, c'est en général vous, votre assurance collective, l'assureur auto ou la commission des accidents du travail qui payez.",
+        description: "Couverture publique de la physiothérapie par province et territoire, et tarifs publiés par les assureurs auto et les commissions des accidents du travail, lus sur les pages officielles le 25 décembre 2026.",
+        seoDescription: "Physiothérapie au Canada : couverture publique par province, tarifs SAAQ, ICBC, MPI, WorkSafeBC, WCB et WSIB.",
+        faq: [
+          {
+            q: "La physiothérapie est-elle couverte par la RAMQ ?",
+            a: "Dans les cliniques musculosquelettiques, en déploiement dans certaines régions, les services sont couverts par la RAMQ avec une référence d'un médecin ou d'une infirmière praticienne spécialisée."
+          },
+          {
+            q: "Que paie la SAAQ pour la physiothérapie ?",
+            a: "Jusqu'à 65 $ par traitement prescrit en 2026, avec une autorisation préalable."
+          }
+        ],
+        sections: [
+          {
+            heading: "Couverture publique par province et territoire",
+            paragraphs: [
+              "L'Ontario et le Nunavut ne figurent pas : nous n'avons pas pu lire de page officielle à jour."
+            ],
+            table: {
+              columns: [
+                "Province ou territoire",
+                "Ce que dit la page publique"
+              ],
+              rows: [
+                [
+                  "[Québec](https://www.quebec.ca/en/health/health-system-and-services/service-organization/musculoskeletal-clinic)",
+                  "Cliniques musculosquelettiques : couvert par la RAMQ avec référence"
+                ],
+                [
+                  "[Colombie-Britannique](https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/msp/bc-residents/benefits/services-covered-by-msp/supplementary-benefits)",
+                  "Bénéficiaires des prestations supplémentaires : 23 $ par visite, 10 visites par an avec d'autres thérapies"
+                ],
+                [
+                  "[Alberta](https://www.albertahealthservices.ca/rehab/page17783.aspx)",
+                  "Après une fracture, une chirurgie orthopédique ou une prothèse de hanche ou de genou depuis moins de 12 semaines ; sinon programmes à faible revenu"
+                ],
+                [
+                  "[Saskatchewan](https://www.saskatchewan.ca/residents/health/prescription-drug-plans-and-health-coverage/health-benefits-coverage/fully-covered-services)",
+                  "Couvert dans les hôpitaux, foyers, organismes communautaires et cliniques privées sous contrat"
+                ],
+                [
+                  "[Manitoba](https://www.gov.mb.ca/health/mhsip/healthcoverage.html)",
+                  "Couvert à l'hôpital, pas en cabinet privé ; [programme hanche et genou](https://professionals.wrha.mb.ca/community-resources/specialized-rehabilitation/private-physiotherapy/) sans assurance privée"
+                ],
+                [
+                  "[Nouveau-Brunswick](https://horizonnb.ca/services/support-and-therapy/physiotherapy)",
+                  "Service du réseau Horizon ; coût non précisé"
+                ],
+                [
+                  "[Nouvelle-Écosse](https://nshealth.ca/clinics-programs-and-services/physiotherapy)",
+                  "Service de la régie de santé ; coût non précisé"
+                ],
+                [
+                  "[Île-du-Prince-Édouard](https://www.princeedwardisland.ca/en/information/health-pei/home-care-program)",
+                  "Soins à domicile selon l'évaluation des besoins ; coût non précisé"
+                ],
+                [
+                  "[Terre-Neuve-et-Labrador](https://www.gov.nl.ca/hcs/mcp/hospitalplan/)",
+                  "Les services externes assurés des hôpitaux incluent la physiothérapie"
+                ],
+                [
+                  "[Yukon](https://yukonhospitals.ca/en/whitehorse-general-hospital/programs-and-services/medical-rehabilitation-services)",
+                  "Hôpital de Whitehorse, sur référence ; vous payez ce que le régime ne couvre pas"
+                ],
+                [
+                  "[Territoires du Nord-Ouest](https://www.nthssa.ca/en/services/rehabilitation-services/physiotherapy)",
+                  "Service public, sans référence ; coût non précisé"
+                ]
+              ]
+            }
+          },
+          {
+            heading: "Accidents de la route",
+            paragraphs: [
+              "Ce sont les tarifs publiés par l'assureur, pas forcément ceux de la clinique."
+            ],
+            table: {
+              columns: [
+                "Assureur",
+                "Tarif publié"
+              ],
+              rows: [
+                [
+                  "[SAAQ, Québec](https://saaq.gouv.qc.ca/blob/saaq/documents/publications/death-benefits-table.pdf)",
+                  "Jusqu'à 65 $ par traitement prescrit (2026), avec [autorisation préalable](https://saaq.gouv.qc.ca/en/extranet-sante/indemnisation-accidentes-route/professionnels-physiotherapie)"
+                ],
+                [
+                  "[ICBC, Colombie-Britannique](https://partners.icbc.com/assets/2wSkk2HQZJ9e3xvSXTSIhH/fee-schedule-health-care-providers.pdf)",
+                  "154 $ la première visite, 97 $ la visite standard (dès le 27 septembre 2026)"
+                ],
+                [
+                  "[MPI, Manitoba](https://apps.mpi.mb.ca/HealthCare/Physiotherapy/Physiotherapy%20-%20Rates.pdf)",
+                  "101 $ l'évaluation, 85 $ le suivi (avril 2026 à mars 2027)"
+                ],
+                [
+                  "[Alberta](https://www.alberta.ca/care-first-for-health-care-practitioners)",
+                  "Régime Care-First à partir du 1er janvier 2027 : soins préapprouvés jusqu'à 12 semaines"
+                ]
+              ]
+            }
+          },
+          {
+            heading: "Accidents du travail",
+            paragraphs: [],
+            table: {
+              columns: [
+                "Commission",
+                "Tarif publié"
+              ],
+              rows: [
+                [
+                  "[WorkSafeBC](https://www.worksafebc.com/resources/health-care-providers/guides/standard-and-post-surgical-physiotherapy-fee-schedules?lang=en)",
+                  "196 $ l'évaluation, 95 $ le traitement (avril 2026 à mars 2027)"
+                ],
+                [
+                  "[WCB Alberta](https://www.wcb.ab.ca/assets/pdfs/providers/Physiotherapy_contract_reference_guide.pdf)",
+                  "80 $ l'évaluation, 50 $ la visite de phase 2"
+                ],
+                [
+                  "[WSIB, Ontario](https://www.wsib.ca/en/fee-schedule-physiotherapy)",
+                  "32,36 $ la visite, frais de programme de soins à part"
+                ]
+              ]
+            }
+          },
+          {
+            heading: "Pour les physiothérapeutes",
+            paragraphs: [
+              "Nous éditons EasyPhysio, une application de programmes d'exercices en français et en anglais : voir [ce qu'elle fait et coûte au Canada](/en/home-exercise-software/canada)."
+            ]
+          }
+        ],
+        sources: [
+          {
+            label: "British Columbia: MSP supplementary benefits",
+            url: "https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/msp/bc-residents/benefits/services-covered-by-msp/supplementary-benefits"
+          },
+          {
+            label: "Alberta Health Services: rehabilitation",
+            url: "https://www.albertahealthservices.ca/rehab/page17783.aspx"
+          },
+          {
+            label: "Saskatchewan: fully covered services",
+            url: "https://www.saskatchewan.ca/residents/health/prescription-drug-plans-and-health-coverage/health-benefits-coverage/fully-covered-services"
+          },
+          {
+            label: "Manitoba Health: coverage",
+            url: "https://www.gov.mb.ca/health/mhsip/healthcoverage.html"
+          },
+          {
+            label: "Quebec: musculoskeletal clinics",
+            url: "https://www.quebec.ca/en/health/health-system-and-services/service-organization/musculoskeletal-clinic"
+          },
+          {
+            label: "New Brunswick: Horizon physiotherapy",
+            url: "https://horizonnb.ca/services/support-and-therapy/physiotherapy"
+          },
+          {
+            label: "Nova Scotia Health: physiotherapy",
+            url: "https://nshealth.ca/clinics-programs-and-services/physiotherapy"
+          },
+          {
+            label: "Prince Edward Island: home care",
+            url: "https://www.princeedwardisland.ca/en/information/health-pei/home-care-program"
+          },
+          {
+            label: "Newfoundland and Labrador: hospital plan",
+            url: "https://www.gov.nl.ca/hcs/mcp/hospitalplan/"
+          },
+          {
+            label: "Yukon hospitals: rehabilitation",
+            url: "https://yukonhospitals.ca/en/whitehorse-general-hospital/programs-and-services/medical-rehabilitation-services"
+          },
+          {
+            label: "NWT health authority: physiotherapy",
+            url: "https://www.nthssa.ca/en/services/rehabilitation-services/physiotherapy"
+          },
+          {
+            label: "ICBC fee schedule (PDF)",
+            url: "https://partners.icbc.com/assets/2wSkk2HQZJ9e3xvSXTSIhH/fee-schedule-health-care-providers.pdf"
+          },
+          {
+            label: "MPI physiotherapy rates (PDF)",
+            url: "https://apps.mpi.mb.ca/HealthCare/Physiotherapy/Physiotherapy%20-%20Rates.pdf"
+          },
+          {
+            label: "SAAQ table of benefits (PDF)",
+            url: "https://saaq.gouv.qc.ca/blob/saaq/documents/publications/death-benefits-table.pdf"
+          },
+          {
+            label: "Alberta: Care-First",
+            url: "https://www.alberta.ca/care-first-for-health-care-practitioners"
+          },
+          {
+            label: "WorkSafeBC fee schedules",
+            url: "https://www.worksafebc.com/resources/health-care-providers/guides/standard-and-post-surgical-physiotherapy-fee-schedules?lang=en"
+          },
+          {
+            label: "WCB Alberta contract guide (PDF)",
+            url: "https://www.wcb.ab.ca/assets/pdfs/providers/Physiotherapy_contract_reference_guide.pdf"
+          },
+          {
+            label: "WSIB fee schedule",
+            url: "https://www.wsib.ca/en/fee-schedule-physiotherapy"
+          }
+        ]
+      },
+      en: {
+        title: "Is physiotherapy covered in Canada? Public, car insurance and work injury rates",
+        seoTitle: "Is physiotherapy covered in Canada? 2026 guide by province",
+        summary: "It depends on your province and on why you need it. Public plans mostly cover physiotherapy in hospitals and health authority clinics; private clinics are usually paid by you, a workplace benefit plan, a car insurer or a workers' compensation board.",
+        description: "Public physiotherapy coverage by province and territory, plus published car insurance and workers' compensation fees, read on official pages on 25 December 2026.",
+        seoDescription: "Public physiotherapy coverage by province, plus ICBC, MPI, SAAQ, WorkSafeBC, WCB and WSIB fees. Official sources.",
+        faq: [
+          {
+            q: "Does MSP cover physiotherapy in British Columbia?",
+            a: "Only for people with MSP supplementary benefits, generally with adjusted net income under $42,000. MSP pays $23 a visit for up to 10 visits a year, combined with some other therapies, and clinics may charge more."
+          },
+          {
+            q: "Is physiotherapy free in Saskatchewan?",
+            a: "The province lists it as fully covered in hospitals, special care homes, community agencies and private clinics under contract with the Health Authority."
+          },
+          {
+            q: "Do I need a referral?",
+            a: "It depends on the program. Some public services accept self-referral; Quebec's musculoskeletal clinics need a doctor or specialised nurse practitioner referral."
+          }
+        ],
+        sections: [
+          {
+            heading: "Public coverage by province and territory",
+            paragraphs: [
+              "Ontario and Nunavut are not listed: we could not read a current official page for them."
+            ],
+            table: {
+              columns: [
+                "Province or territory",
+                "What the public page says"
+              ],
+              rows: [
+                [
+                  "[British Columbia](https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/msp/bc-residents/benefits/services-covered-by-msp/supplementary-benefits)",
+                  "Supplementary benefit holders only: $23 a visit, 10 visits a year shared with other therapies"
+                ],
+                [
+                  "[Alberta](https://www.albertahealthservices.ca/rehab/page17783.aspx)",
+                  "Funded after a fracture, orthopaedic surgery or hip or knee replacement in the last 12 weeks; otherwise low-income programs"
+                ],
+                [
+                  "[Saskatchewan](https://www.saskatchewan.ca/residents/health/prescription-drug-plans-and-health-coverage/health-benefits-coverage/fully-covered-services)",
+                  "Fully covered in hospitals, special care homes, community agencies and contracted private clinics"
+                ],
+                [
+                  "[Manitoba](https://www.gov.mb.ca/health/mhsip/healthcoverage.html)",
+                  "Hospital physiotherapy insured, private practice not. [Hip and knee replacement program](https://professionals.wrha.mb.ca/community-resources/specialized-rehabilitation/private-physiotherapy/) for people without private insurance"
+                ],
+                [
+                  "[Quebec](https://www.quebec.ca/en/health/health-system-and-services/service-organization/musculoskeletal-clinic)",
+                  "Musculoskeletal clinics, rolling out in some regions: covered by RAMQ with a referral"
+                ],
+                [
+                  "[New Brunswick](https://horizonnb.ca/services/support-and-therapy/physiotherapy)",
+                  "Horizon network physiotherapy; cost not stated"
+                ],
+                [
+                  "[Nova Scotia](https://nshealth.ca/clinics-programs-and-services/physiotherapy)",
+                  "Health authority physiotherapy; cost not stated"
+                ],
+                [
+                  "[Prince Edward Island](https://www.princeedwardisland.ca/en/information/health-pei/home-care-program)",
+                  "Home care physiotherapy on assessed need; cost not stated"
+                ],
+                [
+                  "[Newfoundland and Labrador](https://www.gov.nl.ca/hcs/mcp/hospitalplan/)",
+                  "Insured hospital outpatient services include physiotherapy"
+                ],
+                [
+                  "[Yukon](https://yukonhospitals.ca/en/whitehorse-general-hospital/programs-and-services/medical-rehabilitation-services)",
+                  "Whitehorse hospital, with referral; you pay what Yukon Health Care does not cover"
+                ],
+                [
+                  "[Northwest Territories](https://www.nthssa.ca/en/services/rehabilitation-services/physiotherapy)",
+                  "Health authority physiotherapy, self-referral accepted; cost not stated"
+                ]
+              ]
+            }
+          },
+          {
+            heading: "Car accident claims",
+            paragraphs: [
+              "These are the insurer's published rates, not necessarily what a clinic charges."
+            ],
+            table: {
+              columns: [
+                "Insurer",
+                "Published rate"
+              ],
+              rows: [
+                [
+                  "[ICBC, British Columbia](https://partners.icbc.com/assets/2wSkk2HQZJ9e3xvSXTSIhH/fee-schedule-health-care-providers.pdf)",
+                  "$154 initial visit, $97 standard visit (from 27 September 2026)"
+                ],
+                [
+                  "[MPI, Manitoba](https://apps.mpi.mb.ca/HealthCare/Physiotherapy/Physiotherapy%20-%20Rates.pdf)",
+                  "$101 assessment, $85 follow-up (April 2026 to March 2027)"
+                ],
+                [
+                  "[SAAQ, Quebec](https://saaq.gouv.qc.ca/blob/saaq/documents/publications/death-benefits-table.pdf)",
+                  "Up to $65 per prescribed treatment in 2026, with [prior authorisation](https://saaq.gouv.qc.ca/en/extranet-sante/indemnisation-accidentes-route/professionnels-physiotherapie)"
+                ],
+                [
+                  "[Alberta](https://www.alberta.ca/care-first-for-health-care-practitioners)",
+                  "Care-First starts 1 January 2027: pre-approved care for up to 12 weeks if it starts within 12 weeks of the accident"
+                ]
+              ]
+            }
+          },
+          {
+            heading: "Work injuries",
+            paragraphs: [],
+            table: {
+              columns: [
+                "Board",
+                "Published rate"
+              ],
+              rows: [
+                [
+                  "[WorkSafeBC](https://www.worksafebc.com/resources/health-care-providers/guides/standard-and-post-surgical-physiotherapy-fee-schedules?lang=en)",
+                  "$196 assessment, $95 treatment visit (April 2026 to March 2027)"
+                ],
+                [
+                  "[WCB Alberta](https://www.wcb.ab.ca/assets/pdfs/providers/Physiotherapy_contract_reference_guide.pdf)",
+                  "$80 assessment, $50 phase 2 visit; usually up to 8 visits, 16 after fracture or surgery (2025 to 2027 contract)"
+                ],
+                [
+                  "[WSIB, Ontario](https://www.wsib.ca/en/fee-schedule-physiotherapy)",
+                  "$32.36 an initial or continuing visit, program of care fees separate (page updated January 2026)"
+                ]
+              ]
+            }
+          },
+          {
+            heading: "Before you book",
+            paragraphs: [],
+            bullets: [
+              "ask the clinic for its fee and whether it bills your insurer directly;",
+              "check your workplace benefit plan's yearly maximum and whether it wants a referral;",
+              "after a car or work accident, open the claim first."
+            ]
+          },
+          {
+            heading: "For physiotherapists",
+            paragraphs: [
+              "We make EasyPhysio, a home exercise program app in English and French: see [what it does and costs in Canada](/en/home-exercise-software/canada)."
+            ]
+          }
+        ],
+        sources: [
+          {
+            label: "British Columbia: MSP supplementary benefits",
+            url: "https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/msp/bc-residents/benefits/services-covered-by-msp/supplementary-benefits"
+          },
+          {
+            label: "Alberta Health Services: rehabilitation",
+            url: "https://www.albertahealthservices.ca/rehab/page17783.aspx"
+          },
+          {
+            label: "Saskatchewan: fully covered services",
+            url: "https://www.saskatchewan.ca/residents/health/prescription-drug-plans-and-health-coverage/health-benefits-coverage/fully-covered-services"
+          },
+          {
+            label: "Manitoba Health: coverage",
+            url: "https://www.gov.mb.ca/health/mhsip/healthcoverage.html"
+          },
+          {
+            label: "Quebec: musculoskeletal clinics",
+            url: "https://www.quebec.ca/en/health/health-system-and-services/service-organization/musculoskeletal-clinic"
+          },
+          {
+            label: "New Brunswick: Horizon physiotherapy",
+            url: "https://horizonnb.ca/services/support-and-therapy/physiotherapy"
+          },
+          {
+            label: "Nova Scotia Health: physiotherapy",
+            url: "https://nshealth.ca/clinics-programs-and-services/physiotherapy"
+          },
+          {
+            label: "Prince Edward Island: home care",
+            url: "https://www.princeedwardisland.ca/en/information/health-pei/home-care-program"
+          },
+          {
+            label: "Newfoundland and Labrador: hospital plan",
+            url: "https://www.gov.nl.ca/hcs/mcp/hospitalplan/"
+          },
+          {
+            label: "Yukon hospitals: rehabilitation",
+            url: "https://yukonhospitals.ca/en/whitehorse-general-hospital/programs-and-services/medical-rehabilitation-services"
+          },
+          {
+            label: "NWT health authority: physiotherapy",
+            url: "https://www.nthssa.ca/en/services/rehabilitation-services/physiotherapy"
+          },
+          {
+            label: "ICBC fee schedule (PDF)",
+            url: "https://partners.icbc.com/assets/2wSkk2HQZJ9e3xvSXTSIhH/fee-schedule-health-care-providers.pdf"
+          },
+          {
+            label: "MPI physiotherapy rates (PDF)",
+            url: "https://apps.mpi.mb.ca/HealthCare/Physiotherapy/Physiotherapy%20-%20Rates.pdf"
+          },
+          {
+            label: "SAAQ table of benefits (PDF)",
+            url: "https://saaq.gouv.qc.ca/blob/saaq/documents/publications/death-benefits-table.pdf"
+          },
+          {
+            label: "Alberta: Care-First",
+            url: "https://www.alberta.ca/care-first-for-health-care-practitioners"
+          },
+          {
+            label: "WorkSafeBC fee schedules",
+            url: "https://www.worksafebc.com/resources/health-care-providers/guides/standard-and-post-surgical-physiotherapy-fee-schedules?lang=en"
+          },
+          {
+            label: "WCB Alberta contract guide (PDF)",
+            url: "https://www.wcb.ab.ca/assets/pdfs/providers/Physiotherapy_contract_reference_guide.pdf"
+          },
+          {
+            label: "WSIB fee schedule",
+            url: "https://www.wsib.ca/en/fee-schedule-physiotherapy"
+          }
+        ]
+      }
+    }
   },
 ];

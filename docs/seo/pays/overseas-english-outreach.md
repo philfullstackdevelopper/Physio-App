@@ -68,3 +68,112 @@ Subject: A home exercise app for your library
 ## Not worth doing yet
 
 Product launch sites (little physiotherapist audience), Wikidata (needs independent press coverage first), Mass General's guide (lists apps that have been trialled or published).
+
+## 7. Podcasts, newsletters and resource lists (25 December 2026)
+
+Nothing sent. Only the public routes below. Sign each message "[your name]". Thin results: no Singapore target with a working page, no US target with a confirmed contact route, and no newsletter that takes resource submissions.
+
+### 7.1 TELE-REHAB platform list, McGill School of Physical and Occupational Therapy (Canada)
+- Opened: https://telerehab-spot.com/en/tele_tools/getting_started/platforms (39 platforms, English/French filter)
+- Contact: info@telerehab-spot.com (https://telerehab-spot.com/en/tele_rehab/contact ; the web form showed an error)
+- Why: bilingual tool list for rehab clinicians. Best fit.
+- Last activity: no date on the site (may no longer be updated)
+
+> Hello, would EasyPhysio fit your telerehab platform list? It is home exercise software in English and French: filmed exercises, completed sessions, reported pain, messaging. No video calls. Free for physiotherapists. Patients pay nothing until 31 March 2027, then a monthly fee in euros. Health data is stored in France. Demo, no account: https://easyphysio.fr/demo. [your name]
+
+### 7.2 Paincast, CPA Pain Science Division (Canada)
+- Opened: https://podcasts.apple.com/us/podcast/paincast/id1712033703
+- Contact: paincast.psd@gmail.com (published for inquiries)
+- Why: physio audience interested in pain. Offer a topic, not an advert.
+- Last activity: episode 52, 7 November (2026)
+
+> Hello, a possible Paincast topic: what patients' pain reports after home sessions can and cannot tell a physiotherapist about progression. I run EasyPhysio, home exercise software that asks about pain after each session, so I have an interest to declare. It is free for physios; patients pay a monthly fee after 31 March 2027. Happy to suggest it without promoting the product. [your name]
+
+### 7.3 The Spin from Axis (New Zealand)
+- Opened: https://www.iheart.com/podcast/335825140/ and https://www.axissportsmedicine.co.nz/contact
+- Contact: info@axissportsmedicine.co.nz (general clinic address, none specific to the podcast)
+- Why: sports medicine podcast for physios and doctors, covers ACL rehab and shoulders.
+- Last activity: 16 December 2026
+
+> Hello, a suggestion for The Spin: how clinicians can tell whether rehab is being done at home between visits, for example after ACL reconstruction. I run EasyPhysio, home exercise software that shows completed sessions and reported pain. It is free for physiotherapists; patients pay a monthly fee after 31 March 2027. Demo: https://easyphysio.fr/demo. Glad to help with the topic, with or without a product mention. [your name]
+
+### 7.4 Charles Sturt University physiotherapy guide (Australia)
+- Opened: https://libguides.csu.edu.au/physiotherapy (has a websites list)
+- Contact: libaskus@csu.edu.au
+- Last activity: 1 July 2026
+
+> Hello, your physiotherapy guide lists websites and apps. Students may find EasyPhysio's demo useful for seeing how a home exercise programme reaches a patient: https://easyphysio.fr/demo, no account needed. It is free for physiotherapists. Patients pay nothing until 31 March 2027, then a monthly fee in euros. Health data is stored in France. Would it suit the list? [your name]
+
+### 7.5 CAHS Medical Library physiotherapy page (Western Australia, children's health service)
+- Opened: https://cahslibrary.health.wa.gov.au/physio (lists an exercise website)
+- Contact: CAHS.MedicalLibrary@health.wa.gov.au (published as "report a problem")
+- Why: already lists an exercise tool. Audience is paediatric and our bank is not made for children, so the fit is limited.
+- Last activity: 9 October 2026
+
+> Hello, your physiotherapy page links to an online exercise resource. EasyPhysio is another: physiotherapists send filmed home programmes and see completed sessions. It was not designed specifically for children. Free for physios; patients pay a monthly fee in euros after 31 March 2027. Demo: https://easyphysio.fr/demo. Is it of any use for your list? [your name]
+
+### 7.6 KEMH library physiotherapy guide (Western Australia)
+- Opened: https://kemh.libguides.com/physiotherapy_resources (has an Apps tab)
+- Contact: kemh.hl@health.wa.gov.au
+- Why: lists apps. Its focus is women's health, mainly pelvic floor, which we should not claim to cover.
+- Last activity: 3 December 2026
+
+> Hello, you list apps for physiotherapists. EasyPhysio is web software for sending general home exercise programmes, mostly musculoskeletal. It is not a pelvic floor app. Free for physios; patients pay nothing until 31 March 2027, then a monthly fee in euros. Health data is stored in France. Demo: https://easyphysio.fr/demo. Would it belong on your Apps tab? [your name]
+
+### 7.7 University of Otago physiotherapy guide (New Zealand)
+- Opened: https://otago.libguides.com/physiotherapy
+- Contact: richard.german@otago.ac.nz
+- Why: subject guide, no exercise software listed yet.
+- Last activity: 15 December 2026
+
+> Hello, might your physiotherapy guide have room for home exercise software? EasyPhysio's demo shows students what a patient sees: filmed exercises, a guided session and a pain question. https://easyphysio.fr/demo, no account needed. It is free for physiotherapists. Patients pay a monthly fee in euros after 31 March 2027, and health data is stored in France. [your name]
+
+### 7.8 James Cook University physiotherapy guide (Australia)
+- Opened: https://libguides.jcu.edu.au/physiotherapy
+- Contact: gabriella.rogina@jcu.edu.au
+- Why: has free resource and tool pages, no exercise software yet.
+- Last activity: 2 December 2026
+
+> Hello, a suggestion for your physiotherapy guide: EasyPhysio, home exercise software that students can explore without an account at https://easyphysio.fr/demo. Physiotherapists use it free to send filmed programmes and see completed sessions. Patients pay nothing until 31 March 2027, then a monthly fee in euros. Would it be suitable alongside your other tools? [your name]
+
+### 7.9 University of Notre Dame Australia physiotherapy websites
+- Opened: https://library.nd.edu.au/physiotherapy/websites
+- Contact: askus@my.nd.edu.au
+- Last activity: 2 December 2026
+
+> Hello, would EasyPhysio suit your physiotherapy websites list? It is home exercise software with filmed exercises, session tracking and messaging. The demo needs no account: https://easyphysio.fr/demo. It is free for physiotherapists. Patients pay a monthly fee in euros after 31 March 2027. Health data is stored in France. [your name]
+
+### 7.10 University of Saskatchewan physical therapy guide (Canada)
+- Opened: https://libguides.usask.ca/PhysicalTherapy (has an exercise tab, not opened)
+- Contact: ruby.lindsay@usask.ca
+- Last activity: 5 August 2026
+
+> Hello, your physical therapy guide has a tab on modalities and exercises. EasyPhysio may be a useful example of home exercise software: students can see the patient side at https://easyphysio.fr/demo without an account. Free for physiotherapists; patients pay a monthly fee in euros after 31 March 2027. Health data is stored in France, which clinics should weigh against provincial privacy rules. [your name]
+
+### 7.11 Algonquin College OT and PT assistant guide (Canada)
+- Opened: https://algonquincollege.libguides.com/Occupational-Physical-Therapy/web
+- Contact: library@algonquincollege.com
+- Last activity: 11 November 2026
+
+> Hello, for your OT and PT assistant web resources: EasyPhysio's demo lets students follow a home exercise session as a patient would, with no account: https://easyphysio.fr/demo. It is in English and French. Physiotherapists use it free; patients pay a monthly fee in euros after 31 March 2027. Would it fit your list? [your name]
+
+### 7.12 Holland College OTA and PTA guide (Canada)
+- Opened: https://hollandcollege.libguides.com/c.php?g=702661
+- Contact: library@hollandcollege.com
+- Last activity: 19 November 2026
+
+> Hello, would a home exercise software demo help your OTA and PTA students? https://easyphysio.fr/demo shows filmed exercises, a guided session and how the therapist sees progress, with no account. It is free for physiotherapists. Patients pay nothing until 31 March 2027, then a monthly fee in euros. [your name]
+
+### 7.13 McMaster physiotherapy web guide (Canada)
+- Opened: https://hslmcmaster.libguides.com/physiotherapy/web
+- Contact: hslib@mcmaster.ca
+- Why: weaker, lists no software today.
+- Last activity: 5 October 2026
+
+> Hello, in case your physiotherapy web guide ever lists home exercise software: EasyPhysio has an open demo at https://easyphysio.fr/demo. Free for physiotherapists, in English and French. Patients pay a monthly fee in euros after 31 March 2027, and health data is stored in France. [your name]
+
+### Looked at and left out
+- No contact route found: PT Pintcast (US, active October 2026), The Business of Allied Health and Healthcare Business Thrivecast (both Australia, active December 2026).
+- Stopped or not relevant: Physio Chats Singapore (last episode 2021), The PhysioFuturist (last episode 2025).
+- Charges to list: the APTA digital health library.
+- Refused or missing pages: CPA's software chart page (403), Singapore Institute of Technology guide (404).
