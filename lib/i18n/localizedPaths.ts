@@ -53,6 +53,11 @@ const EN_GUIDE_SLUGS: Record<string, string> = {
   "cotisations-physiotherapeute-royaume-uni": "uk-physiotherapist-fees-hcpc-csp",
   "envoyer-videos-patient-royaume-uni": "sending-exercise-videos-to-patients-uk",
   "frais-coru-physiotherapeute-irlande": "coru-fee-physiotherapists-ireland",
+  "donnees-patients-hors-australie": "physio-patient-data-overseas-australia",
+  "donnees-patients-hors-canada": "physio-patient-data-outside-canada",
+  "alternative-movehealth": "movehealth-alternative",
+  "acces-direct-kine-hong-kong": "hong-kong-physiotherapy-referral",
+  "logiciel-exercices-hipaa-baa": "home-exercise-software-hipaa-baa",
   "kine-mycarenet-2027-belgique": "mycarenet-belgium-physiotherapists-2027",
 };
 

@@ -1,16 +1,13 @@
-// BROUILLONS (25/12/2026) : pages Hong Kong et Malaisie. Volontairement PAS
-// ajoutées à COUNTRY_PAGES : rien n'est en ligne tant que Philippe n'a pas dit
-// oui. Pour publier : les ajouter à COUNTRY_PAGES et à COUNTRY_HREFLANG
-// (en-HK, en-MY). Sources en bas de page ; à faire relire par un juriste local.
-// Non vérifié, donc absent : accès direct en Malaisie, durée de conservation
-// des dossiers, prix des outils concurrents dans ces deux pays.
+// Pages Hong Kong et Malaisie (publiées le 25/12/2026). Sources en bas de page ;
+// à faire relire par un juriste local. Non vérifié, donc absent : accès direct
+// en Malaisie, durée de conservation des dossiers, prix des outils concurrents.
 // Marqueurs {low} {high} {kine} {trial} {pilot} : lib/billing/patientPlans.ts.
 
 import type { CountryPage } from "../countryPages";
 
 const CHECKED = "checked 25/12/2026";
 
-export const ASIA_ENGLISH_DRAFTS: readonly CountryPage[] = [
+export const ASIA_ENGLISH_PAGES: readonly CountryPage[] = [
   {
     slug: "hong-kong",
     checked: "2026-12-25",
@@ -24,7 +21,7 @@ export const ASIA_ENGLISH_DRAFTS: readonly CountryPage[] = [
         heading: "What has direct access changed?",
         paragraphs: [
           "The Supplementary Medical Professions (Amendment) Ordinance 2025 came into effect on 25 July 2025. It renamed the law the Allied Health Professions Ordinance and lets patients see a physiotherapist without a doctor's referral in specified circumstances.",
-          "Those circumstances include a diagnosis from a registered doctor or Chinese medicine practitioner within the past 12 months, a condition covered by a recognised clinical guideline, and a Primary Healthcare Commission collaboration arrangement. The Commission's guideline for first-contact physiotherapists and your Board's code of practice set the conditions: read them before you see a patient without a referral. EasyPhysio does not triage or diagnose.",
+          "Those circumstances include a diagnosis from a registered doctor or Chinese medicine practitioner within the past 12 months, a condition covered by a recognised clinical guideline, and a Primary Healthcare Commission collaboration arrangement. The Commission's guideline for first-contact physiotherapists and your Board's code of practice set the conditions: read them before you see a patient without a referral. EasyPhysio does not triage or diagnose. More in our [guide to referrals in Hong Kong](/guides/acces-direct-kine-hong-kong).",
         ],
       },
       {

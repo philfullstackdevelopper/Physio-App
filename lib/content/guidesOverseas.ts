@@ -2026,11 +2026,8 @@ export const OVERSEAS_GUIDES: Guide[] = [
   },
 ];
 
-// ---------------------------------------------------------------------------
-// BROUILLONS, PAS EN LIGNE (2026-12-25). Ce tableau n'est PAS ajouté à
-// guides.ts : rien ne s'affiche tant que Philippe n'a pas dit oui. Pour publier
-// un guide, le déplacer dans OVERSEAS_GUIDES. Les deux guides « données des
-// patients » et le guide HIPAA touchent au droit : les faire relire avant.
+// Confidentialité, comparaison, Hong Kong et HIPAA (publiés le 25/12/2026).
+// Les guides qui touchent au droit restent à faire relire par un juriste.
 const APP8 = "https://www.legislation.gov.au/C2004A03712/latest/text";
 const OPC = "https://www.priv.gc.ca/en/privacy-topics/personal-information-transferred-across-borders/gl_dab_090127/";
 const IPC_FAQ = "https://www.ipc.on.ca/sites/default/files/legacy/2015/11/phipa-faq.pdf";
@@ -2042,7 +2039,7 @@ const HK_GUIDE = "https://www.healthbureau.gov.hk/phcc/rfs/assets/pdf/home/disci
 const CFR_BA = "https://www.law.cornell.edu/cfr/text/45/160.103";
 const CFR_DISCLOSE = "https://www.law.cornell.edu/cfr/text/45/164.502";
 
-export const OVERSEAS_GUIDE_DRAFTS: Guide[] = [
+OVERSEAS_GUIDES.push(
   {
     slug: "donnees-patients-hors-australie",
     audience: "kine",
@@ -2054,7 +2051,7 @@ export const OVERSEAS_GUIDE_DRAFTS: Guide[] = [
         seoTitle: "Kiné en Australie : données de santé à l'étranger (APP 8)",
         seoDescription: "Ce que l'Australian Privacy Principle 8 demande avant d'envoyer des données de patients à l'étranger, et les questions à poser à un logiciel.",
         description: "La règle australienne sur la communication de données à l'étranger (APP 8), et ce qu'un physiothérapeute doit vérifier avant d'utiliser un logiciel hébergé hors d'Australie.",
-        summary: "Ce n'est pas interdit. L'APP 8.1 demande, avant de communiquer des données à un destinataire étranger, des mesures raisonnables pour qu'il respecte les principes australiens, et le cabinet peut rester responsable de ses manquements (article 16C).",
+        summary: "Ce n'est pas interdit. L'APP 8.1 demande, avant de communiquer des données à un destinataire étranger, des mesures raisonnables pour qu'il respecte les principes australiens, et le cabinet peut rester responsable de ses manquements (article 16C). Information générale, pas un avis juridique.",
         sections: [
           {
             heading: "Qui est concerné",
@@ -2097,7 +2094,7 @@ export const OVERSEAS_GUIDE_DRAFTS: Guide[] = [
         seoTitle: "Physio patient data overseas: what APP 8 asks",
         seoDescription: "What Australian Privacy Principle 8 asks before patient data goes overseas, and the questions to put to any physio software vendor.",
         description: "Australia's rule on disclosing personal information overseas (APP 8), and what a physiotherapist should check before using software hosted outside the country.",
-        summary: "It is not banned. APP 8.1 asks you to take reasonable steps, before disclosing information to an overseas recipient, so that the recipient does not breach the Australian Privacy Principles, and your practice can be held accountable for what they do (section 16C).",
+        summary: "It is not banned. APP 8.1 asks you to take reasonable steps, before disclosing information to an overseas recipient, so that the recipient does not breach the Australian Privacy Principles, and your practice can be held accountable for what they do (section 16C). General information, not legal advice.",
         sections: [
           {
             heading: "Who it applies to",
@@ -2125,7 +2122,7 @@ export const OVERSEAS_GUIDE_DRAFTS: Guide[] = [
             heading: "What about EasyPhysio?",
             paragraphs: [
               "Health and follow-up data are held in France, under the GDPR, with a [host certified for health data](/guides/appli-kine-hebergement-hds). Sign-in (name and e-mail address) is handled by Clerk, a United States company, and payments by Stripe.",
-              "Two limits: we have no ready-made processing agreement drafted for Australian law, and we do not claim that French law meets the APP 8.2 exception. That is for you or your adviser to judge.",
+              "Two limits: we have no ready-made processing agreement drafted for Australian law, and we do not claim that French law meets the APP 8.2 exception. That is for you or your adviser to judge. More on [exercise software in Australia](/home-exercise-software/australia).",
             ],
           },
         ],
@@ -2148,7 +2145,7 @@ export const OVERSEAS_GUIDE_DRAFTS: Guide[] = [
         seoTitle: "Physio au Canada : données de santé à l'étranger",
         seoDescription: "Ce que disent le Commissariat fédéral et celui de l'Ontario sur les données de santé traitées hors du Canada, et quoi vérifier.",
         description: "La position du Commissariat à la protection de la vie privée du Canada et du commissaire de l'Ontario sur le traitement de données hors du pays.",
-        summary: "La loi fédérale (LPRPDE) et la loi ontarienne sur les renseignements de santé n'exigent pas, selon les textes lus ici, que les données restent au Canada. Vous restez responsable, il faut un contrat ou des garanties, et informer les patients.",
+        summary: "La loi fédérale (LPRPDE) et la loi ontarienne sur les renseignements de santé n'exigent pas, selon les textes lus ici, que les données restent au Canada. Vous restez responsable, il faut un contrat ou des garanties, et informer les patients. Information générale, pas un avis juridique.",
         sections: [
           {
             heading: "La règle fédérale",
@@ -2188,7 +2185,7 @@ export const OVERSEAS_GUIDE_DRAFTS: Guide[] = [
         seoTitle: "Canadian physio: patient data stored abroad",
         seoDescription: "What the federal and Ontario privacy commissioners say about health information processed outside Canada, and what to check in any tool.",
         description: "The position of the Privacy Commissioner of Canada and Ontario's commissioner on processing personal and health information outside the country.",
-        summary: "Neither the federal guidance nor Ontario's health privacy FAQ read here says the data must stay in Canada. You stay accountable, you need contractual or other safeguards, and patients should be told.",
+        summary: "Neither the federal guidance nor Ontario's health privacy FAQ read here says the data must stay in Canada. You stay accountable, you need contractual or other safeguards, and patients should be told. General information, not legal advice.",
         sections: [
           {
             heading: "The federal position",
@@ -2211,7 +2208,7 @@ export const OVERSEAS_GUIDE_DRAFTS: Guide[] = [
           {
             heading: "What about EasyPhysio?",
             paragraphs: [
-              "Health and follow-up data are held in France with a [host certified for health data](/guides/appli-kine-hebergement-hds) (a French certification, not a Canadian one). Sign-in (name and e-mail) goes through Clerk in the United States, and payments through Stripe. We have no ready-made processing agreement drafted for a Canadian law. The app is available in English and French.",
+              "Health and follow-up data are held in France with a [host certified for health data](/guides/appli-kine-hebergement-hds) (a French certification, not a Canadian one). Sign-in (name and e-mail) goes through Clerk in the United States, and payments through Stripe. We have no ready-made processing agreement drafted for a Canadian law. The app is available in English and French. More on [exercise software in Canada](/home-exercise-software/canada).",
             ],
           },
         ],
@@ -2400,7 +2397,7 @@ export const OVERSEAS_GUIDE_DRAFTS: Guide[] = [
             heading: "Before you book",
             paragraphs: [
               "Ask the clinic whether your situation falls under one of these. Without a referral does not mean without a diagnosis.",
-              "Your private insurer may still ask for a doctor's letter before paying a claim: check your policy. For severe pain, an injury or a worrying symptom, see a doctor or go to emergency care.",
+              "Your private insurer may still ask for a doctor's letter before paying a claim: check your policy. For severe pain, an injury or a worrying symptom, see a doctor or go to emergency care. Physiotherapists: see [exercise software in Hong Kong](/home-exercise-software/hong-kong).",
             ],
           },
         ],
@@ -2426,7 +2423,7 @@ export const OVERSEAS_GUIDE_DRAFTS: Guide[] = [
         seoTitle: "Logiciel d'exercices et HIPAA : faut-il un BAA ?",
         seoDescription: "Quand un éditeur de logiciel d'exercices est un business associate au sens de la HIPAA, et pourquoi EasyPhysio n'est pas fait pour ce cas.",
         description: "La définition du business associate dans la réglementation HIPAA, et ce qu'elle implique pour un logiciel qui envoie des programmes à vos patients.",
-        summary: "Si vous êtes une « covered entity » et qu'un éditeur reçoit ou conserve pour vous des informations de santé protégées, il est en principe votre business associate et il vous faut un accord écrit (BAA). EasyPhysio n'en signe pas.",
+        summary: "Si vous êtes une « covered entity » et qu'un éditeur reçoit ou conserve pour vous des informations de santé protégées, il est en principe votre business associate et il vous faut un accord écrit (BAA). EasyPhysio n'en signe pas. Information générale, pas un avis juridique.",
         sections: [
           {
             heading: "La définition",
@@ -2463,7 +2460,7 @@ export const OVERSEAS_GUIDE_DRAFTS: Guide[] = [
         seoTitle: "HIPAA and exercise software: do you need a BAA?",
         seoDescription: "When a home exercise software vendor is a business associate under HIPAA, what to ask it, and why EasyPhysio is not built for that case.",
         description: "How the HIPAA rules define a business associate, and what that means for software that sends exercise programmes to your patients.",
-        summary: "If you are a covered entity and a vendor receives or keeps protected health information for you, it is generally your business associate and you need a written agreement (a BAA). EasyPhysio does not sign one.",
+        summary: "If you are a covered entity and a vendor receives or keeps protected health information for you, it is generally your business associate and you need a written agreement (a BAA). EasyPhysio does not sign one. General information, not legal advice.",
         sections: [
           {
             heading: "The definition",
@@ -2484,7 +2481,7 @@ export const OVERSEAS_GUIDE_DRAFTS: Guide[] = [
           },
           {
             heading: "What about EasyPhysio?",
-            paragraphs: ["EasyPhysio does not sign BAAs in the United States and is not for billing remote therapeutic monitoring (RTM). If HIPAA applies to your practice, do not put protected health information in it: choose a vendor that signs one."],
+            paragraphs: ["EasyPhysio does not sign BAAs in the United States and is not for billing remote therapeutic monitoring (RTM). If HIPAA applies to your practice, do not put protected health information in it: choose a vendor that signs one. Prices of other tools are on our [US page](/home-exercise-software/us)."],
           },
         ],
         faq: [
@@ -2497,4 +2494,4 @@ export const OVERSEAS_GUIDE_DRAFTS: Guide[] = [
       },
     },
   },
-];
+);

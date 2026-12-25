@@ -8,6 +8,7 @@
 // Marqueurs {low} {high} {kine} {trial} {pilot} : lib/billing/patientPlans.ts.
 
 import { OVERSEAS_ENGLISH_PAGES } from "./countries/overseas-english.ts";
+import { ASIA_ENGLISH_PAGES } from "./countries/asia-english.ts";
 import { NL_NORDICS_PAGES } from "./countries/nl-nordics.ts";
 
 export interface CountrySection {
@@ -299,7 +300,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
       },
       {
         heading: "When does HIPAA require a BAA?",
-        paragraphs: ["Federal rules make a health care provider a covered entity when it sends health information electronically for a standard transaction, such as an insurance claim or an eligibility check.", "A company that stores patient information for a covered entity is its business associate. The clinic may only use it with a written contract that commits the company to protect that information. HEP software that holds patient names, programs or pain scores fits that description."],
+        paragraphs: ["Federal rules make a health care provider a covered entity when it sends health information electronically for a standard transaction, such as an insurance claim or an eligibility check.", "A company that stores patient information for a covered entity is its business associate. The clinic may only use it with a written contract that commits the company to protect that information. HEP software that holds patient names, programs or pain scores fits that description. See [what a BAA is and what to ask a vendor](/guides/logiciel-exercices-hipaa-baa)."],
       },
       {
         heading: "What if my practice is cash-only?",
@@ -332,6 +333,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
     ],
   },
   ...OVERSEAS_ENGLISH_PAGES,
+  ...ASIA_ENGLISH_PAGES,
   ...NL_NORDICS_PAGES,
 ];
 

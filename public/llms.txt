@@ -80,6 +80,13 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [Home exercise software for New Zealand physios](https://easyphysio.fr/en/home-exercise-software/new-zealand): Health Information Privacy Code, records, prices
 - [Home exercise software for physiotherapists in Singapore](https://easyphysio.fr/en/home-exercise-software/singapore): PDPA transfer rule, record keeping
 - [Printable patient handouts](https://easyphysio.fr/en/patient-handouts): four free PDFs for physio practices (first appointment, session notes, exercise log, pain diary)
+- [Home exercise software for physiotherapists in Hong Kong](https://easyphysio.fr/en/home-exercise-software/hong-kong): direct access since 2025, data held in France
+- [Home exercise software for physiotherapists in Malaysia](https://easyphysio.fr/en/home-exercise-software/malaysia): local prices, personal data rules
+- [Physio patient data overseas, Australia](https://easyphysio.fr/en/guides/physio-patient-data-overseas-australia): what APP 8 asks
+- [Canadian physios: patient data stored abroad](https://easyphysio.fr/en/guides/physio-patient-data-outside-canada): federal and Ontario positions
+- [MoveHealth alternative](https://easyphysio.fr/en/guides/movehealth-alternative): two free tools compared
+- [Physiotherapy referral in Hong Kong](https://easyphysio.fr/en/guides/hong-kong-physiotherapy-referral): when no referral is needed
+- [HIPAA: does exercise software need a BAA?](https://easyphysio.fr/en/guides/home-exercise-software-hipaa-baa): EasyPhysio does not sign one
 - [Home exercise software for UK physios](https://easyphysio.fr/en/home-exercise-software/uk): prices, UK GDPR, HCPC
 - [Home exercise software in Ireland](https://easyphysio.fr/en/home-exercise-software/ireland)
 - [Home exercise software for physios in the Netherlands](https://easyphysio.fr/en/home-exercise-software/netherlands): for patients treated in English; no Dutch version; NEN 7510, prices
