@@ -37,12 +37,13 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function HandoutsPage() {
   const t = await getTranslations("home.handouts");
   const locale = (await getLocale()) as Locale;
+  const pdfLocale = locale === "fr" ? "fr" : "en";
   const url = bilingualAlternates("/fiches-patients", locale).canonical;
   const faq = FAQ.map((k) => ({ question: t(`faq.${k}.q`), answer: t(`faq.${k}.a`) }));
   const code = [
     `<h3>${t("code.heading")}</h3>`,
     "<ul>",
-    ...PDFS.map((s) => `  <li><a href="${siteConfig.url}/telechargements/${s[locale]}.pdf">${t(`sheets.${s.id}.title`)}</a> (PDF)</li>`),
+    ...PDFS.map((s) => `  <li><a href="${siteConfig.url}/telechargements/${s[pdfLocale]}.pdf">${t(`sheets.${s.id}.title`)}</a> (PDF)</li>`),
     "</ul>",
     `<p><small>${t("code.credit")} <a href="${url}">EasyPhysio</a></small></p>`,
   ].join("\n");
@@ -67,12 +68,12 @@ export default async function HandoutsPage() {
         <ul className="mt-10 grid gap-x-10 gap-y-12 sm:grid-cols-2">
           {PDFS.map((s) => {
             const wide = s.id === "suivi";
-            const pdf = `/telechargements/${s[locale]}`;
+            const pdf = `/telechargements/${s[pdfLocale]}`;
             return (
               <li key={s.id} className="flex flex-col">
                 <a href={`${pdf}.pdf`} target="_blank" rel="noopener" className="flex h-64 items-start justify-center overflow-hidden rounded-2xl bg-slate-100 px-6 pt-6 sm:h-72">
                   <Image
-                    src={`/guide-visuels/fiche-${s.id}-${locale}.webp`}
+                    src={`/guide-visuels/fiche-${s.id}-${pdfLocale}.webp`}
                     alt={t("previewAlt", { title: t(`sheets.${s.id}.title`) })}
                     width={wide ? 1269 : 900}
                     height={wide ? 897 : 1272}

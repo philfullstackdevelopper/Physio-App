@@ -12,7 +12,15 @@ import { INTL_TAGS, type Locale } from "../../i18n/locales.ts";
 // Libellés de ce fichier écrits ici par langue, pas dans messages/ : weeks.ts
 // est chargé par les tests node:test (historyWeeks.test.ts), qui n'importent
 // ni les .json ni lib/i18n/translator.ts. Français par défaut.
-const WEEK_WORD: Record<Locale, string> = { fr: "Semaine", en: "Week" };
+const WEEK_WORD: Record<Locale, string> = {
+  fr: "Semaine",
+  en: "Week",
+  de: "Woche",
+  nl: "Week",
+  es: "Semana",
+  it: "Settimana",
+  pt: "Semana",
+};
 
 function mondayOf(d: Date): Date {
   const dow = (d.getDay() + 6) % 7; // Sunday=0 -> 6, Monday=1 -> 0
@@ -100,6 +108,13 @@ export function currentWeekNumber(weeks: WeekInfo[], now: Date = new Date()): nu
 export const WEEKDAY_LABELS_LONG = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
 const WEEKDAY_LABELS_LONG_EN = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
+function weekdayLabel(date: Date, i: number, locale: Locale): string {
+  if (locale === "fr") return WEEKDAY_LABELS_LONG[i];
+  if (locale === "en") return WEEKDAY_LABELS_LONG_EN[i];
+  const day = date.toLocaleDateString(INTL_TAGS[locale], { weekday: "long" });
+  return day.charAt(0).toUpperCase() + day.slice(1);
+}
+
 export interface WeekDay {
   /** 0 = Monday .. 6 = Sunday */
   index: number;
@@ -118,7 +133,7 @@ export function daysOfWeek(week: WeekInfo, loggedDateKeys: Set<string>, locale: 
     return {
       index: i,
       date,
-      dayLabel: (locale === "en" ? WEEKDAY_LABELS_LONG_EN : WEEKDAY_LABELS_LONG)[i],
+      dayLabel: weekdayLabel(date, i, locale),
       dateLabel: fmt(date, locale),
       hasSession: loggedDateKeys.has(localDateKey(date)),
     };

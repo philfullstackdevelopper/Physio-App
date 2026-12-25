@@ -33,7 +33,7 @@ export async function generateMetadata() {
 
 export default async function KineStatsPage() {
   const t = await getTranslations("home.kineStats");
-  const locale = (await getLocale()) === "en" ? "en" : "fr";
+  const locale = (await getLocale()) === "fr" ? "fr" : "en";
   const url = `${siteConfig.url}${localizedHref(PATH, locale)}`;
   const faq = [1, 2, 3, 4].map((i) => ({ question: t(`q${i}`), answer: t(`a${i}`) }));
   const facts = [1, 2, 3, 4].map((i) => ({ value: t(`fact${i}Value`), label: t(`fact${i}Label`) }));

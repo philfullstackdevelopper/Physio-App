@@ -13,7 +13,7 @@ import FitToViewport from "@/components/FitToViewport";
 import SkipOnPhone from "@/components/SkipOnPhone";
 import KineJourneyDemo from "@/components/KineJourneyDemo";
 import KinePhonePreview from "@/components/KinePhonePreview";
-import type { Locale } from "@/i18n/locales";
+import { INTL_TAGS, type Locale } from "@/i18n/locales";
 import { bilingualAlternates, localizedHref } from "@/lib/i18n/localizedPaths";
 import {
   eurosFR,
@@ -50,7 +50,7 @@ async function callDays(locale: Locale): Promise<CallDay[]> {
     agendaBusy().catch((e): Range[] => (console.error("[kine] agenda indisponible", e), [])),
   ]);
   const part = (iso: string, o: Intl.DateTimeFormatOptions) =>
-    new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "fr-FR", { timeZone: "Europe/Paris", ...o }).format(Date.parse(iso));
+    new Intl.DateTimeFormat(INTL_TAGS[locale as Locale], { timeZone: "Europe/Paris", ...o }).format(Date.parse(iso));
   return openDays(new Date().getTime(), taken, agenda).map(({ day, slots }) => ({
     day,
     weekday: part(slots[0], { weekday: "short" }),
@@ -96,7 +96,7 @@ export default async function KineCallPage({ searchParams }: { searchParams: Pro
             name: t("metaTitle"),
             description: t("metaDescription"),
             url: bilingualAlternates("/kine", locale).canonical,
-            inLanguage: locale === "en" ? "en" : "fr-FR",
+            inLanguage: locale === "fr" ? "fr-FR" : locale,
             about: { "@id": `${siteConfig.url}/#application` },
             isPartOf: { "@id": `${siteConfig.url}/#site` },
           },

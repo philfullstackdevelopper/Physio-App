@@ -2,7 +2,7 @@ import { clerkMiddleware } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 import { isAppPath, nativePlatformFromUserAgent } from "@/lib/app/nativeApp";
 import { LOCALE_COOKIE, LOCALE_GUESSED_COOKIE, localeFromAcceptLanguage } from "@/i18n/locales";
-import { FORCED_LOCALE_HEADER, renamedEnPath, stripEnPrefix } from "@/lib/i18n/localizedPaths";
+import { FORCED_LOCALE_HEADER, renamedEnPath, stripEnPrefix, stripLocalPrefix } from "@/lib/i18n/localizedPaths";
 
 // Next.js 16 renamed Middleware → Proxy (same job: runs before each request).
 // clerkMiddleware() makes the Clerk session available to Server Components and
@@ -79,14 +79,21 @@ export default clerkMiddleware(async (auth, req) => {
   }
 
   const enInner = stripEnPrefix(req.nextUrl.pathname);
-  if (enInner) {
-    requestHeaders.set(FORCED_LOCALE_HEADER, "en");
+  // Autres langues : /de, /de/pricing, /de/<page écrite pour ce pays>.
+  const local = enInner ? null : stripLocalPrefix(req.nextUrl.pathname);
+  const inner = enInner ?? local?.inner;
+  if (inner) {
+    const forced = local?.locale ?? "en";
+    requestHeaders.set(FORCED_LOCALE_HEADER, forced);
     const url = req.nextUrl.clone();
-    url.pathname = enInner;
+    url.pathname = inner;
     const res = NextResponse.rewrite(url, { request: { headers: requestHeaders } });
     const current = req.cookies.get(LOCALE_COOKIE)?.value;
-    if (!current || (req.cookies.get(LOCALE_GUESSED_COOKIE) && current !== "en")) {
-      res.cookies.set(LOCALE_COOKIE, "en", { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
+    // Une page anglaise ne fait pas perdre l'allemand (ou autre) deviné : les
+    // guides n'existent qu'en français et en anglais.
+    const keep = forced === "en" && current !== "fr";
+    if (!current || (req.cookies.get(LOCALE_GUESSED_COOKIE) && current !== forced && !keep)) {
+      res.cookies.set(LOCALE_COOKIE, forced, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
       res.cookies.set(LOCALE_GUESSED_COOKIE, "1", { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
     }
     return withHostRules(res, host);

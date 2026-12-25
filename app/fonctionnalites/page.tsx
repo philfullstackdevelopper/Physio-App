@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function FeaturesPage() {
   const t = await getTranslations("home.productFeatures");
   const locale = (await getLocale()) as Locale;
-  const lang = locale === "en" ? "en" : "fr";
+  const lang = locale === "fr" ? "fr" : "en";
   const count = FILMED_EXERCISE_NAMES.size;
   const url = bilingualAlternates("/fonctionnalites", locale).canonical;
   const faq = FAQ.map((k) => ({ question: t(`faq.${k}.q`), answer: t(`faq.${k}.a`) }));
