@@ -52,4 +52,4 @@ The Gmail connector rewrites links into google.com warning addresses. Send from 
 
 ## Philippines, then the other three
 
-Philippines: in English, same page model, from 02/01/2027, after India is published. Thailand, Indonesia and Vietnam: see the audit's second part.
+The Philippines page is written in English and committed (`/en/home-exercise-software/philippines`); it goes live with the India pages once Philippe allows publishing, and is indexed at the same time. 11 organisational contacts are in `india-se-asia.csv` (PPTA, one journal, nine colleges), none sent. First e-mails from 15/01/2027, inside the 15 a day for all chats, with an easy opt-out; two guides in English by 22/01/2027. Thailand, Indonesia and Vietnam: see `south-east-asia-plan.md`.
