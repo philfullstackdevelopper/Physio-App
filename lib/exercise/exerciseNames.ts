@@ -15,11 +15,24 @@
 //
 // Brouillon à faire relire par le kiné partenaire (clé "_review" du JSON).
 import raw from "../../i18n/content/fr-exercise-names.json" with { type: "json" };
+import rawEs from "../../i18n/content/es-exercise-names.json" with { type: "json" };
 
 const EN_TO_FR: ReadonlyMap<string, string> = new Map(
   Object.entries(raw as Record<string, string>).filter(([k]) => !k.startsWith("_")),
 );
 const FR_TO_EN: ReadonlyMap<string, string> = new Map([...EN_TO_FR].map(([en, fr]) => [fr, en] as [string, string]));
+
+// Espagnol (2026-12-25) : même principe, brouillon non relu.
+const EN_TO_ES: ReadonlyMap<string, string> = new Map(
+  Object.entries(rawEs as Record<string, string>).filter(([k]) => !k.startsWith("_")),
+);
+const ES_TO_EN: ReadonlyMap<string, string> = new Map([...EN_TO_ES].map(([en, es]) => [es, en] as [string, string]));
+const BY_LOCALE: Record<string, ReadonlyMap<string, string>> = { fr: EN_TO_FR, es: EN_TO_ES };
+
+/** Nom d'un exercice de la plateforme dans la langue donnée, sinon undefined. */
+export function translatedExerciseName(dbName: string, locale: string): string | undefined {
+  return BY_LOCALE[locale]?.get(dbName);
+}
 
 /** Nom français d'un exercice de la plateforme (nom anglais exact en base), sinon undefined. */
 export function frenchExerciseName(dbName: string): string | undefined {
@@ -29,12 +42,12 @@ export function frenchExerciseName(dbName: string): string | undefined {
 /** Nom à afficher dans `locale` pour un nom en base (données de démo écrites
  *  en dur, qui ne passent pas par la base) : français si connu, sinon tel quel. */
 export function exerciseNameFor(dbName: string, locale: string | undefined): string {
-  return (locale ?? "fr") === "fr" ? (EN_TO_FR.get(dbName) ?? dbName) : dbName;
+  return translatedExerciseName(dbName, locale ?? "fr") ?? dbName;
 }
 
 /** Nom en base (anglais) d'un nom d'exercice, qu'il soit affiché en français ou non. */
 export function platformExerciseName(name: string): string {
-  return FR_TO_EN.get(name) ?? name;
+  return FR_TO_EN.get(name) ?? ES_TO_EN.get(name) ?? name;
 }
 
 const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -45,6 +58,6 @@ const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCa
 export function exerciseNameMatches(name: string, query: string): boolean {
   const q = fold(query);
   if (fold(name).includes(q)) return true;
-  const en = FR_TO_EN.get(name);
+  const en = FR_TO_EN.get(name) ?? ES_TO_EN.get(name);
   return en !== undefined && fold(en).includes(q);
 }

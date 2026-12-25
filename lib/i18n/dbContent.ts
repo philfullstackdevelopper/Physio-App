@@ -1,5 +1,5 @@
 import { DEFAULT_LOCALE, type Locale } from "../../i18n/locales.ts";
-import { frenchExerciseName, platformExerciseName } from "../exercise/exerciseNames.ts";
+import { platformExerciseName, translatedExerciseName } from "../exercise/exerciseNames.ts";
 
 // Contenu de la PLATEFORME stocké en base (consignes des exercices, noms et
 // descriptions des pathologies et des séances, zones du corps) dans la langue
@@ -143,23 +143,23 @@ export function restTable(url: string): string | null {
 
 const EXERCISE_EMBED_KEYS = new Set(["exercises", "exercise"]);
 
-function renameExercises(value: unknown, isExercise: boolean): void {
+function renameExercises(value: unknown, isExercise: boolean, locale: string): void {
   if (Array.isArray(value)) {
-    for (const v of value) renameExercises(v, isExercise);
+    for (const v of value) renameExercises(v, isExercise, locale);
     return;
   }
   if (!value || typeof value !== "object") return;
   const obj = value as Record<string, unknown>;
   if (isExercise && typeof obj.name === "string" && (obj.created_by === undefined || obj.created_by === null)) {
-    const fr = frenchExerciseName(obj.name);
-    if (fr !== undefined) obj.name = fr;
+    const name = translatedExerciseName(obj.name, locale);
+    if (name !== undefined) obj.name = name;
   }
   if (typeof obj.exercise_name === "string") {
-    const fr = frenchExerciseName(obj.exercise_name);
-    if (fr !== undefined) obj.exercise_name = fr;
+    const name = translatedExerciseName(obj.exercise_name, locale);
+    if (name !== undefined) obj.exercise_name = name;
   }
   for (const [k, v] of Object.entries(obj)) {
-    if (v && typeof v === "object") renameExercises(v, EXERCISE_EMBED_KEYS.has(k));
+    if (v && typeof v === "object") renameExercises(v, EXERCISE_EMBED_KEYS.has(k), locale);
   }
 }
 
@@ -170,11 +170,11 @@ function renameExercises(value: unknown, isExercise: boolean): void {
  * Une liste d'exercices demandée triée par nom (`order=name`) est re-triée
  * selon le nom français, pour que l'ordre alphabétique reste juste.
  */
-export function frenchExerciseNamesJson<T>(data: T, url: string): T {
+export function frenchExerciseNamesJson<T>(data: T, url: string, locale: string = "fr"): T {
   const table = restTable(url);
-  renameExercises(data, table === "exercises");
+  renameExercises(data, table === "exercises", locale);
   if (table === "exercises" && Array.isArray(data) && /[?&]order=name(\.asc)?(&|$)/.test(url)) {
-    (data as { name?: unknown }[]).sort((a, b) => String(a.name ?? "").localeCompare(String(b.name ?? ""), "fr"));
+    (data as { name?: unknown }[]).sort((a, b) => String(a.name ?? "").localeCompare(String(b.name ?? ""), locale));
   }
   return data;
 }
@@ -221,7 +221,7 @@ export function localizingFetch(
     // Écriture : corps JSON (chaîne, comme l'envoie supabase-js) remis en français.
     if (method !== "GET" && method !== "HEAD" && locale !== DEFAULT_LOCALE && typeof init?.body === "string") {
       try {
-        const sent = JSON.stringify(await canonicalizeDbJson(JSON.parse(init.body), locale));
+        const sent = JSON.stringify(canonicalExerciseNamesJson(await canonicalizeDbJson(JSON.parse(init.body), locale), url));
         init = { ...init, body: sent };
       } catch {
         // Corps non JSON : envoyé tel quel.
@@ -254,7 +254,7 @@ export function localizingFetch(
       body =
         locale === DEFAULT_LOCALE
           ? JSON.stringify(frenchExerciseNamesJson(JSON.parse(text), url))
-          : JSON.stringify(await localizeDbJson(JSON.parse(text), locale));
+          : JSON.stringify(frenchExerciseNamesJson(await localizeDbJson(JSON.parse(text), locale), url, locale));
     } catch {
       // Réponse non JSON malgré l'en-tête : renvoyée telle quelle.
     }
