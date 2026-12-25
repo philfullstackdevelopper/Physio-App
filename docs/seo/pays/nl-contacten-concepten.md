@@ -286,3 +286,53 @@ Kijken jullie ook naar paramedische tools van deze omvang? Zo niet, antwoord "ne
 
 Beste ACCESS, krijgen jullie vragen van internationals over fysiotherapie in het Engels? EasyPhysio is een webapp voor thuisoefeningen in het Engels, via de eigen fysiotherapeut. Het helpt niet bij het vinden van een therapeut en is geen medisch hulpmiddel. Demo: https://easyphysio.fr/demo
 Is dat nuttige informatie voor jullie, of niet? "Nee" is genoeg.
+
+## English drafts for international and Nordic contacts (nothing sent)
+
+### 6. Axiobench
+
+Hello, I am writing because of your list of physiotherapy exercise software. EasyPhysio is a French web app for physiotherapists: video exercise programmes, session and pain tracking, about 100 exercises, in English or French. It has no video calls, diary, clinical records, insurer claims or AI diagnosis, and it is not a medical device. It is free for the physiotherapist. Would you consider it for that list, with no payment involved? Demo without an account: https://easyphysio.fr/demo . A one-word "no" is fine.
+
+### 8. Trainera
+
+Hello, I am writing because of your article on home exercise apps for physiotherapists. EasyPhysio is a French web app for physiotherapists: video exercise programmes, session and pain tracking, about 100 exercises, in English or French. It has no video calls, diary, clinical records, insurer claims or AI diagnosis, and it is not a medical device. It is free for the physiotherapist. I know you make a competing product. Would you still add others to the list? Demo without an account: https://easyphysio.fr/demo . A one-word "no" is fine.
+
+### 9. Coachway
+
+Hello, I am writing because of your Norwegian list of ExorLive alternatives. EasyPhysio is a French web app for physiotherapists: video exercise programmes, session and pain tracking, about 100 exercises, in English or French. It has no video calls, diary, clinical records, insurer claims or AI diagnosis, and it is not a medical device. It is free for the physiotherapist. I know it is your own product's list. Do you add other tools? Note that EasyPhysio has no Norwegian interface. Demo without an account: https://easyphysio.fr/demo . A one-word "no" is fine.
+
+### 21. Fysioterapeuterna
+
+Hello, I am writing because of your association's work for physiotherapists in Sweden. EasyPhysio is a French web app for physiotherapists: video exercise programmes, session and pain tracking, about 100 exercises, in English or French. It has no video calls, diary, clinical records, insurer claims or AI diagnosis, and it is not a medical device. It is free for the physiotherapist. Is there a place where members can hear about new tools? There is no Swedish interface, so no is a fair answer. Demo without an account: https://easyphysio.fr/demo . A one-word "no" is fine.
+
+### 22. Norsk Fysioterapeutforbund
+
+Hello, I am writing because of your association's work for physiotherapists in Norway. EasyPhysio is a French web app for physiotherapists: video exercise programmes, session and pain tracking, about 100 exercises, in English or French. It has no video calls, diary, clinical records, insurer claims or AI diagnosis, and it is not a medical device. It is free for the physiotherapist. Is there a place where members can hear about new tools? There is no Norwegian interface, so no is a fair answer. Demo without an account: https://easyphysio.fr/demo . A one-word "no" is fine.
+
+### 23. Suomen Fysioterapeutit
+
+Hello, I am writing because of your association's work for physiotherapists in Finland. EasyPhysio is a French web app for physiotherapists: video exercise programmes, session and pain tracking, about 100 exercises, in English or French. It has no video calls, diary, clinical records, insurer claims or AI diagnosis, and it is not a medical device. It is free for the physiotherapist. Is there a place where members can hear about new tools? There is no Finnish interface, so no is a fair answer. Demo without an account: https://easyphysio.fr/demo . A one-word "no" is fine.
+
+### 36. SAMK
+
+Hello, I am writing because of your physiotherapy education. EasyPhysio is a French web app for physiotherapists: video exercise programmes, session and pain tracking, about 100 exercises, in English or French. It has no video calls, diary, clinical records, insurer claims or AI diagnosis, and it is not a medical device. It is free for the physiotherapist. Would students find a free tool for practising programme writing useful? There is no Finnish interface. Demo without an account: https://easyphysio.fr/demo . A one-word "no" is fine.
+
+### 45. Tidningen Fysioterapi
+
+Hello, I am writing because of your magazine for physiotherapists. EasyPhysio is a French web app for physiotherapists: video exercise programmes, session and pain tracking, about 100 exercises, in English or French. It has no video calls, diary, clinical records, insurer claims or AI diagnosis, and it is not a medical device. It is free for the physiotherapist. Do you write about digital tools from other countries? There is no Swedish interface. Demo without an account: https://easyphysio.fr/demo . A one-word "no" is fine.
+
+### 46. Fysion säger (Karolinska Institutet)
+
+Hello, I am writing because of your physiotherapy podcast. EasyPhysio is a French web app for physiotherapists: video exercise programmes, session and pain tracking, about 100 exercises, in English or French. It has no video calls, diary, clinical records, insurer claims or AI diagnosis, and it is not a medical device. It is free for the physiotherapist. Would home exercise follow-up be a subject for an episode, with no product promotion expected? Demo without an account: https://easyphysio.fr/demo . A one-word "no" is fine.
+
+### 47. Fysioterapeuten
+
+Hello, I am writing because of your journal for Norwegian physiotherapists. EasyPhysio is a French web app for physiotherapists: video exercise programmes, session and pain tracking, about 100 exercises, in English or French. It has no video calls, diary, clinical records, insurer claims or AI diagnosis, and it is not a medical device. It is free for the physiotherapist. Do you write about digital tools from other countries? There is no Norwegian interface. Demo without an account: https://easyphysio.fr/demo . A one-word "no" is fine.
+
+### 48. Fysionett
+
+Hello, I am writing because of your site on injury prevention and training. EasyPhysio is a French web app for physiotherapists: video exercise programmes, session and pain tracking, about 100 exercises, in English or French. It has no video calls, diary, clinical records, insurer claims or AI diagnosis, and it is not a medical device. It is free for the physiotherapist. Would you mention a free tool for physiotherapists? There is no Norwegian interface. Demo without an account: https://easyphysio.fr/demo . A one-word "no" is fine.
+
+### 54. SaaSHub (listing form)
+
+Name: EasyPhysio. Website: https://easyphysio.fr/en . Description: Home exercise software for physiotherapists: assign video exercise programmes, and see sessions done and pain reported. Free for the physiotherapist. English and French.

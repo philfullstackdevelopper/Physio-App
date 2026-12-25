@@ -18,8 +18,8 @@ population. The Nordics stay on the English site only.
 | Guides | 35 | 5 written | no |
 | Printable sheets | 12 | 1 (blank weekly logbook) | no |
 | National figures page | 1 | 0 | no |
-| Contacts checked, each with a draft | 50 | see nl-nordics.csv and nl-contacten-concepten.md | nothing sent |
-| Free software listings | all | see nl-gratis-vermeldingen.md | nothing submitted |
+| Contacts checked, each with a draft | 50 | 53 with a contact route and a draft (some weak fits); see nl-nordics.csv | nothing sent |
+| Free software listings | all | 5 free routes prepared, 1 pending | nothing submitted |
 | AI questions | 15, monthly | 15 written, 1 with a baseline | - |
 | Google clicks, 28 days | 40, then 400, then 1,000 | not measured | - |
 
