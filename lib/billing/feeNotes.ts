@@ -14,6 +14,7 @@ import { countryConfig, instructorCountry, type CurrencyCode } from "./countries
 import { intlTag, libTranslator } from "@/lib/i18n/translator";
 import fr from "@/messages/fr/billing.json";
 import en from "@/messages/en/billing.json";
+import de from "@/messages/de/billing.json";
 
 export type FeeNote = {
   id: string;
@@ -58,7 +59,7 @@ const FIELDS = "id, patient_id, patient_name, instructor_id, period, validated_a
 
 async function toNotes(supabase: SupabaseClient, rows: Row[], locale: Locale = "fr"): Promise<FeeNote[]> {
   if (rows.length === 0) return [];
-  const t = libTranslator(locale, { fr, en }, "feeNote");
+  const t = libTranslator(locale, { fr, en, de }, "feeNote");
   const patientIds = [...new Set(rows.map((r) => r.patient_id).filter((id): id is string => !!id))];
   const kineIds = [...new Set(rows.map((r) => r.instructor_id))];
   const [{ data: patients }, { data: kines }] = await Promise.all([
@@ -115,7 +116,7 @@ export async function loadFeeNote(supabase: SupabaseClient, reviewId: string, lo
 }
 
 export function paymentLabel(n: Pick<FeeNote, "paymentStatus" | "paidAt">, locale: Locale = "fr"): string {
-  const t = libTranslator(locale, { fr, en }, "feeNote");
+  const t = libTranslator(locale, { fr, en, de }, "feeNote");
   if (n.paymentStatus === "paid") {
     return n.paidAt ? t("paidOn", { date: new Date(n.paidAt).toLocaleDateString(intlTag(locale)) }) : t("paid");
   }
