@@ -56,6 +56,7 @@ const EN_GUIDE_SLUGS: Record<string, string> = {
   "kine-mycarenet-2027-belgique": "mycarenet-belgium-physiotherapists-2027",
   "logiciel-exercices-kine-inde": "physiotherapy-exercise-software-india",
   "donnees-patients-physiotherapie-inde": "physiotherapy-patient-data-consent-india",
+  "enregistrement-ncahp-physiotherapeutes": "ncahp-registration-physiotherapists",
 };
 
 const EN_SLUGS: Record<string, string> = {

@@ -25,7 +25,7 @@ export const SOUTH_ASIA_ENGLISH_PAGES: readonly CountryPage[] = [
         table: {
           columns: ["Software", "Price for the physiotherapist", "What to know"],
           rows: [
-            ["PlusPhysio", "₹9,948 a year, or ₹24,900 for the larger plan", "Indian vendor"],
+            ["PlusPhysio", "Free for 10 patient records; ₹9,948 or ₹24,900 a year", "Indian vendor"],
             ["SmartPT", "₹1,099 a month, or ₹5,999 for 12 months", "Indian vendor"],
             ["PhysioCare PMS", "From ₹699 a month, GST included", "Indian vendor"],
             ["Adrine", "₹999 a month for a clinic", "Indian vendor"],

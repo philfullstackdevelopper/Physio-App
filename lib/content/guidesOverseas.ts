@@ -38,6 +38,10 @@ const HEP2GO = "https://www.hep2go.com/";
 const IN_SPDI = "https://www.wipo.int/edocs/lexdocs/laws/en/in/in098en.pdf";
 const IN_DPDP = "https://indiacode.gov.in/server/api/core/bitstreams/52f9ecbb-b927-4ba6-ae6f-ca2fac50d4df/content";
 
+const IN_PIB = "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2346613";
+const IN_PORTAL = "https://swasthyasangam.ncahp.gov.in/ncahp/ApplicationInstructions";
+const IN_ACT = "https://cdnbbsr.s3waas.gov.in/s3feecee9f1643651799ede2740927317a/uploads/2025/07/202507151122014282.pdf";
+
 export const OVERSEAS_GUIDES: Guide[] = [
   {
     slug: "nombre-physiotherapeutes-dans-le-monde",
@@ -2056,7 +2060,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
             table: {
               columns: ["Logiciel", "Prix affiché"],
               rows: [
-                ["PlusPhysio", "9 948 ₹ par an, ou 24 900 ₹ pour l'offre supérieure"],
+                ["PlusPhysio", "Gratuit pour 10 dossiers patients ; 9 948 ₹ par an, ou 24 900 ₹"],
                 ["SmartPT", "1 099 ₹ par mois, ou 5 999 ₹ pour 12 mois"],
                 ["PhysioCare PMS", "à partir de 699 ₹ par mois, GST comprise"],
                 ["Adrine", "999 ₹ par mois pour un cabinet"],
@@ -2101,7 +2105,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
             table: {
               columns: ["Software", "Price shown"],
               rows: [
-                ["PlusPhysio", "₹9,948 a year, or ₹24,900 for the larger plan"],
+                ["PlusPhysio", "Free for 10 patient records; ₹9,948 or ₹24,900 a year"],
                 ["SmartPT", "₹1,099 a month, or ₹5,999 for 12 months"],
                 ["PhysioCare PMS", "from ₹699 a month, GST included"],
                 ["Adrine", "₹999 a month for a clinic"],
@@ -2219,6 +2223,102 @@ export const OVERSEAS_GUIDES: Guide[] = [
         sources: [
           { label: "IT rules on sensitive personal data, 2011, WIPO copy (read 25/12/2026)", url: IN_SPDI },
           { label: "Digital Personal Data Protection Act, 2023, India Code (read 25/12/2026)", url: IN_DPDP },
+        ],
+      },
+    },
+  },
+  {
+    slug: "enregistrement-ncahp-physiotherapeutes",
+    audience: "kine",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    text: {
+      fr: {
+        title: "Inde : s'enregistrer comme physiothérapeute sur Swasthya Sangam (NCAHP)",
+        seoTitle: "Inde : enregistrement NCAHP des physiothérapeutes",
+        summary: "Le portail Swasthya Sangam a été lancé le 7 décembre 2026. Au lancement il ne fonctionne que dans l'Himachal Pradesh, le Gujarat et le Karnataka ; les autres États suivront. On dépose le formulaire R-1 dans l'État où l'on est domicilié, et l'enregistrement vaut cinq ans.",
+        description: "Qui est concerné, dans quels États le portail fonctionne, quelles pièces préparer et ce que la loi de 2021 dit de l'exercice indépendant.",
+        seoDescription: "Physiothérapeutes en Inde : portail Swasthya Sangam, États ouverts, pièces du formulaire R-1 et validité de l'enregistrement.",
+        sections: [
+          {
+            heading: "Où le portail fonctionne-t-il ?",
+            paragraphs: ["Au 7 décembre 2026, dans trois États : Himachal Pradesh, Gujarat et Karnataka. Un Conseil d'État peut figurer dans la liste du portail sans que le portail y soit encore opérationnel. Ailleurs, demandez à votre Conseil d'État quelle voie suivre : les pages officielles lues ne le disent pas."],
+          },
+          {
+            heading: "Quelles pièces préparer (formulaire R-1) ?",
+            paragraphs: ["Le formulaire R-1 concerne les ressortissants indiens diplômés en Inde."],
+            bullets: [
+              "Photo sur fond blanc et pièce d'identité (Aadhaar, passeport ou carte d'électeur).",
+              "Certificats de la 10e et de la 12e année.",
+              "Diplôme de physiothérapie et relevé de notes.",
+              "Certificat médical d'aptitude, lorsqu'il s'applique.",
+              "Selon le cas : justificatif de domicile, attestation de stage, expérience, changement de nom.",
+            ],
+          },
+          {
+            heading: "Combien ça coûte et jusqu'à quand ?",
+            paragraphs: ["Des frais sont prévus et ne sont en principe pas remboursables. Les pages officielles lues n'indiquent ni leur montant ni une date limite ; la loi laisse les frais à chaque État. Ne vous fiez pas aux montants qui circulent sans les vérifier auprès de votre Conseil."],
+          },
+          {
+            heading: "Que dit la loi de 2021 ?",
+            paragraphs: [
+              "Elle décrit le physiothérapeute comme un praticien qui peut exercer de façon indépendante ou en équipe, avec au minimum un diplôme de niveau licence.",
+              "Elle réserve l'exercice des professions reconnues aux personnes enregistrées, et prévoit pour celles qui exerçaient déjà une inscription provisoire dans un délai fixé par règlement (article 38). Au 11 novembre 2026, le règlement sur l'inscription provisoire était encore un projet. Faites vérifier votre situation.",
+            ],
+          },
+          {
+            heading: "Et les exercices à domicile de vos patients ?",
+            paragraphs: ["EasyPhysio est gratuit pour le physiothérapeute : programme en vidéo, suivi des séances et de la douleur. Il ne s'occupe pas de l'enregistrement professionnel et n'est pas lié au NCAHP. Voir [les logiciels d'exercices en Inde](/guides/logiciel-exercices-kine-inde)."],
+          },
+        ],
+        sources: [
+          { label: "Communiqué du gouvernement indien sur Swasthya Sangam, 7 décembre 2026 (lu le 25/12/2026)", url: IN_PIB },
+          { label: "Portail NCAHP : consignes de candidature (lu le 25/12/2026)", url: IN_PORTAL },
+          { label: "NCAHP Act, 2021, Journal officiel (lu le 25/12/2026)", url: IN_ACT },
+        ],
+      },
+      en: {
+        title: "NCAHP registration for physiotherapists: the Swasthya Sangam portal",
+        seoTitle: "NCAHP registration for physiotherapists (2026)",
+        summary: "The Swasthya Sangam portal opened on 7 December 2026. At launch it works only in Himachal Pradesh, Gujarat and Karnataka, with other states to follow. You file Form R-1 through the state where you are domiciled, and registration is valid for five years.",
+        description: "Who it covers, which states the portal works in, which documents to prepare and what the 2021 Act says about independent practice.",
+        seoDescription: "NCAHP registration for physiotherapists: which states are live on Swasthya Sangam, Form R-1 documents and how long it lasts.",
+        sections: [
+          {
+            heading: "Which states are live?",
+            paragraphs: ["As of 7 December 2026, three: Himachal Pradesh, Gujarat and Karnataka. A State Council can appear in the portal's list without the portal being operational there yet. Elsewhere, ask your State Council which route to use: the official pages we read do not say."],
+          },
+          {
+            heading: "Which documents for Form R-1?",
+            paragraphs: ["Form R-1 is regular registration for Indian nationals with an Indian qualification."],
+            bullets: [
+              "A photo on a white background and an ID (Aadhaar, passport or voter ID).",
+              "Class 10 and class 12 certificates.",
+              "Your physiotherapy qualification certificate and transcript.",
+              "A medical fitness certificate, wherever applicable.",
+              "Where applicable: proof of residence, internship or practice certificate, experience, name change.",
+            ],
+          },
+          {
+            heading: "What is the fee, and is there a deadline?",
+            paragraphs: ["There is a fee, non-refundable except as otherwise provided. The official pages we read show neither the amount nor a deadline, and the Act leaves fees to each state. Check any figure you see with your State Council."],
+          },
+          {
+            heading: "What does the 2021 Act say?",
+            paragraphs: [
+              "It describes a physiotherapy professional who can practise independently or as part of a multi-disciplinary team, with at least a bachelor's degree.",
+              "It also limits practice in the recognised categories to registered professionals, and lets people already practising be provisionally registered within a period set by regulations (section 38). On 11 November 2026 the provisional registration rules were still a draft. Check your own position.",
+            ],
+          },
+          {
+            heading: "And your patients' home exercises?",
+            paragraphs: ["EasyPhysio is free for the physiotherapist: video programmes, sessions done and pain reported. It does not handle professional registration and has no link with NCAHP. See [physiotherapy exercise software in India](/guides/logiciel-exercices-kine-inde)."],
+          },
+        ],
+        sources: [
+          { label: "Government of India release on Swasthya Sangam, 7 December 2026 (read 25/12/2026)", url: IN_PIB },
+          { label: "NCAHP portal: application instructions (read 25/12/2026)", url: IN_PORTAL },
+          { label: "NCAHP Act, 2021, official gazette (read 25/12/2026)", url: IN_ACT },
         ],
       },
     },

@@ -23,7 +23,7 @@ Pages shown: the English Wibbi comparison (7 impressions), then French billing g
 
 ## How physiotherapists work
 
-- **Independent practice:** World Physiotherapy records direct access as permitted, with limits (inpatients of other doctors, post-surgical, fracture and neuro cases). The wording of the NCAHP Act on independent practice was **not verified** (official page refused access).
+- **Independent practice:** World Physiotherapy records direct access as permitted, with limits (inpatients of other doctors, post-surgical, fracture and neuro cases). The NCAHP Act, 2021 describes a physiotherapist who can practise independently or in a team (official gazette, original text; later amendments not checked).
 - **Registration:** national NCAHP portal "Swasthya Sangam" opened 7 December 2026. State councils are at different stages.
 - **"Dr" title:** a Kerala High Court judge ruled in January 2026 that it is not reserved to doctors; appeals were admitted on 2 March 2026 ([LiveLaw](https://www.livelaw.in/high-court/kerala-high-court/kerala-high-court-dr-prefix-appeals-ima-iapmr-525155)); no later outcome found. We write "physiotherapist" and take no side.
 - **Pay (weak sources):** home sessions in Bangalore about ₹800 to ₹1,500 ([one provider's guide](https://care.samarth.community/?p=135804)); salaries about ₹20,000 a month from job-site averages.
@@ -91,7 +91,7 @@ The detailed sources and confidence level of each legal line are in the research
 
 ## Not verified
 
-- NCAHP Act wording on who may practise independently.
+- Later amendments to the NCAHP Act, state registration fees and any registration deadline.
 - What ChatGPT and Perplexity answer in India.
 - Search volumes.
 - The GST rate and exemption, the CDSCO device scope.
