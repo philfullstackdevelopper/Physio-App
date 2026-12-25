@@ -16,7 +16,7 @@ const HEIGHT = { fami: 760, refund: 620, cotation: 980, carpimko: 700 } as const
 
 export default function EmbedCode({ tool, slug, title }: { tool: keyof typeof HEIGHT; slug: string; title: string }) {
   const t = useTranslations("home.guides.tools.embed");
-  const en = useLocale() === "en";
+  const en = useLocale() !== "fr";
   const [copied, setCopied] = useState(false);
   const src = `${SITE}${en ? "/en" : ""}/embed/${tool}`;
   const guide = `${SITE}${localizedHref(`/guides/${slug}`, en ? "en" : "fr")}`;

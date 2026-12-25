@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CountryPage({ params }: Props) {
   const page = findCountryPageFr((await params).pays);
   if (!page) notFound();
-  if ((await getLocale()) === "en") redirect("/en/features");
+  if ((await getLocale()) !== "fr") redirect("/en/features");
   const url = bilingualAlternates(`${COUNTRY_PATH_FR}/${page.slug}`, "fr").canonical;
   return <CountryPageView page={page} url={url} locale="fr" />;
 }

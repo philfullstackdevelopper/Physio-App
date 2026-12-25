@@ -2429,15 +2429,15 @@ export const GUIDES: Guide[] = [
     slug: "alternative-medbridge",
     audience: "kine",
     published: "2026-12-09",
-    updated: "2026-12-22",
+    updated: "2026-12-25",
     text: {
       fr: {
         title: "Alternative gratuite à MedBridge pour les kinés",
         summary: "EasyPhysio est une alternative gratuite à MedBridge : là où la formule d'exercices de MedBridge coûte à partir de 169 $ par praticien et par an, EasyPhysio ne coûte rien au kiné, sans limite de patients ni de programmes.",
         faq: [
-          { q: "Combien coûte MedBridge ?", a: "Selon sa page de prix pour les cabinets relevée le 22/12/2026 : 169 $ par praticien et par an pour Care Essentials (100 programmes inclus, puis 1,50 $ chacun) et 209 $ pour Care Elite (programmes illimités). Avec la formation continue, 329 $ et 369 $." },
+          { q: "Combien coûte MedBridge ?", a: "Selon sa page de prix pour les cabinets relevée le 25/12/2026 : 169 $ par praticien et par an pour Care Essentials (100 programmes inclus, puis 1,50 $ chacun) et 209 $ pour Care Elite (programmes illimités). Avec la formation continue, 329 $ et 369 $." },
           { q: "MedBridge a-t-il une formule gratuite ?", a: "Aucune formule gratuite n'est affichée sur sa page de prix. EasyPhysio, lui, est gratuit pour le kiné." },
-          { q: "MedBridge est-il adapté à un kiné en France ?", a: "MedBridge est pensé pour les États-Unis (formation continue, facturation du suivi à distance RTM). EasyPhysio est fait en France, en français et en anglais, avec des données hébergées en France." },
+          { q: "MedBridge est-il adapté à un kiné en France ?", a: "MedBridge est pensé pour les États-Unis. Il dit pouvoir être utilisé partout, mais ses formules pour cabinets n'acceptent que les paiements d'organisations situées aux États-Unis, au Canada ou en Australie (page consultée le 25/12/2026). EasyPhysio est fait en France, en français et en anglais, avec des données hébergées en France." },
         ],
         description:
           "MedBridge : dès 169 $ par praticien et par an, avec 100 programmes inclus. EasyPhysio est gratuit pour le kiné, sans limite de patients. Les différences.",
@@ -2446,7 +2446,7 @@ export const GUIDES: Guide[] = [
             heading: "MedBridge, en bref",
             paragraphs: [
               "MedBridge est une plateforme américaine pour kinésithérapeutes : programmes d'exercices à domicile (plus de 8 000 exercices dans 20 spécialités selon l'éditeur), formation continue et suivi à distance des patients.",
-              "Sur sa page de prix pour les cabinets (2 praticiens ou plus), relevée le 22 décembre 2026, la formule Care Essentials coûte 169 $ par praticien et par an. Elle inclut 100 programmes d'exercices par praticien et par an, mis en commun dans le cabinet, puis 1,50 $ par programme supplémentaire. Care Elite coûte 209 $, avec des programmes illimités. Avec la formation continue, les formules passent à 329 $ et 369 $. Aucune formule gratuite n'est affichée.",
+              "Sur sa page de prix pour les cabinets (2 praticiens ou plus), relevée le 25 décembre 2026, la formule Care Essentials coûte 169 $ par praticien et par an. Elle inclut 100 programmes d'exercices par praticien et par an, mis en commun dans le cabinet, puis 1,50 $ par programme supplémentaire. Care Elite coûte 209 $, avec des programmes illimités. Avec la formation continue, les formules passent à 329 $ et 369 $. Aucune formule gratuite n'est affichée.",
             ],
           },
           {
@@ -2485,65 +2485,211 @@ export const GUIDES: Guide[] = [
           },
         ],
         sources: [
-          { label: "MedBridge : prix pour les cabinets (page officielle, consultée le 22/12/2026)", url: "https://www.medbridge.com/pricing/business" },
+          { label: "MedBridge : prix pour les cabinets (page officielle, consultée le 25/12/2026)", url: "https://www.medbridge.com/pricing/business" },
         ],
       },
       en: {
-        title: "A free MedBridge alternative for physical therapists",
-        summary: "EasyPhysio is a free MedBridge alternative: where MedBridge's exercise plans start at $169 per seat per year, EasyPhysio costs the physio nothing, with no limit on patients or programs.",
-        faq: [
-          { q: "How much does MedBridge cost?", a: "According to its practice pricing page (2+ seats) checked on 22 December 2026: $169 per seat per year for Care Essentials (100 HEP episodes included, then $1.50 each) and $209 for Care Elite (unlimited). Bundled with continuing education, $329 and $369." },
-          { q: "Does MedBridge have a free plan?", a: "No free plan is shown on its pricing page. EasyPhysio is free for the physio." },
-          { q: "Is MedBridge suited to physios outside the US?", a: "MedBridge is built around the US (continuing education, billable RTM). EasyPhysio is made in France, in English and French, with data hosted in the EU." },
-        ],
-        description:
-          "MedBridge starts at $169 per seat per year, with 100 HEP episodes included. EasyPhysio is free for the physio, with unlimited patients. What's different.",
-        sections: [
+        "title": "MedBridge alternatives in 2026: prices and who each one suits",
+        "seoTitle": "MedBridge alternatives in 2026: real prices compared",
+        "seoDescription": "MedBridge starts at $169 per seat a year with 100 programs. Prices of 6 alternatives, read on the vendors' own pages, and when to stay with MedBridge.",
+        "summary": "The cheapest MedBridge alternatives are HEP2go (free to print, $70 a year for Pro) and Exercise Pro Live ($134 a year for one clinician). If you need remote monitoring billing or courses, look at Exercise Pro Live or Physitrack. EasyPhysio, ours, is free for the therapist because patients pay for access, but it does not suit US clinics that need a HIPAA business associate agreement.",
+        "faq": [
           {
-            heading: "MedBridge in short",
-            paragraphs: [
-              "MedBridge is a US platform for physical therapists: home exercise programs (8,000+ exercises across 20 specialties, according to the vendor), continuing education and remote patient monitoring.",
-              "On its pricing page for practices (2+ seats), checked on 22 December 2026, Care Essentials costs $169 per seat per year. It includes 100 HEP episodes per seat per year, pooled across the organisation, then $1.50 per extra episode. Care Elite costs $209, with unlimited HEP episodes. Bundled with continuing education, the plans cost $329 and $369. No free plan is shown.",
-            ],
+            "q": "How much does MedBridge cost?",
+            "a": "On 25 December 2026, a practice (2+ seats) paid $169 per seat a year for Care Essentials or $209 for Care Elite. With continuing education, the prices were $329 and $369. The individual Premium plan was listed at $455 a year and shown at $389."
           },
           {
-            heading: "MedBridge and EasyPhysio, point by point",
-            paragraphs: ["MedBridge is built first for US practices; EasyPhysio is built in France, in English and French, and open to physios in most countries. EasyPhysio hosts health data in France with a [certified health-data host (HDS)](/guides/appli-kine-hebergement-hds)."],
-            table: {
-              columns: ["Criterion", "MedBridge", "EasyPhysio"],
-              rows: [
-                ["Price for the physio", "$169 per seat per year (Care Essentials), $209 (Care Elite)", "€0"],
-                ["Number of programs", "100 per seat per year, then $1.50 each (Care Essentials); unlimited with Care Elite", "No limit"],
-                ["Exercises", "8,000+ according to the vendor", "Filmed exercises, shorter library"],
-                ["Continuing education", "Yes", "No"],
-                ["Billable remote monitoring in the US (RTM)", "Yes", "No"],
-                ["Built first for", "US practices", "Physios in France"],
+            "q": "Does MedBridge have a free trial?",
+            "a": "We found no free trial of the exercise builder on its pricing pages. It offers the first chapter of its courses for free, and 15 remote monitoring or Pathways episodes per seat when you buy an Elite plan."
+          },
+          {
+            "q": "What counts as an episode in MedBridge?",
+            "a": "An episode starts when you add the first exercise, education sheet or outcome questionnaire to a patient's program. Later changes to that episode are free, according to MedBridge."
+          },
+          {
+            "q": "Can I buy MedBridge outside the US?",
+            "a": "MedBridge says it can be used anywhere, but its practice plans only accept payment from organizations in the United States, Canada or Australia. It also says its courses are not accredited outside the US."
+          },
+          {
+            "q": "Which MedBridge alternative supports RTM?",
+            "a": "Exercise Pro Live says remote therapeutic monitoring is on every plan, and Physitrack says it supports it for US clinics. EasyPhysio cannot be used for RTM billing."
+          }
+        ],
+        "description": "Six tools to compare with MedBridge, with the price each vendor published in December 2026 and the cases where MedBridge is still the better buy.",
+        "sections": [
+          {
+            "heading": "Which MedBridge alternative fits your practice?",
+            "paragraphs": [
+              "We make EasyPhysio, so it comes last. Prices are for one clinician, read on each vendor's own page between 22 and 25 December 2026."
+            ],
+            "table": {
+              "columns": [
+                "Tool",
+                "Price for one clinician",
+                "Look at it if"
               ],
-            },
+              "rows": [
+                [
+                  "HEP2go",
+                  "Free, or $70 a year for Pro",
+                  "You mostly print handouts. Email, text and QR codes need Pro"
+                ],
+                [
+                  "Exercise Pro Live",
+                  "$134 a year, or $16.99 a month",
+                  "You want remote monitoring (RTM) at a low price"
+                ],
+                [
+                  "Rehab My Patient",
+                  "£123.34 a year",
+                  "You want a 14-day trial with no card"
+                ],
+                [
+                  "SimpleSet",
+                  "US$14.24 a month",
+                  "Your clinic runs on Jane: see [SimpleSet alternatives](/guides/alternative-simpleset)"
+                ],
+                [
+                  "Physitrack",
+                  "$23.99 a month in the US",
+                  "You want a very large library, or video visits as an add-on: see [Physitrack pricing](/guides/alternative-physitrack)"
+                ],
+                [
+                  "Wibbi",
+                  "Not shown, quote or demo",
+                  "You want over 20,000 exercises and can wait for a quote: see [Wibbi](/guides/alternative-wibbi-physiotec)"
+                ],
+                [
+                  "EasyPhysio (ours)",
+                  "€0, the patient pays",
+                  "You are cash-pay and don't need a HIPAA agreement, or you work outside the US"
+                ]
+              ]
+            }
           },
           {
-            heading: "Who pays, with each tool",
-            paragraphs: [
-              "With MedBridge, the practice pays per seat: on Care Essentials at $169, a 3-physio practice pays $507 a year. The 300 included programs are pooled; at 400 programs in a year, the extra 100 cost $150 ($1.50 each), so $657 in total. At that volume Care Elite works out cheaper, at $627.",
-              "With EasyPhysio, those three physios pay nothing and there is no program quota. The cost sits with the patients who choose follow-up: app access (€{low} to €{high} a month depending on commitment, after a {trial}-day trial) and, to their physio, the program price the physio sets (€{kine} a month by default), paid into the physio's own account with no commission.",
+            "heading": "What MedBridge really costs for a small practice",
+            "paragraphs": [
+              "The $169 plan includes 100 programs per seat a year, shared across the practice. After that, each new program costs $1.50.",
+              "Do the math on new patients, not on seats. At $40 more per seat, Care Elite becomes the cheaper plan once you pass about 127 programs per clinician a year, or roughly 11 a month. Here is a practice with three clinicians:"
             ],
+            "table": {
+              "columns": [
+                "Programs a year",
+                "Care Essentials",
+                "Care Elite"
+              ],
+              "rows": [
+                [
+                  "300 or fewer",
+                  "$507",
+                  "$627"
+                ],
+                [
+                  "380",
+                  "$627",
+                  "$627"
+                ],
+                [
+                  "500",
+                  "$807",
+                  "$627"
+                ],
+                [
+                  "900",
+                  "$1,407",
+                  "$627"
+                ]
+              ]
+            }
           },
           {
-            heading: "What MedBridge does better",
-            paragraphs: [
-              "MedBridge has a far larger exercise library, continuing-education courses, guided care pathways and billable remote therapeutic monitoring (RTM) in the US. EasyPhysio has a shorter library focused on filmed exercises, and offers no courses or telehealth. For a large US practice that bills RTM, MedBridge remains a solid choice. EasyPhysio does not handle US billing codes.",
+            "heading": "MedBridge or EasyPhysio?",
+            "paragraphs": [
+              "The two tools are paid for differently. With MedBridge, the practice pays per seat. With EasyPhysio, the therapist pays nothing and the patients who choose follow-up pay for app access: €{low} to €{high} a month depending on commitment, after a {trial}-day trial. The therapist can also charge for the program (€{kine} a month by default, or nothing) and EasyPhysio takes no commission on it."
             ],
+            "table": {
+              "columns": [
+                "Criterion",
+                "MedBridge",
+                "EasyPhysio"
+              ],
+              "rows": [
+                [
+                  "Programs",
+                  "100 per seat a year, or unlimited with Care Elite",
+                  "No limit"
+                ],
+                [
+                  "Exercises",
+                  "8,000+ according to the vendor",
+                  "A much shorter library of filmed exercises"
+                ],
+                [
+                  "Continuing education",
+                  "Yes, on the bundled plans",
+                  "No"
+                ],
+                [
+                  "RTM billing in the US",
+                  "Yes, $10 per episode on Elite",
+                  "No"
+                ],
+                [
+                  "HIPAA",
+                  "HITRUST certified",
+                  "No business associate agreement: [who that rules out](/home-exercise-software/us)"
+                ]
+              ]
+            }
           },
           {
-            heading: "Try EasyPhysio",
-            paragraphs: [
-              "To compare side by side, open the [demo](/demo): no account needed, fictional patients, and you see what the patient gets on their phone. If you are also weighing Physitrack, see [Physitrack pricing and alternative](/guides/alternative-physitrack); other prices are in the [exercise software price comparison](/guides/comparatif-logiciel-exercices-kine).",
+            "heading": "When you should stay with MedBridge",
+            "paragraphs": [
+              "Changing tools costs you hours. MedBridge is still the sensible choice if one of these is true:"
             ],
+            "bullets": [
+              "you use its courses for your license renewal, since most of the alternatives above sell exercise software without courses (Physitrack says it bundles courses for US clinics);",
+              "you bill RTM and your team already works with its episodes;",
+              "your insurer contracts or your compliance officer ask for a certified vendor;",
+              "you rely on its guided care pathways."
+            ]
           },
+          {
+            "heading": "How to test a replacement in one week",
+            "paragraphs": [
+              "Write down the ten exercises you prescribe most and search for them in the new tool. If three are missing, stop there. Then rebuild two real programs, send them to a colleague's phone, and time yourself.",
+              "Keep both tools until your current patients finish: moving someone mid-program confuses them. Before you cancel, ask MedBridge what happens to your saved programs.",
+              "You can run the same test on ours in the [demo](/demo), with fictional patients and no sign-up. For more tools and prices, see the [full comparison](/guides/comparatif-logiciel-exercices-kine)."
+            ]
+          }
         ],
-        sources: [
-          { label: "MedBridge: pricing for practices (official page, checked 22/12/2026)", url: "https://www.medbridge.com/pricing/business" },
-        ],
+        "sources": [
+          {
+            "label": "MedBridge: practice pricing and FAQ (checked 25/12/2026)",
+            "url": "https://www.medbridge.com/pricing/business"
+          },
+          {
+            "label": "MedBridge: individual pricing (checked 25/12/2026)",
+            "url": "https://www.medbridge.com/pricing"
+          },
+          {
+            "label": "Exercise Pro Live: pricing (checked 25/12/2026)",
+            "url": "https://www.exerciseprolive.com/hep-software-pricing/"
+          },
+          {
+            "label": "SimpleSet: pricing (checked 25/12/2026)",
+            "url": "https://www.simpleset.net/pricing"
+          },
+          {
+            "label": "Rehab My Patient: pricing (checked 22/12/2026)",
+            "url": "https://www.rehabmypatient.com/pricing"
+          },
+          {
+            "label": "Physitrack: comparison of MedBridge alternatives, by the vendor (read 25 December 2026)",
+            "url": "https://www.physitrack.com/insights/best-medbridge-alternatives-physical-therapy"
+          }
+        ]
       },
     },
   },
@@ -2840,16 +2986,16 @@ export const GUIDES: Guide[] = [
   },
   // Recherche « alternative à … » (SEO, 2026-12-09) : prix relevés sur la page officielle de l'éditeur.
   {
-    "slug": "alternative-simpleset",
+    slug: "alternative-simpleset",
     "audience": "kine",
     "published": "2026-12-09",
-    "updated": "2026-12-21",
+    "updated": "2026-12-25",
     "text": {
       "fr": {
         "title": "Alternative gratuite à SimpleSet pour les kinés",
         summary: "EasyPhysio est une alternative gratuite à SimpleSet : SimpleSet coûte 14,24 $ US par praticien et par mois, EasyPhysio ne coûte rien au kiné, sans limite de patients.",
         faq: [
-          { q: "Combien coûte SimpleSet ?", a: "Selon sa page de prix relevée le 22/12/2026 : 14,24 $ US par praticien et par mois (formule Standard, 1 à 15 praticiens), 10 % de remise en annuel." },
+          { q: "Combien coûte SimpleSet ?", a: "Selon sa page de prix relevée le 25/12/2026 : 14,24 $ US par praticien et par mois (formule Standard, 1 à 15 praticiens), 10 % de remise en annuel." },
           { q: "SimpleSet est-il gratuit ?", a: "Seulement pour les étudiants. Pour les kinés en exercice, il y a un essai de 14 jours avec carte bancaire. EasyPhysio est gratuit pour le kiné." },
           { q: "SimpleSet est-il en français ?", a: "Oui, SimpleSet est disponible en 12 langues dont le français. EasyPhysio est en français et en anglais." },
         ],
@@ -2859,7 +3005,7 @@ export const GUIDES: Guide[] = [
             "heading": "SimpleSet, en bref",
             "paragraphs": [
               "SimpleSet est un logiciel canadien de programmes d'exercices, disponible en 12 langues dont le français. Selon l'éditeur : mesures de résultats, vos propres photos et exercices, partage au sein de l'équipe, bibliothèques spécialisées (pédiatrie, périnatalité, amputés, yoga…) et synchronisation avec le logiciel Jane.",
-              "Sur sa page de prix, relevée le 21 décembre 2026 : formule Standard (1 à 15 praticiens) à 14,24 $ US par praticien et par mois, 10 % de remise en annuel ; au-delà de 15 praticiens, sur devis. Essai de 14 jours avec carte bancaire ; gratuit pour les étudiants, pas de formule gratuite pour les kinés en exercice."
+              "Sur sa page de prix, relevée le 25 décembre 2026 : formule Standard (1 à 15 praticiens) à 14,24 $ US par praticien et par mois, 10 % de remise en annuel ; au-delà de 15 praticiens, sur devis. Essai de 14 jours avec carte bancaire ; gratuit pour les étudiants, pas de formule gratuite pour les kinés en exercice."
             ]
           },
           {
@@ -2899,67 +3045,168 @@ export const GUIDES: Guide[] = [
         ],
         "sources": [
           {
-            "label": "SimpleSet : tarifs (page officielle, consultée le 22/12/2026)",
+            "label": "SimpleSet : tarifs (page officielle, consultée le 25/12/2026)",
             "url": "https://www.simpleset.net/pricing"
           }
         ]
       },
-      "en": {
-        "title": "A free SimpleSet alternative for physiotherapists",
-        summary: "EasyPhysio is a free SimpleSet alternative: SimpleSet costs US$14.24 per clinician per month, EasyPhysio costs the physio nothing, with no patient limit.",
-        faq: [
-          { q: "How much does SimpleSet cost?", a: "According to its pricing page checked on 22/12/2026: US$14.24 per seat per month (Standard, 1–15 clinicians), 10% off yearly." },
-          { q: "Is SimpleSet free?", a: "Only for students. Practising clinicians get a 14-day trial with a card. EasyPhysio is free for the physio." },
-          { q: "What languages does SimpleSet support?", a: "12 languages according to the vendor. EasyPhysio is in English and French." },
+      en: {
+        "title": "SimpleSet alternatives in 2026 for small physio clinics",
+        "seoTitle": "SimpleSet alternatives in 2026: prices for small clinics",
+        "seoDescription": "SimpleSet costs US$14.24 per clinician a month. What 1, 4 and 10 clinicians pay with SimpleSet and its alternatives, and which trials need no card.",
+        "summary": "SimpleSet costs US$14.24 per clinician a month, or about US$154 a year with the yearly discount. Exercise Pro Live is cheaper for a team (US$89 per clinician a year for 2 to 5 users), and HEP2go is free if you only print. EasyPhysio, ours, is free for the physio because the patient pays for access. If your clinic runs on Jane, SimpleSet is probably still the better fit.",
+        "faq": [
+          {
+            "q": "How much does SimpleSet cost?",
+            "a": "US$14.24 per clinician a month for 1 to 15 clinicians, with 10% off when you pay yearly, according to its pricing page on 25 December 2026. Larger teams get a quote. Some software directories show other prices."
+          },
+          {
+            "q": "Is SimpleSet free?",
+            "a": "Only for students. Working clinicians get a 14-day trial, and it asks for a credit card."
+          },
+          {
+            "q": "Which SimpleSet alternatives have a trial without a card?",
+            "a": "Rehab My Patient (14 days) and Phydeo (30 days) both say no card is needed. EasyPhysio has a demo you can open without an account."
+          },
+          {
+            "q": "Does SimpleSet work with Jane?",
+            "a": "Yes. SimpleSet announces a sync with Jane on its website. EasyPhysio does not connect to Jane."
+          },
+          {
+            "q": "Which alternatives work in French?",
+            "a": "SimpleSet itself does: it lists 12 languages, including French. EasyPhysio is fully available in French and English."
+          }
         ],
-        "description": "SimpleSet costs US$14.24 per clinician per month. EasyPhysio is free for the physio, with unlimited patients. The differences, honestly.",
+        "description": "What SimpleSet and its alternatives cost for 1, 4 and 10 clinicians, which ones you can try without a card, and when to keep SimpleSet.",
         "sections": [
           {
-            "heading": "SimpleSet in short",
+            "heading": "What 1, 4 or 10 clinicians pay in a year",
             "paragraphs": [
-              "SimpleSet is a Canadian home exercise program software, available in 12 languages. According to the vendor: outcome measures, your own photos and exercises, team sharing, specialty libraries (paediatric, perinatal, amputee, yoga…) and sync with Jane.",
-              "On its pricing page, checked on 21 December 2026: Standard plan (1–15 clinicians) at US$14.24 per seat per month, 10% off when paid yearly; over 15 clinicians, custom quote. 14-day trial with a card; free for students, no free plan for practising clinicians."
-            ]
-          },
-          {
-            "heading": "SimpleSet and EasyPhysio, point by point",
-            "paragraphs": ["SimpleSet is paid per practitioner; with EasyPhysio, the physio pays nothing. EasyPhysio hosts health data in France with a [certified health-data host (HDS)](/guides/appli-kine-hebergement-hds)."],
-            table: {
-              columns: ["Criterion", "SimpleSet", "EasyPhysio"],
-              rows: [
-                ["Price for the physio", "US$14.24 per practitioner per month (1 to 15 practitioners)", "€0"],
-                ["Above 15 practitioners", "On quote", "€0"],
-                ["Trying it", "14 days, bank card required", "[Demo](/demo) with no sign-up, then a free account with no time limit"],
-                ["Languages", "12, including French", "French and English"],
-                ["Specialist libraries", "Paediatrics, perinatal, amputees, yoga…", "No"],
-                ["Practice software link", "Jane", "No"],
+              "We worked out these yearly totals from the prices on each vendor's own page, read between 22 and 25 December 2026. They are before tax and use the yearly price when there is one. We make EasyPhysio, so it comes last."
+            ],
+            "table": {
+              "columns": [
+                "Tool",
+                "1 clinician",
+                "4 clinicians",
+                "10 clinicians"
               ],
-            },
+              "rows": [
+                [
+                  "SimpleSet",
+                  "US$154",
+                  "US$615",
+                  "US$1,538"
+                ],
+                [
+                  "Exercise Pro Live",
+                  "US$134",
+                  "US$356",
+                  "US$790"
+                ],
+                [
+                  "MedBridge Care Essentials",
+                  "Not sold",
+                  "US$676",
+                  "US$1,690"
+                ],
+                [
+                  "EasyPhysio (ours)",
+                  "€0",
+                  "€0",
+                  "€0"
+                ]
+              ]
+            }
           },
           {
-            "heading": "Who pays, with each tool",
+            "heading": "Who pays when the physio pays nothing?",
             "paragraphs": [
-              "With SimpleSet, cost grows with the team: at US$14.24 per clinician per month, a 4-clinician practice pays US$683.52 a year, or US$615.17 with the 10% yearly discount.",
-              "With EasyPhysio, adding a physio to the practice costs nothing. The cost is carried by the patients who subscribe to follow-up: the app (€{low} to €{high} a month depending on commitment, after a {trial}-day trial) and the program their physio bills (€{kine} a month by default, price set by the physio), which goes to the physio in full."
+              "With EasyPhysio, your patients do, and you should know that before you sign up. A patient who chooses follow-up pays for app access: €{low} to €{high} a month depending on commitment, after a {trial}-day trial.",
+              "You can also charge for the program itself, €{kine} a month by default, or set it to zero. That money goes to your own account and we take no commission. If you would rather not ask patients to pay anything, a per-clinician tool like SimpleSet suits you better."
             ]
           },
           {
-            "heading": "What SimpleSet does better",
+            "heading": "Which alternative for which clinic?",
             "paragraphs": [
-              "SimpleSet has specialty libraries we don't have, built-in outcome measures, 12 languages and sync with Jane, widely used in Canada. EasyPhysio has a shorter library focused on filmed exercises, in English and French only. For a Canadian clinic already on Jane, SimpleSet makes sense."
+              "Price is rarely the only reason to switch. Start from what bothers you today:"
+            ],
+            "table": {
+              "columns": [
+                "What you want",
+                "Look at",
+                "Good to know"
+              ],
+              "rows": [
+                [
+                  "To print handouts now and then",
+                  "HEP2go",
+                  "Free version is print only, with 2 saved routines: see [HEP2go](/guides/alternative-hep2go)"
+                ],
+                [
+                  "A lower price for a team",
+                  "Exercise Pro Live",
+                  "US$79 per clinician a year for 6 to 10 users"
+                ],
+                [
+                  "To film your own exercises",
+                  "Phydeo",
+                  "CA$190 a year, 30-day trial with no card"
+                ],
+                [
+                  "A bigger library",
+                  "Physitrack or Wibbi",
+                  "See [Physitrack pricing](/guides/alternative-physitrack) and [Wibbi](/guides/alternative-wibbi-physiotec)"
+                ],
+                [
+                  "Courses for US clinicians",
+                  "MedBridge",
+                  "See [MedBridge alternatives](/guides/alternative-medbridge)"
+                ],
+                [
+                  "No software cost for the clinic",
+                  "EasyPhysio (ours)",
+                  "Patients pay for access. English and French"
+                ]
+              ]
+            }
+          },
+          {
+            "heading": "When you should keep SimpleSet",
+            "paragraphs": [
+              "We would not switch if your clinic is in one of these cases:"
+            ],
+            "bullets": [
+              "you book and chart in Jane, because SimpleSet syncs with it and we don't;",
+              "you treat children, perinatal patients or amputees, because it has dedicated libraries for them;",
+              "your patients need more than English and French;",
+              "you want outcome measures in the same tool."
             ]
           },
           {
-            "heading": "Try EasyPhysio",
+            "heading": "Try before you move your patients",
             "paragraphs": [
-              "To see the instructions the way your patients will read them, open the [demo](/demo): fictional patients, no account needed. Other options and their prices are in the [exercise software price comparison](/guides/comparatif-logiciel-exercices-kine), including [Physitrack](/guides/alternative-physitrack)."
+              "Pick one patient you know well and rebuild their program in the new tool. Then open it on your own phone, the way they would: is the video clear, and can you tell what to do without the clinic's help?",
+              "Our [demo](/demo) shows both sides, physio and patient, with fictional patients and no sign-up. Our library is still short, so check that yours are there. For local rules in Canada, see [exercise software for Canadian physios](/home-exercise-software/canada); for other tools, the [full price comparison](/guides/comparatif-logiciel-exercices-kine)."
             ]
           }
         ],
         "sources": [
           {
-            "label": "SimpleSet: pricing (official page, checked 22/12/2026)",
+            "label": "SimpleSet: pricing (checked 25/12/2026)",
             "url": "https://www.simpleset.net/pricing"
+          },
+          {
+            "label": "Exercise Pro Live: pricing (checked 25/12/2026)",
+            "url": "https://www.exerciseprolive.com/hep-software-pricing/"
+          },
+          {
+            "label": "MedBridge: practice pricing (checked 25/12/2026)",
+            "url": "https://www.medbridge.com/pricing/business"
+          },
+          {
+            "label": "Rehab My Patient: pricing (checked 22/12/2026)",
+            "url": "https://www.rehabmypatient.com/pricing"
           }
         ]
       }

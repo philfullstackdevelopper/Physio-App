@@ -94,7 +94,8 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [Guides (English)](https://easyphysio.fr/en/guides): every guide above also exists in English; the list of addresses is on this page
 - [Free exercise software for physios](https://easyphysio.fr/en/guides/free-exercise-software-for-physios)
 - [A free Physitrack alternative for physiotherapists](https://easyphysio.fr/en/guides/physitrack-alternative)
-- [A free MedBridge alternative for physical therapists](https://easyphysio.fr/en/guides/medbridge-alternative)
+- [MedBridge alternatives in 2026: prices and who each one suits](https://easyphysio.fr/en/guides/medbridge-alternative)
+- [SimpleSet alternatives in 2026 for small physio clinics](https://easyphysio.fr/en/guides/simpleset-alternative)
 - [Free HEP2go alternative for physios: prices and differences](https://easyphysio.fr/en/guides/hep2go-alternative)
 - [Home exercise adherence statistics in physiotherapy](https://easyphysio.fr/en/guides/home-exercise-adherence-statistics)
 - [Physical therapy exercise log: free PDF and Excel](https://easyphysio.fr/en/guides/exercise-log-printable-pdf)

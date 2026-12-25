@@ -35,7 +35,8 @@ const reverseCache = new Map<Locale, Promise<Dict>>();
 async function loadForward(locale: Locale): Promise<Record<string, string>> {
   if (locale === DEFAULT_LOCALE) return {};
   const { CONTENT } = await import("../../i18n/content/load.ts");
-  const raw = CONTENT[locale] ?? {};
+  // Un texte pas encore traduit dans cette langue s'affiche en anglais.
+  const raw = { ...CONTENT.en, ...(CONTENT[locale] ?? {}) };
   return Object.fromEntries(Object.entries(raw).filter(([k]) => !k.startsWith("_")));
 }
 

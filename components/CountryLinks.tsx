@@ -9,8 +9,8 @@ import { localizedHref } from "@/lib/i18n/localizedPaths";
 // Tarifs, À propos). Une page pays ajoutée apparaît ici toute seule.
 export default async function CountryLinks({ intro }: { intro: string }) {
   const locale = await getLocale();
-  const pages = locale === "en" ? COUNTRY_PAGES : COUNTRY_PAGES_FR;
-  const path = locale === "en" ? COUNTRY_PATH : COUNTRY_PATH_FR;
+  const pages = locale === "fr" ? COUNTRY_PAGES_FR : COUNTRY_PAGES;
+  const path = locale === "fr" ? COUNTRY_PATH_FR : COUNTRY_PATH;
   return (
     <p className="mt-4 leading-relaxed text-slate-700">
       {intro}{" "}

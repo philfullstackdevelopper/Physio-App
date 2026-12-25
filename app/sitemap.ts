@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site";
 import { GUIDES } from "@/lib/content/guides";
 import { COUNTRY_PAGES, COUNTRY_PATH } from "@/lib/content/countryPages";
+import { LOCAL_PAGES } from "@/lib/content/local";
 import { COUNTRY_PAGES_FR, COUNTRY_PATH_FR } from "@/lib/content/countryPagesFr";
 import { DEPS, depSlug } from "@/lib/content/kineStats";
 import { bilingualAlternates } from "@/lib/i18n/localizedPaths";
@@ -26,11 +27,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "weekly" | "monthly",
     priority: number,
   ): MetadataRoute.Sitemap => {
-    const { languages } = bilingualAlternates(frPath, "fr");
-    const alternates = { languages: { fr: languages.fr, en: languages.en } };
+    const { "x-default": _default, ...languages } = bilingualAlternates(frPath, "fr").languages;
+    const alternates = { languages };
+    const others = Object.entries(languages as Record<string, string>).filter(([l]) => l !== "fr" && l !== "en");
     return [
       { url: languages.fr, lastModified, changeFrequency, priority, alternates },
       { url: languages.en, lastModified: lastModified > englishPages ? lastModified : englishPages, changeFrequency, priority: Math.round(priority * 0.9 * 10) / 10, alternates },
+      ...others.map(([, url]) => ({ url, lastModified, changeFrequency, priority: Math.round(priority * 0.9 * 10) / 10, alternates })),
     ];
   };
 
@@ -62,6 +65,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...COUNTRY_PAGES_FR.map((c) => ({
       url: bilingualAlternates(`${COUNTRY_PATH_FR}/${c.slug}`, "fr").canonical,
       lastModified: new Date(c.checked ?? "2026-12-24"),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    // Pages écrites pour un pays dans sa langue (lib/content/local).
+    ...LOCAL_PAGES.map(({ path, page }) => ({
+      url: `${base}${path}`,
+      lastModified: new Date(page.checked ?? "2026-12-25"),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),

@@ -2,9 +2,10 @@ import { getTranslations } from "next-intl/server";
 import { CompareTable, RichText } from "@/components/GuideText";
 import JsonLd from "@/components/JsonLd";
 import ProductPage, { PRODUCT_PAGES_CHECKED, ProductSection } from "@/components/ProductPage";
-import type { Locale } from "@/i18n/locales";
+import { INTL_TAGS, type Locale } from "@/i18n/locales";
 import { eurosFR, HIGHEST_PLATFORM_CENTS, KINE_FOLLOW_UP_CENTS, LOWEST_PLATFORM_CENTS, pilotEndLabel, TRIAL_DAYS } from "@/lib/billing/patientPlans";
 import type { CountryPage } from "@/lib/content/countryPages";
+import { bilingualAlternates } from "@/lib/i18n/localizedPaths";
 import { breadcrumbLd, faqLd, graph } from "@/lib/seo/structuredData";
 import { siteConfig } from "@/lib/site";
 
@@ -24,7 +25,6 @@ const plain = (text: string) => text.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1");
 export default async function CountryPageView({ page, url, locale }: { page: CountryPage; url: string; locale: Locale }) {
   const t = await getTranslations("home.productFeatures");
   const tg = await getTranslations("home.guides");
-  const en = locale === "en";
   const faq = page.faq.map((f) => ({ question: f.q, answer: fill(f.a, locale) }));
   const text = "mt-4 max-w-3xl leading-relaxed text-slate-700";
 
@@ -32,7 +32,7 @@ export default async function CountryPageView({ page, url, locale }: { page: Cou
     <ProductPage
       title={page.title}
       answer={page.answer}
-      updated={t("updated", { date: new Date(page.checked ?? PRODUCT_PAGES_CHECKED).toLocaleDateString(en ? "en-GB" : "fr-FR", { dateStyle: "long" }) })}
+      updated={t("updated", { date: new Date(page.checked ?? PRODUCT_PAGES_CHECKED).toLocaleDateString(INTL_TAGS[locale], { dateStyle: "long" }) })}
       demo={t("demo")}
       account={t("account")}
       source={`country-${page.slug}`}
@@ -41,8 +41,8 @@ export default async function CountryPageView({ page, url, locale }: { page: Cou
       <JsonLd
         data={graph(
           breadcrumbLd([
-            { name: siteConfig.name, url: en ? `${siteConfig.url}/en` : siteConfig.url },
-            { name: t("title"), url: `${siteConfig.url}${en ? "/en/features" : "/fonctionnalites"}` },
+            { name: siteConfig.name, url: locale === "fr" ? siteConfig.url : bilingualAlternates("/", locale).canonical },
+            { name: t("title"), url: bilingualAlternates("/fonctionnalites", locale).canonical },
             { name: page.title, url },
           ]),
           faqLd(faq.map((f) => ({ ...f, answer: plain(f.answer) }))),

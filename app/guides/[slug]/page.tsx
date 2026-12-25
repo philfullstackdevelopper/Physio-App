@@ -91,13 +91,13 @@ export default async function GuidePage({ params }: Props) {
     <GuidesShell>
       <JsonLd
         data={graph(
-          articleLd({ url, title: text.title, description: text.description, published: guide.published, updated: guide.updated, locale: locale === "en" ? "en" : "fr" }),
+          articleLd({ url, title: text.title, description: text.description, published: guide.published, updated: guide.updated, locale: locale === "fr" ? "fr" : "en" }),
           breadcrumbLd([
             { name: siteConfig.name, url: `${siteConfig.url}${localizedHref("/", locale)}` },
             { name: t("title"), url: `${siteConfig.url}${guidesHref}` },
             { name: text.title, url },
           ]),
-          ...(guide.tool ? [calculatorLd({ url, name: text.title, description: text.description, locale: locale === "en" ? "en" : "fr" })] : []),
+          ...(guide.tool ? [calculatorLd({ url, name: text.title, description: text.description, locale: locale === "fr" ? "fr" : "en" })] : []),
           // Liens « [texte](/adresse) » réduits à leur texte dans les données.
           ...(text.faq?.length ? [faqLd(text.faq.map((f) => ({ question: f.q, answer: f.a.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1") })))] : []),
         )}
@@ -134,7 +134,7 @@ export default async function GuidePage({ params }: Props) {
             </div>
           )}
 
-          {visuals?.hero && !(visuals.heroFrOnly && locale === "en") && <GuideVisual visual={visuals.hero} locale={locale === "en" ? "en" : "fr"} className="mt-6" />}
+          {visuals?.hero && !(visuals.heroFrOnly && locale !== "fr") && <GuideVisual visual={visuals.hero} locale={locale === "fr" ? "fr" : "en"} className="mt-6" />}
 
           {/* Téléphone et tablette : le bouton juste après la réponse (ou après le
               calculateur). Ordinateur : il reste visible à droite. */}
@@ -163,7 +163,7 @@ export default async function GuidePage({ params }: Props) {
           {guide.tool && <GuideTopicCta slug={slug} audience={guide.audience} className="mt-8 lg:hidden" />}
           {guide.tool && <EmbedCode tool={guide.tool} slug={guide.slug} title={text.title} />}
           {guide.tool === "cotation" && <CotationTable />}
-          {guide.slug === "prix-seance-kine" && <PatientPriceTable lang={locale === "en" ? "en" : "fr"} />}
+          {guide.slug === "prix-seance-kine" && <PatientPriceTable lang={locale === "fr" ? "fr" : "en"} />}
 
           <div className="mt-10 border-t border-slate-200/70 pt-2">
             {text.sections.map((s, i) => (
@@ -183,7 +183,7 @@ export default async function GuidePage({ params }: Props) {
                   </ul>
                 )}
                 {s.table && <CompareTable table={s.table} locale={locale} />}
-                {visuals?.sections?.[i] && <GuideVisual visual={visuals.sections[i]} locale={locale === "en" ? "en" : "fr"} className="mt-8" />}
+                {visuals?.sections?.[i] && <GuideVisual visual={visuals.sections[i]} locale={locale === "fr" ? "fr" : "en"} className="mt-8" />}
               </section>
             ))}
             {text.faq && text.faq.length > 0 && (

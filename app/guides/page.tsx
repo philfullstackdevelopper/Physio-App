@@ -24,7 +24,7 @@ export default async function GuidesPage() {
   const t = await getTranslations("home.guides");
   const ts = await getTranslations("home.kineStats");
   const locale = await getLocale();
-  const cards = GUIDES.map((g) => ({ slug: g.slug, audience: g.audience, thumb: guideThumb(g.slug, locale === "en" ? "en" : "fr"), ...guideText(g, locale) }));
+  const cards = GUIDES.map((g) => ({ slug: g.slug, audience: g.audience, thumb: guideThumb(g.slug, locale === "fr" ? "fr" : "en"), ...guideText(g, locale) }));
   const kine = cards.filter((g) => g.audience === "kine");
   // Guides kiné : ceux qui montrent l'appli (avec vignette) d'abord, puis les règles et tarifs.
   const groups = [

@@ -51,6 +51,8 @@ export function isTrackedPath(pathname: string): boolean {
     const inner = pathname.slice(3) || "/";
     return inner === "/" || ["/guides", "/chiffres-kinesitherapeutes", "/embed", "/kine", "/features", "/pricing", "/about", "/patient-handouts", "/home-exercise-software"].some((p) => inner === p || inner.startsWith(`${p}/`));
   }
+  // Pages publiques des autres langues (« /de », « /de/pricing », « /de/<page> »).
+  if (/^\/(de|nl|es|it|pt)(\/[a-z0-9-]+)?$/.test(pathname)) return true;
   return TRACKED_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
 

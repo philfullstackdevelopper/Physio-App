@@ -17,7 +17,7 @@ const plain = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").
 export default function CotationTable() {
   const t = useTranslations("home.guides.tools.ngapTable");
   const locale = useLocale();
-  const lang = locale === "en" ? "en" : "fr";
+  const lang = locale === "fr" ? "fr" : "en";
   const tag = intlTag(lang);
   const [query, setQuery] = useState("");
   const words = plain(query).split(/\s+/).filter(Boolean);

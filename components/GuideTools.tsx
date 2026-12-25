@@ -248,7 +248,7 @@ export function RefundCalculator() {
   const topUp = mutuelle ? (1 - rate) * base * n : 0;
   const left = Math.max(0, paid - insurance - topUp);
   // Type de séance : remplit le tarif avec le montant NGAP 2026 (métropole).
-  const presets = COTATION_ACTS.map((a) => ({ id: a.id, label: locale === "en" ? a.en : a.fr, price: actAmount(a.coef, KEY_LETTER.metro) }));
+  const presets = COTATION_ACTS.map((a) => ({ id: a.id, label: locale === "fr" ? a.fr : a.en, price: actAmount(a.coef, KEY_LETTER.metro) }));
   const preset = presets.find((p) => p.price.toFixed(2) === s.p);
   const pct = (r: number) => `${Math.round(r * 100)} %`;
   const how = [
@@ -358,7 +358,7 @@ export function CotationCalculator() {
           <select value={act.id} onChange={(e) => set({ a: e.target.value })} className={field}>
             {COTATION_ACTS.map((a) => (
               <option key={a.id} value={a.id}>
-                {a.code} {num(a.coef)} · {locale === "en" ? a.en : a.fr}
+                {a.code} {num(a.coef)} · {locale === "fr" ? a.fr : a.en}
               </option>
             ))}
           </select>

@@ -468,10 +468,14 @@ export const OVERSEAS_GUIDES: Guide[] = [
       fr: {
         title: "La physiothérapie est-elle couverte au Canada ? Public, auto et accidents du travail",
         seoTitle: "Physiothérapie au Canada : ce qui est couvert (2026)",
-        summary: "Cela dépend de la province et de la raison des soins. Les régimes publics couvrent surtout la physiothérapie à l'hôpital et dans les établissements publics ; en clinique privée, c'est en général vous, votre assurance collective, l'assureur auto ou la commission des accidents du travail qui payez.",
+        summary: "En partie, et cela change selon la province. L'Ontario paie si vous avez 65 ans ou plus, 19 ans ou moins, ou besoin de physiothérapie après une opération ou une nuit à l'hôpital dans les 12 derniers mois. La Colombie-Britannique paie 23 $ par visite, seulement avec les prestations supplémentaires. En clinique privée, la facture va en général à vous, à votre assurance collective, à l'assureur auto ou à la commission des accidents du travail.",
         description: "Couverture publique de la physiothérapie par province et territoire, et tarifs publiés par les assureurs auto et les commissions des accidents du travail, lus sur les pages officielles le 25 décembre 2026.",
         seoDescription: "Physiothérapie au Canada : couverture publique par province, tarifs SAAQ, ICBC, MPI, WorkSafeBC, WCB et WSIB.",
         faq: [
+          {
+            q: "L'Ontario paie-t-il la physiothérapie ?",
+            a: "Oui, dans les cliniques financées par la province, si vous avez 65 ans ou plus, 19 ans ou moins, si vous recevez Ontario au travail ou le POSPH, ou dans les 12 mois après une nuit à l'hôpital ou une chirurgie d'un jour pour un problème qui demande de la physiothérapie. C'est alors gratuit."
+          },
           {
             q: "La physiothérapie est-elle couverte par la RAMQ ?",
             a: "Dans les cliniques musculosquelettiques, en déploiement dans certaines régions, les services sont couverts par la RAMQ avec une référence d'un médecin ou d'une infirmière praticienne spécialisée."
@@ -485,7 +489,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
           {
             heading: "Couverture publique par province et territoire",
             paragraphs: [
-              "L'Ontario et le Nunavut ne figurent pas : nous n'avons pas pu lire de page officielle à jour."
+              "Le Nunavut ne figure pas : nous n'avons pas pu lire de page officielle à jour."
             ],
             table: {
               columns: [
@@ -496,6 +500,10 @@ export const OVERSEAS_GUIDES: Guide[] = [
                 [
                   "Québec",
                   "Cliniques musculosquelettiques : couvert par la RAMQ avec référence"
+                ],
+                [
+                  "Ontario",
+                  "Gratuit dans les cliniques financées par la province si vous avez 65 ans ou plus, 19 ans ou moins, si vous recevez Ontario au travail ou le POSPH, ou dans les 12 mois après une nuit à l'hôpital ou une chirurgie d'un jour pour un problème qui demande de la physiothérapie"
                 ],
                 [
                   "Colombie-Britannique",
@@ -511,7 +519,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
                 ],
                 [
                   "Manitoba",
-                  "Couvert à l'hôpital, pas en cabinet privé ; programme hanche et genou sans assurance privée"
+                  "Couvert à l'hôpital, pas en cabinet privé. Exception après une prothèse programmée de hanche ou de genou, sans assurance privée complète : jusqu'à 6 séances individuelles ou 10 en groupe"
                 ],
                 [
                   "Nouveau-Brunswick",
@@ -531,7 +539,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
                 ],
                 [
                   "Yukon",
-                  "Hôpital de Whitehorse, sur référence ; vous payez ce que le régime ne couvre pas"
+                  "Hôpital de Whitehorse, sur référence ; coût non précisé"
                 ],
                 [
                   "Territoires du Nord-Ouest",
@@ -603,6 +611,10 @@ export const OVERSEAS_GUIDES: Guide[] = [
         ],
         sources: [
           {
+            label: "Ontario : cliniques de physiothérapie financées par la province",
+            url: "https://www.ontario.ca/fr/page/cliniques-physiotherapie-finances-par-gouvernement"
+          },
+          {
             label: "British Columbia: MSP supplementary benefits",
             url: "https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/msp/bc-residents/benefits/services-covered-by-msp/supplementary-benefits"
           },
@@ -617,6 +629,10 @@ export const OVERSEAS_GUIDES: Guide[] = [
           {
             label: "Manitoba Health: coverage",
             url: "https://www.gov.mb.ca/health/mhsip/healthcoverage.html"
+          },
+          {
+            label: "Manitoba: physiotherapy after hip and knee replacement (PDF)",
+            url: "https://wrha.mb.ca/files/joint-replacement-post-op-physio-faq.pdf"
           },
           {
             label: "Quebec: musculoskeletal clinics",
@@ -663,6 +679,10 @@ export const OVERSEAS_GUIDES: Guide[] = [
             url: "https://www.alberta.ca/care-first-for-health-care-practitioners"
           },
           {
+            label: "Alberta: Care-First start date",
+            url: "https://www.alberta.ca/care-first-auto-insurance"
+          },
+          {
             label: "WorkSafeBC fee schedules",
             url: "https://www.worksafebc.com/resources/health-care-providers/guides/standard-and-post-surgical-physiotherapy-fee-schedules?lang=en"
           },
@@ -679,10 +699,14 @@ export const OVERSEAS_GUIDES: Guide[] = [
       en: {
         title: "Is physiotherapy covered in Canada? Public, car insurance and work injury rates",
         seoTitle: "Is physiotherapy covered in Canada? 2026 guide by province",
-        summary: "It depends on your province and on why you need it. Public plans mostly cover physiotherapy in hospitals and health authority clinics; private clinics are usually paid by you, a workplace benefit plan, a car insurer or a workers' compensation board.",
+        summary: "Partly, and it changes with the province. Ontario pays if you are 65 or over, 19 or under, or need physiotherapy after surgery or a hospital night in the last 12 months. British Columbia pays $23 a visit, for people with supplementary benefits only. In a private clinic, the bill usually goes to you, your workplace plan, a car insurer or the workers' compensation board.",
         description: "Public physiotherapy coverage by province and territory, plus published car insurance and workers' compensation fees, read on official pages on 25 December 2026.",
         seoDescription: "Public physiotherapy coverage by province, plus ICBC, MPI, SAAQ, WorkSafeBC, WCB and WSIB fees. Official sources.",
         faq: [
+          {
+            q: "Does OHIP cover physiotherapy in Ontario?",
+            a: "Yes, in government-funded clinics, if you are 65 or over, 19 or under, on Ontario Works or the Ontario Disability Support Program, or within 12 months of an overnight hospital stay or day surgery for a condition that needs physiotherapy. There is no fee if you are eligible."
+          },
           {
             q: "Does MSP cover physiotherapy in British Columbia?",
             a: "Only for people with MSP supplementary benefits, generally with adjusted net income under $42,000. MSP pays $23 a visit for up to 10 visits a year, combined with some other therapies, and clinics may charge more."
@@ -700,7 +724,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
           {
             heading: "Public coverage by province and territory",
             paragraphs: [
-              "Ontario and Nunavut are not listed: we could not read a current official page for them."
+              "Nunavut is not listed: we could not read a current official page for it."
             ],
             table: {
               columns: [
@@ -708,6 +732,10 @@ export const OVERSEAS_GUIDES: Guide[] = [
                 "What the public page says"
               ],
               rows: [
+                [
+                  "Ontario",
+                  "Free in government-funded clinics if you are 65 or over, 19 or under, on Ontario Works or ODSP, or within 12 months of an overnight hospital stay or day surgery for a condition that needs physiotherapy"
+                ],
                 [
                   "British Columbia",
                   "Supplementary benefit holders only: $23 a visit, 10 visits a year shared with other therapies"
@@ -722,7 +750,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
                 ],
                 [
                   "Manitoba",
-                  "Hospital physiotherapy insured, private practice not. Hip and knee replacement program for people without private insurance"
+                  "Hospital physiotherapy insured, private practice not. Exception after elective hip or knee replacement, without full private insurance: up to 6 individual or 10 group sessions"
                 ],
                 [
                   "Quebec",
@@ -746,7 +774,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
                 ],
                 [
                   "Yukon",
-                  "Whitehorse hospital, with referral; you pay what Yukon Health Care does not cover"
+                  "Whitehorse hospital, with referral; cost not stated"
                 ],
                 [
                   "Northwest Territories",
@@ -827,6 +855,10 @@ export const OVERSEAS_GUIDES: Guide[] = [
         ],
         sources: [
           {
+            label: "Ontario: government-funded physiotherapy clinics",
+            url: "https://www.ontario.ca/page/physiotherapy-clinics-government-funded"
+          },
+          {
             label: "British Columbia: MSP supplementary benefits",
             url: "https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/msp/bc-residents/benefits/services-covered-by-msp/supplementary-benefits"
           },
@@ -841,6 +873,10 @@ export const OVERSEAS_GUIDES: Guide[] = [
           {
             label: "Manitoba Health: coverage",
             url: "https://www.gov.mb.ca/health/mhsip/healthcoverage.html"
+          },
+          {
+            label: "Manitoba: physiotherapy after hip and knee replacement (PDF)",
+            url: "https://wrha.mb.ca/files/joint-replacement-post-op-physio-faq.pdf"
           },
           {
             label: "Quebec: musculoskeletal clinics",
@@ -885,6 +921,10 @@ export const OVERSEAS_GUIDES: Guide[] = [
           {
             label: "Alberta: Care-First",
             url: "https://www.alberta.ca/care-first-for-health-care-practitioners"
+          },
+          {
+            label: "Alberta: Care-First start date",
+            url: "https://www.alberta.ca/care-first-auto-insurance"
           },
           {
             label: "WorkSafeBC fee schedules",
