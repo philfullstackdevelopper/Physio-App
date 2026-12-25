@@ -89,7 +89,11 @@ const CORE_PAGES = ["/", "/fonctionnalites", "/tarifs", "/a-propos"];
 
 /** Adresses traduites des pages principales ; sans traduction, l'adresse anglaise.
  *  À fixer avant d'ouvrir la langue : une adresse publiée ne change plus. */
-const LOCAL_SLUGS: Partial<Record<Locale, Record<string, string>>> = {};
+const LOCAL_SLUGS: Partial<Record<Locale, Record<string, string>>> = {
+  es: { "/fonctionnalites": "/funciones", "/tarifs": "/precios", "/a-propos": "/quienes-somos" },
+  it: { "/fonctionnalites": "/funzionalita", "/tarifs": "/prezzi", "/a-propos": "/chi-siamo" },
+  pt: { "/fonctionnalites": "/funcionalidades", "/tarifs": "/precos", "/a-propos": "/quem-somos" },
+};
 
 const isExtra = (locale: string): locale is Locale =>
   locale !== "fr" && locale !== "en" && (VISIBLE_LOCALES as readonly string[]).includes(locale);
