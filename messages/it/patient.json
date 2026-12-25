@@ -177,7 +177,7 @@
   },
   "consent": {
     "_review": "Bozza di traduzione: da far rivedere a un avvocato prima del lancio",
-    "healthData": "Acconsento al trattamento dei miei dati sanitari (patologia, sensazioni, storia clinica) da parte del mio fisioterapista e di EasyPhysio per il mio monitoraggio, secondo l'<link>informativa sulla privacy</link>.",
+    "healthData": "Acconsento al trattamento dei miei dati sanitari (patologia, sensazioni, storia clinica) da parte del mio fisioterapista e di EasyPhysio per il mio monitoraggio, secondo l’<link>informativa sulla privacy</link>.",
     "required": "Spunta la casella del consenso per continuare.",
     "cguAccept": "Continuando, accetti le <link>Condizioni d'uso</link> di EasyPhysio."
   },

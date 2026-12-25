@@ -243,7 +243,7 @@ export const pt: LocalPage[] = [
       "Quem tem de se registar na ERS antes de atender, incluindo domicílios e telemedicina, e quanto custa a taxa de registo.",
     title: "Um fisioterapeuta tem de se registar na ERS?",
     answer:
-      Sim, se for o responsável pela prestação de cuidados, por exemplo se emitir faturas próprias aos utentes ou tiver acordos ou convenções. O registo é feito antes de começar a atender, também para domicílios e cuidados à distância.",
+      "Sim, se for o responsável pela prestação de cuidados, por exemplo se emitir faturas próprias aos utentes ou tiver acordos ou convenções. O registo é feito antes de começar a atender, também para domicílios e cuidados à distância.",
     sections: [
       {
         heading: "Quem e o quê",

@@ -10,7 +10,7 @@ Details: docs/seo/pays/ in the worktree. Goal: at least France's level, split by
 | 2026-12-25 | Italy: same, country page + 5 guides, 15 contacts | No | Done (drafts), final checks running |
 | 2026-12-25 | Portugal: interface, exercise content, country page + 5 guides | No | Done (drafts), second wording pass on the pages running |
 | 2026-12-25 | Portugal: rules, lawyer questions, 17 contacts, 15 AI questions | No | Done (partly from search summaries) |
-| 2026-12-30 | Done / France-minimum table and country split in south-europe-plan.md | No | To do |
+| 2026-12-30 | Done / France-minimum table and country split in south-europe-plan.md | No | Done 25 December |
 | 2027-01-05 | Free listings: one prepared text per site and per country | No (submitting does) | To do |
 | 2027-01-08 | Spain: printable exercise log and pain diary in Spanish | No | To do |
 | 2027-01-12 | Spain: comparison, features and pricing pages in Spanish | No | To do |
