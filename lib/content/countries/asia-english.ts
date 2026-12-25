@@ -40,7 +40,7 @@ export const ASIA_ENGLISH_PAGES: readonly CountryPage[] = [
         paragraphs: [],
         bullets: [
           "Your clinic requires patient data to stay in Hong Kong.",
-          "Your patients need the app in Chinese: it is in English and French only.",
+          "Your patients need the app in Chinese: it is in English, French, German and Dutch only.",
           "You want notes, bookings, billing or video consultations: EasyPhysio has none of them.",
         ],
       },
@@ -84,7 +84,7 @@ export const ASIA_ENGLISH_PAGES: readonly CountryPage[] = [
         paragraphs: [],
         bullets: [
           "Your centre requires patient data to stay in Malaysia.",
-          "Your patients need the app in Malay, Chinese or Tamil: it is in English and French only.",
+          "Your patients need the app in Malay, Chinese or Tamil: it is in English, French, German and Dutch only.",
           "You want notes, bookings, billing or video consultations: EasyPhysio has none of them.",
         ],
       },

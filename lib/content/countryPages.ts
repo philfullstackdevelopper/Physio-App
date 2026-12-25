@@ -153,7 +153,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
     faq: [
       { q: "Is there other free exercise software I could use in Ireland?", a: "Yes. When we checked on 24/12/2026, VALD offered MoveHealth free, and Rehab Guru had a free plan for up to 6 clients. EasyPhysio has no client limit, but the patient pays for access after {pilot}." },
       { q: "Do patients pay to use it?", a: "Not until {pilot}. After that, €{low} to €{high} a month depending on commitment, plus the price you set for your programme (€{kine} by default). There is a {trial}-day free trial." },
-      { q: "Is it in English?", a: "Yes. The whole app is in English and French, and each person picks their language." },
+      { q: "Is it in English?", a: "Yes. The whole app is in English, French, German and Dutch, and each person picks their language." },
       { q: "Do patients need to install anything?", a: "No. They open your link or QR code in their phone's browser." },
     ],
     sources: [
@@ -202,7 +202,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
       {
         heading: "When is it the wrong choice?",
         bullets: [
-          "Your patients read Maltese or Italian only: the app is in English and French.",
+          "Your patients read Maltese or Italian only: the app is in English, French, German and Dutch.",
           "You want bookings, clinical notes or video consultations: EasyPhysio has none of them.",
           "You need a library of thousands of exercises: ours is much smaller, though you can add your own videos.",
         ],
@@ -227,7 +227,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
     metaTitle: "Home exercise software for physios in Cyprus, next to GeSY",
     description: "GeSY covers a limited number of physio sessions. Free software in English to follow your patient's exercises at home in Cyprus, and what it doesn't do.",
     title: "Home exercise software for physios in Cyprus",
-    answer: "EasyPhysio is free for physiotherapists in Cyprus. It covers what happens between sessions: you send a programme with exercise videos, and you see the sessions done and the pain reported. It is in English and French, not in Greek, and it does not handle GeSY referrals or claims.",
+    answer: "EasyPhysio is free for physiotherapists in Cyprus. It covers what happens between sessions: you send a programme with exercise videos, and you see the sessions done and the pain reported. It is in English, French, German and Dutch, not in Greek, and it does not handle GeSY referrals or claims.",
     sections: [
       {
         heading: "Why does the home programme matter under GeSY?",
@@ -256,7 +256,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
       {
         heading: "When is it the wrong choice?",
         bullets: [
-          "Your patients read Greek only: the app is in English and French.",
+          "Your patients read Greek only: the app is in English, French, German and Dutch.",
           "You are looking for GeSY billing, bookings or clinical notes: you need practice software for that.",
           "You need a library of thousands of exercises: ours is much smaller, though you can add your own videos.",
         ],

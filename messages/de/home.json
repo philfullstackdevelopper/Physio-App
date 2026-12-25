@@ -634,7 +634,7 @@
       "exercises": "Übungen",
       "exercisesV": "{count} auf Video, dazu Ihre eigenen",
       "languages": "Sprachen",
-      "languagesV": "Deutsch, Englisch und Französisch, von jeder Person selbst gewählt",
+      "languagesV": "Deutsch, Englisch, Französisch und Niederländisch, von jeder Person selbst gewählt",
       "devices": "Geräte",
       "devicesV": "Browser auf Computer, Tablet oder Handy",
       "data": "Gesundheitsdaten",
@@ -655,7 +655,7 @@
     },
     "abroad": {
       "title": "Kann ich es in meinem Land nutzen?",
-      "body": "Sehr wahrscheinlich. Die gesamte App gibt es auf Deutsch, Englisch und Französisch, und Physios in den meisten Ländern können sich mit ihrer beruflichen Registrierungsnummer anmelden.",
+      "body": "Sehr wahrscheinlich. Die gesamte App gibt es auf Deutsch, Englisch, Französisch und Niederländisch, und Physios in den meisten Ländern können sich mit ihrer beruflichen Registrierungsnummer anmelden.",
       "b1": "In {payout} Ländern, darunter Großbritannien, Irland, USA, Kanada, Australien und Neuseeland, können Sie für Ihr Programm auf Ihr Bankkonto bezahlt werden.",
       "b2": "Anderswo funktioniert die App genauso, aber Ihr Programm ist für den Patienten kostenlos.",
       "b3": "Die Daten werden gemäß DSGVO in Frankreich gespeichert. Wir behaupten keine HIPAA-Konformität: Prüfen Sie die Gesundheitsdaten-Regeln Ihres Landes, bevor Sie einen Patienten einladen.",
@@ -709,7 +709,7 @@
       "b2": "Das Programm wird direkt an den Physio gezahlt. EasyPhysio nimmt keine Provision; nur die Kartengebühren von Stripe gehen ab.",
       "b3": "Der Physio legt den Preis fest, von 0 bis 500 € pro Monat. Bei 0 € zahlt der Patient nur den Zugang."
     },
-    "abroad": "Außerhalb Frankreichs zahlen Sie ebenfalls in Euro. Die App gibt es auf Deutsch, Englisch und Französisch. Lokale Preise und Regeln:",
+    "abroad": "Außerhalb Frankreichs zahlen Sie ebenfalls in Euro. Die App gibt es auf Deutsch, Englisch, Französisch und Niederländisch. Lokale Preise und Regeln:",
     "calcTitle": "Und was erhalte ich?",
     "compare": "Und andere Software? <link>Vergleichen Sie die Preise, entnommen von den Websites der Anbieter</link>.",
     "faqTitle": "Häufige Fragen",
@@ -803,7 +803,7 @@
     "facts": {
       "title": "Die wichtigsten Fakten",
       "what": "Was es ist",
-      "whatV": "Eine Web-App für Physios und Patienten, auf Computer, Tablet und Handy, auf Deutsch, Französisch und Englisch. Nichts zu installieren.",
+      "whatV": "Eine Web-App für Physios und Patienten, auf Computer, Tablet und Handy, auf Deutsch, Französisch, Englisch und Niederländisch. Nichts zu installieren.",
       "open": "Ist die App verfügbar?",
       "openV": "Ja. Physios können seit November 2026 in Frankreich und seit Dezember 2026 in den meisten Ländern ein Konto erstellen.",
       "price": "Preis für Physios",
@@ -839,7 +839,7 @@
       "signature": "Philippe Maupain, Gründer von EasyPhysio"
     },
     "fit": {
-      "abroad": "EasyPhysio gibt es auf Deutsch, Englisch und Französisch, mit Preisen in Euro. Seiten nach Land:",
+      "abroad": "EasyPhysio gibt es auf Deutsch, Englisch, Französisch und Niederländisch, mit Preisen in Euro. Seiten nach Land:",
       "title": "Für wen ist es gedacht?",
       "yes": "Es passt, wenn Sie",
       "y1": "ein Video-Übungsprogramm verschicken möchten, ohne ein Abonnement zu bezahlen;",

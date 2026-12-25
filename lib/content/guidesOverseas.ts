@@ -605,7 +605,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
           {
             heading: "Pour les physiothérapeutes",
             paragraphs: [
-              "Nous éditons EasyPhysio, une application de programmes d'exercices en français et en anglais : voir [ce qu'elle fait et coûte au Canada](/en/home-exercise-software/canada)."
+              "Nous éditons EasyPhysio, une application de programmes d'exercices en français, en anglais, en allemand et en néerlandais : voir [ce qu'elle fait et coûte au Canada](/en/home-exercise-software/canada)."
             ]
           }
         ],
@@ -849,7 +849,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
           {
             heading: "For physiotherapists",
             paragraphs: [
-              "We make EasyPhysio, a home exercise program app in English and French: see [what it does and costs in Canada](/en/home-exercise-software/canada)."
+              "We make EasyPhysio, a home exercise program app in English, French, German and Dutch: see [what it does and costs in Canada](/en/home-exercise-software/canada)."
             ]
           }
         ],
@@ -2168,7 +2168,7 @@ OVERSEAS_GUIDES.push(
           {
             heading: "Et EasyPhysio ?",
             paragraphs: [
-              "Les données de santé et de suivi sont en France, chez un [hébergeur certifié pour les données de santé](/guides/appli-kine-hebergement-hds) (certification française, pas canadienne). La connexion (nom et e-mail) passe par Clerk, aux États-Unis, et les paiements par Stripe. Nous n'avons pas de contrat de traitement prêt à signer adapté à une loi canadienne. L'application existe en français et en anglais.",
+              "Les données de santé et de suivi sont en France, chez un [hébergeur certifié pour les données de santé](/guides/appli-kine-hebergement-hds) (certification française, pas canadienne). La connexion (nom et e-mail) passe par Clerk, aux États-Unis, et les paiements par Stripe. Nous n'avons pas de contrat de traitement prêt à signer adapté à une loi canadienne. L'application existe en français, en anglais, en allemand et en néerlandais.",
             ],
           },
         ],
@@ -2208,7 +2208,7 @@ OVERSEAS_GUIDES.push(
           {
             heading: "What about EasyPhysio?",
             paragraphs: [
-              "Health and follow-up data are held in France with a [host certified for health data](/guides/appli-kine-hebergement-hds) (a French certification, not a Canadian one). Sign-in (name and e-mail) goes through Clerk in the United States, and payments through Stripe. We have no ready-made processing agreement drafted for a Canadian law. The app is available in English and French. More on [exercise software in Canada](/home-exercise-software/canada).",
+              "Health and follow-up data are held in France with a [host certified for health data](/guides/appli-kine-hebergement-hds) (a French certification, not a Canadian one). Sign-in (name and e-mail) goes through Clerk in the United States, and payments through Stripe. We have no ready-made processing agreement drafted for a Canadian law. The app is available in English, French, German and Dutch. More on [exercise software in Canada](/home-exercise-software/canada).",
             ],
           },
         ],

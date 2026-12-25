@@ -102,6 +102,7 @@ const CORE_PAGES = ["/", "/fonctionnalites", "/tarifs", "/a-propos"];
  *  À fixer avant d'ouvrir la langue : une adresse publiée ne change plus. */
 const LOCAL_SLUGS: Partial<Record<Locale, Record<string, string>>> = {
   de: { "/fonctionnalites": "/funktionen", "/tarifs": "/preise", "/a-propos": "/ueber-uns" },
+  nl: { "/fonctionnalites": "/functies", "/tarifs": "/prijzen", "/a-propos": "/over-ons" },
 };
 
 const isExtra = (locale: string): locale is Locale =>
