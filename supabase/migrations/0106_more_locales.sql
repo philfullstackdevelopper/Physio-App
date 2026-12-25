@@ -1,8 +1,8 @@
 -- Physio-App — Migration 0106 : autoriser d'autres langues d'interface
 -- (Philippe, 2026-12-25 : « adapt easyphysio to their specific language »).
 --
--- PAS ENCORE APPLIQUÉE : attend l'accord de Philippe. À appliquer avant de
--- rendre visible une nouvelle langue (READY_LOCALES, i18n/locales.ts).
+-- APPLIQUÉE sur Scalingo le 2026-12-25 (accord de Philippe, essai annulé
+-- d'abord), avant la mise en ligne de l'allemand.
 --
 -- Ce que fait cette migration, en clair :
 --   - app_users.locale accepte n'importe quel code de langue en deux lettres
