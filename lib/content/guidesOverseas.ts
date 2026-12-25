@@ -494,47 +494,47 @@ export const OVERSEAS_GUIDES: Guide[] = [
               ],
               rows: [
                 [
-                  "[Québec](https://www.quebec.ca/en/health/health-system-and-services/service-organization/musculoskeletal-clinic)",
+                  "Québec",
                   "Cliniques musculosquelettiques : couvert par la RAMQ avec référence"
                 ],
                 [
-                  "[Colombie-Britannique](https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/msp/bc-residents/benefits/services-covered-by-msp/supplementary-benefits)",
+                  "Colombie-Britannique",
                   "Bénéficiaires des prestations supplémentaires : 23 $ par visite, 10 visites par an avec d'autres thérapies"
                 ],
                 [
-                  "[Alberta](https://www.albertahealthservices.ca/rehab/page17783.aspx)",
+                  "Alberta",
                   "Après une fracture, une chirurgie orthopédique ou une prothèse de hanche ou de genou depuis moins de 12 semaines ; sinon programmes à faible revenu"
                 ],
                 [
-                  "[Saskatchewan](https://www.saskatchewan.ca/residents/health/prescription-drug-plans-and-health-coverage/health-benefits-coverage/fully-covered-services)",
+                  "Saskatchewan",
                   "Couvert dans les hôpitaux, foyers, organismes communautaires et cliniques privées sous contrat"
                 ],
                 [
-                  "[Manitoba](https://www.gov.mb.ca/health/mhsip/healthcoverage.html)",
-                  "Couvert à l'hôpital, pas en cabinet privé ; [programme hanche et genou](https://professionals.wrha.mb.ca/community-resources/specialized-rehabilitation/private-physiotherapy/) sans assurance privée"
+                  "Manitoba",
+                  "Couvert à l'hôpital, pas en cabinet privé ; programme hanche et genou sans assurance privée"
                 ],
                 [
-                  "[Nouveau-Brunswick](https://horizonnb.ca/services/support-and-therapy/physiotherapy)",
+                  "Nouveau-Brunswick",
                   "Service du réseau Horizon ; coût non précisé"
                 ],
                 [
-                  "[Nouvelle-Écosse](https://nshealth.ca/clinics-programs-and-services/physiotherapy)",
+                  "Nouvelle-Écosse",
                   "Service de la régie de santé ; coût non précisé"
                 ],
                 [
-                  "[Île-du-Prince-Édouard](https://www.princeedwardisland.ca/en/information/health-pei/home-care-program)",
+                  "Île-du-Prince-Édouard",
                   "Soins à domicile selon l'évaluation des besoins ; coût non précisé"
                 ],
                 [
-                  "[Terre-Neuve-et-Labrador](https://www.gov.nl.ca/hcs/mcp/hospitalplan/)",
+                  "Terre-Neuve-et-Labrador",
                   "Les services externes assurés des hôpitaux incluent la physiothérapie"
                 ],
                 [
-                  "[Yukon](https://yukonhospitals.ca/en/whitehorse-general-hospital/programs-and-services/medical-rehabilitation-services)",
+                  "Yukon",
                   "Hôpital de Whitehorse, sur référence ; vous payez ce que le régime ne couvre pas"
                 ],
                 [
-                  "[Territoires du Nord-Ouest](https://www.nthssa.ca/en/services/rehabilitation-services/physiotherapy)",
+                  "Territoires du Nord-Ouest",
                   "Service public, sans référence ; coût non précisé"
                 ]
               ]
@@ -552,19 +552,19 @@ export const OVERSEAS_GUIDES: Guide[] = [
               ],
               rows: [
                 [
-                  "[SAAQ, Québec](https://saaq.gouv.qc.ca/blob/saaq/documents/publications/death-benefits-table.pdf)",
-                  "Jusqu'à 65 $ par traitement prescrit (2026), avec [autorisation préalable](https://saaq.gouv.qc.ca/en/extranet-sante/indemnisation-accidentes-route/professionnels-physiotherapie)"
+                  "SAAQ, Québec",
+                  "Jusqu'à 65 $ par traitement prescrit (2026), avec autorisation préalable"
                 ],
                 [
-                  "[ICBC, Colombie-Britannique](https://partners.icbc.com/assets/2wSkk2HQZJ9e3xvSXTSIhH/fee-schedule-health-care-providers.pdf)",
+                  "ICBC, Colombie-Britannique",
                   "154 $ la première visite, 97 $ la visite standard (dès le 27 septembre 2026)"
                 ],
                 [
-                  "[MPI, Manitoba](https://apps.mpi.mb.ca/HealthCare/Physiotherapy/Physiotherapy%20-%20Rates.pdf)",
+                  "MPI, Manitoba",
                   "101 $ l'évaluation, 85 $ le suivi (avril 2026 à mars 2027)"
                 ],
                 [
-                  "[Alberta](https://www.alberta.ca/care-first-for-health-care-practitioners)",
+                  "Alberta",
                   "Régime Care-First à partir du 1er janvier 2027 : soins préapprouvés jusqu'à 12 semaines"
                 ]
               ]
@@ -580,15 +580,15 @@ export const OVERSEAS_GUIDES: Guide[] = [
               ],
               rows: [
                 [
-                  "[WorkSafeBC](https://www.worksafebc.com/resources/health-care-providers/guides/standard-and-post-surgical-physiotherapy-fee-schedules?lang=en)",
+                  "WorkSafeBC",
                   "196 $ l'évaluation, 95 $ le traitement (avril 2026 à mars 2027)"
                 ],
                 [
-                  "[WCB Alberta](https://www.wcb.ab.ca/assets/pdfs/providers/Physiotherapy_contract_reference_guide.pdf)",
+                  "WCB Alberta",
                   "80 $ l'évaluation, 50 $ la visite de phase 2"
                 ],
                 [
-                  "[WSIB, Ontario](https://www.wsib.ca/en/fee-schedule-physiotherapy)",
+                  "WSIB, Ontario",
                   "32,36 $ la visite, frais de programme de soins à part"
                 ]
               ]
@@ -709,47 +709,47 @@ export const OVERSEAS_GUIDES: Guide[] = [
               ],
               rows: [
                 [
-                  "[British Columbia](https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/msp/bc-residents/benefits/services-covered-by-msp/supplementary-benefits)",
+                  "British Columbia",
                   "Supplementary benefit holders only: $23 a visit, 10 visits a year shared with other therapies"
                 ],
                 [
-                  "[Alberta](https://www.albertahealthservices.ca/rehab/page17783.aspx)",
+                  "Alberta",
                   "Funded after a fracture, orthopaedic surgery or hip or knee replacement in the last 12 weeks; otherwise low-income programs"
                 ],
                 [
-                  "[Saskatchewan](https://www.saskatchewan.ca/residents/health/prescription-drug-plans-and-health-coverage/health-benefits-coverage/fully-covered-services)",
+                  "Saskatchewan",
                   "Fully covered in hospitals, special care homes, community agencies and contracted private clinics"
                 ],
                 [
-                  "[Manitoba](https://www.gov.mb.ca/health/mhsip/healthcoverage.html)",
-                  "Hospital physiotherapy insured, private practice not. [Hip and knee replacement program](https://professionals.wrha.mb.ca/community-resources/specialized-rehabilitation/private-physiotherapy/) for people without private insurance"
+                  "Manitoba",
+                  "Hospital physiotherapy insured, private practice not. Hip and knee replacement program for people without private insurance"
                 ],
                 [
-                  "[Quebec](https://www.quebec.ca/en/health/health-system-and-services/service-organization/musculoskeletal-clinic)",
+                  "Quebec",
                   "Musculoskeletal clinics, rolling out in some regions: covered by RAMQ with a referral"
                 ],
                 [
-                  "[New Brunswick](https://horizonnb.ca/services/support-and-therapy/physiotherapy)",
+                  "New Brunswick",
                   "Horizon network physiotherapy; cost not stated"
                 ],
                 [
-                  "[Nova Scotia](https://nshealth.ca/clinics-programs-and-services/physiotherapy)",
+                  "Nova Scotia",
                   "Health authority physiotherapy; cost not stated"
                 ],
                 [
-                  "[Prince Edward Island](https://www.princeedwardisland.ca/en/information/health-pei/home-care-program)",
+                  "Prince Edward Island",
                   "Home care physiotherapy on assessed need; cost not stated"
                 ],
                 [
-                  "[Newfoundland and Labrador](https://www.gov.nl.ca/hcs/mcp/hospitalplan/)",
+                  "Newfoundland and Labrador",
                   "Insured hospital outpatient services include physiotherapy"
                 ],
                 [
-                  "[Yukon](https://yukonhospitals.ca/en/whitehorse-general-hospital/programs-and-services/medical-rehabilitation-services)",
+                  "Yukon",
                   "Whitehorse hospital, with referral; you pay what Yukon Health Care does not cover"
                 ],
                 [
-                  "[Northwest Territories](https://www.nthssa.ca/en/services/rehabilitation-services/physiotherapy)",
+                  "Northwest Territories",
                   "Health authority physiotherapy, self-referral accepted; cost not stated"
                 ]
               ]
@@ -767,19 +767,19 @@ export const OVERSEAS_GUIDES: Guide[] = [
               ],
               rows: [
                 [
-                  "[ICBC, British Columbia](https://partners.icbc.com/assets/2wSkk2HQZJ9e3xvSXTSIhH/fee-schedule-health-care-providers.pdf)",
+                  "ICBC, British Columbia",
                   "$154 initial visit, $97 standard visit (from 27 September 2026)"
                 ],
                 [
-                  "[MPI, Manitoba](https://apps.mpi.mb.ca/HealthCare/Physiotherapy/Physiotherapy%20-%20Rates.pdf)",
+                  "MPI, Manitoba",
                   "$101 assessment, $85 follow-up (April 2026 to March 2027)"
                 ],
                 [
-                  "[SAAQ, Quebec](https://saaq.gouv.qc.ca/blob/saaq/documents/publications/death-benefits-table.pdf)",
-                  "Up to $65 per prescribed treatment in 2026, with [prior authorisation](https://saaq.gouv.qc.ca/en/extranet-sante/indemnisation-accidentes-route/professionnels-physiotherapie)"
+                  "SAAQ, Quebec",
+                  "Up to $65 per prescribed treatment in 2026, with prior authorisation"
                 ],
                 [
-                  "[Alberta](https://www.alberta.ca/care-first-for-health-care-practitioners)",
+                  "Alberta",
                   "Care-First starts 1 January 2027: pre-approved care for up to 12 weeks if it starts within 12 weeks of the accident"
                 ]
               ]
@@ -795,15 +795,15 @@ export const OVERSEAS_GUIDES: Guide[] = [
               ],
               rows: [
                 [
-                  "[WorkSafeBC](https://www.worksafebc.com/resources/health-care-providers/guides/standard-and-post-surgical-physiotherapy-fee-schedules?lang=en)",
+                  "WorkSafeBC",
                   "$196 assessment, $95 treatment visit (April 2026 to March 2027)"
                 ],
                 [
-                  "[WCB Alberta](https://www.wcb.ab.ca/assets/pdfs/providers/Physiotherapy_contract_reference_guide.pdf)",
+                  "WCB Alberta",
                   "$80 assessment, $50 phase 2 visit; usually up to 8 visits, 16 after fracture or surgery (2025 to 2027 contract)"
                 ],
                 [
-                  "[WSIB, Ontario](https://www.wsib.ca/en/fee-schedule-physiotherapy)",
+                  "WSIB, Ontario",
                   "$32.36 an initial or continuing visit, program of care fees separate (page updated January 2026)"
                 ]
               ]
