@@ -1,0 +1,24 @@
+{
+  "cabinets": {
+    "title": "Studi",
+    "intro": "Tutti gli studi creati dai fisioterapisti. «Possibile duplicato»: stesso codice postale e nome simile. Uniscili se si tratta dello stesso studio.",
+    "duplicate": "Possibile duplicato",
+    "members": "{count, plural, =0 {nessun membro} one {# membro} other {# membri}}",
+    "pending": "{count, plural, one {# richiesta in attesa} other {# richieste in attesa}}",
+    "created": "creato il {date}",
+    "mergeInto": "Unisci a…",
+    "chooseKept": "Scegli lo studio da mantenere",
+    "merge": "Unisci",
+    "confirm": "Unire «{source}» a «{target}»? I suoi membri ed esercizi passano a «{target}», poi «{source}» viene eliminato. L'operazione non si può annullare.",
+    "confirmYes": "Sì, unisci",
+    "merging": "Unione in corso…",
+    "cancel": "Annulla",
+    "mergeInvalid": "Scegli due studi diversi.",
+    "mergeFailed": "L'unione non è riuscita. Non è stato modificato nulla."
+  },
+  "country": {
+    "line": "Paese: {country} · N. di iscrizione: {id}",
+    "register": "controlla il registro",
+    "conditions": "Paese aperto a condizioni: {note}"
+  }
+}
