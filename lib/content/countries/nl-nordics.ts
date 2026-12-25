@@ -14,7 +14,7 @@ export const NL_NORDICS_PAGES: readonly CountryPage[] = [
     metaTitle: "Physio exercise software in the Netherlands: English app 2026",
     description: "Home exercise software for physios in the Netherlands who treat in English: free for the physio. Local prices, BIG, NEN 7510 and when not to use it.",
     title: "Home exercise software for physios in the Netherlands",
-    answer: "EasyPhysio is free for physiotherapists in the Netherlands. You build a programme with exercise videos, your patient follows it on their phone, and you see the sessions done and the pain reported. The app is in English and French only, not Dutch: it suits patients who are comfortable in English.",
+    answer: "EasyPhysio is free for physiotherapists in the Netherlands. You build a programme with exercise videos, your patient follows it on their phone, and you see the sessions done and the pain reported. The app is in English, French, German and Dutch, so your patient can follow the programme in Dutch.",
     sections: [
       {
         heading: "Who is it for?",
@@ -67,7 +67,7 @@ export const NL_NORDICS_PAGES: readonly CountryPage[] = [
     ],
     faq: [
       { q: "Is there free exercise software for physiotherapists in the Netherlands?", a: "Yes. EasyPhysio costs the physio nothing. Until {pilot}, patients don't pay either. After that, the patient pays €{low} to €{high} a month for access. A physio can also set a price for the programme, and we advise €0 in the Netherlands for now." },
-      { q: "Is EasyPhysio available in Dutch?", a: "No. It is available in English and French." },
+      { q: "Is EasyPhysio available in Dutch?", a: "Yes. It is available in Dutch, English, French and German." },
       { q: "Do patients need to install anything?", a: "No. They open your link or QR code in their phone's browser." },
     ],
     sources: [

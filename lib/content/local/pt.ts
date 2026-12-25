@@ -31,7 +31,7 @@ export const pt: LocalPage[] = [
         paragraphs: [
           "Não faz videochamadas, não gere agenda nem ficha clínica, não emite faturas, não trata participações de seguros ou subsistemas e não faz diagnósticos. Não é um dispositivo médico. Se procura um programa de gestão para a clínica, precisa de outra ferramenta.",
           "A biblioteca tem hoje cerca de 100 exercícios à escolha. Se precisa de milhares, este não é o produto certo.",
-          "Por agora, a aplicação está disponível em francês e inglês. A versão em português está em preparação.",
+          "A aplicação está disponível em português, francês, inglês, alemão e neerlandês.",
         ],
       },
       {
@@ -46,7 +46,7 @@ export const pt: LocalPage[] = [
         },
         paragraphs: [
           "Os pacientes não pagam nada até {pilot}. Depois, o acesso custa entre {low} € e {high} € por mês, conforme a fidelização escolhida, com um período experimental gratuito de {trial} dias na primeira subscrição.",
-          "À parte, pode cobrar o seu programa: escolhe o preço, de 0 a 500 € por mês (o valor sugerido é {kine} €), cobrado apenas nos meses em que atualiza o programa do paciente. Com 0 €, o paciente não paga nada pela sua parte. Os pagamentos passam pela Stripe, disponível para fisioterapeutas em Portugal.",
+          "À parte, pode cobrar o seu programa: escolhe o preço, de 0 a 500 € por mês (o valor sugerido é {kine} €), cobrado apenas nos meses em que atualiza o programa do paciente. Com 0 €, o paciente não paga nada pela sua parte, mas o Código Deontológico não admite a prestação gratuita generalizada ou habitual (Regulamento n.º 457/2023, artigo 21.º): confirme com a Ordem antes de escolher 0 €. Os pagamentos passam pela Stripe, disponível para fisioterapeutas em Portugal.",
           "Antes de cobrar, leia os guias sobre [IVA e faturação](/pt/iva-fisioterapeuta-fatura) e [registo na ERS](/pt/registo-ers-fisioterapeuta).",
         ],
       },

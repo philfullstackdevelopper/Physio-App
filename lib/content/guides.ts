@@ -2437,7 +2437,7 @@ export const GUIDES: Guide[] = [
         faq: [
           { q: "Combien coûte MedBridge ?", a: "Selon sa page de prix pour les cabinets relevée le 25/12/2026 : 169 $ par praticien et par an pour Care Essentials (100 programmes inclus, puis 1,50 $ chacun) et 209 $ pour Care Elite (programmes illimités). Avec la formation continue, 329 $ et 369 $." },
           { q: "MedBridge a-t-il une formule gratuite ?", a: "Aucune formule gratuite n'est affichée sur sa page de prix. EasyPhysio, lui, est gratuit pour le kiné." },
-          { q: "MedBridge est-il adapté à un kiné en France ?", a: "MedBridge est pensé pour les États-Unis. Il dit pouvoir être utilisé partout, mais ses formules pour cabinets n'acceptent que les paiements d'organisations situées aux États-Unis, au Canada ou en Australie (page consultée le 25/12/2026). EasyPhysio est fait en France, en français et en anglais, avec des données hébergées en France." },
+          { q: "MedBridge est-il adapté à un kiné en France ?", a: "MedBridge est pensé pour les États-Unis. Il dit pouvoir être utilisé partout, mais ses formules pour cabinets n'acceptent que les paiements d'organisations situées aux États-Unis, au Canada ou en Australie (page consultée le 25/12/2026). EasyPhysio est fait en France, en français, en anglais, en allemand et en néerlandais, avec des données hébergées en France." },
         ],
         description:
           "MedBridge : dès 169 $ par praticien et par an, avec 100 programmes inclus. EasyPhysio est gratuit pour le kiné, sans limite de patients. Les différences.",
@@ -2950,7 +2950,7 @@ export const GUIDES: Guide[] = [
                 ["Price for the patient", "No price shown", "€{low} to €{high} a month, plus their physio's program, after a {trial}-day trial"],
                 ["On the patient's phone", "Pro version", "Yes, guided session with video"],
                 ["Sessions done and pain", "Not mentioned on the plans page", "Yes"],
-                ["Languages", "English, automatic translation in Pro", "English and French"],
+                ["Languages", "English, automatic translation in Pro", "English, French, German and Dutch"],
                 ["Trying it", "Free account", "[Demo](/demo) with no sign-up"],
               ],
             },
@@ -2997,7 +2997,7 @@ export const GUIDES: Guide[] = [
         faq: [
           { q: "Combien coûte SimpleSet ?", a: "Selon sa page de prix relevée le 25/12/2026 : 14,24 $ US par praticien et par mois (formule Standard, 1 à 15 praticiens), 10 % de remise en annuel." },
           { q: "SimpleSet est-il gratuit ?", a: "Seulement pour les étudiants. Pour les kinés en exercice, il y a un essai de 14 jours avec carte bancaire. EasyPhysio est gratuit pour le kiné." },
-          { q: "SimpleSet est-il en français ?", a: "Oui, SimpleSet est disponible en 12 langues dont le français. EasyPhysio est en français et en anglais." },
+          { q: "SimpleSet est-il en français ?", a: "Oui, SimpleSet est disponible en 12 langues dont le français. EasyPhysio est en français, en anglais, en allemand et en néerlandais." },
         ],
         "description": "SimpleSet coûte 14,24 $ US par praticien et par mois. EasyPhysio est gratuit pour le kiné, sans limite de patients. Les différences, honnêtement.",
         "sections": [
@@ -3033,7 +3033,7 @@ export const GUIDES: Guide[] = [
           {
             "heading": "Ce que SimpleSet fait mieux",
             "paragraphs": [
-              "SimpleSet propose des bibliothèques spécialisées que nous n'avons pas, des mesures de résultats intégrées, 12 langues et la synchronisation avec Jane, très utilisé au Canada. EasyPhysio a une bibliothèque plus courte, centrée sur des exercices filmés, en français et en anglais seulement. Pour un cabinet canadien déjà sur Jane, SimpleSet est un choix cohérent."
+              "SimpleSet propose des bibliothèques spécialisées que nous n'avons pas, des mesures de résultats intégrées, 12 langues et la synchronisation avec Jane, très utilisé au Canada. EasyPhysio a une bibliothèque plus courte, centrée sur des exercices filmés, en français, en anglais, en allemand et en néerlandais. Pour un cabinet canadien déjà sur Jane, SimpleSet est un choix cohérent."
             ]
           },
           {
@@ -3074,7 +3074,7 @@ export const GUIDES: Guide[] = [
           },
           {
             "q": "Which alternatives work in French?",
-            "a": "SimpleSet itself does: it lists 12 languages, including French. EasyPhysio is fully available in French and English."
+            "a": "SimpleSet itself does: it lists 12 languages, including French. EasyPhysio is fully available in English, French, German and Dutch."
           }
         ],
         "description": "What SimpleSet and its alternatives cost for 1, 4 and 10 clinicians, which ones you can try without a card, and when to keep SimpleSet.",
@@ -3166,7 +3166,7 @@ export const GUIDES: Guide[] = [
                 [
                   "No software cost for the clinic",
                   "EasyPhysio (ours)",
-                  "Patients pay for access. English and French"
+                  "Patients pay for access. English, French, German and Dutch"
                 ]
               ]
             }
@@ -3179,7 +3179,7 @@ export const GUIDES: Guide[] = [
             "bullets": [
               "you book and chart in Jane, because SimpleSet syncs with it and we don't;",
               "you treat children, perinatal patients or amputees, because it has dedicated libraries for them;",
-              "your patients need more than English and French;",
+              "your patients need a language other than English, French, German and Dutch;",
               "you want outcome measures in the same tool."
             ]
           },
@@ -6562,7 +6562,7 @@ export const GUIDES: Guide[] = [
             heading: "Comment suivre les exercices à domicile en attendant ?",
             paragraphs: [
               "Une feuille papier suffit à certains patients. Un outil en ligne ajoute les vidéos et le retour sur les séances faites. EasyPhysio, que nous éditons, est gratuit pour le physiothérapeute ; le patient paie son accès de {low} à {high} € par mois, plus le prix que vous fixez si vous en fixez un.",
-              "Ce n'est ni une position tarifaire, ni un outil de téléconsultation, ni un logiciel de facturation. L'application existe en français et en anglais, et les données de santé sont hébergées en France. Prix des autres logiciels, ordonnances et protection des données : [notre page pour la Suisse](/logiciel-exercices-kine/suisse).",
+              "Ce n'est ni une position tarifaire, ni un outil de téléconsultation, ni un logiciel de facturation. L'application existe en français, en anglais, en allemand et en néerlandais, et les données de santé sont hébergées en France. Prix des autres logiciels, ordonnances et protection des données : [notre page pour la Suisse](/logiciel-exercices-kine/suisse).",
             ],
           },
         ],
@@ -6616,7 +6616,7 @@ export const GUIDES: Guide[] = [
             heading: "How can you follow home exercises in the meantime?",
             paragraphs: [
               "Paper is enough for some patients. An online tool adds videos and shows which sessions were done. EasyPhysio, which we make, is free for the physiotherapist; the patient pays €{low} to €{high} a month for access, plus your own price if you set one.",
-              "It is not a tariff item, a video consultation tool or billing software. The app is in French and English, and health data is hosted in France. Prices and rules are on [our Switzerland page, in French](/logiciel-exercices-kine/suisse).",
+              "It is not a tariff item, a video consultation tool or billing software. The app is in French, English, German and Dutch, and health data is hosted in France. Prices and rules are on [our Switzerland page, in French](/logiciel-exercices-kine/suisse).",
             ],
           },
         ],
@@ -6679,7 +6679,7 @@ export const GUIDES: Guide[] = [
             heading: "Et les exercices entre les séances ?",
             paragraphs: [
               "Avec ou sans prescription, un programme suivi à la maison n'est pas une séance : n'attestez rien pour lui. EasyPhysio, que nous éditons, vous montre les séances faites et la douleur notée. Il est gratuit pour le kiné ; le patient paie son accès de {low} à {high} € par mois, plus le prix que vous fixez si vous en fixez un.",
-              "Vous êtes conventionné ? Demandez à votre union professionnelle ou à l'INAMI avant de fixer un prix, ou laissez-le à 0 €. L'application existe en français et en anglais, pas en néerlandais. Prix des autres logiciels et règles du dossier patient : [notre page pour la Belgique](/logiciel-exercices-kine/belgique).",
+              "Vous êtes conventionné ? Demandez à votre union professionnelle ou à l'INAMI avant de fixer un prix, ou laissez-le à 0 €. L'application existe en français, en néerlandais, en anglais et en allemand. Prix des autres logiciels et règles du dossier patient : [notre page pour la Belgique](/logiciel-exercices-kine/belgique).",
             ],
           },
         ],
@@ -6731,7 +6731,7 @@ export const GUIDES: Guide[] = [
             heading: "What about exercises between sessions?",
             paragraphs: [
               "With or without a prescription, a home programme is not a session, so do not bill it as one. EasyPhysio, which we make, shows you which sessions were done and the pain score. It is free for the physiotherapist; the patient pays €{low} to €{high} a month for access, plus your own price if you set one.",
-              "Under contract with the national insurer? Ask your professional body or INAMI before setting a price, or leave it at €0. The app is in French and English, not Dutch. Prices and patient record rules are on [our Belgium page, in French](/logiciel-exercices-kine/belgique).",
+              "Under contract with the national insurer? Ask your professional body or INAMI before setting a price, or leave it at €0. The app is in French, Dutch, English and German. Prices and patient record rules are on [our Belgium page, in French](/logiciel-exercices-kine/belgique).",
             ],
           },
         ],
@@ -6855,7 +6855,7 @@ export const GUIDES: Guide[] = [
             heading: "What about exercise programmes?",
             paragraphs: [
               "These rules are about billing, not home exercises. EasyPhysio, which we make, bills nothing to insurers and does not replace your practice software: it sends a programme of filmed exercises and shows whether the patient follows it. It is free for the physiotherapist; the patient pays €{low} to €{high} a month for access, plus your own price, which you can leave at €0.",
-              "[Try the demo](/demo). The app is in French and English, not Dutch.",
+              "[Try the demo](/demo). The app is in French, Dutch, English and German.",
             ],
           },
         ],

@@ -634,7 +634,7 @@
       "exercises": "Esercizi",
       "exercisesV": "{count} in video, più i tuoi",
       "languages": "Lingue",
-      "languagesV": "Inglese e francese, a scelta di ogni utente",
+      "languagesV": "Italiano, inglese, francese, tedesco e olandese, a scelta di ogni utente",
       "devices": "Dispositivi",
       "devicesV": "Browser su computer, tablet o telefono",
       "data": "Dati sanitari",
@@ -655,7 +655,7 @@
     },
     "abroad": {
       "title": "Posso usarla nel mio Paese?",
-      "body": "Molto probabilmente sì. Tutta l'app è in inglese e francese, e i fisioterapisti della maggior parte dei Paesi possono iscriversi con il numero di iscrizione professionale.",
+      "body": "Molto probabilmente sì. Tutta l'app è in italiano, inglese, francese, tedesco e olandese, e i fisioterapisti della maggior parte dei Paesi possono iscriversi con il numero di iscrizione professionale.",
       "b1": "In {payout} Paesi, tra cui Regno Unito, Irlanda, Stati Uniti, Canada, Australia e Nuova Zelanda, puoi ricevere il pagamento del tuo programma sul conto bancario.",
       "b2": "Altrove l'app funziona allo stesso modo, ma il tuo programma è gratuito per il paziente.",
       "b3": "I dati sono conservati in Francia secondo il GDPR. Non dichiariamo alcuna conformità HIPAA: verifica le regole sui dati sanitari del tuo Paese prima di invitare un paziente.",
@@ -701,7 +701,7 @@
       "months": "Vincolo di {months} mesi",
       "amount": "{value} €",
       "note": "Totale calcolato con il prezzo predefinito del programma ({kine} €). Il programma viene addebitato solo nei mesi in cui il fisioterapista lo aggiorna. Prova gratuita di {trial} giorni. IVA non applicata (regime francese di franchigia per le piccole imprese, art. 293 B CGI).",
-      "countryNote": "Questi sono i prezzi in Francia. Il prezzo dipende dal Paese del fisioterapista: è più basso dove i redditi medi sono più bassi. Il paziente vede sempre l'importo esatto prima di pagare."
+      "countryNote": "Questi sono i prezzi in Francia. L'importo dipende dal Paese del fisioterapista: è più basso dove i redditi medi sono più bassi. Il paziente vede sempre l'importo esatto prima di pagare."
     },
     "who": {
       "title": "Dove vanno i soldi?",
@@ -709,7 +709,7 @@
       "b2": "Il programma viene pagato direttamente al fisioterapista. EasyPhysio non trattiene alcuna commissione; si detraggono solo le commissioni di carta di Stripe.",
       "b3": "Il fisioterapista decide il prezzo, da 0 a 500 € al mese. A 0 €, il paziente paga solo l'accesso."
     },
-    "abroad": "Anche fuori dalla Francia si paga in euro. L'app è in inglese e francese. Prezzi e regole locali:",
+    "abroad": "Anche fuori dalla Francia si paga in euro. L'app è in italiano, inglese, francese, tedesco e olandese. Prezzi e regole locali:",
     "calcTitle": "E io quanto ricevo?",
     "compare": "E gli altri software? <link>Confronta i prezzi, presi dal sito di ogni fornitore</link>.",
     "faqTitle": "Domande frequenti",
@@ -803,7 +803,7 @@
     "facts": {
       "title": "Informazioni principali",
       "what": "Cos'è",
-      "whatV": "Un'app web per fisioterapisti e pazienti, su computer, tablet e telefono, in francese e inglese. Niente da installare.",
+      "whatV": "Un'app web per fisioterapisti e pazienti, su computer, tablet e telefono, in italiano, francese, inglese, tedesco e olandese. Niente da installare.",
       "open": "È aperta?",
       "openV": "Sì. I fisioterapisti possono creare un account da novembre 2026 in Francia e da dicembre 2026 nella maggior parte dei Paesi.",
       "price": "Prezzo per il fisioterapista",
@@ -839,7 +839,7 @@
       "signature": "Philippe Maupain, fondatore di EasyPhysio"
     },
     "fit": {
-      "abroad": "EasyPhysio è in inglese e francese, con prezzi in euro. Pagine per Paese:",
+      "abroad": "EasyPhysio è in italiano, inglese, francese, tedesco e olandese, con prezzi in euro. Pagine per Paese:",
       "title": "Per chi è?",
       "yes": "Fa per te se vuoi",
       "y1": "inviare un programma di esercizi in video senza pagare un abbonamento;",

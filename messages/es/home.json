@@ -634,7 +634,7 @@
       "exercises": "Ejercicios",
       "exercisesV": "{count} en vídeo, más los tuyos",
       "languages": "Idiomas",
-      "languagesV": "Inglés y francés, a elección de cada usuario",
+      "languagesV": "Español, inglés, francés, alemán y neerlandés, a elección de cada usuario",
       "devices": "Dispositivos",
       "devicesV": "Navegador en ordenador, tableta o móvil",
       "data": "Datos de salud",
@@ -655,7 +655,7 @@
     },
     "abroad": {
       "title": "¿Puedo usarlo en mi país?",
-      "body": "Lo más probable es que sí. Toda la app está en inglés y francés, y los fisioterapeutas de la mayoría de países pueden darse de alta con su número de registro profesional.",
+      "body": "Lo más probable es que sí. Toda la app está en español, inglés, francés, alemán y neerlandés, y los fisioterapeutas de la mayoría de países pueden darse de alta con su número de registro profesional.",
       "b1": "En {payout} países, entre ellos el Reino Unido, Irlanda, Estados Unidos, Canadá, Australia y Nueva Zelanda, puedes cobrar tu programa en tu cuenta bancaria.",
       "b2": "En los demás, la app funciona igual, pero tu programa es gratis para el paciente.",
       "b3": "Los datos se almacenan en Francia conforme al RGPD. No declaramos cumplimiento de la HIPAA: consulta las normas sobre datos de salud de tu país antes de invitar a un paciente.",
@@ -700,7 +700,8 @@
       "none": "Sin permanencia",
       "months": "Permanencia de {months} meses",
       "amount": "{value} €",
-      "note": "Total calculado con el precio del programa por defecto ({kine} €). El programa solo se cobra en los meses en que el fisioterapeuta lo actualiza. Prueba gratuita de {trial} días. No se cobra IVA (exención francesa para pequeñas empresas, art. 293 B del CGI)."
+      "note": "Total calculado con el precio del programa por defecto ({kine} €). El programa solo se cobra en los meses en que el fisioterapeuta lo actualiza. Prueba gratuita de {trial} días. No se cobra IVA (exención francesa para pequeñas empresas, art. 293 B del CGI).",
+      "countryNote": "Estos son los precios de Francia. El importe depende del país del fisioterapeuta: es más bajo donde los ingresos medios son más bajos. El paciente siempre ve el importe exacto antes de pagar."
     },
     "who": {
       "title": "¿Adónde va el dinero?",
@@ -708,7 +709,7 @@
       "b2": "El programa se paga directamente al fisioterapeuta. EasyPhysio no cobra comisión sobre él; solo se descuentan las comisiones de tarjeta de Stripe.",
       "b3": "El fisioterapeuta fija el precio, de 0 € a 500 € al mes. Con 0 €, el paciente solo paga el acceso."
     },
-    "abroad": "Fuera de Francia también se paga en euros. La app está en inglés y francés. Precios y normas locales:",
+    "abroad": "Fuera de Francia también se paga en euros. La app está en español, inglés, francés, alemán y neerlandés. Precios y normas locales:",
     "calcTitle": "¿Y cuánto recibo?",
     "compare": "¿Y otros programas? <link>Compara precios, tomados de la web de cada proveedor</link>.",
     "faqTitle": "Preguntas frecuentes",
@@ -802,7 +803,7 @@
     "facts": {
       "title": "Datos clave",
       "what": "Qué es",
-      "whatV": "Una aplicación web para fisioterapeutas y pacientes, en ordenador, tableta y móvil, en francés e inglés. No hay que instalar nada.",
+      "whatV": "Una aplicación web para fisioterapeutas y pacientes, en ordenador, tableta y móvil, en español, francés, inglés, alemán y neerlandés. No hay que instalar nada.",
       "open": "¿Está abierta?",
       "openV": "Sí. Los fisioterapeutas pueden crear una cuenta desde noviembre de 2026 en Francia y desde diciembre de 2026 en la mayoría de países.",
       "price": "Precio para el fisioterapeuta",
@@ -838,7 +839,7 @@
       "signature": "Philippe Maupain, fundador de EasyPhysio"
     },
     "fit": {
-      "abroad": "EasyPhysio está en inglés y francés, con precios en euros. Páginas por país:",
+      "abroad": "EasyPhysio está en español, inglés, francés, alemán y neerlandés, con precios en euros. Páginas por país:",
       "title": "¿Para quién es?",
       "yes": "Te encaja si quieres",
       "y1": "enviar un programa de ejercicios en vídeo sin pagar una suscripción;",

@@ -147,6 +147,100 @@ const T = {
       src: "Free form, easyphysio.fr",
     },
   },
+  // Espagnol, italien, portugais (25/12/2026) : quatre fiches, sans la fiche bilan (propre à la NGAP française).
+  es: {
+    free: "Hoja gratuita, easyphysio.fr",
+    rdv: {
+      file: "primera-cita-fisioterapia", title: "Mi primera cita con&nbsp;el&nbsp;fisioterapeuta", stamp: "Consulta (sello o datos de contacto)",
+      ids: [["Nombre y apellidos"], ["Fecha", "Hora", "Con"]],
+      bring: ["Qué llevar", [
+        "Tarjeta sanitaria o datos de tu seguro", "Volante o informe médico, si tienes",
+        "Radiografías, resonancias e informes", "Lista de los medicamentos que tomas",
+        "Ropa cómoda: pantalón corto para la pierna, camiseta de tirantes para el hombro", "Tus gafas de lectura, si las usas"]],
+      boxes: [["Por qué vengo", "Dónde, desde cuándo, cómo empezó", 1.1], ["Lo que ya no puedo hacer", "En casa, en el trabajo, en el deporte", 1], ["Lo que me gustaría recuperar primero", "", 0.75], ["Mis preguntas", "", 1.1]],
+      end: "¿No puedo ir? Aviso a la consulta en el",
+    },
+    seance: {
+      file: "notas-sesion-fisioterapia", title: "Lo que me llevo de mi sesión", stamp: "Consulta (sello o datos de contacto)",
+      ids: ["Fecha", "Próxima cita"], cols: ["Para hacer en casa", "Cuánto", "Qué días"],
+      boxes: [["Lo que mi fisioterapeuta me ha pedido vigilar", ""], ["Mis preguntas para la próxima vez", ""]],
+    },
+    pain: {
+      file: "diario-dolor-imprimir", title: "Mi diario del dolor", ids: ["Nombre", "Zona que duele", "Semanas del"],
+      lo: "0 = sin dolor", hi: "10 = el peor imaginable",
+      cols: ["Fecha", "Mañana<br>0 a 10", "Tarde<br>0 a 10", "Qué hacía cuando me dolió", "Qué me alivió", "Ejercicios<br>hechos"],
+      note: "Anota la cifra en el momento. Si un día se te olvida, déjalo vacío: es más útil que una cifra inventada después.",
+      end: ["Lo que quiero preguntar en la próxima cita", "Un dolor nuevo o que me preocupa: llamo al"],
+    },
+    log: {
+      file: "registro-ejercicios-imprimir", title: "Mis ejercicios, día a día", ids: ["Nombre", "Empiezo el", "Próxima cita"],
+      ex: "Ejercicio", dose: "Pauta", week: "Semana", days: ["L", "M", "X", "J", "V", "S", "D"], pain: "Dolor después de la sesión, de 0 a 10",
+      note: "Marca justo después del ejercicio. Una casilla vacía no es un fallo: ayuda a tu fisioterapeuta a ajustar.",
+      end: ["Lo que me lo ha impedido o dificultado", "Teléfono de mi fisioterapeuta"],
+    },
+  },
+  it: {
+    free: "Scheda gratuita, easyphysio.fr",
+    rdv: {
+      file: "primo-appuntamento-fisioterapia", title: "Il mio primo appuntamento dal&nbsp;fisioterapista", stamp: "Studio (timbro o recapiti)",
+      ids: [["Nome e cognome"], ["Data", "Ora", "Con"]],
+      bring: ["Cosa portare", [
+        "Tessera sanitaria o dati dell'assicurazione", "Prescrizione o referto medico, se ce l'hai",
+        "Radiografie, risonanze e referti", "Elenco dei farmaci che prendi",
+        "Abiti comodi: pantaloncini per la gamba, canottiera per la spalla", "Occhiali da lettura, se li usi"]],
+      boxes: [["Perché vengo", "Dove, da quando, come è cominciato", 1.1], ["Cosa non riesco più a fare", "A casa, al lavoro, nello sport", 1], ["Cosa vorrei tornare a fare per primo", "", 0.75], ["Le mie domande", "", 1.1]],
+      end: "Non posso venire? Avviso lo studio al numero",
+    },
+    seance: {
+      file: "appunti-seduta-fisioterapia", title: "Cosa mi porto a casa dalla seduta", stamp: "Studio (timbro o recapiti)",
+      ids: ["Data", "Prossimo appuntamento"], cols: ["Da fare a casa", "Quanto", "Quali giorni"],
+      boxes: [["Cosa il fisioterapista mi ha chiesto di controllare", ""], ["Le mie domande per la prossima volta", ""]],
+    },
+    pain: {
+      file: "diario-del-dolore-da-stampare", title: "Il mio diario del dolore", ids: ["Nome", "Zona dolente", "Settimane dal"],
+      lo: "0 = nessun dolore", hi: "10 = il peggiore immaginabile",
+      cols: ["Data", "Mattina<br>0-10", "Sera<br>0-10", "Cosa stavo facendo quando ho avuto male", "Cosa mi ha dato sollievo", "Esercizi<br>fatti"],
+      note: "Scrivi il voto sul momento. Un giorno dimenticato resta vuoto: è più utile di un voto inventato dopo.",
+      end: ["Cosa voglio chiedere al prossimo appuntamento", "Un dolore nuovo o che mi preoccupa: chiamo il"],
+    },
+    log: {
+      file: "registro-esercizi-da-stampare", title: "I miei esercizi, giorno per giorno", ids: ["Nome", "Inizio il", "Prossimo appuntamento"],
+      ex: "Esercizio", dose: "Dose", week: "Settimana", days: ["L", "M", "M", "G", "V", "S", "D"], pain: "Dolore dopo la seduta, da 0 a 10",
+      note: "Segna subito dopo l'esercizio. Una casella vuota non è un errore: aiuta il fisioterapista a regolare il programma.",
+      end: ["Cosa me l'ha impedito o reso difficile", "Telefono del mio fisioterapista"],
+    },
+  },
+  pt: {
+    free: "Folha gratuita, easyphysio.fr",
+    rdv: {
+      file: "primeira-consulta-fisioterapia", title: "A minha primeira consulta de&nbsp;fisioterapia", stamp: "Clínica (carimbo ou contactos)",
+      ids: [["Nome completo"], ["Data", "Hora", "Com"]],
+      bring: ["O que levar", [
+        "Cartão de utente ou dados do seguro", "Prescrição ou relatório médico, se tiver",
+        "Radiografias, ressonâncias e relatórios", "Lista dos medicamentos que toma",
+        "Roupa confortável: calções para a perna, top de alças para o ombro", "Os óculos de leitura, se usar"]],
+      boxes: [["Porque venho", "Onde, desde quando, como começou", 1.1], ["O que já não consigo fazer", "Em casa, no trabalho, no desporto", 1], ["O que gostaria de voltar a fazer primeiro", "", 0.75], ["As minhas perguntas", "", 1.1]],
+      end: "Não posso ir? Aviso a clínica pelo",
+    },
+    seance: {
+      file: "notas-sessao-fisioterapia", title: "O que retenho da minha sessão", stamp: "Clínica (carimbo ou contactos)",
+      ids: ["Data", "Próxima consulta"], cols: ["Para fazer em casa", "Quanto", "Em que dias"],
+      boxes: [["O que o meu fisioterapeuta me pediu para vigiar", ""], ["As minhas perguntas para a próxima vez", ""]],
+    },
+    pain: {
+      file: "diario-de-dor-imprimir", title: "O meu diário da dor", ids: ["Nome", "Zona dorida", "Semanas de"],
+      lo: "0 = sem dor", hi: "10 = a pior imaginável",
+      cols: ["Data", "Manhã<br>0 a 10", "Noite<br>0 a 10", "O que estava a fazer quando doeu", "O que me aliviou", "Exercícios<br>feitos"],
+      note: "Escreva o valor no momento. Um dia esquecido fica em branco: é mais útil do que um valor inventado depois.",
+      end: ["O que quero perguntar na próxima consulta", "Uma dor nova ou que me preocupa: ligo para"],
+    },
+    log: {
+      file: "registo-exercicios-imprimir", title: "Os meus exercícios, dia a dia", ids: ["Nome", "Começo em", "Próxima consulta"],
+      ex: "Exercício", dose: "Dose", week: "Semana", days: ["S", "T", "Q", "Q", "S", "S", "D"], pain: "Dor depois da sessão, de 0 a 10",
+      note: "Assinale logo após o exercício. Um quadrado em branco não é uma falha: ajuda o seu fisioterapeuta a ajustar.",
+      end: ["O que me impediu ou dificultou", "Telefone do meu fisioterapeuta"],
+    },
+  },
 };
 
 const field = (l) => `<div class="f">${l}<i></i></div>`;
@@ -193,7 +287,8 @@ function bdk(t, [w, h] = [210, 296.8]) {
 }
 
 const head = (t) => `<div class="head"><h1>${t.title}</h1><div class="stamp">${t.stamp}</div></div>`;
-const credit = (free, lang) => `<p class="src"><a href="https://easyphysio.fr${lang === "en" ? "/en/patient-handouts" : "/fiches-patients"}">${free}</a></p>`;
+const PAGE = { fr: "/fiches-patients", en: "/en/patient-handouts", es: "/es/hojas-para-pacientes-fisioterapia", it: "/it/schede-per-pazienti-fisioterapia", pt: "/pt/fichas-para-pacientes-fisioterapia" };
+const credit = (free, lang) => `<p class="src"><a href="https://easyphysio.fr${PAGE[lang]}">${free}</a></p>`;
 
 function rdv(t, free, lang, [w, h] = [210, 296.8]) {
   return page(w, h, `${head(t)}${t.ids.map(ids).join("")}
@@ -222,7 +317,7 @@ const printPdf = (file, lang, title, size, body) => {
   return html;
 };
 
-for (const [id, t, body, size] of [
+if (!process.argv.some((a) => a.startsWith("--lang="))) for (const [id, t, body, size] of [
   ["douleur", T.en.pain, pain(T.en.pain, T.en.free, LETTER, 12.4), "Letter"],
   ["suivi", T.en.log, log(T.en.log, T.en.free, [279.4, 215.7]), "Letter landscape"],
   ["bilan", T.en.bdk, bdk(T.en.bdk, LETTER), "Letter"],
@@ -230,12 +325,13 @@ for (const [id, t, body, size] of [
   ["seance", T.en.seance, seance(T.en.seance, T.en.free, "en", LETTER), "Letter"],
 ]) if (wanted(id)) printPdf(`${t.file}-us-letter`, "en", t.title ?? t.p1, size, body);
 
-for (const lang of process.argv.includes("--letter") ? [] : ["fr", "en"]) {
+const langs = process.argv.find((a) => a.startsWith("--lang="))?.slice(7).split(",") ?? Object.keys(T);
+for (const lang of process.argv.includes("--letter") ? [] : langs) {
   const t = T[lang];
   const sheets = [
     ["douleur", t.pain, pain(t.pain, t.free), "A4"],
     ["suivi", t.log, log(t.log, t.free), "A4 landscape"],
-    ["bilan", t.bdk, bdk(t.bdk), "A4"],
+    ...(t.bdk ? [["bilan", t.bdk, bdk(t.bdk), "A4"]] : []),
     ["rdv", t.rdv, rdv(t.rdv, t.free, lang), "A4"],
     ["seance", t.seance, seance(t.seance, t.free, lang), "A4"],
   ].filter(([id]) => wanted(id));
@@ -246,7 +342,7 @@ for (const lang of process.argv.includes("--letter") ? [] : ["fr", "en"]) {
     const img = join(dir, `${file}.png`);
     execFileSync(CHROME, ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2", `--window-size=${land ? "1122,793" : "793,1121"}`, `--user-data-dir=${join(dir, "chrome")}`, `--screenshot=${img}`, pathToFileURL(html).href], { stdio: "ignore" });
     await sharp(img).resize({ width: land ? 1269 : 900 }).webp({ quality: 82 }).toFile(`public/guide-visuels/fiche-${id}-${lang}.webp`);
-    if (SLUG[id]) await sharp(img).resize({ width: 800 }).extract({ left: 0, top: 24, width: 800, height: 450 }).webp({ quality: 82 }).toFile(`public/guide-visuels/liste/${SLUG[id]}-${lang}.webp`);
+    if (SLUG[id] && (lang === "fr" || lang === "en")) await sharp(img).resize({ width: 800 }).extract({ left: 0, top: 24, width: 800, height: 450 }).webp({ quality: 82 }).toFile(`public/guide-visuels/liste/${SLUG[id]}-${lang}.webp`);
   }
 }
 rmSync(dir, { recursive: true, force: true, maxRetries: 5 });

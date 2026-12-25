@@ -62,22 +62,35 @@ export const easyPhysioEN: typeof enGB = {
 };
 
 // Autres langues (2026-12-25) : pack officiel de Clerk, avec « EasyPhysio ».
-// Le conseil « regardez dans les spams » est ajouté là où la langue est traduite.
-const official = (pack: unknown, codeHint?: string): Loc => {
-  const base = withAppName(usedScreens(pack as Loc));
-  if (!codeHint) return base;
-  return {
-    ...base,
-    signUp: { ...base.signUp, emailCode: { ...base.signUp?.emailCode, formSubtitle: codeHint } },
-    signIn: { ...base.signIn, emailCode: { ...base.signIn?.emailCode, subtitle: codeHint } },
-  };
-};
+// Le conseil « regardez dans les spams » est à ajouter avec la traduction.
+const official = (pack: unknown): Loc => withAppName(usedScreens(pack as Loc));
+// Néerlandais : les mêmes compléments qu'en français et en anglais.
+const nl = official(nlNL);
+const NL_CODE_HINT = "Voer de code uit je e-mail in. Niets ontvangen? Kijk in Reclame of spam.";
+const DE_CODE_HINT = "Geben Sie den Code aus unserer E-Mail ein. Nichts erhalten? Sehen Sie unter \u201eWerbung\u201c oder im Spam-Ordner nach.";
+const de = official(deDE);
+
+// Ajoute le conseil « regardez dans les spams » à un pack officiel.
+const withCodeHint = (pack: Loc, hint: string): Loc => ({
+  ...pack,
+  signUp: { ...pack.signUp, emailCode: { ...pack.signUp?.emailCode, formSubtitle: hint } },
+  signIn: { ...pack.signIn, emailCode: { ...pack.signIn?.emailCode, subtitle: hint } },
+});
 export const easyPhysioOthers = {
-  de: official(deDE),
-  nl: official(nlNL),
-  es: official(esES, "Introduce el código que te hemos enviado por correo. ¿No llega? Mira en «Promociones» o en spam."),
-  it: official(itIT, "Inserisci il codice che ti abbiamo inviato via e-mail. Non arriva? Controlla «Promozioni» o lo spam."),
-  pt: official(ptPT, "Introduza o código que enviámos por e-mail. Não chegou? Veja em «Promoções» ou no spam."),
+  de: {
+    ...de,
+    signUp: { ...de.signUp, emailCode: { ...de.signUp?.emailCode, formSubtitle: DE_CODE_HINT } },
+    signIn: { ...de.signIn, emailCode: { ...de.signIn?.emailCode, subtitle: DE_CODE_HINT } },
+  },
+  nl: {
+    ...nl,
+    formFieldInputPlaceholder__signUpPassword: "Maak een wachtwoord aan",
+    signUp: { ...nl.signUp, emailCode: { ...nl.signUp?.emailCode, formSubtitle: NL_CODE_HINT } },
+    signIn: { ...nl.signIn, emailCode: { ...nl.signIn?.emailCode, subtitle: NL_CODE_HINT } },
+  },
+  es: withCodeHint(official(esES), "Introduce el código que te hemos enviado por correo. ¿No llega? Mira en «Promociones» o en spam."),
+  it: withCodeHint(official(itIT), "Inserisci il codice che ti abbiamo inviato via e-mail. Non arriva? Controlla «Promozioni» o lo spam."),
+  pt: withCodeHint(official(ptPT), "Introduza o código que enviámos por e-mail. Não chegou? Veja em «Promoções» ou no spam."),
   ja: official(jaJP),
   ko: official(koKR),
   zh: official(zhTW),

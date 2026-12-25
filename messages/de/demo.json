@@ -1,0 +1,391 @@
+{
+  "actionDisabled": "Vorschau: Aktion deaktiviert.",
+  "meta": {
+    "entry": "Demo testen",
+    "entryDescription": "Testen Sie EasyPhysio kostenlos und ohne Registrierung: Physio-Bereich und Patienten-Bereich mit erfundenen Patienten. Nichts wird gespeichert.",
+    "kine": "Demo · Physio-Bereich",
+    "patient": "Demo · Patienten-Bereich",
+    "previewHome": "Vorschau der Patienten-Startseite",
+    "previewMessages": "Vorschau der Patienten-Nachrichten",
+    "previewKine": "Vorschau der Physio-Übersicht",
+    "previewPatient": "Vorschau der Patienten-Ansichten"
+  },
+  "entry": {
+    "intro": "EasyPhysio ist eine App, um Reha-Übungen zwischen den Physiotherapie-Terminen zu begleiten, kostenlos für Physiotherapeuten. Die Demo funktioniert ohne Registrierung: der Physio-Bereich (Patientenliste, Zeitleiste, Einheit anpassen, Nachrichten) und der Patienten-Bereich (Programm der Woche, geführte Einheit mit Videos, Schmerzmeldung danach). Die Patienten sind erfunden, und nichts wird gespeichert.",
+    "homeAria": "EasyPhysio Startseite",
+    "space": "Für",
+    "kineTitle": "Physios",
+    "kineText": "Ihre Patienten, die Zeitleiste jedes Einzelnen, Einheiten anpassen und Nachrichten.",
+    "patientTitle": "Patienten",
+    "patientText": "Das Programm der Woche, die geführte Einheit und der Fortschritt.",
+    "try": "Ausprobieren",
+    "footer": "Demo mit erfundenen Patienten: kein Konto nötig, nichts wird gespeichert.",
+    "back": "Zur Startseite"
+  },
+  "shell": {
+    "toastIntro": "Demo mit Beispieldaten: Nichts wird gespeichert.",
+    "unavailable": "Diese Ansicht gibt es in der Demo nicht.",
+    "nothingSaved": "In der Demo wird nichts gespeichert.",
+    "guideTitle": "Demo-Führung",
+    "guideSubtitle": "{side, select, kine {Physio} other {Patienten}}-Bereich · Beispieldaten, nichts wird gespeichert.",
+    "collapseGuide": "Führung einklappen",
+    "nextScreen": "Nächste Ansicht: {title}",
+    "seeOtherSide": "{side, select, kine {Physio} other {Patienten}}-Bereich ansehen",
+    "exit": "Demo verlassen",
+    "closeGuide": "Führung schließen",
+    "guideButton": "Demo-Führung · {side, select, kine {Physio} other {Patient}}",
+    "tour": {
+      "kine": {
+        "accueil": {
+          "title": "Übersicht",
+          "hint": "Wem es gut geht, wen Sie im Blick behalten sollten."
+        },
+        "patients": {
+          "title": "Meine Patienten",
+          "hint": "Alle Ihre Patienten, sortiert."
+        },
+        "fiche": {
+          "title": "Patientenakte",
+          "hint": "Die Zeitleiste Woche für Woche. Testen Sie „Einheit anpassen / wechseln“."
+        },
+        "revenus": {
+          "title": "Betreuung & Abrechnung",
+          "hint": "Ihre abonnierten Patienten und Ihr Honorar: 6 € pro Patient und Monat.",
+          "hintPilot": "Pilotphase: kostenloser Zugang für Ihre Patienten; Ihr Preis gilt danach."
+        },
+        "seances": {
+          "title": "Meine Einheiten",
+          "hint": "Ihre Einheiten und die Übungsbibliothek."
+        },
+        "exercices": {
+          "title": "Meine Übungen",
+          "hint": "Die gefilmten Übungen. Testen Sie „Übung erstellen“."
+        },
+        "messages": {
+          "title": "Nachrichten",
+          "hint": "Ihre Unterhaltungen mit Patienten."
+        }
+      },
+      "patient": {
+        "accueil": {
+          "title": "Start",
+          "hint": "Das Programm der Woche auf einen Blick."
+        },
+        "seance": {
+          "title": "Die geführte Einheit",
+          "hint": "Geführte Übungen, eine nach der anderen."
+        },
+        "progres": {
+          "title": "Mein Fortschritt",
+          "hint": "Die Zeitleiste und wie sich die Schmerzen entwickeln."
+        },
+        "messages": {
+          "title": "Nachrichten",
+          "hint": "Schreiben Sie Ihrem Physio."
+        },
+        "suivi": {
+          "title": "Das Abonnement",
+          "hint": "10 Tage Testphase, dann Zugang zur App und zum Programm Ihres Physios.",
+          "hintPilot": "Kostenloser Zugang in der Pilotphase, danach die normalen Tarife."
+        }
+      }
+    },
+    "signup": "Kostenloses Konto erstellen",
+    "guideShort": "Führung"
+  },
+  "kinePreview": {
+    "iframeTitle": "Demo des Physio-Bereichs zum Ausprobieren",
+    "hint": "Tippen Sie zum Ausprobieren auf den Bildschirm: Nichts wird gespeichert."
+  },
+  "phone": {
+    "tabHome": "Start",
+    "tabProgress": "Fortschritt",
+    "tabMessages": "Nachrichten",
+    "tabSettings": "Einstellungen",
+    "hello": "Hallo {name}",
+    "homeDate": "Mittwoch, 7. Oktober",
+    "week": "Woche {n}",
+    "workoutName": "Ganzkörperkräftigung, Stufe 2",
+    "workoutSubtitle": "Noch 2 Einheiten · etwa 20 Minuten",
+    "sessionsCount": "1/3 Einheiten",
+    "seeProgramme": "Mein Programm ansehen",
+    "youAreHere": "Sie sind hier",
+    "weekRange": "(5. Okt. – 11. Okt.)",
+    "sessionsDone": "Absolvierte Einheiten",
+    "dayLetters": "MDMDFSS",
+    "weekShort": "Wo.",
+    "nextWeekStart": "(12. Okt.",
+    "myProgramme": "Mein Programm",
+    "currentSession": "Aktuelle Einheit",
+    "workoutNameShort": "Ganzkörperkräftigung, St. 2",
+    "thisWeek": "1 / 3 diese Woche · 20 Min.",
+    "yourExercises": "Ihre Übungen",
+    "startSession": "Einheit starten",
+    "videoLabel": "Videodemonstration: {name}",
+    "quit": "Beenden",
+    "exerciseN": "Übung {n}",
+    "pallofInstructions": "Band seitlich befestigt: Drücken Sie die Hände nach vorn, ohne den Rumpf zu drehen, und führen Sie sie zurück.",
+    "setsReps": "3 Sätze · 12 Wdh.",
+    "doneExercise": "Übung abgeschlossen",
+    "exercises": {
+      "pallof": "Pallof Press",
+      "bridge": "Beckenheben",
+      "coreBracing": "Rumpfspannung",
+      "quadruped": "Vierfüßlerstand"
+    }
+  },
+  "journey": {
+    "captions": {
+      "list": "1. Die Patientenliste.",
+      "fiche": "2. Marcs Akte.",
+      "week": "3. Die Woche, Tag für Tag.",
+      "adjust": "4. Einheit anpassen.",
+      "done": "Fertig.",
+      "painSignal": "Marc hat bei seiner letzten Einheit Schmerzen mit 7/10 gemeldet.",
+      "opensMarc": "Der Physio öffnet Marcs Akte.",
+      "ficheIntro": "Schmerz, Regelmäßigkeit, letzte Einheit und sein Programm Woche für Woche.",
+      "weekRed": "Die aktuelle Woche ist rot: Der Physio öffnet sie.",
+      "highPainWed": "Mittwoch: starke Schmerzen in der Einheit.",
+      "clicksAdjust": "Der Physio klickt auf „Einheit anpassen / wechseln“.",
+      "adjustIntro": "Eine Übung raus, eine andere rein, nur für Marc.",
+      "squatToRemove": "Die assistierte Kniebeuge tat zu weh: Er entfernt sie per Klick.",
+      "squatRemoved": "Die assistierte Kniebeuge tat zu weh: entfernt.",
+      "clickBridge": "Er klickt auf „Beckenheben“, um es stattdessen hinzuzufügen.",
+      "bridgeReplaces": "Das Beckenheben ersetzt die assistierte Kniebeuge.",
+      "clickSave": "Der Physio klickt auf „Änderungen speichern“.",
+      "notified": "Marc wird benachrichtigt und sieht seine neue Einheit bei der nächsten Anmeldung."
+    },
+    "exercises": {
+      "kneeExt": "Kniestreckung im Sitzen",
+      "stepUp": "Step-up",
+      "squat": "Assistierte Kniebeuge",
+      "splitSquat": "Ausfallschritt im Stand",
+      "bridge": "Beckenheben",
+      "hamCurl": "Beinbeugen im Stehen"
+    },
+    "rows": {
+      "gonarthrosis": "Kniearthrose",
+      "shoulderTendinopathy": "Schultertendinopathie",
+      "chronicLowBack": "Chronischer Kreuzschmerz",
+      "ankleSprain": "Verstauchtes Sprunggelenk",
+      "today": "Heute",
+      "daysAgo4": "Vor 4 Tagen",
+      "yesterday": "Gestern",
+      "pain7": "Schmerz 7/10 gemeldet",
+      "lastSession4": "Letzte Einheit vor 4 Tagen",
+      "upToDate": "Im Plan"
+    },
+    "sidebar": {
+      "dashboard": "Übersicht",
+      "patients": "Meine Patienten",
+      "messages": "Nachrichten",
+      "sessions": "Meine Einheiten",
+      "exercises": "Meine Übungen",
+      "billing": "Betreuung & Abrechnung"
+    },
+    "physiotherapist": "Physiotherapeut/in",
+    "exitDemo": "Demo verlassen",
+    "pain": "Schmerz",
+    "painUp": "↑ 2 seit der vorigen Einheit",
+    "adherence": "Regelmäßigkeit",
+    "good": "Gut",
+    "lastSession": "Letzte Einheit",
+    "manage": "Verwalten",
+    "days": {
+      "mon": "Montag",
+      "tue": "Dienstag",
+      "wed": "Mittwoch",
+      "thu": "Donnerstag",
+      "fri": "Freitag",
+      "sat": "Samstag",
+      "sun": "Sonntag"
+    },
+    "dayLabels": {
+      "done": "Erledigt",
+      "notDone": "Offen",
+      "highPain": "Starke Schmerzen"
+    },
+    "weekRange": "{from}. – {to}. Sept.",
+    "dateSept": "{d}. Sept.",
+    "bodyParts": {
+      "knee": "Knie",
+      "hip": "Hüfte",
+      "ankle": "Sprunggelenk",
+      "back": "Rücken",
+      "shoulder": "Schulter",
+      "neck": "Nacken"
+    },
+    "thisWeek": "Diese Woche",
+    "weekN": "Woche {n}",
+    "badge": "Interaktive Demo",
+    "patientsSubtitle": "Alle Patienten im Blick und mit wenigen Klicks eingreifen.",
+    "addPatient": "Patient hinzufügen",
+    "searchPatient": "Patient suchen…",
+    "segAll": "Alle (4)",
+    "segWatch": "Beobachten (2)",
+    "segUpToDate": "Im Plan (2)",
+    "segLapsed": "Zahlt nicht mehr (0)",
+    "filters": "Filter",
+    "colPatient": "Patient",
+    "colPhase": "Phase",
+    "colSignal": "Signal",
+    "phaseN": "Phase {n}",
+    "colSessions": "Einheiten",
+    "headerAdjust": "Einheit anpassen",
+    "headerWrite": "Nachricht an {name}",
+    "weekDoneOf": "/ {target} diese Wo.",
+    "backToList": "Zurück zur Liste",
+    "programmeTitle": "Programm, Woche für Woche",
+    "programmeHint": "Klicken Sie auf eine Woche, um jeden Tag zu sehen und die Einheit zu ändern.",
+    "adjustedNotice": "Einheit angepasst, der Patient wurde benachrichtigt.",
+    "notifyWhatsapp": "Per WhatsApp informieren",
+    "allWeeks": "Alle Wochen",
+    "sessionThisWeek": "Einheit dieser Woche",
+    "seanceName": "Knie-Einstieg",
+    "adjustOrChange": "Einheit anpassen / wechseln",
+    "adjustTitle": "Einheit anpassen",
+    "adjustSubtitle": "{seance} · nur für {name}",
+    "changeSession": "Einheit wechseln",
+    "currentSessionTitle": "Aktuelle Einheit",
+    "exerciseCount": "{n} Übungen",
+    "clickToRemove": "Klicken Sie auf eine Übung, um sie zu entfernen.",
+    "toRemove": "Wird entfernt",
+    "added": "Hinzugefügt",
+    "addExercise": "Übung hinzufügen",
+    "searchExercise": "Übung suchen…",
+    "removeSession": "Einheit entfernen",
+    "oneRemoved": "1 entfernt",
+    "oneAdded": "1 hinzugefügt",
+    "cancel": "Abbrechen",
+    "saveChanges": "Änderungen speichern"
+  },
+  "patientMessages": {
+    "title": "Nachrichten",
+    "subtitle": "Chat mit {name}.",
+    "yourPhysio": "Ihr Physio",
+    "placeholder": "Nachricht an {name}…",
+    "m1": "Hallo Léa,\n\nhier ist Ihr neues Programm für diese Woche. Melden Sie sich gern, wenn Sie Fragen haben!",
+    "m2": "Perfekt, vielen Dank! Ich schaue es mir gleich an.",
+    "m3": "Wie fühlen Sie sich nach der gestrigen Einheit?",
+    "m4": "Sehr gut, etwas Muskelkater, aber alles in Ordnung!",
+    "m5": "Super, das ist normal! Wir bleiben diese Woche beim gleichen Tempo."
+  },
+  "samples": {
+    "_review": "Draft translation: sample exercise instructions need review by partner physio before launch",
+    "homeSubtitle": "Noch 2 Einheiten · etwa 20 Minuten",
+    "homeCta": "Heutige Einheit starten",
+    "conditions": {
+      "lowBack": "Chronischer Kreuzschmerz",
+      "kneeReplacement": "Knieprothese",
+      "painfulShoulder": "Schmerzhafte Schulter"
+    },
+    "kineMessages": {
+      "m1": "Hallo, mein Knie tat nach der gestrigen Einheit mehr weh, ist das normal?",
+      "m2": "Denken Sie daran, nach jeder Einheit zu kühlen.",
+      "m3": "Danke für das neue Programm!",
+      "m4": "Ich fange morgen wieder an, ich war unterwegs.",
+      "m5": "Sehr gut, weiter so."
+    },
+    "bodyParts": {
+      "genou": "Knie & Bein",
+      "dos": "Rücken & Lende",
+      "epaule": "Schulter",
+      "hanche": "Hüfte & Gesäß",
+      "cheville": "Sprunggelenk & Fuß",
+      "cervicales": "Nacken",
+      "poignet": "Handgelenk, Hand & Ellbogen",
+      "tronc": "Rumpf & Bauch",
+      "equilibre": "Gleichgewicht & Allgemein"
+    },
+    "exerciseInstructions": {
+      "quadSet": "Legen Sie sich auf den Rücken, die Beine gestreckt am Boden. Spannen Sie, ohne das Bein zu bewegen, den Oberschenkelmuskel kräftig an, drücken Sie die Kniekehle in den Boden, halten Sie einige Sekunden und lösen Sie dann.",
+      "heelSlide": "Legen Sie sich auf den Rücken, die Beine gestreckt. Ziehen Sie die Ferse langsam zum Gesäß, beugen Sie das Knie so weit wie ohne starke Schmerzen möglich und strecken Sie das Bein wieder.",
+      "straightLegRaise": "Legen Sie sich auf den Rücken und stützen Sie sich auf die Unterarme. Spannen Sie den Oberschenkel an, um das Knie zu fixieren, heben Sie das gestreckte Bein auf etwa 45° und senken Sie es langsam.",
+      "terminalKneeExt": "Stehend, das Band hinter dem vorderen Knie, vor Ihnen befestigt. Beginnen Sie mit leicht gebeugtem Knie und strecken Sie es dann ganz gegen den Zug des Bandes.",
+      "bodyweightSquat": "Stehen Sie hüftbreit. Schieben Sie das Gesäß nach hinten und senken Sie sich, die Knie in Richtung der Füße, und drücken Sie sich über die Fersen wieder hoch.",
+      "wallSit": "Mit dem Rücken an der Wand bis zu einer Höhe hinabgleiten, die für das Knie angenehm bleibt, und die Position ruhig atmend halten.",
+      "gluteBridge": "Legen Sie sich auf den Rücken, Knie gebeugt, Füße am Boden. Heben Sie die Hüfte, indem Sie das Gesäß anspannen, und senken Sie langsam ab.",
+      "bandedClamshell": "Legen Sie sich auf die Seite, das Band knapp über den Knien, Knie gebeugt und Füße zusammen. Öffnen Sie das obere Knie, ohne das Becken zu kippen, und schließen Sie es langsam.",
+      "deadBug": "Legen Sie sich auf den Rücken, die Arme zur Decke, Hüfte und Knie im 90°-Winkel. Strecken Sie langsam einen Arm und das gegenüberliegende Bein aus, ohne den unteren Rücken abzuheben, dann zurück und Seite wechseln.",
+      "birdDog": "Im Vierfüßlerstand, der Rücken gerade. Strecken Sie einen Arm nach vorn und das gegenüberliegende Bein nach hinten, ohne ins Hohlkreuz zu fallen, dann zurück und Seite wechseln.",
+      "catCow": "Im Vierfüßlerstand. Machen Sie den Rücken rund zur Decke und ziehen Sie das Kinn ein, dann strecken Sie ihn sanft durch und heben den Kopf. Langsam abwechseln.",
+      "codman": "Beugen Sie sich vor, eine Hand auf einem Tisch, der andere Arm hängt locker. Lassen Sie ihn sanft wie ein Pendel schwingen.",
+      "bandExternalRotation": "Ellbogen im 90°-Winkel am Körper, Band in der Hand. Drehen Sie den Unterarm nach außen, ohne den Ellbogen abzuheben, und führen Sie ihn langsam zurück.",
+      "wallSlides": "Zur Wand gewandt, die Unterarme an der Wand. Gleiten Sie mit ihnen nach oben, die Schultern tief, und senken Sie sie wieder.",
+      "chinTuck": "Sitzen Sie aufrecht. Ziehen Sie das Kinn zurück, indem Sie den Kopf gerade nach hinten schieben, als machten Sie ein Doppelkinn, und halten Sie einige Sekunden.",
+      "singleLegCalfRaise": "Auf einem Bein stehend, eine Hand an der Wand. Gehen Sie so hoch wie möglich auf die Zehenspitzen und senken Sie langsam ab.",
+      "plank": "Auf Unterarmen und Zehen, der Körper bildet eine Linie von den Knöcheln bis zum Kopf. Halten Sie die Position und atmen Sie dabei.",
+      "singleLegStance": "Stehen Sie mit den Händen an der Hüfte. Heben Sie einen Fuß und balancieren Sie auf dem anderen Bein, das Knie leicht gelockert."
+    },
+    "seances": {
+      "kneeGentle": "Knie, sanfte Kräftigung",
+      "lowBackMorning": "Unterer Rücken, Mobilität am Morgen",
+      "shoulderReturn": "Schulter, zurück in die Bewegung",
+      "kneePhase1": "Knie, Phase 1",
+      "kneePhase2": "Knie, Phase 2",
+      "kneeReturnToSport": "Knie, Rückkehr zum Sport",
+      "lowBackCore": "Unterer Rücken, sanftes Rumpftraining",
+      "lowBackPhase1": "Kreuzschmerz, Phase 1",
+      "lowBackPhase2": "Kreuzschmerz, Phase 2",
+      "kneePhase1B": "Knie, Phase 1 · B"
+    },
+    "painOnWaking": "Schmerzen beim Aufwachen",
+    "lastNone": "Keine",
+    "today": "Heute",
+    "yesterday": "Gestern",
+    "daysAgo": "Vor {n} Tagen",
+    "workoutDescription": "Aufbauende, schmerzfreie Kräftigung.",
+    "adherenceGood": "Gut",
+    "adherenceAverage": "Mittel",
+    "adherenceLow": "Niedrig",
+    "lastSessionDetail": "20 Min. · 4 Übungen",
+    "exerciseCount": "{n} Übungen",
+    "myExercises": "Meine Übungen",
+    "highPain": "Starke Schmerzen",
+    "highPainDetail": "Kürzlich Schmerz {score}/10 gemeldet.",
+    "patientInstructions": {
+      "gluteBridge": "Rückenlage, Knie gebeugt: Hüfte durch Anspannen des Gesäßes heben und langsam senken.",
+      "bodyweightSquat": "Stehen Sie hüftbreit und beugen Sie sanft die Knie, ohne dass sie über die Zehen hinausgehen.",
+      "straightLegRaise": "Rückenlage, auf die Unterarme gestützt, das andere Bein flach am Boden. Spannen Sie den Oberschenkel an, um das Knie zu fixieren, und heben Sie das gestreckte Bein auf etwa 45°, ohne das Knie zu beugen. Langsam senken.",
+      "terminalKneeExt": "Stehend, ein Fuß vor dem anderen, das Band hinter dem vorderen Knie, vor Ihnen auf Kniehöhe befestigt. Beginnen Sie mit leicht gebeugtem Knie und strecken Sie es ganz gegen den Zug. Langsam zurück."
+    },
+    "kneeL2": "Kniekräftigung, Stufe 2",
+    "kneeL2Description": "Sanfte Kräftigung von Oberschenkel und Gesäß.",
+    "kneeLeg": "Knie / Bein",
+    "info": {
+      "zonesLabel": "Trainierte Bereiche",
+      "zones": "Knie / Bein, Hüfte / Gesäß",
+      "stageLabel": "Genesungsstadium",
+      "stage": "Mittlere Phase, schrittweiser Wiedereinstieg",
+      "progressLabel": "Stand der Reha",
+      "progress": "Seit zwei Wochen gehe ich ohne Gehstützen, Treppen fallen noch etwas schwer.",
+      "historyLabel": "Was passiert ist",
+      "history": "Knieprothese rechts vor zwei Monaten.",
+      "birthLabel": "Geburtsdatum",
+      "birth": "14. März 1962",
+      "sizeLabel": "Größe / Gewicht",
+      "activityLabel": "Aktivitätsniveau",
+      "activity": "Mäßig aktiv (regelmäßige Bewegung)",
+      "equipmentLabel": "Vorhandene Ausrüstung",
+      "equipment": "Matte, Trainingsband, Stuhl"
+    },
+    "historyDate": "Montag, 28. September um 18:15",
+    "historyNotes": "Anfangs etwas steif, am Ende besser.",
+    "programmeTip": "Eine kurze, regelmäßige Einheit ist besser als ab und zu eine lange.",
+    "contribExercises": {
+      "lateralStepUp": "Kontrollierter Step-up",
+      "reverseLunge": "Kontrollierter Ausfallschritt rückwärts",
+      "singleLegBridgeBand": "Einbeiniges Beckenheben mit Band",
+      "quadrupedThoracicRotation": "Brustwirbelrotation im Vierfüßlerstand"
+    },
+    "plans": {
+      "plan_1m": "Ohne Bindung",
+      "plan_3m": "3 Monate Bindung",
+      "plan_6m": "6 Monate Bindung"
+    },
+    "freeTrial": "Kostenlose Testphase",
+    "contributorTitle": "EasyPhysio-Mitwirkende/r",
+    "followUpLine": "3 Monate · verlängert sich am 4. Februar",
+    "backHome": "Start"
+  }
+}

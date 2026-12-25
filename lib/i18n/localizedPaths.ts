@@ -53,6 +53,11 @@ const EN_GUIDE_SLUGS: Record<string, string> = {
   "cotisations-physiotherapeute-royaume-uni": "uk-physiotherapist-fees-hcpc-csp",
   "envoyer-videos-patient-royaume-uni": "sending-exercise-videos-to-patients-uk",
   "frais-coru-physiotherapeute-irlande": "coru-fee-physiotherapists-ireland",
+  "donnees-patients-hors-australie": "physio-patient-data-overseas-australia",
+  "donnees-patients-hors-canada": "physio-patient-data-outside-canada",
+  "alternative-movehealth": "movehealth-alternative",
+  "acces-direct-kine-hong-kong": "hong-kong-physiotherapy-referral",
+  "logiciel-exercices-hipaa-baa": "home-exercise-software-hipaa-baa",
   "kine-mycarenet-2027-belgique": "mycarenet-belgium-physiotherapists-2027",
 };
 
@@ -96,10 +101,17 @@ const CORE_PAGES = ["/", "/fonctionnalites", "/tarifs", "/a-propos"];
 /** Adresses traduites des pages principales ; sans traduction, l'adresse anglaise.
  *  À fixer avant d'ouvrir la langue : une adresse publiée ne change plus. */
 const LOCAL_SLUGS: Partial<Record<Locale, Record<string, string>>> = {
-  es: { "/fonctionnalites": "/funciones", "/tarifs": "/precios", "/a-propos": "/quienes-somos" },
-  it: { "/fonctionnalites": "/funzionalita", "/tarifs": "/prezzi", "/a-propos": "/chi-siamo" },
-  pt: { "/fonctionnalites": "/funcionalidades", "/tarifs": "/precos", "/a-propos": "/quem-somos" },
+  de: { "/fonctionnalites": "/funktionen", "/tarifs": "/preise", "/a-propos": "/ueber-uns" },
+  nl: { "/fonctionnalites": "/functies", "/tarifs": "/prijzen", "/a-propos": "/over-ons" },
+  es: { "/fonctionnalites": "/funciones", "/tarifs": "/precios", "/a-propos": "/quienes-somos", "/fiches-patients": "/hojas-para-pacientes-fisioterapia" },
+  it: { "/fonctionnalites": "/funzionalita", "/tarifs": "/prezzi", "/a-propos": "/chi-siamo", "/fiches-patients": "/schede-per-pazienti-fisioterapia" },
+  pt: { "/fonctionnalites": "/funcionalidades", "/tarifs": "/precos", "/a-propos": "/quem-somos", "/fiches-patients": "/fichas-para-pacientes-fisioterapia" },
 };
+
+/** Pages principales d'une langue : les fiches à imprimer n'en font partie que
+ *  là où elles ont été traduites (une adresse dans LOCAL_SLUGS). */
+const corePages = (locale: Locale) =>
+  LOCAL_SLUGS[locale]?.["/fiches-patients"] ? [...CORE_PAGES, "/fiches-patients"] : CORE_PAGES;
 
 const isExtra = (locale: string): locale is Locale =>
   locale !== "fr" && locale !== "en" && (VISIBLE_LOCALES as readonly string[]).includes(locale);
@@ -115,7 +127,7 @@ const localCoreHref = (frPath: string, locale: Locale) =>
 export function stripLocalPrefix(path: string): { locale: Locale; inner: string; core: boolean } | null {
   const [, locale, slug, ...rest] = path.split("/");
   if (!locale || !isExtra(locale) || rest.length > 0) return null;
-  const core = CORE_PAGES.find((p) => localCoreHref(p, locale) === path);
+  const core = corePages(locale).find((p) => localCoreHref(p, locale) === path);
   if (core) return { locale, inner: core, core: true };
   return slug ? { locale, inner: `/local/${locale}/${slug}`, core: false } : null;
 }
@@ -132,7 +144,7 @@ export function localizedHref(href: string, locale: Locale | string): string {
   const hash = hashAt === -1 ? "" : href.slice(hashAt);
   if (path.startsWith(`${EN_PREFIX}/`) || path === EN_PREFIX) return href;
   if (!isLocalizablePath(path)) return href;
-  if (isExtra(locale) && CORE_PAGES.includes(path)) return localCoreHref(path, locale) + hash;
+  if (isExtra(locale) && corePages(locale).includes(path)) return localCoreHref(path, locale) + hash;
   return (path === "/" ? EN_PREFIX : `${EN_PREFIX}${EN_SLUGS[path] ?? path}`) + hash;
 }
 
@@ -146,7 +158,7 @@ export function switchLocalePath(currentPath: string, target: Locale): string | 
   const inner = local ? (local.core ? local.inner : "/") : (stripEnPrefix(currentPath) ?? (isLocalizablePath(currentPath) ? currentPath : null));
   if (!inner) return null;
   // Guides, etc. n'existent pas dans les autres langues : leur accueil.
-  if (isExtra(target) && !CORE_PAGES.includes(inner)) return `/${target}`;
+  if (isExtra(target) && !corePages(target).includes(inner)) return `/${target}`;
   return localizedHref(inner, target);
 }
 
@@ -157,9 +169,11 @@ export function switchLocalePath(currentPath: string, target: Locale): string | 
 export function bilingualAlternates(frPath: string, locale: Locale | string) {
   const fr = `${siteConfig.url}${frPath === "/" ? "/" : frPath}`;
   const en = `${siteConfig.url}${localizedHref(frPath, "en")}`;
-  const extra = CORE_PAGES.includes(frPath)
-    ? Object.fromEntries(VISIBLE_LOCALES.filter(isExtra).map((l) => [l, `${siteConfig.url}${localCoreHref(frPath, l)}`]))
-    : {};
+  const extra = Object.fromEntries(
+    VISIBLE_LOCALES.filter(isExtra)
+      .filter((l) => corePages(l).includes(frPath))
+      .map((l) => [l, `${siteConfig.url}${localCoreHref(frPath, l)}`]),
+  );
   return {
     canonical: locale === "fr" ? fr : (extra[locale] ?? en),
     // Visiteur dont la langue n'est ni le français ni l'anglais : anglais.

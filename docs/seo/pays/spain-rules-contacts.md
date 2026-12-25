@@ -30,7 +30,7 @@ Regional Colegios have their own codes (for example Madrid https://cfisiomad.org
 10. Are pain reports and messages part of the clinical history under Ley 41/2002, with retention duties that conflict with deletion on request?
 11. What age rule applies to a minor patient, and who accepts the terms and the fee?
 12. What consumer rules apply to the patient subscription (withdrawal right, renewal, cancellation, a fee required to keep access)?
-13. Must terms, privacy notice and health-data consent be provided in Spanish (or a co-official language)? The app is only in English and French today.
+13. Must terms, privacy notice and health-data consent be provided in Spanish (or a co-official language)? The app is only in English, French, German and Dutch today.
 14. Art. 19 of the Madrid ethics code objects to practising exclusively at a distance. Does it (or an equivalent in another regional code) forbid a paid home follow-up for a patient the physiotherapist has not seen in person?
 
 ## 3. Contacts
@@ -39,7 +39,7 @@ Regional Colegios have their own codes (for example Madrid https://cfisiomad.org
 
 - Status: 20 need prior consent (do not e-mail), 5 forms, 3 listing requests. Rows with a generic e-mail or a contact page of an organisation are marked "needs prior consent" until question 1 is answered.
 - Gmail sent mail searched by domain: nothing found.
-- All drafts say the app is in English and French only. They are Spanish drafts not reviewed by a native speaker.
+- All drafts say the app is in English, French, German and Dutch only. They are Spanish drafts not reviewed by a native speaker.
 - Not listed for lack of a readable, specific page: Aragón (site refused the request; administracion@colfisioaragon.org on the Consejo page) and Navarra (info@cofn.net, home page without content to quote).
 - Worth knowing: Murcia's college links a therapeutic exercise platform (ProET, details not published on the page); Galicia's shows a software offer for members (Clinni); Extremadura's shows member access to "Xalut (YourFisio)". These may already cover our ground.
 
@@ -79,20 +79,20 @@ State first: `overseas-english.csv` says Capterra and GetApp profiles already ex
 **Website:** https://easyphysio.fr (Spain form only: demo https://easyphysio.fr/demo)
 **Category:** Physical therapy software / Software para fisioterapia (home exercise programmes)
 **Platforms:** Web
-**Languages:** English, French (no Spanish)
+**Languages:** English, French, German, Dutch (no Spanish)
 **Price field:** Free for physiotherapists. Patients pay nothing until 31 March 2027, then a monthly fee in euros. Do not mark the product "free" without this sentence.
 
 **Short description (ES):**
-Programas de ejercicios a domicilio para fisioterapeutas, con vídeos, seguimiento del dolor y mensajería. Gratis para el fisio. En inglés y francés.
+Programas de ejercicios a domicilio para fisioterapeutas, con vídeos, seguimiento del dolor y mensajería. Gratis para el fisio. En inglés, francés, alemán y neerlandés.
 
 **Long description (ES):**
-EasyPhysio es un software de ejercicios a domicilio. El fisioterapeuta asigna sesiones con ejercicios filmados (unos 100 disponibles); el paciente las sigue, las marca como hechas, anota el dolor y puede escribir a su fisioterapeuta. Es gratis para el fisioterapeuta. El paciente no paga nada hasta el 31 de marzo de 2027 y después una cuota mensual en euros. La aplicación está solo en inglés y francés. No incluye videollamadas, agenda, historia clínica ni gestión de seguros. No es un producto sanitario.
+EasyPhysio es un software de ejercicios a domicilio. El fisioterapeuta asigna sesiones con ejercicios filmados (unos 100 disponibles); el paciente las sigue, las marca como hechas, anota el dolor y puede escribir a su fisioterapeuta. Es gratis para el fisioterapeuta. El paciente no paga nada hasta el 31 de marzo de 2027 y después una cuota mensual en euros. La aplicación está solo en inglés, francés, alemán y neerlandés. No incluye videollamadas, agenda, historia clínica ni gestión de seguros. No es un producto sanitario.
 
 **Short description (EN, for AlternativeTo, SaaSHub, SourceForge):**
-Home exercise programmes for physiotherapists, with filmed exercises, pain reports and messaging. Free for physios. English and French.
+Home exercise programmes for physiotherapists, with filmed exercises, pain reports and messaging. Free for physios. English, French, German and Dutch.
 
 **Long description (EN):**
-EasyPhysio is home exercise software. The physiotherapist assigns sessions of filmed exercises (about 100 available); the patient follows them, marks them done, reports pain and can message the physio. Free for physiotherapists. Patients pay nothing until 31 March 2027, then a monthly fee in euros. Available in English and French. No video calls, diary, clinical records or insurer claims. Not a medical device.
+EasyPhysio is home exercise software. The physiotherapist assigns sessions of filmed exercises (about 100 available); the patient follows them, marks them done, reports pain and can message the physio. Free for physiotherapists. Patients pay nothing until 31 March 2027, then a monthly fee in euros. Available in English, French, German and Dutch. No video calls, diary, clinical records or insurer claims. Not a medical device.
 
 ## 6. Not verified
 

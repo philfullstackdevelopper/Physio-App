@@ -12,9 +12,12 @@ Prepared 25 December 2026. Research only: nothing sent, submitted or created. No
 | Ethics code (fees) | Art. 23: the fee is proportionate, told in advance and agreed; free work is possible if it is not unfair competition or improper client capture. | AIFI code of 2019: https://aifi.net/wp-content/uploads/2019/06/Codice_Deontologico_AIFI2019.pdf (FNOFI links it at https://www.fnofi.it/normative) |
 | Ethics code (advertising) | Art. 7: no bending to outside interests. Art. 41-42: professional advertising within the law, objective, truthful, verifiable; no indirect commercial advertising for oneself or others in health information. Art. 43: no endorsing or sponsoring advertising initiatives (read the full article before asking a physio or an association to mention the product). | same PDF |
 | New code | A new FNOFI code is in preparation (search result only, convocation not opened): proposals until 31 December 2026. Re-check in 2027. | https://www.fnofi.it/normative |
-| Health advertising by professionals | L. 145/2018 art. 1 comma 525, as replaced in 2023: communications by registered health professionals carry information only; nothing attractive or suggestive, offers, discounts and promotions named. Comma 536: the orders act and may report to AGCOM. Read in a medical order's compilation (updated 20/02/2025), not in the consolidated official text. "Free until 31 March" may be an "offer" if a physio repeats it to patients. | https://odmeo.re.it/wp-content/uploads/2025/03/Documentazione-normativainformazionesanitaria-agg20-2-2025.pdf |
+| Health advertising by professionals | L. 145/2018 art. 1 comma 525 (current text): communications by private health facilities and registered professionals carry only the information allowed by DL 223/2006 art. 2(1); anything attractive or suggestive is banned, offers, discounts and promotions included. "Free until 31 March" may be an "offer" if a physio repeats it to patients. Comma 536 (orders act, may report to AGCOM) read in a medical order's compilation only. | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2018-12-30;145 |
 | VAT on physio care | Diagnosis, care and rehabilitation by supervised health professions are exempt. The new VAT consolidated act, D.Lgs. 10/2026 art. 37, comma 1, lett. t), **applies from 1 January 2027** (art. 171); until then DPR 633/1972 art. 10 n. 18, although Normattiva already labels that article repealed. Nothing official found on whether a distance programme fee is covered. | https://www.normattiva.it/eli/stato/decreto.legislativo/2026/01/19/10/CONSOLIDATED |
-| Invoicing | Not read in an official source. Trade press says health services to individuals may not go through the SdI e-invoicing system (made permanent by D.Lgs. 81/2025) and that data go to the Sistema Tessera Sanitaria. | https://www.ecnews.it/fiscale/in-pratica/guida-agli-adempimenti/divieto-di-fatturazione-elettronica-per-operazioni-sanitarie-a-regime/ |
+| Invoicing | DL 119/2018 art. 10-bis: invoices whose data go to Sistema TS may not be e-invoices through SdI; DM 22/11/2019 art. 1 lett. i: registered physiotherapists report to TS. From 2027 the ban moves to art. 78 of D.Lgs. 10/2026 (start date seen in search snippets only). D.Lgs. 81/2025 not read. | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2018-10-23;119~art10bis ; https://www.gazzettaufficiale.it/eli/gu/2019/12/04/284/sg/pdf |
+| Stamp duty | 2 € per invoice or receipt, not due up to 77.47 € (DPR 642/1972, Tariffa art. 13). That VAT-exempt documents bear it: search snippets only. | Quoted in Agenzia delle Entrate Risposta 129/2024 |
+| Telerehabilitation | Accordo 231/CSR of 18/11/2021: national guidance built around the public service; for private-paying care the corresponding health authorisation is still necessary. Later or regional guidance not checked. | https://www.statoregioni.it/media/4271/p-1-csr-atto-rep-n-231-18nov2021.pdf |
+| Health-data safeguards | Art. 2-septies Codice privacy: GDPR art. 9(2) condition plus the Garante's safeguard measures; dissemination banned (read through a fetch summary). | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-06-30;196~art2septies |
 | Hosting | HDS is a French certification. It is not evidence of meeting any Italian rule; never present it that way. | |
 
 ## 2. Exact questions for an Italian lawyer (and commercialista)
@@ -32,7 +35,7 @@ Prepared 25 December 2026. Research only: nothing sent, submitted or created. No
 11. How long must the physio keep this data, and how does that fit a patient deleting their account?
 12. What is needed for minors (consent age, parents)?
 13. Which consumer rules apply to the patient subscription (withdrawal, cancellation, commitment periods, price display)?
-14. Must terms, privacy notice and app be in Italian for an Italian patient, given the app is only in English and French?
+14. Must terms, privacy notice and app be in Italian for an Italian patient, given the app is only in English, French, German and Dutch?
 
 ## 3. Contacts
 
@@ -81,23 +84,23 @@ State first: `overseas-english.csv` says Capterra and GetApp profiles already ex
 **Website:** https://easyphysio.fr (demo: https://easyphysio.fr/demo)
 **Category:** Physical therapy software / Software per fisioterapia (programmi di esercizi a domicilio)
 **Platforms:** Web
-**Languages:** English, French (no Italian)
+**Languages:** English, French, German, Dutch (no Italian)
 **Price field:** Free for physiotherapists. Patients pay nothing until 31 March 2027, then a monthly fee in euros. Do not mark the product "free" without this sentence.
 
 **Short description (IT):**
-Programmi di esercizi a domicilio per fisioterapisti, con video, segnalazione del dolore e messaggi. Gratuito per il fisioterapista. In inglese e francese.
+Programmi di esercizi a domicilio per fisioterapisti, con video, segnalazione del dolore e messaggi. Gratuito per il fisioterapista. In inglese, francese, tedesco e olandese.
 
 **Long description (IT):**
-EasyPhysio è un software di esercizi a domicilio. Il fisioterapista assegna sedute con esercizi filmati (circa 100 disponibili); il paziente le segue, le segna come fatte, annota il dolore e può scrivere al suo fisioterapista. È gratuito per il fisioterapista. Il paziente non paga nulla fino al 31 marzo 2027, poi un abbonamento mensile in euro. L'app è disponibile solo in inglese e francese. Non include videochiamate, agenda, cartella clinica né gestione assicurativa. Non è un dispositivo medico.
+EasyPhysio è un software di esercizi a domicilio. Il fisioterapista assegna sedute con esercizi filmati (circa 100 disponibili); il paziente le segue, le segna come fatte, annota il dolore e può scrivere al suo fisioterapista. È gratuito per il fisioterapista. Il paziente non paga nulla fino al 31 marzo 2027, poi un abbonamento mensile in euro. L'app è disponibile solo in inglese, francese, tedesco e olandese. Non include videochiamate, agenda, cartella clinica né gestione assicurativa. Non è un dispositivo medico.
 
 **Short description (EN):**
-Home exercise programmes for physiotherapists, with filmed exercises, pain reports and messaging. Free for physios. English and French.
+Home exercise programmes for physiotherapists, with filmed exercises, pain reports and messaging. Free for physios. English, French, German and Dutch.
 
 **Long description (EN):**
-EasyPhysio is home exercise software. The physiotherapist assigns sessions of filmed exercises (about 100 available); the patient follows them, marks them done, reports pain and can message the physio. Free for physiotherapists. Patients pay nothing until 31 March 2027, then a monthly fee in euros. Available in English and French. No video calls, diary, clinical records or insurer claims. Not a medical device.
+EasyPhysio is home exercise software. The physiotherapist assigns sessions of filmed exercises (about 100 available); the patient follows them, marks them done, reports pain and can message the physio. Free for physiotherapists. Patients pay nothing until 31 March 2027, then a monthly fee in euros. Available in English, French, German and Dutch. No video calls, diary, clinical records or insurer claims. Not a medical device.
 
 ## 6. Not verified
 
-- Any reading of the rules by a lawyer or tax adviser; comma 525 in the consolidated official text; the telemedicine guidance; art. 2-septies of the Codice privacy; invoicing and Tessera Sanitaria rules in official sources.
+- Any reading of the rules by a lawyer or tax adviser; comma 536 in the official text; regional or later telemedicine rules; D.Lgs. 81/2025; the 2027 start date of D.Lgs. 10/2026 art. 78.
 - Delivery of the e-mail addresses (read on pages, not tested). G2, GetApp and Hackceleration pages were not re-read today.
 - The Italian drafts and descriptions, by a native speaker.

@@ -96,3 +96,7 @@ Sign with your own name. Send one at a time. Product link: https://easyphysio.fr
 - Whether each organisation will mention a supplier at all.
 - Search volumes and current Google positions.
 - The Netherlands page has not been checked by a Dutch lawyer.
+
+## Update 25 December 2026
+
+`nl-nordics.csv` now has 56 rows (53 with a contact route and not yet contacted). Dutch drafts: `nl-contacten-concepten.md`. Free listings: `nl-gratis-vermeldingen.md`. The priority numbers above this update are the old ones; the CSV was renumbered by category.

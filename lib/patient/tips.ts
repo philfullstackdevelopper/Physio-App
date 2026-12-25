@@ -3,8 +3,10 @@ import type { Locale } from "../../i18n/locales";
 import { libTranslator } from "../i18n/translator";
 import fr from "../../messages/fr/patient.json";
 import en from "../../messages/en/patient.json";
-import es from "../../messages/es/patient.json";
-import it from "../../messages/it/patient.json";
+import de from "../../messages/de/patient.json" with { type: "json" };
+import nl from "../../messages/nl/patient.json" with { type: "json" };
+import es from "../../messages/es/patient.json" with { type: "json" };
+import it from "../../messages/it/patient.json" with { type: "json" };
 import pt from "../../messages/pt/patient.json" with { type: "json" };
 
 // Same "one per day, same for everyone" pattern as quoteOfTheDay — practical
@@ -21,6 +23,6 @@ function dateHash(dateKey: string, salt: string): number {
 }
 
 export function tipOfTheDay(now: Date = new Date(), locale: Locale = "fr"): string {
-  const t = libTranslator(locale, { fr, en, es, it, pt }, "tips");
+  const t = libTranslator(locale, { fr, en, de, nl, es, it, pt }, "tips");
   return t(`t${dateHash(localDateKey(now), "tip") % TIP_COUNT}`);
 }

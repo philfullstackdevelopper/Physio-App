@@ -15,7 +15,7 @@ The dated steps and open decisions are in [south-europe-suivi.md](south-europe-s
 | Printable sheets | 12 per language | 0 | Spain 8 January |
 | National figures page | 1 | 0 | 15 March |
 | Checked contacts with a draft | 50 | 60 (Spain 28, Italy 15, Portugal 17) | Sending needs Philippe's yes |
-| AI questions | 15 per language | 45 written, not yet tested | First test in January |
+| AI questions | 15 per language | 45 written; web search baseline 25 December (named in 0 of 6); AI assistants not tested | Next measure 1 February 2027 |
 | Free software listings | every one | Texts prepared, none submitted | Submitting needs Philippe's yes |
 | Google clicks, 28 days | 40, then 400 | 0 counted (nothing public) | After publication |
 

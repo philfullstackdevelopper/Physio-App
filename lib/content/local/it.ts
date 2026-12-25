@@ -86,7 +86,7 @@ export const it: LocalPage[] = [
       "Accordo Stato-Regioni 231/CSR del 2021: progetto riabilitativo, valutazione in presenza, informazione, consenso e autorizzazioni.",
     title: "Teleriabilitazione: cosa prevedono le indicazioni nazionali",
     answer:
-      "Il riferimento è l'Accordo Stato-Regioni del 18 novembre 2021 (Rep. atti 231/CSR), con le indicazioni nazionali sulla teleriabilitazione delle professioni sanitarie. L'accordo riguarda le prestazioni del Servizio sanitario nazionale, che le Regioni attuano: se lavori in privato, verifica le regole della tua Regione.",
+      "Il riferimento è l'Accordo Stato-Regioni del 18 novembre 2021 (Rep. atti 231/CSR), con le indicazioni nazionali sulla teleriabilitazione delle professioni sanitarie. L'accordo è costruito intorno al Servizio sanitario nazionale e le Regioni lo attuano. Per le prestazioni pagate dal paziente indica che resta necessaria la corrispondente autorizzazione sanitaria: verifica le regole della tua Regione.",
     sections: [
       {
         heading: "I punti principali",

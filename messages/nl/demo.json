@@ -1,0 +1,391 @@
+{
+  "actionDisabled": "Voorbeeld: actie uitgeschakeld.",
+  "meta": {
+    "entry": "Probeer de demo",
+    "entryDescription": "Probeer EasyPhysio gratis, zonder registratie: de omgeving van de fysio en die van de patiënt, met fictieve patiënten. Niets wordt opgeslagen.",
+    "kine": "Demo · fysio-omgeving",
+    "patient": "Demo · patiëntomgeving",
+    "previewHome": "Voorbeeld home patiënt",
+    "previewMessages": "Voorbeeld berichten patiënt",
+    "previewKine": "Voorbeeld overzicht fysio",
+    "previewPatient": "Voorbeeld schermen patiënt"
+  },
+  "entry": {
+    "intro": "EasyPhysio is een app om revalidatie-oefeningen tussen de fysiotherapiesessies op te volgen, gratis voor de fysiotherapeut. Deze demo werkt zonder registratie: de omgeving van de fysiotherapeut (patiëntenlijst, tijdlijn van de opvolging, een sessie aanpassen, berichten) en die van de patiënt (het programma van deze week, een begeleide sessie met video’s, pijn melden na de sessie). De patiënten zijn fictief en niets wordt opgeslagen.",
+    "homeAria": "Homepage EasyPhysio",
+    "space": "Voor",
+    "kineTitle": "fysiotherapeuten",
+    "kineText": "Je patiënten, ieders tijdlijn, een sessie aanpassen en berichten.",
+    "patientTitle": "patiënten",
+    "patientText": "Het programma van de week, de begeleide sessie en de voortgang.",
+    "try": "Probeer het",
+    "footer": "Demo met fictieve patiënten: geen account nodig, niets wordt opgeslagen.",
+    "back": "Terug naar de homepage"
+  },
+  "shell": {
+    "toastIntro": "Demo met voorbeeldgegevens: niets wordt opgeslagen.",
+    "unavailable": "Dit scherm is niet beschikbaar in de demo.",
+    "nothingSaved": "In de demo wordt niets opgeslagen.",
+    "guideTitle": "Demogids",
+    "guideSubtitle": "{side, select, kine {Fysio-omgeving} other {Patiëntomgeving}} · voorbeeldgegevens, niets wordt opgeslagen.",
+    "collapseGuide": "Gids inklappen",
+    "nextScreen": "Volgend scherm: {title}",
+    "seeOtherSide": "Bekijk de {side, select, kine {fysio-omgeving} other {patiëntomgeving}}",
+    "exit": "Demo verlaten",
+    "closeGuide": "Gids sluiten",
+    "guideButton": "Demogids · {side, select, kine {fysio} other {patiënt}}",
+    "tour": {
+      "kine": {
+        "accueil": {
+          "title": "Overzicht",
+          "hint": "Met wie het goed gaat en wie aandacht nodig heeft."
+        },
+        "patients": {
+          "title": "Mijn patiënten",
+          "hint": "Al je patiënten, gesorteerd."
+        },
+        "fiche": {
+          "title": "Patiëntdossier",
+          "hint": "De tijdlijn week voor week. Probeer ‘Sessie aanpassen / wijzigen’."
+        },
+        "revenus": {
+          "title": "Opvolging & facturatie",
+          "hint": "Je patiënten met abonnement en je honoraria: €6 per patiënt per maand.",
+          "hintPilot": "Pilotfase: gratis toegang voor je patiënten; je prijs geldt daarna."
+        },
+        "seances": {
+          "title": "Mijn sessies",
+          "hint": "Je sessies en de oefenbibliotheek."
+        },
+        "exercices": {
+          "title": "Mijn oefeningen",
+          "hint": "De gefilmde oefeningen. Probeer ‘Oefening maken’."
+        },
+        "messages": {
+          "title": "Berichten",
+          "hint": "Je gesprekken met patiënten."
+        }
+      },
+      "patient": {
+        "accueil": {
+          "title": "Home",
+          "hint": "Het programma van de week in één oogopslag."
+        },
+        "seance": {
+          "title": "De begeleide sessie",
+          "hint": "Begeleide oefeningen, één voor één."
+        },
+        "progres": {
+          "title": "Mijn voortgang",
+          "hint": "De tijdlijn en hoe de pijn verandert."
+        },
+        "messages": {
+          "title": "Berichten",
+          "hint": "Schrijf je fysio."
+        },
+        "suivi": {
+          "title": "Het abonnement",
+          "hint": "10 dagen proberen, daarna toegang tot de app en het programma van je fysio.",
+          "hintPilot": "Gratis toegang tijdens de pilotfase, daarna de gewone abonnementen."
+        }
+      }
+    },
+    "signup": "Maak mijn gratis account",
+    "guideShort": "Gids"
+  },
+  "kinePreview": {
+    "iframeTitle": "Demo van de fysio-omgeving, probeer het",
+    "hint": "Tik op het scherm om het te proberen: niets wordt opgeslagen."
+  },
+  "phone": {
+    "tabHome": "Home",
+    "tabProgress": "Voortgang",
+    "tabMessages": "Berichten",
+    "tabSettings": "Instellingen",
+    "hello": "Hallo {name}",
+    "homeDate": "Woensdag 7 oktober",
+    "week": "Week {n}",
+    "workoutName": "Kracht hele lichaam, niveau 2",
+    "workoutSubtitle": "Nog 2 sessies · ongeveer 20 minuten",
+    "sessionsCount": "1/3 sessies",
+    "seeProgramme": "Mijn programma bekijken",
+    "youAreHere": "Je bent hier",
+    "weekRange": "(5 okt – 11 okt)",
+    "sessionsDone": "Sessies gedaan",
+    "dayLetters": "MDWDVZZ",
+    "weekShort": "Wk",
+    "nextWeekStart": "(12 okt",
+    "myProgramme": "Mijn programma",
+    "currentSession": "Huidige sessie",
+    "workoutNameShort": "Kracht hele lichaam, niv. 2",
+    "thisWeek": "1 / 3 deze week · 20 min",
+    "yourExercises": "Je oefeningen",
+    "startSession": "Start deze sessie",
+    "videoLabel": "Videodemonstratie: {name}",
+    "quit": "Stoppen",
+    "exerciseN": "Oefening {n}",
+    "pallofInstructions": "Band opzij vastgemaakt: duw je handen recht naar voren zonder je romp te laten draaien en breng ze terug.",
+    "setsReps": "3 sets · 12 herhalingen",
+    "doneExercise": "Ik heb deze oefening gedaan",
+    "exercises": {
+      "pallof": "Pallof press",
+      "bridge": "Bekkenlift",
+      "coreBracing": "Romp aanspannen",
+      "quadruped": "Handen-en-knieënstand"
+    }
+  },
+  "journey": {
+    "captions": {
+      "list": "1. De patiëntenlijst.",
+      "fiche": "2. Het dossier van Marc.",
+      "week": "3. De week, dag voor dag.",
+      "adjust": "4. De sessie aanpassen.",
+      "done": "Klaar.",
+      "painSignal": "Marc meldde bij zijn laatste sessie pijn van 7/10.",
+      "opensMarc": "De fysio opent het dossier van Marc.",
+      "ficheIntro": "Pijn, therapietrouw, laatste sessie en zijn programma week voor week.",
+      "weekRed": "De huidige week is rood: de fysio opent die.",
+      "highPainWed": "Woensdag: hevige pijn tijdens de sessie.",
+      "clicksAdjust": "De fysio klikt op ‘Sessie aanpassen / wijzigen’.",
+      "adjustIntro": "Eén oefening eruit, een andere erbij, alleen voor Marc.",
+      "squatToRemove": "De squat met steun deed te veel pijn: de fysio klikt om die te verwijderen.",
+      "squatRemoved": "De squat met steun deed te veel pijn: verwijderd.",
+      "clickBridge": "De fysio klikt op ‘Bekkenlift’ om die toe te voegen.",
+      "bridgeReplaces": "De bekkenlift vervangt de squat met steun.",
+      "clickSave": "De fysio klikt op ‘Wijzigingen opslaan’.",
+      "notified": "Marc krijgt een melding en ziet bij de volgende keer inloggen de aangepaste sessie."
+    },
+    "exercises": {
+      "kneeExt": "Knie strekken in zit",
+      "stepUp": "Opstappen",
+      "squat": "Squat met steun",
+      "splitSquat": "Statische lunge",
+      "bridge": "Bekkenlift",
+      "hamCurl": "Knie buigen in stand"
+    },
+    "rows": {
+      "gonarthrosis": "Knieartrose",
+      "shoulderTendinopathy": "Schoudertendinopathie",
+      "chronicLowBack": "Chronische lage rugpijn",
+      "ankleSprain": "Verstuikte enkel",
+      "today": "Vandaag",
+      "daysAgo4": "4 dagen geleden",
+      "yesterday": "Gisteren",
+      "pain7": "Pijn gemeld 7/10",
+      "lastSession4": "Laatste sessie 4 dagen geleden",
+      "upToDate": "Op schema"
+    },
+    "sidebar": {
+      "dashboard": "Overzicht",
+      "patients": "Mijn patiënten",
+      "messages": "Berichten",
+      "sessions": "Mijn sessies",
+      "exercises": "Mijn oefeningen",
+      "billing": "Opvolging & facturatie"
+    },
+    "physiotherapist": "Fysiotherapeut",
+    "exitDemo": "Demo verlaten",
+    "pain": "Pijn",
+    "painUp": "↑ 2 sinds de vorige sessie",
+    "adherence": "Therapietrouw",
+    "good": "Goed",
+    "lastSession": "Laatste sessie",
+    "manage": "Beheren",
+    "days": {
+      "mon": "Maandag",
+      "tue": "Dinsdag",
+      "wed": "Woensdag",
+      "thu": "Donderdag",
+      "fri": "Vrijdag",
+      "sat": "Zaterdag",
+      "sun": "Zondag"
+    },
+    "dayLabels": {
+      "done": "Gedaan",
+      "notDone": "Niet gedaan",
+      "highPain": "Hevige pijn"
+    },
+    "weekRange": "{from} – {to} sep",
+    "dateSept": "{d} sep",
+    "bodyParts": {
+      "knee": "Knie",
+      "hip": "Heup",
+      "ankle": "Enkel",
+      "back": "Rug",
+      "shoulder": "Schouder",
+      "neck": "Nek"
+    },
+    "thisWeek": "Deze week",
+    "weekN": "Week {n}",
+    "badge": "Interactieve demo",
+    "patientsSubtitle": "Volg al je patiënten en grijp met een paar klikken in.",
+    "addPatient": "Patiënt toevoegen",
+    "searchPatient": "Zoek een patiënt…",
+    "segAll": "Alle (4)",
+    "segWatch": "Opletten (2)",
+    "segUpToDate": "Op schema (2)",
+    "segLapsed": "Betaalt niet meer (0)",
+    "filters": "Filters",
+    "colPatient": "Patiënt",
+    "colPhase": "Fase",
+    "colSignal": "Signaal",
+    "phaseN": "Fase {n}",
+    "colSessions": "Sessies",
+    "headerAdjust": "Sessie aanpassen",
+    "headerWrite": "Bericht aan {name}",
+    "weekDoneOf": "/ {target} deze wk",
+    "backToList": "Terug naar de lijst",
+    "programmeTitle": "Programma, week voor week",
+    "programmeHint": "Klik op een week voor het overzicht per dag en om de sessie te wijzigen.",
+    "adjustedNotice": "Sessie aangepast, de patiënt heeft een melding gekregen.",
+    "notifyWhatsapp": "Melden via WhatsApp",
+    "allWeeks": "Alle weken",
+    "sessionThisWeek": "Sessie van deze week",
+    "seanceName": "Startsessie knie",
+    "adjustOrChange": "Sessie aanpassen / wijzigen",
+    "adjustTitle": "Sessie aanpassen",
+    "adjustSubtitle": "{seance} · alleen voor {name}",
+    "changeSession": "Andere sessie",
+    "currentSessionTitle": "Huidige sessie",
+    "exerciseCount": "{n} oefeningen",
+    "clickToRemove": "Klik op een oefening om die te verwijderen.",
+    "toRemove": "Te verwijderen",
+    "added": "Toegevoegd",
+    "addExercise": "Oefening toevoegen",
+    "searchExercise": "Zoek een oefening…",
+    "removeSession": "Deze sessie verwijderen",
+    "oneRemoved": "1 verwijderd",
+    "oneAdded": "1 toegevoegd",
+    "cancel": "Annuleren",
+    "saveChanges": "Wijzigingen opslaan"
+  },
+  "patientMessages": {
+    "title": "Berichten",
+    "subtitle": "Gesprek met {name}.",
+    "yourPhysio": "Je fysiotherapeut",
+    "placeholder": "Schrijf {name}…",
+    "m1": "Hallo Léa,\n\nHier is je nieuwe programma voor deze week. Laat gerust weten als je vragen hebt!",
+    "m2": "Top, dank je! Ik kijk er meteen naar.",
+    "m3": "Hoe voel je je na de sessie van gisteren?",
+    "m4": "Heel goed, een beetje spierpijn maar het gaat prima!",
+    "m5": "Mooi, dat is normaal! Deze week houden we hetzelfde tempo aan."
+  },
+  "samples": {
+    "_review": "Conceptvertaling: de voorbeeldinstructies bij de oefeningen moeten vóór de lancering door de partner-fysio worden nagekeken",
+    "homeSubtitle": "Nog 2 sessies · ongeveer 20 minuten",
+    "homeCta": "Start de sessie van vandaag",
+    "conditions": {
+      "lowBack": "Chronische lage rugpijn",
+      "kneeReplacement": "Knieprothese",
+      "painfulShoulder": "Pijnlijke schouder"
+    },
+    "kineMessages": {
+      "m1": "Hallo, na de sessie van gisteren deed mijn knie meer pijn, is dat normaal?",
+      "m2": "Denk eraan om na elke sessie te koelen.",
+      "m3": "Bedankt voor het nieuwe programma!",
+      "m4": "Morgen begin ik weer, ik was weg.",
+      "m5": "Heel goed, ga zo door."
+    },
+    "bodyParts": {
+      "genou": "Knie en been",
+      "dos": "Rug en onderrug",
+      "epaule": "Schouder",
+      "hanche": "Heup en billen",
+      "cheville": "Enkel en voet",
+      "cervicales": "Nek",
+      "poignet": "Pols, hand en elleboog",
+      "tronc": "Romp en buik",
+      "equilibre": "Balans en algemeen"
+    },
+    "exerciseInstructions": {
+      "quadSet": "Lig op je rug, benen gestrekt op de grond. Span zonder het been te bewegen je bovenbeenspier stevig aan en druk de knieholte in de grond, houd enkele seconden vast en ontspan.",
+      "heelSlide": "Lig op je rug, benen gestrekt. Schuif je hiel langzaam richting je billen en buig de knie zo ver als kan zonder hevige pijn, strek daarna het been weer.",
+      "straightLegRaise": "Lig op je rug, steunend op je onderarmen. Zet de knie vast door je bovenbeen aan te spannen, til het gestrekte been tot ongeveer 45° en laat het langzaam zakken.",
+      "terminalKneeExt": "Sta rechtop, band achter de voorste knie, voor je vastgemaakt. Begin met de knie licht gebogen en strek hem helemaal, tegen de band in.",
+      "bodyweightSquat": "Sta met je voeten op heupbreedte. Zak door je heupen naar achteren te duwen, knieën in lijn met je voeten, en kom omhoog door in je hielen te duwen.",
+      "wallSit": "Zak met je rug tegen de muur tot een hoogte die prettig blijft voor de knie en houd die houding vast terwijl je rustig ademt.",
+      "gluteBridge": "Lig op je rug, knieën gebogen, voeten op de grond. Til je heupen op door je billen aan te spannen en laat langzaam zakken.",
+      "bandedClamshell": "Lig op je zij, band net boven de knieën, knieën gebogen en voeten tegen elkaar. Open de bovenste knie zonder je bekken te laten rollen en sluit langzaam.",
+      "deadBug": "Lig op je rug, armen naar het plafond, heupen en knieën in 90°. Strek langzaam één arm en het tegenovergestelde been zonder je onderrug op te tillen, kom terug en wissel.",
+      "birdDog": "Op handen en knieën, rug vlak. Strek één arm naar voren en het tegenovergestelde been naar achteren zonder hol te trekken, kom terug en wissel.",
+      "catCow": "Op handen en knieën. Maak je rug bol richting het plafond met je kin op de borst, maak hem daarna voorzichtig hol terwijl je je hoofd optilt. Wissel langzaam af.",
+      "codman": "Buig voorover met één hand op een tafel, de andere arm los naar beneden. Laat die zacht zwaaien als een slinger.",
+      "bandExternalRotation": "Elleboog 90° gebogen en tegen je zij, band in de hand. Draai de onderarm naar buiten zonder de elleboog op te tillen en ga langzaam terug.",
+      "wallSlides": "Sta met je gezicht naar de muur, onderarmen ertegen. Schuif ze omhoog met je schouders laag en laat ze weer zakken.",
+      "chinTuck": "Zit rechtop. Trek je kin in door je hoofd recht naar achteren te bewegen, alsof je een onderkin maakt, en houd enkele seconden vast.",
+      "singleLegCalfRaise": "Sta op één been, een hand tegen de muur. Kom zo hoog mogelijk op je tenen en zak langzaam.",
+      "plank": "Steun op je onderarmen en tenen, lichaam in een rechte lijn van enkels tot hoofd. Houd de houding vast en blijf ademen.",
+      "singleLegStance": "Sta rechtop, handen op je heupen. Til één voet op en balanceer op het andere been, knie licht gebogen."
+    },
+    "seances": {
+      "kneeGentle": "Knie, rustig versterken",
+      "lowBackMorning": "Onderrug, ochtendmobiliteit",
+      "shoulderReturn": "Schouder, weer in beweging",
+      "kneePhase1": "Knie, fase 1",
+      "kneePhase2": "Knie, fase 2",
+      "kneeReturnToSport": "Knie, terug naar sport",
+      "lowBackCore": "Onderrug, rustige rompstabiliteit",
+      "lowBackPhase1": "Lage rugpijn, fase 1",
+      "lowBackPhase2": "Lage rugpijn, fase 2",
+      "kneePhase1B": "Knie, fase 1 · B"
+    },
+    "painOnWaking": "Pijn bij het opstaan",
+    "lastNone": "Geen",
+    "today": "Vandaag",
+    "yesterday": "Gisteren",
+    "daysAgo": "{n} dagen geleden",
+    "workoutDescription": "Geleidelijk versterken, zonder pijn.",
+    "adherenceGood": "Goed",
+    "adherenceAverage": "Matig",
+    "adherenceLow": "Laag",
+    "lastSessionDetail": "20 min · 4 oefeningen",
+    "exerciseCount": "{n} oefeningen",
+    "myExercises": "Mijn oefeningen",
+    "highPain": "Hevige pijn",
+    "highPainDetail": "Onlangs pijn {score}/10 gemeld.",
+    "patientInstructions": {
+      "gluteBridge": "Lig op je rug, knieën gebogen, til je heupen op door je billen aan te spannen en laat langzaam zakken.",
+      "bodyweightSquat": "Sta met je voeten op heupbreedte en buig rustig je knieën zonder ze voorbij je tenen te laten komen.",
+      "straightLegRaise": "Lig op je rug, steunend op je onderarmen, het andere been plat op de grond. Span je bovenbeen aan om de knie vast te zetten en til het gestrekte been tot ongeveer 45° zonder de knie te buigen. Laat het langzaam zakken.",
+      "terminalKneeExt": "Sta met één voet voor de andere, band achter de voorste knie en voor je op kniehoogte vastgemaakt. Begin met de knie licht gebogen en strek hem helemaal, tegen de band in. Ga langzaam terug."
+    },
+    "kneeL2": "Knie versterken, niveau 2",
+    "kneeL2Description": "Rustig versterken van bovenbeen- en bilspieren.",
+    "kneeLeg": "Knie / been",
+    "info": {
+      "zonesLabel": "Getrainde zones",
+      "zones": "Knie / been, Heup / billen",
+      "stageLabel": "Herstelfase",
+      "stage": "Tussenfase, geleidelijke opbouw",
+      "progressLabel": "Voortgang revalidatie",
+      "progress": "Ik loop twee weken zonder krukken, traplopen is nog lastig.",
+      "historyLabel": "Wat er gebeurde",
+      "history": "Rechter knieprothese twee maanden geleden.",
+      "birthLabel": "Geboortedatum",
+      "birth": "14 maart 1962",
+      "sizeLabel": "Lengte / gewicht",
+      "activityLabel": "Activiteitsniveau",
+      "activity": "Matig (regelmatig actief)",
+      "equipmentLabel": "Beschikbaar materiaal",
+      "equipment": "Mat, weerstandsband, stoel"
+    },
+    "historyDate": "Maandag 28 september om 18:15",
+    "historyNotes": "Eerst wat stijf, aan het eind beter.",
+    "programmeTip": "Een korte, regelmatige sessie is beter dan af en toe een lange.",
+    "contribExercises": {
+      "lateralStepUp": "Gecontroleerd opstappen",
+      "reverseLunge": "Gecontroleerde achterwaartse lunge",
+      "singleLegBridgeBand": "Bekkenlift op één been met band",
+      "quadrupedThoracicRotation": "Borstwervelrotatie op handen en knieën"
+    },
+    "plans": {
+      "plan_1m": "Zonder looptijd",
+      "plan_3m": "3 maanden looptijd",
+      "plan_6m": "6 maanden looptijd"
+    },
+    "freeTrial": "Gratis proefperiode",
+    "contributorTitle": "EasyPhysio-bijdrager",
+    "followUpLine": "3 maanden · verlengt op 4 februari",
+    "backHome": "Home"
+  }
+}

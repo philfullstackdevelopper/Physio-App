@@ -1,6 +1,32 @@
 # Ready to send: listings and outreach, overseas English
 
-Prepared 25 December 2026. **Nothing here has been sent or submitted.** Send it yourself, after the pages are live (the links below do not work before that). Replace `[your name]`.
+Prepared 25 December 2026. **17 e-mails are scheduled in Gmail (list below). Nothing else has been sent or submitted.** The texts in sections 2 to 7 are the drafts; the scheduled versions were adapted and signed.
+
+## Scheduled e-mails (25 December 2026, Paris time)
+
+Moved earlier on 25 December at Philippe's request (first set for 5 and 11 January, which put 26 e-mails on 5 January against a limit of 15 a day). Cancel or send sooner from Gmail's Scheduled folder. Many libraries close for the holidays, so replies may only come in January.
+
+| Sends | Recipient |
+| --- | --- |
+| 28 Dec 2026 15:00 | library@findlay.edu (Findlay, US) |
+| 28 Dec 2026 15:00 | kristin.bernet@pit.edu (Pennsylvania Institute of Technology, US) |
+| 28 Dec 2026 15:00 | jakman2@elon.edu (Elon, US) |
+| 28 Dec 2026 15:00 | ariel.dyer@bakersfieldcollege.edu (Bakersfield College, US) |
+| 28 Dec 2026 15:00 | mtdavis@pensacolastate.edu (Pensacola State, US) |
+| 28 Dec 2026 15:00 | mavera@vcc.ca (Vancouver Community College, Canada) |
+| 28 Dec 2026 15:00 | info@telerehab-spot.com (McGill telerehab list, Canada) |
+| 28 Dec 2026 15:00 | paincast.psd@gmail.com (Paincast, Canada) |
+| 28 Dec 2026 15:00 | ruby.lindsay@usask.ca (Saskatchewan, Canada) |
+| 28 Dec 2026 15:00 | library@algonquincollege.com (Algonquin, Canada) |
+| 28 Dec 2026 15:00 | library@hollandcollege.com (Holland College, Canada) |
+| 29 Dec 2026 23:00 | info@axissportsmedicine.co.nz (The Spin from Axis, New Zealand) |
+| 29 Dec 2026 23:00 | richard.german@otago.ac.nz (Otago, New Zealand) |
+| 29 Dec 2026 23:00 | libaskus@csu.edu.au (Charles Sturt, Australia) |
+| 29 Dec 2026 23:00 | gabriella.rogina@jcu.edu.au (James Cook, Australia) |
+| 29 Dec 2026 23:00 | askus@my.nd.edu.au (Notre Dame, Australia) |
+| 29 Dec 2026 23:00 | tazien.pirmorady-esfahani@health.wa.gov.au (hospital library physio page, Perth) |
+
+Not sent: CAHS, KEMH and McMaster (weak fit), LaGuardia and Physical Therapy Web (contact form only), Healthify NZ (address not confirmed on their site), SourceForge and SoftwareSuggest (account needed). No Singapore contact found. No follow-up is planned if they do not answer.
 
 ## Text to reuse
 

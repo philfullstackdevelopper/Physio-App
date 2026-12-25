@@ -20,10 +20,10 @@ import { siteConfig } from "@/lib/site";
 
 const FAQ = ["q1", "q2", "q3", "q4"] as const;
 const PDFS = [
-  { id: "rdv", fr: "premier-rendez-vous-kine", en: "first-physio-appointment" },
-  { id: "seance", fr: "notes-seance-kine", en: "physio-session-notes" },
-  { id: "suivi", fr: SHEETS.suivi.fr, en: SHEETS.suivi.en, guide: "/guides/tableau-suivi-exercices-imprimer-pdf" },
-  { id: "douleur", fr: SHEETS.douleur.fr, en: SHEETS.douleur.en, guide: "/guides/carnet-douleur-imprimer-pdf" },
+  { id: "rdv", fr: "premier-rendez-vous-kine", en: "first-physio-appointment", es: "primera-cita-fisioterapia", it: "primo-appuntamento-fisioterapia", pt: "primeira-consulta-fisioterapia" },
+  { id: "seance", fr: "notes-seance-kine", en: "physio-session-notes", es: "notas-sesion-fisioterapia", it: "appunti-seduta-fisioterapia", pt: "notas-sessao-fisioterapia" },
+  { id: "suivi", fr: SHEETS.suivi.fr, en: SHEETS.suivi.en, es: "registro-ejercicios-imprimir", it: "registro-esercizi-da-stampare", pt: "registo-exercicios-imprimir", guide: "/guides/tableau-suivi-exercices-imprimer-pdf" },
+  { id: "douleur", fr: SHEETS.douleur.fr, en: SHEETS.douleur.en, es: "diario-dolor-imprimir", it: "diario-del-dolore-da-stampare", pt: "diario-de-dor-imprimir", guide: "/guides/carnet-douleur-imprimer-pdf" },
 ] as const;
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -37,7 +37,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function HandoutsPage() {
   const t = await getTranslations("home.handouts");
   const locale = (await getLocale()) as Locale;
-  const pdfLocale = locale === "fr" ? "fr" : "en";
+  // Fiches traduites en espagnol, italien, portugais ; les autres langues reçoivent l'anglais.
+  const pdfLocale = locale === "fr" || locale === "es" || locale === "it" || locale === "pt" ? locale : "en";
   const url = bilingualAlternates("/fiches-patients", locale).canonical;
   const faq = FAQ.map((k) => ({ question: t(`faq.${k}.q`), answer: t(`faq.${k}.a`) }));
   const code = [
@@ -89,7 +90,7 @@ export default async function HandoutsPage() {
                     {t("download")}
                   </a>
                   {locale === "en" && <a href={`${pdf}-us-letter.pdf`} download className="font-medium text-blue-700 underline underline-offset-4 hover:text-blue-900">{t("letter")}</a>}
-                  {"guide" in s && <ProductLink href={localizedHref(s.guide, locale)}>{t("howTo")}</ProductLink>}
+                  {"guide" in s && (pdfLocale === "fr" || pdfLocale === "en") && <ProductLink href={localizedHref(s.guide, locale)}>{t("howTo")}</ProductLink>}
                 </p>
               </li>
             );

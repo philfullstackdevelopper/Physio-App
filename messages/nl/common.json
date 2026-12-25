@@ -1,0 +1,38 @@
+{
+  "site": {
+    "homeTitle": "EasyPhysio: oefenapp voor thuis, gratis voor fysiotherapeuten",
+    "tagline": "Revalidatie die doorgaat tussen de afspraken",
+    "description": "Gratis voor fysiotherapeuten, zonder abonnement en zonder patiëntenlimiet: gefilmde oefenprogramma’s, begeleide sessies op de telefoon, pijn bijhouden.",
+    "descriptionPilot": "Gratis voor fysiotherapeuten, zonder abonnement of patiëntenlimiet, en gratis voor hun patiënten tot {date}: gefilmde oefeningen, begeleide sessies, pijn bijhouden."
+  },
+  "language": {
+    "label": "Taal",
+    "hint": "Taal van de app. Je kunt die altijd wijzigen.",
+    "saved": "Taal opgeslagen"
+  },
+  "error": {
+    "title": "Er ging iets mis",
+    "body": "Wat je al hebt opgeslagen, gaat niet verloren. Probeer het zo opnieuw; blijft het probleem, laad de pagina dan opnieuw.",
+    "retry": "Opnieuw proberen",
+    "home": "Terug naar home"
+  },
+  "reviewBanner": "Vertaling wordt nog gecontroleerd: de Franse versie is leidend.",
+  "webPush": {
+    "title": "Zet meldingen aan",
+    "text": "Ontvang berichten van je fysiotherapeut en je sessieherinnering, ook als de app dicht is.",
+    "enable": "Aanzetten",
+    "later": "Later"
+  },
+  "appSoon": {
+    "label": "Mobiele app komt eraan",
+    "text": "De EasyPhysio-app komt binnenkort op iPhone en Android.",
+    "notify": "Houd me op de hoogte",
+    "close": "Sluiten",
+    "emailLabel": "Je e-mailadres",
+    "placeholder": "jij@email.com",
+    "sending": "…",
+    "submit": "OK",
+    "thanks": "Genoteerd: we mailen je zodra de app er is.",
+    "privacy": "Je e-mailadres gebruiken we alleen om je te laten weten dat de app er is."
+  }
+}

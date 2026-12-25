@@ -634,7 +634,7 @@
       "exercises": "Exercícios",
       "exercisesV": "{count} em vídeo, mais os teus",
       "languages": "Idiomas",
-      "languagesV": "Inglês e francês, escolhidos por cada utilizador",
+      "languagesV": "Português, inglês, francês, alemão e neerlandês, escolhidos por cada utilizador",
       "devices": "Dispositivos",
       "devicesV": "Navegador num computador, tablet ou telemóvel",
       "data": "Dados de saúde",
@@ -655,7 +655,7 @@
     },
     "abroad": {
       "title": "Posso usá-lo no meu país?",
-      "body": "Muito provavelmente. A aplicação está toda em inglês e francês, e os fisioterapeutas da maioria dos países podem inscrever-se com o número de registo profissional.",
+      "body": "Muito provavelmente. A aplicação está toda em português, inglês, francês, alemão e neerlandês, e os fisioterapeutas da maioria dos países podem inscrever-se com o número de registo profissional.",
       "b1": "Em {payout} países, incluindo o Reino Unido, a Irlanda, os Estados Unidos, o Canadá, a Austrália e a Nova Zelândia, podes receber o pagamento do teu programa na tua conta bancária.",
       "b2": "Nos outros, a aplicação funciona da mesma forma, mas o teu programa é gratuito para o paciente.",
       "b3": "Os dados são guardados em França ao abrigo do RGPD. Não declaramos conformidade com a HIPAA: verifica as regras sobre dados de saúde do teu país antes de convidares um paciente.",
@@ -701,7 +701,7 @@
       "months": "{months} meses de fidelização",
       "amount": "{value} €",
       "note": "Total calculado com o preço predefinido do programa ({kine} €). O programa só é cobrado nos meses em que o fisioterapeuta o atualiza. {trial} dias de período experimental gratuito. Sem IVA (isenção francesa das pequenas empresas, art. 293 B CGI).",
-      "countryNote": "Estes são os preços em França. O preço depende do país do fisioterapeuta: é mais baixo onde os rendimentos médios são mais baixos. O paciente vê sempre o valor exato antes de pagar."
+      "countryNote": "Estes são os preços em França. O valor depende do país do fisioterapeuta: é mais baixo onde os rendimentos médios são mais baixos. O paciente vê sempre o valor exato antes de pagar."
     },
     "who": {
       "title": "Para onde vai o dinheiro?",
@@ -709,7 +709,7 @@
       "b2": "O programa é pago diretamente ao fisioterapeuta. O EasyPhysio não cobra comissão sobre ele; só são deduzidas as taxas de cartão da Stripe.",
       "b3": "O fisioterapeuta define o preço, de 0 € a 500 € por mês. A 0 €, o paciente paga apenas o acesso."
     },
-    "abroad": "Fora de França, também se paga em euros. A aplicação está em inglês e francês. Preços e regras locais:",
+    "abroad": "Fora de França, também se paga em euros. A aplicação está em português, inglês, francês, alemão e neerlandês. Preços e regras locais:",
     "calcTitle": "E quanto recebo?",
     "compare": "E os outros softwares? <link>Compara preços, recolhidos no site de cada fornecedor</link>.",
     "faqTitle": "Perguntas frequentes",
@@ -803,7 +803,7 @@
     "facts": {
       "title": "Dados principais",
       "what": "O que é",
-      "whatV": "Uma aplicação web para fisioterapeutas e pacientes, em computador, tablet e telemóvel, em francês e inglês. Nada para instalar.",
+      "whatV": "Uma aplicação web para fisioterapeutas e pacientes, em computador, tablet e telemóvel, em português, francês, inglês, alemão e neerlandês. Nada para instalar.",
       "open": "Está aberto?",
       "openV": "Sim. Os fisioterapeutas podem criar conta desde novembro de 2026 em França, e desde dezembro de 2026 na maioria dos países.",
       "price": "Preço para o fisioterapeuta",
@@ -839,7 +839,7 @@
       "signature": "Philippe Maupain, fundador do EasyPhysio"
     },
     "fit": {
-      "abroad": "O EasyPhysio está em inglês e francês, com preços em euros. Páginas por país:",
+      "abroad": "O EasyPhysio está em português, inglês, francês, alemão e neerlandês, com preços em euros. Páginas por país:",
       "title": "Para quem é?",
       "yes": "É para ti se queres",
       "y1": "enviar um programa de exercícios em vídeo sem pagar subscrição;",

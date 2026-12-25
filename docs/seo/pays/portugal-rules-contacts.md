@@ -15,11 +15,11 @@ Prepared 25 December 2026. Research only: nothing sent, submitted or created. No
 | Health advertising: "free" | Art. 7 n.1 f): a service may not be called free, gratuitous, without charge, discounted or on promotion if the person must pay more than the unavoidable cost of responding. Art. 5 n.3 and art. 7 n.2: no misleading expectations, pressure or unnecessary consumption. | same | Read |
 | Fines | Art. 8, for breaches of arts. 3 to 7: €250 to €3,740.98 for an individual, €1,000 to €44,891.81 for a company. The health regulator (ERS) supervises. | same | Read |
 | ERS guidance | An ad saying "free" or "discount" must say which acts are covered; a free offer is acceptable only if nothing else has to be paid and it is not tied to a purchase; advertised prices say what they include; named professionals show their Order number. | https://www.ers.pt/pt/prestadores/perguntas-frequentes/faqs/perguntas-frequentes-sobre-publicidade-em-saude/ | Read |
-| Ethics code: advertising | Art. 19: identify as "Fisioterapeuta", no misleading advertising or guaranteed results. | Regulamento n.º 457/2023: https://diariodarepublica.pt/dr/detalhe/regulamento/457-2023-211911954 | Summary only |
-| Ethics code: fees | Art. 21: fees proportional and not abusive, not dependent on results, **no referral commissions**, price list shown where appropriate; waiving a fee is allowed if it is not unfair competition. | same | Summary only |
-| Health data | GDPR applies. Lei 58/2019 art. 29: access on a need-to-know basis, processing by a professional bound by secrecy or a person under a confidentiality duty, with suitable security. Lei 12/2005 covers health information. No specific CNPD guidance for exercise apps found. | https://diariodarepublica.pt/dr/detalhe/lei/58-2019-123815982 | Summary only |
+| Ethics code: advertising | Art. 19: use the title "Fisioterapeuta" (specialist only if the Order granted it); advertising is informative, dignified and truthful, never misleading. | Regulamento n.º 457/2023, DR 2.ª série n.º 76, pp. 186-187: https://files.diariodarepublica.pt/gratuitos/2s/2023/04/2S076A0000S00.pdf | Read |
+| Ethics code: fees | Art. 21: fees dignified, proportionate, not abusive. **No generalised or regular free care** (volunteering excepted), no result-based fees, no referral commissions; indicative price list where appropriate; bill only physiotherapy procedures; a case-by-case waiver is allowed if it is not unfair competition. **A physio choosing 0 € for every patient may breach this.** | same | Read |
+| Health data | GDPR applies. Lei 58/2019 art. 29: access on a need-to-know basis, processing by a professional bound by secrecy or a person under a confidentiality duty, with suitable security. Lei 12/2005 covers health information. No specific CNPD guidance for exercise apps found. | https://diariodarepublica.pt/dr/detalhe/lei/58-2019-123815982 | Art. 29 read: https://files.dre.pt/1s/2019/08/15100/0000300040.pdf ; Lei 12/2005 not read |
 | VAT | CIVA art. 9 n.1 exempts services in the exercise of paramedical professions. No ruling found on physiotherapy delivered at a distance. | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva9.aspx | Read |
-| Patient billing | CIRS art. 115: self-employed professionals issue a fatura, recibo or fatura-recibo for every amount received, through the tax authority's applications. An EasyPhysio fee note is therefore **not** to be presented as the Portuguese invoice. | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs115.aspx | Summary only |
+| Patient billing | CIRS art. 115: self-employed professionals issue a fatura, recibo or fatura-recibo for every amount received, through the tax authority's applications. An EasyPhysio fee note is therefore **not** to be presented as the Portuguese invoice. | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs115.aspx | Read |
 | Hosting | HDS is a French certification. It is not evidence of meeting any Portuguese rule; never present it that way. | | |
 
 ## 2. Exact questions for a Portuguese lawyer (and contabilista)
@@ -38,7 +38,7 @@ Prepared 25 December 2026. Research only: nothing sent, submitted or created. No
 12. How long must the physio keep this data, and how does that fit a patient deleting their account?
 13. What applies to minors?
 14. Which consumer rules apply to the patient subscription (withdrawal, cancellation, commitment periods, price display, complaints book / Livro de Reclamações)?
-15. Must terms, privacy notice and app be in Portuguese for a Portuguese patient, given the app is only in English and French?
+15. Must terms, privacy notice and app be in Portuguese for a Portuguese patient, given the app is only in English, French, German and Dutch?
 
 ## 3. Contacts
 
@@ -86,25 +86,25 @@ State first: a G2 profile is claimed, `overseas-english.csv` says Capterra and G
 **Website:** https://easyphysio.fr (demo: https://easyphysio.fr/demo)
 **Category:** Physical therapy software / Software de fisioterapia (programas de exercícios em casa)
 **Platforms:** Web
-**Languages:** English, French (Portuguese is not live yet)
+**Languages:** English, French, German, Dutch (Portuguese is not live yet)
 **Price field:** No charge for physiotherapists. Patients pay nothing until 31 March 2027, then a monthly fee in euros. Do not tick or write "free" without this sentence; see lawyer question 4.
 
 **Short description (PT):**
-Programas de exercícios em casa para fisioterapeutas, com vídeos, registo da dor e mensagens. Sem custos para o fisioterapeuta; o utente passa a pagar uma mensalidade a partir de 1 de abril de 2027. Em inglês e francês.
+Programas de exercícios em casa para fisioterapeutas, com vídeos, registo da dor e mensagens. Sem custos para o fisioterapeuta; o utente passa a pagar uma mensalidade a partir de 1 de abril de 2027. Em inglês, francês, alemão e neerlandês.
 
 **Long description (PT):**
-O EasyPhysio é um software de exercícios em casa. O fisioterapeuta atribui sessões com exercícios filmados (cerca de 100 disponíveis); o utente segue-as, marca-as como feitas, regista a dor e pode escrever ao seu fisioterapeuta. Para o fisioterapeuta não tem custos. O utente não paga nada até 31 de março de 2027 e depois uma mensalidade em euros. A aplicação está disponível apenas em inglês e francês. Não inclui videochamadas, agenda, registos clínicos nem gestão de seguros. Não é um dispositivo médico.
+O EasyPhysio é um software de exercícios em casa. O fisioterapeuta atribui sessões com exercícios filmados (cerca de 100 disponíveis); o utente segue-as, marca-as como feitas, regista a dor e pode escrever ao seu fisioterapeuta. Para o fisioterapeuta não tem custos. O utente não paga nada até 31 de março de 2027 e depois uma mensalidade em euros. A aplicação está disponível apenas em inglês, francês, alemão e neerlandês. Não inclui videochamadas, agenda, registos clínicos nem gestão de seguros. Não é um dispositivo médico.
 
 **Short description (EN):**
-Home exercise programmes for physiotherapists, with filmed exercises, pain reports and messaging. No charge for physios; patients pay a monthly fee from 1 April 2027. English and French.
+Home exercise programmes for physiotherapists, with filmed exercises, pain reports and messaging. No charge for physios; patients pay a monthly fee from 1 April 2027. English, French, German and Dutch.
 
 **Long description (EN):**
-EasyPhysio is home exercise software. The physiotherapist assigns sessions of filmed exercises (about 100 available); the patient follows them, marks them done, reports pain and can message the physio. No charge for physiotherapists. Patients pay nothing until 31 March 2027, then a monthly fee in euros. Available in English and French. No video calls, diary, clinical records or insurer claims. Not a medical device.
+EasyPhysio is home exercise software. The physiotherapist assigns sessions of filmed exercises (about 100 available); the patient follows them, marks them done, reports pain and can message the physio. No charge for physiotherapists. Patients pay nothing until 31 March 2027, then a monthly fee in euros. Available in English, French, German and Dutch. No video calls, diary, clinical records or insurer claims. Not a medical device.
 
 ## 6. Not verified
 
 - Any reading of the rules by a lawyer or accountant.
 - Amendments after the texts read (Lei 46/2012 of 2012, DL 238/2015 of 2015).
-- Lei 58/2019 art. 29, Regulamento 457/2023 arts. 19 and 21, CIRS art. 115: read in search summaries only. Lei 12/2005 and CNPD Diretriz 2022/1 not read.
+- Whether Regulamento 457/2023 has been amended (none found, which is not proof). Whether Regulamento 734/2026 amends or revokes Regulamento 19/2023 (registration rules; seen in search snippets only). Lei 12/2005 and CNPD Diretriz 2022/1 not read.
 - Delivery of the e-mail addresses (read on pages, not tested). The GetApp Portugal and G2 pages were not re-read today.
 - The Portuguese drafts and descriptions, by a native speaker.
