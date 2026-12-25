@@ -22,6 +22,8 @@ export interface CountryPage {
   checked?: string;
   slug: string;
   country: string;
+  /** Code du pays (PL, TH…) : {low} {high} {kine} affichent les montants de ce pays. Sans code : tarif France. */
+  code?: string;
   metaTitle: string;
   description: string;
   title: string;

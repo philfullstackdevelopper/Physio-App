@@ -38,7 +38,8 @@ test("chaque pays ouvert a une monnaie avec des montants", () => {
     const p = pricingForCountry(code);
     assert.ok(p, code);
     // Programme par défaut là où Stripe paie le kiné ; offert (0) ailleurs.
-    assert.equal(p!.kineFollowUp, kinePayoutsAvailable(code) ? 600 : 0, code);
+    const recommended = { standard: 600, medium: 500, low: 400, lowest: 200 }[priceLevel(code)];
+    assert.equal(p!.kineFollowUp, kinePayoutsAvailable(code) ? recommended : 0, code);
     for (const v of Object.values(p!.platform)) assert.ok(v >= 100, code);
   }
 });
@@ -143,7 +144,8 @@ test("cookie d'inscription : pays et numéro", () => {
 // de facture, son numéro professionnel et ses mentions de note, dans les deux
 // langues — sinon un patient verrait un mélange de France et de son pays.
 import { readFileSync } from "node:fs";
-import { PLATFORM_INVOICE_FOOTERS } from "./patientPlans.ts";
+import { PLATFORM_INVOICE_FOOTERS, stripeFeeCents } from "./patientPlans.ts";
+import { priceLevel } from "./priceLevels.ts";
 import { countryConfig } from "./countries.ts";
 import { professionalIdRule } from "../instructor/professionalId.ts";
 
@@ -165,9 +167,26 @@ test("chaque pays ouvert est complet (montants, facture, numéro, note) en FR et
   }
 });
 
-test("même prix et même mention partout que la France", () => {
+test("prix par niveau de pays (2026-12-25) : jamais plus cher qu'en France, écarts doux en Europe", () => {
   for (const code of ENABLED_COUNTRY_CODES) {
-    assert.deepEqual(platformOffersIn(pricingForCountry(code)!), platformOffersIn(FRANCE_PRICING), code);
+    const p = pricingForCountry(code)!.platform;
+    for (const key of ["plan_1m", "plan_3m", "plan_6m"] as const) assert.ok(p[key] <= FRANCE_PRICING.platform[key], code);
+    assert.ok(p.plan_1m > p.plan_3m && p.plan_3m > p.plan_6m, code);
+    // Après frais de carte, il reste toujours l'essentiel du montant.
+    assert.ok(p.plan_6m - stripeFeeCents(p.plan_6m) >= 100, code);
+  }
+  for (const code of ["FR", "GP", "MQ", "GF", "RE", "YT", "MF", "NC", "PF"]) assert.deepEqual(pricingForCountry(code)!.platform, FRANCE_PRICING.platform, code);
+  const EU = "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE".split(" ");
+  for (const code of EU) assert.ok(["standard", "medium"].includes(priceLevel(code)), code);
+  for (const code of ["UA", "MD", "AL", "BA", "MK", "RS", "ME", "TR"]) assert.notEqual(priceLevel(code), "lowest", code);
+  for (const code of ["DE", "GB", "ES", "JP", "KR", "SG", "HK", "TW", "US"]) assert.equal(priceLevel(code), "standard", code);
+  assert.equal(pricingForCountry("PL")!.platform.plan_1m, 599);
+  assert.equal(pricingForCountry("TH")!.platform.plan_1m, 499);
+  assert.equal(pricingForCountry("IN")!.platform.plan_1m, 299);
+});
+
+test("même mention partout que la France", () => {
+  for (const code of ENABLED_COUNTRY_CODES) {
     assert.equal(platformInvoiceFooter(code), PLATFORM_INVOICE_FOOTER, code);
   }
   assert.equal(platformInvoiceFooter(null), PLATFORM_INVOICE_FOOTER);
