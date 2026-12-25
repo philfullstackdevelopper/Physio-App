@@ -26,11 +26,11 @@ Evidence: [east-asia-audit.md](east-asia-audit.md). Topic lists and the 15 AI qu
 | 1 | 25 Dec | Japan page and first guides written, `ja` hidden | Claude |
 | 2 | 8 Jan | Philippe decides: publish Japanese pages before or after a native reader checks them | Philippe |
 | 3 | 15 Jan | A Japanese reader checks the pages and the may / must not say table | Philippe finds one, Claude prepares the file |
-| 4 | 15 Jan | Japanese public pages and physio sign-up translated | Claude |
+| 4 | 15 Jan | Japanese public pages and physio sign-up translated (done 25 Dec, draft) | Claude |
 | 5 | 31 Jan | 7 guides live (2 a week), record sheet first | Claude; publish needs Philippe's OK |
 | 6 | 31 Jan | First contacts, at most 15 e-mails a day across all chats | Claude drafts, Philippe OKs |
 | 7 | 15 Feb | Question to MHLW on medical device status, and to a lawyer on mixed billing and data location | Philippe |
-| 8 | 28 Feb | Japanese patient app translated | Claude |
+| 8 | 28 Feb | Japanese patient app translated (done 25 Dec, draft) | Claude |
 | 9 | 15 Mar | Seller disclosure page (特定商取引法) and Japanese privacy notice drafted for legal review | Claude, then lawyer |
 | 10 | 31 Mar | 16 guides live, 10 printable sheets, figures page | Claude |
 | 11 | 30 Apr | Taiwan: Traditional Chinese interface, country page, 4 guides | Claude, only if Philippe wants the test |
@@ -42,7 +42,8 @@ Evidence: [east-asia-audit.md](east-asia-audit.md). Topic lists and the 15 AI qu
 |---|---|---|
 | Local guides | 3 / 29 written, hidden, not yet checked by a reader | 31 Jan |
 | Country page | 1 / 1 written, hidden | 15 Jan |
-| Home, features, pricing, comparison | 0 / 4 | 15 Jan |
+| Home, features, pricing, comparison | 3 / 4 translated (not the comparison), hidden | 15 Jan |
+| App screens and exercise texts | translated as drafts, hidden, never seen in a running app | 15 Jan (reader) |
 | Printable sheets | 0 / 10 | 31 Jan |
 | Figures page | 0 / 1 | 31 Mar |
 | Contacts | 40 / 40 listed (29 with e-mail, 11 forms), plus 11 for Taiwan; none sent | 31 Jan |
