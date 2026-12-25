@@ -11,7 +11,7 @@ import { CABINET_INVITE_COOKIE, parseInviteCookie } from "@/lib/cabinet/inviteCo
 import { friendlyDbError } from "@/lib/format/dbError";
 import { trackServer } from "@/lib/analytics/serverTrack";
 import { alertKineSignup } from "@/lib/alerts/discord";
-import { isCountryEnabled } from "@/lib/billing/countries";
+import { instructorCountry, isCountryEnabled } from "@/lib/billing/countries";
 import { checkProfessionalId } from "@/lib/instructor/professionalId";
 
 // Fin de l'inscription kiné (2026-12-22) : prénom, nom, pays, et le numéro
@@ -47,7 +47,7 @@ export async function saveInstructorOnboarding(formData: FormData) {
   const country = String(formData.get("country") ?? "").toUpperCase();
   if (!isCountryEnabled(country)) fail(t("countryNotOpen"));
   let professionalId: string | null = null;
-  if (country !== "FR") {
+  if (instructorCountry(country) !== "FR") {
     const check = checkProfessionalId(country, String(formData.get("professional_id") ?? ""));
     if (check.ok) professionalId = check.value;
     else fail(check.reason === "required" ? t("proIdRequired") : t("proIdFormat"));

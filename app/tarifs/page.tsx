@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
+import CountryLinks from "@/components/CountryLinks";
 import JsonLd from "@/components/JsonLd";
 import KinePlans from "@/components/KinePlans";
 import ProductPage, { Bullets, PRODUCT_PAGES_CHECKED, ProductFaq, ProductLink, ProductSection } from "@/components/ProductPage";
@@ -89,6 +90,7 @@ export default async function PricingPage() {
           </tbody>
         </table>
         <p className="mt-4 text-sm leading-relaxed text-slate-500">{t("table.note", { kine, trial: TRIAL_DAYS })}</p>
+        <CountryLinks intro={t("abroad")} />
       </ProductSection>
 
       <ProductSection title={t("who.title")}>

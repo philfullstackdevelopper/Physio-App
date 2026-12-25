@@ -1,5 +1,6 @@
 "use client";
 
+import { localizedHref } from "@/lib/i18n/localizedPaths";
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Calculator, Check as CheckIcon, Link2 } from "lucide-react";
@@ -104,7 +105,7 @@ function shareUrl(tool: Tool): string {
   const { origin, pathname, search } = window.location;
   const embedded = pathname.match(/^(\/en)?\/embed\//);
   if (!embedded) return `${origin}${pathname}${search}`;
-  return `${origin}${embedded[1] ?? ""}/guides/${TOOL_GUIDE[tool]}${search}`;
+  return `${origin}${localizedHref(`/guides/${TOOL_GUIDE[tool]}`, embedded[1] ? "en" : "fr")}${search}`;
 }
 
 function Box({ title, children }: { title: string; children: React.ReactNode }) {
@@ -247,7 +248,7 @@ export function RefundCalculator() {
   const topUp = mutuelle ? (1 - rate) * base * n : 0;
   const left = Math.max(0, paid - insurance - topUp);
   // Type de séance : remplit le tarif avec le montant NGAP 2026 (métropole).
-  const presets = COTATION_ACTS.map((a) => ({ id: a.id, label: locale === "en" ? a.en : a.fr, price: actAmount(a.coef, KEY_LETTER.metro) }));
+  const presets = COTATION_ACTS.map((a) => ({ id: a.id, label: locale === "fr" ? a.fr : a.en, price: actAmount(a.coef, KEY_LETTER.metro) }));
   const preset = presets.find((p) => p.price.toFixed(2) === s.p);
   const pct = (r: number) => `${Math.round(r * 100)} %`;
   const how = [
@@ -357,7 +358,7 @@ export function CotationCalculator() {
           <select value={act.id} onChange={(e) => set({ a: e.target.value })} className={field}>
             {COTATION_ACTS.map((a) => (
               <option key={a.id} value={a.id}>
-                {a.code} {num(a.coef)} · {locale === "en" ? a.en : a.fr}
+                {a.code} {num(a.coef)} · {locale === "fr" ? a.fr : a.en}
               </option>
             ))}
           </select>

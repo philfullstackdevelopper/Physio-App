@@ -30,6 +30,12 @@ const TOPICS: Record<string, GuideTopic> = {
   "gestion-tiers-payant-kine": "office",
   "logiciel-facturation-kine-prix": "office",
   "lexique-kine-abreviations": "office",
+  "nouveau-tarif-physiotherapie-2027-suisse": "followUp",
+  "kine-sans-prescription-belgique": "followUp",
+  "nombre-physiotherapeutes-dans-le-monde": "software",
+  "remboursement-kine-australie-medicare": "followUp",
+  "tarifs-acc-kine-nouvelle-zelande": "followUp",
+  "codes-suivi-a-distance-etats-unis": "followUp",
 };
 
 /** Guide absent de la liste : « software » pour un kiné. */

@@ -84,12 +84,13 @@ export function openDays(now: number, taken: Iterable<number> = [], agenda: Rang
 export function callTime(iso: string, locale: string): string {
   const [h, m] = parisStamp(Date.parse(iso)).slice(11).split(":").map(Number);
   if (locale === "en") return `${h % 12 || 12}:${String(m).padStart(2, "0")}\u00a0${h < 12 ? "am" : "pm"}`;
+  if (locale !== "fr") return `${h}:${String(m).padStart(2, "0")}`;
   return m === 0 ? `${h}\u00a0h` : `${h}\u00a0h\u00a0${String(m).padStart(2, "0")}`;
 }
 
 /** « mardi 22 décembre » / « Tuesday 22 December », à Paris. */
 export function callDate(iso: string, locale: string): string {
-  return new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "fr-FR", {
+  return new Intl.DateTimeFormat(locale === "en" ? "en-GB" : locale === "fr" ? "fr-FR" : locale, {
     timeZone: "Europe/Paris",
     weekday: "long",
     day: "numeric",

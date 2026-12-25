@@ -31,11 +31,14 @@ function deepMerge(base: Messages, over: Messages): Messages {
 
 export function libTranslator(
   locale: Locale | undefined,
-  dictionaries: { fr: Messages; en: Messages },
+  dictionaries: { fr: Messages; en: Messages } & Partial<Record<Locale, Messages>>,
   namespace?: string,
 ) {
   const l = locale ?? DEFAULT_LOCALE;
-  const messages = l === "fr" ? dictionaries.fr : deepMerge(dictionaries.fr, dictionaries[l] ?? {});
+  // Repli : français → anglais → langue demandée (comme i18n/request.ts).
+  let messages = dictionaries.fr;
+  if (l !== "fr") messages = deepMerge(messages, dictionaries.en);
+  if (l !== "fr" && l !== "en") messages = deepMerge(messages, dictionaries[l] ?? {});
   // Le typage fin des clés n'est pas utile ici : on accepte n'importe quelle clé.
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   return createTranslator({ locale: l, messages: messages as any, namespace: namespace as any }) as unknown as (
