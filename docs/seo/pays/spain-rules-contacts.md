@@ -35,12 +35,12 @@ Regional Colegios have their own codes (for example Madrid https://cfisiomad.org
 
 ## 3. Contacts
 
-`spain-contacts.csv` holds 28 rows, each with its Spanish draft: 17 from `south-europe.csv` (Feedspot excluded) and 11 new (Andalucía, Asturias, Canarias, Castilla-La Mancha, Castilla y León, Galicia and País Vasco colegios; Complutense, València and A Coruña schools; Healthy Move).
+`spain-contacts.csv` holds 50 rows, each with its own Spanish draft: colegios and the Consejo General, AEF and its societies, other scientific associations, university schools and one faculty library, software directories and comparators, portals, blogs, a podcast and health press.
 
-- Status: 20 need prior consent (do not e-mail), 5 forms, 3 listing requests. Rows with a generic e-mail or a contact page of an organisation are marked "needs prior consent" until question 1 is answered.
+- Status: 38 need prior consent (do not e-mail), 8 forms, 4 listing requests. Organisation e-mail addresses are marked "needs prior consent" until question 1 is answered.
 - Gmail sent mail searched by domain: nothing found.
 - All drafts say the app is in English, French, German and Dutch only. They are Spanish drafts not reviewed by a native speaker.
-- Not listed for lack of a readable, specific page: Aragón (site refused the request; administracion@colfisioaragon.org on the Consejo page) and Navarra (info@cofn.net, home page without content to quote).
+- Colegio addresses come from the Consejo General assembly page. Several drafts for schools and colleges open with little more than the page where the address was read: add something specific before using them.
 - Worth knowing: Murcia's college links a therapeutic exercise platform (ProET, details not published on the page); Galicia's shows a software offer for members (Clinni); Extremadura's shows member access to "Xalut (YourFisio)". These may already cover our ground.
 
 ## 4. Fifteen questions to ask an AI assistant each month (Spanish)
@@ -69,11 +69,15 @@ State first: `overseas-english.csv` says Capterra and GetApp profiles already ex
 |---|---|---|
 | Capterra / GetApp / Software Advice | Update the existing profile: Spain availability, Spanish description below | Pages refuse automated reading |
 | G2 https://www.g2.com/get-started/create-a-profile | Create or claim profile (account) | Page answers; free terms not verified |
-| SoftDoit https://www.softwaredoit.es/contacto-comparador-soluciones/ | Ask for a free product sheet | Price not verified |
+| SoftDoit https://www.softwaredoit.es/registra-solucion-de-software/index.html | Do not use: not a free channel | Page says the company listing is part of paid collaboration plans and is not offered free on its own |
+| Comparasoft https://comparasoft.es/categoria/software-fisioterapia (a different site from ComparaSoftware) | Ask to be added, through the contact page https://comparasoft.es/contacto (e-mail only, on a person-named domain, so not copied; subject asked: "Proveedor: EasyPhysio") | Page says listing and correcting are free and position cannot be bought |
+| Guía deSoftware https://www.guiadesoftware.com/proveedores | Ask for the free evaluation and publication through its form | Page says free |
 | SaaSHub https://www.saashub.com/submit | Check for an existing entry, else submit | Page says the tool is free |
 | AlternativeTo https://alternativeto.net/faq | Wait; standard review, decline paid priority. English support required, no links in the description | FAQ read |
 | SourceForge https://sourceforge.net/software/vendors/new | Search for an existing entry, then free basic listing | Page refused the request; free tier not verified |
 | ComparaSoftware https://www.comparasoftware.es/ | Only if confirmed free | Price not verified |
+
+Use the same texts below for every site in the table: Spanish for Spanish-language sites (Comparasoft, Guía deSoftware, ComparaSoftware, Capterra España), English for the others.
 
 **Name:** EasyPhysio
 **Website:** https://easyphysio.fr (Spain form only: demo https://easyphysio.fr/demo)
@@ -98,4 +102,6 @@ EasyPhysio is home exercise software. The physiotherapist assigns sessions of fi
 
 - Any reading of the rules by a lawyer or tax adviser; regional ethics codes side by side; Ley 41/2002, Ley 44/2003, ENS and VeriFactu texts; the general Spanish VAT rate in an official source.
 - Delivery of the e-mail addresses (read on pages, not tested). Colegio addresses come from the Consejo General assembly page.
-- Podcasts: several exist (for example "El cajón desastre de la fisioterapia"), but no public contact was found, so none is listed.
+- Podcasts and creators: only The Fisio Program had a company address. Others (for example "El cajón desastre de la fisioterapia") showed no public professional contact, and personal accounts were left out.
+- Newsletters: none found as a separate channel with its own public contact.
+- Whether each association or school accepts commercial information at all.

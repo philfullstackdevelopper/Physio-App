@@ -39,16 +39,16 @@ Prepared 25 December 2026. Research only: nothing sent, submitted or created. No
 
 ## 3. Contacts
 
-`italy-contacts.csv` holds 15 organisations, existing ones first, each with its exact page, public address, where it was read and a short Italian draft. None sent.
+`italy-contacts.csv` holds 50 organisations (15 first round, 35 added on 2026-12-25), each with its exact page, public address or form, where it was read and a short Italian draft. None sent.
 
-- 7 need prior consent: do not e-mail.
-- 5 have a contact form; ask a lawyer before using it for promotion.
-- 2 are directory listing requests (G2, GetApp).
+- 34 need prior consent: do not e-mail.
+- 9 have a contact form; ask a lawyer before using it for promotion.
+- 6 are directory listing requests (G2, GetApp, SaaSHub, SourceForge, Goodfirms, SoftwareSuggest).
 - 1 already contacted: Hackceleration (25/11/2026, paid offer; do not buy).
 
 Gmail sent mail, searched by domain on 2026-12-25: only Hackceleration was found. The drafts have not been reviewed by a native speaker.
 
-Not listed: Appuntoo (its "best software" list ranks its own product first), themedicalpractice.com and unimi.it (pages refused automated reading), private individuals.
+Not found or left out: podcasts and physio creators with a usable generic address (FisioPodcast's last post read was January 2020; Fisionauti's page could not be read), private individuals and gmail-only personal blogs, clinics, Appuntoo (its "best software" list ranks its own product first), sites that refused automated reading (among them Fisioscience, Panorama Sanità, SIMFER, Capterra Italy).
 
 ## 4. Fifteen questions to ask an AI assistant each month (Italian)
 
@@ -78,7 +78,11 @@ State first: `overseas-english.csv` says Capterra and GetApp profiles already ex
 | G2 https://www.g2.com/get-started/create-a-profile | Create or claim profile (account) | 2026-12-24; free terms not verified |
 | SaaSHub https://www.saashub.com/submit | Check for an existing entry, else submit | 2026-12-25 (Spain research); page says the tool is free |
 | AlternativeTo https://alternativeto.net/faq | Wait; decline paid priority. No links in the description | 2026-12-25 (Spain research) |
-| SourceForge https://sourceforge.net/software/vendors/new | Search for an existing entry, then free basic listing | Page refused the request; free tier not verified |
+| SourceForge https://sourceforge.net/software/vendors/new | Search for an existing entry, then free basic listing | Page read 2026-12-25; free tier not verified |
+| Goodfirms https://www.goodfirms.co/get-listed | Free $0 plan only, no sponsorship; their team reviews it | 2026-12-25; page shows "Free $0 / forever, no card required" |
+| SoftwareSuggest https://www.softwaresuggest.com/vendors | Free listing only | 2026-12-25; page title says free listing, terms not read |
+
+Local Italian directories: Capterra Italy and GetApp Italia are covered by the existing profiles. appvizer.it (https://www.appvizer.it/editori) returned a page with no readable content, so whether it lists for free is unknown. No other free Italian software directory was verified.
 
 **Name:** EasyPhysio
 **Website:** https://easyphysio.fr (demo: https://easyphysio.fr/demo)
@@ -104,3 +108,6 @@ EasyPhysio is home exercise software. The physiotherapist assigns sessions of fi
 - Any reading of the rules by a lawyer or tax adviser; comma 536 in the official text; regional or later telemedicine rules; D.Lgs. 81/2025; the 2027 start date of D.Lgs. 10/2026 art. 78.
 - Delivery of the e-mail addresses (read on pages, not tested). G2, GetApp and Hackceleration pages were not re-read today.
 - The Italian drafts and descriptions, by a native speaker.
+- Podcasts and physio creators: none with a generic professional address could be verified, so none is in the list.
+- Universities: only three degree courses were verified (Milan, Genoa's Chiavari seat, Bologna).
+- No official, current count of physiotherapists by region was found; no ISTAT or Ministry table was read.
