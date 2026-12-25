@@ -8,8 +8,8 @@ Details: docs/seo/pays/ in the worktree. Goal: at least France's level, split by
 |---|---|---|---|
 | 2026-12-25 | Spain: interface, exercise content, country page + 5 guides, rules, 28 contacts, 15 AI questions | No | Done (drafts) |
 | 2026-12-25 | Italy: same, country page + 5 guides, 15 contacts | No | Done (drafts), final checks running |
-| 2026-12-26 | Portugal: interface, exercise content, country page + 5 guides, second wording pass | No | In progress |
-| 2026-12-28 | Portugal: rules, lawyer questions, 15 contacts, 15 AI questions | No | To do |
+| 2026-12-25 | Portugal: interface, exercise content, country page + 5 guides | No | Done (drafts), second wording pass on the pages running |
+| 2026-12-25 | Portugal: rules, lawyer questions, 17 contacts, 15 AI questions | No | Done (partly from search summaries) |
 | 2026-12-30 | Done / France-minimum table and country split in south-europe-plan.md | No | To do |
 | 2027-01-05 | Free listings: one prepared text per site and per country | No (submitting does) | To do |
 | 2027-01-08 | Spain: printable exercise log and pain diary in Spanish | No | To do |
@@ -30,4 +30,6 @@ Details: docs/seo/pays/ in the worktree. Goal: at least France's level, split by
 - Cold e-mail needs prior consent in Spain and Italy (Portugal being checked). | 20 of 28 Spanish and 7 of 15 Italian organisations cannot simply be e-mailed | Use only their forms and listing requests; no cold e-mail | 2027-01-20
 - Allow sending the prepared contact messages and filling listing forms. | Nothing is sent without your yes | Approve a first batch of 10 once you have read it | 2027-01-25
 - Open legal questions (14 for Spain, more for Italy and Portugal), for example whether a physio may recommend an app the patient pays for. | Affects what we can claim and how physios charge | Ask a lawyer before promoting paid patient access; the free pilot runs to 31 March 2027 | 2027-03-01
-- Earlier small actions: say on /en/pricing that the app is in English and French; a free G2 profile (your account); one message to Physiotutors. | Cheap visibility | Yes to all three, G2 only if free | 2027-01-23
+- Earlier small actions: say on /en/pricing that the app is in English and French; completing your free G2 profile; one message to Physiotutors. | Cheap visibility | Yes to all three. A G2 profile already exists (approved 21 December), so only complete it, free options only | 2027-01-23
+- Portuguese advertising rules may restrict saying "free until 31 March 2027" when patients pay afterwards. | It could make our Portuguese page or listings non-compliant | Always say what follows (a monthly fee) next to it, and ask a lawyer before publishing Portuguese | 2027-02-15
+- Before any e-mail to a Portuguese organisation, the official opt-out list must be requested from the consumer authority (DGC). | Required by Law 41/2004 | No Portuguese e-mail for now; use forms only | 2027-02-15
