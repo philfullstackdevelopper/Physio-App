@@ -82,6 +82,7 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [Printable patient handouts](https://easyphysio.fr/en/patient-handouts): four free PDFs for physio practices (first appointment, session notes, exercise log, pain diary)
 - [Home exercise software for UK physios](https://easyphysio.fr/en/home-exercise-software/uk): prices, UK GDPR, HCPC
 - [Home exercise software in Ireland](https://easyphysio.fr/en/home-exercise-software/ireland)
+- [Home exercise software for physios in the Netherlands](https://easyphysio.fr/en/home-exercise-software/netherlands): for patients treated in English; no Dutch version; NEN 7510, prices
 - [Home exercise software in Malta](https://easyphysio.fr/en/home-exercise-software/malta): prices, CPCM code on advertising
 - [Home exercise software in Cyprus](https://easyphysio.fr/en/home-exercise-software/cyprus): next to GeSY sessions; no Greek version
 - [HEP software for US physical therapists](https://easyphysio.fr/en/home-exercise-software/us): prices and HIPAA; EasyPhysio does not offer a BAA

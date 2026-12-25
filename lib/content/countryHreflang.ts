@@ -3,6 +3,7 @@ export const COUNTRY_HREFLANG: Record<string, string> = {
   uk: "en-GB",
   ireland: "en-IE",
   us: "en-US",
+  netherlands: "en-NL",
   malta: "en-MT",
   cyprus: "en-CY",
   australia: "en-AU",
