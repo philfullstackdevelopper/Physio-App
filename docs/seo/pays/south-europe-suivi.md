@@ -12,7 +12,7 @@ Details: docs/seo/pays/ in the worktree. Goal: at least France's level, split by
 | 2027-01-08 | One physio reader per language returns the 5-page pack | His action | Packs ready: reading-pack-es/it/pt.md |
 | 2027-01-11 to 01-15 | 8 Portuguese e-mails; first 5 pages per approved language | Yes | Waiting |
 | 2027-01-11 | Before switch-on: code to keep held pages offline | No | To do |
-| 2027-01-18 onwards | 2 pages a week per language; count clicks and AI answers every two weeks | No after the switch-on yes | Calendar written |
+| 2027-01-18 to 01-28 | Remaining pages, 3 a day across the three languages (latest dates); count clicks and AI answers every two weeks | No after the switch-on yes | Calendar written |
 
 ## Problems for Philippe
 - No reader yet for Spanish, Italian or Portuguese | No page or language goes live | Ask people you know first; my reader request goes in the form messages if you agree | 2027-01-08
