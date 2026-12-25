@@ -25,6 +25,19 @@ const BPM = "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downl
 const CPM = "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/clm104c05.pdf";
 const CMS_THERAPY = "https://www.cms.gov/medicare/coding-billing/therapy-services";
 
+const IN_PLUS = "https://www.plusphysio.com/pricing";
+const IN_SMARTPT = "https://www.smartpt.in/pricing";
+const IN_PCARE = "https://physiocarepms.com/pricing";
+const IN_ADRINE = "https://adrine.in/pricing";
+const IN_PDESK = "https://physiodesk.org/pricing";
+const RMP = "https://www.rehabmypatient.com/pricing";
+const RGURU = "https://www.rehabguru.com/pricing";
+const SIMPLESET = "https://www.simpleset.net/pricing";
+const PHYSITRACK = "https://www.physitrack.com/pricing";
+const HEP2GO = "https://www.hep2go.com/";
+const IN_SPDI = "https://www.wipo.int/edocs/lexdocs/laws/en/in/in098en.pdf";
+const IN_DPDP = "https://indiacode.gov.in/server/api/core/bitstreams/52f9ecbb-b927-4ba6-ae6f-ca2fac50d4df/content";
+
 export const OVERSEAS_GUIDES: Guide[] = [
   {
     slug: "nombre-physiotherapeutes-dans-le-monde",
@@ -2023,5 +2036,191 @@ export const OVERSEAS_GUIDES: Guide[] = [
         ]
       }
     }
+  },
+  {
+    slug: "logiciel-exercices-kine-inde",
+    audience: "kine",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    text: {
+      fr: {
+        title: "Logiciels d'exercices pour physiothérapeutes en Inde : les prix relevés",
+        seoTitle: "Logiciels de physiothérapie en Inde : prix",
+        summary: "En Inde, les logiciels de cabinet que nous avons lus commencent autour de 699 à 1 099 roupies par mois ; les outils d'exercices étrangers se paient en livres ou en dollars. EasyPhysio est gratuit pour le physiothérapeute, en anglais seulement.",
+        description: "Prix affichés par PlusPhysio, SmartPT, PhysioCare PMS, Adrine, PhysioDesk et les outils étrangers, relevés le 25 décembre 2026.",
+        seoDescription: "Prix des logiciels de physiothérapie en Inde, indiens et étrangers, relevés sur le site de chaque éditeur le 25/12/2026.",
+        sections: [
+          {
+            heading: "Les prix affichés",
+            paragraphs: ["Relevés sur la page de chaque éditeur. Les taxes et les limites varient : vérifiez avant d'acheter."],
+            table: {
+              columns: ["Logiciel", "Prix affiché"],
+              rows: [
+                ["PlusPhysio", "9 948 ₹ par an, ou 24 900 ₹ pour l'offre supérieure"],
+                ["SmartPT", "1 099 ₹ par mois, ou 5 999 ₹ pour 12 mois"],
+                ["PhysioCare PMS", "à partir de 699 ₹ par mois, GST comprise"],
+                ["Adrine", "999 ₹ par mois pour un cabinet"],
+                ["PhysioDesk", "gratuit pour 3 patients, puis 15, 25 ou 40 US$ par mois"],
+                ["Rehab My Patient", "à partir de 11,42 £ par mois, payé à l'année"],
+                ["Rehab Guru", "10 ou 20 £ par mois"],
+                ["SimpleSet", "14,24 US$ par utilisateur et par mois"],
+                ["Physitrack", "23,99 US$ par praticien et par mois"],
+                ["HEP2go", "inscription gratuite proposée"],
+                ["EasyPhysio (le nôtre)", "gratuit pour le physiothérapeute"],
+              ],
+            },
+          },
+          {
+            heading: "Gestion de cabinet ou exercices à domicile ?",
+            paragraphs: ["Plusieurs outils indiens servent surtout à la facturation, aux dossiers et aux rendez-vous. Si c'est votre besoin, EasyPhysio ne convient pas : il ne fait que le programme d'exercices, le suivi des séances et de la douleur, et la messagerie. Voyez la [page pour l'Inde](/home-exercise-software/india) (en anglais) pour ses limites et le prix côté patient."],
+          },
+        ],
+        sources: [
+          { label: "PlusPhysio : tarifs (lu le 25/12/2026)", url: IN_PLUS },
+          { label: "SmartPT : tarifs (lu le 25/12/2026)", url: IN_SMARTPT },
+          { label: "PhysioCare PMS : tarifs (lu le 25/12/2026)", url: IN_PCARE },
+          { label: "Adrine : tarifs (lu le 25/12/2026)", url: IN_ADRINE },
+          { label: "PhysioDesk : tarifs (lu le 25/12/2026)", url: IN_PDESK },
+          { label: "Rehab My Patient : tarifs (lu le 25/12/2026)", url: RMP },
+          { label: "Rehab Guru : tarifs (lu le 25/12/2026)", url: RGURU },
+          { label: "SimpleSet : tarifs (lu le 25/12/2026)", url: SIMPLESET },
+          { label: "Physitrack : tarifs (lu le 25/12/2026)", url: PHYSITRACK },
+          { label: "HEP2go (lu le 25/12/2026)", url: HEP2GO },
+        ],
+      },
+      en: {
+        title: "Physiotherapy exercise software in India: what it costs",
+        seoTitle: "Physiotherapy software in India: prices",
+        summary: "The Indian clinic tools we read start at about ₹699 to ₹1,099 a month; foreign exercise tools are priced in pounds or US dollars. EasyPhysio is free for the physiotherapist and is in English only.",
+        description: "Prices shown by PlusPhysio, SmartPT, PhysioCare PMS, Adrine, PhysioDesk and foreign tools, read on 25 December 2026.",
+        seoDescription: "Physiotherapy software prices in India, Indian and foreign tools, read on each vendor's own page on 25/12/2026.",
+        sections: [
+          {
+            heading: "Prices as each vendor shows them",
+            paragraphs: ["Read on each vendor's own page. Taxes and limits differ, so check before you buy."],
+            table: {
+              columns: ["Software", "Price shown"],
+              rows: [
+                ["PlusPhysio", "₹9,948 a year, or ₹24,900 for the larger plan"],
+                ["SmartPT", "₹1,099 a month, or ₹5,999 for 12 months"],
+                ["PhysioCare PMS", "from ₹699 a month, GST included"],
+                ["Adrine", "₹999 a month for a clinic"],
+                ["PhysioDesk", "free for 3 patients, then US$15, 25 or 40 a month"],
+                ["Rehab My Patient", "from £11.42 a month, paid yearly"],
+                ["Rehab Guru", "£10 or £20 a month"],
+                ["SimpleSet", "US$14.24 per seat a month"],
+                ["Physitrack", "US$23.99 per practitioner a month"],
+                ["HEP2go", "free sign-up offered"],
+                ["EasyPhysio (ours)", "free for the physiotherapist"],
+              ],
+            },
+          },
+          {
+            heading: "Clinic management or home exercise?",
+            paragraphs: ["Several Indian tools are mainly for billing, records and appointments. If that is what you need, EasyPhysio is the wrong choice: it covers the exercise programme, session and pain follow-up, and messages. The [India page](/home-exercise-software/india) sets out its limits and what patients pay."],
+          },
+          {
+            heading: "Four questions before you pick",
+            paragraphs: [],
+            bullets: [
+              "Can your patient use it in the language they read? Ours is English only.",
+              "Where is patient data stored? Ours is in France.",
+              "Who pays, and in what currency?",
+              "Can you add your own exercise videos?",
+            ],
+          },
+        ],
+        sources: [
+          { label: "PlusPhysio: pricing (read 25/12/2026)", url: IN_PLUS },
+          { label: "SmartPT: pricing (read 25/12/2026)", url: IN_SMARTPT },
+          { label: "PhysioCare PMS: pricing (read 25/12/2026)", url: IN_PCARE },
+          { label: "Adrine: pricing (read 25/12/2026)", url: IN_ADRINE },
+          { label: "PhysioDesk: pricing (read 25/12/2026)", url: IN_PDESK },
+          { label: "Rehab My Patient: pricing (read 25/12/2026)", url: RMP },
+          { label: "Rehab Guru: pricing (read 25/12/2026)", url: RGURU },
+          { label: "SimpleSet: pricing (read 25/12/2026)", url: SIMPLESET },
+          { label: "Physitrack: pricing (read 25/12/2026)", url: PHYSITRACK },
+          { label: "HEP2go (read 25/12/2026)", url: HEP2GO },
+        ],
+      },
+    },
+  },
+  {
+    slug: "donnees-patients-physiotherapie-inde",
+    audience: "kine",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    text: {
+      fr: {
+        title: "Inde : données de santé des patients et logiciel hébergé à l'étranger",
+        seoTitle: "Inde : données patients hébergées à l'étranger",
+        summary: "En Inde, les données de santé sont « sensibles » : les envoyer à l'étranger est possible si le destinataire les protège autant et si c'est nécessaire à un contrat ou accepté par la personne. Recueillez un accord écrit et dites où les données sont stockées.",
+        description: "Ce que disent les règles de 2011 et la loi DPDP de 2023 pour un physiothérapeute indien qui utilise un logiciel hébergé hors d'Inde.",
+        seoDescription: "Données de santé en Inde et logiciel hébergé à l'étranger : règles SPDI de 2011, loi DPDP, et quoi demander au patient.",
+        sections: [
+          {
+            heading: "Ce qui s'applique aujourd'hui",
+            paragraphs: ["Les règles de 2011 sur les données personnelles sensibles classent les informations de santé parmi elles. Elles autorisent le transfert hors d'Inde seulement si le destinataire assure le même niveau de protection, et si le transfert est nécessaire à l'exécution d'un contrat ou si la personne y a consenti."],
+          },
+          {
+            heading: "La loi DPDP de 2023",
+            paragraphs: ["Elle permet au gouvernement de restreindre par notification les transferts vers certains pays. Ses règles entrent en vigueur par étapes, les principales environ à la mi-mai 2027. Au 25 décembre 2026 nous n'avons trouvé aucune liste de pays restreints."],
+          },
+          {
+            heading: "En pratique",
+            paragraphs: [],
+            bullets: [
+              "Demandez un accord écrit au patient avant de l'inviter.",
+              "Dites le pays de stockage et le nom de l'outil.",
+              "Ne notez que ce qui sert au programme d'exercices.",
+              "Vérifiez de nouveau avant mai 2027, avec un conseil indien.",
+            ],
+          },
+          {
+            heading: "Et EasyPhysio ?",
+            paragraphs: ["Les données de santé sont stockées en France chez un [hébergeur certifié pour les données de santé](/guides/appli-kine-hebergement-hds). Cette certification est française : elle ne vaut pas approbation indienne. Nous ne publions pas encore de contrat de sous-traitance type ; écrivez à contact@easyphysio.fr avant d'inviter un vrai patient."],
+          },
+        ],
+        sources: [
+          { label: "Règles IT sur les données sensibles, 2011, copie de l'OMPI (lu le 25/12/2026)", url: IN_SPDI },
+          { label: "Digital Personal Data Protection Act, 2023, India Code (lu le 25/12/2026)", url: IN_DPDP },
+        ],
+      },
+      en: {
+        title: "India: patient health data in software hosted abroad",
+        seoTitle: "India: patient data in software hosted abroad",
+        summary: "In India health information is sensitive personal data: it may be sent abroad where the receiver protects it to the same level and the transfer is needed for a contract or the person has consented. Get written consent and say where the data is stored.",
+        description: "What India's 2011 rules and the DPDP Act, 2023 say for a physiotherapist using software hosted outside India.",
+        seoDescription: "Patient health data in India and software hosted abroad: the 2011 SPDI rules, the DPDP Act, and what to ask your patient.",
+        sections: [
+          {
+            heading: "What applies today",
+            paragraphs: ["The 2011 rules on sensitive personal data count health information among it. They allow it to be sent outside India only where the receiver ensures the same level of data protection, and where the transfer is necessary to perform a contract or the person has consented."],
+          },
+          {
+            heading: "The DPDP Act, 2023",
+            paragraphs: ["It lets the government restrict, by notification, transfers to named countries. Its rules are being phased in, the main ones around mid-May 2027. On 25 December 2026 we found no list of restricted countries."],
+          },
+          {
+            heading: "In practice",
+            paragraphs: [],
+            bullets: [
+              "Ask your patient for written consent before you invite them.",
+              "Name the tool and the country where the data is stored.",
+              "Record only what the exercise programme needs.",
+              "Check again before May 2027, with an Indian adviser.",
+            ],
+          },
+          {
+            heading: "What about EasyPhysio?",
+            paragraphs: ["Health data is stored in France with a [host certified for French health data](/guides/appli-kine-hebergement-hds). That certification is French: it is not an Indian approval. We don't publish a ready-made data-processing agreement yet; write to contact@easyphysio.fr before inviting a real patient."],
+          },
+        ],
+        sources: [
+          { label: "IT rules on sensitive personal data, 2011, WIPO copy (read 25/12/2026)", url: IN_SPDI },
+          { label: "Digital Personal Data Protection Act, 2023, India Code (read 25/12/2026)", url: IN_DPDP },
+        ],
+      },
+    },
   },
 ];

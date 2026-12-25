@@ -54,6 +54,8 @@ const EN_GUIDE_SLUGS: Record<string, string> = {
   "envoyer-videos-patient-royaume-uni": "sending-exercise-videos-to-patients-uk",
   "frais-coru-physiotherapeute-irlande": "coru-fee-physiotherapists-ireland",
   "kine-mycarenet-2027-belgique": "mycarenet-belgium-physiotherapists-2027",
+  "logiciel-exercices-kine-inde": "physiotherapy-exercise-software-india",
+  "donnees-patients-physiotherapie-inde": "physiotherapy-patient-data-consent-india",
 };
 
 const EN_SLUGS: Record<string, string> = {
