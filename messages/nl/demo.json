@@ -86,7 +86,7 @@
         "suivi": {
           "title": "Het abonnement",
           "hint": "10 dagen proberen, daarna toegang tot de app en het programma van je fysio.",
-          "hintPilot": "Gratis toegang tijdens de pilotfase, daarna de normale formules."
+          "hintPilot": "Gratis toegang tijdens de pilotfase, daarna de gewone abonnementen."
         }
       }
     },
@@ -222,7 +222,7 @@
     "addPatient": "Patiënt toevoegen",
     "searchPatient": "Zoek een patiënt…",
     "segAll": "Alle (4)",
-    "segWatch": "Aandacht (2)",
+    "segWatch": "Opletten (2)",
     "segUpToDate": "Op schema (2)",
     "segLapsed": "Betaalt niet meer (0)",
     "filters": "Filters",
@@ -241,7 +241,7 @@
     "notifyWhatsapp": "Melden via WhatsApp",
     "allWeeks": "Alle weken",
     "sessionThisWeek": "Sessie van deze week",
-    "seanceName": "Knie starten",
+    "seanceName": "Startsessie knie",
     "adjustOrChange": "Sessie aanpassen / wijzigen",
     "adjustTitle": "Sessie aanpassen",
     "adjustSubtitle": "{seance} · alleen voor {name}",

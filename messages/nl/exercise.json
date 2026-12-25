@@ -53,7 +53,7 @@
     "elastiques": "Band",
     "halteres": "Dumbbells",
     "chaise": "Stoel of bank",
-    "velo_rameur": "Fiets of roeier",
+    "velo_rameur": "Fiets of roeitrainer",
     "barre_traction": "Optrekstang",
     "swiss_ball": "Zitbal",
     "ballon": "Kleine bal",
@@ -460,9 +460,9 @@
   "phasePass": {
     "_review": "Conceptvertaling: moet vóór de lancering door de partner-fysio worden nagekeken",
     "acute": "Pijn in rust ≤ 3/10, stabiele zwelling, spier kan aanspannen",
-    "subacute": "Bijna volledige bewegingsuitslag, lopen (of dagelijkse beweging) zonder mank gaan",
+    "subacute": "Bijna volledige bewegingsuitslag, lopen (of dagelijks bewegen) zonder mank te gaan",
     "recovery": "Kracht ≥ 80% van de gezonde kant, geen pijn de dag na de sessies",
-    "return_to_sport": "Sprong- en looptests goedgekeurd door je fysio"
+    "return_to_sport": "Sprong- en hardlooptests goedgekeurd door je fysio"
   },
   "showcase": {
     "_review": "Conceptvertaling: de namen van de oefeningen moeten vóór de lancering door de partner-fysio worden nagekeken",
@@ -606,7 +606,7 @@
     "consent": "<b>De gefilmde persoon heeft toestemming gegeven</b> om deze video aan patiënten te tonen. (Verplicht.)",
     "consentPublic": "<b>De gefilmde persoon heeft toestemming gegeven</b> om deze video aan patiënten te tonen, en aan fysio’s op EasyPhysio als de oefening openbaar wordt. (Verplicht.)",
     "noVideo": "Geen video? Ga gerust verder: de patiënt ziet de naam en de instructies, en filmen kan later.",
-    "noVideoSource": "Geen video? Ga gerust verder: de video van de oefening die je als basis gebruikt wordt gebruikt.",
+    "noVideoSource": "Geen video? Ga gerust verder: dan geldt de video van de oefening die je als basis gebruikt.",
     "bankTitle": "Mijn bibliotheek",
     "bankText": "Te gebruiken in de sessies van al mijn patiënten.",
     "patientTitle": "Alleen voor één patiënt",
@@ -637,7 +637,7 @@
     "tooBig": "Video te groot ({size} MB, max. {max} MB). Kort hem in tot ongeveer 20 seconden.",
     "tipsTitle": "Voor een scherpe video",
     "tip1": "<b>Zet de telefoon neer</b>: op een statief, een plank of een stapel boeken. Houd hem niet in je hand en beweeg de camera niet tijdens de oefening.",
-    "tip2": "Breng het hele lichaam in beeld, met wat marge. Liggend voor een grondoefening, staand als je rechtop staat.",
+    "tip2": "Breng het hele lichaam in beeld, met wat marge. Film in liggend formaat bij een grondoefening, in staand formaat als je rechtop staat.",
     "tip3": "Een goed verlichte ruimte, een rustige achtergrond, 2 of 3 langzame herhalingen: 20 seconden is genoeg.",
     "tip4": "Film jezelf of een collega, nooit je patiënt.",
     "sendImpossible": "Versturen is mislukt.",
@@ -656,7 +656,7 @@
     "title": "Bijdragers",
     "enrichedBy": "{count, plural, one {Bibliotheek verrijkt door # fysio} other {Bibliotheek verrijkt door # fysio’s}}",
     "publishedCount": "{count} gepubliceerd",
-    "pendingCount": " · {count} in controle",
+    "pendingCount": " · {count} ter controle",
     "you": "{name} (jij)",
     "backToExercises": "← Mijn oefeningen",
     "intro": "Fysio’s van wie de oefeningen, na controle door EasyPhysio, de bibliotheek van iedereen verrijken. Vanaf 5 gepubliceerde oefeningen staat de titel ‘EasyPhysio-bijdrager’ op hun profiel.",

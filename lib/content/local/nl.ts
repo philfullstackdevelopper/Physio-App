@@ -63,7 +63,7 @@ export const nl: LocalPage[] = [
         paragraphs: [
           "Tot {pilot} niets. Daarna € {low} tot € {high} per maand voor de toegang. In de app kun je ook zelf een prijs voor het programma instellen (standaard € {kine}). Zet die in Nederland voorlopig op € 0: geen Nederlandse jurist heeft ons bevestigd dat een fysiotherapeut die mag rekenen. Betalen gaat met een bankpas of creditcard. Na de pilot begint een eerste abonnement met {trial} gratis dagen.",
           "Zie dit als aparte kosten buiten de vergoede zorg. EasyPhysio heeft geen afspraken met Nederlandse zorgverzekeraars en is geen manier om behandelingen te declareren.",
-          "In april 2023 stelde de Nederlandse Zorgautoriteit (NZa) dat zorgaanbieders voor verzekerde zorg geen extra bijdrage mogen vragen, ook niet vrijwillig. Over apps heeft de NZa zich niet uitgesproken. Vraag bij de NZa of je beroepsvereniging na of de toegangsprijs van de app naast je behandeling kan.",
+          "In april 2023 stelde de Nederlandse Zorgautoriteit (NZa) dat zorgaanbieders voor verzekerde zorg geen extra bijdrage mogen vragen, ook niet vrijwillig. Over apps heeft de NZa zich niet uitgesproken. Ga bij de NZa of je beroepsvereniging na of de toegangsprijs van de app naast je behandeling kan.",
         ],
       },
       {
@@ -124,7 +124,7 @@ export const nl: LocalPage[] = [
       },
       {
         heading: "Gegevens en privacy",
-        paragraphs: ["Gezondheidsgegevens worden in Frankrijk opgeslagen bij een hostingpartij met de Franse certificering voor gezondheidsdata (HDS). Inloggen (naam en e-mailadres) loopt via een Amerikaanse dienst. Onder de GDPR heb je een verwerkersovereenkomst nodig met een leverancier die voor jou patiëntgegevens verwerkt. We hebben er nog geen klaar: schrijf eerst naar contact@easyphysio.fr. [Meer over privacy](/nl/huiswerkoefeningen-app-privacy)."],
+        paragraphs: ["Gezondheidsgegevens worden in Frankrijk opgeslagen bij een hostingpartij met de Franse certificering voor gezondheidsdata (HDS). Inloggen (naam en e-mailadres) loopt via een Amerikaanse dienst. Onder de AVG (GDPR) heb je een verwerkersovereenkomst nodig met een leverancier die voor jou patiëntgegevens verwerkt. We hebben er nog geen klaar: schrijf eerst naar contact@easyphysio.fr. [Meer over privacy](/nl/huiswerkoefeningen-app-privacy)."],
       },
       {
         heading: "Hoe meld je je aan?",
@@ -195,7 +195,7 @@ export const nl: LocalPage[] = [
     sections: [
       {
         heading: "Nederland: wat zit in het basispakket?",
-        paragraphs: ["Onder de 18 jaar worden de eerste 9 behandelingen per aandoening vergoed, met zo nodig nog eens 9. Vanaf 18 jaar is dat alleen het geval bij aandoeningen op de chronische lijst, en dan betaal je de eerste 20 behandelingen zelf. Voor een paar aandoeningen gelden aparte regels. Een aanvullende verzekering kan meer vergoeden. Je kunt ook zonder verwijzing naar de fysiotherapeut."],
+        paragraphs: ["Onder de 18 jaar worden de eerste 9 behandelingen per aandoening vergoed, met zo nodig nog eens 9. Staat de aandoening op de chronische lijst, dan worden onder de 18 alle behandelingen vergoed. Vanaf 18 jaar is dat alleen het geval bij aandoeningen op de chronische lijst, en dan betaal je de eerste 20 behandelingen zelf. Voor een paar aandoeningen gelden aparte regels. Een aanvullende verzekering kan meer vergoeden. Je kunt ook zonder verwijzing naar de fysiotherapeut."],
       },
       {
         heading: "België: hoe zit het met het RIZIV?",
