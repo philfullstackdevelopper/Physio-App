@@ -150,7 +150,7 @@ export const de: LocalPage[] = [
     answer: "Mit EasyPhysio geben Sie Patienten ein Heimprogramm mit Videos und sehen erledigte Einheiten und gemeldete Schmerzen. Für die Praxis ist es kostenlos. Weil die Daten in Frankreich liegen und Gesundheitsdaten besonders schützenswert sind, gehört der Datenschutz vor dem ersten echten Patienten auf Ihre Liste.",
     note: "Keine Rechtsberatung. Angaben zum DSG bitte auf Fedlex nachprüfen.",
     sections: [
-      { heading: "Was kostet eine Software?", paragraphs: ["Schweizer Frankenpreise haben wir bei diesen Anbietern nicht gefunden:"], table: PRICE_TABLE },
+      { heading: "Was kostet eine Software?", paragraphs: ["Preise in Schweizer Franken haben wir bei diesen Anbietern nicht gefunden:"], table: PRICE_TABLE },
       {
         heading: "Was verlangt das Datenschutzgesetz?",
         paragraphs: ["Gesundheitsdaten sind nach Art. 5 DSG besonders schützenswert. Private Praxen unterstehen dem Bundesgesetz. Bei einer Bekanntgabe ins Ausland gelten Art. 16 und 17 DSG; welche Staaten als angemessen gelten, steht im Anhang 1 der Datenschutzverordnung. Frankreich gehört als EU-Staat nach unseren Quellen dazu, den aktuellen Wortlaut haben wir aber nicht selbst gelesen. Prüfen Sie ihn."],
@@ -249,7 +249,7 @@ export const de: LocalPage[] = [
         },
       },
       {
-        heading: "Was gehört ausserdem darauf?",
+        heading: "Was gehört außerdem darauf?",
         bullets: [
           "Name, Datum und Kontaktweg zur Praxis.",
           "Ziel in einem Satz, in den Worten des Patienten.",
@@ -296,7 +296,7 @@ export const de: LocalPage[] = [
         bullets: [
           "Die Definition: ganzes Programm, 70 % oder nur die Häufigkeit.",
           "Die Messung: Eine Übersicht über 58 Studien zählte 61 verschiedene Instrumente, meist ohne belegte Zuverlässigkeit (Bollen, 2014).",
-          "Das Gedächtnis: Im Tagebuch standen deutlich mehr Übungen als ein versteckter Sensor erfasste, im Median 220 gegenüber 176 in 12 Wochen (Nicolson, 2018).",
+          "Das Gedächtnis: Im Tagebuch standen deutlich mehr Übungen, als ein versteckter Sensor erfasste, im Median 220 gegenüber 176 in 12 Wochen (Nicolson, 2018).",
         ],
       },
       {
@@ -336,7 +336,7 @@ export const de: LocalPage[] = [
     metaTitle: "Cloud in der Physiopraxis: § 393 SGB V und C5 einfach erklärt",
     description: "Wen § 393 SGB V betrifft, was ein C5-Testat ist, welche Nachweise gleichgestellt sind und welche Fragen Sie einem Anbieter stellen sollten.",
     title: "Cloud in der Physiopraxis: Was § 393 SGB V verlangt",
-    answer: "§ 393 SGB V stellt Bedingungen, wenn Leistungserbringer, Kassen oder ihre Auftragsverarbeiter Sozial- oder Gesundheitsdaten in der Cloud verarbeiten: Ort in Deutschland, EU oder gleichgestellten Staaten, Niederlassung in Deutschland, C5-Testat (seit Juli 2025 Typ 2) und Sicherheitsmassnahmen.",
+    answer: "§ 393 SGB V stellt Bedingungen, wenn Leistungserbringer, Kassen oder ihre Auftragsverarbeiter Sozial- oder Gesundheitsdaten in der Cloud verarbeiten: Ort in Deutschland, EU oder gleichgestellten Staaten, Niederlassung in Deutschland, C5-Testat (seit Juli 2025 Typ 2) und Sicherheitsmaßnahmen.",
     note: "Zusammenfassung zum Verständnis, keine Rechtsberatung.",
     sections: [
       {
@@ -361,7 +361,7 @@ export const de: LocalPage[] = [
       },
       {
         heading: "Fragen an jeden Anbieter",
-        bullets: ["Haben Sie ein C5-Testat, und welchen Typ?", "Wo werden die Daten gespeichert, auch Sicherungen und Protokolle?", "Gibt es eine Niederlassung in Deutschland?", "Welche Unterauftragsverarbeiter gibt es, auch ausserhalb der EU?", "Schicken Sie mir den AVV und die Liste der Kundenpflichten."],
+        bullets: ["Haben Sie ein C5-Testat, und welchen Typ?", "Wo werden die Daten gespeichert, auch Sicherungen und Protokolle?", "Gibt es eine Niederlassung in Deutschland?", "Welche Unterauftragsverarbeiter gibt es, auch außerhalb der EU?", "Schicken Sie mir den AVV und die Liste der Kundenpflichten."],
       },
       {
         heading: "Und EasyPhysio?",

@@ -64,8 +64,15 @@ export const easyPhysioEN: typeof enGB = {
 // Autres langues (2026-12-25) : pack officiel de Clerk, avec « EasyPhysio ».
 // Le conseil « regardez dans les spams » est à ajouter avec la traduction.
 const official = (pack: unknown): Loc => withAppName(usedScreens(pack as Loc));
+const DE_CODE_HINT = "Geben Sie den Code aus unserer E-Mail ein. Nichts erhalten? Sehen Sie unter \u201eWerbung\u201c oder im Spam-Ordner nach.";
+const de = official(deDE);
+
 export const easyPhysioOthers = {
-  de: official(deDE),
+  de: {
+    ...de,
+    signUp: { ...de.signUp, emailCode: { ...de.signUp?.emailCode, formSubtitle: DE_CODE_HINT } },
+    signIn: { ...de.signIn, emailCode: { ...de.signIn?.emailCode, subtitle: DE_CODE_HINT } },
+  },
   nl: official(nlNL),
   es: official(esES),
   it: official(itIT),
