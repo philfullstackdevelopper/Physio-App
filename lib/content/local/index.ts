@@ -9,9 +9,11 @@ import { cs } from "./cs";
 import { de } from "./de";
 import { el } from "./el";
 import { es } from "./es";
+import { esGuides } from "./es-guides";
 import { hu } from "./hu";
 import { id } from "./id";
 import { it } from "./it";
+import { itGuides } from "./it-guides";
 import { ja } from "./ja";
 import { ko } from "./ko";
 import { nl } from "./nl";
@@ -27,7 +29,7 @@ import { zh } from "./zh";
  *  seule page par code ; les guides n'en ont pas. */
 export type LocalPage = CountryPage & { hreflang?: string };
 
-const PAGES: Partial<Record<Locale, LocalPage[]>> = { cs, de, el, es, hu, id, it, ja, ko, nl, pl, pt, ro, th, tr, vi, zh };
+const PAGES: Partial<Record<Locale, LocalPage[]>> = { cs, de, el, es: [...es, ...esGuides], hu, id, it: [...it, ...itGuides], ja, ko, nl, pl, pt, ro, th, tr, vi, zh };
 
 export const LOCAL_PAGES = VISIBLE_LOCALES.flatMap((locale) => (PAGES[locale] ?? []).map((page) => ({ locale, page, path: `/${locale}/${page.slug}` })));
 
