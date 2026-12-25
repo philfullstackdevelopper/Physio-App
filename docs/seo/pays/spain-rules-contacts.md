@@ -31,6 +31,7 @@ Regional Colegios have their own codes (for example Madrid https://cfisiomad.org
 11. What age rule applies to a minor patient, and who accepts the terms and the fee?
 12. What consumer rules apply to the patient subscription (withdrawal right, renewal, cancellation, a fee required to keep access)?
 13. Must terms, privacy notice and health-data consent be provided in Spanish (or a co-official language)? The app is only in English and French today.
+14. Art. 19 of the Madrid ethics code objects to practising exclusively at a distance. Does it (or an equivalent in another regional code) forbid a paid home follow-up for a patient the physiotherapist has not seen in person?
 
 ## 3. Contacts
 
