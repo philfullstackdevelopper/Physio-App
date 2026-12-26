@@ -481,6 +481,9 @@
     "dep": {
       "metaTitle": "Fysio’s in {name} ({code}): cijfers 2026",
       "metaDescription": "{name} ({code}): {count} fysiotherapeuten op 1 januari 2026, {density} per 100.000 inwoners (Frankrijk: {national}). Verandering sinds 2017, vergelijking in de regio.",
+      "metaTitleLong": "Fysio’s in {name} ({code}): aantal en dichtheid 2026",
+      "metaSource": "Bron: DREES en Insee.",
+      "metaSourceShort": "Gegevens: DREES.",
       "breadcrumb": "Fysiocijfers",
       "heading": "Fysiotherapeuten in {name} ({code}): cijfers 2026",
       "intro": "{name} ({code}, regio {region}): {count} fysiotherapeuten op 1 januari 2026, oftewel {density} per 100.000 inwoners. Het Franse gemiddelde is {national} per 100.000.",

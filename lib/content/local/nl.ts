@@ -256,7 +256,7 @@ export const nl: LocalPage[] = [
     checked: DATE,
     country: "Nederland en België",
     metaTitle: "Oefenapp en privacy: AVG, NEN 7510, verwerkersovereenkomst",
-    description: "Wat je als fysiotherapeut of kinesitherapeut nakijkt voor je patiëntgegevens in een oefenapp zet, en wat EasyPhysio wel en niet kan aantonen.",
+    description: "Wat je als fysiotherapeut of kinesitherapeut nakijkt voor je patiëntgegevens in een oefenapp zet, en wat EasyPhysio daarvan wel en niet kan aantonen.",
     title: "Oefenapp en privacy: wat kijk je na voor je een patiënt uitnodigt?",
     answer: "Pijnscores en oefengeschiedenis zijn gezondheidsgegevens. Je hebt een verwerkersovereenkomst met de leverancier nodig en je moet weten waar de gegevens staan en hoe ze beveiligd zijn. In Nederland verwacht de Autoriteit Persoonsgegevens daarbij NEN 7510.",
     sections: [

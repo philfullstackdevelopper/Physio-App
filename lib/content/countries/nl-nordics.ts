@@ -11,7 +11,7 @@ export const NL_NORDICS_PAGES: readonly CountryPage[] = [
     slug: "netherlands",
     checked: "2026-12-25",
     country: "Netherlands",
-    metaTitle: "Physio exercise software in the Netherlands: English app 2026",
+    metaTitle: "Physio exercise software, Netherlands: English app 2026",
     description: "Home exercise software for physios in the Netherlands who treat in English: free for the physio. Local prices, BIG, NEN 7510 and when not to use it.",
     title: "Home exercise software for physios in the Netherlands",
     answer: "EasyPhysio is free for physiotherapists in the Netherlands. You build a programme with exercise videos, your patient follows it on their phone, and you see the sessions done and the pain reported. The app is in English, French, German and Dutch, so your patient can follow the programme in Dutch.",

@@ -93,7 +93,7 @@ export const SOUTH_ASIA_ENGLISH_PAGES: readonly CountryPage[] = [
     country: "Philippines",
     code: "PH",
     metaTitle: "Physical therapy exercise software in the Philippines",
-    description: "Home exercise software for physical therapists in the Philippines: the prescription rule, patient data stored in France, and what patients pay.",
+    description: "Home exercise software for physical therapists in the Philippines: the prescription rule, patient data stored in France, and what your patients pay.",
     title: "Home exercise software for physical therapists in the Philippines",
     answer: "EasyPhysio is free for the physical therapist: you build a home programme with exercise videos, your patient follows it on their phone, and you see the sessions done and the pain reported. It is in English, health data is stored in France, and patients pay for access in euros from 1 April 2027. It does not replace the physician's prescription.",
     sections: [

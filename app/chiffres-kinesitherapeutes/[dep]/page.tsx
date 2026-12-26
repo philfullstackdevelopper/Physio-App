@@ -43,6 +43,11 @@ function fmt(locale: Locale) {
   return { n, pct, ord, code };
 }
 
+/** Le premier texte qui tient dans la longueur que Google affiche, sinon le dernier. */
+function fits(max: number, ...texts: string[]) {
+  return texts.find((x) => x.length <= max) ?? texts[texts.length - 1];
+}
+
 export async function generateMetadata({ params }: Props) {
   const d = findDep((await params).dep);
   if (!d) return {};
@@ -51,9 +56,10 @@ export async function generateMetadata({ params }: Props) {
   const { n, code } = fmt(locale);
   const args = { name: depName(d), code: code(d), count: n(d.n2026), density: n(d.density, 1), national: n(NATIONAL.density, 1), region: d.region };
   const { canonical } = bilingualAlternates(`${BASE}/${depSlug(d)}`, locale);
+  const description = t("metaDescription", args);
   return {
-    title: { absolute: t("metaTitle", args) },
-    description: t("metaDescription", args),
+    title: { absolute: fits(60, t("metaTitleLong", args), t("metaTitle", args)) },
+    description: fits(160, `${description} ${t("metaSource")}`, `${description} ${t("metaSourceShort")}`, description),
     // Version anglaise en ligne mais hors de Google (2026-12-20) : 100 pages au
     // texte presque identique, que personne ne cherche en anglais. Pas de
     // hreflang entre les deux versions, puisque l'une n'est pas indexable ; ne

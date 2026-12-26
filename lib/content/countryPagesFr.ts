@@ -17,7 +17,7 @@ export const COUNTRY_PAGES_FR: readonly CountryPage[] = [
     country: "Belgique",
     checked: "2026-12-25",
     metaTitle: "Logiciel d'exercices kiné en Belgique : prix et règles 2027",
-    description: "Prix des logiciels d'exercices pour kinés belges, tarifs INAMI 2026 et 2027, 18 séances par pathologie, dossier patient : ce qu'il faut savoir.",
+    description: "Prix des logiciels d'exercices pour kinés belges, tarifs INAMI 2026 et 2027, 18 séances par pathologie, dossier patient : ce qu'il faut savoir avant de choisir.",
     title: "Logiciel d'exercices pour kinés en Belgique : prix et règles",
     answer: "Pour un kiné belge, un logiciel d'exercices à domicile coûte 14,24 $ US par mois (SimpleSet), 22,95 € hors taxes (Physitrack) ou 30 € (Axomove, prix affiché en France). EasyPhysio est gratuit pour le kiné : vous composez un programme avec des exercices en vidéo, le patient le suit sur son téléphone, et vous voyez les séances faites et la douleur notée. Il ne remplace ni votre logiciel de cabinet ni l'attestation de soins.",
     sections: [
@@ -99,7 +99,7 @@ export const COUNTRY_PAGES_FR: readonly CountryPage[] = [
     country: "Suisse",
     checked: "2026-12-25",
     metaTitle: "Logiciel d'exercices physio en Suisse : prix et règles 2027",
-    description: "Logiciels d'exercices pour physiothérapeutes en Suisse : prix, 9 séances par ordonnance, nouveau tarif en attente et protection des données (LPD).",
+    description: "Logiciels d'exercices pour physiothérapeutes en Suisse : prix, 9 séances par ordonnance, nouveau tarif en attente et protection des données des patients (LPD).",
     title: "Logiciel d'exercices pour physiothérapeutes en Suisse : prix et règles",
     answer: "Pour un physiothérapeute en Suisse, un logiciel d'exercices à domicile coûte 14,24 $ US par mois (SimpleSet) ou 23,99 $ US hors taxes (Physitrack). EasyPhysio est gratuit pour le physio : vous composez un programme avec des exercices en vidéo, le patient le suit sur son téléphone, et vous voyez les séances faites et la douleur notée. Il ne remplace pas votre logiciel de cabinet.",
     sections: [
@@ -180,7 +180,7 @@ export const COUNTRY_PAGES_FR: readonly CountryPage[] = [
     code: "MA",
     checked: "2026-12-25",
     metaTitle: "Logiciel d'exercices kiné au Maroc : prix et règles CNDP",
-    description: "Prix des logiciels pour kinés au Maroc, formalités CNDP pour les données de santé et l'envoi en France, et ce qu'EasyPhysio fait ou ne fait pas.",
+    description: "Prix des logiciels pour kinés au Maroc, formalités CNDP pour les données de santé et l'envoi en France, et ce qu'EasyPhysio fait et ne fait pas, en clair.",
     title: "Logiciel d'exercices pour kinés au Maroc : prix et règles",
     answer: "EasyPhysio est gratuit pour le kiné au Maroc : vous composez un programme d'exercices en vidéo, le patient le suit sur son téléphone, et vous voyez les séances faites et la douleur notée. Les données sont stockées en France : avant d'inviter un vrai patient, des formalités auprès de la CNDP sont nécessaires, y compris pour ce transfert.",
     sections: [

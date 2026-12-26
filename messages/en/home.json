@@ -220,7 +220,7 @@
     "homeAria": "EasyPhysio — home"
   },
   "guides": {
-    "metaTitle": "Guides for physios and patients",
+    "metaTitle": "Physio guides: software, fees and patient data",
     "metaDescription": "Guides for physios and patients, with sources and dates: exercise software and prices, fees, refunds, follow-up between sessions and patient data rules.",
     "title": "Guides",
     "intro": "Plain explanations about following exercises between physio sessions, for practitioners and their patients alike.",
@@ -481,6 +481,9 @@
     "dep": {
       "metaTitle": "Physios in {name} ({code}): 2026 figures",
       "metaDescription": "{name} ({code}): {count} physiotherapists on 1 January 2026, {density} per 100,000 people (France: {national}). Change since 2017, regional comparison.",
+      "metaTitleLong": "Physios in {name} ({code}): numbers and density 2026",
+      "metaSource": "Source: DREES and Insee.",
+      "metaSourceShort": "DREES data.",
       "breadcrumb": "Physio figures",
       "heading": "Physiotherapists in {name} ({code}): 2026 figures",
       "intro": "{name} ({code}, {region} region): {count} physiotherapists on 1 January 2026, or {density} per 100,000 inhabitants. The French average is {national} per 100,000.",
@@ -524,7 +527,7 @@
     }
   },
   "kineCall": {
-    "metaTitle": "Book a first 10-minute call",
+    "metaTitle": "Book a free 10-minute call for physiotherapists",
     "metaDescription": "Pick a day and a time: in 10 minutes, we build the home exercise programme of one of your own patients together with you, step by step. Free for physios.",
     "title": "Book a first call.",
     "lead": "Philippe, the founder of EasyPhysio, builds a programme with you for one of your patients. When you hang up, it is ready to send. It's free.",
@@ -601,7 +604,7 @@
   "productFeatures": {
     "_review": "Draft translation: billing and data wording needs human review",
     "metaTitle": "Home exercise software for physios: EasyPhysio features",
-    "metaDescription": "Build video exercise programmes, guide patients on their phone, see sessions done and pain reported. Free for physical therapists. Limits included.",
+    "metaDescription": "Build video exercise programmes, guide patients on their phone, see sessions done and pain reported. Free for physical therapists. Limits listed too.",
     "title": "What does EasyPhysio do?",
     "answer": "EasyPhysio is a home exercise programme (HEP) web app for physiotherapists and physical therapists. You build a programme with exercise videos, your patient follows it on their phone, and you see the sessions done and the pain reported. It is free for the therapist, and health data is hosted in France with a certified health-data host (HDS).",
     "demo": "Try the demo",
@@ -793,7 +796,7 @@
   "productAbout": {
     "_review": "Draft translation: billing wording needs human review",
     "metaTitle": "What is EasyPhysio? Pricing, reviews and data hosting",
-    "metaDescription": "Home exercise app for physios, open since November 2026. Pricing, health-data hosting in France, reviews, publisher and limits, all on one page.",
+    "metaDescription": "Home exercise app for physios, open since November 2026. Pricing, health-data hosting in France, reviews, publisher and known limits, all on one page.",
     "title": "What is EasyPhysio?",
     "answer": "EasyPhysio is a French web app that lets physiotherapists prescribe video exercises and see what patients do between sessions. It is free for the physio, with unlimited patients, and health data is hosted in France by a provider certified for health data (HDS).",
     "pilot": "Pilot phase: until {date}, access is free for every patient, with no bank card.",

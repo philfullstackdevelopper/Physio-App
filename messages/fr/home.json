@@ -216,7 +216,7 @@
     "homeAria": "EasyPhysio — accueil"
   },
   "guides": {
-    "metaTitle": "Guides pour kinés et patients",
+    "metaTitle": "Guides pour kinés : logiciels, tarifs, patients",
     "metaDescription": "Guides pour kinés et patients, avec sources et dates : logiciels d'exercices et leurs prix, cotations, remboursement, suivi à domicile, données de santé.",
     "title": "Guides",
     "intro": "Des explications simples sur le suivi des exercices entre deux séances de kiné, pour les praticiens comme pour leurs patients.",
@@ -477,6 +477,9 @@
     "dep": {
       "metaTitle": "Kinés {name} ({code}) : nombre et densité 2026",
       "metaDescription": "{name} ({code}) : {count} kinés au 1er janvier 2026, {density} pour 100 000 habitants (France : {national}). Évolution depuis 2017, comparaison régionale.",
+      "metaTitleLong": "Kinés {name} ({code}) : nombre, densité et évolution 2026",
+      "metaSource": "Source : DREES et Insee.",
+      "metaSourceShort": "Données DREES.",
       "breadcrumb": "Chiffres des kinés",
       "heading": "Kinés {name} ({code}) : les chiffres 2026",
       "intro": "{name} ({code}, région {region}) : {count} masseurs-kinésithérapeutes au 1er janvier 2026, soit {density} pour 100 000 habitants. La moyenne en France est de {national} pour 100 000.",
@@ -678,7 +681,7 @@
   },
   "productPricing": {
     "metaTitle": "Tarifs EasyPhysio 2026 : gratuit pour le kiné",
-    "metaDescription": "0 € pour le kiné, sans abonnement ni limite de patients. Ce que paie le patient, offre par offre, et ce que touche le kiné. Prix en euros, à jour.",
+    "metaDescription": "0 € pour le kiné, sans abonnement ni limite de patients. Ce que paie le patient, offre par offre, et ce que touche le kiné. Prix en euros, tenus à jour.",
     "title": "Combien coûte EasyPhysio ?",
     "answer": "EasyPhysio est gratuit pour le kiné : 0 €, sans abonnement ni limite de patients. Le patient paie son accès, {low} € à {high} € par mois selon l'engagement, plus le programme de son kiné, au prix que celui-ci fixe ({kine} € par défaut).",
     "pilot": "Phase pilote : jusqu'au {date}, l'accès est gratuit pour tous les patients, sans carte bancaire. Les prix ci-dessous s'appliquent ensuite.",
@@ -786,7 +789,7 @@
   },
   "productAbout": {
     "metaTitle": "EasyPhysio, c'est quoi ? Prix, avis et données de santé",
-    "metaDescription": "Application de suivi à domicile pour kinés, ouverte depuis novembre 2026. Prix, hébergement HDS en France, avis, éditeur et limites, en une page.",
+    "metaDescription": "Application de suivi à domicile pour kinés, ouverte depuis novembre 2026. Prix, hébergement HDS en France, avis, éditeur et limites, le tout en une page.",
     "title": "EasyPhysio, c'est quoi ?",
     "answer": "EasyPhysio est une application web française qui permet au kiné de prescrire des exercices en vidéo et de suivre ce que son patient fait entre les séances. Elle est gratuite pour le kiné, sans limite de patients, et ses données de santé sont hébergées en France chez un hébergeur certifié HDS.",
     "pilot": "Phase pilote : jusqu'au {date}, l'accès est gratuit pour tous les patients, sans carte bancaire.",

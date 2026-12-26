@@ -112,7 +112,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
     slug: "ireland",
     country: "Ireland",
     metaTitle: "Physio exercise software in Ireland: free, in euros, EU data",
-    description: "Home exercise software for physios in Ireland: free for the physio, prices in euros, data kept in the EU. What it costs and what tax relief covers.",
+    description: "Home exercise software for physios in Ireland: free for the physio, prices in euros, data kept in the EU. What it costs and what tax relief really covers.",
     title: "Home exercise software for physios in Ireland",
     answer: "EasyPhysio is free for physiotherapists in Ireland. You build a programme with exercise videos, your patient follows it on their phone, and you see the sessions done and the pain reported. Prices are in euros and health data stays in the EU, in France.",
     sections: [
@@ -280,7 +280,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
     slug: "us",
     country: "United States",
     metaTitle: "HEP software for US physical therapists: prices and HIPAA",
-    description: "Home exercise program (HEP) software for US physical therapists: 2026 prices, when HIPAA requires a BAA, and who EasyPhysio is and isn't for.",
+    description: "Home exercise program (HEP) software for US physical therapists: 2026 prices, when HIPAA requires a BAA, and who EasyPhysio is and isn't a good fit for.",
     title: "HEP software for US physical therapists: prices and HIPAA",
     answer: "If your clinic bills insurance electronically, choose HEP software whose vendor signs a HIPAA business associate agreement (BAA). EasyPhysio, ours, is free for the therapist but does not offer a BAA today, so it is not suitable for those clinics. You can still try the demo, which uses fictional patients.",
     demoOnly: true,

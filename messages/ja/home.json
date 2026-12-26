@@ -481,6 +481,9 @@
     "dep": {
       "metaTitle": "{name}（{code}）の理学療法士：2026年のデータ",
       "metaDescription": "{name}（{code}）：2026年1月1日時点の理学療法士は{count}人、人口10万人あたり{density}人（フランス全体：{national}人）。2017年からの変化と地域内の比較。",
+      "metaTitleLong": "{name}（{code}）の理学療法士：2026年の人数と密度",
+      "metaSource": "出典：DREES、Insee。",
+      "metaSourceShort": "出典：DREES。",
       "breadcrumb": "理学療法士のデータ",
       "heading": "{name}（{code}）の理学療法士：2026年のデータ",
       "intro": "{name}（{code}、{region}地域圏）：2026年1月1日時点の理学療法士は{count}人、人口10万人あたり{density}人です。フランス全体の平均は10万人あたり{national}人です。",

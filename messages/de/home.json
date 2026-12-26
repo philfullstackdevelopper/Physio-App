@@ -481,6 +481,9 @@
     "dep": {
       "metaTitle": "Physios in {name} ({code}): Zahlen 2026",
       "metaDescription": "{name} ({code}): {count} Physiotherapeutinnen und Physiotherapeuten am 1. Januar 2026, {density} je 100.000 Einwohner (Frankreich: {national}). Entwicklung seit 2017, Regionalvergleich.",
+      "metaTitleLong": "Physios in {name} ({code}): Anzahl und Dichte 2026",
+      "metaSource": "Quelle: DREES und Insee.",
+      "metaSourceShort": "Daten: DREES.",
       "breadcrumb": "Physio-Zahlen",
       "heading": "Physiotherapeutinnen und Physiotherapeuten in {name} ({code}): Zahlen 2026",
       "intro": "{name} ({code}, Region {region}): {count} Physiotherapeutinnen und Physiotherapeuten am 1. Januar 2026, also {density} je 100.000 Einwohner. Der französische Durchschnitt liegt bei {national} je 100.000.",
@@ -600,7 +603,7 @@
   },
   "productFeatures": {
     "_review": "Übersetzungsentwurf: Formulierungen zu Abrechnung und Daten müssen geprüft werden",
-    "metaTitle": "Heimübungs-Software für Physios: die Funktionen von EasyPhysio",
+    "metaTitle": "Heimübungs-Software für Physios: Funktionen von EasyPhysio",
     "metaDescription": "Video-Übungsprogramme erstellen, Patienten auf dem Handy anleiten, absolvierte Einheiten und gemeldete Schmerzen sehen. Für Physios kostenlos. Mit Grenzen.",
     "title": "Was macht EasyPhysio?",
     "answer": "EasyPhysio ist eine Web-App für Heimübungsprogramme in der Physiotherapie. Sie erstellen ein Programm mit Übungsvideos, Ihr Patient folgt ihm auf dem Handy, und Sie sehen die absolvierten Einheiten und die gemeldeten Schmerzen. Für Physios ist sie kostenlos, und Gesundheitsdaten werden in Frankreich bei einem zertifizierten Gesundheitsdaten-Hoster (HDS) gespeichert.",
@@ -684,7 +687,7 @@
   "productPricing": {
     "_review": "Übersetzungsentwurf: Abrechnungsformulierungen müssen geprüft werden",
     "metaTitle": "EasyPhysio Preise 2026: für Physios kostenlos",
-    "metaDescription": "0 € für Physios, kein Abonnement, unbegrenzt viele Patienten. Was der Patient je Angebot zahlt und was der Physio erhält. Aktuelle Preise in Euro.",
+    "metaDescription": "0 € für Physios, kein Abonnement, unbegrenzt viele Patienten. Was der Patient je Angebot zahlt und was der Physio erhält. Aktuelle Preise 2026 in Euro.",
     "title": "Was kostet EasyPhysio?",
     "answer": "EasyPhysio ist für Physios kostenlos: 0 €, kein Abonnement, unbegrenzt viele Patienten. Der Patient zahlt den Zugang, je nach Bindung {low} bis {high} € pro Monat, plus das Programm seines Physios zu dem Preis, den dieser festlegt (standardmäßig {kine} €).",
     "pilot": "Pilotphase: Bis {date} ist der Zugang für alle Patienten kostenlos, ohne Bankkarte. Die Preise unten gelten danach.",
