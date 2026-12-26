@@ -224,7 +224,7 @@ export default async function GuidePage({ params }: Props) {
 
         {/* Ordinateur : bouton et menu restent à l'écran pendant la lecture. */}
         <div className="max-lg:hidden">
-          <div className="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto">
+          <div className="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto pr-1 [scrollbar-color:var(--color-line)_transparent] [scrollbar-width:thin]">
             <GuideTopicCta slug={slug} audience={guide.audience} />
             {toc.length >= 4 && (
               <nav aria-label={t("onThisPage", { count: toc.length })} className="mt-6">

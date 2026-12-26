@@ -217,7 +217,7 @@
   },
   "guides": {
     "metaTitle": "Guides pour kinés et patients",
-    "metaDescription": "Guides EasyPhysio : logiciel d'exercices kiné gratuit, comparatif des prix, kiné du sport, suivi à domicile, HDS, exercices à la maison.",
+    "metaDescription": "Guides pour kinés et patients, avec sources et dates : logiciels d'exercices et leurs prix, cotations, remboursement, suivi à domicile, données de santé.",
     "title": "Guides",
     "intro": "Des explications simples sur le suivi des exercices entre deux séances de kiné, pour les praticiens comme pour leurs patients.",
     "forKine": "Pour les kinés",
@@ -521,7 +521,7 @@
   },
   "kineCall": {
     "metaTitle": "Réserver un premier appel de 10 minutes",
-    "metaDescription": "Choisissez un jour et une heure : en 10 minutes, on monte avec vous le programme d'exercices d'un de vos patients. Gratuit pour le kiné.",
+    "metaDescription": "Choisissez un jour et une heure : en 10 minutes, on monte avec vous le programme d'exercices à domicile d'un de vos patients. C'est gratuit pour le kiné.",
     "title": "Réservez un premier appel.",
     "lead": "Philippe, le fondateur d'EasyPhysio, monte avec vous le programme d'un de vos patients. Vous raccrochez, il est prêt à envoyer. C'est gratuit.",
     "form": {
@@ -727,7 +727,7 @@
     }
   },
   "handouts": {
-    "metaTitle": "Fiches patients kiné à imprimer : 4 PDF gratuits pour votre cabinet",
+    "metaTitle": "Fiches patients kiné à imprimer : 4 PDF gratuits (2026)",
     "metaDescription": "Premier rendez-vous, notes de séance, suivi d'exercices, carnet de douleur : quatre PDF à imprimer ou à mettre sur le site de votre cabinet. Sans inscription.",
     "title": "Quatre fiches patients à imprimer ou à mettre sur le site de votre cabinet",
     "answer": "Vos patients préparent leur premier rendez-vous, notent ce qu'ils doivent faire chez eux et reviennent avec leurs questions. Les quatre PDF sont gratuits, sans inscription, et vous pouvez les proposer sur votre propre site.",

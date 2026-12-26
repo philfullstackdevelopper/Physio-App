@@ -55,8 +55,8 @@ export const GUIDE_FIGURES: Record<string, { fr: KeyFigure[]; en: KeyFigure[] }>
     en: [["US$14.24", "per practitioner a month"], ["10%", "off with annual payment"]],
   },
   "kine-sans-ordonnance-acces-direct": {
-    fr: [["8 séances", "au plus sans diagnostic médical préalable"], ["19 mai 2023", "la loi Rist, qui ouvre l'accès direct"]],
-    en: [["8 sessions", "at most without a prior medical diagnosis"], ["19 May 2023", "the Rist law, which opened direct access"]],
+    fr: [["8 séances", "au plus sans diagnostic médical préalable"], ["19 mai 2023", "la loi Rist, base de l'accès direct"], ["20", "départements dans l'expérimentation CPTS"]],
+    en: [["8 sessions", "at most without a prior medical diagnosis"], ["19 May 2023", "the Rist law, basis for direct access"], ["20", "départements in the CPTS pilot"]],
   },
   "remboursement-kine-irlande-impots-assurance": {
     fr: [["20 %", "du coût resté à votre charge, rendus par le fisc"], ["quatre ans", "pour faire la demande"]],
@@ -127,8 +127,8 @@ export const GUIDE_FIGURES: Record<string, { fr: KeyFigure[]; en: KeyFigure[] }>
     en: [["Early 2027", "Federal Council decision expected"], ["70%", "and more see the tariff as negative"], ["2,800", "physiotherapists surveyed"]],
   },
   "kine-sans-prescription-belgique": {
-    fr: [["32,27 €", "la séance de 30 minutes au 1er janvier 2027"], ["560011", "son code de nomenclature"], ["2 séances", "vidéo de suite au plus"]],
-    en: [["€32.27", "a 30-minute session from 1 January 2027"], ["560011", "its billing code"], ["Two", "remote sessions in a row at most"]],
+    fr: [["18 séances", "par an et par pathologie courante"], ["32,27 €", "la séance de 30 minutes au 1er janvier 2027"], ["6,25 €", "à charge du patient sans BIM"]],
+    en: [["18 sessions", "a year for one common condition"], ["€32.27", "a 30-minute session from 1 January 2027"], ["€6.25", "patient share, ordinary rate"]],
   },
   "kine-mycarenet-2027-belgique": {
     fr: [["1er janvier 2027", "début de l'obligation"], ["Quatre", "services MyCareNet à utiliser"], ["67 ans", "l'âge à partir duquel on est dispensé"]],
@@ -163,8 +163,8 @@ export const GUIDE_FIGURES: Record<string, { fr: KeyFigure[]; en: KeyFigure[] }>
     en: [["€100", "annual fee"], ["30 September", "renewal deadline"]],
   },
   "logiciel-exercices-kine-inde": {
-    fr: [["699 roupies", "par mois, le logiciel de cabinet le moins cher lu"], ["1 099 roupies", "par mois chez SmartPT"]],
-    en: [["₹699", "a month, the cheapest clinic software we read"], ["₹1,099", "a month at SmartPT"]],
+    fr: [["699 roupies", "par mois chez PhysioCare PMS, GST comprise"], ["1 099 roupies", "par mois chez SmartPT"]],
+    en: [["₹699", "a month at PhysioCare PMS, GST included"], ["₹1,099", "a month at SmartPT"]],
   },
   "enregistrement-ncahp-physiotherapeutes": {
     fr: [["7 décembre 2026", "ouverture du portail"], ["Trois États", "concernés au départ"], ["Cinq ans", "de validité"]],
@@ -185,5 +185,21 @@ export const GUIDE_FIGURES: Record<string, { fr: KeyFigure[]; en: KeyFigure[] }>
   "carnet-douleur-imprimer-pdf": {
     fr: [["14 jours", "sur une seule feuille"], ["0 à 10", "une note le matin, une note le soir"], ["11 %", "des notes papier écrites à l'heure, étude de 2003"]],
     en: [["14 days", "on a single sheet"], ["0 to 10", "one score in the morning, one in the evening"], ["11%", "of paper notes written on time, 2003 study"]],
+  },
+  "reconnaissance-assureurs-physiotherapeute-royaume-uni": {
+    fr: [["1 an", "d'inscription HCPC pour AXA Health"], ["5 ans", "pour le responsable d'un cabinet Bupa"], ["6 mois", "pour facturer WPA"]],
+    en: [["1 year", "of HCPC registration for AXA Health"], ["5 years", "for a Bupa lead clinician"], ["6 months", "to invoice WPA"]],
+  },
+  "envoyer-videos-patient-royaume-uni": {
+    fr: [["Article 9", "condition pour les données de santé"], ["Article 28", "contrat écrit avec le prestataire"]],
+    en: [["Article 9", "extra condition for health data"], ["Article 28", "written contract with your provider"]],
+  },
+  "alternative-movehealth": {
+    fr: [["7 000", "exercices annoncés par MoveHealth, au moins"], ["130", "sujets d'éducation du patient, au moins"]],
+    en: [["7,000", "exercises advertised by MoveHealth, at least"], ["130", "patient education topics, at least"]],
+  },
+  "envoyer-exercices-video-patient": {
+    fr: [["25 Mo", "maximum par message"], ["150 Mo", "cinq vidéos de 30 s, dans l'exemple"]],
+    en: [["25 MB", "maximum per message"], ["150 MB", "five 30-second videos, in the example"]],
   },
 };

@@ -13,7 +13,7 @@ export const ASIA_ENGLISH_PAGES: readonly CountryPage[] = [
     checked: "2026-12-25",
     country: "Hong Kong",
     metaTitle: "Physio exercise software in Hong Kong: access and privacy",
-    description: "Home exercise software for Hong Kong physiotherapists: what direct access changed in 2025, where patient data is held, and what it costs.",
+    description: "Home exercise software for Hong Kong physiotherapists: what direct access changed in 2025, where patient data is held, and what the physio and patient pay.",
     title: "Home exercise software for physiotherapists in Hong Kong",
     answer: "EasyPhysio is free for the physiotherapist: you build a programme with exercise videos, your patient follows it on their phone, and you see the sessions done and the pain reported. It runs in English, health data is stored in France, and patient prices are in euros.",
     sections: [
@@ -63,7 +63,7 @@ export const ASIA_ENGLISH_PAGES: readonly CountryPage[] = [
     country: "Malaysia",
     code: "MY",
     metaTitle: "Physio exercise software in Malaysia: PDPA and price",
-    description: "Home exercise software for physiotherapists in Malaysia: the PDPA conditions for sending patient data abroad, what it costs and its limits.",
+    description: "Home exercise software for physiotherapists in Malaysia: the PDPA conditions for sending patient data abroad, what physio and patient pay, and the limits.",
     title: "Home exercise software for physiotherapists in Malaysia",
     answer: "EasyPhysio is free for the physiotherapist: you build a programme with exercise videos, your patient follows it on their phone, and you see the sessions done and the pain reported. It runs in English, health data is stored in France, and patient prices are in euros.",
     sections: [

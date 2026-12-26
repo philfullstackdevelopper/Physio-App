@@ -4,37 +4,12 @@
 // DVA, NDIS et le Canada par province manquent exprès (pages non consultables).
 import type { Guide } from "./guides.ts";
 
-const AHPRA = "https://www.physiotherapyboard.gov.au/About/Statistics.aspx";
-const HCPC = "https://www.hcpc-uk.org/data/the-register/register-summary/";
-const CORU = "https://www.coru.ie/media/zopn5ztw/coru-state-of-the-register-report-2026.pdf";
-const SG = "https://data.gov.sg/datasets/d_873e95590cfd9d0b3f8a6c6db6a5bc38/view";
-const BLS = "https://www.bls.gov/ooh/healthcare/physical-therapists.htm";
-const DREES = "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/la-demographie-des-professionnels-de-sante-depuis-2012/";
-const WP = "https://world.physio/membership/";
 
 const MBS = "https://www9.health.gov.au/mbs/search.cfm?q=10960";
 const MBS_PLAN = "https://mbsonline.gov.au/internet/mbsonline/publishing.nsf/650f3eec0dfb990fca25692100069854/35bc9280594efa33ca258c9200126149/$FILE/PDF%20Version%20-%20Upcoming%20changes%20to%20chronic%20disease%20management%20framework%20-%20Allied%20Health%20Providers.pdf";
 const MBS_REF = "https://www.mbsonline.gov.au/internet/mbsonline/publishing.nsf/650f3eec0dfb990fca25692100069854/35bc9280594efa33ca258c9200126149/$FILE/PDF%20Version%20-%20Upcoming%20Changes%20to%20Chronic%20Disease%20Management%20Framework%20%E2%80%93%20Referral%20Arrangements%20for%20Allied%20Health%20Services.PDF";
-const ACC_REG = "https://www.acc.co.nz/assets/provider/ACC1523-Specified-treatment-provider-costs.pdf";
-const ACC_AHS = "https://www.acc.co.nz/assets/contracts/allied-health-services-service-schedule.pdf";
 
-const R27 = "https://www.govinfo.gov/content/pkg/FR-2026-11-09/html/2026-22743.htm";
-const R26 = "https://www.govinfo.gov/content/pkg/FR-2025-11-05/html/2025-19787.htm";
-const R22 = "https://www.govinfo.gov/content/pkg/FR-2021-11-19/html/2021-23972.htm";
-const BPM = "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf";
-const CPM = "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/clm104c05.pdf";
-const CMS_THERAPY = "https://www.cms.gov/medicare/coding-billing/therapy-services";
 
-const IN_PLUS = "https://www.plusphysio.com/pricing";
-const IN_SMARTPT = "https://www.smartpt.in/pricing";
-const IN_PCARE = "https://physiocarepms.com/pricing";
-const IN_ADRINE = "https://adrine.in/pricing";
-const IN_PDESK = "https://physiodesk.org/pricing";
-const RMP = "https://www.rehabmypatient.com/pricing";
-const RGURU = "https://www.rehabguru.com/pricing";
-const SIMPLESET = "https://www.simpleset.net/pricing";
-const PHYSITRACK = "https://www.physitrack.com/pricing";
-const HEP2GO = "https://www.hep2go.com/";
 const IN_SPDI = "https://www.wipo.int/edocs/lexdocs/laws/en/in/in098en.pdf";
 const IN_DPDP = "https://indiacode.gov.in/server/api/core/bitstreams/52f9ecbb-b927-4ba6-ae6f-ca2fac50d4df/content";
 
@@ -61,33 +36,78 @@ export const OVERSEAS_GUIDES: Guide[] = [
     slug: "nombre-physiotherapeutes-dans-le-monde",
     audience: "kine",
     published: "2026-12-25",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     text: {
       fr: {
-        title: "Combien de kinés dans le monde anglophone et en France : les chiffres officiels",
-        seoTitle: "Nombre de kinés par pays : chiffres officiels",
-        summary: "L'Australie compte 51 155 physiothérapeutes inscrits (30 septembre 2026), le Royaume-Uni 80 224 (2 décembre 2026), l'Irlande 8 157 (31 août 2026) et la France 111 384 kinés en activité (1er janvier 2026).",
-        description: "Nombre de physiothérapeutes en Australie, au Royaume-Uni, en Irlande, à Singapour, aux États-Unis et en France, avec la date et la source officielle de chaque chiffre.",
-        seoDescription: "Kinés en Australie, Royaume-Uni, Irlande, Singapour, États-Unis et France : chiffres officiels, datés et sourcés.",
+        title:
+          "Nombre de kinés par pays : les chiffres officiels",
+        seoTitle:
+          "Nombre de kinés par pays : les chiffres officiels 2026",
+        summary:
+          "La France compte 111 384 kinés en activité (1er janvier 2026), le Royaume-Uni 80 224 inscrits (2 décembre 2026), l'Australie 51 155 (30 septembre 2026) et l'Irlande 8 157 (31 août 2026). Ces comptages ne mesurent pas exactement la même chose.",
+        description:
+          "Registres et administrations pour la France, le Royaume-Uni, l'Australie, l'Irlande, Singapour et les États-Unis, avec année, source et densité.",
+        seoDescription:
+          "Nombre de kinés par pays selon les registres et administrations : France, Royaume-Uni, Australie, Irlande, Singapour, États-Unis, avec année et densité.",
+        faq: [
+          {
+            q: "Dans lequel de ces pays y a-t-il le plus de kinés par habitant ?",
+            a: "Parmi les quatre pays calculés, la France, avec environ 161 pour 100 000. Nous n'avons pas calculé l'Australie ni Singapour ; dans le tableau de World Physiotherapy, c'est l'Australie qui arrive en tête.",
+          },
+          {
+            q: "Pourquoi le chiffre des États-Unis est-il d'une autre nature ?",
+            a: "Le Bureau of Labor Statistics compte des emplois, pas des personnes autorisées à exercer. Une personne avec deux emplois peut compter deux fois.",
+          },
+          {
+            q: "Kinésithérapeute et physiothérapeute, est-ce le même métier ?",
+            a: "Oui. « Physiotherapist » au Royaume-Uni et « physical therapist » aux États-Unis désignent la même profession.",
+          },
+          {
+            q: "Où sont l'Inde et le Canada ?",
+            a: "Nous n'avons pas lu de total de registre national assez sûr pour eux, donc aucun chiffre récent n'est donné. Le Canada figure seulement dans le tableau de World Physiotherapy.",
+          },
+        ],
         sections: [
           {
-            heading: "Les chiffres des registres et des administrations",
-            paragraphs: ["Attention avant de comparer : « inscrit », « en activité » et « emploi » ne mesurent pas la même chose."],
+            heading: "Combien de kinés par pays ?",
+            paragraphs: [
+              "« Inscrit », « en activité » et « emploi » sont trois comptages différents.",
+              "La DREES arrondit le chiffre français à 111 400 dans sa publication. En Australie, une fois les non-exerçants retirés, il reste 49 244 inscrits.",
+            ],
             table: {
-              columns: ["Pays", "Chiffre", "Ce qui est compté", "Date"],
+              columns: ["Pays", "Chiffre", "Ce qui est compté", "Date", "Source"],
               rows: [
-                ["France", "111 384", "kinés en activité (DREES)", "1er janvier 2026"],
-                ["Royaume-Uni", "80 224", "inscrits au registre HCPC", "2 décembre 2026"],
-                ["Australie", "51 155", "inscrits, dont 1 911 non-exerçants (Ahpra)", "30 septembre 2026"],
-                ["Irlande", "8 157", "inscrits au registre CORU", "31 août 2026"],
-                ["Singapour", "2 792", "1 248 public, 1 276 privé, 268 hors exercice (ministère de la Santé)", "2024"],
-                ["États-Unis", "283 700", "emplois de « physical therapist », pas des personnes inscrites (BLS)", "2025"],
+                ["France", "111 384", "kinés en activité", "1er janvier 2026", "DREES"],
+                ["Royaume-Uni", "80 224", "inscrits au registre HCPC", "2 décembre 2026", "HCPC"],
+                ["Australie", "51 155", "inscrits, dont 1 911 non-exerçants", "30 septembre 2026", "Ahpra"],
+                ["Irlande", "8 157", "inscrits au registre CORU", "31 août 2026", "CORU"],
+                ["Singapour", "2 792", "2 524 en exercice, 268 hors exercice", "2024", "Ministère de la Santé"],
+                ["États-Unis", "283 700", "emplois de kiné, pas des personnes", "2025", "BLS"],
               ],
             },
           },
           {
-            heading: "Comparer les pays : densité pour 10 000 habitants",
-            paragraphs: ["World Physiotherapy, la fédération mondiale, publie une densité par pays. Ses pages n'indiquent pas l'année des données : prenez-les comme un ordre de grandeur."],
+            heading: "Densité : kinés pour 100 000 habitants",
+            paragraphs: [
+              "Notre calcul : chiffre divisé par la population, multiplié par 100 000. Nous ne le faisons que lorsque les deux nombres ont été lus sur une page officielle. Les dates ne coïncident pas toujours : ce sont des ordres de grandeur.",
+              "Nous n'avons calculé la densité ni pour l'Australie ni pour Singapour : nous n'avons pas pu lire de chiffre officiel de population.",
+            ],
+            table: {
+              columns: ["Pays", "Calcul", "Pour 100 000", "Source de la population"],
+              rows: [
+                ["France", "111 384 ÷ 69 082 000", "161,2", "INSEE, 1er janvier 2026, provisoire"],
+                ["Irlande", "8 157 ÷ 5 525 600", "147,6", "CSO, avril 2026"],
+                ["Royaume-Uni", "80 224 ÷ 69 564 000", "115,3", "ONS, mi-2026"],
+                ["États-Unis (emplois)", "283 700 ÷ 343 260 000", "82,6", "FRED, novembre 2026"],
+              ],
+            },
+          },
+          {
+            heading: "La densité selon World Physiotherapy",
+            paragraphs: [
+              "World Physiotherapy, la fédération mondiale, publie ses propres chiffres pour 10 000 habitants. Les pages lues ne donnent pas l'année des données.",
+              "Ces effectifs sont inférieurs aux registres récents pour plusieurs pays, ce qui laisse penser à des données plus anciennes. Ne mélangez pas les deux tableaux dans une même comparaison.",
+            ],
             table: {
               columns: ["Pays", "Pour 10 000 habitants", "Kinés en exercice"],
               rows: [
@@ -96,102 +116,306 @@ export const OVERSEAS_GUIDES: Guide[] = [
                 ["Nouvelle-Zélande", "14,78", "7 816"],
                 ["Irlande", "10,36", "5 590"],
                 ["Royaume-Uni", "10,31", "71 378"],
-                ["États-Unis", "7,08", "240 820"],
                 ["Canada", "7,06", "29 153 (estimation)"],
                 ["Singapour", "4,34", "2 618"],
               ],
             },
           },
           {
-            heading: "Aller plus loin",
-            paragraphs: ["Pour la France, voyez [le nombre de kinés par département](/chiffres-kinesitherapeutes), avec carte et données à télécharger."],
+            heading: "Les kinés en Australie, État par État",
+            paragraphs: [
+              "Chiffres de l'Ahpra au 30 septembre 2026, selon le lieu d'exercice principal, toutes inscriptions comprises.",
+            ],
+            table: {
+              columns: ["État ou territoire", "Inscrits"],
+              rows: [
+                ["Nouvelle-Galles du Sud", "14 155"],
+                ["Victoria", "12 433"],
+                ["Queensland", "9 757"],
+                ["Australie-Occidentale", "5 921"],
+                ["Australie-Méridionale", "3 938"],
+                ["Territoire de la capitale", "1 032"],
+                ["Tasmanie", "800"],
+                ["Territoire du Nord", "314"],
+                ["Sans lieu d'exercice principal", "2 805"],
+              ],
+            },
+          },
+          {
+            heading: "Comment citer un chiffre",
+            paragraphs: [
+              "Pour vérifier une personne et non un total, voyez [comment vérifier l'inscription d'un kiné au Royaume-Uni et en Irlande](/guides/verifier-inscription-physiotherapeute-royaume-uni-irlande). Le coût de l'inscription est détaillé dans [les cotisations au Royaume-Uni](/guides/cotisations-physiotherapeute-royaume-uni) et [les frais du CORU en Irlande](/guides/frais-coru-physiotherapeute-irlande). Pour les remboursements, lisez [la kinésithérapie avec Medicare en Australie](/guides/remboursement-kine-australie-medicare). Si vous suivez les exercices à domicile de vos patients, [la démo](/demo) montre EasyPhysio, que nous éditons. Pour la France, département par département, voyez [nos chiffres sur les kinésithérapeutes](/chiffres-kinesitherapeutes).",
+              "Recopiez cette phrase et complétez-la, pour que votre lecteur puisse vérifier.",
+            ],
+            bullets: [
+              "« Au [date], [pays] comptait [chiffre] kinés [inscrits / en activité / en emploi], selon [organisme]. »",
+              "Exemple : « Au 31 août 2026, l'Irlande comptait 8 157 kinés inscrits, selon le CORU. »",
+            ],
           },
         ],
         sources: [
-          { label: "DREES : démographie des professionnels de santé (France)", url: DREES },
-          { label: "Physiotherapy Board of Australia : statistiques", url: AHPRA },
-          { label: "HCPC : register summary (Royaume-Uni)", url: HCPC },
-          { label: "CORU : State of the Register 2026 (Irlande)", url: CORU },
-          { label: "data.gov.sg : number of physiotherapists (Singapour)", url: SG },
-          { label: "US Bureau of Labor Statistics : physical therapists", url: BLS },
-          { label: "World Physiotherapy : pages des pays membres", url: `${WP}australia` },
+          {
+            label: "DREES : démographie des professionnels de santé au 1er janvier 2026, publication donnant 111 400 (lu le 26/12/2026)",
+            url: "https://drees.solidarites-sante.gouv.fr/communique-de-presse-jeux-de-donnees/jeux-de-donnees/260702-demographie-des-professionnels-de-sante-au-1er-janvier-2026",
+          },
+          {
+            label: "DREES : jeu de données avec le chiffre exact (lu le 25/12/2026)",
+            url: "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/la-demographie-des-professionnels-de-sante-depuis-2012/",
+          },
+          {
+            label: "INSEE : population au 1er janvier 2026 (lu le 26/12/2026)",
+            url: "https://www.insee.fr/fr/statistiques/8719824",
+          },
+          {
+            label: "HCPC : register summary, en anglais (lu le 26/12/2026)",
+            url: "https://www.hcpc-uk.org/data/the-register/register-summary/",
+          },
+          {
+            label: "ONS : estimations de population, en anglais (lu le 26/12/2026)",
+            url: "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates",
+          },
+          {
+            label: "CORU : State of the Register 2026, PDF en anglais (lu le 26/12/2026)",
+            url: "https://www.coru.ie/media/zopn5ztw/coru-state-of-the-register-report-2026.pdf",
+          },
+          {
+            label: "CSO : estimations de population d'avril 2026, en anglais (lu le 26/12/2026)",
+            url: "https://www.cso.ie/en/releasesandpublications/ep/p-pme/populationandmigrationestimatesapril2026/",
+          },
+          {
+            label: "Physiotherapy Board of Australia : données d'inscription, en anglais (lu le 26/12/2026)",
+            url: "https://www.physiotherapyboard.gov.au/About/Statistics.aspx",
+          },
+          {
+            label: "data.gov.sg : nombre de physiothérapeutes à Singapour, en anglais (lu le 26/12/2026)",
+            url: "https://data.gov.sg/datasets/d_873e95590cfd9d0b3f8a6c6db6a5bc38/view",
+          },
+          {
+            label: "US Bureau of Labor Statistics : physical therapists, en anglais (lu le 26/12/2026)",
+            url: "https://www.bls.gov/ooh/healthcare/physical-therapists.htm",
+          },
+          {
+            label: "Federal Reserve Bank of St. Louis : population des États-Unis, en anglais (lu le 26/12/2026)",
+            url: "https://fred.stlouisfed.org/series/POPTHM",
+          },
+          {
+            label: "World Physiotherapy : Australie (lu le 26/12/2026)",
+            url: "https://world.physio/membership/australia",
+          },
+          {
+            label: "World Physiotherapy : France (lu le 26/12/2026)",
+            url: "https://world.physio/membership/france",
+          },
+          {
+            label: "World Physiotherapy : Nouvelle-Zélande (lu le 26/12/2026)",
+            url: "https://world.physio/membership/new-zealand",
+          },
+          {
+            label: "World Physiotherapy : Irlande (lu le 26/12/2026)",
+            url: "https://world.physio/membership/ireland",
+          },
+          {
+            label: "World Physiotherapy : Royaume-Uni (lu le 26/12/2026)",
+            url: "https://world.physio/membership/united-kingdom",
+          },
+          {
+            label: "World Physiotherapy : Canada (lu le 26/12/2026)",
+            url: "https://world.physio/membership/canada",
+          },
+          {
+            label: "World Physiotherapy : Singapour (lu le 26/12/2026)",
+            url: "https://world.physio/membership/singapore",
+          },
         ],
       },
       en: {
-        title: "How many physiotherapists are there? Official figures by country",
-        seoTitle: "How many physiotherapists are there, by country",
-        summary: "Australia has 51,155 registered physiotherapists (30 September 2026), the UK 80,224 (2 December 2026), Ireland 8,157 (31 August 2026) and France 111,384 practising physiotherapists (1 January 2026).",
+        title:
+          "Number of physiotherapists by country: official figures",
+        seoTitle:
+          "Number of physiotherapists by country: official figures",
+        summary:
+          "France has 111,384 physiotherapists in activity (1 January 2026), the UK 80,224 on its register (2 December 2026), Australia 51,155 (30 September 2026) and Ireland 8,157 (31 August 2026). These counts do not measure exactly the same thing.",
         faq: [
-          { q: "How many physiotherapists are in Australia?", a: "51,155 were registered on 30 September 2026, according to the Physiotherapy Board of Australia and Ahpra. That includes 1,911 non-practising registrants." },
-          { q: "How many physiotherapists are in the UK?", a: "The HCPC register listed 80,224 physiotherapists on 2 December 2026." },
-          { q: "How many physical therapists are in the United States?", a: "The Bureau of Labor Statistics counts about 283,700 physical therapist jobs in 2025. That is jobs, not licence holders." },
-          { q: "How many physiotherapists are in Ireland?", a: "8,157 were on the CORU register on 31 August 2026." },
+          {
+            q: "Which of these countries has the most physiotherapists per person?",
+            a: "Of the four countries we computed, France, with about 161 per 100,000. We did not compute Australia or Singapore; in World Physiotherapy's table, Australia comes first.",
+          },
+          {
+            q: "Why is the US figure so different in nature?",
+            a: "The Bureau of Labor Statistics counts jobs from employment data, not licensed people. One person with two jobs may count twice.",
+          },
+          {
+            q: "Is a physiotherapist the same as a physical therapist?",
+            a: "Yes, they are two names for the same profession. In France the title is masseur-kinésithérapeute.",
+          },
+          {
+            q: "Where can I find India or Canada?",
+            a: "We have not read a national register total we could stand behind for India or Canada, so no recent figure is listed. Canada appears only in the World Physiotherapy table.",
+          },
         ],
-        description: "Physiotherapist numbers in Australia, the UK, Ireland, Singapore, the US and France, with the date and official source for each figure.",
-        seoDescription: "Physios in Australia, UK, Ireland, Singapore, US and France: official figures, each dated and sourced.",
+        description:
+          "Registers and government counts for France, the UK, Australia, Ireland, Singapore and the US, with year, source and physiotherapists per 100,000 people.",
+        seoDescription:
+          "Number of physiotherapists by country from registers and government data: France, UK, Australia, Ireland, Singapore, US, with year, source and density.",
         sections: [
           {
-            heading: "Figures from registers and government data",
-            paragraphs: ["Before you compare: “registered”, “practising” and “jobs” are three different measures."],
+            heading: "Number of physiotherapists by country",
+            paragraphs: [
+              "\"Registered\", \"in activity\" and \"jobs\" are three different counts.",
+              "DREES rounds the French figure to 111,400 in its release. In Australia, taking out the non-practising registrants leaves 49,244.",
+            ],
             table: {
-              columns: ["Country", "Figure", "What is counted", "Date"],
+              columns: ["Country", "Figure", "What is counted", "Date", "Source"],
               rows: [
-                ["France", "111,384", "practising physiotherapists (DREES)", "1 January 2026"],
-                ["United Kingdom", "80,224", "HCPC registrants", "2 December 2026"],
-                ["Australia", "51,155", "registrants, including 1,911 non-practising (Ahpra)", "30 September 2026"],
-                ["Ireland", "8,157", "CORU registrants", "31 August 2026"],
-                ["Singapore", "2,792", "1,248 public, 1,276 private, 268 not in active practice (Ministry of Health)", "2024"],
-                ["United States", "283,700", "physical therapist jobs, not licence holders (BLS)", "2025"],
+                ["France", "111,384", "physiotherapists in activity", "1 January 2026", "DREES"],
+                ["United Kingdom", "80,224", "on the HCPC register", "2 December 2026", "HCPC"],
+                ["Australia", "51,155", "registered, including 1,911 non-practising", "30 September 2026", "Ahpra"],
+                ["Ireland", "8,157", "on the CORU register", "31 August 2026", "CORU"],
+                ["Singapore", "2,792", "2,524 in practice, 268 not", "2024", "Ministry of Health"],
+                ["United States", "283,700", "physical therapist jobs, not people", "2025", "BLS"],
               ],
             },
           },
           {
-            heading: "Australia by state",
-            paragraphs: ["By principal place of practice, all registration types, on 30 September 2026. Another 2,805 had no principal place of practice recorded."],
+            heading: "Physiotherapists per 100,000 people",
+            paragraphs: [
+              "Our calculation: figure divided by population, times 100,000. We compute it only where we read both numbers on an official page. The dates do not always match, so read these as approximations.",
+              "We did not compute Australia or Singapore: we could not read an official population figure.",
+            ],
             table: {
-              columns: ["State or territory", "Physiotherapists"],
+              columns: ["Country", "Calculation", "Per 100,000", "Population source"],
               rows: [
-                ["New South Wales", "14,155"],
-                ["Victoria", "12,433"],
-                ["Queensland", "9,757"],
-                ["Western Australia", "5,921"],
-                ["South Australia", "3,938"],
-                ["Australian Capital Territory", "1,032"],
-                ["Tasmania", "800"],
-                ["Northern Territory", "314"],
+                ["France", "111,384 ÷ 69,082,000", "161.2", "INSEE, 1 January 2026, provisional"],
+                ["Ireland", "8,157 ÷ 5,525,600", "147.6", "CSO, April 2026"],
+                ["United Kingdom", "80,224 ÷ 69,564,000", "115.3", "ONS, mid-2026"],
+                ["United States (jobs)", "283,700 ÷ 343,260,000", "82.6", "FRED, November 2026"],
               ],
             },
           },
           {
-            heading: "Comparing countries: physiotherapists per 10,000 people",
-            paragraphs: ["World Physiotherapy, the global federation, publishes a rate for each member country. Its pages do not say which year the counts are from, so read them as an order of magnitude."],
+            heading: "Density according to World Physiotherapy",
+            paragraphs: [
+              "World Physiotherapy, the international federation, publishes its own figures per 10,000 people. The pages we read give no reference year.",
+              "These counts are lower than the recent registers for several countries, which suggests older data. Do not mix the two tables in one comparison.",
+            ],
             table: {
-              columns: ["Country", "Per 10,000 people", "Practising physiotherapists"],
+              columns: ["Country", "Per 10,000", "Practising physiotherapists"],
               rows: [
                 ["Australia", "16.51", "44,895"],
                 ["France", "15.52", "106,426"],
                 ["New Zealand", "14.78", "7,816"],
                 ["Ireland", "10.36", "5,590"],
                 ["United Kingdom", "10.31", "71,378"],
-                ["United States", "7.08", "240,820"],
                 ["Canada", "7.06", "29,153 (estimate)"],
                 ["Singapore", "4.34", "2,618"],
               ],
             },
           },
           {
-            heading: "Using these numbers",
-            paragraphs: ["You can quote this page with a link. Cite the official source too, listed below, and keep the date with the figure. For France, see [physiotherapists by department](/chiffres-kinesitherapeutes), with a map and data to download."],
+            heading: "Australian physiotherapists by state",
+            paragraphs: [
+              "Ahpra's figures for 30 September 2026, by principal place of practice, include all registration types.",
+            ],
+            table: {
+              columns: ["State or territory", "Registrants"],
+              rows: [
+                ["New South Wales", "14,155"],
+                ["Victoria", "12,433"],
+                ["Queensland", "9,757"],
+                ["Western Australia", "5,921"],
+                ["South Australia", "3,938"],
+                ["ACT", "1,032"],
+                ["Tasmania", "800"],
+                ["Northern Territory", "314"],
+                ["No principal place of practice", "2,805"],
+              ],
+            },
+          },
+          {
+            heading: "How to quote a figure",
+            paragraphs: [
+              "To check one person, not a total, see [how to check a physiotherapist's registration in the UK and Ireland](/guides/verifier-inscription-physiotherapeute-royaume-uni-irlande). Costs of staying registered are covered in [UK physiotherapist fees](/guides/cotisations-physiotherapeute-royaume-uni) and [CORU fees in Ireland](/guides/frais-coru-physiotherapeute-irlande). For funding, see [Medicare physiotherapy rebates in Australia](/guides/remboursement-kine-australie-medicare). If you follow patients' home exercises, [the demo](/demo) shows EasyPhysio, which we make. For France, area by area, see [our figures on French physiotherapists](/chiffres-kinesitherapeutes).",
+              "Copy this sentence and fill it in, so your reader can check it.",
+            ],
+            bullets: [
+              "\"In [date], [country] counted [figure] physiotherapists [registered / in activity / in jobs], according to [organisation].\"",
+              "Example: \"On 31 August 2026, Ireland counted 8,157 registered physiotherapists, according to CORU.\"",
+            ],
           },
         ],
         sources: [
-          { label: "Physiotherapy Board of Australia: statistics", url: AHPRA },
-          { label: "HCPC: register summary (UK)", url: HCPC },
-          { label: "CORU: State of the Register 2026 (Ireland, PDF)", url: CORU },
-          { label: "data.gov.sg: number of physiotherapists (Singapore)", url: SG },
-          { label: "US Bureau of Labor Statistics: physical therapists", url: BLS },
-          { label: "DREES: health professional demography (France, in French)", url: DREES },
-          { label: "World Physiotherapy: member country pages", url: `${WP}australia` },
+          {
+            label: "DREES: health professionals in France on 1 January 2026, release giving 111,400 (read 26/12/2026)",
+            url: "https://drees.solidarites-sante.gouv.fr/communique-de-presse-jeux-de-donnees/jeux-de-donnees/260702-demographie-des-professionnels-de-sante-au-1er-janvier-2026",
+          },
+          {
+            label: "DREES: dataset with the exact figure (read 25/12/2026)",
+            url: "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/la-demographie-des-professionnels-de-sante-depuis-2012/",
+          },
+          {
+            label: "INSEE: population at 1 January 2026 (read 26/12/2026)",
+            url: "https://www.insee.fr/fr/statistiques/8719824",
+          },
+          {
+            label: "HCPC: register summary (read 26/12/2026)",
+            url: "https://www.hcpc-uk.org/data/the-register/register-summary/",
+          },
+          {
+            label: "ONS: population estimates (read 26/12/2026)",
+            url: "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates",
+          },
+          {
+            label: "CORU: State of the Register 2026, PDF (read 26/12/2026)",
+            url: "https://www.coru.ie/media/zopn5ztw/coru-state-of-the-register-report-2026.pdf",
+          },
+          {
+            label: "CSO: population estimates, April 2026 (read 26/12/2026)",
+            url: "https://www.cso.ie/en/releasesandpublications/ep/p-pme/populationandmigrationestimatesapril2026/",
+          },
+          {
+            label: "Physiotherapy Board of Australia: registrant data (read 26/12/2026)",
+            url: "https://www.physiotherapyboard.gov.au/About/Statistics.aspx",
+          },
+          {
+            label: "Singapore data.gov.sg: physiotherapists (read 26/12/2026)",
+            url: "https://data.gov.sg/datasets/d_873e95590cfd9d0b3f8a6c6db6a5bc38/view",
+          },
+          {
+            label: "US Bureau of Labor Statistics: physical therapists (read 26/12/2026)",
+            url: "https://www.bls.gov/ooh/healthcare/physical-therapists.htm",
+          },
+          {
+            label: "Federal Reserve Bank of St. Louis: US population (read 26/12/2026)",
+            url: "https://fred.stlouisfed.org/series/POPTHM",
+          },
+          {
+            label: "World Physiotherapy: Australia (read 26/12/2026)",
+            url: "https://world.physio/membership/australia",
+          },
+          {
+            label: "World Physiotherapy: France (read 26/12/2026)",
+            url: "https://world.physio/membership/france",
+          },
+          {
+            label: "World Physiotherapy: New Zealand (read 26/12/2026)",
+            url: "https://world.physio/membership/new-zealand",
+          },
+          {
+            label: "World Physiotherapy: Ireland (read 26/12/2026)",
+            url: "https://world.physio/membership/ireland",
+          },
+          {
+            label: "World Physiotherapy: United Kingdom (read 26/12/2026)",
+            url: "https://world.physio/membership/united-kingdom",
+          },
+          {
+            label: "World Physiotherapy: Canada (read 26/12/2026)",
+            url: "https://world.physio/membership/canada",
+          },
+          {
+            label: "World Physiotherapy: Singapore (read 26/12/2026)",
+            url: "https://world.physio/membership/singapore",
+          },
         ],
       },
     },
@@ -207,7 +431,8 @@ export const OVERSEAS_GUIDES: Guide[] = [
         seoTitle: "Medicare et kiné en Australie : item 10960 en 2026",
         summary: "En Australie, l'item 10960 de Medicare a un tarif de 74,55 AUD, remboursé 63,40 AUD, pour une séance d'au moins 20 minutes, avec un maximum de 5 par année civile dans le cadre d'un plan pour maladie chronique.",
         description: "Item Medicare 10960 pour la physiothérapie : tarif et remboursement au 1er juillet 2026, conditions, plan du médecin et lettre d'adressage.",
-        seoDescription: "Item Medicare 10960 : 74,55 AUD, remboursé 63,40 AUD, 5 séances par an sous conditions. Sources officielles.",
+        seoDescription:
+          "Medicare et kiné en Australie, item 10960 : tarif 74,55 AUD, remboursement 63,40 AUD, 5 séances par an avec un plan du médecin. Conditions et reste à payer.",
         faq: [
           { q: "Combien Medicare rembourse-t-il une séance de kiné en 2026 ?", a: "63,40 A$ pour l'item 10960, soit 85 % du tarif de référence de 74,55 A$, à jour au 1er juillet 2026." },
           { q: "Combien de séances sont remboursées par an ?", a: "Jusqu'à 5 actes par année civile, comptés avec les autres actes paramédicaux du groupe." },
@@ -265,7 +490,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
           },
           {
             heading: "Pour les kinés : une application d'exercices compte-t-elle ?",
-            paragraphs: ["L'item 10960 paie une séance. Ne dites pas à un patient qu'une application d'exercices, ou le temps que vous y passez, peut être facturé à ce titre. EasyPhysio, que nous éditons, est séparé de Medicare : voyez [notre page pour les kinés d'Australie](/home-exercise-software/australia) et [où stocker les données des patients](/guides/donnees-patients-hors-australie)."],
+            paragraphs: ["L'item 10960 paie une séance. Ne dites pas à un patient qu'une application d'exercices, ou le temps que vous y passez, peut être facturé à ce titre. EasyPhysio, que nous éditons, est séparé de Medicare : voyez [notre page pour les kinés d'Australie](/home-exercise-software/australia) et [où stocker les données des patients](/guides/donnees-patients-hors-australie).", "Avant de confier des données de patients à un logiciel étranger, lisez [ce que demande l'APP 8](/guides/donnees-patients-hors-australie)."],
           },
         ],
         sources: [
@@ -276,7 +501,8 @@ export const OVERSEAS_GUIDES: Guide[] = [
       },
       en: {
         title: "Medicare physiotherapy rebate 2026: item 10960 explained",
-        seoTitle: "Medicare physio rebate 2026: item 10960",
+        seoTitle:
+          "Medicare physiotherapy rebate 2026: item 10960 explained",
         summary: "MBS item 10960 has a schedule fee of A$74.55 and a benefit of A$63.40 (85%) for a physiotherapy attendance of at least 20 minutes, up to 5 services per calendar year under a chronic condition management plan.",
         faq: [
           { q: "How much is the Medicare rebate for physio in 2026?", a: "A$63.40 for item 10960, which is 85% of the schedule fee of A$74.55, updated 1 July 2026." },
@@ -286,7 +512,8 @@ export const OVERSEAS_GUIDES: Guide[] = [
           { q: "What happens after the fifth visit?", a: "Medicare pays nothing more under this item until 1 January. You pay the clinic's full fee." },
         ],
         description: "Medicare item 10960 for physiotherapy: the fee and rebate from 1 July 2026, who is eligible, the GP plan and the referral letter.",
-        seoDescription: "Medicare item 10960: fee A$74.55, rebate A$63.40, 5 services a year with a GP plan. Official sources.",
+        seoDescription:
+          "Medicare physiotherapy rebate 2026, item 10960: fee A$74.55, rebate A$63.40, 5 services a year with a GP plan. Who can claim it, and what you still pay.",
         sections: [
           {
             heading: "What you get back, and what you still pay",
@@ -337,7 +564,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
           },
           {
             heading: "For physios: does a home exercise app count?",
-            paragraphs: ["Item 10960 pays for an attendance. Don't tell a patient that a home exercise app, or the time you spend on it, can be claimed under it. EasyPhysio, which we make, is separate from Medicare: see [home exercise software for Australian physios](/home-exercise-software/australia) and [where patient data may be stored](/guides/donnees-patients-hors-australie)."],
+            paragraphs: ["Item 10960 pays for an attendance. Don't tell a patient that a home exercise app, or the time you spend on it, can be claimed under it. EasyPhysio, which we make, is separate from Medicare: see [home exercise software for Australian physios](/home-exercise-software/australia) and [where patient data may be stored](/guides/donnees-patients-hors-australie).", "Before you give patient data to software hosted abroad, read [what APP 8 asks of Australian physios](/guides/donnees-patients-hors-australie)."],
           },
         ],
         sources: [
@@ -352,76 +579,270 @@ export const OVERSEAS_GUIDES: Guide[] = [
     slug: "tarifs-acc-kine-nouvelle-zelande",
     audience: "kine",
     published: "2026-12-25",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     text: {
       fr: {
-        title: "Kiné en Nouvelle-Zélande : les tarifs ACC (accidents)",
-        seoTitle: "Tarifs ACC kiné en Nouvelle-Zélande",
-        summary: "En Nouvelle-Zélande, l'ACC paie les soins liés à un accident. Sous le contrat Allied Health Services, une première consultation de physiothérapie vaut 65,97 NZD hors taxe et un suivi 49,47 NZD.",
-        description: "Les deux barèmes ACC pour la physiothérapie : le contrat Allied Health Services et le règlement sur le coût des soins, avec montants et dates.",
-        seoDescription: "ACC physio : 65,97 NZD la première consultation et 49,47 NZD le suivi (hors taxe) sous contrat. Sources.",
+        title:
+          "Tarifs ACC kiné : ce que l'ACC paie en Nouvelle-Zélande",
+        seoTitle:
+          "Tarifs ACC kiné en Nouvelle-Zélande 2026-27 : les montants",
+        summary:
+          "Avec le contrat Allied Health Services, l'ACC paie 65,97 NZD la première consultation de kinésithérapie et 49,47 NZD la consultation de suivi, hors GST (la TVA locale). Sans ce contrat, le règlement prévoit 27,42 NZD par consultation, hors GST. Le cabinet peut aussi demander une participation au patient.",
+        description:
+          "Les deux barèmes de l'ACC pour la kinésithérapie, ce que le cabinet peut demander au patient et un exemple chiffré sur six séances.",
+        seoDescription:
+          "Tarifs ACC kiné en Nouvelle-Zélande : montants avec et sans contrat, ce que le cabinet peut facturer au patient et un exemple chiffré sur six séances.",
+        faq: [
+          {
+            q: "Faut-il une ordonnance du médecin pour voir un kiné avec l'ACC ?",
+            a: "Le contrat prévoit l'auto-orientation : le patient peut appeler le kiné ou se présenter. L'envoi par un médecin, un autre soignant ou l'ACC compte aussi.",
+          },
+          {
+            q: "Sous quel délai les soins doivent-ils commencer ?",
+            a: "Avec le contrat, dans les cinq jours ouvrés après l'acceptation de l'envoi, sauf circonstances exceptionnelles.",
+          },
+          {
+            q: "L'ACC paie-t-elle la kinésithérapie à distance ?",
+            a: "Le contrat contient les codes à distance PT1T et PT2T, au même prix que les consultations au cabinet.",
+          },
+          {
+            q: "Ces montants comprennent-ils la GST ?",
+            a: "Pas les prix du contrat. Le document du règlement donne les deux, par exemple 27,42 NZD hors GST et 31,53 NZD avec.",
+          },
+          {
+            q: "Qui envoie la facture à l'ACC ?",
+            a: "Le prestataire facture l'ACC directement. Le patient ne paie que sa participation et les frais annoncés à l'avance.",
+          },
+        ],
         sections: [
           {
-            heading: "Avec le contrat Allied Health Services",
-            paragraphs: ["Montants hors taxe (GST), version du document datée du 1er novembre 2026."],
+            heading: "Tarifs ACC kiné avec le contrat",
+            paragraphs: [
+              "L'ACC est l'assurance publique néo-zélandaise des accidents. Les montants ci-dessous sont hors GST. Ils viennent de l'annexe de service Allied Health Services datée du 1er novembre 2026. Le prestataire facture directement l'ACC.",
+              "L'annexe interdit de cumuler ces codes de consultation entre eux. PT01, PT02, PT1T et PT2T ne servent pas pour Health NZ, le service public de santé, qui a ses propres codes.",
+              "Elle liste aussi du matériel : location de béquilles jusqu'à 24,11 NZD (PTE1, une paire par dossier), botte de marche (PTE2) ou genouillère (PTE3) au coût réel et raisonnable, jusqu'à 120,49 NZD.",
+            ],
             table: {
-              columns: ["Code", "Prestation", "NZD hors taxe"],
+              columns: ["Code", "Acte", "NZD hors GST"],
               rows: [
-                ["PT01 / PT1T", "Première consultation (cabinet ou télésanté)", "65,97"],
-                ["PT02 / PT2T", "Suivi (cabinet ou télésanté)", "49,47"],
-                ["PT21", "Première consultation hors site", "46,61"],
-                ["PT22", "Suivi hors site", "31,07"],
-                ["PTCG", "Suivi en groupe (chirurgie programmée)", "31,07"],
+                ["PT01", "Première consultation", "65,97"],
+                ["PT02", "Consultation de suivi", "49,47"],
+                ["PT1T", "Première consultation à distance", "65,97"],
+                ["PT2T", "Suivi à distance", "49,47"],
+                ["PT21", "Première consultation hors cabinet", "46,61"],
+                ["PT22", "Suivi hors cabinet", "31,07"],
+                ["PTCG", "Suivi en groupe après chirurgie programmée, par participant", "31,07"],
               ],
             },
           },
           {
-            heading: "Sans contrat : le règlement",
-            paragraphs: ["Le règlement ACC sur le coût des soins, en vigueur au 1er juin 2024 selon le document consulté, prévoit pour la physiothérapie 27,42 NZD par consultation hors taxe (31,53 taxe comprise), ou 68,99 NZD de l'heure de soin direct (79,34 taxe comprise). Vérifiez qu'aucune modification n'est intervenue depuis."],
+            heading: "Tarifs ACC sans le contrat",
+            paragraphs: [
+              "Un kiné hors contrat est payé selon les Cost of Treatment Regulations. Le document ACC1523, applicable depuis le 1er juin 2024, donne ces montants pour la kinésithérapie.",
+              "Le kiné peut choisir le tarif horaire à la place du forfait. Il s'agit alors du plus bas entre 68,99 NZD et son tarif horaire habituel, avec au plus 60 minutes payées par heure d'horloge. Nous n'avons pas pu vérifier si une modification ultérieure a changé ces chiffres : confirmez-les auprès de l'ACC.",
+            ],
+            table: {
+              columns: ["Mode de paiement", "NZD hors GST", "NZD GST comprise"],
+              rows: [
+                ["Forfait par consultation", "27,42", "31,53"],
+                ["Tarif horaire du soin direct, au prorata", "68,99", "79,34"],
+              ],
+            },
+          },
+          {
+            heading: "Le kiné peut-il demander une participation au patient ?",
+            paragraphs: [
+              "Oui. Le contrat permet aux prestataires de kinésithérapie de fixer une participation (« co-payment ») et de la facturer au patient. Chaque cabinet choisit son montant.",
+            ],
+            table: {
+              columns: ["Situation", "Ce que dit l'annexe"],
+              rows: [
+                ["Participation à la consultation", "Autorisée, montant fixé par le cabinet"],
+                ["Affichage des prix", "Frais clairement affichés et connus du patient avant le soin"],
+                ["Rendez-vous manqué", "Ne peut pas être facturé à l'ACC"],
+                ["Frais d'absence facturés au patient", "Possibles pour une absence non annoncée, si le patient a été prévenu de ces frais"],
+                ["Bandages adhésifs, orthèses et autre matériel", "Facturables, avec information préalable"],
+                ["Déplacement", "Facturable, avec information préalable"],
+                ["Santé pelvienne", "Participation égale à l'écart entre le tarif hors ACC et le prix ACC"],
+              ],
+            },
+          },
+          {
+            heading: "Exemple : ce que rapportent six séances ACC",
+            paragraphs: [
+              "Exemple : un cabinet sous contrat voit un patient pour une première consultation puis cinq consultations de suivi. La participation de 30 NZD est inventée pour le calcul. Ce n'est ni un prix courant ni un prix conseillé.",
+              "Sur ces chiffres, l'ACC paie 148,80 NZD hors GST de plus avec le contrat qu'avec le forfait du règlement. Ce calcul ne tient pas compte des obligations du contrat, à lire avant de comparer.",
+            ],
+            table: {
+              columns: ["Ligne", "Calcul", "Montant"],
+              rows: [
+                ["Payé par l'ACC, contrat", "65,97 + 5 × 49,47", "313,32 NZD hors GST"],
+                ["Payé par le patient, participation d'exemple", "6 × 30", "180 NZD"],
+                ["Mêmes six séances sans contrat", "6 × 27,42", "164,52 NZD hors GST"],
+              ],
+            },
+          },
+          {
+            heading: "Une affichette de prix à recopier",
+            paragraphs: [
+              "Complétez avec vos montants et affichez-la à l'accueil et dans vos confirmations de rendez-vous. Traduisez-la en anglais pour vos patients.",
+            ],
+            bullets: [
+              "L'ACC paie une partie de vos soins.",
+              "Votre part par séance : ___ NZD pour la première, ___ NZD pour chaque suivi.",
+              "En cas d'absence sans prévenir, nous facturons ___ NZD.",
+              "Bandages, attelles et autres articles sont en plus. Nous vous donnons le prix avant de les fournir.",
+            ],
+          },
+          {
+            heading: "Les exercices à la maison entre deux séances ACC",
+            paragraphs: [
+              "Les montants ci-dessus paient des consultations et du matériel listé. Pour donner un programme à domicile entre deux rendez-vous, vous pouvez [envoyer des vidéos d'exercices à votre patient](/guides/envoyer-exercices-video-patient) et vérifier [si votre patient fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices).",
+              "EasyPhysio, que nous éditons, le fait dans un navigateur web. Il est gratuit pour le kiné, sans limite de patients. Le patient coche ses séances, note sa douleur et peut vous écrire. C'est le patient qui paie l'accès : {trial} jours d'essai gratuit, puis {low} € à {high} € par mois, plus votre forfait de programme, {kine} € par défaut. Les montants sont en euros. EasyPhysio ne facture pas l'ACC, ne gère pas l'agenda et ne fait pas de consultation vidéo. Les données de santé sont hébergées en France et la connexion est gérée par un service situé aux États-Unis. Voyez [la démo](/demo) ou [comment fonctionne un programme d'exercices à domicile](/guides/programme-exercices-domicile-patient).",
+            ],
           },
         ],
         sources: [
-          { label: "ACC : Allied Health Services, service schedule (PDF, en anglais)", url: ACC_AHS },
-          { label: "ACC1523 : coûts des prestataires (PDF, en anglais)", url: ACC_REG },
+          {
+            label: "ACC : annexe de service Allied Health Services, 1er novembre 2026, PDF en anglais (lu le 26/12/2026)",
+            url: "https://www.acc.co.nz/assets/contracts/allied-health-services-service-schedule.pdf",
+          },
+          {
+            label: "ACC1523 : montants des prestataires désignés, applicables au 1er juin 2024, PDF en anglais (lu le 26/12/2026)",
+            url: "https://www.acc.co.nz/assets/provider/ACC1523-Specified-treatment-provider-costs.pdf",
+          },
         ],
       },
       en: {
-        title: "ACC physiotherapy rates: what ACC pays in New Zealand",
-        seoTitle: "ACC physiotherapy rates 2026-27: what ACC pays",
-        summary: "Under the Allied Health Services contract, ACC pays NZ$65.97 for an initial physiotherapy consultation and NZ$49.47 for a follow-up, excluding GST. Without the contract, the regulations set NZ$27.42 per consultation excluding GST.",
+        title:
+          "ACC physiotherapy rates: what ACC pays in New Zealand",
+        seoTitle:
+          "ACC physiotherapy rates 2026-27: what ACC pays per visit",
+        summary:
+          "Under the Allied Health Services contract, ACC pays NZ$65.97 for an initial physiotherapy consultation and NZ$49.47 for a follow-up, excluding GST. Without that contract, the regulations set NZ$27.42 per consultation, excluding GST. A clinic may also charge the patient a co-payment.",
         faq: [
-          { q: "How much does ACC pay for a physio appointment?", a: "Under the Allied Health Services contract, NZ$65.97 for the initial consultation and NZ$49.47 for a follow-up, excluding GST. Under the regulations, NZ$27.42 per consultation excluding GST." },
-          { q: "Do patients pay a part charge?", a: "Clinics set their own charges. Ask the clinic for its price before the appointment." },
+          {
+            q: "Do I need a GP referral to see a physio on ACC?",
+            a: "The contract lists self-referral: you can phone the physio or walk in. Referral by a medical practitioner, another treatment provider or ACC also counts.",
+          },
+          {
+            q: "How soon must treatment start after a referral?",
+            a: "Under the contract, within five business days after the referral is accepted, unless there are exceptional circumstances.",
+          },
+          {
+            q: "Does ACC pay for physio by video or phone?",
+            a: "The contract has telehealth codes, PT1T and PT2T, priced like the in-person consultations.",
+          },
+          {
+            q: "Are these amounts with GST?",
+            a: "No for the contract prices. The regulation document shows both, for example NZ$27.42 excluding and NZ$31.53 including GST.",
+          },
+          {
+            q: "Who sends the bill to ACC?",
+            a: "The supplier invoices ACC directly. The patient is only asked for the co-payment and any extra charge they were told about.",
+          },
         ],
-        description: "The two ACC price lists for physiotherapy: the Allied Health Services contract and the Cost of Treatment Regulations, with amounts and dates.",
-        seoDescription: "ACC physio: NZ$65.97 initial and NZ$49.47 follow-up (excl. GST) on contract. Official sources.",
+        description:
+          "The two ACC price lists for physiotherapy, the extra charges a clinic may ask the patient for, and a worked example for a course of six visits.",
+        seoDescription:
+          "ACC physiotherapy rates for New Zealand: contract and regulation amounts, what a clinic may charge the patient, and a worked example with six ACC visits.",
         sections: [
           {
-            heading: "With the Allied Health Services contract",
-            paragraphs: ["Amounts excluding GST, from the service schedule version dated 1 November 2026."],
+            heading: "ACC physiotherapy rates under the contract",
+            paragraphs: [
+              "These amounts exclude GST. They come from the Allied Health Services service schedule dated 1 November 2026. The supplier invoices ACC directly.",
+              "The schedule says these consultation codes cannot be invoiced at the same time as each other. PT01, PT02, PT1T and PT2T are not used for Health NZ, which has its own codes.",
+              "It also lists equipment: crutch hire up to NZ$24.11 (PTE1, one pair per claim), and a moon boot (PTE2) or knee brace (PTE3) at actual and reasonable cost up to NZ$120.49.",
+            ],
             table: {
               columns: ["Code", "Service", "NZ$ excl. GST"],
               rows: [
-                ["PT01 / PT1T", "Initial consultation (in person or telehealth)", "65.97"],
-                ["PT02 / PT2T", "Follow-up (in person or telehealth)", "49.47"],
-                ["PT21", "Offsite initial", "46.61"],
+                ["PT01", "Initial consultation", "65.97"],
+                ["PT02", "Follow-up consultation", "49.47"],
+                ["PT1T", "Initial consultation by telehealth", "65.97"],
+                ["PT2T", "Follow-up by telehealth", "49.47"],
+                ["PT21", "Offsite initial consultation", "46.61"],
                 ["PT22", "Offsite follow-up", "31.07"],
-                ["PTCG", "Group follow-up (elective surgery)", "31.07"],
+                ["PTCG", "Group follow-up after elective surgery, per participant", "31.07"],
               ],
             },
           },
           {
-            heading: "Without the contract: the regulations",
-            paragraphs: ["ACC's Cost of Treatment document, effective 1 June 2024, sets for physiotherapy a flat NZ$27.42 per consultation excluding GST (NZ$31.53 including), or NZ$68.99 an hour of direct treatment excluding GST (NZ$79.34 including), pro-rated, with at most 60 paid minutes in a clock hour. Check that no later amendment has changed these."],
+            heading: "ACC rates without the contract",
+            paragraphs: [
+              "A provider outside the contract is paid under the Cost of Treatment Regulations. ACC's document ACC1523, effective 1 June 2024, gives these physiotherapy amounts.",
+              "A provider can choose the hourly rate instead of the flat one. It is then the lower of NZ$68.99 and the provider's usual hourly rate, with at most 60 paid minutes in a clock hour. We could not check whether a later amendment changed these figures, so confirm them with ACC.",
+            ],
+            table: {
+              columns: ["Payment method", "NZ$ excl. GST", "NZ$ incl. GST"],
+              rows: [
+                ["Flat rate per consultation", "27.42", "31.53"],
+                ["Hourly rate for direct treatment, pro-rated", "68.99", "79.34"],
+              ],
+            },
           },
           {
-            heading: "Home exercises between appointments",
-            paragraphs: ["The rates above pay for consultations. If you want your patient's home exercises followed between them, see [home exercise software for New Zealand physios](/en/home-exercise-software/new-zealand)."],
+            heading: "Can a physio charge an ACC co-payment?",
+            paragraphs: [
+              "Yes. The contract says physiotherapy suppliers may set a co-payment and charge it to the client. The clinic sets the amount, so two clinics can ask for different sums.",
+            ],
+            table: {
+              columns: ["Situation", "What the schedule says"],
+              rows: [
+                ["Co-payment for the consultation", "Allowed, the clinic sets it"],
+                ["Showing the price", "Charges must be clearly displayed and known to the client before the service"],
+                ["Missed appointment", "Cannot be charged to ACC"],
+                ["\"Did not attend\" fee to the client", "Allowed for a no-show not announced in advance, if the client was told about the fee"],
+                ["Strapping, orthoses and other materials", "May be charged, with prior notice"],
+                ["Travel", "May be charged, with prior notice"],
+                ["Pelvic health services", "Co-payment is the gap between the non-ACC rate and the ACC price"],
+              ],
+            },
+          },
+          {
+            heading: "Example: what six ACC visits bring in",
+            paragraphs: [
+              "Example: a clinic on the contract sees a patient once for an initial consultation and five times for follow-up. The NZ$30 co-payment is invented for the calculation. It is not a usual or recommended price.",
+              "On these figures, ACC pays NZ$148.80 more excluding GST with the contract than with the flat regulation rate. This does not count the contract's obligations, which you should read before comparing.",
+            ],
+            table: {
+              columns: ["Line", "Calculation", "Amount"],
+              rows: [
+                ["ACC pays, contract", "65.97 + 5 × 49.47", "NZ$313.32 excl. GST"],
+                ["Patient pays, example co-payment", "6 × 30", "NZ$180"],
+                ["Same six visits without the contract", "6 × 27.42", "NZ$164.52 excl. GST"],
+              ],
+            },
+          },
+          {
+            heading: "A price notice you can copy",
+            paragraphs: [
+              "Fill in your own amounts and show it at reception and in your booking confirmation.",
+            ],
+            bullets: [
+              "ACC pays part of the cost of your treatment.",
+              "Your part, per visit: NZ$ ___ for the first visit, NZ$ ___ for each follow-up.",
+              "If you miss a visit without telling us in advance, we charge NZ$ ___.",
+              "Strapping, braces and other items are extra. We tell you the price before supplying them.",
+            ],
+          },
+          {
+            heading: "Home exercises between ACC visits",
+            paragraphs: [
+              "The amounts above pay for consultations and listed items. To give a home programme between two of them, you can [send exercise videos to your patient](/guides/envoyer-exercices-video-patient) and check [whether your patient does the exercises](/guides/savoir-si-patient-fait-ses-exercices).",
+              "EasyPhysio, which we make, does this in a web browser. It is free for the physio, with unlimited patients. The patient marks sessions done, reports pain and can message you. Your patient pays for access: a {trial}-day free trial, then €{low} to €{high} a month, plus your programme fee, €{kine} by default. Amounts are in euros. It does not invoice ACC, book appointments or run video consultations. Health data is hosted in France and sign-in is handled by a service in the United States. See [the demo](/demo) or [how a home exercise programme works](/guides/programme-exercices-domicile-patient). More on [our New Zealand page](/en/home-exercise-software/new-zealand).",
+            ],
           },
         ],
         sources: [
-          { label: "ACC: Allied Health Services service schedule (PDF)", url: ACC_AHS },
-          { label: "ACC1523: specified treatment provider costs (PDF)", url: ACC_REG },
+          {
+            label: "ACC: Allied Health Services service schedule, 1 November 2026, PDF (read 26/12/2026)",
+            url: "https://www.acc.co.nz/assets/contracts/allied-health-services-service-schedule.pdf",
+          },
+          {
+            label: "ACC1523: specified treatment provider costs, effective 1 June 2024, PDF (read 26/12/2026)",
+            url: "https://www.acc.co.nz/assets/provider/ACC1523-Specified-treatment-provider-costs.pdf",
+          },
         ],
       },
     },
@@ -430,127 +851,298 @@ export const OVERSEAS_GUIDES: Guide[] = [
     slug: "codes-suivi-a-distance-etats-unis",
     audience: "kine",
     published: "2026-12-25",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     text: {
       fr: {
-        title: "Kinés aux États-Unis : les codes de suivi à distance (RTM) en 2027",
-        seoTitle: "Codes RTM 2027 pour les kinés aux États-Unis",
-        summary: "En 2027, Medicare réserve le suivi thérapeutique à distance (RTM) aux patients déjà suivis, sous un plan de soins, après une visite où le suivi a été discuté. L'appareil utilisé doit répondre à la définition de dispositif médical de la FDA.",
+        title:
+          "Codes RTM pour les kinés aux États-Unis : ce qui change en 2027",
+        seoTitle:
+          "Codes RTM 2027 pour les kinés aux États-Unis : les règles",
+        summary:
+          "Les codes RTM (suivi thérapeutique à distance) du musculo-squelettique sont 98975 (mise en route), 98985 et 98977 (appareil) et 98979, 98980 et 98981 (gestion du traitement). À partir de 2027, Medicare ne couvre ce suivi que pour un patient déjà suivi, qui pour un kiné doit avoir un plan de soins en cours.",
         faq: [
-          { q: "Un kiné peut-il facturer le RTM ?", a: "Oui, avec le modificateur GP. À partir de 2027, le patient doit être déjà suivi et sous un plan de soins." },
+          {
+            q: "Un kiné peut-il facturer le RTM à Medicare ?",
+            a: "Oui, avec le modificateur GP. À partir de 2027, le patient doit être déjà suivi et avoir un plan de soins en cours.",
+          },
+          {
+            q: "Le RPM et le RTM, est-ce la même chose ?",
+            a: "Non. La CMS décrit le suivi physiologique à distance (RPM) comme des données du corps transmises numériquement. Le RTM peut porter sur d'autres données, déclarées par le patient.",
+          },
+          {
+            q: "Mes patients actuels peuvent-ils continuer en janvier 2027 ?",
+            a: "Ceux déjà suivis à distance avant le 1er janvier 2027 n'ont pas besoin d'une nouvelle consultation de départ, si les autres conditions sont remplies.",
+          },
+          {
+            q: "Un prestataire extérieur peut-il passer les appels de suivi ?",
+            a: "La sous-traitance est permise jusqu'au 31 décembre 2028. À partir de 2029, le personnel clinique devra être salarié directement.",
+          },
+          {
+            q: "Les assureurs privés suivent-ils ces règles ?",
+            a: "Ces textes concernent Medicare. Vérifiez la politique de chaque assureur privé avant de facturer.",
+          },
         ],
-        description: "Codes CPT du suivi thérapeutique à distance musculo-squelettique, règles Medicare 2027, modificateurs et seuil KX, avec les textes officiels.",
-        seoDescription: "Codes RTM 98975 à 98985, règles Medicare 2027, dispositif FDA et seuil KX 2 540 $. Sources officielles.",
+        description:
+          "Les codes de suivi thérapeutique à distance pour le musculo-squelettique, les règles Medicare de 2027, un exemple de mois et le seuil KX.",
+        seoDescription:
+          "Codes RTM 2027 pour les kinés aux États-Unis : ce que couvre chaque code, les nouvelles conditions Medicare, les modificateurs et le seuil KX de 2 540 $.",
         sections: [
           {
-            heading: "Les codes pour le musculo-squelettique",
-            paragraphs: ["Les montants ne sont pas donnés ici : ils changent selon la zone, consultez le barème officiel de CMS."],
+            heading: "Les codes RTM pour le musculo-squelettique",
+            paragraphs: [
+              "Les descriptions sont nos propres résumés, pas le texte officiel des codes CPT. Les montants varient selon la zone : lisez-les dans l'outil de recherche du barème Medicare (Physician Fee Schedule) sur le site de la CMS, l'agence qui gère Medicare.",
+              "Les codes 98985 et 98979 existent depuis 2026. On facture 98985 ou 98977 pour une période de 30 jours, jamais les deux. De même, 98979 ou 98980, pas les deux.",
+            ],
             table: {
-              columns: ["Code", "Ce qu'il couvre"],
+              columns: ["Code", "Ce qu'il couvre", "Fréquence"],
               rows: [
-                ["98975", "Installation et éducation du patient"],
-                ["98985", "Fourniture de l'appareil, 2 à 15 jours de données sur 30 jours"],
-                ["98977", "Fourniture de l'appareil, 16 à 30 jours de données sur 30 jours"],
-                ["98979", "Gestion du traitement, 10 premières minutes du mois"],
-                ["98980", "Gestion du traitement, 20 premières minutes du mois"],
-                ["98981", "Chaque tranche de 20 minutes en plus"],
+                ["98975", "Mise en route et formation du patient au matériel", "À la mise en route"],
+                ["98985", "Mise à disposition de l'appareil, 2 à 15 jours de données", "Par période de 30 jours"],
+                ["98977", "Mise à disposition de l'appareil, 16 à 30 jours de données", "Par période de 30 jours"],
+                ["98979", "Gestion du traitement, 10 premières minutes", "Par mois civil"],
+                ["98980", "Gestion du traitement, 20 premières minutes", "Par mois civil"],
+                ["98981", "Chaque tranche de 20 minutes en plus, après 98980", "Par mois civil"],
               ],
             },
           },
           {
-            heading: "Les règles à connaître en 2027",
-            paragraphs: [],
+            heading: "Ce que la règle Medicare 2027 exige",
+            paragraphs: [
+              "La CMS a publié la règle finale 2027 le 9 novembre 2026.",
+            ],
             bullets: [
-              "patient déjà suivi, sous un plan de soins de thérapie ;",
-              "visite en cabinet ou en téléconsultation où le suivi est discuté (les patients suivis avant le 1er janvier 2027 en sont dispensés) ;",
-              "un échange en direct avec le patient est exigé pour la gestion du traitement ;",
-              "un seul code de fourniture par paire (98985 ou 98977) ; 98979 et 98980 ne se cumulent pas ;",
-              "les thérapeutes ajoutent le modificateur GP (kinés) ou GO (ergothérapeutes) ;",
-              "seuil KX 2027 : 2 540 $ pour la kinésithérapie et l'orthophonie réunies.",
+              "Le RTM est réservé aux patients déjà connus du cabinet. En kinésithérapie, ergothérapie et orthophonie, cela comprend un patient soigné selon un plan de soins.",
+              "Le praticien qui facture doit lancer le suivi lors d'une consultation en personne ou à distance. Si le suivi n'y est pas abordé, la consultation ne compte pas.",
+              "Cette consultation de départ n'est exigée qu'une fois. Les patients déjà suivis à distance avant le 1er janvier 2027 en sont dispensés.",
+              "À partir du 1er janvier 2029, le personnel clinique qui assure le suivi devra être salarié directement. La sous-traitance reste permise jusqu'au 31 décembre 2028.",
             ],
           },
           {
-            heading: "Et le temps passé seul sur une application ?",
-            paragraphs: ["Les codes chronométrés comptent le temps en tête à tête, et un exercice que le patient peut faire seul n'est pas un soin qualifié selon le manuel Medicare. Nous en déduisons que ce temps ne se facture pas en 97110 ou 97530 ; les textes cités ne nomment pas les applications."],
+            heading: "Les règles de facturation qui restent",
+            paragraphs: [
+              "La gestion du traitement demande un échange en direct, dans les deux sens, avec le patient ou son aidant. Cet échange n'a pas à occuper tout le temps facturé.",
+              "Les kinés ajoutent le modificateur GP et les ergothérapeutes le modificateur GO. Le modificateur d'assistant CQ peut s'appliquer aux codes de gestion du traitement, comme 98979, pas aux codes d'appareil. Quand CQ est utilisé, il accompagne GP.",
+              "La CMS a indiqué en 2021 que l'appareil doit répondre à la définition d'un dispositif médical de la FDA (l'agence américaine du médicament), et que les données RTM peuvent être déclarées par le patient.",
+            ],
           },
           {
-            heading: "EasyPhysio",
-            paragraphs: ["Ne facturez pas de RTM du seul fait que vous utilisez EasyPhysio, que nous éditons : nous ne le présentons pas comme un dispositif médical au sens de la FDA, et nous ne signons pas de Business Associate Agreement (HIPAA)."],
+            heading: "Exemple : quels codes pour un mois ?",
+            paragraphs: [
+              "Exemple : trois patients déjà équipés, avec un plan de soins et la consultation de départ faite. Les chiffres sont inventés.",
+              "Le patient C n'a pas de code de gestion : le temps est inférieur à 10 minutes et il n'y a pas eu d'échange en direct. Le code de mise en route 98975 ne revient pas chaque mois. Vérifiez les règles de temps CPT et celles de votre organisme payeur Medicare avant de facturer.",
+            ],
+            table: {
+              columns: ["Patient", "Jours avec données sur 30", "Temps de gestion dans le mois", "Codes à envisager"],
+              rows: [
+                ["A", "12", "14 minutes, un appel", "98985 et 98979"],
+                ["B", "21", "42 minutes, deux appels", "98977, 98980 et un 98981"],
+                ["C", "18", "6 minutes, aucun appel", "98977 seul"],
+              ],
+            },
+          },
+          {
+            heading: "Une note de dossier à adapter",
+            paragraphs: [
+              "Ces lignes sont un aide-mémoire, pas une norme de dossier. Votre organisme payeur peut demander davantage.",
+            ],
+            bullets: [
+              "Date de la consultation où le suivi a été abordé : ___",
+              "Plan de soins en cours, daté du : ___",
+              "Ce qui est suivi, avec quel appareil : ___",
+              "Jours avec données sur la période de 30 jours : ___",
+              "Minutes de gestion ce mois-ci, et date de l'échange en direct : ___",
+            ],
+          },
+          {
+            heading: "Le seuil du modificateur KX en 2027",
+            paragraphs: [
+              "Le seuil 2027 est de 2 540 $ pour la kinésithérapie et l'orthophonie réunies, avec 2 540 $ à part pour l'ergothérapie. Il était de 2 480 $ en 2026. Le seuil de contrôle médical ciblé reste à 3 000 $.",
+            ],
+          },
+          {
+            heading: "Peut-on facturer le temps passé par le patient sur son programme ?",
+            paragraphs: [
+              "Les codes chronométrés comptent le temps en tête à tête. Le manuel Medicare dit aussi qu'un acte que le patient peut faire seul sans danger n'est pas un soin qualifié. Notre lecture : le temps d'exercice seul à la maison, ou sur une application, ne se facture pas en 97110 ni en 97530. C'est un résumé, pas un conseil de facturation ni un conseil juridique.",
+            ],
+          },
+          {
+            heading: "Ce que fait EasyPhysio, et ce qu'il ne fait pas",
+            paragraphs: [
+              "EasyPhysio, que nous éditons, ne fait pas de facturation RTM. Nous ne le présentons pas comme un dispositif médical au sens de la FDA et nous ne signons pas d'accord HIPAA de sous-traitance (BAA). Si la HIPAA s'applique à vous, n'y mettez pas d'informations de santé protégées. Pour remettre et suivre des programmes à domicile, comparez les [alternatives à MedBridge](/guides/alternative-medbridge), les [alternatives à Physitrack](/guides/alternative-physitrack) ou les [logiciels qui signent un BAA](/guides/logiciel-exercices-hipaa-baa). Sur le fond, voyez [comment savoir si un patient fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices).",
+            ],
           },
         ],
         sources: [
-          { label: "Federal Register : règle finale Medicare 2027 (en anglais)", url: R27 },
-          { label: "Federal Register : règle finale 2026", url: R26 },
-          { label: "Federal Register : règle finale 2022 (définition du dispositif)", url: R22 },
-          { label: "CMS : Benefit Policy Manual, chapitre 15 (PDF)", url: BPM },
-          { label: "CMS : Claims Processing Manual, chapitre 5 (PDF)", url: CPM },
-          { label: "CMS : Therapy services", url: CMS_THERAPY },
+          {
+            label: "Federal Register : règle finale 2027 du barème Medicare, 9 novembre 2026, en anglais (lu le 26/12/2026)",
+            url: "https://www.govinfo.gov/content/pkg/FR-2026-11-09/html/2026-22743.htm",
+          },
+          {
+            label: "Federal Register : règle finale 2026 du barème Medicare, en anglais (lu le 26/12/2026)",
+            url: "https://www.govinfo.gov/content/pkg/FR-2025-11-05/html/2025-19787.htm",
+          },
+          {
+            label: "Federal Register : règle finale 2022, définition de l'appareil RTM, en anglais (lu le 26/12/2026)",
+            url: "https://www.govinfo.gov/content/pkg/FR-2021-11-19/html/2021-23972.htm",
+          },
+          {
+            label: "CMS : Benefit Policy Manual, chapitre 15, PDF en anglais (lu le 26/12/2026)",
+            url: "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+          },
+          {
+            label: "CMS : Claims Processing Manual, chapitre 5, PDF en anglais (lu le 26/12/2026)",
+            url: "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/clm104c05.pdf",
+          },
+          {
+            label: "CMS : page des services de thérapie, en anglais (lu le 26/12/2026)",
+            url: "https://www.cms.gov/medicare/coding-billing/therapy-services",
+          },
         ],
       },
       en: {
-        title: "RTM CPT codes for physical therapists: what changes in 2027",
-        seoTitle: "RTM CPT codes 2027 for physical therapists",
-        summary: "From 2027, Medicare limits remote therapeutic monitoring to established patients, under a therapy plan of care, after a visit where RTM is discussed. The device must meet the FDA definition of a medical device.",
+        title:
+          "RTM CPT codes for physical therapists: what changes in 2027",
+        seoTitle:
+          "RTM CPT codes 2027 for physical therapists: the new rules",
+        summary:
+          "The musculoskeletal RTM codes are 98975 (setup), 98985 and 98977 (device supply) and 98979, 98980 and 98981 (treatment management). From 2027, Medicare covers remote therapeutic monitoring only for established patients, and a therapist's patient must be under a therapy plan of care.",
         faq: [
-          { q: "What are the RTM codes for musculoskeletal patients?", a: "98975 for setup and education, 98985 (2 to 15 days of data) or 98977 (16 to 30 days) for device supply, and 98979, 98980 and 98981 for treatment management." },
-          { q: "Can a physical therapist bill RTM?", a: "Yes. Therapists add the GP modifier for physical therapy. From 2027 the patient must be established and under a therapy plan of care." },
-          { q: "What is the 2027 KX modifier threshold?", a: "$2,540 for physical therapy and speech-language pathology combined, with a separate $2,540 for occupational therapy." },
+          {
+            q: "Can a physical therapist bill RTM to Medicare?",
+            a: "Yes. Therapists report it with the GP modifier. From 2027 the patient must be established and under a therapy plan of care.",
+          },
+          {
+            q: "Is RPM the same as RTM?",
+            a: "No. CMS describes remote patient monitoring as physiologic data uploaded digitally. RTM can cover non-physiologic data, which the patient may report.",
+          },
+          {
+            q: "Can my current patients continue RTM in January 2027?",
+            a: "Those already receiving remote monitoring before 1 January 2027 do not need a new starting visit, provided the other requirements are met.",
+          },
+          {
+            q: "Can a billing company's staff do the monitoring calls?",
+            a: "Third-party contracting is allowed until 31 December 2028. From 2029 the clinical staff must be direct employees.",
+          },
+          {
+            q: "Do private insurers follow these rules?",
+            a: "These texts are Medicare rules. Check each private plan's own policy before billing.",
+          },
         ],
-        description: "Musculoskeletal remote therapeutic monitoring codes, the 2027 Medicare rules, modifiers and the KX threshold, sourced to the official texts.",
-        seoDescription: "RTM codes 98975 to 98985, new 2027 Medicare rules, FDA device requirement and the $2,540 KX threshold.",
+        description:
+          "The musculoskeletal remote therapeutic monitoring codes, the Medicare rules for 2027, an example month and the KX threshold, from the official texts.",
+        seoDescription:
+          "RTM CPT codes for physical therapists in 2027: what each musculoskeletal code covers, the new Medicare conditions, modifiers and the $2,540 KX threshold.",
         sections: [
           {
-            heading: "The musculoskeletal codes",
-            paragraphs: ["Payment amounts are not listed here: they vary by locality, so read them in CMS's Physician Fee Schedule lookup. Descriptions below are our own summaries, not CPT text."],
+            heading: "RTM CPT codes for musculoskeletal patients",
+            paragraphs: [
+              "The descriptions are our own short summaries, not the CPT text. Payment amounts vary by locality, so read them in the CMS Physician Fee Schedule lookup.",
+              "Codes 98985 and 98979 are new since 2026. You bill one of 98985 or 98977 for a 30-day period, never both. You also bill 98979 or 98980, never both.",
+            ],
             table: {
-              columns: ["Code", "What it covers"],
+              columns: ["Code", "What it covers", "How often"],
               rows: [
-                ["98975", "Initial setup and patient education"],
-                ["98985", "Device supply, 2 to 15 days of data in 30 days"],
-                ["98977", "Device supply, 16 to 30 days of data in 30 days"],
-                ["98979", "Treatment management, first 10 minutes in a month"],
-                ["98980", "Treatment management, first 20 minutes in a month"],
-                ["98981", "Each additional 20 minutes"],
+                ["98975", "Initial setup and patient education on the equipment", "Setup stage"],
+                ["98985", "Device supply, 2 to 15 days of data", "Per 30 days"],
+                ["98977", "Device supply, 16 to 30 days of data", "Per 30 days"],
+                ["98979", "Treatment management, first 10 minutes", "Per calendar month"],
+                ["98980", "Treatment management, first 20 minutes", "Per calendar month"],
+                ["98981", "Each additional 20 minutes, after 98980", "Per calendar month"],
               ],
             },
           },
           {
-            heading: "What the 2027 final rule requires",
-            paragraphs: ["Published 9 November 2026."],
+            heading: "What the 2027 Medicare rule requires",
+            paragraphs: [
+              "CMS published the CY 2027 final rule on 9 November 2026.",
+            ],
             bullets: [
-              "RTM is for established patients only, under a therapy plan of care for PT, OT and speech therapy.",
-              "There must be an in-person or telehealth visit where RTM is discussed. Patients already monitored before 1 January 2027 are exempt.",
-              "From 1 January 2029, clinical staff must be direct employees of the practice. Outside software and devices remain allowed.",
+              "RTM is only for established patients. For physical, occupational and speech therapy, that includes a patient receiving services under a therapy plan of care.",
+              "The billing practitioner must start the monitoring during an in-person or telehealth visit. If monitoring is not discussed at that visit, it does not count.",
+              "The starting visit is needed once, before monitoring begins. Patients already monitored before 1 January 2027 do not need one.",
+              "From 1 January 2029, clinical staff doing the monitoring work must be direct employees. Contracting a third party is allowed until 31 December 2028.",
             ],
           },
           {
-            heading: "Billing rules that carry over",
-            paragraphs: [],
+            heading: "Billing rules that still apply",
+            paragraphs: [
+              "Treatment management needs a live, two-way conversation with the patient or caregiver. The conversation does not have to fill all the billed time.",
+              "Physical therapists add the GP modifier and occupational therapists the GO modifier. The CQ assistant modifier can apply to treatment management such as 98979, not to the device supply codes. When CQ is used, it goes with GP.",
+              "CMS said in 2021 that the device must meet the FDA definition of a medical device, and that RTM data can be reported by the patient.",
+            ],
+          },
+          {
+            heading: "Example month: which codes fit?",
+            paragraphs: [
+              "Example: three patients, each already set up, under a plan of care and past the starting visit. The figures are invented.",
+              "Patient C gets no management code: the time is under 10 minutes and there was no live conversation. The setup code 98975 does not come back each month. Check the CPT time rules and your Medicare contractor before billing.",
+            ],
+            table: {
+              columns: ["Patient", "Days with data in 30 days", "Management time in the month", "Codes to consider"],
+              rows: [
+                ["A", "12", "14 minutes, one phone call", "98985 and 98979"],
+                ["B", "21", "42 minutes, two calls", "98977, 98980 and one 98981"],
+                ["C", "18", "6 minutes, no call", "98977 only"],
+              ],
+            },
+          },
+          {
+            heading: "A chart note you can adapt",
+            paragraphs: [
+              "These lines are a memory aid, not a documentation standard. Your contractor may ask for more.",
+            ],
             bullets: [
-              "Treatment management needs a live, two-way conversation with the patient; it does not have to fill all the time.",
-              "Bill one device supply code of each pair, not both. 98979 and 98980 do not stack.",
-              "Therapists always add the GP (PT) or GO (OT) modifier.",
-              "The CQ assistant modifier can apply to treatment management such as 98979, not to the device supply codes.",
-              "The device must meet the FDA definition of a medical device. Data can be reported by the patient.",
-              "2027 KX modifier threshold: $2,540 for PT and SLP combined ($2,480 in 2026).",
+              "Date of the visit where RTM was discussed: ___",
+              "Patient under a therapy plan of care dated: ___",
+              "What is monitored, with which device: ___",
+              "Days with data in this 30-day period: ___",
+              "Management minutes this month, and date of the live conversation: ___",
+            ],
+          },
+          {
+            heading: "The KX modifier threshold in 2027",
+            paragraphs: [
+              "The 2027 threshold is $2,540 for physical therapy and speech-language pathology combined, with a separate $2,540 for occupational therapy. It was $2,480 in 2026. The targeted medical review threshold remains $3,000.",
             ],
           },
           {
             heading: "Can you bill the time a patient spends on a home program?",
-            paragraphs: ["Timed codes count direct one-on-one minutes, and the Medicare manual says a service a patient can safely do alone is not skilled therapy. Our reading: unattended home exercise or app time cannot be billed as 97110 or 97530. Neither passage names apps."],
+            paragraphs: [
+              "Timed therapy codes count direct one-on-one time. The Medicare manual also says a service that a patient can safely perform alone is not skilled therapy. Our reading: unattended home exercise or app time cannot be billed as 97110 or 97530. This is a summary, not billing or legal advice.",
+            ],
           },
           {
             heading: "Where EasyPhysio stands",
-            paragraphs: ["Don't bill RTM because you use EasyPhysio, which we make: we do not present it as an FDA-defined medical device, and we do not sign HIPAA business associate agreements. If you only need to hand out and follow home programs, compare on [our US page](/en/home-exercise-software/us)."],
+            paragraphs: [
+              "EasyPhysio, which we make, does not do RTM billing. We do not present it as an FDA-defined medical device, and we do not sign HIPAA business associate agreements. Do not put protected health information in it if HIPAA applies to you. For handing out and following home programs, compare [alternatives to MedBridge](/guides/alternative-medbridge), [alternatives to Physitrack](/guides/alternative-physitrack) or [software that signs a BAA](/guides/logiciel-exercices-hipaa-baa). Our prices are on [the US page](/en/home-exercise-software/us).",
+            ],
           },
         ],
         sources: [
-          { label: "Federal Register: CY2027 Physician Fee Schedule final rule", url: R27 },
-          { label: "Federal Register: CY2026 final rule", url: R26 },
-          { label: "Federal Register: CY2022 final rule (device definition)", url: R22 },
-          { label: "CMS: Benefit Policy Manual, chapter 15 (PDF)", url: BPM },
-          { label: "CMS: Claims Processing Manual, chapter 5 (PDF)", url: CPM },
-          { label: "CMS: therapy services", url: CMS_THERAPY },
+          {
+            label: "Federal Register: CY 2027 Physician Fee Schedule final rule, 9 November 2026 (read 26/12/2026)",
+            url: "https://www.govinfo.gov/content/pkg/FR-2026-11-09/html/2026-22743.htm",
+          },
+          {
+            label: "Federal Register: CY 2026 Physician Fee Schedule final rule (read 26/12/2026)",
+            url: "https://www.govinfo.gov/content/pkg/FR-2025-11-05/html/2025-19787.htm",
+          },
+          {
+            label: "Federal Register: CY 2022 final rule, RTM device definition (read 26/12/2026)",
+            url: "https://www.govinfo.gov/content/pkg/FR-2021-11-19/html/2021-23972.htm",
+          },
+          {
+            label: "CMS: Benefit Policy Manual, chapter 15, PDF (read 26/12/2026)",
+            url: "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/bp102c15.pdf",
+          },
+          {
+            label: "CMS: Claims Processing Manual, chapter 5, PDF (read 26/12/2026)",
+            url: "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/clm104c05.pdf",
+          },
+          {
+            label: "CMS: therapy services page (read 26/12/2026)",
+            url: "https://www.cms.gov/medicare/coding-billing/therapy-services",
+          },
         ],
       },
     },
@@ -559,14 +1151,15 @@ export const OVERSEAS_GUIDES: Guide[] = [
     slug: "remboursement-kine-canada",
     audience: "patient",
     published: "2026-12-25",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "La physiothérapie est-elle couverte au Canada ? Public, auto et accidents du travail",
         seoTitle: "Physiothérapie au Canada : ce qui est couvert (2026)",
         summary: "En partie, et cela change selon la province. L'Ontario paie si vous avez 65 ans ou plus, 19 ans ou moins, ou besoin de physiothérapie après une opération ou une nuit à l'hôpital dans les 12 derniers mois. La Colombie-Britannique paie 23 $ par visite, seulement avec les prestations supplémentaires. En clinique privée, la facture va en général à vous, à votre assurance collective, à l'assureur auto ou à la commission des accidents du travail.",
         description: "Couverture publique de la physiothérapie par province et territoire, et tarifs publiés par les assureurs auto et les commissions des accidents du travail, lus sur les pages officielles le 25 décembre 2026.",
-        seoDescription: "Physiothérapie au Canada : couverture publique par province, tarifs SAAQ, ICBC, MPI, WorkSafeBC, WCB et WSIB.",
+        seoDescription:
+          "La physiothérapie est-elle couverte au Canada ? Régime public province par province, puis tarifs SAAQ, ICBC, MPI, WorkSafeBC, WCB et WSIB. Sources datées.",
         faq: [
           {
             q: "L'Ontario paie-t-il la physiothérapie ?",
@@ -701,7 +1294,8 @@ export const OVERSEAS_GUIDES: Guide[] = [
           {
             heading: "Pour les physiothérapeutes",
             paragraphs: [
-              "Nous éditons EasyPhysio, une application de programmes d'exercices en français, en anglais, en allemand et en néerlandais : voir [ce qu'elle fait et coûte au Canada](/en/home-exercise-software/canada)."
+              "Nous éditons EasyPhysio, une application de programmes d'exercices en français, en anglais, en allemand et en néerlandais : voir [ce qu'elle fait et coûte au Canada](/en/home-exercise-software/canada).",
+              "Si l'outil héberge ses données à l'étranger, lisez [ce que disent les commissaires à la vie privée](/guides/donnees-patients-hors-canada). Pour les prix, voir [le comparatif des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine).",
             ]
           }
         ],
@@ -797,7 +1391,8 @@ export const OVERSEAS_GUIDES: Guide[] = [
         seoTitle: "Is physiotherapy covered in Canada? 2026 guide by province",
         summary: "Partly, and it changes with the province. Ontario pays if you are 65 or over, 19 or under, or need physiotherapy after surgery or a hospital night in the last 12 months. British Columbia pays $23 a visit, for people with supplementary benefits only. In a private clinic, the bill usually goes to you, your workplace plan, a car insurer or the workers' compensation board.",
         description: "Public physiotherapy coverage by province and territory, plus published car insurance and workers' compensation fees, read on official pages on 25 December 2026.",
-        seoDescription: "Public physiotherapy coverage by province, plus ICBC, MPI, SAAQ, WorkSafeBC, WCB and WSIB fees. Official sources.",
+        seoDescription:
+          "Is physiotherapy covered in Canada? Public coverage province by province, plus what ICBC, MPI, SAAQ, WorkSafeBC, WCB and WSIB pay. Official sources, dated.",
         faq: [
           {
             q: "Does OHIP cover physiotherapy in Ontario?",
@@ -945,7 +1540,8 @@ export const OVERSEAS_GUIDES: Guide[] = [
           {
             heading: "For physiotherapists",
             paragraphs: [
-              "We make EasyPhysio, a home exercise program app in English, French, German and Dutch: see [what it does and costs in Canada](/en/home-exercise-software/canada)."
+              "We make EasyPhysio, a home exercise program app in English, French, German and Dutch: see [what it does and costs in Canada](/en/home-exercise-software/canada).",
+              "If a tool stores its data abroad, read [what the privacy commissioners say](/guides/donnees-patients-hors-canada). For prices, see [our comparison of exercise software](/guides/comparatif-logiciel-exercices-kine).",
             ]
           }
         ],
@@ -1844,199 +2440,269 @@ export const OVERSEAS_GUIDES: Guide[] = [
     slug: "envoyer-videos-patient-royaume-uni",
     audience: "kine",
     published: "2026-12-25",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     text: {
       fr: {
-        title: "Royaume-Uni : envoyer des vidéos d'exercices à un patient",
-        seoTitle: "Envoyer des vidéos à un patient au Royaume-Uni",
-        seoDescription: "Ce que disent les standards du HCPC sur la confidentialité et les réseaux, et ce que demande le UK GDPR. Lu le 25/12/2026. Pas un avis juridique.",
-        description: "Aucune règle du HCPC lue n'interdit une application précise ; vous restez responsable de la confidentialité et de vos dossiers.",
+        title:
+          "Royaume-Uni : envoyer des vidéos d'exercices à un patient",
+        seoTitle:
+          "Envoyer des vidéos à un patient au Royaume-Uni : règles",
+        seoDescription:
+          "Envoyer des vidéos à un patient au Royaume-Uni : ce que demandent le HCPC et le UK GDPR, un tableau pour choisir le bon canal et un message à recopier.",
+        description:
+          "Aucune règle du HCPC que nous avons lue n'interdit une application précise. La confidentialité et le dossier restent à votre charge.",
+        summary:
+          "Vous pouvez envoyer des vidéos d'exercices à un patient au Royaume-Uni : les standards du HCPC que nous avons lus n'interdisent ni n'approuvent aucune application. Vous devez protéger la confidentialité, garder une trace de l'envoi et avoir une base légale pour traiter des données de santé. Un outil de suivi permet de le montrer plus facilement qu'une messagerie personnelle.",
         sections: [
           {
-            heading: "La réponse",
+            heading: "Quel canal choisir ?",
             paragraphs: [
-              "Les standards du HCPC que nous avons lus ne nomment aucune application. Ils vous demandent d'utiliser les réseaux de partage de façon responsable, de protéger la vie privée du patient et de garder des dossiers sûrs. Le UK GDPR classe les données de santé à part. Ceci est un résumé, pas un avis juridique : faites valider votre façon de faire."
-            ]
-          },
-          {
-            heading: "Ce que disent les standards du HCPC",
-            paragraphs: [],
+              "Regardez d'abord la règle de votre employeur ou de votre cabinet : elle peut être plus stricte et elle s'impose à vous. Choisissez ensuite selon le contenu du message. Ce tableau est notre lecture, pas un classement officiel. Les textes britanniques utilisent le mot « physiotherapist » : nous disons kiné.",
+              "La Chartered Society of Physiotherapy (CSP), l'organisation professionnelle britannique, précise que ses principes sur les réseaux sociaux valent aussi pour WhatsApp et Facebook Messenger.",
+            ],
             table: {
-              columns: [
-                "Standard",
-                "En bref"
-              ],
+              columns: ["Canal", "Point à vérifier", "Quand il peut convenir"],
               rows: [
-                [
-                  "2.10",
-                  "utiliser les réseaux de partage de médias de façon responsable"
-                ],
-                [
-                  "2.12",
-                  "garder des limites professionnelles et protéger la vie privée"
-                ],
-                [
-                  "5.1",
-                  "traiter les informations sur le patient comme confidentielles"
-                ],
-                [
-                  "5.2",
-                  "ne les divulguer qu'avec accord ou dans les cas prévus"
-                ],
-                [
-                  "10.1",
-                  "tenir des dossiers complets et exacts"
-                ],
-                [
-                  "10.3",
-                  "protéger les dossiers contre la perte et l'accès indu"
-                ]
-              ]
-            }
+                ["WhatsApp personnel", "Les conditions de WhatsApp interdisent l'usage non personnel sans son autorisation", "À écarter pour les patients"],
+                ["Application WhatsApp Business", "Conditions séparées : vérifiez ce que le contrat prévoit pour les données de santé et où elles vont", "Seulement après cette vérification, avec l'accord du patient"],
+                ["SMS", "Numéro toujours au patient, aperçu visible sur écran verrouillé", "Un rappel ou un lien, sans détail de santé"],
+                ["E-mail professionnel", "Adresse vérifiée, pièce jointe transférable", "Un lien vers une vidéo protégée par connexion"],
+                ["Application ou portail patient", "Contrat de sous-traitance, lieu des données, suppression, connexion", "Programmes et vidéos sur plusieurs semaines"],
+                ["Fiche imprimée", "Aucun envoi numérique, mais la feuille peut se perdre", "Patient sans smartphone"],
+              ],
+            },
           },
           {
-            heading: "Côté UK GDPR",
+            heading: "Que disent les standards du HCPC ?",
             paragraphs: [
-              "L'article 9 range les données concernant la santé parmi les catégories particulières, avec des conditions en plus. L'article 28 demande un contrat écrit avec tout prestataire qui traite ces données pour vous (le logiciel d'envoi, par exemple)."
-            ]
+              "Le HCPC tient le registre des kinés britanniques. Ses standards de conduite ne nomment aucune application. Six points concernent directement l'envoi d'une vidéo.",
+            ],
+            table: {
+              columns: ["Standard", "En bref"],
+              rows: [
+                ["2.10", "utiliser les réseaux de partage de médias de façon responsable"],
+                ["2.12", "garder des limites professionnelles et protéger la vie privée"],
+                ["5.1", "traiter les informations sur le patient comme confidentielles"],
+                ["5.2", "ne les divulguer qu'avec accord ou dans les autres cas prévus"],
+                ["10.1", "tenir des dossiers complets et exacts"],
+                ["10.3", "protéger les dossiers contre la perte et l'accès indu"],
+              ],
+            },
+          },
+          {
+            heading: "Que demande le UK GDPR ?",
+            paragraphs: [
+              "L'article 9 range les données de santé parmi les catégories particulières, qui exigent une condition supplémentaire. Le consentement en est une. Les soins en sont une autre, quand les données sont traitées par un professionnel tenu au secret ou sous sa responsabilité. Choisissez celle que vous retenez et écrivez-la.",
+              "L'article 28 impose un contrat écrit avec tout prestataire qui traite ces données pour vous, par exemple le logiciel où vous déposez les vidéos. Ceci est un résumé, pas un avis juridique : faites valider votre façon de faire.",
+            ],
+          },
+          {
+            heading: "Un message à recopier",
+            paragraphs: [
+              "Exemple de texte, à adapter à votre cabinet et à votre notice d'information. Le patient britannique le recevra en anglais : la version anglaise de cette page en donne une.",
+              "Le message ne cite ni pathologie ni partie du corps : un aperçu sur un téléphone verrouillé révèle peu de chose.",
+            ],
+            bullets: [
+              "« Bonjour [prénom], ici [votre nom], du cabinet [nom]. »",
+              "« Votre programme d'exercices est prêt. Ouvrez-le ici : [lien]. Une connexion vous sera demandée. »",
+              "« Merci de ne pas transférer le lien ni les vidéos. »",
+              "« Pour vos questions sur les exercices, répondez [où] aux horaires [heures]. Ce canal n'est pas surveillé pour les urgences. »",
+              "« Dites-moi si vous préférez un autre moyen. »",
+            ],
           },
           {
             heading: "Avant d'envoyer",
-            paragraphs: [],
+            paragraphs: [
+              "Si vous filmez ou envoyez depuis votre téléphone, vérifiez que la vidéo n'est pas aussi enregistrée dans votre galerie ou une sauvegarde personnelle. Supprimez les copies inutiles une fois la vidéo rangée au bon endroit.",
+            ],
             bullets: [
-              "Séparez vidéo générique et vidéo du patient : filmer un patient ajoute des données de santé à protéger.",
-              "Évitez le nom du patient ou de sa pathologie dans les messages et les noms de fichiers.",
-              "Notez dans votre dossier ce que vous avez envoyé et quand.",
-              "Demandez au prestataire où sont les données, le contrat de sous-traitance et comment les supprimer."
-            ]
+              "Séparez les vidéos de démonstration des vidéos du patient. Filmer un patient crée des données de santé en plus.",
+              "Retirez le nom du patient et sa pathologie des noms de fichiers.",
+              "Demandez l'accord avant de filmer quelqu'un et dites qui verra la vidéo.",
+              "Notez au dossier ce que vous avez envoyé, quand et par quel canal.",
+              "Demandez au prestataire où sont les données, le contrat de sous-traitance et la procédure de suppression.",
+            ],
           },
           {
             heading: "Avec EasyPhysio",
             paragraphs: [
-              "EasyPhysio, que nous fabriquons, donne au patient ses séances avec vidéos dans un espace à connexion. Vous pouvez filmer un mouvement pour votre bibliothèque, jamais le patient lui-même, avec l'accord de la personne filmée. Nos données sont hébergées en France chez un hébergeur certifié pour la santé au sens français : cela ne prouve pas à lui seul que vous respectez vos obligations britanniques. [Détails pour le Royaume-Uni](/en/home-exercise-software/uk)."
-            ]
-          }
+              "EasyPhysio, que nous éditons, montre au patient ses séances et ses vidéos dans un espace à connexion. L'outil contient environ 100 exercices filmés et vous pouvez ajouter vos vidéos : filmez un collègue ou vous-même avec son accord, pas le patient. Le patient coche ses séances, indique sa douleur et vous échangez des messages. Il n'y a pas d'appel vidéo.",
+              "Le logiciel est gratuit pour le kiné. Le patient paie son accès, de {low} € à {high} € par mois après {trial} jours d'essai, et le prix de votre programme ({kine} € par mois par défaut, modifiable jusqu'à 0 €) est facturé à part. Les données sont hébergées en France chez un hébergeur certifié pour la santé au sens français, et le service d'identité de connexion est aux États-Unis. Cela ne prouve pas à lui seul que vous respectez vos obligations britanniques. Vous pouvez [essayer la démo](/demo) ou comparer les [prix des logiciels d'exercices au Royaume-Uni](/guides/prix-logiciel-exercices-kine-royaume-uni).",
+              "Si le papier convient mieux au patient, nous proposons des [fiches d'exercices à imprimer](/fiches-patients). Pour un patient en France, voyez comment [envoyer des exercices en vidéo](/guides/envoyer-exercices-video-patient).",
+            ],
+          },
         ],
         faq: [
           {
-            q: "Peut-on envoyer une vidéo d'exercice par WhatsApp ?",
-            a: "Les standards du HCPC lus ne l'interdisent ni ne l'autorisent nommément. Vous devez protéger la confidentialité, garder une trace dans le dossier et pouvoir justifier l'outil au titre du UK GDPR."
+            q: "Faut-il un accord écrit avant d'envoyer une vidéo par message ?",
+            a: "Les standards du HCPC que nous avons lus n'exigent pas de signature. Noter au dossier le canal choisi par le patient permet de le montrer. La base légale au titre du UK GDPR est une autre question.",
           },
           {
-            q: "Faut-il l'accord du patient ?",
-            a: "Pour divulguer des informations confidentielles, le standard 5.2 cite la permission parmi les cas possibles. La base juridique du traitement est une question distincte à vérifier."
-          }
+            q: "Puis-je envoyer un lien YouTube au lieu de ma propre vidéo ?",
+            a: "Le lien d'une vidéo publique ne contient pas en lui-même de donnée du patient. Vous restez responsable du choix du contenu, et le message qui l'accompagne reste confidentiel.",
+          },
+          {
+            q: "Que faire si une vidéo part au mauvais destinataire ?",
+            a: "Demandez-lui de la supprimer, notez les faits et prévenez le jour même la personne chargée de la protection des données. Elle décide s'il faut signaler l'incident à l'autorité ou au patient.",
+          },
+          {
+            q: "Le patient peut-il m'envoyer une vidéo de son exercice ?",
+            a: "Seulement par une voie que vous avez fixée à l'avance. Cette vidéo est une donnée de santé : dites qui la regardera, où elle est gardée et quand elle sera supprimée.",
+          },
         ],
         sources: [
           {
-            label: "HCPC : standards de conduite (lu le 25/12/2026)",
-            url: "https://www.hcpc-uk.org/standards/standards-of-conduct-performance-and-ethics/"
+            label: "HCPC : standards de conduite, de performance et d'éthique, en anglais (lu le 26/12/2026)",
+            url: "https://www.hcpc-uk.org/standards/standards-of-conduct-performance-and-ethics/",
           },
           {
-            label: "UK GDPR, article 9 (lu le 25/12/2026)",
-            url: "https://www.legislation.gov.uk/eur/2016/679/article/9"
+            label: "CSP : professionnalisme sur les réseaux sociaux, en anglais (lu le 26/12/2026)",
+            url: "https://www.csp.org.uk/professional-clinical/professional-guidance/our-social-media-guidance-members/professionalism",
           },
           {
-            label: "UK GDPR, article 28 (lu le 25/12/2026)",
-            url: "https://www.legislation.gov.uk/eur/2016/679/article/28"
-          }
-        ]
+            label: "WhatsApp : conditions d'utilisation, en anglais (lu le 26/12/2026)",
+            url: "https://www.whatsapp.com/legal/terms-of-service",
+          },
+          {
+            label: "UK GDPR, article 9 (lu le 26/12/2026)",
+            url: "https://www.legislation.gov.uk/eur/2016/679/article/9",
+          },
+          {
+            label: "UK GDPR, article 28 (lu le 26/12/2026)",
+            url: "https://www.legislation.gov.uk/eur/2016/679/article/28",
+          },
+        ],
       },
       en: {
-        title: "Sending exercise videos to patients in the UK",
-        seoTitle: "Sending exercise videos to patients: UK rules",
-        seoDescription: "What the HCPC standards say on confidentiality and media sharing, and what UK GDPR asks. Read 25/12/2026. Not legal advice.",
-        description: "No HCPC standard we read bans a particular app; you remain responsible for confidentiality and your records.",
+        title:
+          "Sending exercise videos to patients in the UK",
+        seoTitle:
+          "Sending exercise videos to patients in the UK: the rules",
+        seoDescription:
+          "Sending exercise videos to patients in the UK: what HCPC standards and UK GDPR ask, a table to choose a channel, and a message you can copy and adapt.",
+        description:
+          "No HCPC standard we read bans a particular app. You still answer for confidentiality and your records.",
+        summary:
+          "You can send exercise videos to a patient: the HCPC standards we read neither ban nor approve any app. You must protect confidentiality, keep a record of what you sent and have a lawful basis for handling health data. A tool built for patient follow-up makes this easier to show than a personal chat.",
         sections: [
           {
-            heading: "The short answer",
+            heading: "Which channel should you use?",
             paragraphs: [
-              "The HCPC standards we read name no app. They ask you to use media-sharing networks responsibly, protect the patient's privacy and keep records secure. UK GDPR treats health data as a special category. This is a summary, not legal advice: have your own process checked."
-            ]
-          },
-          {
-            heading: "What the HCPC standards say",
-            paragraphs: [],
+              "Check your employer's or clinic's policy first: it can be stricter than the rules below, and you are bound by it. Then choose by what the message contains. The table is our own reading, not an official ranking.",
+              "The Chartered Society of Physiotherapy (CSP) says its social media principles also apply to messaging apps such as WhatsApp and Facebook Messenger.",
+            ],
             table: {
-              columns: [
-                "Standard",
-                "In short"
-              ],
+              columns: ["Channel", "Point to check", "When it can fit"],
               rows: [
-                [
-                  "2.10",
-                  "use media-sharing and social networks responsibly"
-                ],
-                [
-                  "2.12",
-                  "keep professional boundaries and protect privacy"
-                ],
-                [
-                  "5.1",
-                  "treat information about service users as confidential"
-                ],
-                [
-                  "5.2",
-                  "disclose it only with permission or in the listed cases"
-                ],
-                [
-                  "10.1",
-                  "keep full, clear and accurate records"
-                ],
-                [
-                  "10.3",
-                  "protect records from loss and inappropriate access"
-                ]
-              ]
-            }
+                ["Personal WhatsApp", "WhatsApp's terms bar non-personal use unless WhatsApp authorises it", "Avoid for patient work"],
+                ["WhatsApp Business app", "Separate terms: check the contract for health data and where it goes", "Only after that check, with patient agreement"],
+                ["Text message", "Number still the patient's, lock-screen preview visible", "A reminder or a link, with no health detail"],
+                ["Work email", "Address checked, attachment can be forwarded", "A link to a video behind a login"],
+                ["Patient app or portal", "Processor contract, data location, deletion, login", "Programmes and videos over several weeks"],
+                ["Printed sheet", "No digital copy sent, but the sheet can be lost", "Patient without a smartphone"],
+              ],
+            },
           },
           {
-            heading: "On the UK GDPR side",
+            heading: "What do the HCPC standards say?",
             paragraphs: [
-              "Article 9 puts data concerning health in the special categories, which need extra conditions. Article 28 requires a written contract with any provider that processes it for you, such as the software you send videos with."
-            ]
+              "The HCPC standards of conduct, performance and ethics name no app. Six points apply directly when you send a video.",
+            ],
+            table: {
+              columns: ["Standard", "In short"],
+              rows: [
+                ["2.10", "use media-sharing and social networks responsibly"],
+                ["2.12", "keep professional boundaries and protect patient privacy"],
+                ["5.1", "treat information about patients as confidential"],
+                ["5.2", "disclose it only with permission or in the other listed cases"],
+                ["10.1", "keep full, clear and accurate records"],
+                ["10.3", "protect records from loss and inappropriate access"],
+              ],
+            },
           },
           {
-            heading: "Before you send",
-            paragraphs: [],
+            heading: "What does UK GDPR require?",
+            paragraphs: [
+              "Article 9 puts data concerning health in a special category, which needs an extra condition. Consent is one. Providing health care is another, when the data is handled by or under a professional bound by secrecy. Decide which one you rely on and write it down.",
+              "Article 28 requires a written contract with any provider that processes the data for you, such as the software you upload videos to. This is a summary, not legal advice: have your own process checked.",
+            ],
+          },
+          {
+            heading: "A message you can copy",
+            paragraphs: [
+              "The message names no condition and no body part, so a preview on a locked phone gives little away.",
+              "Example wording, to adapt to your practice and your privacy notice:",
+            ],
             bullets: [
-              "Keep generic videos and videos of the patient apart: filming a patient creates more health data to protect.",
-              "Leave the patient's name and condition out of messages and file names.",
-              "Record in your notes what you sent and when.",
-              "Ask the provider where data is kept, for the processor contract and how deletion works."
-            ]
+              "\"Hello [first name], it's [your name] from [clinic].\"",
+              "\"Your exercise programme is ready. Open it here: [link]. You will need to sign in.\"",
+              "\"Please don't forward the link or the videos.\"",
+              "\"For questions about your exercises, reply [where] during [hours]. This is not monitored for emergencies.\"",
+              "\"Tell me if you would rather receive this another way.\"",
+            ],
+          },
+          {
+            heading: "Before you press send",
+            paragraphs: [
+              "If you film or send from your own phone, check whether the video is also saved to your photo library or a personal cloud backup. Delete copies you don't need once the video is stored where it belongs.",
+            ],
+            bullets: [
+              "Keep generic demonstration videos apart from videos of the patient. Filming a patient creates more health data to protect.",
+              "Leave the patient's name and condition out of file names.",
+              "Ask before you film anyone, and say who will see the video.",
+              "Note in the record what you sent, when and by which channel.",
+              "Ask the provider where data is kept, for the processor contract and how deletion works.",
+            ],
           },
           {
             heading: "With EasyPhysio",
             paragraphs: [
-              "EasyPhysio, which we make, shows patients their sessions and videos behind their own login. You can film a movement for your library, never the patient themselves, with the consent of the person filmed. Data is hosted in France by a host certified for health data under French rules; that does not by itself show you meet your UK duties. [Details for the UK](/en/home-exercise-software/uk)."
-            ]
-          }
+              "EasyPhysio, which we make, shows patients their sessions and videos behind their own login. It has about 100 filmed exercises, and you can add your own videos: film a colleague or yourself with consent, not the patient. The patient marks sessions done and reports pain, and you can exchange messages. It does not do video calls.",
+              "The software is free for the physio. The patient pays for access, from €{low} to €{high} a month after a {trial}-day trial, and your programme fee, €{kine} a month by default (you can set it to zero), is billed separately. Data is hosted in France by a host certified for health data under French rules, and the sign-in identity service is in the US. That does not by itself show that you meet your UK duties. See [what EasyPhysio offers UK physios](/en/home-exercise-software/uk), [try the demo](/demo) or compare [exercise software prices in the UK](/guides/prix-logiciel-exercices-kine-royaume-uni).",
+              "If paper suits the patient better, we publish [printable patient handouts](/fiches-patients).",
+            ],
+          },
         ],
         faq: [
           {
-            q: "Can a physio send exercise videos by WhatsApp?",
-            a: "The HCPC standards we read neither ban nor approve it by name. You must protect confidentiality, keep a record in the notes and be able to justify the tool under UK GDPR."
+            q: "Do I need written consent before sending a video by message?",
+            a: "The HCPC standards we read do not ask for a signature. Recording the patient's choice of channel in the notes is a simple way to show it. The legal basis under UK GDPR is a separate question.",
           },
           {
-            q: "Do I need the patient's permission?",
-            a: "For disclosing confidential information, standard 5.2 lists permission as one route. The legal basis for processing is a separate question to check."
-          }
+            q: "Can I send a YouTube link instead of my own video?",
+            a: "A link to a public video contains no patient data in itself. You remain responsible for choosing content that suits that patient, and the message around the link is still confidential.",
+          },
+          {
+            q: "What should I do if a video goes to the wrong person?",
+            a: "Ask them to delete it, record what happened and tell your data protection lead the same day. They decide whether it must be reported to the regulator or the patient.",
+          },
+          {
+            q: "Can the patient send me a video of their own exercise?",
+            a: "Only through a route you have decided on in advance. That video is health data: say who will watch it, where it is kept and when it will be deleted.",
+          },
         ],
         sources: [
           {
-            label: "HCPC: standards of conduct, performance and ethics (read 25/12/2026)",
-            url: "https://www.hcpc-uk.org/standards/standards-of-conduct-performance-and-ethics/"
+            label: "HCPC: standards of conduct, performance and ethics (read 26/12/2026)",
+            url: "https://www.hcpc-uk.org/standards/standards-of-conduct-performance-and-ethics/",
           },
           {
-            label: "UK GDPR, article 9 (read 25/12/2026)",
-            url: "https://www.legislation.gov.uk/eur/2016/679/article/9"
+            label: "CSP: professionalism on social media (read 26/12/2026)",
+            url: "https://www.csp.org.uk/professional-clinical/professional-guidance/our-social-media-guidance-members/professionalism",
           },
           {
-            label: "UK GDPR, article 28 (read 25/12/2026)",
-            url: "https://www.legislation.gov.uk/eur/2016/679/article/28"
-          }
-        ]
+            label: "WhatsApp: terms of service (read 26/12/2026)",
+            url: "https://www.whatsapp.com/legal/terms-of-service",
+          },
+          {
+            label: "UK GDPR, article 9 (read 26/12/2026)",
+            url: "https://www.legislation.gov.uk/eur/2016/679/article/9",
+          },
+          {
+            label: "UK GDPR, article 28 (read 26/12/2026)",
+            url: "https://www.legislation.gov.uk/eur/2016/679/article/28",
+          },
+        ],
       }
     }
   },
@@ -2044,195 +2710,282 @@ export const OVERSEAS_GUIDES: Guide[] = [
     slug: "frais-coru-physiotherapeute-irlande",
     audience: "kine",
     published: "2026-12-25",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     text: {
       fr: {
-        title: "Physiothérapeute en Irlande : frais CORU et forfait déductible",
-        seoTitle: "Frais CORU du physio en Irlande et déduction",
-        seoDescription: "CORU : 100 € par an, renouvellement au 30 septembre. Forfait Revenue 2026 des physiothérapeutes de 64 à 410 €. Lu le 25/12/2026.",
-        description: "CORU coûte 100 € par an ; Revenue en tient compte dans le forfait de frais des physiothérapeutes.",
+        title:
+          "Physiothérapeute en Irlande : frais CORU et forfait déductible",
+        seoTitle:
+          "Frais CORU d'un physiothérapeute en Irlande et déduction",
+        seoDescription:
+          "Frais CORU d'un physiothérapeute en Irlande : 100 € par an, 410 € pour faire reconnaître un diplôme étranger, le coût des premières années et la déduction.",
+        description:
+          "La cotisation CORU coûte 100 € par an, et Revenue l'inclut dans le forfait de frais des physiothérapeutes.",
+        summary:
+          "En Irlande, les frais CORU d'un physiothérapeute sont de 100 € par an, à payer au plus tard le 30 septembre. Les 100 € de la demande d'inscription ne couvrent que le reste de l'année d'inscription en cours. Avec un diplôme étranger, français compris, ajoutez 410 € pour le faire reconnaître d'abord.",
         sections: [
           {
-            heading: "La réponse",
+            heading: "Combien coûtent les frais CORU ?",
             paragraphs: [
-              "Les frais annuels CORU sont de 100 €. La demande d'inscription (100 €) couvre le reste de l'année d'inscription. Les physiothérapeutes renouvellent au plus tard le 30 septembre."
-            ]
-          },
-          {
-            heading: "Salariés : le forfait de frais",
-            paragraphs: [
-              "Revenue publie un forfait de frais (flat rate expense) pour les physiothérapeutes. Il se déduit de votre revenu imposable : ce n'est pas un remboursement. Si votre situation donne un forfait, c'est lui qu'il faut demander, et non la cotisation à part."
+              "CORU est l'organisme irlandais qui tient les registres des professions de santé et du social, dont celui des physiothérapeutes.",
+              "CORU indique que la reconnaissance peut prendre jusqu'à 4 mois à partir du dossier jugé complet. La reconnaissance ne vaut pas inscription : il faut ensuite s'inscrire. Exercer sous le titre protégé sans être inscrit expose à des amendes.",
             ],
             table: {
-              columns: [
-                "Votre situation (salarié)",
-                "Forfait 2026"
-              ],
+              columns: ["Frais", "Montant", "Quand"],
               rows: [
-                [
-                  "Uniformes à votre charge, achat et lavage, et vous payez CORU",
-                  "410 €"
-                ],
-                [
-                  "Uniformes à fournir sans les laver, et vous payez CORU",
-                  "352 €"
-                ],
-                [
-                  "Uniformes fournis à laver, et vous payez CORU",
-                  "158 €"
-                ],
-                [
-                  "Vous payez seulement CORU",
-                  "100 €"
-                ],
-                [
-                  "Uniformes fournis et lavés par l'hôpital",
-                  "64 €"
-                ]
-              ]
-            }
+                ["Reconnaissance d'un diplôme étranger", "410 €", "Une fois, avant de demander l'inscription"],
+                ["Demande d'inscription", "100 €", "À la demande, couvre la fin de l'année en cours"],
+                ["Renouvellement annuel", "100 €", "Au plus tard le 30 septembre"],
+              ],
+            },
           },
           {
-            heading: "Indépendants",
+            heading: "Ce que vous payez les premières années",
             paragraphs: [
-              "Le manuel de Revenue indique que les frais statutaires annuels CORU peuvent être déduits du bénéfice de l'activité, s'ils sont engagés entièrement pour elle."
-            ]
+              "Le mois d'arrivée compte, car l'année d'inscription court jusqu'au 30 septembre. Inscrit en juillet, vous repayez moins de trois mois plus tard. Ces exemples supposent des frais toujours à 100 € et une inscription effective le mois indiqué. Chaque total couvre jusqu'au 30 septembre 2030.",
+              "Si vous choisissez votre date de départ, début octobre donne la plus longue couverture pour les premiers 100 €. Mais n'exercez pas sous le titre protégé en attendant octobre pour économiser une cotisation.",
+            ],
+            table: {
+              columns: ["Exemple", "Paiements", "Total"],
+              rows: [
+                ["Diplôme irlandais, inscrit en juillet 2027", "100 € en juillet, puis 100 € en septembre 2027, 2028 et 2029", "400 €"],
+                ["Diplôme irlandais, inscrit en octobre 2027", "100 € en octobre, puis 100 € en septembre 2028 et 2029", "300 €"],
+                ["Diplôme français, inscrit en juillet 2027", "410 € de reconnaissance, puis comme en juillet", "810 €"],
+                ["Diplôme français, inscrit en octobre 2027", "410 € de reconnaissance, puis comme en octobre", "710 €"],
+              ],
+            },
           },
           {
-            heading: "Si votre employeur rembourse",
+            heading: "Peut-on déduire les frais CORU des impôts ?",
             paragraphs: [
-              "Vous ne pouvez alors ni les déduire ni les inclure dans un forfait. Demande par myAccount, ou Form 11 sur ROS."
-            ]
+              "Un salarié le peut, par le forfait de frais (flat rate expense) des physiothérapeutes. La cotisation CORU y est incluse depuis 2023. Le forfait réduit le revenu imposable : vous récupérez votre taux d'imposition sur ce montant, pas le montant entier. Nos calculs appliquent les taux 2026 de 20 % et 40 %.",
+              "Demandez la ligne qui correspond à votre situation, sans ajouter la cotisation une seconde fois. La demande passe par myAccount, ou par le formulaire Form 11 sur ROS si vous en déposez un.",
+            ],
+            table: {
+              columns: ["Votre situation (salarié)", "Forfait 2026", "Impôt économisé à 20 %", "Impôt économisé à 40 %"],
+              rows: [
+                ["Uniformes à votre charge, achat et lavage, et vous payez CORU", "410 €", "82 €", "164 €"],
+                ["Vous achetez les uniformes sans les laver vous-même, et vous payez CORU", "352 €", "70,40 €", "140,80 €"],
+                ["Uniformes fournis, lavés par vous, et vous payez CORU", "158 €", "31,60 €", "63,20 €"],
+                ["Vous payez seulement CORU", "100 €", "20 €", "40 €"],
+                ["Uniformes fournis et lavés par l'hôpital", "64 €", "12,80 €", "25,60 €"],
+              ],
+            },
           },
           {
-            heading: "Et pour les exercices à domicile ?",
+            heading: "Si vous êtes indépendant",
             paragraphs: [
-              "EasyPhysio, que nous fabriquons, est gratuit pour le kiné : [détails pour l'Irlande](/en/home-exercise-software/ireland). Voir aussi [ce que vos patients peuvent déduire](/guides/remboursement-kine-irlande-impots-assurance)."
-            ]
-          }
+              "Le manuel de Revenue indique que les frais statutaires CORU peuvent être déduits du bénéfice s'ils sont engagés entièrement et exclusivement pour l'activité. Il cite l'inscription initiale, les frais annuels et les frais de réinscription. Il ne parle pas des 410 € de reconnaissance : posez la question à votre comptable.",
+            ],
+          },
+          {
+            heading: "Si votre employeur paie",
+            paragraphs: [
+              "Si l'employeur vous rembourse, vous ne pouvez demander ni la déduction ni un forfait pour cette cotisation. Revenue ne traite pas ce remboursement comme un avantage imposable.",
+              "L'employeur ne peut pas renouveler à votre place : le renouvellement comprend une déclaration personnelle. Vous payez, puis vous lui transmettez le reçu.",
+            ],
+          },
+          {
+            heading: "Renouveler sans incident",
+            paragraphs: [
+              "Ceci résume des pages publiques, ce n'est pas un conseil fiscal. Vérifiez votre cas avec Revenue ou un comptable.",
+            ],
+            bullets: [
+              "Renouvelez dans le portail des inscrits, rubrique renouvellement, et payez par carte.",
+              "Notez le 30 septembre avec un rappel plus tôt dans le mois.",
+              "Gardez le reçu pour les impôts et l'employeur.",
+              "En cas de non-paiement, le Conseil peut faire retirer votre nom du registre.",
+            ],
+          },
+          {
+            heading: "Autour de l'inscription",
+            paragraphs: [
+              "Avant de recruter ou d'adresser un patient, vous pouvez [vérifier l'inscription d'un physiothérapeute](/guides/verifier-inscription-physiotherapeute-royaume-uni-irlande). Si vous visez aussi le Royaume-Uni, voyez les [cotisations HCPC et CSP](/guides/cotisations-physiotherapeute-royaume-uni). Vos patients peuvent vous demander [ce qu'ils récupèrent sur leurs séances](/guides/remboursement-kine-irlande-impots-assurance).",
+              "Pour les programmes à domicile, EasyPhysio, que nous éditons, est gratuit pour le kiné et payé par le patient. Il ne gère ni votre inscription ni vos impôts. Vous pouvez [essayer la démo](/demo).",
+            ],
+          },
         ],
         faq: [
           {
-            q: "Combien coûte CORU pour un physiothérapeute ?",
-            a: "100 € par an, selon la FAQ de CORU lue le 25/12/2026."
+            q: "Faut-il payer CORU une année où l'on ne travaille pas ?",
+            a: "Le renouvellement maintient votre nom au registre. Si vous arrêtez, consultez la page de CORU sur le retrait volontaire et la réinscription au lieu de simplement ne pas payer.",
           },
           {
-            q: "Quand renouveler ?",
-            a: "Au plus tard le 30 septembre de chaque année pour les physiothérapeutes."
-          }
+            q: "CORU fait-il un tarif différent aux diplômés de l'Union européenne ?",
+            a: "La page de CORU donne un seul montant de 410 € pour la reconnaissance d'un diplôme étranger. Elle n'en indique pas d'autre pour l'Union européenne.",
+          },
+          {
+            q: "Le forfait de frais est-il versé sur mon compte ?",
+            a: "Non. Il diminue le revenu sur lequel vous êtes imposé. L'effet dépend de l'impôt que vous payez réellement.",
+          },
+          {
+            q: "Puis-je m'inscrire avant la reconnaissance de mon diplôme ?",
+            a: "Non. CORU demande que le diplôme étranger soit reconnu avant la demande d'inscription.",
+          },
         ],
         sources: [
           {
-            label: "CORU : FAQ sur le renouvellement (lu le 25/12/2026)",
-            url: "https://www.coru.ie/health-and-social-care-professionals/registration/registration-faqs/registration-renewals-faqs/"
+            label: "CORU : FAQ sur le renouvellement, en anglais (lu le 26/12/2026)",
+            url: "https://www.coru.ie/health-and-social-care-professionals/registration/registration-faqs/registration-renewals-faqs/",
           },
           {
-            label: "CORU : dates de renouvellement (lu le 25/12/2026)",
-            url: "https://www.coru.ie/health-and-social-care-professionals/registration/registration-renewals/renewal-dates-per-profession/"
+            label: "CORU : dates de renouvellement, en anglais (lu le 26/12/2026)",
+            url: "https://www.coru.ie/health-and-social-care-professionals/registration/registration-renewals/renewal-dates-per-profession/",
           },
           {
-            label: "Revenue : forfaits de frais 2020 à 2026 (lu le 25/12/2026)",
-            url: "https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/documents/flat-rate-expenses.pdf"
+            label: "CORU : FAQ sur les diplômes étrangers, en anglais (lu le 26/12/2026)",
+            url: "https://www.coru.ie/health-and-social-care-professionals/registration/international-applicants/international-qualifications-faqs/",
           },
           {
-            label: "Revenue : manuel 05-02-17, frais CORU (lu le 25/12/2026)",
-            url: "https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-05/05-02-17.pdf"
-          }
-        ]
+            label: "Revenue : forfaits de frais 2020 à 2026, en anglais (lu le 26/12/2026)",
+            url: "https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/documents/flat-rate-expenses.pdf",
+          },
+          {
+            label: "Revenue : manuel 05-02-17, frais CORU, en anglais (lu le 26/12/2026)",
+            url: "https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-05/05-02-17.pdf",
+          },
+          {
+            label: "Revenue : taux et tranches d'impôt, en anglais (lu le 26/12/2026)",
+            url: "https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/tax-relief-charts/index.aspx",
+          },
+        ],
       },
       en: {
-        title: "CORU fees for physiotherapists in Ireland and what you can deduct",
-        seoTitle: "CORU fee for physios and the Revenue allowance",
-        seoDescription: "CORU: €100 a year, renewal by 30 September. Revenue's 2026 flat rate expense for physiotherapists runs from €64 to €410. Read 25/12/2026.",
-        description: "CORU costs €100 a year; Revenue builds it into the flat rate expense for physiotherapists.",
+        title:
+          "CORU fees for physiotherapists in Ireland and what you can deduct",
+        seoTitle:
+          "CORU fees for physiotherapists: cost and tax relief 2026",
+        seoDescription:
+          "CORU fees for physiotherapists: €100 a year, €410 to recognise a foreign qualification, the cost over your first years and the tax relief you can claim.",
+        description:
+          "CORU costs €100 a year, and Revenue builds that fee into the flat rate expense for physiotherapists.",
+        summary:
+          "CORU registration costs a physiotherapist €100 a year, due by 30 September. Your €100 application fee covers only the rest of the registration year in which you join. If you qualified outside Ireland, add €410 to have the qualification recognised first.",
         sections: [
           {
-            heading: "The short answer",
+            heading: "How much are CORU fees?",
             paragraphs: [
-              "The CORU annual fee is €100. The €100 application fee covers the rest of the year you join. Physiotherapists renew by 30 September each year."
-            ]
-          },
-          {
-            heading: "Employees: the flat rate expense",
-            paragraphs: [
-              "Revenue publishes a flat rate expense allowance for physiotherapists. It comes off your taxable income, so it is not a refund. Where the fee is built into the allowance, you claim the allowance and not the fee separately."
+              "CORU says recognition can take up to 4 months from the day your file is judged complete. Recognition is not registration: you still apply afterwards. Practising under the protected title without being registered can lead to fines.",
             ],
             table: {
-              columns: [
-                "Your situation (employee)",
-                "2026 allowance"
-              ],
+              columns: ["Fee", "Amount", "When"],
               rows: [
-                [
-                  "You supply and launder your uniforms and pay CORU",
-                  "€410"
-                ],
-                [
-                  "You supply uniforms but don't launder them, and pay CORU",
-                  "€352"
-                ],
-                [
-                  "You launder supplied uniforms and pay CORU",
-                  "€158"
-                ],
-                [
-                  "You only pay CORU",
-                  "€100"
-                ],
-                [
-                  "Uniforms supplied and laundered by the hospital",
-                  "€64"
-                ]
-              ]
-            }
+                ["Recognition of an international qualification", "€410", "Once, before you apply to register"],
+                ["Application for registration", "€100", "When you apply, covers the rest of that year"],
+                ["Annual renewal", "€100", "By 30 September each year"],
+              ],
+            },
           },
           {
-            heading: "Self-employed",
+            heading: "What you pay over your first years",
             paragraphs: [
-              "Revenue's manual says CORU annual statutory registration fees may be deducted from trading profits where they are incurred wholly and exclusively for the business."
-            ]
+              "The month you join matters, because the registration year runs to 30 September. Join in July and you pay again within three months. These are examples: they assume the fee stays at €100 and that you are registered in the month shown. Each total takes you to 30 September 2030.",
+              "If you can choose your start date, early October gives the most cover for the first €100. Don't work under the title while waiting just to save a fee.",
+            ],
+            table: {
+              columns: ["Example", "Payments", "Total"],
+              rows: [
+                ["Irish qualification, joins July 2027", "€100 in July, then €100 in September 2027, 2028 and 2029", "€400"],
+                ["Irish qualification, joins October 2027", "€100 in October, then €100 in September 2028 and 2029", "€300"],
+                ["Foreign qualification, joins July 2027", "€410 recognition, then the same as July", "€810"],
+                ["Foreign qualification, joins October 2027", "€410 recognition, then the same as October", "€710"],
+              ],
+            },
           },
           {
-            heading: "If your employer pays it back",
+            heading: "Can I claim CORU fees back on tax?",
             paragraphs: [
-              "Then you can claim neither the fee nor an allowance for it. Claims go through myAccount, or Form 11 on ROS."
-            ]
+              "Employees can, through Revenue's flat rate expense allowance for physiotherapists. The CORU fee has been built into it since 2023. The allowance comes off your taxable income, so you get back your tax rate on it, not the whole amount. Our figures apply the 2026 rates of 20% and 40%.",
+              "Claim the line that matches your situation, not the fee a second time on top. Claims go through myAccount, or on Form 11 through ROS if you file one.",
+            ],
+            table: {
+              columns: ["Your situation (employee)", "2026 allowance", "Tax saved at 20%", "Tax saved at 40%"],
+              rows: [
+                ["You supply and launder uniforms and pay CORU", "€410", "€82", "€164"],
+                ["You supply uniforms, don't launder them, and pay CORU", "€352", "€70.40", "€140.80"],
+                ["You launder supplied uniforms and pay CORU", "€158", "€31.60", "€63.20"],
+                ["You only pay CORU", "€100", "€20", "€40"],
+                ["Uniforms supplied and laundered by the hospital", "€64", "€12.80", "€25.60"],
+              ],
+            },
           },
           {
-            heading: "And for home exercises?",
+            heading: "If you are self-employed",
             paragraphs: [
-              "EasyPhysio, which we make, is free for the physio: [details for Ireland](/en/home-exercise-software/ireland). See also [what your patients can claim back](/guides/remboursement-kine-irlande-impots-assurance)."
-            ]
-          }
+              "Revenue's manual says CORU statutory registration fees may be deducted from business profits where they are incurred wholly and exclusively for the practice. The manual names the initial registration fee, annual fees and restoration fees. It does not mention the €410 recognition fee, so ask your accountant about that one.",
+            ],
+          },
+          {
+            heading: "If your employer pays the fee",
+            paragraphs: [
+              "If your employer reimburses you, you can claim neither the fee nor an allowance for that fee. Revenue does not treat the reimbursement as a taxable benefit.",
+              "An employer cannot renew for you: renewal includes a declaration that only you can make. You pay, then send your receipt for repayment.",
+            ],
+          },
+          {
+            heading: "Renewing without trouble",
+            paragraphs: [
+              "This is a summary of public pages, not tax advice. Check your own case with Revenue or an accountant.",
+            ],
+            bullets: [
+              "Renew in the registrant portal, under renewal and restoration, and pay by debit or credit card.",
+              "Put 30 September in your calendar with a reminder earlier in the month.",
+              "Keep the receipt with your tax and employer records.",
+              "If you don't pay, the Council may direct that your name be removed from the register.",
+            ],
+          },
+          {
+            heading: "Around your registration",
+            paragraphs: [
+              "Before hiring or referring, you can [check a physiotherapist's registration](/guides/verifier-inscription-physiotherapeute-royaume-uni-irlande). If you practise in the UK too, see [HCPC and CSP fees](/guides/cotisations-physiotherapeute-royaume-uni). Your patients may ask [what they can claim back on physiotherapy](/guides/remboursement-kine-irlande-impots-assurance).",
+              "For home programmes, EasyPhysio, which we make, is free for the physio and paid by the patient. It does not handle your registration or your tax: [see what it does for physios in Ireland](/en/home-exercise-software/ireland).",
+            ],
+          },
         ],
         faq: [
           {
-            q: "How much is CORU registration for physiotherapists?",
-            a: "€100 a year, according to CORU's FAQ read on 25/12/2026."
+            q: "Do I pay CORU fees if I am not working this year?",
+            a: "The renewal fee keeps your name on the register. If you stop, look at CORU's page on removal on request and restoration rather than simply not paying.",
           },
           {
-            q: "When is the renewal date?",
-            a: "30 September each year for physiotherapists."
-          }
+            q: "Does CORU charge the same fee to EU-trained physiotherapists?",
+            a: "CORU's page gives a single €410 fee for recognising an international qualification. It does not list a different amount for EU qualifications.",
+          },
+          {
+            q: "Is the flat rate expense paid into my bank account?",
+            a: "No. It reduces the income you are taxed on. The effect depends on the tax you actually pay.",
+          },
+          {
+            q: "Can I register before my qualification is recognised?",
+            a: "No. CORU says an international qualification must be recognised before you apply for registration.",
+          },
         ],
         sources: [
           {
-            label: "CORU: renewal FAQs (read 25/12/2026)",
-            url: "https://www.coru.ie/health-and-social-care-professionals/registration/registration-faqs/registration-renewals-faqs/"
+            label: "CORU: renewal FAQs (read 26/12/2026)",
+            url: "https://www.coru.ie/health-and-social-care-professionals/registration/registration-faqs/registration-renewals-faqs/",
           },
           {
-            label: "CORU: renewal dates per profession (read 25/12/2026)",
-            url: "https://www.coru.ie/health-and-social-care-professionals/registration/registration-renewals/renewal-dates-per-profession/"
+            label: "CORU: renewal dates per profession (read 26/12/2026)",
+            url: "https://www.coru.ie/health-and-social-care-professionals/registration/registration-renewals/renewal-dates-per-profession/",
           },
           {
-            label: "Revenue: flat rate expense allowances 2020 to 2026 (read 25/12/2026)",
-            url: "https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/documents/flat-rate-expenses.pdf"
+            label: "CORU: international qualifications FAQs (read 26/12/2026)",
+            url: "https://www.coru.ie/health-and-social-care-professionals/registration/international-applicants/international-qualifications-faqs/",
           },
           {
-            label: "Revenue: manual 05-02-17, CORU fees (read 25/12/2026)",
-            url: "https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-05/05-02-17.pdf"
-          }
-        ]
+            label: "Revenue: flat rate expense allowances 2020 to 2026 (read 26/12/2026)",
+            url: "https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/documents/flat-rate-expenses.pdf",
+          },
+          {
+            label: "Revenue: manual 05-02-17, CORU fees (read 26/12/2026)",
+            url: "https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-05/05-02-17.pdf",
+          },
+          {
+            label: "Revenue: tax rates, bands and reliefs (read 26/12/2026)",
+            url: "https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/tax-relief-charts/index.aspx",
+          },
+        ],
       }
     }
   },
@@ -2240,106 +2993,292 @@ export const OVERSEAS_GUIDES: Guide[] = [
     slug: "logiciel-exercices-kine-inde",
     audience: "kine",
     published: "2026-12-25",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     text: {
       fr: {
-        title: "Logiciels d'exercices pour physiothérapeutes en Inde : les prix relevés",
-        seoTitle: "Logiciels de physiothérapie en Inde : prix",
-        summary: "En Inde, les logiciels de cabinet que nous avons lus commencent autour de 699 à 1 099 roupies par mois ; les outils d'exercices étrangers se paient en livres ou en dollars. EasyPhysio est gratuit pour le physiothérapeute ; l'application est en anglais, sans langue indienne.",
-        description: "Prix affichés par PlusPhysio, SmartPT, PhysioCare PMS, Adrine, PhysioDesk et les outils étrangers, relevés le 25 décembre 2026.",
-        seoDescription: "Prix des logiciels de physiothérapie en Inde, indiens et étrangers, relevés sur le site de chaque éditeur le 25/12/2026.",
+        title:
+          "Logiciel d'exercices kiné en Inde : les prix en roupies",
+        seoTitle:
+          "Logiciel d'exercices kiné en Inde : les prix en roupies",
+        summary:
+          "Payés au mois, les logiciels de cabinet indiens que nous avons lus coûtent de 699 à 1 099 roupies ; un engagement de douze mois peut revenir moins cher. Les outils d'exercices étrangers se paient en dollars ou en livres. EasyPhysio, que nous éditons, est gratuit pour le kiné, mais n'a ni langue indienne ni facturation de cabinet.",
+        description:
+          "Les prix affichés par des éditeurs indiens et étrangers, un calcul sur un an pour un kiné seul et les questions à poser avant de payer.",
+        seoDescription:
+          "Logiciel d'exercices kiné en Inde : prix en roupies de quatre éditeurs, outils étrangers en dollars ou en livres, calcul sur un an et questions à poser.",
+        faq: [
+          {
+            q: "Existe-t-il un logiciel de kinésithérapie gratuit en Inde ?",
+            a: "PlusPhysio affiche une formule gratuite jusqu'à 10 dossiers, PhysioDesk pour 3 patients et Rehab Guru pour 6 clients. EasyPhysio est gratuit pour le kiné, et c'est le patient qui paie l'accès.",
+          },
+          {
+            q: "Existe-t-il un logiciel d'exercices en hindi ?",
+            a: "Nous n'avons trouvé aucune langue indienne sur les pages lues. EasyPhysio n'en a pas non plus.",
+          },
+          {
+            q: "Ces prix comprennent-ils la GST ?",
+            a: "PhysioCare PMS indique que son prix la comprend. Les autres pages indiennes lues ne le disent pas : demandez le montant final.",
+          },
+          {
+            q: "Peut-on envoyer des vidéos d'exercices sans logiciel ?",
+            a: "Oui, par messagerie, mais vous suivez alors les séances et la douleur à la main. Notre guide pour [envoyer des exercices en vidéo](/guides/envoyer-exercices-video-patient) compare les solutions.",
+          },
+        ],
         sections: [
           {
-            heading: "Les prix affichés",
-            paragraphs: ["Relevés sur la page de chaque éditeur. Les taxes et les limites varient : vérifiez avant d'acheter."],
+            heading: "Les prix des logiciels indiens en roupies",
+            paragraphs: [
+              "Ce sont les prix affichés sur la page de chaque éditeur le 26 décembre 2026. Plusieurs de ces produits sont surtout des logiciels de cabinet : dossiers, factures et rendez-vous. La GST est la taxe indienne sur les ventes.",
+              "SmartPT affiche aussi 2 299 roupies pour 3 mois et 3 990 pour 6 mois, et dit que les programmes à domicile sont personnalisables. Les trois autres pages lues n'annoncent pas clairement de programme d'exercices à domicile : posez la question avant d'acheter.",
+            ],
             table: {
-              columns: ["Logiciel", "Prix affiché"],
+              columns: ["Logiciel", "Prix affiché", "Limites et taxe indiquées"],
               rows: [
-                ["PlusPhysio", "Gratuit pour 10 dossiers patients ; 9 948 ₹ par an, ou 24 900 ₹"],
-                ["SmartPT", "1 099 ₹ par mois, ou 5 999 ₹ pour 12 mois"],
-                ["PhysioCare PMS", "à partir de 699 ₹ par mois, GST comprise"],
-                ["Adrine", "999 ₹ par mois pour un cabinet"],
-                ["PhysioDesk", "gratuit pour 3 patients, puis 15, 25 ou 40 US$ par mois"],
-                ["Rehab My Patient", "à partir de 11,42 £ par mois, payé à l'année"],
-                ["Rehab Guru", "10 ou 20 £ par mois"],
-                ["SimpleSet", "14,24 US$ par utilisateur et par mois"],
-                ["Physitrack", "23,99 US$ par praticien et par mois"],
-                ["HEP2go", "inscription gratuite proposée"],
-                ["EasyPhysio (le nôtre)", "gratuit pour le physiothérapeute"],
+                ["PlusPhysio Basic", "Gratuit", "1 utilisateur, jusqu'à 10 dossiers patients"],
+                ["PlusPhysio Standard", "9 948 roupies par an (829 par mois)", "4 utilisateurs, 4 000 patients ; GST non précisée"],
+                ["PlusPhysio Premium", "24 900 roupies par an", "10 utilisateurs, 12 000 patients ; GST non précisée"],
+                ["SmartPT", "1 099 roupies pour 1 mois, 5 999 pour 12 mois", "Aucune limite de patients affichée ; GST non précisée"],
+                ["PhysioCare PMS", "699 roupies par mois", "Patients illimités, GST comprise, 10 jours d'essai"],
+                ["Adrine Clinic", "999 roupies par mois", "Patients illimités ; GST non précisée"],
               ],
             },
           },
           {
-            heading: "Gestion de cabinet ou exercices à domicile ?",
-            paragraphs: ["Plusieurs outils indiens servent surtout à la facturation, aux dossiers et aux rendez-vous. Si c'est votre besoin, EasyPhysio ne convient pas : il ne fait que le programme d'exercices, le suivi des séances et de la douleur, et la messagerie. Voyez la [page pour l'Inde](/home-exercise-software/india) (en anglais) pour ses limites et le prix côté patient."],
-          },
-        ],
-        sources: [
-          { label: "PlusPhysio : tarifs (lu le 25/12/2026)", url: IN_PLUS },
-          { label: "SmartPT : tarifs (lu le 25/12/2026)", url: IN_SMARTPT },
-          { label: "PhysioCare PMS : tarifs (lu le 25/12/2026)", url: IN_PCARE },
-          { label: "Adrine : tarifs (lu le 25/12/2026)", url: IN_ADRINE },
-          { label: "PhysioDesk : tarifs (lu le 25/12/2026)", url: IN_PDESK },
-          { label: "Rehab My Patient : tarifs (lu le 25/12/2026)", url: RMP },
-          { label: "Rehab Guru : tarifs (lu le 25/12/2026)", url: RGURU },
-          { label: "SimpleSet : tarifs (lu le 25/12/2026)", url: SIMPLESET },
-          { label: "Physitrack : tarifs (lu le 25/12/2026)", url: PHYSITRACK },
-          { label: "HEP2go (lu le 25/12/2026)", url: HEP2GO },
-        ],
-      },
-      en: {
-        title: "Physiotherapy exercise software in India: what it costs",
-        seoTitle: "Physiotherapy software in India: prices",
-        summary: "The Indian clinic tools we read start at about ₹699 to ₹1,099 a month; foreign exercise tools are priced in pounds or US dollars. EasyPhysio is free for the physiotherapist; the app has English but no Indian language.",
-        description: "Prices shown by PlusPhysio, SmartPT, PhysioCare PMS, Adrine, PhysioDesk and foreign tools, read on 25 December 2026.",
-        seoDescription: "Physiotherapy software prices in India, Indian and foreign tools, read on each vendor's own page on 25/12/2026.",
-        sections: [
-          {
-            heading: "Prices as each vendor shows them",
-            paragraphs: ["Read on each vendor's own page. Taxes and limits differ, so check before you buy."],
+            heading: "Les logiciels étrangers, en dollars ou en livres",
+            paragraphs: [
+              "Aucune de ces pages ne mentionne de langue indienne. Votre banque peut ajouter des frais de change aux prix en devise étrangère.",
+            ],
             table: {
-              columns: ["Software", "Price shown"],
+              columns: ["Logiciel", "Prix affiché", "Ce que dit la page"],
               rows: [
-                ["PlusPhysio", "Free for 10 patient records; ₹9,948 or ₹24,900 a year"],
-                ["SmartPT", "₹1,099 a month, or ₹5,999 for 12 months"],
-                ["PhysioCare PMS", "from ₹699 a month, GST included"],
-                ["Adrine", "₹999 a month for a clinic"],
-                ["PhysioDesk", "free for 3 patients, then US$15, 25 or 40 a month"],
-                ["Rehab My Patient", "from £11.42 a month, paid yearly"],
-                ["Rehab Guru", "£10 or £20 a month"],
-                ["SimpleSet", "US$14.24 per seat a month"],
-                ["Physitrack", "US$23.99 per practitioner a month"],
-                ["HEP2go", "free sign-up offered"],
-                ["EasyPhysio (ours)", "free for the physiotherapist"],
+                ["PhysioDesk", "Gratuit pour 3 patients, puis 15, 25 ou 40 US$ par mois", "Bibliothèque et programmes à domicile dans chaque formule"],
+                ["Rehab My Patient", "À partir de 11,42 £ par mois pour une personne", "Plus de 5 500 exercices, 14 jours d'essai"],
+                ["Rehab Guru", "10 ou 20 £ par mois, taxes en plus", "Formule gratuite pour 6 clients"],
+                ["SimpleSet", "14,24 US$ par utilisateur et par mois", "14 jours d'essai, carte exigée"],
+                ["Physitrack", "23,99 US$ par mois pour un praticien", "2 semaines d'essai, plus de 18 000 exercices"],
               ],
             },
           },
           {
-            heading: "Clinic management or home exercise?",
-            paragraphs: ["Several Indian tools are mainly for billing, records and appointments. If that is what you need, EasyPhysio is the wrong choice: it covers the exercise programme, session and pain follow-up, and messages. The [India page](/home-exercise-software/india) sets out its limits and what patients pay."],
+            heading: "Exemple : un an pour un kiné seul",
+            paragraphs: [
+              "Exemple : un kiné qui paie douze mois, aux prix ci-dessus. Les taxes non affichées par un éditeur ne sont pas ajoutées.",
+              "Payer SmartPT à l'année coûte 7 189 roupies de moins que douze mois payés un par un.",
+            ],
+            table: {
+              columns: ["Option", "Calcul", "Un an"],
+              rows: [
+                ["SmartPT, formule 12 mois", "un paiement", "5 999 roupies"],
+                ["PhysioCare PMS", "12 × 699", "8 388 roupies"],
+                ["PlusPhysio Standard", "un paiement annuel", "9 948 roupies"],
+                ["Adrine Clinic", "12 × 999", "11 988 roupies"],
+                ["SmartPT, au mois", "12 × 1 099", "13 188 roupies"],
+              ],
+            },
           },
           {
-            heading: "Four questions before you pick",
-            paragraphs: [],
+            heading: "Logiciel de cabinet ou application d'exercices ?",
+            paragraphs: [
+              "Si vous avez besoin de factures, d'agenda et de dossiers, prenez un logiciel de cabinet. EasyPhysio n'en fait pas. Il fait une seule chose : le programme d'exercices à domicile, avec environ 100 exercices filmés et vos propres vidéos, les séances cochées, le retour sur la douleur et la messagerie. Il marche dans le navigateur, en anglais, français, allemand, néerlandais et japonais.",
+              "Il est gratuit pour vous, sans limite de patients. Le patient paie l'accès : {trial} jours d'essai gratuit, puis {low} € à {high} € par mois, en euros. En Inde, vous ne pouvez pas y facturer de forfait de programme, car notre prestataire de paiement ne peut pas y verser d'argent aux kinés. Les données de santé sont hébergées en France et la connexion est gérée par un service situé aux États-Unis. Voyez [la démo](/demo) et [comment fonctionne un programme à domicile](/guides/programme-exercices-domicile-patient).",
+            ],
+          },
+          {
+            heading: "Les questions à envoyer à un éditeur avant de payer",
+            paragraphs: [
+              "Pour les données, lisez [les règles sur les données des patients en Inde](/guides/donnees-patients-physiotherapie-inde). Pour l'inscription, voyez [l'enregistrement NCAHP](/guides/enregistrement-ncahp-physiotherapeutes). Pour commencer sans formule payante, comparez les [logiciels d'exercices gratuits](/guides/logiciel-exercices-kine-gratuit).",
+              "Recopiez-les dans votre e-mail ou votre message. Envoyez-les en anglais à un éditeur indien.",
+            ],
             bullets: [
-              "Can your patient use it in the language they read? Ours is in English, French, German and Dutch, with no Indian language.",
-              "Where is patient data stored? Ours is in France.",
-              "Who pays, and in what currency?",
-              "Can you add your own exercise videos?",
+              "La GST est-elle comprise et aurai-je une facture avec GST ?",
+              "Mon patient voit-il les exercices sur téléphone, avec vidéo ?",
+              "Puis-je ajouter mes propres vidéos ?",
+              "Dans quelles langues le patient lit-il l'application ?",
+              "Où sont stockées les données, et puis-je les exporter et les supprimer ?",
+              "Que deviennent les données de mes patients si j'arrête de payer ?",
             ],
           },
         ],
         sources: [
-          { label: "PlusPhysio: pricing (read 25/12/2026)", url: IN_PLUS },
-          { label: "SmartPT: pricing (read 25/12/2026)", url: IN_SMARTPT },
-          { label: "PhysioCare PMS: pricing (read 25/12/2026)", url: IN_PCARE },
-          { label: "Adrine: pricing (read 25/12/2026)", url: IN_ADRINE },
-          { label: "PhysioDesk: pricing (read 25/12/2026)", url: IN_PDESK },
-          { label: "Rehab My Patient: pricing (read 25/12/2026)", url: RMP },
-          { label: "Rehab Guru: pricing (read 25/12/2026)", url: RGURU },
-          { label: "SimpleSet: pricing (read 25/12/2026)", url: SIMPLESET },
-          { label: "Physitrack: pricing (read 25/12/2026)", url: PHYSITRACK },
-          { label: "HEP2go (read 25/12/2026)", url: HEP2GO },
+          {
+            label: "PlusPhysio : tarifs, en anglais (lu le 26/12/2026)",
+            url: "https://www.plusphysio.com/pricing",
+          },
+          {
+            label: "SmartPT : tarifs, en anglais (lu le 26/12/2026)",
+            url: "https://www.smartpt.in/pricing",
+          },
+          {
+            label: "PhysioCare PMS : tarifs, en anglais (lu le 26/12/2026)",
+            url: "https://physiocarepms.com/pricing",
+          },
+          {
+            label: "Adrine : tarifs, en anglais (lu le 26/12/2026)",
+            url: "https://adrine.in/pricing",
+          },
+          {
+            label: "PhysioDesk : tarifs, en anglais (lu le 26/12/2026)",
+            url: "https://physiodesk.org/pricing",
+          },
+          {
+            label: "Rehab My Patient : tarifs, en anglais (lu le 26/12/2026)",
+            url: "https://www.rehabmypatient.com/pricing",
+          },
+          {
+            label: "Rehab Guru : tarifs, en anglais (lu le 26/12/2026)",
+            url: "https://www.rehabguru.com/pricing",
+          },
+          {
+            label: "SimpleSet : tarifs, en anglais (lu le 26/12/2026)",
+            url: "https://www.simpleset.net/pricing",
+          },
+          {
+            label: "Physitrack : tarifs, en anglais (lu le 26/12/2026)",
+            url: "https://www.physitrack.com/pricing",
+          },
+        ],
+      },
+      en: {
+        title:
+          "Physiotherapy exercise software in India: prices in rupees",
+        seoTitle:
+          "Physiotherapy exercise software in India: prices 2026",
+        summary:
+          "Paid month by month, the Indian practice software we read costs ₹699 to ₹1,099; a twelve-month plan can be cheaper. Foreign exercise tools are billed in dollars or pounds. EasyPhysio, which we make, is free for the physiotherapist, but it has no Indian language and no clinic billing.",
+        description:
+          "Prices shown by Indian and foreign vendors, a one-year cost calculation for a solo physiotherapist, and the questions to ask before paying.",
+        seoDescription:
+          "Physiotherapy exercise software in India: rupee prices from four vendors, foreign tools in dollars or pounds, a yearly cost example and what to ask first.",
+        faq: [
+          {
+            q: "Is there free physiotherapy software in India?",
+            a: "PlusPhysio shows a free plan for up to 10 patient records, PhysioDesk one for 3 patients and Rehab Guru one for 6 clients. EasyPhysio is free for the physiotherapist, and the patient pays for access.",
+          },
+          {
+            q: "Is there physiotherapy exercise software in Hindi?",
+            a: "We found no Indian language on the pages we read. EasyPhysio has none either.",
+          },
+          {
+            q: "Do these prices include GST?",
+            a: "PhysioCare PMS says its price includes GST. The other Indian pages we read do not say, so ask for the final amount.",
+          },
+          {
+            q: "Can I send exercise videos without any software?",
+            a: "Yes, by messaging app, but you then track sessions and pain by hand. Our guide on [sending exercise videos](/guides/envoyer-exercices-video-patient) compares the ways.",
+          },
+        ],
+        sections: [
+          {
+            heading: "Indian physiotherapy software prices in rupees",
+            paragraphs: [
+              "These are the prices on each vendor's own page on 26 December 2026. Several of these products are mainly clinic software for records, billing and appointments.",
+              "SmartPT also lists ₹2,299 for 3 months and ₹3,990 for 6 months, and says home exercise programmes can be customised. The other three pages we read do not clearly list a home exercise programme, so ask before buying.",
+            ],
+            table: {
+              columns: ["Software", "Price shown", "Limits and tax as stated"],
+              rows: [
+                ["PlusPhysio Basic", "Free", "1 user, up to 10 patient records"],
+                ["PlusPhysio Standard", "₹9,948 a year (₹829 a month)", "4 users, 4,000 patients; GST not stated"],
+                ["PlusPhysio Premium", "₹24,900 a year", "10 users, 12,000 patients; GST not stated"],
+                ["SmartPT", "₹1,099 for 1 month, ₹5,999 for 12 months", "No patient limit shown; GST not stated"],
+                ["PhysioCare PMS", "₹699 a month", "Unlimited patients, GST included, 10-day free trial"],
+                ["Adrine Clinic", "₹999 a month", "Unlimited patients; GST not stated"],
+              ],
+            },
+          },
+          {
+            heading: "Foreign exercise software, priced in dollars or pounds",
+            paragraphs: [
+              "None of the pages above mentions an Indian language. Your bank may add exchange fees on foreign prices.",
+            ],
+            table: {
+              columns: ["Software", "Price shown", "What the page says"],
+              rows: [
+                ["PhysioDesk", "Free for 3 patients, then US$15, 25 or 40 a month", "Exercise library and home programmes on every plan"],
+                ["Rehab My Patient", "From £11.42 a month for one person", "5,500+ exercises, 14-day trial"],
+                ["Rehab Guru", "£10 or £20 a month, taxes extra", "Free plan for 6 clients"],
+                ["SimpleSet", "US$14.24 per seat a month", "14-day trial, card required"],
+                ["Physitrack", "US$23.99 a month for one practitioner", "2-week trial, 18,000+ exercises"],
+              ],
+            },
+          },
+          {
+            heading: "Example: one year for a solo physiotherapist",
+            paragraphs: [
+              "Example: one physiotherapist, paying for twelve months, using the prices above. Taxes not shown by a vendor are not added.",
+              "Paying SmartPT for a year costs ₹7,189 less than paying month by month for twelve months.",
+            ],
+            table: {
+              columns: ["Option", "Calculation", "One year"],
+              rows: [
+                ["SmartPT, 12-month plan", "one payment", "₹5,999"],
+                ["PhysioCare PMS", "12 × 699", "₹8,388"],
+                ["PlusPhysio Standard", "one annual payment", "₹9,948"],
+                ["Adrine Clinic", "12 × 999", "₹11,988"],
+                ["SmartPT, month by month", "12 × 1,099", "₹13,188"],
+              ],
+            },
+          },
+          {
+            heading: "Clinic software or a home exercise app?",
+            paragraphs: [
+              "If you need bills, appointments and patient records, choose clinic software. EasyPhysio does not have them. It does one job: the exercise programme at home, with about 100 filmed exercises plus your own videos, sessions marked done, pain feedback and messages. It works in the browser, in English, French, German, Dutch and Japanese.",
+              "It is free for you with unlimited patients. Your patient pays for access: a {trial}-day free trial, then €{low} to €{high} a month, in euros. You cannot charge a programme fee through it in India, because our payment provider cannot pay physiotherapists there. Health data is hosted in France and sign-in is handled by a service in the United States. See [the demo](/demo) and [the India page](/en/home-exercise-software/india).",
+            ],
+          },
+          {
+            heading: "Questions to send a vendor before paying",
+            paragraphs: [
+              "For the data questions, read [patient data rules for physiotherapists in India](/guides/donnees-patients-physiotherapie-inde). For registration, see [NCAHP registration](/guides/enregistrement-ncahp-physiotherapeutes). To start with no paid plan, compare [free exercise software](/guides/logiciel-exercices-kine-gratuit).",
+              "Copy this into your email or WhatsApp message.",
+            ],
+            bullets: [
+              "Is GST included in the price, and will I get a GST invoice?",
+              "Can my patient see the exercises on a phone, with video?",
+              "Can I upload my own videos?",
+              "Which languages does the patient see?",
+              "Where is patient data stored, and can I export and delete it?",
+              "What happens to my patients' data if I stop paying?",
+            ],
+          },
+        ],
+        sources: [
+          {
+            label: "PlusPhysio: pricing (read 26/12/2026)",
+            url: "https://www.plusphysio.com/pricing",
+          },
+          {
+            label: "SmartPT: pricing (read 26/12/2026)",
+            url: "https://www.smartpt.in/pricing",
+          },
+          {
+            label: "PhysioCare PMS: pricing (read 26/12/2026)",
+            url: "https://physiocarepms.com/pricing",
+          },
+          {
+            label: "Adrine: pricing (read 26/12/2026)",
+            url: "https://adrine.in/pricing",
+          },
+          {
+            label: "PhysioDesk: pricing (read 26/12/2026)",
+            url: "https://physiodesk.org/pricing",
+          },
+          {
+            label: "Rehab My Patient: pricing (read 26/12/2026)",
+            url: "https://www.rehabmypatient.com/pricing",
+          },
+          {
+            label: "Rehab Guru: pricing (read 26/12/2026)",
+            url: "https://www.rehabguru.com/pricing",
+          },
+          {
+            label: "SimpleSet: pricing (read 26/12/2026)",
+            url: "https://www.simpleset.net/pricing",
+          },
+          {
+            label: "Physitrack: pricing (read 26/12/2026)",
+            url: "https://www.physitrack.com/pricing",
+          },
         ],
       },
     },
@@ -2498,8 +3437,8 @@ export const OVERSEAS_GUIDES: Guide[] = [
           {
             heading: "What should you ask the vendor?",
             paragraphs: [
-              "Send these questions by e-mail, so that you have the answers in writing.",
               "A vendor who cannot name the hosting country has answered the question.",
+              "Send these questions by e-mail, so that you have the answers in writing.",
             ],
             bullets: [
               "In which country, and with which hosting company, is the health data stored?",
@@ -2743,8 +3682,6 @@ export const OVERSEAS_GUIDES: Guide[] = [
 const APP8 = "https://www.legislation.gov.au/C2004A03712/latest/text";
 const OPC = "https://www.priv.gc.ca/en/privacy-topics/personal-information-transferred-across-borders/gl_dab_090127/";
 const IPC_FAQ = "https://www.ipc.on.ca/sites/default/files/legacy/2015/11/phipa-faq.pdf";
-const MOVEHEALTH = "https://valdperformance.com/products/movehealth";
-const VALD_PRIVACY = "https://www.vald.com/privacy-policy";
 const HK_ORD = "https://www.legco.gov.hk/yr2025/english/ord/2025ord033-e.pdf";
 const HK_LEGCO = "https://www.legco.gov.hk/yr2026/english/panels/hs/papers/hs20260320cb3-199-3-e.pdf";
 const HK_GUIDE = "https://www.healthbureau.gov.hk/phcc/rfs/assets/pdf/home/discipline-based_guidelines/clinical_guideline_on_first_contact_assessment_and_cross-disciplinary_management_approach_for_common_msk_problems.pdf";
@@ -2761,7 +3698,8 @@ OVERSEAS_GUIDES.push(
       fr: {
         title: "Physiothérapeute en Australie : envoyer des données de patients hors du pays",
         seoTitle: "Kiné en Australie : données de santé à l'étranger (APP 8)",
-        seoDescription: "Ce que l'Australian Privacy Principle 8 demande avant d'envoyer des données de patients à l'étranger, et les questions à poser à un logiciel.",
+        seoDescription:
+          "Données de patients envoyées hors d'Australie : ce que l'Australian Privacy Principle 8 demande au kiné, et les questions à poser à l'éditeur d'un logiciel.",
         description: "La règle australienne sur la communication de données à l'étranger (APP 8), et ce qu'un physiothérapeute doit vérifier avant d'utiliser un logiciel hébergé hors d'Australie.",
         summary: "Ce n'est pas interdit. L'APP 8.1 demande, avant de communiquer des données à un destinataire étranger, des mesures raisonnables pour qu'il respecte les principes australiens, et le cabinet peut rester responsable de ses manquements (article 16C). Information générale, pas un avis juridique.",
         sections: [
@@ -2845,8 +3783,10 @@ OVERSEAS_GUIDES.push(
       },
       en: {
         title: "Physiotherapists in Australia: sending patient data overseas",
-        seoTitle: "Physio patient data overseas: what APP 8 asks",
-        seoDescription: "What Australian Privacy Principle 8 asks before patient data goes overseas, and the questions to put to any physio software vendor.",
+        seoTitle:
+          "Physio patient data overseas: what APP 8 asks in Australia",
+        seoDescription:
+          "Sending physio patient data overseas from Australia: what Australian Privacy Principle 8 asks first, and the questions to put to any physio software vendor.",
         description: "Australia's rule on disclosing personal information overseas (APP 8), and what a physiotherapist should check before using software hosted outside the country.",
         summary: "It is not banned. APP 8.1 asks you to take reasonable steps, before disclosing information to an overseas recipient, so that the recipient does not breach the Australian Privacy Principles, and your practice can be held accountable for what they do (section 16C). General information, not legal advice.",
         sections: [
@@ -2938,8 +3878,10 @@ OVERSEAS_GUIDES.push(
     text: {
       fr: {
         title: "Physiothérapeute au Canada : héberger des données de patients hors du pays",
-        seoTitle: "Physio au Canada : données de santé à l'étranger",
-        seoDescription: "Ce que disent le Commissariat fédéral et celui de l'Ontario sur les données de santé traitées hors du Canada, et quoi vérifier.",
+        seoTitle:
+          "Physio au Canada : données de santé hébergées à l'étranger",
+        seoDescription:
+          "Données de santé traitées hors du Canada : ce que disent le Commissariat fédéral et celui de l'Ontario aux physiothérapeutes, et quoi vérifier dans un outil.",
         description: "La position du Commissariat à la protection de la vie privée du Canada et du commissaire de l'Ontario sur le traitement de données hors du pays.",
         summary: "Oui, c'est possible : ni la position fédérale ni celle de l'Ontario n'exigent que les données restent au Canada. Le Québec demande une évaluation écrite avant tout envoi hors de la province, l'Alberta une évaluation déposée auprès du commissaire pour les dépositaires de santé. Dans tous les cas, vous restez responsable. Information générale, pas un avis juridique.",
         sections: [
@@ -3031,8 +3973,10 @@ OVERSEAS_GUIDES.push(
       },
       en: {
         title: "Physiotherapists in Canada: keeping patient data outside the country",
-        seoTitle: "Canadian physio: patient data stored abroad",
-        seoDescription: "What the federal and Ontario privacy commissioners say about health information processed outside Canada, and what to check in any tool.",
+        seoTitle:
+          "Canadian physio: can patient data be stored abroad?",
+        seoDescription:
+          "Can a Canadian physio store patient data abroad? What the federal and Ontario privacy commissioners say about it, and what to check in any software first.",
         description: "The position of the Privacy Commissioner of Canada and Ontario's commissioner on processing personal and health information outside the country.",
         summary: "Yes, it can be done: neither the federal position nor Ontario's says the data must stay in Canada. Quebec asks for a written assessment before information leaves the province, and Alberta requires health custodians to file one with the commissioner. In every case you remain accountable. General information, not legal advice.",
         sections: [
@@ -3128,104 +4072,242 @@ OVERSEAS_GUIDES.push(
     slug: "alternative-movehealth",
     audience: "kine",
     published: "2026-12-25",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     text: {
       fr: {
-        title: "Alternative à MoveHealth (VALD) : deux outils gratuits pour le kiné, comparés",
-        seoTitle: "Alternative à MoveHealth : comparaison honnête",
-        seoDescription: "MoveHealth et EasyPhysio sont gratuits pour le praticien. Bibliothèque, appli, coût pour le patient, lieu des données : ce qui les sépare.",
-        description: "MoveHealth de VALD et EasyPhysio ne coûtent rien au praticien. Voici ce qui les sépare, y compris là où MoveHealth est nettement devant.",
-        summary: "Si vous voulez une très grande bibliothèque et des questionnaires, sans rien faire payer au patient, MoveHealth est le choix le plus simple. EasyPhysio convient si vous voulez des données de santé hébergées en France et un programme que le patient peut vous payer.",
+        title:
+          "Alternative à MoveHealth (VALD) : deux outils gratuits pour le kiné, comparés",
+        seoTitle:
+          "Alternative à MoveHealth : la comparaison pour le kiné",
+        seoDescription:
+          "Alternative à MoveHealth : deux outils gratuits pour le kiné, mais qui paie, où vont les données, quelle bibliothèque, et comment déplacer vos patients.",
+        description:
+          "MoveHealth et EasyPhysio ne coûtent rien au kiné. Ce qui les sépare : patient, bibliothèque, données, questionnaires, et comment changer sans risque.",
+        summary:
+          "EasyPhysio, que nous éditons, est une alternative à MoveHealth gratuite pour le kiné, mais c'est le patient qui paie l'accès. MoveHealth, de VALD, est annoncé gratuit, avec plus de 7 000 exercices et des questionnaires validés : c'est souvent le meilleur choix. EasyPhysio convient si vous voulez des données de santé hébergées en France et un patient qui n'a besoin que d'un navigateur.",
         sections: [
           {
-            heading: "La comparaison",
-            paragraphs: ["Les informations sur MoveHealth viennent de la page de l'éditeur et de sa politique de confidentialité, lues le 25/12/2026. Nous n'avons pas testé le produit."],
+            heading: "MoveHealth ou EasyPhysio, point par point",
+            paragraphs: [
+              "Les informations sur MoveHealth viennent de la page de l'éditeur et de sa politique de confidentialité, lues le 26/12/2026. Nous n'avons pas testé le produit.",
+              "MoveHealth montre aussi aux sportifs leurs résultats de tests faits avec le matériel VALD, comparés à des valeurs de référence. Si vous mesurez déjà avec ce matériel, c'est une vraie raison de le garder.",
+            ],
             table: {
               columns: ["Critère", "MoveHealth (VALD)", "EasyPhysio"],
               rows: [
-                ["Prix pour le praticien", "annoncé gratuit", "gratuit"],
-                ["Prix pour le patient", "l'éditeur n'en annonce pas", "rien jusqu'au 31 mars 2027, puis un accès payant en euros"],
-                ["Bibliothèque", "plus de 7 000 exercices annoncés", "une centaine d'exercices filmés, plus les vôtres"],
-                ["Questionnaires de résultats", "oui", "non (douleur après la séance seulement)"],
-                ["Côté patient", "applications iPhone et Android", "navigateur du téléphone (applications pas encore publiées)"],
-                ["Lieu des données", "peuvent être traitées en Australie, au Royaume-Uni, aux États-Unis et dans l'EEE", "données de santé en France, connexion gérée aux États-Unis"],
+                ["Prix pour le kiné", "Annoncé gratuit", "Gratuit, patients illimités"],
+                ["Prix pour le patient", "Aucun prix annoncé par l'éditeur", "{low} € à {high} € par mois, après {trial} jours d'essai"],
+                ["Bibliothèque", "Plus de 7 000 exercices annoncés", "Environ 100 filmés, plus vos vidéos"],
+                ["Questionnaires de résultats", "Questionnaires validés inclus", "Non, douleur notée après la séance"],
+                ["Côté patient", "Application MoveHealth", "Navigateur du téléphone ou de l'ordinateur"],
+                ["Ce que vous envoyez", "Programmes, questionnaires, documents", "Programmes, messages"],
+                ["Lieu des données", "Australie, Royaume-Uni, États-Unis et EEE", "Santé en France, connexion aux États-Unis"],
               ],
             },
           },
           {
-            heading: "Choisissez MoveHealth si",
-            paragraphs: [],
-            bullets: [
-              "vous voulez la plus grande bibliothèque ;",
-              "vous suivez des questionnaires validés ou des normes intégrées ;",
-              "vos patients ne doivent rien payer.",
+            heading: "Quel outil choisir selon votre situation ?",
+            paragraphs: [
+              "Repérez la ligne qui ressemble à votre situation.",
+              "Pour d'autres besoins, voyez le [comparatif des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine). Parmi les outils payants à grande bibliothèque : [Physitrack](/guides/alternative-physitrack) et [SimpleSet](/guides/alternative-simpleset).",
+            ],
+            table: {
+              columns: ["Votre situation", "Le plus adapté"],
+              rows: [
+                ["Vous testez des sportifs avec du matériel VALD", "MoveHealth"],
+                ["Vous suivez des scores de résultats sur plusieurs semaines", "MoveHealth"],
+                ["Vos patients ne doivent rien payer", "MoveHealth"],
+                ["Vous voulez garder les données de santé en France", "EasyPhysio"],
+                ["Vos patients refusent d'installer une application de plus", "EasyPhysio"],
+                ["Vous voulez être payé pour le suivi entre les séances", "EasyPhysio"],
+                ["Vous avez besoin de consultation vidéo", "Aucun des deux"],
+              ],
+            },
+          },
+          {
+            heading: "Que veut dire « gratuit » pour votre cabinet ?",
+            paragraphs: [
+              "Les deux outils coûtent 0 € au kiné, pour un praticien comme pour cinq, cette année et dans cinq ans aux conditions actuelles. Ce n'est pas le cas des outils payants : Exercise Pro Live demande 134 $ US par an pour un utilisateur et 445 $ US pour cinq, lus le même jour.",
+              "La différence porte sur le patient. MoveHealth n'annonce aucun frais pour lui. Avec EasyPhysio, le patient qui choisit le suivi paie l'accès à l'application, et vous pouvez ajouter un prix pour votre programme, {kine} € par mois par défaut ou zéro. Cet argent arrive sur votre compte, sans commission de notre part. Annoncez le coût avant la première connexion.",
             ],
           },
           {
-            heading: "Choisissez EasyPhysio si",
-            paragraphs: [],
+            heading: "Où vont les données des patients ?",
+            paragraphs: [
+              "La politique de confidentialité de VALD, datée d'octobre 2026, indique que les données peuvent être traitées en Australie, au Royaume-Uni, aux États-Unis et dans l'EEE, et que certains fournisseurs d'intelligence artificielle peuvent être ailleurs. Pour les patients de l'EEE et du Royaume-Uni, votre cabinet est responsable du traitement. À la fin de l'abonnement, VALD conserve, anonymise, supprime ou restitue les données selon les consignes du cabinet.",
+              "EasyPhysio héberge les données de santé en France chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds). Son service de connexion est aux États-Unis. Ceci est un résumé, pas un avis juridique : vérifiez vos obligations avec votre délégué à la protection des données.",
+            ],
+          },
+          {
+            heading: "Comment sortir de MoveHealth sans perdre vos patients ?",
+            paragraphs: [
+              "Faites-le lors d'un rendez-vous, sans surprise.",
+              "Pour essayer EasyPhysio, la [démo](/demo) utilise des patients fictifs et ne demande aucune inscription. Un exemple de message à adapter :",
+              "Exemple : « Je déplace vos exercices vers un nouvel outil. Votre programme actuel reste valable jusqu'à vendredi. Si le nouveau vous coûte quelque chose, je vous le dirai avant de commencer. »",
+              "Pour les outils payés par praticien, voyez les [alternatives à HEP2go](/guides/alternative-hep2go). En attendant, vous pouvez remettre nos [fiches d'exercices gratuites](/fiches-patients).",
+            ],
             bullets: [
-              "vous préférez des données de santé hébergées en France ;",
-              "vous voulez que le patient ouvre un lien sans installer d'application ;",
-              "vous voulez fixer un prix pour le suivi du programme (encaissement possible dans les pays couverts par Stripe).",
+              "Notez les programmes que vous réutilisez, puis vérifiez que chaque exercice existe dans le nouvel outil.",
+              "Gardez le compte MoveHealth ouvert jusqu'à la fin des programmes en cours.",
+              "Demandez à VALD comment récupérer vos données avant de fermer quoi que ce soit.",
+              "Décidez du sort des données des patients et notez-le.",
+              "Montrez le nouvel outil au patient sur son téléphone, pendant la séance.",
             ],
           },
         ],
         faq: [
-          { q: "MoveHealth est-il vraiment gratuit ?", a: "La page de l'éditeur le dit à plusieurs reprises et n'affiche pas de formule payante (lue le 25/12/2026). Vérifiez les conditions au moment de vous inscrire." },
+          {
+            q: "MoveHealth est-il vraiment gratuit ?",
+            a: "La page de l'éditeur le dit et n'affiche aucune formule payante (lue le 26/12/2026). Vérifiez les conditions à la création du compte VALD Hub.",
+          },
+          {
+            q: "Que faut-il pour inviter un patient dans MoveHealth ?",
+            a: "La page cite le nom, la date de naissance, le sexe et l'adresse e-mail, saisis dans votre compte VALD Hub.",
+          },
+          {
+            q: "Peut-on créer des supersets et des modèles dans MoveHealth ?",
+            a: "Oui. L'éditeur cite le glisser-déposer, les séries, répétitions, durées, matériel, supersets, modèles et l'attribution groupée.",
+          },
+          {
+            q: "MoveHealth contient-il de l'éducation du patient ?",
+            a: "Il annonce plus de 130 sujets rédigés par des praticiens.",
+          },
+          {
+            q: "Peut-on supprimer ses données MoveHealth ?",
+            a: "La politique indique que les données sont conservées jusqu'à leur suppression par le client ou la fin du contrat. Les demandes de suppression de compte vont à support@vald.com.",
+          },
         ],
         sources: [
-          { label: "VALD : page MoveHealth (lue le 25/12/2026)", url: MOVEHEALTH },
-          { label: "VALD : politique de confidentialité, mise à jour d'octobre 2026 (lue le 25/12/2026)", url: VALD_PRIVACY },
+          {
+            label: "VALD : page MoveHealth (lue le 26/12/2026)",
+            url: "https://valdperformance.com/products/movehealth",
+          },
+          {
+            label: "VALD : politique de confidentialité, mise à jour d'octobre 2026 (lue le 26/12/2026)",
+            url: "https://www.vald.com/privacy-policy",
+          },
+          {
+            label: "Exercise Pro Live : tarifs (lu le 26/12/2026)",
+            url: "https://www.exerciseprolive.com/hep-software-pricing/",
+          },
         ],
       },
       en: {
-        title: "MoveHealth alternative: two free tools for physios compared",
-        seoTitle: "MoveHealth alternative: an honest comparison",
-        seoDescription: "MoveHealth and EasyPhysio are both free for the practitioner. Library, patient app, patient cost and data location: where they differ.",
-        description: "VALD's MoveHealth and EasyPhysio cost the practitioner nothing. Here is where they differ, including where MoveHealth is clearly ahead.",
-        summary: "If you want a very large library and questionnaires, with nothing for the patient to pay, MoveHealth is the simpler choice. EasyPhysio suits you if you want health data held in France and a programme your patient can pay you for.",
+        title:
+          "MoveHealth alternative: two free tools for physios compared",
+        seoTitle:
+          "MoveHealth alternative for physios: an honest comparison",
+        seoDescription:
+          "MoveHealth alternative compared: free for the physio, but who pays, where the data goes, which library is bigger, and how to move your patients across.",
+        description:
+          "MoveHealth and EasyPhysio cost the physio nothing. Where they differ on patients, library, data and questionnaires, and how to switch safely.",
+        summary:
+          "If you want a MoveHealth alternative that also costs the physio nothing, EasyPhysio, which we make, is one, but your patient pays for access. MoveHealth from VALD is advertised as free, with over 7,000 exercises and validated questionnaires, so it is the better choice for many clinics. EasyPhysio suits you if you want health data hosted in France and patients who only need a browser.",
         sections: [
           {
-            heading: "Side by side",
-            paragraphs: ["MoveHealth details come from the vendor's product page and privacy policy, read on 25/12/2026. We have not tested the product."],
+            heading: "MoveHealth or EasyPhysio, side by side",
+            paragraphs: [
+              "MoveHealth facts come from the vendor's product page and privacy policy, read on 26 December 2026. We have not tested it.",
+              "MoveHealth also shows athletes test results from VALD equipment, compared with reference data. If you already measure with that equipment, this is a real reason to stay.",
+            ],
             table: {
               columns: ["Criterion", "MoveHealth (VALD)", "EasyPhysio"],
               rows: [
-                ["Price for the practitioner", "advertised as free", "free"],
-                ["Price for the patient", "none announced by the vendor", "nothing until 31 March 2027, then paid access in euros"],
-                ["Exercise library", "over 7,000 exercises advertised", "about a hundred filmed exercises, plus your own"],
-                ["Outcome questionnaires", "yes", "no (pain after the session only)"],
-                ["Patient side", "iPhone and Android apps", "the phone's browser (apps not published yet)"],
-                ["Data location", "may be processed in Australia, the UK, the US and the EEA", "health data in France, sign-in handled in the US"],
+                ["Price for the physio", "Advertised as free", "Free, unlimited patients"],
+                ["Price for the patient", "None shown by the vendor", "€{low} to €{high} a month, after a {trial}-day trial"],
+                ["Exercise library", "Over 7,000 advertised", "About 100 filmed, plus your own videos"],
+                ["Outcome questionnaires", "Validated ones included", "No, pain feedback after sessions"],
+                ["Patient side", "MoveHealth phone app", "Phone or computer browser"],
+                ["Sending content", "Programs, questionnaires, education", "Programs, messages"],
+                ["Data location", "Australia, UK, US and EEA", "Health data in France, sign-in in the US"],
               ],
             },
           },
           {
-            heading: "Choose MoveHealth if",
-            paragraphs: [],
-            bullets: [
-              "you want the largest library;",
-              "you track validated questionnaires or built-in norms;",
-              "your patients should pay nothing.",
+            heading: "Who should pick which tool?",
+            paragraphs: [
+              "Read the rows and take the one that sounds like your week.",
+              "For the last row, or for other needs, see the [full comparison of exercise software](/guides/comparatif-logiciel-exercices-kine). Paid options with larger libraries include [Physitrack](/guides/alternative-physitrack) and [SimpleSet](/guides/alternative-simpleset).",
+            ],
+            table: {
+              columns: ["Your situation", "Better fit"],
+              rows: [
+                ["You test athletes with VALD equipment", "MoveHealth"],
+                ["You track outcome scores over weeks", "MoveHealth"],
+                ["Your patients should pay nothing", "MoveHealth"],
+                ["You want health data kept in France", "EasyPhysio"],
+                ["Patients refuse to install another app", "EasyPhysio"],
+                ["You want to be paid for follow-up between sessions", "EasyPhysio"],
+                ["You need video visits or US remote monitoring billing", "Neither of these two"],
+              ],
+            },
+          },
+          {
+            heading: "What does \"free\" mean for your clinic?",
+            paragraphs: [
+              "Both tools cost the physio €0 for one clinician or five, this year and in five years at today's terms. Paid tools do not: Exercise Pro Live asks US$134 a year for one user and US$445 for five, read on the same day.",
+              "The difference lies with the patient. MoveHealth shows no charge for them. With EasyPhysio, a patient who chooses follow-up pays for app access, and you may add a price for your program, €{kine} a month by default or zero. It goes to your own account with no commission from us. Say the cost out loud before the first login.",
             ],
           },
           {
-            heading: "Choose EasyPhysio if",
-            paragraphs: [],
+            heading: "Where does patient data go?",
+            paragraphs: [
+              "VALD's privacy policy, dated October 2026, says it may process data in Australia, the UK, the US and EEA countries, with some AI providers possibly elsewhere. It names your clinic as the controller for patients in the EEA and UK. When the subscription ends, VALD keeps, anonymises, deletes or returns data as the clinic instructs.",
+              "EasyPhysio hosts health data in France with certified health hosting. Its sign-in identity service is in the US. This is a summary, not legal advice: check your own duties with your data officer.",
+            ],
+          },
+          {
+            heading: "How to move patients off MoveHealth",
+            paragraphs: [
+              "Do it at a visit, not by surprise.",
+              "If you want to try our side first, the [demo](/demo) uses fictional patients and needs no sign-up. An example of a message to adapt:",
+              "Example: \"I am moving your exercises to a new tool. Your current program stays valid until Friday. If the new one costs you anything, I will say so before you start.\"",
+              "To compare tools priced per clinician, see [HEP2go alternatives](/guides/alternative-hep2go). For a sheet to hand out meanwhile, use our [free exercise sheets](/fiches-patients). For UK rules, see [exercise software for UK physios](/en/home-exercise-software/uk).",
+            ],
             bullets: [
-              "you prefer health data held in France;",
-              "you want patients to open a link without installing an app;",
-              "you want to set a price for the programme (you can be paid in countries Stripe covers).",
+              "Write down the programs you reuse, then check each exercise exists in the new tool.",
+              "Keep the MoveHealth account open until current programs finish.",
+              "Ask VALD how to get your records out before you close anything.",
+              "Decide what happens to patient data and write it down.",
+              "Show the patient the new tool on their phone while they are with you.",
             ],
           },
         ],
         faq: [
-          { q: "Is MoveHealth really free?", a: "The vendor page says so repeatedly and shows no paid tier (read 25/12/2026). Check the terms when you sign up." },
+          {
+            q: "Is MoveHealth really free?",
+            a: "The product page says so and shows no paid plan (read 26/12/2026). Check the terms when you create the VALD Hub account.",
+          },
+          {
+            q: "What do you need to invite a patient to MoveHealth?",
+            a: "The page lists name, date of birth, sex and email address, entered in your VALD Hub account.",
+          },
+          {
+            q: "Can MoveHealth build supersets and templates?",
+            a: "Yes. The vendor lists drag and drop, sets, reps, time, equipment, supersets, templates and bulk assignment.",
+          },
+          {
+            q: "Does MoveHealth include patient education?",
+            a: "It advertises more than 130 education topics written by practitioners.",
+          },
+          {
+            q: "Can a clinic delete its MoveHealth data?",
+            a: "The policy says client data is kept until the client deletes it or the agreement ends. Account deletion requests go to support@vald.com.",
+          },
         ],
         sources: [
-          { label: "VALD: MoveHealth product page (read 25/12/2026)", url: MOVEHEALTH },
-          { label: "VALD: privacy policy, updated October 2026 (read 25/12/2026)", url: VALD_PRIVACY },
+          {
+            label: "VALD: MoveHealth product page (read 26/12/2026)",
+            url: "https://valdperformance.com/products/movehealth",
+          },
+          {
+            label: "VALD: privacy policy, updated October 2026 (read 26/12/2026)",
+            url: "https://www.vald.com/privacy-policy",
+          },
+          {
+            label: "Exercise Pro Live: pricing (read 26/12/2026)",
+            url: "https://www.exerciseprolive.com/hep-software-pricing/",
+          },
         ],
       },
     },
@@ -3238,8 +4320,10 @@ OVERSEAS_GUIDES.push(
     text: {
       fr: {
         title: "Kiné à Hong Kong : faut-il encore une ordonnance ?",
-        seoTitle: "Accès direct au physiothérapeute à Hong Kong",
-        seoDescription: "Depuis le 25 juillet 2025, on peut voir un physiothérapeute sans lettre d'adressage à Hong Kong, dans certaines circonstances seulement.",
+        seoTitle:
+          "Accès direct au physiothérapeute à Hong Kong : les règles",
+        seoDescription:
+          "Accès direct au physiothérapeute à Hong Kong : depuis le 25 juillet 2025, une séance sans lettre d'adressage est possible, mais seulement dans certains cas.",
         description: "Ce que l'ordonnance de 2025 a changé à Hong Kong, et les circonstances où un patient peut consulter un physiothérapeute sans adressage.",
         summary: "Pas toujours. Depuis le 25 juillet 2025, la loi permet de consulter un physiothérapeute sans adressage, mais seulement dans des circonstances précises.",
         sections: [
@@ -3344,8 +4428,10 @@ OVERSEAS_GUIDES.push(
       },
       en: {
         title: "Physiotherapy in Hong Kong: do you still need a referral?",
-        seoTitle: "Direct access to physiotherapy in Hong Kong",
-        seoDescription: "Since 25 July 2025 you can see a physiotherapist in Hong Kong without a referral, but only in specified circumstances. What they are.",
+        seoTitle:
+          "Direct access to physiotherapy in Hong Kong: the rules",
+        seoDescription:
+          "Direct access to physiotherapy in Hong Kong: since 25 July 2025 you can see a physiotherapist without a referral, but only in set circumstances. The list.",
         description: "What the 2025 ordinance changed in Hong Kong, and when a patient can see a physiotherapist without a referral.",
         summary: "Not always. Since 25 July 2025 the law lets you see a physiotherapist without a referral, but only in specified circumstances.",
         sections: [
@@ -3458,8 +4544,10 @@ OVERSEAS_GUIDES.push(
     text: {
       fr: {
         title: "États-Unis : faut-il un BAA pour un logiciel d'exercices à domicile ?",
-        seoTitle: "Logiciel d'exercices et HIPAA : faut-il un BAA ?",
-        seoDescription: "Quand un éditeur de logiciel d'exercices est un business associate au sens de la HIPAA, et pourquoi EasyPhysio n'est pas fait pour ce cas.",
+        seoTitle:
+          "Logiciel d'exercices et HIPAA : faut-il un contrat BAA ?",
+        seoDescription:
+          "Logiciel d'exercices et HIPAA : quand l'éditeur devient business associate, que lui demander avant de signer, et pourquoi EasyPhysio n'est pas fait pour ce cas.",
         description: "La définition du business associate dans la réglementation HIPAA, et ce qu'elle implique pour un logiciel qui envoie des programmes à vos patients.",
         summary: "Si vous êtes une « covered entity » et qu'un éditeur reçoit ou conserve pour vous des informations de santé protégées, il est en principe votre business associate et il vous faut un accord écrit (BAA). EasyPhysio n'en signe pas. Information générale, pas un avis juridique.",
         sections: [
@@ -3533,8 +4621,10 @@ OVERSEAS_GUIDES.push(
       },
       en: {
         title: "Do you need a BAA for home exercise program software?",
-        seoTitle: "HIPAA and exercise software: do you need a BAA?",
-        seoDescription: "When a home exercise software vendor is a business associate under HIPAA, what to ask it, and why EasyPhysio is not built for that case.",
+        seoTitle:
+          "HIPAA and home exercise software: do you need a BAA?",
+        seoDescription:
+          "HIPAA and home exercise software: when the vendor is a business associate, what to ask before you sign, and why EasyPhysio is not built for that case.",
         description: "How the HIPAA rules define a business associate, and what that means for software that sends exercise programmes to your patients.",
         summary: "If you are a covered entity and a vendor receives or keeps protected health information for you, it is generally your business associate and you need a written agreement (a BAA). EasyPhysio does not sign one. General information, not legal advice.",
         sections: [
@@ -3615,279 +4705,305 @@ OVERSEAS_GUIDES.push(
     slug: "prix-seance-kine-prive-royaume-uni",
     audience: "patient",
     published: "2026-12-25",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     text: {
       fr: {
-        title: "Prix d'une séance de kiné privée au Royaume-Uni",
-        seoTitle: "Prix d'un kiné privé au Royaume-Uni (2026)",
-        seoDescription: "Hors Londres, 9 tarifs publiés : premier bilan de 45 minutes entre 65 et 82,50 £, suivi de 30 minutes entre 49 et 60 £. Lu le 25/12/2026.",
-        description: "Les tarifs publiés par neuf structures en Angleterre, en Écosse, au pays de Galles et en Irlande du Nord.",
-        summary: "Hors Londres, dans les tarifs lus le 25/12/2026, un premier rendez-vous de 45 minutes coûte 65 à 82,50 £ et un suivi de 30 minutes 49 à 60 £. La physiothérapie du NHS est gratuite, avec parfois une longue attente.",
+        title:
+          "Prix d'une séance de kiné privée au Royaume-Uni",
+        seoTitle:
+          "Prix d'un kiné privé au Royaume-Uni (2026) : les tarifs",
+        seoDescription:
+          "Prix d'un kiné privé au Royaume-Uni : les tarifs publiés par neuf structures, le coût d'une série ou d'une année de rendez-vous et la voie gratuite du NHS.",
+        description:
+          "Les tarifs publiés par neuf structures en Angleterre, en Écosse, au pays de Galles et en Irlande du Nord, et ce que coûtent plusieurs rendez-vous.",
+        summary:
+          "Hors Londres, le prix d'un kiné privé au Royaume-Uni dans les tarifs lus est de 65 à 82,50 £ pour un premier rendez-vous de 45 minutes et de 49 à 60 £ pour un suivi de 30 minutes. Un premier rendez-vous et cinq suivis font environ 310 à 383 £. La physiothérapie du NHS est gratuite, avec parfois une longue attente.",
         sections: [
           {
-            heading: "Les tarifs lus",
+            heading: "Combien prend un kiné privé ?",
             paragraphs: [
-              "Neuf structures qui publient leurs prix. Ce n'est pas une moyenne nationale."
+              "Voici neuf structures qui publient leurs prix, lus le 26/12/2026. C'est un échantillon, pas une moyenne nationale. Au Royaume-Uni, le métier s'appelle « physiotherapist ».",
+              "Un praticien confirmé ou spécialiste coûte souvent plus : chez The Independent Physiotherapy Service, un premier rendez-vous spécialisé est à 105 £. Un suivi plus long coûte aussi davantage.",
             ],
             table: {
-              columns: [
-                "Structure",
-                "Premier rendez-vous",
-                "Suivi"
-              ],
+              columns: ["Structure", "Premier rendez-vous", "Suivi"],
               rows: [
-                [
-                  "Complete Physio, London",
-                  "£125 (45 min)",
-                  "£95 (30 min)"
-                ],
-                [
-                  "Loughborough University clinic",
-                  "£66 (environ 45 min)",
-                  "£54 (30 min)"
-                ],
-                [
-                  "Edinburgh Sports + Spinal",
-                  "£80 (45 min)",
-                  "£60 (30 min)"
-                ],
-                [
-                  "Prime Sports Physio, Edinburgh area",
-                  "£75 (jusqu'à 45 min)",
-                  "£55 (jusqu'à 30 min)"
-                ],
-                [
-                  "Nuffield Health Cardiff Bay",
-                  "£72 (45 min), non-adhérent",
-                  "£49 (30 min)"
-                ],
-                [
-                  "The Independent Physiotherapy Service, Wales",
-                  "£82.50 (45 min)",
-                  "£55 (30 min)"
-                ],
-                [
-                  "Belfast Back Care",
-                  "£65 (45 min)",
-                  "£49 (30 min)"
-                ],
-                [
-                  "Lower Limb Clinic, Belfast",
-                  "£70 (45 min)",
-                  "£55 (30 min)"
-                ],
-                [
-                  "Kingsbridge at Queen's PEC, Belfast",
-                  "£59 (durée non indiquée)",
-                  "£54"
-                ]
-              ]
-            }
+                ["Complete Physio, Londres", "125 £ (45 min)", "95 £ (30 min)"],
+                ["Clinique de l'université de Loughborough, tarif tout public", "66 £ (environ 45 min)", "54 £ (30 min)"],
+                ["Edinburgh Sports + Spinal", "80 £ (45 min)", "60 £ (30 min)"],
+                ["Prime Sports Physio, région d'Édimbourg", "75 £ (jusqu'à 45 min)", "55 £ (jusqu'à 30 min)"],
+                ["Nuffield Health Cardiff Bay, non-adhérent", "72 £ (45 min)", "49 £ (30 min)"],
+                ["The Independent Physiotherapy Service, sud du pays de Galles", "82,50 £ (45 min)", "55 £ (30 min)"],
+                ["Belfast Back Care", "65 £ (45 min)", "49 £ (30 min)"],
+                ["Lower Limb Clinic, Belfast", "70 £ (45 min)", "55 £ (30 min)"],
+                ["Kingsbridge au Queen's PEC, Belfast", "59 £ (durée non indiquée)", "54 £"],
+              ],
+            },
           },
           {
-            heading: "Passer par le NHS",
+            heading: "Combien coûte une série ou une année ?",
             paragraphs: [
-              "Le NHS indique que la physiothérapie y est gratuite, mais que la liste d'attente peut être longue. Dans de nombreuses zones, on peut s'adresser au service musculo-squelettique sans passer par son médecin généraliste."
-            ]
+              "Nous avons multiplié les prix ci-dessus. Le nombre de rendez-vous est un exemple, pas un conseil sur ce qu'il vous faut. Les deux colonnes hors Londres prennent le bas et le haut de la fourchette, qui ne viennent pas toujours du même cabinet. Kingsbridge est écarté faute de durée.",
+              "Pour situer, l'assureur AXA Health écrit que ses adhérents reçoivent en moyenne 5,5 séances par problème de santé. C'est l'historique d'un assureur, pas un objectif pour vous. La dernière ligne représente à peu près un rendez-vous par mois pendant un an.",
+            ],
+            table: {
+              columns: ["Rendez-vous", "Hors Londres, bas", "Hors Londres, haut", "Le cabinet londonien"],
+              rows: [
+                ["1 premier seul", "65 £", "82,50 £", "125 £"],
+                ["1 premier et 3 suivis", "212 £", "262,50 £", "410 £"],
+                ["1 premier et 5 suivis", "310 £", "382,50 £", "600 £"],
+                ["1 premier et 11 suivis", "604 £", "742,50 £", "1 170 £"],
+              ],
+            },
           },
           {
-            heading: "Avant de réserver",
-            paragraphs: [],
+            heading: "Les forfaits de séances font-ils économiser ?",
+            paragraphs: [
+              "Un peu. Edinburgh Sports + Spinal affiche six suivis de 30 minutes à 324 £, contre 360 £ à l'unité. Prime Sports Physio en affiche six à 297 £, contre 330 £. Avant de payer d'avance, demandez ce que deviennent les séances non utilisées et si elles expirent.",
+              "Lisez aussi la règle d'annulation. Complete Physio et Prime Sports Physio facturent la totalité d'un rendez-vous annulé moins de 24 heures avant.",
+            ],
+          },
+          {
+            heading: "La physiothérapie est-elle gratuite au NHS ?",
+            paragraphs: [
+              "Oui. Le NHS l'indique, tout en prévenant que la liste d'attente peut être longue. Dans de nombreuses zones, on s'adresse directement au service musculo-squelettique de proximité sans passer par un médecin généraliste.",
+              "Le NHS conseille de choisir en privé un praticien « chartered » (MCSP après son nom) et inscrit au Health and Care Professions Council. Vous pouvez [vérifier l'inscription au registre](/guides/verifier-inscription-physiotherapeute-royaume-uni-irlande) avant de réserver.",
+            ],
+          },
+          {
+            heading: "L'assurance santé rembourse-t-elle ?",
+            paragraphs: [
+              "Les kinés peuvent lire [ce que les assureurs britanniques demandent pour les reconnaître](/guides/reconnaissance-assureurs-physiotherapeute-royaume-uni).",
+              "Cela dépend du contrat. Appelez l'assureur avant le premier rendez-vous et demandez :",
+            ],
             bullets: [
-              "Demandez la durée du premier rendez-vous et du suivi : elle change d'une structure à l'autre.",
-              "Si vous avez une assurance santé, demandez à l'assureur quels praticiens il reconnaît avant de réserver.",
-              "Vérifiez [l'inscription du praticien au registre](/guides/verifier-inscription-physiotherapeute-royaume-uni-irlande)."
-            ]
-          }
+              "s'il faut l'avis d'un médecin ou un numéro d'autorisation ;",
+              "si ce praticien est reconnu ;",
+              "combien de séances ou quel montant sont couverts ;",
+              "ce qui reste à votre charge, comme une franchise.",
+            ],
+          },
+          {
+            heading: "Si vous êtes kiné et fixez votre tarif",
+            paragraphs: [
+              "Prenez le tableau comme repère, puis regardez les cabinets proches : un échantillon de neuf ne fixe pas votre prix. Indiquez la durée de chaque rendez-vous, car les listes diffèrent.",
+              "Le travail entre les rendez-vous figure rarement dans ces tarifs. EasyPhysio, que nous éditons, permet d'envoyer un programme à domicile en vidéo ; il est gratuit pour le kiné et le patient le paie à part. Il ne gère ni les rendez-vous ni la facturation aux assureurs. Vous pouvez [essayer la démo](/demo) ou lire comment [construire un programme d'exercices à domicile](/guides/programme-exercices-domicile-patient).",
+            ],
+          },
         ],
         faq: [
           {
-            q: "Combien coûte un kiné privé au Royaume-Uni ?",
-            a: "Hors Londres, 65 à 82,50 £ pour un premier rendez-vous de 45 minutes dans les tarifs lus le 25/12/2026. Le cabinet londonien lu demande 125 £."
+            q: "Pourquoi les tarifs londoniens sont-ils plus hauts ?",
+            a: "Nous n'avons lu qu'un cabinet à Londres : impossible de mesurer l'écart pour la ville. Sa liste affiche un tarif plus élevé et plusieurs tarifs de spécialistes au-dessus du tarif courant.",
           },
           {
-            q: "La kinésithérapie est-elle gratuite au NHS ?",
-            a: "Oui, selon le NHS, avec parfois une longue attente."
-          }
+            q: "Faut-il une ordonnance pour voir un kiné en privé ?",
+            a: "Lower Limb Clinic indique qu'aucune lettre d'un médecin n'est nécessaire chez elle. Un assureur peut tout de même en demander une avant de payer.",
+          },
+          {
+            q: "Existe-t-il des consultations en vidéo ?",
+            a: "Le NHS indique que certains praticiens proposent des rendez-vous par téléphone ou en vidéo. Demandez le tarif de ce format au cabinet.",
+          },
+          {
+            q: "Un kiné peut-il venir à domicile ?",
+            a: "Le NHS indique que c'est parfois possible si votre état vous empêche de vous déplacer. Les visites privées ont leurs propres tarifs, absents de notre tableau.",
+          },
         ],
         sources: [
           {
-            label: "Complete Physio, London : page des tarifs (lue le 25/12/2026)",
-            url: "https://complete-physio.co.uk/pricing/"
+            label: "Complete Physio, Londres : page des tarifs (lue le 26/12/2026)",
+            url: "https://complete-physio.co.uk/pricing/",
           },
           {
-            label: "Loughborough University clinic : page des tarifs (lue le 25/12/2026)",
-            url: "https://www.lboro.ac.uk/sport/physiotherapy-clinic/prices/"
+            label: "Clinique de l'université de Loughborough : page des tarifs (lue le 26/12/2026)",
+            url: "https://www.lboro.ac.uk/sport/physiotherapy-clinic/prices/",
           },
           {
-            label: "Edinburgh Sports + Spinal : page des tarifs (lue le 25/12/2026)",
-            url: "https://physiotherapistsedinburgh.co.uk/prices-2026/"
+            label: "Edinburgh Sports + Spinal : page des tarifs (lue le 26/12/2026)",
+            url: "https://physiotherapistsedinburgh.co.uk/prices-2026/",
           },
           {
-            label: "Prime Sports Physio, Edinburgh area : page des tarifs (lue le 25/12/2026)",
-            url: "https://primesportsphysio.co.uk/pricing/"
+            label: "Prime Sports Physio : page des tarifs (lue le 26/12/2026)",
+            url: "https://primesportsphysio.co.uk/pricing/",
           },
           {
-            label: "Nuffield Health Cardiff Bay : page des tarifs (lue le 25/12/2026)",
-            url: "https://www.nuffieldhealth.com/physiotherapy/cardiff-bay"
+            label: "Nuffield Health Cardiff Bay : page des tarifs (lue le 26/12/2026)",
+            url: "https://www.nuffieldhealth.com/physiotherapy/cardiff-bay",
           },
           {
-            label: "The Independent Physiotherapy Service, Wales : page des tarifs (lue le 25/12/2026)",
-            url: "https://www.theips.co.uk/fees.html"
+            label: "The Independent Physiotherapy Service : page des tarifs (lue le 26/12/2026)",
+            url: "https://www.theips.co.uk/fees.html",
           },
           {
-            label: "Belfast Back Care : page des tarifs (lue le 25/12/2026)",
-            url: "http://www.belfastbackcare.com/pricing/"
+            label: "Belfast Back Care : page des tarifs (lue le 26/12/2026)",
+            url: "http://www.belfastbackcare.com/pricing/",
           },
           {
-            label: "Lower Limb Clinic, Belfast : page des tarifs (lue le 25/12/2026)",
-            url: "https://www.lower-limb.com/services/physiotherapy"
+            label: "Lower Limb Clinic, Belfast : page des tarifs (lue le 26/12/2026)",
+            url: "https://www.lower-limb.com/services/physiotherapy",
           },
           {
-            label: "Kingsbridge at Queen's PEC, Belfast : page des tarifs (lue le 25/12/2026)",
-            url: "https://kingsbridgeprivatehospital.com/services/sports-injury-clinic/"
+            label: "Kingsbridge au Queen's PEC, Belfast : page des tarifs (lue le 26/12/2026)",
+            url: "https://kingsbridgeprivatehospital.com/services/sports-injury-clinic/",
           },
           {
-            label: "NHS : physiothérapie (page revue le 3 avril 2025, lue le 25/12/2026)",
-            url: "https://www.nhs.uk/tests-and-treatments/physiotherapy/"
-          }
-        ]
+            label: "NHS : physiothérapie, en anglais (page revue le 3 avril 2025, lue le 26/12/2026)",
+            url: "https://www.nhs.uk/tests-and-treatments/physiotherapy/",
+          },
+          {
+            label: "AXA Health : conditions de reconnaissance des physiothérapeutes, en anglais (lu le 26/12/2026)",
+            url: "https://provider.axahealth.co.uk/newasset/provider/pdfs/tor-physio-osteo-chiro-dec-26.pdf",
+          },
+        ],
       },
       en: {
-        title: "How much does private physiotherapy cost in the UK?",
-        seoTitle: "Private physio prices in the UK (2026)",
-        seoDescription: "Outside London, 9 published price lists: £65 to £82.50 for a 45 minute first visit, £49 to £60 for a 30 minute follow-up. Read 25/12/2026.",
-        description: "Published prices from nine providers in England, Scotland, Wales and Northern Ireland.",
-        summary: "Outside London, in the price lists read on 25/12/2026, a 45 minute first appointment costs £65 to £82.50 and a 30 minute follow-up £49 to £60. NHS physiotherapy is free, sometimes with a long wait.",
+        title:
+          "How much does private physiotherapy cost in the UK?",
+        seoTitle:
+          "Private physio cost in the UK (2026): published prices",
+        seoDescription:
+          "Private physio cost in the UK: published prices from nine providers, what a course or a year of visits adds up to, and how to get physio free on the NHS.",
+        description:
+          "Prices published by nine providers in England, Scotland, Wales and Northern Ireland, and what several visits add up to.",
+        summary:
+          "Outside London, the price lists we read show £65 to £82.50 for a first 45-minute appointment and £49 to £60 for a 30-minute follow-up. A first visit and five follow-ups therefore come to about £310 to £383. NHS physiotherapy is free, sometimes with a long wait.",
         sections: [
           {
-            heading: "Published prices",
+            heading: "What do private physios charge?",
             paragraphs: [
-              "Nine providers that publish their prices. This is a sample, not a national average."
+              "These are nine providers that publish prices, read on 26/12/2026. It is a sample, not a national average.",
+              "Senior or specialist appointments often cost more: at The Independent Physiotherapy Service a specialist first visit is £105. Longer follow-ups also cost more.",
             ],
             table: {
-              columns: [
-                "Provider",
-                "First appointment",
-                "Follow-up"
-              ],
+              columns: ["Provider", "First appointment", "Follow-up"],
               rows: [
-                [
-                  "Complete Physio, London",
-                  "£125 (45 min)",
-                  "£95 (30 min)"
-                ],
-                [
-                  "Loughborough University clinic",
-                  "£66 (about 45 min)",
-                  "£54 (30 min)"
-                ],
-                [
-                  "Edinburgh Sports + Spinal",
-                  "£80 (45 min)",
-                  "£60 (30 min)"
-                ],
-                [
-                  "Prime Sports Physio, Edinburgh area",
-                  "£75 (up to 45 min)",
-                  "£55 (up to 30 min)"
-                ],
-                [
-                  "Nuffield Health Cardiff Bay",
-                  "£72 (45 min), non-member",
-                  "£49 (30 min)"
-                ],
-                [
-                  "The Independent Physiotherapy Service, Wales",
-                  "£82.50 (45 min)",
-                  "£55 (30 min)"
-                ],
-                [
-                  "Belfast Back Care",
-                  "£65 (45 min)",
-                  "£49 (30 min)"
-                ],
-                [
-                  "Lower Limb Clinic, Belfast",
-                  "£70 (45 min)",
-                  "£55 (30 min)"
-                ],
-                [
-                  "Kingsbridge at Queen's PEC, Belfast",
-                  "£59 (length not shown)",
-                  "£54"
-                ]
-              ]
-            }
+                ["Complete Physio, London", "£125 (45 min)", "£95 (30 min)"],
+                ["Loughborough University clinic, community rate", "£66 (about 45 min)", "£54 (30 min)"],
+                ["Edinburgh Sports + Spinal", "£80 (45 min)", "£60 (30 min)"],
+                ["Prime Sports Physio, Edinburgh area", "£75 (up to 45 min)", "£55 (up to 30 min)"],
+                ["Nuffield Health Cardiff Bay, non-member", "£72 (45 min)", "£49 (30 min)"],
+                ["The Independent Physiotherapy Service, South Wales", "£82.50 (45 min)", "£55 (30 min)"],
+                ["Belfast Back Care", "£65 (45 min)", "£49 (30 min)"],
+                ["Lower Limb Clinic, Belfast", "£70 (45 min)", "£55 (30 min)"],
+                ["Kingsbridge at Queen's PEC, Belfast", "£59 (length not shown)", "£54"],
+              ],
+            },
           },
           {
-            heading: "Going through the NHS",
+            heading: "What does a course or a year add up to?",
             paragraphs: [
-              "The NHS says physiotherapy is free on the NHS but there may be a long waiting list. In many areas you can refer yourself to community musculoskeletal services without seeing a GP first."
-            ]
+              "We multiplied the prices above. The number of visits is an example, not advice on how many you need. The two \"outside London\" columns take the lowest and highest prices in the range, which do not all come from the same clinic. Kingsbridge is left out because it shows no length.",
+              "For scale, AXA Health writes that its members generally receive an average of 5.5 sessions for each condition. That is one insurer's claims history, not a target for you. The last row is roughly one visit a month for a year.",
+            ],
+            table: {
+              columns: ["Visits", "Outside London, low", "Outside London, high", "The London clinic"],
+              rows: [
+                ["1 first only", "£65", "£82.50", "£125"],
+                ["1 first and 3 follow-ups", "£212", "£262.50", "£410"],
+                ["1 first and 5 follow-ups", "£310", "£382.50", "£600"],
+                ["1 first and 11 follow-ups", "£604", "£742.50", "£1,170"],
+              ],
+            },
           },
           {
-            heading: "Before you book",
-            paragraphs: [],
+            heading: "Do blocks of sessions save money?",
+            paragraphs: [
+              "A little. Edinburgh Sports + Spinal lists six 30-minute follow-ups at £324, against £360 bought one at a time. Prime Sports Physio lists six at £297, against £330. Ask what happens to unused sessions and whether they expire before paying in advance.",
+              "Read the cancellation rule too. Complete Physio and Prime Sports Physio both charge the full fee for a cancellation with less than 24 hours' notice.",
+            ],
+          },
+          {
+            heading: "Can you get physiotherapy free on the NHS?",
+            paragraphs: [
+              "Yes. The NHS says physiotherapy is free but the waiting list may be long. In many areas you can refer yourself to community musculoskeletal services without seeing a GP first.",
+              "The NHS advises that a private physiotherapist should be chartered (MCSP after the name) and registered with the Health and Care Professions Council. You can [check a physiotherapist's registration](/guides/verifier-inscription-physiotherapeute-royaume-uni-irlande) before booking.",
+            ],
+          },
+          {
+            heading: "Will health insurance pay?",
+            paragraphs: [
+              "Physios can see [what insurers ask before recognising them](/guides/reconnaissance-assureurs-physiotherapeute-royaume-uni).",
+              "It depends on your policy. Call the insurer before the first visit and ask:",
+            ],
             bullets: [
-              "Ask how long the first and follow-up appointments last: it differs between providers.",
-              "If you have health insurance, ask the insurer which practitioners it recognises before you book.",
-              "Check [that the physiotherapist is registered](/guides/verifier-inscription-physiotherapeute-royaume-uni-irlande)."
-            ]
-          }
+              "whether you need a GP referral or an authorisation number;",
+              "whether this physiotherapist is recognised;",
+              "how many sessions or what amount is covered;",
+              "what you would pay yourself, such as an excess.",
+            ],
+          },
+          {
+            heading: "If you are a physio setting your price",
+            paragraphs: [
+              "Use the table as a reference point, then check clinics near you: a sample of nine cannot set your fee. State the length of each appointment, since the lists differ.",
+              "Work between visits is rarely on these price lists. EasyPhysio, which we make, lets you send a home programme with videos; it is free for the physio, and the patient pays it separately. It does not handle appointments or bill insurers. You can [try the demo](/demo) or read [how to set up a home exercise programme](/guides/programme-exercices-domicile-patient).",
+            ],
+          },
         ],
         faq: [
           {
-            q: "How much is a private physio appointment in the UK?",
-            a: "Outside London, £65 to £82.50 for a 45 minute first appointment in the price lists read on 25/12/2026. The London clinic we read charges £125."
+            q: "Why are London physio prices higher?",
+            a: "We read only one London clinic, so we can't measure the gap for the city. Its price list shows a higher fee, and it offers several specialist rates above the standard one.",
           },
           {
-            q: "Is physiotherapy free on the NHS?",
-            a: "Yes, according to the NHS, though there may be a long waiting list."
-          }
+            q: "Do I need a GP referral for a private physio?",
+            a: "Lower Limb Clinic says no referral is needed for any physiotherapy appointment there. An insurer may still ask for one before it pays.",
+          },
+          {
+            q: "Are video physiotherapy appointments available?",
+            a: "The NHS says some physiotherapists offer telephone or video appointments. Ask the clinic for its price for that format.",
+          },
+          {
+            q: "Can a physiotherapist visit me at home?",
+            a: "The NHS says a home visit may be possible if your condition stops you reaching the surgery or hospital. Private home visits have their own prices, which are not in our table.",
+          },
         ],
         sources: [
           {
-            label: "Complete Physio, London: price page (read 25/12/2026)",
-            url: "https://complete-physio.co.uk/pricing/"
+            label: "Complete Physio, London: price page (read 26/12/2026)",
+            url: "https://complete-physio.co.uk/pricing/",
           },
           {
-            label: "Loughborough University clinic: price page (read 25/12/2026)",
-            url: "https://www.lboro.ac.uk/sport/physiotherapy-clinic/prices/"
+            label: "Loughborough University clinic: price page (read 26/12/2026)",
+            url: "https://www.lboro.ac.uk/sport/physiotherapy-clinic/prices/",
           },
           {
-            label: "Edinburgh Sports + Spinal: price page (read 25/12/2026)",
-            url: "https://physiotherapistsedinburgh.co.uk/prices-2026/"
+            label: "Edinburgh Sports + Spinal: price page (read 26/12/2026)",
+            url: "https://physiotherapistsedinburgh.co.uk/prices-2026/",
           },
           {
-            label: "Prime Sports Physio, Edinburgh area: price page (read 25/12/2026)",
-            url: "https://primesportsphysio.co.uk/pricing/"
+            label: "Prime Sports Physio, Edinburgh area: price page (read 26/12/2026)",
+            url: "https://primesportsphysio.co.uk/pricing/",
           },
           {
-            label: "Nuffield Health Cardiff Bay: price page (read 25/12/2026)",
-            url: "https://www.nuffieldhealth.com/physiotherapy/cardiff-bay"
+            label: "Nuffield Health Cardiff Bay: price page (read 26/12/2026)",
+            url: "https://www.nuffieldhealth.com/physiotherapy/cardiff-bay",
           },
           {
-            label: "The Independent Physiotherapy Service, Wales: price page (read 25/12/2026)",
-            url: "https://www.theips.co.uk/fees.html"
+            label: "The Independent Physiotherapy Service, Wales: price page (read 26/12/2026)",
+            url: "https://www.theips.co.uk/fees.html",
           },
           {
-            label: "Belfast Back Care: price page (read 25/12/2026)",
-            url: "http://www.belfastbackcare.com/pricing/"
+            label: "Belfast Back Care: price page (read 26/12/2026)",
+            url: "http://www.belfastbackcare.com/pricing/",
           },
           {
-            label: "Lower Limb Clinic, Belfast: price page (read 25/12/2026)",
-            url: "https://www.lower-limb.com/services/physiotherapy"
+            label: "Lower Limb Clinic, Belfast: price page (read 26/12/2026)",
+            url: "https://www.lower-limb.com/services/physiotherapy",
           },
           {
-            label: "Kingsbridge at Queen's PEC, Belfast: price page (read 25/12/2026)",
-            url: "https://kingsbridgeprivatehospital.com/services/sports-injury-clinic/"
+            label: "Kingsbridge at Queen's PEC, Belfast: price page (read 26/12/2026)",
+            url: "https://kingsbridgeprivatehospital.com/services/sports-injury-clinic/",
           },
           {
-            label: "NHS: physiotherapy (page reviewed 3 April 2025, read 25/12/2026)",
-            url: "https://www.nhs.uk/tests-and-treatments/physiotherapy/"
-          }
-        ]
+            label: "NHS: physiotherapy (page reviewed 3 April 2025, read 26/12/2026)",
+            url: "https://www.nhs.uk/tests-and-treatments/physiotherapy/",
+          },
+          {
+            label: "AXA Health: terms of recognition for physiotherapists (read 26/12/2026)",
+            url: "https://provider.axahealth.co.uk/newasset/provider/pdfs/tor-physio-osteo-chiro-dec-26.pdf",
+          },
+        ],
       }
     }
   },
@@ -3895,195 +5011,284 @@ OVERSEAS_GUIDES.push(
     slug: "reconnaissance-assureurs-physiotherapeute-royaume-uni",
     audience: "kine",
     published: "2026-12-25",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     text: {
       fr: {
-        title: "Se faire reconnaître par les assureurs santé au Royaume-Uni (physiothérapeutes)",
-        seoTitle: "Physio au Royaume-Uni : reconnaissance assureurs",
-        seoDescription: "Bupa, AXA Health, Aviva, Vitality, WPA : qui demande quoi aux physiothérapeutes. Pages des assureurs lues le 25/12/2026.",
-        description: "Ce que les pages officielles de cinq assureurs demandent à un physiothérapeute qui veut être reconnu.",
-        summary: "Bupa reconnaît le cabinet, avec un responsable inscrit à la CSP et au HCPC et cinq ans d'exercice. AXA Health reconnaît la personne après un an d'inscription HCPC. Aviva et Vitality passent par Healthcode.",
+        title:
+          "Se faire reconnaître par les assureurs santé au Royaume-Uni (physiothérapeutes)",
+        seoTitle:
+          "Reconnaissance assureurs au Royaume-Uni pour un physio",
+        seoDescription:
+          "Reconnaissance assureurs au Royaume-Uni : ce que Bupa, AXA Health, Aviva, Vitality et WPA demandent à un physio, comment postuler et le reste à charge.",
+        description:
+          "Ce que les pages officielles de cinq assureurs santé demandent à un physiothérapeute qui veut être reconnu.",
+        summary:
+          "Pour la reconnaissance par les assureurs au Royaume-Uni, il faut l'inscription au HCPC et une assurance professionnelle, puis chaque assureur ajoute ses règles. AXA Health demande au moins un an d'inscription complète ; Bupa reconnaît des cabinets et demande cinq ans d'exercice au responsable. Aviva et Vitality passent par Healthcode.",
         sections: [
           {
-            heading: "En un tableau",
-            paragraphs: [],
+            heading: "Que demande chaque assureur ?",
+            paragraphs: [
+              "Le HCPC tient le registre obligatoire, la CSP est l'organisation professionnelle, et Healthcode gère le registre des praticiens privés utilisé par les assureurs.",
+              "Les lignes Bupa et Vitality viennent de pages lues le 25/12/2026 ; leurs sites ont refusé notre vérification du 26/12/2026. Les autres ont été lues le 26/12/2026.",
+            ],
             table: {
-              columns: [
-                "Assureur",
-                "Ce que dit sa page"
-              ],
+              columns: ["Assureur", "Qui est reconnu", "Ce qu'il demande", "Comment postuler"],
               rows: [
-                [
-                  "Bupa",
-                  "Reconnaissance du cabinet. Responsable inscrit à la CSP et au HCPC, 5 ans d'exercice à temps plein. Chaque physio : CSP, HCPC, assurance professionnelle, vérification d'antécédents."
-                ],
-                [
-                  "AXA Health",
-                  "Personne. Au moins 1 an d'inscription complète au HCPC sans restriction, assurance professionnelle, factures électroniques."
-                ],
-                [
-                  "Aviva",
-                  "Nouvelles demandes seulement via le Private Practice Register de Healthcode."
-                ],
-                [
-                  "Vitality",
-                  "Demande via Healthcode ; accepter ses honoraires et ses conditions. Dans un cabinet, chaque praticien a sa propre reconnaissance."
-                ],
-                [
-                  "WPA",
-                  "Publie des conditions de reconnaissance, version de septembre 2024."
-                ]
-              ]
-            }
+                ["Bupa", "Le cabinet", "Responsable inscrit à la CSP et au HCPC avec 5 ans à temps plein après le diplôme ; chaque physio avec CSP, HCPC, assurance et vérification d'antécédents", "Page réseau physiothérapie de Bupa"],
+                ["AXA Health", "La personne, ou certains cabinets à sa discrétion", "1 an ou plus d'inscription complète au HCPC, dossier sans restriction, assurance, factures électroniques", "Accepter les conditions sur le Private Practice Register"],
+                ["Aviva", "Le praticien", "Nouvelles inscriptions seulement pour les personnes enregistrées chez Healthcode", "Private Practice Register de Healthcode"],
+                ["Vitality", "Chaque praticien, aussi en cabinet", "Accepter ses honoraires et conditions", "Via Healthcode"],
+                ["WPA", "Le prestataire", "Inscription HCPC, assurance, honoraires écrits au patient avant les soins", "Site de WPA ou Private Practice Register"],
+              ],
+            },
           },
           {
-            heading: "Ce qui revient",
-            paragraphs: [],
+            heading: "Les pièces à réunir avant de postuler",
+            paragraphs: [
+              "Indiquez une adresse professionnelle : AXA Health prévient que l'adresse de facturation peut être communiquée aux adhérents.",
+            ],
             bullets: [
-              "Un numéro HCPC à jour.",
-              "Une assurance de responsabilité professionnelle en cours.",
-              "Un profil Healthcode, demandé ou recommandé par AXA Health, Aviva et Vitality."
-            ]
+              "Votre numéro HCPC et la date de votre inscription complète.",
+              "Une attestation d'assurance professionnelle en cours, couvrant les patients privés.",
+              "Votre adhésion à la CSP si vous visez Bupa.",
+              "Un profil sur le Private Practice Register de Healthcode, avec des adresses que les assureurs peuvent voir.",
+              "Un moyen d'envoyer des factures électroniques.",
+              "Votre liste de tarifs, comparée aux plafonds publiés par chaque assureur.",
+            ],
+          },
+          {
+            heading: "Peut-on facturer la différence au patient ?",
+            paragraphs: [
+              "C'est là que les contrats diffèrent le plus. Lisez ce point avant de fixer votre tarif.",
+              "Exemple : votre suivi coûte 60 £ et le plafond d'un assureur est de 45 £ (chiffres inventés). Avec un contrat qui interdit le supplément, vous touchez 45 £. Quand le reste est permis, vous annoncez les 15 £ au patient par écrit avant les soins.",
+            ],
+            table: {
+              columns: ["Assureur", "Ce que nous avons lu"],
+              rows: [
+                ["AXA Health", "Aucun supplément à l'adhérent, hors franchise ou participation prévue, dans la limite du barème AXA"],
+                ["WPA", "Le reste peut être demandé au patient, sauf si vous avez choisi le statut Fee Agreed, qui vous limite aux tarifs WPA"],
+                ["Aviva", "Les patients traités dans ses réseaux hospitaliers ne peuvent se voir facturer aucun reste à charge ; la facture va à Aviva"],
+                ["Bupa", "Non vérifié"],
+                ["Vitality", "Ses honoraires sont à accepter ; règle du reste à charge non vérifiée"],
+              ],
+            },
+          },
+          {
+            heading: "Et après la reconnaissance ?",
+            paragraphs: [
+              "Remplir les critères ne garantit rien. AXA Health écrit que la reconnaissance n'est pas un droit, contrôle les praticiens et peut la retirer. Si le praticien n'est pas reconnu, AXA ne couvre pas la demande de remboursement.",
+            ],
+            bullets: [
+              "WPA veut les factures sous 6 mois après les soins, par My WPA ou Healthcode, ni par courrier ni à la main.",
+              "Aviva n'accepte plus les factures papier. Le patient doit appeler Aviva avant les soins et vous donner son numéro d'autorisation.",
+              "Pour recevoir plus de patients d'Aviva, l'assureur suggère de respecter son barème et indique que les physios peuvent s'inscrire chez IPRS Health, HCML ou Vita Health Group.",
+              "AXA Health attend des factures électroniques, de préférence par Healthcode.",
+            ],
           },
           {
             heading: "Ce que nous n'avons pas vérifié",
             paragraphs: [
-              "Ces pages ne disent pas toutes si les réseaux acceptent de nouvelles demandes en ce moment. Demandez à l'assureur avant de compter dessus. Les honoraires acceptés sont fixés par chaque assureur."
-            ]
+              "Ces pages ne disent pas toutes si les réseaux prennent de nouveaux physios aujourd'hui. Nous n'avons pas non plus comparé les barèmes. Interrogez chaque assureur avant de compter sur ce revenu et lisez les conditions complètes : ceci est un résumé.",
+            ],
           },
           {
-            heading: "Et les exercices à domicile ?",
+            heading: "Suivi d'exercices et assureurs",
             paragraphs: [
-              "EasyPhysio, que nous fabriquons, sert à envoyer des programmes d'exercices en vidéo ; il ne facture pas les assureurs. [Détails pour le Royaume-Uni](/en/home-exercise-software/uk). Voir aussi les [cotisations HCPC et CSP](/guides/cotisations-physiotherapeute-royaume-uni)."
-            ]
-          }
+              "EasyPhysio, que nous éditons, envoie des programmes d'exercices en vidéo et recueille le ressenti de douleur. Il ne facture pas les assureurs, ne produit pas leurs codes et ne vous fait pas reconnaître. Il est gratuit pour le kiné et le patient paie son accès.",
+              "Avant de postuler, prévoyez les [cotisations HCPC et CSP](/guides/cotisations-physiotherapeute-royaume-uni), regardez les [tarifs publiés des kinés privés](/guides/prix-seance-kine-prive-royaume-uni) et [vérifiez votre fiche au registre HCPC](/guides/verifier-inscription-physiotherapeute-royaume-uni-irlande).",
+            ],
+          },
         ],
         faq: [
           {
-            q: "Faut-il être membre de la CSP pour Bupa ?",
-            a: "Oui : la page Bupa demande l'inscription à la CSP et au HCPC à tous les physiothérapeutes du cabinet."
+            q: "Un jeune diplômé peut-il être reconnu ?",
+            a: "Pas à titre individuel chez AXA Health avant un an d'inscription complète au HCPC. Chez Bupa, la règle des cinq ans vise le responsable du cabinet. Les autres assureurs ont leurs conditions.",
           },
           {
-            q: "Combien d'ancienneté pour AXA Health ?",
-            a: "Au moins un an d'inscription complète au HCPC, selon sa page lue le 25/12/2026."
-          }
+            q: "Être chez Healthcode vaut-il reconnaissance ?",
+            a: "Non. Healthcode garde vos informations et transmet votre demande ou vos factures. Chaque assureur décide ensuite.",
+          },
+          {
+            q: "Peut-on soigner un assuré sans être reconnu ?",
+            a: "Oui, comme patient qui paie lui-même. Prévenez-le avant que son contrat peut ne rien rembourser.",
+          },
+          {
+            q: "La reconnaissance me suit-elle si je change de cabinet ?",
+            a: "Pas forcément. Bupa reconnaît le cabinet, AXA Health la personne. Mettez vos informations à jour et interrogez chaque assureur avant de facturer depuis une nouvelle adresse.",
+          },
         ],
         sources: [
           {
-            label: "Bupa : réseau physiothérapie (lu le 25/12/2026)",
-            url: "https://www.bupa.co.uk/healthcare-professionals/for-your-role/therapists/physio-network"
+            label: "Bupa : réseau physiothérapie, en anglais (lu le 25/12/2026)",
+            url: "https://www.bupa.co.uk/healthcare-professionals/for-your-role/therapists/physio-network",
           },
           {
-            label: "AXA Health : reconnaissance individuelle (lu le 25/12/2026)",
-            url: "https://provider.axahealth.co.uk/individual-provider-recognition"
+            label: "AXA Health : reconnaissance individuelle, en anglais (lu le 26/12/2026)",
+            url: "https://provider.axahealth.co.uk/individual-provider-recognition",
           },
           {
-            label: "Aviva : praticiens (lu le 25/12/2026)",
-            url: "https://www.aviva.co.uk/health-insurance/providers/practitioners/"
+            label: "AXA Health : conditions de reconnaissance des physiothérapeutes, en anglais (lu le 26/12/2026)",
+            url: "https://provider.axahealth.co.uk/newasset/provider/pdfs/tor-physio-osteo-chiro-dec-26.pdf",
           },
           {
-            label: "Vitality : thérapeutes (lu le 25/12/2026)",
-            url: "https://www.vitality.co.uk/healthcare-providers/i-am-a-therapist/"
+            label: "Aviva : praticiens, en anglais (lu le 26/12/2026)",
+            url: "https://www.aviva.co.uk/health-insurance/providers/practitioners/",
           },
           {
-            label: "WPA : conditions de reconnaissance (lu le 25/12/2026)",
-            url: "https://www.wpa.org.uk/healthcare-providers/terms-of-recognition"
-          }
-        ]
+            label: "Aviva : questions fréquentes, en anglais (lu le 26/12/2026)",
+            url: "https://www.aviva.co.uk/health-insurance/providers/practitioners/frequently-asked-questions/",
+          },
+          {
+            label: "Aviva : questions sur les réseaux, en anglais (lu le 26/12/2026)",
+            url: "https://www.aviva.co.uk/health-insurance/providers/practitioners/network-frequently-asked-questions/",
+          },
+          {
+            label: "Vitality : thérapeutes, en anglais (lu le 25/12/2026)",
+            url: "https://www.vitality.co.uk/healthcare-providers/i-am-a-therapist/",
+          },
+          {
+            label: "WPA : conditions de reconnaissance, version de septembre 2024, en anglais (lu le 26/12/2026)",
+            url: "https://www.wpa.org.uk/healthcare-providers/terms-of-recognition",
+          },
+        ],
       },
       en: {
-        title: "Insurer recognition for physiotherapists in the UK",
-        seoTitle: "UK physio insurer recognition: who asks what",
-        seoDescription: "Bupa, AXA Health, Aviva, Vitality and WPA: what each asks of a physiotherapist. Insurer pages read 25/12/2026.",
-        description: "What the official pages of five health insurers ask of a physiotherapist who wants to be recognised.",
-        summary: "Bupa recognises the practice, with a lead who is CSP and HCPC registered with five years' experience. AXA Health recognises individuals after one year of HCPC registration. Aviva and Vitality work through Healthcode.",
+        title:
+          "Insurer recognition for physiotherapists in the UK",
+        seoTitle:
+          "Insurer recognition for UK physiotherapists: who asks what",
+        seoDescription:
+          "Insurer recognition for physiotherapists in the UK: what Bupa, AXA Health, Aviva, Vitality and WPA ask, how you apply and when you can bill a shortfall.",
+        description:
+          "What the official pages of five health insurers ask of a physiotherapist who wants to be recognised.",
+        summary:
+          "To be recognised you need HCPC registration and indemnity insurance, then each insurer adds its own rules. AXA Health asks for at least one year of full registration; Bupa recognises practices and asks for five years from the lead clinician. Aviva and Vitality take applications through Healthcode.",
         sections: [
           {
-            heading: "At a glance",
-            paragraphs: [],
+            heading: "What does each insurer ask?",
+            paragraphs: [
+              "The Bupa and Vitality rows come from pages read on 25/12/2026; their sites refused our check on 26/12/2026. The others were read on 26/12/2026.",
+            ],
             table: {
-              columns: [
-                "Insurer",
-                "What its page says"
-              ],
+              columns: ["Insurer", "Who is recognised", "What it asks", "How you apply"],
               rows: [
-                [
-                  "Bupa",
-                  "Recognises the practice. Lead clinician registered with the CSP and HCPC, 5 years full time after qualifying. Every physio: CSP, HCPC, indemnity insurance, criminal record check."
-                ],
-                [
-                  "AXA Health",
-                  "Individuals. At least 1 year of full HCPC registration with a clean record, indemnity insurance, electronic invoices."
-                ],
-                [
-                  "Aviva",
-                  "New registrations only through Healthcode's Private Practice Register."
-                ],
-                [
-                  "Vitality",
-                  "Apply through Healthcode and accept its fees and terms. In a clinic, each therapist holds their own recognition."
-                ],
-                [
-                  "WPA",
-                  "Publishes terms of recognition, revised September 2024."
-                ]
-              ]
-            }
+                ["Bupa", "The practice", "Lead clinician with CSP and HCPC registration and 5 years full time after qualifying; every physio with CSP, HCPC, indemnity and a criminal record check", "Bupa physiotherapy network page"],
+                ["AXA Health", "Individuals, or some group practices at its discretion", "1 year or more of full HCPC registration, clean record, indemnity, electronic invoices", "Accept its terms on the Private Practice Register"],
+                ["Aviva", "Practitioners", "New registrations only from providers registered with Healthcode", "Healthcode Private Practice Register"],
+                ["Vitality", "Each therapist, also within a clinic", "Accept its fees and terms", "Through Healthcode"],
+                ["WPA", "Providers", "HCPC registration, indemnity, fees given to patients in writing before treatment", "WPA website or Private Practice Register"],
+              ],
+            },
           },
           {
-            heading: "What keeps coming up",
-            paragraphs: [],
+            heading: "What to gather before you apply",
+            paragraphs: [
+              "Use a business address: AXA Health warns that the invoice address you give can be shown to members.",
+            ],
             bullets: [
-              "A current HCPC registration.",
-              "Current professional indemnity insurance.",
-              "A Healthcode profile, required or recommended by AXA Health, Aviva and Vitality."
-            ]
+              "Your HCPC registration number and the date of your full registration.",
+              "A current professional indemnity certificate that covers private patients.",
+              "Your CSP membership, if you want Bupa.",
+              "A Healthcode Private Practice Register profile, with practice addresses that you are happy for insurers to see.",
+              "A way to send electronic invoices.",
+              "Your fee list, checked against each insurer's published maximums.",
+            ],
+          },
+          {
+            heading: "Can you charge the patient the difference?",
+            paragraphs: [
+              "This is where the contracts differ most. Read it before you set your fee.",
+              "Example: your follow-up fee is £60 and an insurer's maximum is £45 (invented figures). With a contract that bars top-ups you receive £45. Where a shortfall is allowed, you tell the patient about the £15 in writing before treatment.",
+            ],
+            table: {
+              columns: ["Insurer", "What we read"],
+              rows: [
+                ["AXA Health", "No extra charge to members, apart from an excess or co-payment, within AXA's fee schedule"],
+                ["WPA", "A shortfall may be collected from the patient, unless you signed up as Fee Agreed, which caps you at WPA's rates"],
+                ["Aviva", "Patients treated in its hospital networks can't be billed for shortfalls; invoices go to Aviva"],
+                ["Bupa", "Not checked"],
+                ["Vitality", "You accept its fees; shortfall rule not checked"],
+              ],
+            },
+          },
+          {
+            heading: "What happens after you are recognised?",
+            paragraphs: [
+              "Recognition is not guaranteed by meeting the criteria. AXA Health says it is not a right, audits practitioners and may withdraw it. If a practitioner is not recognised, AXA does not cover that claim.",
+            ],
+            bullets: [
+              "WPA wants invoices within 6 months of treatment, through My WPA or Healthcode, not by post or handwritten.",
+              "Aviva no longer accepts paper invoices. Ask patients to contact Aviva before treatment and bring their authorisation number.",
+              "To get more Aviva referrals, Aviva suggests working within its fee structure and says physiotherapists may wish to register with IPRS Health, HCML or Vita Health Group.",
+              "AXA Health expects electronic invoices, preferably through Healthcode.",
+            ],
           },
           {
             heading: "What we did not check",
             paragraphs: [
-              "These pages do not all say whether the networks are taking new applications now. Ask the insurer before you count on it. Each insurer sets the fees it accepts."
-            ]
+              "These pages do not all say whether networks are taking new physiotherapists now. We did not compare fee levels either. Ask each insurer before you count on income from it, and read the full terms: this is a summary.",
+            ],
           },
           {
-            heading: "What about home exercises?",
+            heading: "Exercise follow-up and insurers",
             paragraphs: [
-              "EasyPhysio, which we make, sends video exercise programmes; it does not bill insurers. [Details for the UK](/en/home-exercise-software/uk). See also [HCPC and CSP fees](/guides/cotisations-physiotherapeute-royaume-uni)."
-            ]
-          }
+              "EasyPhysio, which we make, sends video exercise programmes and collects pain feedback. It does not bill insurers, produce insurer codes or give you recognition. It is free for the physio and the patient pays for access. See [EasyPhysio for UK physios](/en/home-exercise-software/uk).",
+              "Before applying, budget your [HCPC and CSP fees](/guides/cotisations-physiotherapeute-royaume-uni), look at [published private physio prices](/guides/prix-seance-kine-prive-royaume-uni) and make sure your [HCPC register entry is correct](/guides/verifier-inscription-physiotherapeute-royaume-uni-irlande).",
+            ],
+          },
         ],
         faq: [
           {
-            q: "Do you need CSP membership for Bupa?",
-            a: "Yes: the Bupa page asks for CSP and HCPC registration from all physiotherapists at the practice."
+            q: "Can a new graduate get insurer recognition?",
+            a: "Not with AXA Health as an individual until one year of full HCPC registration. At a Bupa practice, the five-year rule applies to the lead clinician. Other insurers set their own terms.",
           },
           {
-            q: "How much experience does AXA Health ask for?",
-            a: "At least one year of full HCPC registration, on its page read 25/12/2026."
-          }
+            q: "Is Healthcode the same as being recognised?",
+            a: "No. It holds your details and carries your application or invoices. Each insurer still makes its own decision.",
+          },
+          {
+            q: "Do I have to be recognised to treat an insured patient?",
+            a: "You can treat them as a self-paying patient. Tell them beforehand that their policy may pay nothing.",
+          },
+          {
+            q: "Does recognition follow me if I change clinic?",
+            a: "Not necessarily. Bupa recognises the practice, while AXA Health recognises individuals. Update your details and ask each insurer before billing from a new address.",
+          },
         ],
         sources: [
           {
             label: "Bupa: physiotherapy network (read 25/12/2026)",
-            url: "https://www.bupa.co.uk/healthcare-professionals/for-your-role/therapists/physio-network"
+            url: "https://www.bupa.co.uk/healthcare-professionals/for-your-role/therapists/physio-network",
           },
           {
-            label: "AXA Health: individual provider recognition (read 25/12/2026)",
-            url: "https://provider.axahealth.co.uk/individual-provider-recognition"
+            label: "AXA Health: individual provider recognition (read 26/12/2026)",
+            url: "https://provider.axahealth.co.uk/individual-provider-recognition",
           },
           {
-            label: "Aviva: health practitioners (read 25/12/2026)",
-            url: "https://www.aviva.co.uk/health-insurance/providers/practitioners/"
+            label: "AXA Health: terms of recognition for physiotherapists (read 26/12/2026)",
+            url: "https://provider.axahealth.co.uk/newasset/provider/pdfs/tor-physio-osteo-chiro-dec-26.pdf",
+          },
+          {
+            label: "Aviva: health practitioners (read 26/12/2026)",
+            url: "https://www.aviva.co.uk/health-insurance/providers/practitioners/",
+          },
+          {
+            label: "Aviva: frequently asked questions (read 26/12/2026)",
+            url: "https://www.aviva.co.uk/health-insurance/providers/practitioners/frequently-asked-questions/",
+          },
+          {
+            label: "Aviva: network questions (read 26/12/2026)",
+            url: "https://www.aviva.co.uk/health-insurance/providers/practitioners/network-frequently-asked-questions/",
           },
           {
             label: "Vitality: therapists (read 25/12/2026)",
-            url: "https://www.vitality.co.uk/healthcare-providers/i-am-a-therapist/"
+            url: "https://www.vitality.co.uk/healthcare-providers/i-am-a-therapist/",
           },
           {
-            label: "WPA: terms of recognition (read 25/12/2026)",
-            url: "https://www.wpa.org.uk/healthcare-providers/terms-of-recognition"
-          }
-        ]
+            label: "WPA: terms of recognition, revised September 2024 (read 26/12/2026)",
+            url: "https://www.wpa.org.uk/healthcare-providers/terms-of-recognition",
+          },
+        ],
       }
     }
   },
@@ -4095,8 +5300,10 @@ OVERSEAS_GUIDES.push(
     text: {
       fr: {
         title: "Vérifier qu'un physiothérapeute est bien inscrit, au Royaume-Uni et en Irlande",
-        seoTitle: "Vérifier un physio au Royaume-Uni et en Irlande",
-        seoDescription: "Registre HCPC au Royaume-Uni, registre CORU en Irlande : comment chercher, ce que « Chartered » veut dire, où signaler. Lu le 26/12/2026.",
+        seoTitle:
+          "Vérifier un physiothérapeute au Royaume-Uni et en Irlande",
+        seoDescription:
+          "Vérifier l'inscription d'un physiothérapeute : registre HCPC au Royaume-Uni, registre CORU en Irlande, ce que « Chartered » veut dire et où signaler un doute.",
         description: "Où vérifier l'inscription d'un physiothérapeute, ce que montre le registre et où faire un signalement.",
         summary: "Au Royaume-Uni, cherchez la personne au registre du HCPC ; en Irlande, au registre de CORU. « Chartered » désigne l'adhésion à l'association professionnelle, en plus de l'inscription obligatoire.",
         sections: [
@@ -4199,8 +5406,10 @@ OVERSEAS_GUIDES.push(
       },
       en: {
         title: "How to check a physiotherapist is registered in the UK and Ireland",
-        seoTitle: "Check a physio is registered: UK and Ireland",
-        seoDescription: "HCPC register in the UK, CORU register in Ireland: how to search, what chartered means, where to report. Read 26/12/2026.",
+        seoTitle:
+          "Check a physiotherapist is registered: UK and Ireland",
+        seoDescription:
+          "Check a physiotherapist is registered: the HCPC register in the UK, the CORU register in Ireland, what chartered means, and where to report a concern.",
         description: "Where to check a physiotherapist's registration, what the register shows and where to raise a concern.",
         summary: "In the UK, look the person up on the HCPC register; in Ireland, on the CORU register. Chartered means membership of the professional body on top of the compulsory registration.",
         sections: [

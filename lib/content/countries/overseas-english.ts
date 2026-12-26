@@ -78,7 +78,7 @@ export const OVERSEAS_ENGLISH_PAGES: readonly CountryPage[] = [
     checked: "2026-12-25",
     country: "Canada",
     metaTitle: "Physio exercise software in Canada: English, French, prices",
-    description: "Home exercise software for physiotherapists in Canada, in English, French, German and Dutch: CAD prices of other tools, what PIPEDA and PHIPA say about data abroad.",
+    description: "Home exercise software for physiotherapists in Canada, in English and French: CAD prices of other tools, and what PIPEDA and PHIPA say about data abroad.",
     title: "Home exercise software for physiotherapists in Canada",
     answer: "EasyPhysio is free for the physiotherapist and works in English, French, German and Dutch: you build a programme with exercise videos, your patient follows it on their phone, and you see the sessions done and the pain reported. Health data is stored in France, and patient prices are in euros.",
     sections: [

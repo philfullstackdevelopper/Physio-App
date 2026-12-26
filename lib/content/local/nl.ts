@@ -143,7 +143,7 @@ export const nl: LocalPage[] = [
     checked: DATE,
     country: "Nederland en Vlaanderen",
     metaTitle: "Oefenprogramma-software fysiotherapie vergelijken 2026",
-    description: "Prijzen 2026 van ExorLive, Physitrack, Intramed met HealthTrain, Crossuite en EasyPhysio, en de vragen die je stelt voor je kiest.",
+    description: "Oefenprogramma-software voor fysiotherapie vergelijken: prijzen 2026 van ExorLive, Physitrack, Intramed, Crossuite en EasyPhysio, en vragen voor je kiest.",
     title: "Oefenprogramma-software voor fysiotherapie vergelijken (2026)",
     answer: "De bekende losse oefenprogramma's ExorLive en Physitrack kosten in 2026 ongeveer € 23 tot € 25 per maand per therapeut; er bestaan ook goedkopere en gratis hulpmiddelen. Zit het in je EPD-pakket, dan betaal je voor het hele pakket. EasyPhysio kost de therapeut niets; daar betaalt de patiënt de toegang.",
     sections: [
@@ -189,7 +189,7 @@ export const nl: LocalPage[] = [
     checked: DATE,
     country: "Nederland en België",
     metaTitle: "Vergoeding fysiotherapie 2026 en kosten van een oefenapp",
-    description: "Wat de basisverzekering en het RIZIV in 2026 vergoeden, en waarom een oefenapp meestal buiten die vergoeding valt.",
+    description: "Vergoeding van fysiotherapie in 2026: wat de basisverzekering in Nederland en het RIZIV in België betalen, en waarom een oefenapp daar meestal buiten valt.",
     title: "Vergoeding van fysiotherapie in 2026, en waar een oefenapp onder valt",
     answer: "In Nederland vergoedt de basisverzekering fysiotherapie maar in beperkte gevallen. In België is een voorschrift nodig en betaalt de patiënt remgeld. Een oefenapp zoals EasyPhysio is in geen van beide landen een vergoede behandeling.",
     sections: [
@@ -220,7 +220,7 @@ export const nl: LocalPage[] = [
     checked: DATE,
     country: "Nederland en België",
     metaTitle: "Wat kost een zitting fysiotherapie in 2026? NL en BE",
-    description: "Voorbeeldtarieven 2026 uit Nederland, het gemiddelde gecontracteerde tarief en het officiële RIZIV-honorarium in België, met bronnen.",
+    description: "Wat kost een zitting fysiotherapie in 2026? Voorbeeldtarieven en het gemiddelde gecontracteerde tarief in Nederland, RIZIV-honorarium in België, met bronnen.",
     title: "Wat kost een zitting fysiotherapie in 2026?",
     answer: "In Nederland bepaalt elke praktijk zelf het tarief voor wie niet verzekerd is; De Zorggroep rekent in 2026 € 46,20 voor 30 minuten. In België is het honorarium voor een gewone zitting bij een geconventioneerde kinesitherapeut € 31,64 vanaf 1 juli 2026.",
     sections: [
@@ -302,7 +302,7 @@ export const nl: LocalPage[] = [
     checked: DATE,
     country: "Nederland en Vlaanderen",
     metaTitle: "Logboek huiswerkoefeningen om te printen (gratis)",
-    description: "Een leeg oefenlogboek voor patiënten: per dag afvinken, pijn noteren en vragen opschrijven. Print de pagina of neem de tabel over.",
+    description: "Gratis logboek voor huiswerkoefeningen: per dag afvinken, pijn noteren en vragen voor de fysio opschrijven. Print de pagina of neem de tabel over in Word.",
     title: "Logboek voor huiswerkoefeningen om te printen",
     answer: "Gebruik de tabel hieronder als leeg weekblad. De therapeut vult de oefeningen, sets en herhalingen in; de patiënt vinkt elke dag af en noteert de pijn van 0 tot 10. Er staat bewust geen oefenschema in: dat bepaalt je behandelaar.",
     sections: [

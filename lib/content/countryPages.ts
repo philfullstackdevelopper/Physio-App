@@ -45,7 +45,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
     slug: "uk",
     country: "United Kingdom",
     metaTitle: "Physio exercise software UK 2026: prices and UK GDPR",
-    description: "Home exercise software for UK physios: what Rehab My Patient, Rehab Guru and Physitrack cost, what UK GDPR asks of you, and a free option.",
+    description: "Home exercise software for UK physios: what Rehab My Patient, Rehab Guru and Physitrack cost in 2026, what UK GDPR asks of you, and an option free for physios.",
     title: "Home exercise software for UK physios: prices and UK GDPR",
     answer: "UK physios can expect to pay about £10 to £20 a month, before any VAT, for home exercise software. EasyPhysio is free for the physio: you build a programme with exercise videos, the patient follows it on their phone, and you see the sessions done and the pain reported. It is made for private practice, not for NHS services.",
     sections: [

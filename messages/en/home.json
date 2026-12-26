@@ -221,7 +221,7 @@
   },
   "guides": {
     "metaTitle": "Guides for physios and patients",
-    "metaDescription": "EasyPhysio guides: free exercise software for physios, price comparison, sports physio follow-up, home exercises, HDS hosting, exercises at home.",
+    "metaDescription": "Guides for physios and patients, with sources and dates: exercise software and prices, fees, refunds, follow-up between sessions and patient data rules.",
     "title": "Guides",
     "intro": "Plain explanations about following exercises between physio sessions, for practitioners and their patients alike.",
     "forKine": "For physios",
@@ -420,7 +420,7 @@
   },
   "kineStats": {
     "metaTitle": "How many physios in France? 2026 by département",
-    "metaDescription": "111,384 physiotherapists in France on 1 January 2026, or 161 per 100,000 people. Map, table by département and data to download.",
+    "metaDescription": "How many physiotherapists are there in France? 111,384 on 1 January 2026, or 161 per 100,000 people. Map, table by département and free data to download.",
     "heading": "How many physios are there in France? 2026 figures by département",
     "intro": "On 1 January 2026, 111,384 physiotherapists were practising in France, or 161 per 100,000 people. But within mainland France the rate varies fivefold, from Seine-Saint-Denis to Hautes-Alpes.",
     "updated": "DREES data published on 2 July 2026, Insee populations on 1 January 2026. Page updated on 14 December 2026.",
@@ -525,7 +525,7 @@
   },
   "kineCall": {
     "metaTitle": "Book a first 10-minute call",
-    "metaDescription": "Pick a day and a time: in 10 minutes, we build the exercise programme of one of your patients with you. Free for physios.",
+    "metaDescription": "Pick a day and a time: in 10 minutes, we build the home exercise programme of one of your own patients together with you, step by step. Free for physios.",
     "title": "Book a first call.",
     "lead": "Philippe, the founder of EasyPhysio, builds a programme with you for one of your patients. When you hang up, it is ready to send. It's free.",
     "form": {
@@ -733,8 +733,8 @@
     }
   },
   "handouts": {
-    "metaTitle": "Printable physio patient handouts: 4 free PDFs for your practice",
-    "metaDescription": "First appointment, session notes, exercise log, pain diary: four PDFs to print or put on your practice website. No sign-up.",
+    "metaTitle": "Printable physio patient handouts: 4 free PDFs (2026)",
+    "metaDescription": "Four free physio patient handouts to print or put on your practice website: first appointment, session notes, exercise log and pain diary. No sign-up needed.",
     "title": "Four patient handouts to print or put on your practice website",
     "answer": "Your patients prepare for their first appointment, write down what to do at home and come back with their questions. All four PDFs are free, need no sign-up, and can go on your own website.",
     "previewAlt": "Preview of the “{title}” sheet",

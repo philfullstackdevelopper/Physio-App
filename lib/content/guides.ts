@@ -54,7 +54,7 @@ export const GUIDES: Guide[] = [
     slug: "logiciel-exercices-kine-gratuit",
     audience: "kine",
     published: "2026-11-16",
-    updated: "2026-12-23",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "Logiciel et application kiné gratuits : ce qui l'est vraiment",
@@ -184,6 +184,8 @@ export const GUIDES: Guide[] = [
         ],
         description:
           "EasyPhysio is free exercise software for physiotherapists, with no subscription and no patient limit: filmed exercises, pain and adherence tracking.",
+        seoDescription:
+          "Free exercise software for physiotherapists: 5 real free plans compared, their limits, and what EasyPhysio gives with no subscription and no patient limit.",
         sections: [
           {
             heading: "What you get without paying",
@@ -282,7 +284,7 @@ export const GUIDES: Guide[] = [
     slug: "programme-exercices-domicile-patient",
     audience: "kine",
     published: "2026-11-16",
-    updated: "2026-12-20",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "Programme d'exercices à domicile du kiné : 5 principes pour qu'il soit suivi",
@@ -382,6 +384,8 @@ export const GUIDES: Guide[] = [
           }
         ],
         description: "How many exercises to give, and why up to 70% of patients may drop off: 5 principles for a home programme that gets done, with what the studies say.",
+        seoDescription:
+          "How many exercises should a home programme have, and why may up to 70% of patients drop off? Five principles for a plan that gets done, from the studies.",
         sections: [
           {
             heading: "How many patients don't follow their programme?",
@@ -681,7 +685,7 @@ export const GUIDES: Guide[] = [
     slug: "kine-du-sport-suivi-retour-au-sport",
     audience: "kine",
     published: "2026-11-25",
-    updated: "2026-12-20",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "Kiné du sport : suivre le retour au sport à distance",
@@ -701,18 +705,22 @@ export const GUIDES: Guide[] = [
           }
         ],
         description: "Entre deux séances, un sportif en fait trop ou pas assez. Quoi relever chaque semaine pour suivre son retour au sport, et comment le voir à distance.",
+        seoDescription:
+          "Retour au sport : ce que le kiné du sport relève chaque semaine entre deux séances, comment fixer des étapes avec leurs conditions, et le suivre à distance.",
         sections: [
           {
             heading: "Le sportif en fait trop, ou pas assez",
             paragraphs: [
               "Un sportif blessé veut une date. Entre deux rendez-vous, il teste, il ajoute une sortie, il saute la partie ennuyeuse du programme. Vous l'apprenez une ou deux semaines plus tard, souvent parce qu'il a mal.",
-              "Or le souvenir est trompeur. Dans une étude de 2018 sur 54 adultes ayant mal au genou, le carnet annonçait 220 exercices et le capteur 176."
+              "Or le souvenir est trompeur. Dans une étude de 2018 sur 54 adultes ayant mal au genou, le carnet annonçait 220 exercices et le capteur 176.",
+              "Les études mesurent des écarts très larges entre ce qui est prescrit et ce qui est fait : voir [les chiffres de l'observance, étude par étude](/guides/observance-exercices-domicile-chiffres).",
             ]
           },
           {
             heading: "Que relever entre deux rendez-vous ?",
             paragraphs: [
-              "Une ligne par séance suffit, à condition de la remplir le jour même."
+              "Une ligne par séance suffit, à condition de la remplir le jour même.",
+              "Pour noter la douleur sans application, le [carnet de suivi de la douleur à imprimer](/guides/carnet-douleur-imprimer-pdf) couvre 14 jours. Pour les séances faites, prenez [le tableau de suivi des exercices](/guides/tableau-suivi-exercices-imprimer-pdf).",
             ],
             table: {
               columns: ["À relever", "Pourquoi", "Question à poser"],
@@ -776,18 +784,24 @@ export const GUIDES: Guide[] = [
           }
         ],
         description: "Between sessions, an athlete does too much or too little. What to record each week to follow a return to sport, and how to see it remotely.",
+        seoTitle:
+          "Return to sport: how sports physios follow it remotely",
+        seoDescription:
+          "Return to sport between appointments: what a sports physio should record each week, how to set stages with clear conditions, and how to follow it remotely.",
         sections: [
           {
             heading: "Athletes do too much, or too little",
             paragraphs: [
               "An injured athlete wants a date. Between appointments they test things, add a run, skip the boring part of the programme. You hear about it a week or two later, often because it hurts.",
-              "And memory misleads. In a 2018 study of 54 adults with knee pain, diaries showed 220 exercises and the sensor 176."
+              "And memory misleads. In a 2018 study of 54 adults with knee pain, diaries showed 220 exercises and the sensor 176.",
+              "Studies find very wide gaps between what is prescribed and what gets done: see [the adherence figures, study by study](/guides/observance-exercices-domicile-chiffres).",
             ]
           },
           {
             heading: "What should you record between appointments?",
             paragraphs: [
-              "One line per session is enough, provided it is filled in the same day."
+              "One line per session is enough, provided it is filled in the same day.",
+              "To log pain without an app, the [printable pain diary](/guides/carnet-douleur-imprimer-pdf) covers 14 days. For sessions done, use [the printable exercise log](/guides/tableau-suivi-exercices-imprimer-pdf).",
             ],
             table: {
               columns: ["Record", "Why", "Question to ask"],
@@ -841,7 +855,7 @@ export const GUIDES: Guide[] = [
     slug: "observance-exercices-domicile-chiffres",
     audience: "kine",
     published: "2026-12-22",
-    updated: "2026-12-22",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "Combien de patients font leurs exercices de kiné à la maison ? Les chiffres des études",
@@ -853,6 +867,8 @@ export const GUIDES: Guide[] = [
           { q: "Une application améliore-t-elle l'observance ?", a: "Les études ne sont pas d'accord. Une analyse de 2022 (11 essais) trouve un effet à moyen terme, mais pas à court ni à long terme. Une autre, de 2021, ne trouve pas d'effet démontré." },
         ],
         description: "21 %, 35 % ou 71 % : ce que mesurent vraiment les études sur les exercices de kiné à domicile, avec leurs sources et leurs limites.",
+        seoDescription:
+          "Observance des exercices de kiné à domicile : 21 %, 35 % ou 71 % selon l'étude. Ce que chaque chiffre mesure vraiment, avec ses sources et ses limites.",
         sections: [
           {
             heading: "Quels sont les chiffres, étude par étude ?",
@@ -886,7 +902,7 @@ export const GUIDES: Guide[] = [
           },
           {
             heading: "Qu'est-ce qui est lié à une meilleure observance ?",
-            paragraphs: ["Ce sont des liens statistiques, pas des preuves de cause à effet."],
+            paragraphs: ["Ce sont des liens statistiques, pas des preuves de cause à effet.", "Ces résultats sont traduits en consignes concrètes dans [cinq principes pour un programme à domicile suivi](/guides/programme-exercices-domicile-patient). Côté patient, voir [comment tenir ses exercices de kiné à la maison](/guides/exercices-kine-a-la-maison)."],
             bullets: [
               "Des doutes éclaircis par le kiné : fréquence plus souvent respectée (rapport de cotes de 4,1, Medina-Mirapeix, 2009).",
               "Un apprentissage supervisé : durée plus souvent respectée (rapport de cotes de 3,3, même étude).",
@@ -945,6 +961,8 @@ export const GUIDES: Guide[] = [
           { q: "Do apps improve home exercise adherence?", a: "Studies disagree. A 2022 analysis (11 trials) found an effect in the medium term, but not in the short or long term. Another, from 2021, found no proven effect." },
         ],
         description: "21%, 35% or 71%: what studies on home exercise adherence in physiotherapy really measured, with sources and limits.",
+        seoDescription:
+          "Home exercise adherence in physiotherapy: 21%, 35% or 71% depending on the study. What each figure really measured, with its source and its limits, by study.",
         sections: [
           {
             heading: "What are the figures, study by study?",
@@ -978,7 +996,7 @@ export const GUIDES: Guide[] = [
           },
           {
             heading: "What goes with better adherence?",
-            paragraphs: ["These are statistical links, not proof of cause and effect."],
+            paragraphs: ["These are statistical links, not proof of cause and effect.", "We turned these results into practical steps in [five principles for a home programme that gets done](/guides/programme-exercices-domicile-patient). For patients, see [how to keep up with physio exercises at home](/guides/exercices-kine-a-la-maison)."],
             bullets: [
               "Doubts cleared up by the physio: frequency respected more often (odds ratio 4.1, Medina-Mirapeix, 2009).",
               "Supervised learning of the exercises: duration respected more often (odds ratio 3.3, same study).",
@@ -1033,155 +1051,249 @@ export const GUIDES: Guide[] = [
     slug: "savoir-si-patient-fait-ses-exercices",
     audience: "kine",
     published: "2026-11-25",
-    updated: "2026-12-21",
+    updated: "2026-12-26",
     text: {
       fr: {
-        title: "Savoir si votre patient fait ses exercices à la maison",
-        summary: "Demander ne suffit pas : dans une étude de 2018, les patients notaient 220 exercices dans leur carnet quand un capteur caché en comptait 176. Le plus simple reste un relevé fait au moment de la séance, sur le téléphone, avec la douleur notée.",
+        title:
+          "Savoir si votre patient fait ses exercices à la maison",
+        summary:
+          "Faites noter chaque séance le jour même, puis comparez les séances faites aux séances prévues. La mémoire ne suffit pas : dans une étude de 2018, les patients notaient 220 exercices dans leur carnet quand un capteur caché en comptait 176.",
         faq: [
           {
-            q: "Une application est-elle plus fiable qu'un carnet ?",
-            a: "Elle enregistre la date au moment de la séance, ce qu'un carnet rempli la veille du rendez-vous ne fait pas. Elle ne prouve pas que le mouvement a été bien fait. Aucune étude n'a encore comparé EasyPhysio à un capteur."
+            q: "Une application est-elle plus fiable qu'un carnet papier ?",
+            a: "Elle horodate la saisie, ce que ne fait pas une fiche remplie la veille du rendez-vous. Elle repose toujours sur ce que le patient déclare. Nous ne connaissons aucune étude comparant EasyPhysio à un capteur.",
           },
           {
             q: "Faut-il une montre connectée ou une caméra ?",
-            a: "Non. Le patient suit sa séance sur son téléphone et indique sa douleur à la fin."
-          }
+            a: "Non. Une déclaration datée montre déjà le rythme semaine après semaine. Un capteur compte des mouvements, avec l'accord du patient et quelqu'un pour lire les données.",
+          },
+          {
+            q: "Faut-il dire au patient que je vois ses séances ?",
+            a: "Oui. Expliquez avant de commencer ce qui est enregistré et pourquoi. Présenté comme une aide pour ajuster le programme, c'est mieux accepté qu'un contrôle.",
+          },
+          {
+            q: "À quelle fréquence regarder les chiffres ?",
+            a: "Réservez un créneau fixe, par exemple une fois par semaine, pour repérer un arrêt en quelques jours. Précisez au patient que vous ne regardez pas l'écran en direct.",
+          },
         ],
-        description: "Les patients surestiment leurs exercices : 220 notés au carnet, 176 mesurés par capteur. Quatre façons de savoir si un patient suit son programme.",
+        description:
+          "Les patients surestiment leurs exercices : 220 notés au carnet, 176 comptés par un capteur. Comment demander, calculer l'observance et réagir.",
+        seoTitle:
+          "Savoir si votre patient fait ses exercices à la maison",
+        seoDescription:
+          "Savoir si votre patient fait ses exercices : ce qu'a montré un capteur caché, les questions à poser, un calcul d'observance et que faire à chaque niveau.",
         sections: [
           {
             heading: "Peut-on croire un patient qui dit avoir fait ses exercices ?",
             paragraphs: [
-              "En 2018, une équipe australienne a caché un capteur de mouvement dans le lest de cheville de 54 adultes souffrant du genou. Pendant 12 semaines, ils ont aussi tenu un carnet papier. Résultat médian : 220 exercices notés dans le carnet, 176 comptés par le capteur.",
-              "L'écart est d'un quart. Les auteurs jugent aussi peu fiable la note sur 10 que le patient donne à sa propre assiduité. Ce n'est pas forcément un mensonge : rempli de mémoire, un carnet se trompe facilement. Les autres études sont réunies ici : [les chiffres de l'observance](/guides/observance-exercices-domicile-chiffres)."
-            ]
+              "En partie seulement. En 2018, Nicolson et ses collègues ont caché un capteur de mouvement dans le lest de cheville de 54 adultes d'au moins 45 ans souffrant d'une douleur chronique du genou. Pendant 12 semaines, les participants ont aussi rempli un carnet papier.",
+              "La médiane était de 220 exercices dans les carnets contre 176 au capteur. Le chiffre du carnet est supérieur d'un quart. Les participants notaient aussi leur assiduité sur 10 toutes les deux semaines, et les auteurs jugent cette note peu valide.",
+              "Cela ne veut pas dire que votre patient ment. Une fiche remplie plusieurs jours après est remplie de mémoire. D'autres études sont réunies dans [les chiffres de l'observance à domicile](/guides/observance-exercices-domicile-chiffres).",
+            ],
           },
           {
-            heading: "Quatre façons de le savoir, comparées",
+            heading: "Que demander pour obtenir une réponse sincère ?",
             paragraphs: [
-              "Aucune n'est parfaite. Elles se distinguent surtout par le moment où l'information est notée."
+              "« Vous avez fait vos exercices ? » appelle un oui. Votre réaction compte autant que la formule : si le premier aveu vaut une leçon, la réponse suivante sera oui.",
+              "Posez trois questions qui rendent normal d'avoir sauté une séance. Terminez par « Montrez-moi le deuxième » : une hésitation sur la position de départ suggère qu'il a été peu fait.",
+            ],
+            bullets: [
+              "« Quel exercice avez-vous le plus laissé de côté cette semaine ? » La question suppose un oubli : l'avouer ne coûte rien.",
+              "« À quelle heure les avez-vous faits la dernière fois ? » Une vraie habitude a une heure et un lieu. Une longue hésitation vous renseigne.",
+              "« Lequel est désagréable ou fait mal ? » Le patient peut donner une raison d'avoir arrêté, sans reproche.",
+            ],
+          },
+          {
+            heading: "Les façons de vérifier, comparées",
+            paragraphs: [
+              "Aucune n'est une preuve. Elles se distinguent par le moment où l'information est notée.",
             ],
             table: {
-              columns: ["Méthode", "Ce que vous apprenez", "Sa limite"],
+              columns: ["Méthode", "Ce que vous apprenez", "Ce qui vous échappe"],
               rows: [
-                ["Demander au rendez-vous", "Ce dont le patient se souvient", "Souvent trop optimiste, aucun détail par jour"],
-                ["Carnet ou fiche à cocher", "Les jours cochés", "Surestime d'environ un quart dans l'étude de 2018"],
-                ["Faire refaire l'exercice au cabinet", "La qualité du mouvement", "Ne dit pas combien de fois il a été fait"],
-                ["Application avec séance guidée", "Date de chaque séance terminée et douleur notée", "Repose sur la bonne foi : un patient peut valider sans avoir bougé"]
-              ]
-            }
+                ["Demander au rendez-vous", "Ce dont le patient se souvient", "Le détail jour par jour"],
+                ["Carnet ou fiche à cocher", "Les jours cochés", "La date réelle : on peut cocher après coup"],
+                ["Faire refaire un exercice", "La qualité du geste", "Le nombre de fois chez lui"],
+                ["Application avec séance guidée", "Date de chaque séance validée, douleur notée", "Si le mouvement a vraiment eu lieu"],
+                ["Capteur caché, comme dans l'étude", "Les mouvements comptés", "Pas un outil courant au cabinet"],
+              ],
+            },
           },
           {
-            heading: "Que demander pour avoir une vraie réponse ?",
-            paragraphs: ["« Vous avez fait vos exercices ? » appelle un oui. Ces questions ouvrent la discussion. Une réponse vague sur l'heure, ou un geste hésitant, en dit long."]
-          },
-          {
-            heading: "Qui risque de décrocher ?",
+            heading: "Comment calculer l'observance d'un programme ?",
             paragraphs: [
-              "Une revue de 20 études (Jack et ses collègues, 2010) relie une faible observance à plusieurs signes : peu d'activité physique avant le traitement, peu de confiance en soi, anxiété ou dépression, entourage peu présent, et douleur qui augmente pendant l'exercice.",
-              "Ce dernier point se repère vite si la douleur est notée à chaque séance, et passe inaperçu si on ne la découvre que deux semaines plus tard."
-            ]
+              "Divisez les séances faites par les séances prévues sur la même période, puis multipliez par 100.",
+              "Exemple : 3 séances par semaine sont prévues pendant 4 semaines, soit 12. Le patient en note 8. L'observance est de 8 ÷ 12 = 67 %.",
+              "Gardez le détail par semaine à côté du total. Ces 8 séances peuvent être 3, 3, 2 puis 0 : le total paraît correct, mais le patient a arrêté. Un autre qui en fait 2 chaque semaine obtient les mêmes 67 % et demande une autre conversation.",
+              "Ne compensez pas une semaine vide par des séances en trop. Plafonnez chaque semaine au nombre prévu. Retirez les jours où vous avez demandé du repos, et notez-le.",
+            ],
           },
           {
-            heading: "Ce que vous voyez dans EasyPhysio",
-            paragraphs: ["Chaque séance terminée est enregistrée le jour même. Votre tableau de bord montre :"],
-            bullets: [
-              "les séances faites, comparées au nombre prévu par semaine ;",
-              "la douleur notée sur 10 et son évolution ;",
-              "les patients en retard ou qui signalent une douleur élevée, en premier ;",
-              "les messages du patient, au même endroit."
-            ]
-          }
+            heading: "Que faire selon le niveau d'observance ?",
+            paragraphs: [
+              "Ces niveaux sont notre proposition pour organiser votre suivi. Ils ne viennent d'aucune étude et ne sont pas des seuils cliniques : la décision reste la vôtre.",
+            ],
+            table: {
+              columns: ["Ce que vous voyez", "Ce que cela peut vouloir dire", "Que faire"],
+              rows: [
+                ["La plupart des séances faites", "La routine tient", "Le dire au patient, faire le point à la date prévue"],
+                ["Entre la moitié et les trois quarts environ", "Le programme s'insère mal dans la semaine", "Demander ce qui a gêné, fixer des jours et une heure"],
+                ["Moins de la moitié", "Le patient ne peut pas ou ne veut pas le suivre ainsi", "Le contacter avant le prochain rendez-vous, revoir le plan ensemble"],
+                ["Une semaine vide après des semaines régulières", "Quelque chose a changé", "Envoyer un message court maintenant, sans attendre"],
+                ["Douleur plus élevée que d'habitude", "Une question clinique, quelle que soit l'observance", "Revoir le patient vous-même"],
+              ],
+            },
+          },
+          {
+            heading: "Quels patients risquent de décrocher ?",
+            paragraphs: [
+              "Une revue de 20 études (Jack et ses collègues, 2010) relie fortement une faible observance à peu d'activité physique avant le traitement, peu de confiance en soi, dépression, anxiété, sentiment d'impuissance, peu de soutien, davantage d'obstacles perçus et plus de douleur pendant l'exercice.",
+              "Une revue de 2017 portant sur 30 études de programmes à domicile trouve que l'intention, la motivation personnelle, la confiance en soi, les habitudes passées et le soutien de l'entourage annoncent une meilleure assiduité. En parler au premier rendez-vous aide à choisir qui recontacter tôt.",
+            ],
+          },
+          {
+            heading: "Ce que vous montre EasyPhysio",
+            paragraphs: [
+              "EasyPhysio est un logiciel de programmes d'exercices que nous éditons. Le patient suit la séance sur son téléphone, la valide et note sa douleur. Vous voyez les séances faites face aux séances prévues, l'évolution de la douleur, les patients à contacter en premier et leurs messages.",
+              "L'application ne mesure pas le mouvement : ni capteur ni caméra. Elle est gratuite pour le kiné, sans limite de patients ; le patient paie l'accès. Essayez la [démo avec des patients fictifs](/demo), ou voyez [comment envoyer des exercices en vidéo](/guides/envoyer-exercices-video-patient).",
+            ],
+          },
         ],
         sources: [
           {
-            label: "Nicolson et al., JOSPT, 2018 : carnets comparés à un capteur (résumé lu le 20/12/2026)",
-            url: "https://pubmed.ncbi.nlm.nih.gov/30053792/"
+            label: "Nicolson et al., JOSPT, 2018 : carnets comparés à un accéléromètre caché (résumé lu le 26/12/2026)",
+            url: "https://europepmc.org/article/MED/30053792",
           },
           {
-            label: "Jack et al., Manual Therapy, 2010 : revue de 20 études (résumé lu le 20/12/2026)",
-            url: "https://pubmed.ncbi.nlm.nih.gov/20163979/"
+            label: "Jack et al., Manual Therapy, 2010 : obstacles à l'observance, 20 études (résumé lu le 26/12/2026)",
+            url: "https://europepmc.org/article/MED/20163979",
           },
           {
-            label: "Essery et al., Disability and Rehabilitation, 2017 : revue de 30 études (résumé lu le 20/12/2026)",
-            url: "https://pubmed.ncbi.nlm.nih.gov/27097761/"
-          }
-        ]
+            label: "Essery et al., Disability and Rehabilitation, 2017 : facteurs d'observance, 30 études (résumé lu le 26/12/2026)",
+            url: "https://europepmc.org/article/MED/27097761",
+          },
+        ],
       },
       en: {
-        title: "How to know if your patient does their home exercises",
-        summary: "Asking is not enough: in a 2018 study, patients wrote down 220 exercises in their diary while a hidden sensor counted 176. The simplest fix is a record made at the time of the session, on the phone, with pain rated.",
+        title:
+          "How to know if your patient does their home exercises",
+        summary:
+          "Have each session recorded on the day it is done, then compare sessions done with sessions planned. Memory is not enough: in a 2018 study, patients wrote 220 exercises in their diary while a hidden sensor counted 176.",
         faq: [
           {
-            q: "Is an app more reliable than a diary?",
-            a: "It records the date at the time of the session, which a diary filled in the night before does not. It doesn't prove the movement was done well. No study has yet compared EasyPhysio with a sensor."
+            q: "Is an app more reliable than a paper diary?",
+            a: "It time-stamps the entry, which a sheet filled in the night before an appointment does not. It still relies on what the patient declares. We know of no study comparing EasyPhysio with a sensor.",
           },
           {
-            q: "Do you need a smartwatch or a camera?",
-            a: "No. The patient follows the session on their phone and rates their pain at the end."
-          }
+            q: "Do I need a smartwatch or a camera?",
+            a: "No. A dated self-report already shows the pattern week by week. A sensor counts movement, which the patient has to agree to and someone has to read.",
+          },
+          {
+            q: "Should the patient know that I can see their sessions?",
+            a: "Yes. Tell them what is recorded and why before they start. Presented as help to adjust the programme, it is easier to accept than as a check.",
+          },
+          {
+            q: "How often should I look at the figures?",
+            a: "Pick a fixed slot, for example once a week, so that a stopped programme is seen within days. Tell the patient you do not watch the screen live.",
+          },
         ],
-        description: "Patients overestimate their home exercise: 220 in the diary, 176 counted by a sensor. Four ways to know whether a patient follows their programme.",
+        description:
+          "Patients overestimate their home exercise: 220 in the diary, 176 counted by a sensor. How to ask, how to calculate adherence and what to do next.",
+        seoTitle:
+          "How to know if your patient does their home exercises",
+        seoDescription:
+          "How to know if your patient does their home exercises: what a sensor study found, questions to ask, an adherence calculation and what to do at each level.",
         sections: [
           {
             heading: "Can you believe a patient who says they did their exercises?",
             paragraphs: [
-              "In 2018, a research team hid a motion sensor in the ankle weight of 54 adults with knee pain. For 12 weeks they also kept a paper diary. Median result: 220 exercises written in the diary, 176 counted by the sensor.",
-              "That is a gap of one quarter. The authors also found that patients' own 0 to 10 rating of their adherence was not very reliable. It isn't necessarily lying: filled in from memory, a diary can easily be wrong. The other studies are gathered here: [home exercise adherence figures](/guides/observance-exercices-domicile-chiffres)."
-            ]
+              "Only partly. In 2018, Nicolson and colleagues hid a motion sensor in the ankle weight of 54 adults aged 45 or over with chronic knee pain. For 12 weeks the participants also filled in a paper diary.",
+              "The median was 220 exercises in the diaries against 176 on the sensor. The diary figure is a quarter higher. Participants also rated their own adherence from 0 to 10 every two weeks, and the authors found that score of limited validity.",
+              "This does not mean your patient is lying. A sheet filled in several days later is filled in from memory. More studies are collected in [home exercise adherence figures](/guides/observance-exercices-domicile-chiffres).",
+            ],
           },
           {
-            heading: "Four ways to find out, compared",
+            heading: "What should you ask to get an honest answer?",
             paragraphs: [
-              "None is perfect. They differ mostly in when the information is written down."
+              "\"Did you do your exercises?\" invites a yes. How you react matters as much as the wording: if the first admission gets a lecture, the next answer will be yes.",
+              "Ask three questions that make a missed session normal to mention. Finish with \"Show me the second one\": hesitation on the starting position suggests it has not been done often.",
+            ],
+            bullets: [
+              "\"Which exercise did you leave out most this week?\" It assumes something was left out, so admitting it costs nothing.",
+              "\"At what time of day did you last do them?\" A real habit has a time and a place. A long search for the answer tells you something.",
+              "\"Which one is unpleasant or hurts?\" This gives the patient a reason to have stopped, without blame.",
+            ],
+          },
+          {
+            heading: "Ways to check, compared",
+            paragraphs: [
+              "None is proof. They differ in when the information gets written down.",
             ],
             table: {
-              columns: ["Method", "What you learn", "Its limit"],
+              columns: ["Method", "What you learn", "What it misses"],
               rows: [
-                ["Asking at the appointment", "What the patient remembers", "Often too optimistic, no day-by-day detail"],
-                ["Diary or tick sheet", "The days ticked", "Overestimated by about a quarter in the 2018 study"],
-                ["Having them repeat the exercise", "Quality of the movement", "Doesn't say how often it was done"],
-                ["App with a guided session", "Date of each completed session and pain rated", "Relies on good faith: a patient can tick it off without moving"]
-              ]
-            }
+                ["Asking at the appointment", "What the patient remembers", "Day-by-day detail"],
+                ["Paper diary or tick sheet", "The days ticked", "Real timing: boxes can be ticked afterwards"],
+                ["Watching them do one exercise", "How well they perform it", "How often they did it at home"],
+                ["App with a guided session", "Date of each session marked done, pain rated", "Whether the movement really happened"],
+                ["Hidden sensor, as in the study", "Movements counted", "Not a routine tool in practice"],
+              ],
+            },
           },
           {
-            heading: "What should you ask to get a real answer?",
-            paragraphs: ["\"Did you do your exercises?\" invites a yes. These questions open the conversation. A vague answer about the time, or a hesitant movement, says a lot."]
+            heading: "How do you calculate exercise adherence?",
+            paragraphs: [
+              "Divide sessions done by sessions planned over the same period, then multiply by 100.",
+              "Example: 3 sessions a week are planned for 4 weeks, so 12 sessions. The patient records 8. Adherence is 8 ÷ 12 = 67%.",
+              "Keep the weekly detail next to the total. Here the 8 sessions might be 3, 3, 2 and 0: the total looks fair, but the patient has stopped. Another patient with 2 every week gets the same 67% and needs a different conversation.",
+              "Do not count extra sessions from a good week against a missed week. Cap each week at the number planned. Leave out days you asked the patient to rest, and write down that you did.",
+            ],
+          },
+          {
+            heading: "What should you do at each level?",
+            paragraphs: [
+              "These levels are our own suggestion for organising your follow-up. They do not come from a study and are not clinical thresholds: the decision stays yours.",
+            ],
+            table: {
+              columns: ["What you see", "What it may mean", "Next step"],
+              rows: [
+                ["Most planned sessions done", "The routine holds", "Say so to the patient, review at the planned date"],
+                ["About half to three quarters", "The programme does not quite fit the week", "Ask what got in the way, agree fixed days and a time"],
+                ["Less than half", "The patient cannot or will not follow it as it is", "Contact them before the next appointment, review the plan together"],
+                ["A week with nothing after regular weeks", "Something changed", "Send a short message now, do not wait"],
+                ["Pain reported higher than usual", "A clinical question, whatever the adherence", "Review the patient yourself"],
+              ],
+            },
           },
           {
             heading: "Who is likely to drop off?",
             paragraphs: [
-              "A review of 20 studies (Jack and colleagues, 2010) links poor adherence to several signs: little physical activity before treatment, low confidence, anxiety or depression, little support from others, and pain that increases during exercise.",
-              "That last one is quick to spot if pain is rated at every session, and goes unnoticed if you only hear about it two weeks later."
-            ]
+              "A 2010 review of 20 studies by Jack and colleagues found strong evidence linking poor adherence to low physical activity before treatment, low confidence, depression, anxiety, helplessness, little social support, more perceived barriers and more pain during exercise.",
+              "A 2017 review of 30 studies on home programmes found that intention, self-motivation, confidence, past exercise habits and support from others predicted better adherence. Asking about these at the first visit helps you decide whom to contact early.",
+            ],
           },
           {
-            heading: "What you see in EasyPhysio",
-            paragraphs: ["Each completed session is recorded the same day. Your dashboard shows:"],
-            bullets: [
-              "sessions done, against the number planned per week;",
-              "pain rated out of 10 and how it changes;",
-              "patients who are behind or report high pain, first;",
-              "the patient's messages, in the same place."
-            ]
-          }
+            heading: "What EasyPhysio shows you",
+            paragraphs: [
+              "EasyPhysio is exercise programme software which we make. The patient follows the session on their phone, marks it done and rates their pain. You see sessions done against sessions planned, how pain changes, the patients to contact first and their messages.",
+              "It does not measure movement and has no sensor or camera. It is free for the physio with unlimited patients; the patient pays for app access. Try the [demo with fictional patients](/demo), or see [how to send exercise videos to a patient](/guides/envoyer-exercices-video-patient).",
+            ],
+          },
         ],
         sources: [
           {
-            label: "Nicolson et al., JOSPT, 2018: diaries compared with a sensor (abstract read 20/12/2026)",
-            url: "https://pubmed.ncbi.nlm.nih.gov/30053792/"
+            label: "Nicolson et al., JOSPT, 2018: diaries compared with a hidden accelerometer (abstract read 26/12/2026)",
+            url: "https://europepmc.org/article/MED/30053792",
           },
           {
-            label: "Jack et al., Manual Therapy, 2010: review of 20 studies (abstract read 20/12/2026)",
-            url: "https://pubmed.ncbi.nlm.nih.gov/20163979/"
+            label: "Jack et al., Manual Therapy, 2010: barriers to adherence, 20 studies (abstract read 26/12/2026)",
+            url: "https://europepmc.org/article/MED/20163979",
           },
           {
-            label: "Essery et al., Disability and Rehabilitation, 2017: review of 30 studies (abstract read 20/12/2026)",
-            url: "https://pubmed.ncbi.nlm.nih.gov/27097761/"
-          }
-        ]
+            label: "Essery et al., Disability and Rehabilitation, 2017: predictors of adherence, 30 studies (abstract read 26/12/2026)",
+            url: "https://europepmc.org/article/MED/27097761",
+          },
+        ],
       }
     },
   },
@@ -1189,169 +1301,263 @@ export const GUIDES: Guide[] = [
     slug: "envoyer-exercices-video-patient",
     audience: "kine",
     published: "2026-11-25",
-    updated: "2026-12-21",
+    updated: "2026-12-26",
     text: {
       fr: {
-        title: "Envoyer des exercices en vidéo à vos patients",
-        summary: "Pour un document isolé, utilisez la messagerie de Mon espace santé. Pour une séance complète, une application montre la vidéo, la dose et l'ordre, puis vous dit si c'est fait. Évitez l'e-mail ordinaire : la CNIL ne le juge pas sûr a priori pour des données de santé.",
+        title:
+          "Envoyer des exercices en vidéo à vos patients",
+        summary:
+          "Pour un programme complet, passez par une application d'exercices : les vidéos restent dans l'ordre avec leurs consignes et vous voyez ce qui a été fait. Pour un document isolé, utilisez la messagerie de Mon espace santé, car la CNIL juge que l'e-mail ordinaire n'est pas a priori sûr pour des données de santé.",
         faq: [
           {
             q: "Puis-je envoyer une vidéo d'exercice par WhatsApp ?",
-            a: "Une vidéo générale sans nom ni pathologie ne dit rien de la santé du patient. Dès que le message parle de son problème, il contient des données de santé, et une messagerie grand public n'est pas un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds)."
+            a: "Un clip général sans nom ni pathologie ne révèle rien sur la santé d'un patient. Dès que la conversation parle de son problème, elle contient des données de santé sur un service que vous n'avez pas choisi pour cela. Passez par un canal sécurisé pour tout ce qui est personnel.",
           },
           {
             q: "Le patient peut-il m'écrire le premier sur Mon espace santé ?",
-            a: "Non. Selon l'Agence du Numérique en Santé, un patient ne peut écrire qu'à un professionnel qui l'a déjà contacté."
+            a: "Non. Vous devez écrire d'abord. Votre message permet ensuite au patient de répondre.",
           },
           {
-            q: "Puis-je utiliser mes propres vidéos dans EasyPhysio ?",
-            a: "Oui, en MP4 ou MOV, en plus des exercices filmés de la bibliothèque."
-          }
+            q: "Puis-je filmer un exercice une fois et le réutiliser ?",
+            a: "Oui, si le clip montre vous-même ou une personne qui a donné son accord, sans nom ni dossier de patient. La vidéo d'un patient reconnaissable doit rester dans sa prise en charge.",
+          },
+          {
+            q: "Vaut-il mieux envoyer un lien que le fichier ?",
+            a: "Un lien évite la limite de taille, mais demandez où la vidéo est stockée, qui d'autre peut ouvrir le lien et comment la retirer à la fin du traitement.",
+          },
         ],
-        description: "WhatsApp, SMS, e-mail, Mon espace santé ou application : comment envoyer des exercices en vidéo à un patient, ce que dit la CNIL et comment bien filmer.",
+        description:
+          "E-mail, WhatsApp, Mon espace santé ou application : comment envoyer des exercices en vidéo à un patient, avec les limites de taille et un message à copier.",
+        seoTitle:
+          "Envoyer des exercices en vidéo à un patient : quel canal ?",
+        seoDescription:
+          "Envoyer des exercices en vidéo à un patient : e-mail, WhatsApp, Mon espace santé ou application, limite de 25 Mo, conseils pour filmer et message à copier.",
         sections: [
           {
-            heading: "Par où envoyer une vidéo d'exercice ?",
+            heading: "Envoyer une séance filmée en trois étapes",
             paragraphs: [
-              "Le fichier vidéo seul n'est pas une donnée de santé. Il le devient quand il est lié à un patient et à son problème : « voici pour votre épaule, M. Durand »."
+              "Dans EasyPhysio, que nous éditons, vous choisissez parmi une centaine d'exercices filmés ou ajoutez vos vidéos (MP4 ou MOV). Le patient ouvre la séance dans son navigateur, la valide et signale sa douleur. Il n'y a pas d'appel vidéo.",
+            ],
+          },
+          {
+            heading: "Comment filmer un exercice avec son téléphone ?",
+            paragraphs: [
+            ],
+            bullets: [
+              "Posez le téléphone à hauteur du mouvement. Ne le tenez pas.",
+              "Gardez le corps entier dans l'image, de profil ou de face selon ce qui montre le geste.",
+              "Placez la lumière devant la personne, pas une fenêtre derrière elle.",
+              "Filmez deux ou trois répétitions à vitesse réelle.",
+              "Vérifiez le fond : aucun autre patient, dossier ou écran visible.",
+              "Si vous filmez le patient, demandez son accord et proposez-lui d'utiliser son propre téléphone.",
+            ],
+          },
+          {
+            heading: "Que faut-il écrire sous chaque vidéo ?",
+            paragraphs: [
+              "Une vidéo montre le geste, pas la dose. Hors application, copiez les cinq lignes présentées ici et remplissez-en une série par exercice. Le patient doit pouvoir commencer sans vous rappeler.",
+            ],
+          },
+          {
+            heading: "Comment envoyer des vidéos d'exercices à un patient ?",
+            paragraphs: [
+              "Une vidéo générique d'un mouvement ne dit rien de personne. Envoyée avec un nom et un problème (« voici pour votre épaule »), elle fait du message une donnée de santé.",
+              "Au-delà de 25 Mo, Gmail remplace la pièce jointe par un lien Google Drive. La vidéo destinée au patient se retrouve alors dans un espace de fichiers grand public, avec des droits de partage à gérer.",
             ],
             table: {
               columns: ["Canal", "Pour des données de santé", "Côté pratique"],
               rows: [
-                ["E-mail ordinaire", "« Pas a priori un moyen de communication sûr », selon la CNIL", "Les vidéos lourdes ne passent pas"],
-                ["SMS, WhatsApp", "Messageries grand public, hors du cadre [HDS](/guides/appli-kine-hebergement-hds)", "La vidéo se perd dans la conversation"],
-                ["Mon espace santé (MSSanté)", "Messagerie sécurisée prévue pour cela", "Vous devez écrire en premier ; le patient peut ensuite répondre"],
-                ["Application d'exercices", "Demandez le nom de l'hébergeur certifié HDS", "Séance dans l'ordre, répétitions, retour du patient"]
-              ]
-            }
+                ["E-mail ordinaire", "Pas a priori un moyen sûr, selon la CNIL", "Un compte Gmail personnel s'arrête à 25 Mo de pièces jointes"],
+                ["SMS ou WhatsApp", "Messagerie grand public, pas un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds)", "La vidéo se perd dans la conversation"],
+                ["Mon espace santé (MSSanté)", "Messagerie sécurisée entre professionnels et patients", "25 Mo par message ; vous écrivez en premier"],
+                ["Application d'exercices", "Vérifiez le nom de l'hébergeur HDS", "Séance dans l'ordre, dose sous chaque vidéo"],
+              ],
+            },
           },
           {
-            heading: "Envoyer une séance filmée en trois étapes",
+            heading: "Un message à copier avec les vidéos",
             paragraphs: [
-              "Avec EasyPhysio, vous partez d'exercices filmés par un kiné ou animés, ou vous ajoutez vos propres vidéos (MP4 ou MOV)."
-            ]
+              "N'écrivez pas le diagnostic si le message n'en a pas besoin. Exemple à adapter :",
+              "« Bonjour [prénom], voici votre programme à la maison : [nombre] vidéos, à faire [jours]. Les consignes sont sous chaque vidéo. Si quelque chose vous paraît anormal ou vous inquiète, arrêtez et appelez-moi au [numéro]. Nous reprendrons tout au rendez-vous du [date]. [Votre nom] »",
+              "Envoyez-le depuis votre messagerie ou votre compte professionnel, pas depuis votre téléphone personnel. Indiquez quand vous lisez les réponses : un message du samedi soir n'attend pas de retour avant lundi.",
+            ],
           },
           {
-            heading: "Filmer un exercice avec son téléphone",
-            paragraphs: ["Pas besoin de matériel. Ce qui change vraiment le résultat :"],
-            bullets: [
-              "le téléphone posé, jamais tenu à la main, à hauteur du mouvement ;",
-              "le corps entier dans l'image, de profil ou de face selon ce qui se voit le mieux ;",
-              "une lumière devant la personne filmée, pas une fenêtre derrière elle ;",
-              "deux ou trois répétitions à vitesse réelle, pas une démonstration de deux minutes ;",
-              "un fond vide, sans affiche ni dossier d'un autre patient ;",
-              "si c'est le patient que vous filmez, son accord, et de préférence avec son propre téléphone."
-            ]
-          },
-          {
-            heading: "Que doit-on lire à côté de la vidéo ?",
+            heading: "Quelle est la taille d'une vidéo d'exercice ?",
             paragraphs: [
-              "Une vidéo montre le geste, pas la dose. Si vous l'envoyez hors d'une application, copiez ces cinq lignes et remplissez-les."
-            ]
+              "Regardez la taille réelle du fichier dans les détails du téléphone avant l'envoi. Des clips courts et séparés passent mieux qu'un long enregistrement.",
+              "La limite porte sur le total du message, pièces jointes comprises. Baisser la résolution d'enregistrement et couper le début et la fin réduisent le fichier.",
+              "Exemple, avec une vidéo supposée peser 1 Mo par seconde (votre téléphone et ses réglages donneront un autre chiffre) :",
+            ],
+            table: {
+              columns: ["Clip", "Taille à ce rythme", "Sous une limite de 25 Mo ?"],
+              rows: [
+                ["Un exercice de 15 secondes", "15 Mo", "Oui, un par message"],
+                ["Un exercice de 30 secondes", "30 Mo", "Non"],
+                ["Cinq exercices de 30 secondes", "150 Mo", "Non, même en plusieurs envois"],
+              ],
+            },
           },
           {
             heading: "Écrire à un patient par Mon espace santé",
             paragraphs: [
-              "Le patient a une messagerie sécurisée dès que son espace existe, sauf s'il s'y est opposé. Selon l'Agence du Numérique en Santé, seul le professionnel peut ouvrir la conversation, depuis sa boîte MSSanté. Le patient ne voit que votre nom, pas votre adresse.",
-              "Pour arrêter les échanges, envoyez-lui un message dont l'objet contient seulement [FIN]. C'est une bonne solution pour un document ponctuel. Elle ne vous dira pas si l'exercice a été fait."
-            ]
-          }
+              "Il vous faut une boîte professionnelle MSSanté. Selon l'Agence du Numérique en Santé, seul le professionnel peut ouvrir la conversation. Un patient qui s'est opposé à la création de Mon espace santé, ou qui l'a fermé, reste injoignable : vous recevez un message de non-distribution.",
+              "La note technique destinée aux éditeurs (avril 2022) indique que le patient peut afficher à l'écran les fichiers PDF, JPG et PNG ; les autres fichiers reçus peuvent être téléchargés sur son appareil. La vidéo n'est pas dans la liste affichable : faites un test avant de compter dessus.",
+              "Le patient voit le nom d'expéditeur réglé sur votre boîte, sinon la partie de votre adresse avant le @. Pour fermer les réponses, envoyez un message dont l'objet est exactement [FIN], en majuscules et sans rien d'autre. Lui réécrire les rouvre.",
+              "Ce canal ne dira pas si l'exercice a été fait. Pour cela, voyez [comment savoir si votre patient fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices). Si le papier suffit, prenez nos [fiches d'exercices à imprimer](/fiches-patients).",
+            ],
+          },
         ],
         sources: [
           {
-            label: "CNIL : sécurité des données de santé (consulté le 20/12/2026)",
-            url: "https://cnil.fr/fr/securite-des-donnees-de-sante"
+            label: "CNIL : sécurité des données de santé (consulté le 26/12/2026)",
+            url: "https://cnil.fr/fr/securite-des-donnees-de-sante",
           },
           {
-            label: "Agence du Numérique en Santé : écrire à ses patients par Mon espace santé (mis à jour le 29/07/2026)",
-            url: "https://esante.gouv.fr/faq/en-tant-que-professionnel-habilite-et-avec-mon-espace-sante-ai-je-la-main-sur-la-communication-avec-les-patients-mssante"
+            label: "MSSanté : messagerie de Mon espace santé, note aux éditeurs V1.1 d'avril 2022 (consultée le 26/12/2026)",
+            url: "https://mssante.fr/documents/16106/0/ENS-Mon+espace+sante+-+Messagerie+-+V1.1.pdf/c49d4f70-e4af-41f2-8e49-ba0980caad23",
+          },
+          {
+            label: "Agence du Numérique en Santé : écrire à ses patients par Mon espace santé (consulté le 20/12/2026)",
+            url: "https://esante.gouv.fr/faq/en-tant-que-professionnel-habilite-et-avec-mon-espace-sante-ai-je-la-main-sur-la-communication-avec-les-patients-mssante",
+          },
+          {
+            label: "Aide Gmail : taille maximale des pièces jointes (consultée le 26/12/2026)",
+            url: "https://support.google.com/mail/answer/6584?hl=fr",
           },
           {
             label: "Agence du Numérique en Santé : liste des hébergeurs certifiés HDS (consultée le 20/12/2026)",
-            url: "https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies"
-          }
-        ]
+            url: "https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies",
+          },
+        ],
       },
       en: {
-        title: "Sending exercise videos to your patients",
-        summary: "In France, use the Mon espace santé secure mailbox for a one-off document. For a full session, an app shows the video, the dose and the order, then tells you if it was done. Avoid ordinary email: the data protection authority (CNIL) does not consider it safe by default for health data.",
+        title:
+          "Sending exercise videos to your patients",
+        summary:
+          "For a full programme, send it through an exercise app, which keeps the videos in order with the instructions and shows what was done. For a single document, use the Mon espace santé secure mailbox; France's data protection authority (CNIL) says ordinary email is not a safe way to send health data by default.",
         faq: [
           {
             q: "Can I send an exercise video on WhatsApp?",
-            a: "A general video with no name or condition says nothing about the patient's health. Once the message mentions their problem it contains health data, and consumer messaging is not a [certified health-data host](/guides/appli-kine-hebergement-hds)."
+            a: "A general clip with no name or condition reveals nothing about a patient's health. Once the chat mentions their problem, it holds health data on a service you did not choose for that. Use a secure channel for anything personal.",
           },
           {
             q: "Can the patient write to me first on Mon espace santé?",
-            a: "No. According to the Agence du Numérique en Santé, a patient can only write to a professional who has already contacted them."
+            a: "No. You have to write first. Your message then lets the patient reply.",
           },
           {
-            q: "Can I use my own videos in EasyPhysio?",
-            a: "Yes, in MP4 or MOV, alongside the filmed exercises in the library."
-          }
+            q: "Can I film an exercise once and reuse it for other patients?",
+            a: "Yes, if the clip shows you or a model who agreed, and contains no patient name or file. A film of an identifiable patient should stay in that patient's care.",
+          },
+          {
+            q: "Should I send a link instead of the file?",
+            a: "A link avoids size limits, but ask where the video is stored, who else can open the link and how you remove it when treatment ends.",
+          },
         ],
-        description: "WhatsApp, text, email, Mon espace santé or an app: how to send exercise videos to a patient in France, what the CNIL says, and how to film them well.",
+        description:
+          "Email, WhatsApp, Mon espace santé or an exercise app: how to send exercise videos to a patient in France, with file limits and a message to copy.",
+        seoTitle:
+          "Sending exercise videos to patients: which channel to use",
+        seoDescription:
+          "Sending exercise videos to patients in France: email, WhatsApp, Mon espace santé or an app, the 25 MB limits, filming tips and a patient message to copy.",
         sections: [
           {
-            heading: "Which channel should you use?",
+            heading: "Sending a filmed session in three steps",
             paragraphs: [
-              "A video file on its own is not health data. It becomes health data once tied to a patient and their problem: \"this is for your shoulder, Mr Durand\"."
+              "In EasyPhysio, which we make, you choose from about 100 filmed exercises or add your own videos (MP4 or MOV). The patient opens the session in their browser, marks it done and reports pain. There are no video calls.",
+            ],
+          },
+          {
+            heading: "How to film an exercise with your phone",
+            paragraphs: [
+            ],
+            bullets: [
+              "Rest the phone on something, level with the movement. Do not hold it.",
+              "Keep the whole body in frame, from the side or the front, whichever shows the movement.",
+              "Put the light in front of the person, not a window behind them.",
+              "Film two or three repetitions at real speed.",
+              "Check the background: no other patient, file or screen in view.",
+              "If you film the patient, get their consent first and ask whether they would rather use their own phone.",
+            ],
+          },
+          {
+            heading: "What to write under each video",
+            paragraphs: [
+              "A video shows the movement, not the dose. Outside an app, copy the five lines shown here and fill one set in for each exercise. Your patient should be able to start without calling you.",
+            ],
+          },
+          {
+            heading: "How can you send exercise videos to a patient?",
+            paragraphs: [
+              "A generic video of a movement says nothing about anyone. Once it travels with a name and a problem (\"this is for your shoulder\"), the message is health data.",
+              "Above 25 MB, Gmail replaces the attachment with a Google Drive link. Your patient's video then sits in a consumer file store, with sharing settings you have to manage.",
             ],
             table: {
               columns: ["Channel", "For health data", "In practice"],
               rows: [
-                ["Ordinary email", "Not a safe means of communication by default, says the CNIL", "Large videos won't go through"],
-                ["Text, WhatsApp", "Consumer messaging, outside the [HDS framework](/guides/appli-kine-hebergement-hds)", "The video gets lost in the chat"],
-                ["Mon espace santé (MSSanté)", "Secure mailbox designed for this in France", "You must write first; the patient can then reply"],
-                ["Exercise app", "Ask for the name of the HDS-certified host", "Ordered session, repetitions, feedback from the patient"]
-              ]
-            }
+                ["Ordinary email", "Not a safe means by default, says the CNIL", "Gmail personal accounts stop attachments at 25 MB"],
+                ["SMS or WhatsApp", "Consumer messaging, not a [certified health-data host (HDS)](/guides/appli-kine-hebergement-hds)", "The video gets buried in the chat"],
+                ["Mon espace santé (MSSanté)", "Secure mailbox built for care professionals and patients", "25 MB per message; you write first"],
+                ["Exercise app", "Check the name of the HDS host", "Session in order, dose next to each video"],
+              ],
+            },
           },
           {
-            heading: "Sending a filmed session in three steps",
+            heading: "A message to copy with the videos",
             paragraphs: [
-              "With EasyPhysio, you start from exercises filmed by a physio or animated, or add your own videos (MP4 or MOV)."
-            ]
+              "Keep the diagnosis out of the message when the channel does not need it. Example to adapt:",
+              "\"Hello [first name], here is your home programme: [number] videos, to do [days]. The instructions are under each video. If something feels wrong or worries you, stop and call me on [number]. We will go through it at your appointment on [date]. [Your name]\"",
+              "Send it from your professional mailbox or account, not your personal phone. State when you read replies, so that a message sent on Saturday night is not expected to be answered before Monday.",
+            ],
           },
           {
-            heading: "Filming an exercise with your phone",
-            paragraphs: ["No special equipment needed. What really changes the result:"],
-            bullets: [
-              "the phone resting on something, never handheld, level with the movement;",
-              "the whole body in the frame, from the side or front depending on what shows best;",
-              "light in front of the person, not a window behind them;",
-              "two or three repetitions at real speed, not a two-minute demonstration;",
-              "an empty background, with no other patient's file in view;",
-              "if you film the patient, their consent, and preferably on their own phone."
-            ]
-          },
-          {
-            heading: "What should be written next to the video?",
+            heading: "How big is an exercise video file?",
             paragraphs: [
-              "A video shows the movement, not the dose. If you send it outside an app, copy these five lines and fill them in."
-            ]
+              "Check the real size of your file in the phone's details before sending. Short, separate clips travel better than one long recording.",
+              "The limit applies to the total of the message, attachments included. Lowering the recording resolution and trimming the start and end both shrink the file.",
+              "Example, with an assumed video weighing 1 MB per second (your phone and settings will give another figure):",
+            ],
+            table: {
+              columns: ["Clip", "Size at that rate", "Under a 25 MB limit?"],
+              rows: [
+                ["One exercise, 15 seconds", "15 MB", "Yes, one per message"],
+                ["One exercise, 30 seconds", "30 MB", "No"],
+                ["Five exercises of 30 seconds", "150 MB", "No, not even split in two"],
+              ],
+            },
           },
           {
             heading: "Writing to a patient through Mon espace santé",
             paragraphs: [
-              "Patients in France have a secure mailbox as soon as their Mon espace santé exists, unless they opted out. According to the Agence du Numérique en Santé, only the professional can start the conversation, from their MSSanté mailbox. The patient sees your name, not your address.",
-              "To end the exchange, send a message whose subject is only [FIN]. It suits a one-off document. It won't tell you whether the exercise was done."
-            ]
-          }
+              "You need an MSSanté professional mailbox. According to the Agence du Numérique en Santé, only the professional can open the conversation. A patient who objected to having a Mon espace santé, or who closed it, cannot be reached: you get a non-delivery message.",
+              "The technical note for software publishers (April 2022) says patients can view PDF, JPG and PNG files on screen; other received files can be downloaded to their device. Video is not in the on-screen list, so send yourself a test before relying on it.",
+              "The patient sees the sender name set on your mailbox, otherwise the part of your address before the @. To stop replies, send a message whose subject is exactly [FIN], in capitals and with nothing else. Writing to the patient again reopens them.",
+              "This channel will not tell you whether the exercise was done. For that, see [how to know if your patient does their exercises](/guides/savoir-si-patient-fait-ses-exercices). If paper is enough, use our [printable exercise sheets](/fiches-patients).",
+            ],
+          },
         ],
         sources: [
           {
-            label: "CNIL (French data protection authority): security of health data (checked 20/12/2026)",
-            url: "https://cnil.fr/fr/securite-des-donnees-de-sante"
+            label: "CNIL, French data protection authority: security of health data, in French (read 26/12/2026)",
+            url: "https://cnil.fr/fr/securite-des-donnees-de-sante",
           },
           {
-            label: "Agence du Numérique en Santé: writing to patients through Mon espace santé (updated 29/07/2026)",
-            url: "https://esante.gouv.fr/faq/en-tant-que-professionnel-habilite-et-avec-mon-espace-sante-ai-je-la-main-sur-la-communication-avec-les-patients-mssante"
+            label: "MSSanté: Mon espace santé messaging, note for software publishers V1.1 of April 2022, in French (read 26/12/2026)",
+            url: "https://mssante.fr/documents/16106/0/ENS-Mon+espace+sante+-+Messagerie+-+V1.1.pdf/c49d4f70-e4af-41f2-8e49-ba0980caad23",
           },
           {
-            label: "Agence du Numérique en Santé: list of HDS-certified hosts (checked 20/12/2026)",
-            url: "https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies"
-          }
-        ]
+            label: "Agence du Numérique en Santé: writing to patients through Mon espace santé, in French (read 20/12/2026)",
+            url: "https://esante.gouv.fr/faq/en-tant-que-professionnel-habilite-et-avec-mon-espace-sante-ai-je-la-main-sur-la-communication-avec-les-patients-mssante",
+          },
+          {
+            label: "Gmail Help: attachment size limit (read 26/12/2026)",
+            url: "https://support.google.com/mail/answer/6584",
+          },
+          {
+            label: "Agence du Numérique en Santé: list of HDS-certified hosts, in French (read 20/12/2026)",
+            url: "https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies",
+          },
+        ],
       }
     },
   },
@@ -1359,7 +1565,7 @@ export const GUIDES: Guide[] = [
     slug: "fiche-exercices-kine-imprimer-pdf",
     audience: "kine",
     published: "2026-12-06",
-    updated: "2026-12-22",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "Fiche d'exercices kiné à imprimer : quoi écrire, papier ou PDF",
@@ -1380,6 +1586,8 @@ export const GUIDES: Guide[] = [
           }
         ],
         description: "Ce qu'une fiche d'exercices de kiné doit contenir, un modèle à recopier, et ce que donne l'essai qui a comparé le papier à une application.",
+        seoDescription:
+          "Fiche d'exercices de kiné à imprimer : les rubriques à remplir, un modèle PDF gratuit à recopier, et ce que dit l'essai qui a comparé papier et application.",
         sections: [
           {
             heading: "Que doit contenir une fiche d'exercices ?",
@@ -1456,6 +1664,8 @@ export const GUIDES: Guide[] = [
           }
         ],
         description: "What a physio exercise sheet should contain, a template to copy, and what the trial comparing paper with an app actually found.",
+        seoDescription:
+          "Printable physio exercise sheet: what to write on it first, a free PDF template to copy, and what the trial that compared paper with an app actually found.",
         sections: [
           {
             heading: "What should an exercise sheet contain?",
@@ -1696,7 +1906,8 @@ export const GUIDES: Guide[] = [
       fr: {
         title: "Carnet de douleur à imprimer : PDF gratuit sur 14 jours",
         seoTitle: "Carnet de suivi de la douleur à imprimer (PDF gratuit)",
-        seoDescription: "Carnet de suivi de la douleur en PDF gratuit : une note matin et soir de 0 à 10, pendant 14 jours. Et l'erreur qui rend un carnet inutile.",
+        seoDescription:
+          "Carnet de suivi de la douleur à imprimer, PDF gratuit : une note de 0 à 10 matin et soir pendant 14 jours, quoi montrer à votre kiné et l'erreur à éviter.",
         description: "Un carnet de douleur à imprimer, gratuit, pour noter 14 jours et les montrer à votre kiné ou à votre médecin.",
         summary: "Imprimez la page, notez votre douleur de 0 à 10 matin et soir, et apportez-la à votre rendez-vous. Écrivez sur le moment : dans une étude de 2003, seules 11 % des notes sur papier avaient été écrites à l'heure.",
         sections: [
@@ -1738,6 +1949,7 @@ export const GUIDES: Guide[] = [
             heading: "Que montrer au rendez-vous ?",
             paragraphs: [
               "Votre kiné n'a pas le temps de lire 28 notes une par une. Relisez la feuille la veille et entourez trois choses.",
+              "Si vous faites vos exercices à partir d'un papier, [la fiche d'exercices à imprimer](/guides/fiche-exercices-kine-imprimer-pdf) laisse aussi de la place pour la consigne de votre kiné sur la douleur.",
             ],
             bullets: [
               "Le jour où vous avez eu le plus mal, et ce que vous aviez fait ce jour-là.",
@@ -1786,8 +1998,10 @@ export const GUIDES: Guide[] = [
       },
       en: {
         title: "Printable pain diary: free PDF template for 14 days",
-        seoTitle: "Printable pain diary: free PDF template (14 days)",
-        seoDescription: "Free pain diary template (PDF): a 0 to 10 score morning and evening for 14 days, to show your physio or doctor. And the mistake that ruins a diary.",
+        seoTitle:
+          "Printable pain diary: free 14-day PDF template to fill in",
+        seoDescription:
+          "Printable pain diary (free PDF): a 0 to 10 score morning and evening for 14 days, what to show your physio or doctor, and the mistake that ruins a diary.",
         description: "A free pain diary to print, for writing down 14 days and showing them to your physio or doctor.",
         summary: "Print the page, score your pain from 0 to 10 morning and evening, and take it to your appointment. Write at the time: in a 2003 study, only 11% of paper scores had been written when they were meant to be.",
         sections: [
@@ -1829,6 +2043,7 @@ export const GUIDES: Guide[] = [
             heading: "What should you show at your appointment?",
             paragraphs: [
               "Your physio does not have time to read 28 scores one by one. Go over the page the day before and circle three things.",
+              "If you work from paper, [the printable exercise sheet](/guides/fiche-exercices-kine-imprimer-pdf) shows what your physio should write next to each exercise.",
             ],
             bullets: [
               "The day it hurt most, and what you had done that day.",
@@ -1881,7 +2096,7 @@ export const GUIDES: Guide[] = [
     slug: "fiche-bilan-kine-pdf",
     audience: "kine",
     published: "2026-12-22",
-    updated: "2026-12-23",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "Fiche de bilan kiné vierge : PDF et Word gratuits, rubriques de la NGAP",
@@ -1940,14 +2155,15 @@ export const GUIDES: Guide[] = [
       },
       en: {
         title: "Physiotherapy assessment form: free blank PDF and Word template",
-        seoTitle: "Physiotherapy assessment form: free PDF and Word",
+        seoTitle:
+          "Physiotherapy assessment form: free blank PDF and Word",
         seoDescription: "Free blank physiotherapy assessment form (PDF or Word, 2 pages): history, findings, function, goals, plan, discharge. And what UK bodies expect in a record.",
         description: "A blank two-page physiotherapy assessment form as a free PDF, and what the UK professional bodies expect a record to contain.",
         summary: "This blank physiotherapy assessment form is a free two-page PDF, with no sign-up: the first assessment, then progress and discharge. There is also a Word version you can edit. In the UK, neither the CSP nor the HCPC sets a compulsory layout. The CSP asks that assessment, treatment and judgement are all recorded, and that written notes are signed with the name printed.",
         sections: [
           {
             heading: "What does the form cover?",
-            paragraphs: ["The headings are general on purpose. Add your own tests for the knee, shoulder or neuro patient in front of you."],
+            paragraphs: ["The headings are general on purpose. Add your own tests for the knee, shoulder or neuro patient in front of you.", "The form is for you. For what goes home with the patient, use [the printable exercise sheet](/guides/fiche-exercices-kine-imprimer-pdf) and [the printable pain diary](/guides/carnet-douleur-imprimer-pdf)."],
             table: {
               columns: ["Heading", "What goes there", "Page"],
               rows: [
@@ -2003,7 +2219,7 @@ export const GUIDES: Guide[] = [
     slug: "comparatif-logiciel-exercices-kine",
     audience: "kine",
     published: "2026-11-25",
-    updated: "2026-12-24",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "Meilleur logiciel d'exercices kiné ? 12 logiciels comparés en 2026",
@@ -2017,7 +2233,8 @@ export const GUIDES: Guide[] = [
         ],
         description:
           "Meilleur logiciel d'exercices pour kiné en 2026 ? Prix de 12 logiciels (Andrew, Axomove, FullPhysio, Weasyo, KineHub, Physitrack…) relevés sur leurs sites, sources datées. Qui paie, et combien.",
-        seoDescription: "Prix 2026 de 12 logiciels d'exercices pour kiné, relevés sur leurs sites avec sources datées. Lequel choisir selon votre budget et vos patients.",
+        seoDescription:
+          "Prix 2026 de 12 logiciels d'exercices pour kiné, relevés sur le site de chaque éditeur et datés. Lequel choisir selon votre budget, vos patients et vos vidéos.",
         sections: [
           {
             heading: "Lequel choisir selon votre besoin ?",
@@ -2546,90 +2763,201 @@ export const GUIDES: Guide[] = [
     slug: "alternative-physitrack",
     audience: "kine",
     published: "2026-12-09",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     text: {
       fr: {
-        title: "Physitrack : prix 2026 et alternative gratuite pour les kinés",
-        seoTitle: "Physitrack : prix 2026 et alternative gratuite pour kinés",
-        summary: "EasyPhysio est une alternative gratuite à Physitrack pour le kiné : pas d'abonnement, pas de limite de patients, exercices filmés et suivi de la douleur, données hébergées en France (HDS).",
+        title:
+          "Physitrack : prix 2026 et alternative gratuite pour les kinés",
+        seoTitle:
+          "Physitrack : prix 2026 et alternative gratuite pour kinés",
+        summary:
+          "Physitrack coûte 22,95 € HT par praticien et par mois pour ses programmes d'exercices, avec 10 % de moins en paiement annuel. EasyPhysio, que nous éditons, est gratuit pour le kiné car le patient paie l'accès, mais Physitrack reste préférable pour une grande bibliothèque ou la vidéoconsultation.",
         faq: [
-          { q: "Combien coûte Physitrack ?", a: "Selon sa page de prix relevée le 23/12/2026, 22,95 € HT par praticien et par mois pour les programmes d'exercices, 10 % de moins en paiement annuel. La téléconsultation est une option à 11,99 € par praticien et par mois. Les prix peuvent changer : vérifiez sur le site de l'éditeur." },
-          { q: "Physitrack est-il gratuit ?", a: "Non : Physitrack propose un essai gratuit de 2 semaines, puis un abonnement par praticien. Seule l'application patient, PhysiApp, est gratuite." },
-          { q: "Où Physitrack héberge-t-il les données des kinés français ?", a: "Selon sa page sécurité (mise à jour en février 2026), l'instance française est hébergée chez AWS à Francfort, en Allemagne. Elle cite les normes ISO 27001 et 27018 ; la certification HDS n'y est pas mentionnée." },
-          { q: "Existe-t-il une alternative gratuite à Physitrack ?", a: "Oui : EasyPhysio est gratuit pour le kiné, sans abonnement ni limite de patients." },
-          { q: "Peut-on passer de Physitrack à EasyPhysio progressivement ?", a: "Oui : commencez avec vos nouveaux patients sur EasyPhysio et gardez Physitrack pour les patients en cours le temps de comparer." },
+          {
+            q: "Physitrack est-il gratuit ?",
+            a: "Non. L'outil de programmes d'exercices s'essaie 2 semaines, puis chaque praticien prend un abonnement.",
+          },
+          {
+            q: "Physitrack coûte-t-il moins cher à plusieurs ?",
+            a: "Pas sous 20 praticiens pour l'outil d'exercices : dix coûtent dix fois le prix d'un. Au-delà, le prix est sur demande.",
+          },
+          {
+            q: "Le secrétariat doit-il avoir un accès payant ?",
+            a: "Non. Physitrack indique que seuls les praticiens sont facturés ; accueil, administratif et responsables de cabinet sont gratuits.",
+          },
+          {
+            q: "Existe-t-il une alternative gratuite à Physitrack ?",
+            a: "HEP2go a une version gratuite pour les fiches à imprimer. EasyPhysio est gratuit pour le kiné ; ses patients paient après l'essai.",
+          },
         ],
         description:
-          "Physitrack coûte 22,95 € HT par praticien et par mois. EasyPhysio est gratuit pour le kiné, en français, hébergé HDS en France. Ce qui change.",
+          "Ce que coûte Physitrack en France pour 1, 4 ou 10 praticiens, les alternatives moins chères, EasyPhysio gratuit pour le kiné, et quand garder Physitrack.",
+        seoDescription:
+          "Physitrack prix 2026 : 22,95 € HT par praticien et par mois, le calcul pour 1, 4 ou 10 kinés, les alternatives, dont une gratuite, et quand le garder.",
         sections: [
           {
             heading: "Combien coûte Physitrack en 2026 ?",
             paragraphs: [
-              "22,95 € HT par praticien et par mois en dessous de 20 praticiens, 10 % de moins en paiement annuel, après 2 semaines d'essai gratuit. La téléconsultation s'ajoute : 11,99 € par praticien et par mois (prix relevés le 23 décembre 2026).",
-              "Pour un kiné français, deux points peuvent peser : l'abonnement est dû chaque mois, même avec peu de patients actifs, et les données sont hébergées hors de France. Selon la page sécurité de Physitrack, l'instance française est chez AWS à Francfort ; la certification HDS n'y est pas mentionnée.",
+              "Voici les prix mensuels pour un praticien, relevés le 26 décembre 2026 sur la page de prix de Physitrack et dans son calculateur. L'essai gratuit dure 2 semaines.",
+              "La vidéoconsultation est une option à 11,99 € par praticien et par mois.",
             ],
-          },
-          {
-            heading: "Physitrack et EasyPhysio, point par point",
-            paragraphs: ["Là où Physitrack facture chaque praticien tous les mois, EasyPhysio ne coûte rien au kiné. Vous y voyez aussi [si votre patient fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices)."],
             table: {
-              columns: ["Critère", "Physitrack", "EasyPhysio"],
+              columns: ["Pays", "Par praticien et par mois", "Taxes"],
               rows: [
-                ["Prix pour le kiné", "22,95 € HT par praticien et par mois", "0 €"],
-                ["Ce que paie le patient", "Rien : l'application est gratuite", "L'accès à l'application et le programme de son kiné (détail plus bas)"],
-                ["Essayer", "2 semaines", "[Démo](/demo) sans inscription, puis compte gratuit sans limite de durée"],
-                ["Téléconsultation", "En option, 11,99 € par praticien et par mois", "Non"],
-                ["Données des patients français", "Chez AWS à Francfort ; certification HDS non mentionnée", "En France, [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds)"],
+                ["Zone euro", "22,95 €", "HT"],
+                ["Royaume-Uni", "19,49 £", "TVA en plus"],
+                ["États-Unis", "23,99 $ US", "Taxe dans l'État de New York seulement"],
+                ["Canada", "29,99 $ CA", "Taxes en plus"],
+                ["Australie", "30,99 $ AU", "Pas de GST facturée"],
+                ["Nouvelle-Zélande", "32,99 $ NZ", "Taxes en plus"],
               ],
             },
           },
           {
-            heading: "Qui paie, avec chaque outil",
+            heading: "Le prix pour 1, 4 ou 10 kinés",
             paragraphs: [
-              "Avec Physitrack, le praticien paie son abonnement et l'application patient est gratuite : à 22,95 € HT par mois, cela fait 275,40 € HT par an et par praticien.",
-              "Avec EasyPhysio, le kiné ne paie rien. Le patient qui souscrit au suivi paie l'accès à l'application ({low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai) et, à son kiné, le prix du programme fixé par celui-ci ({kine} € par mois par défaut), versé sur le compte du kiné sans commission. Le kiné peut donc être [rémunéré pour son suivi entre les séances](/guides/suivi-entre-seances-kine-remuneration).",
+              "En paiement annuel, le tarif passe de 22,95 € à 20,66 € par praticien et par mois. Le calculateur n'affiche aucune remise d'équipe sous 20 praticiens : la facture augmente en ligne droite.",
+              "La dernière colonne vaut douze fois le montant mensuel avec remise, hors taxes. L'accueil et l'administratif ne sont pas facturés. À partir de 20 praticiens, Physitrack demande de le contacter.",
+            ],
+            table: {
+              columns: ["Équipe", "Paiement mensuel, par mois", "Paiement annuel, par mois", "Paiement annuel, par an"],
+              rows: [
+                ["1 praticien", "22,95 €", "20,66 €", "247,92 €"],
+                ["4 praticiens", "91,80 €", "82,64 €", "991,68 €"],
+                ["10 praticiens", "229,50 €", "206,60 €", "2 479,20 €"],
+              ],
+            },
+          },
+          {
+            heading: "Et les alternatives, en dollars américains ?",
+            paragraphs: [
+              "Prix annuels hors taxes, relevés sur la page de chaque éditeur le 26 décembre 2026, sans les remises de première année.",
+              "Au Royaume-Uni, [Rehab My Patient](/guides/alternative-rehab-my-patient) affiche 123,34 £ par an pour un praticien, contre environ 210 £ pour Physitrack.",
+            ],
+            table: {
+              columns: ["Outil", "1 praticien", "4 praticiens", "10 praticiens"],
+              rows: [
+                ["Physitrack", "259 $ US", "1 036 $ US", "2 591 $ US"],
+                ["SimpleSet", "154 $ US", "615 $ US", "1 538 $ US"],
+                ["Exercise Pro Live", "134 $ US", "356 $ US", "790 $ US"],
+                ["EasyPhysio (le nôtre)", "0 €", "0 €", "0 €"],
+              ],
+            },
+          },
+          {
+            heading: "Physitrack ou EasyPhysio : qui paie ?",
+            paragraphs: [
+              "Avec Physitrack, le praticien paie et l'application patient, PhysiApp, est comprise. Avec EasyPhysio, c'est l'inverse : le patient qui choisit le suivi paie l'accès, {low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai.",
+              "Vous pouvez aussi facturer votre programme, {kine} € par mois par défaut, ou le mettre à zéro. L'argent arrive sur votre compte, sans commission pour nous. Si vos patients ne doivent rien payer, prenez un autre outil.",
+              "Le patient suit la séance sur son téléphone, la valide et note sa douleur : vous pouvez [voir s'il fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices). Les données sont hébergées en France chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds). La page sécurité de Physitrack indique Francfort pour sa plateforme française et ne mentionne pas HDS.",
             ],
           },
           {
-            heading: "Ce que Physitrack fait mieux aujourd'hui",
+            heading: "Quelle alternative à Physitrack choisir ?",
             paragraphs: [
-              "Sa bibliothèque d'exercices est beaucoup plus vaste, il est traduit dans de nombreuses langues, et il propose la téléconsultation vidéo. La bibliothèque d'EasyPhysio est plus courte, centrée sur des exercices filmés, et il n'y a pas de téléconsultation. S'il vous faut l'une de ces fonctions, gardez Physitrack.",
+            ],
+            bullets: [
+              "Une facture d'équipe plus basse : Exercise Pro Live, 79 $ US par utilisateur et par an de 6 à 10 utilisateurs.",
+              "Le logiciel de cabinet Jane : SimpleSet dit se synchroniser avec lui. Voir [les alternatives à SimpleSet](/guides/alternative-simpleset).",
+              "Des prix en livres avec la télé-rééducation incluse : Rehab My Patient.",
+              "Des fiches imprimées : HEP2go est gratuit à l'impression, 7 $ US par mois pour les envoyer par e-mail ou SMS. Voir [les alternatives à HEP2go](/guides/alternative-hep2go).",
+              "Aucune facture de logiciel pour le kiné : EasyPhysio, si vos patients peuvent payer.",
             ],
           },
           {
-            heading: "Passer de Physitrack à EasyPhysio",
+            heading: "Quand garder Physitrack ?",
             paragraphs: [
-              "Commencez par un seul nouveau patient et gardez Physitrack pour les autres, le temps de comparer. La [démo](/demo) s'ouvre sans inscription, avec des patients fictifs. Le [comparatif des prix des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine) détaille les autres options (Andrew, Axomove, Hexfit, KineHub, Physiom, Weasyo).",
+            ],
+            bullets: [
+              "Vous utilisez une grande variété d'exercices. Physitrack annonce plus de 18 000 vidéos ; nous en avons une centaine de filmées, plus les vôtres.",
+              "Vous faites des vidéoconsultations dans le même outil.",
+              "Vos patients ont besoin d'une autre langue que le français, l'anglais, l'allemand, le néerlandais ou le japonais.",
+              "Vous voulez l'agenda et le dossier patient chez le même éditeur, avec sa formule DPI.",
+              "Vous facturez le télésuivi thérapeutique aux États-Unis (RTM), ce qu'EasyPhysio ne fait pas.",
+            ],
+          },
+          {
+            heading: "Combien coûte le DPI Physitrack ?",
+            paragraphs: [
+              "Le dossier patient (EMR) est une formule distincte et récente. En France, un praticien seul se voit proposer 20,99 € par mois au tarif fondateur, pour les cabinets inscrits avant le 1er janvier 2027 ; ce tarif vaut jusqu'au 31 décembre 2027, au lieu de 29,99 € en tarif normal. Après la date d'inscription limite, comptez sur le tarif normal et vérifiez la page de l'éditeur.",
+            ],
+          },
+          {
+            heading: "Changer de logiciel sans perdre un patient",
+            paragraphs: [
+              "Laissez les patients en cours où ils sont et commencez un nouveau patient sur l'autre outil. Après deux semaines, vérifiez qu'il l'a ouvert et que la préparation ne vous a pas pris plus de temps. Avant de résilier, demandez comment exporter vos exercices et vos dossiers.",
+              "Notre [démo](/demo) montre les deux côtés avec des patients fictifs. Pour d'autres outils, voyez le [comparatif des prix des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine).",
             ],
           },
         ],
         sources: [
-          { label: "Physitrack : tarifs (page officielle, consultée le 21/12/2026)", url: "https://www.physitrack.com/fr/physitrack-pricing" },
-          { label: "Physitrack : sécurité et hébergement (page officielle, mise à jour en février 2026, consultée le 15/12/2026)", url: "https://www.physitrack.com/security" },
+          {
+            label: "Physitrack : page de prix et calculateur (consultés le 26/12/2026)",
+            url: "https://www.physitrack.com/pricing",
+          },
+          {
+            label: "Physitrack : sécurité, mise à jour de février 2026 (consultée le 26/12/2026)",
+            url: "https://www.physitrack.com/security",
+          },
+          {
+            label: "SimpleSet : tarifs (consultés le 26/12/2026)",
+            url: "https://www.simpleset.net/pricing",
+          },
+          {
+            label: "Exercise Pro Live : tarifs (consultés le 26/12/2026)",
+            url: "https://www.exerciseprolive.com/hep-software-pricing/",
+          },
+          {
+            label: "Rehab My Patient : tarifs (consultés le 26/12/2026)",
+            url: "https://www.rehabmypatient.com/pricing",
+          },
+          {
+            label: "HEP2go : formules et prix (consultés le 26/12/2026)",
+            url: "https://www.hep2go.com/register_options.php",
+          },
         ],
       },
       en: {
-        title: "Physitrack pricing in 2026, and what the alternatives cost",
-        seoTitle: "Physitrack pricing 2026 and cheaper alternatives",
-        seoDescription: "Physitrack costs $23.99, £19.49 or €22.95 per practitioner a month, with no team discount. Yearly totals for 1, 4 and 10, next to four alternatives.",
-        summary: "Physitrack costs $23.99 a month per practitioner in the US, £19.49 in the UK and €22.95 in the euro area, before tax, with 10% off if you pay yearly. There is no team discount below 20 practitioners. SimpleSet, Exercise Pro Live and Rehab My Patient all cost less per person. EasyPhysio, ours, is free for the physio because the patient pays for access.",
-        description: "What Physitrack costs in six countries, what 1, 4 and 10 practitioners pay in a year, which alternatives are cheaper, and when to keep Physitrack.",
+        title:
+          "Physitrack pricing in 2026, and what the alternatives cost",
+        seoTitle:
+          "Physitrack pricing 2026 and what alternatives cost",
+        seoDescription:
+          "Physitrack pricing 2026: €22.95, £19.49 or $23.99 per practitioner a month, yearly totals for 1, 4 and 10, cheaper alternatives and when you should keep it.",
+        summary:
+          "Physitrack's exercise programme tool costs €22.95 a month per practitioner in the euro area, £19.49 in the UK and $23.99 in the US, before tax, with 10% off if you pay yearly. SimpleSet and Exercise Pro Live cost less per person, and EasyPhysio, which we make, is free for the physio because the patient pays for access.",
+        description:
+          "What Physitrack costs by country, what 1, 4 and 10 practitioners pay in a year, which alternatives cost less, and when to keep Physitrack.",
         faq: [
-          { q: "How much does Physitrack cost?", a: "For exercise programmes, per practitioner per month before tax: $23.99 in the US, £19.49 in the UK, A$30.99 in Australia, €22.95 in the euro area. Paying yearly takes 10% off. The euro price was read on its pricing page on 25 December 2026, the others on 23 December." },
-          { q: "Is Physitrack free?", a: "No. Physitrack offers a 2-week free trial, then a subscription for each practitioner. Only the patient app, PhysiApp, is free." },
-          { q: "Does Physitrack get cheaper with more practitioners?", a: "Not in the online calculator: on 25 December 2026, ten practitioners cost ten times the price of one. From 20 practitioners, the page asks you to get in touch." },
-          { q: "What is the difference between Physitrack HEP and Physitrack EMR?", a: "HEP is the exercise programme tool. EMR is the newer plan with scheduling, charting and patient payments. It was shown at €20.99 a month instead of €29.99 for practices that join before 1 January 2027." },
-          { q: "Is there a free alternative to Physitrack?", a: "HEP2go has a free version for printed handouts. EasyPhysio, ours, is free for the physio with no patient limit; the patient pays for app access after a {trial}-day trial. It isn't suitable for US clinics covered by HIPAA, because we don't offer a business associate agreement." },
+          {
+            q: "Is Physitrack free?",
+            a: "No. There is a 2-week trial of the exercise programme tool, then a subscription for each practitioner.",
+          },
+          {
+            q: "Does Physitrack get cheaper with more practitioners?",
+            a: "Not below 20 for the exercise tool: ten cost ten times one. Above that, the price is on request.",
+          },
+          {
+            q: "Do receptionists need a paid seat?",
+            a: "No. Physitrack says only practitioners are charged; reception, admin and practice managers are free.",
+          },
+          {
+            q: "Is there a free alternative to Physitrack?",
+            a: "HEP2go has a free version for printed handouts. EasyPhysio is free for the physio; its patients pay after the trial. It does not offer the business associate agreement that US practices covered by HIPAA need.",
+          },
         ],
         sections: [
           {
             heading: "How much does Physitrack cost in your country?",
-            paragraphs: ["The pricing page shows each visitor their local price. These are for one practitioner and exercise programmes only, read on 23 December 2026 (we checked the euro price again on 25 December). The free trial lasts 2 weeks."],
+            paragraphs: [
+              "These are monthly prices for one practitioner, taken from Physitrack's pricing page and its price calculator on 26 December 2026. The free trial lasts 2 weeks.",
+              "Video consultations are an add-on at €11.99, £11.99 or $11.99 per practitioner per month.",
+            ],
             table: {
-              columns: ["Country", "Physitrack, per month", "Tax"],
+              columns: ["Country", "Per practitioner, per month", "Tax note"],
               rows: [
+                ["Euro area", "€22.95", "Tax extra"],
                 ["United Kingdom", "£19.49", "VAT extra"],
-                ["Ireland and the euro area", "€22.95", "Tax extra"],
                 ["United States", "$23.99", "Sales tax in New York State only"],
                 ["Canada", "CA$29.99", "Tax extra"],
                 ["Australia", "A$30.99", "No GST charged"],
@@ -2638,8 +2966,26 @@ export const GUIDES: Guide[] = [
             },
           },
           {
-            heading: "What 1, 4 or 10 practitioners pay in a year",
-            paragraphs: ["We worked out these totals from the US prices on each vendor's own page, read between 23 and 25 December 2026. They are before tax and use the yearly price. We make EasyPhysio, so it comes last."],
+            heading: "What 1, 4 or 10 practitioners pay in the euro area",
+            paragraphs: [
+              "Paying yearly, the price per practitioner drops from €22.95 to €20.66 a month. The calculator shows no team discount below 20 practitioners, so the bill grows in a straight line.",
+              "The yearly column is €20.66 times twelve, before tax. Reception and admin staff are not charged. From 20 practitioners, Physitrack asks you to get in touch.",
+            ],
+            table: {
+              columns: ["Team", "Monthly billing, per month", "Yearly billing, per month", "Yearly billing, per year"],
+              rows: [
+                ["1 practitioner", "€22.95", "€20.66", "€247.92"],
+                ["4 practitioners", "€91.80", "€82.64", "€991.68"],
+                ["10 practitioners", "€229.50", "€206.60", "€2,479.20"],
+              ],
+            },
+          },
+          {
+            heading: "What do the alternatives cost in US dollars?",
+            paragraphs: [
+              "Yearly price before tax, from each vendor's page on 26 December 2026. Introductory discounts are left out.",
+              "In the UK, [Rehab My Patient](/guides/alternative-rehab-my-patient) lists £123.34 a year for one practitioner, against about £210 for Physitrack.",
+            ],
             table: {
               columns: ["Tool", "1 practitioner", "4 practitioners", "10 practitioners"],
               rows: [
@@ -2651,64 +2997,76 @@ export const GUIDES: Guide[] = [
             },
           },
           {
-            heading: "And in the UK?",
-            paragraphs: ["One practitioner paying yearly comes to about £210 with Physitrack, before VAT. Rehab My Patient lists £123.34 a year for one practitioner, and from £14.42 a month for a clinic of two or more: see [Rehab My Patient](/guides/alternative-rehab-my-patient)."],
+            heading: "Physitrack or EasyPhysio: who pays?",
+            paragraphs: [
+              "With Physitrack the practitioner pays and the patient app, PhysiApp, comes with it. With EasyPhysio it is the other way round: a patient who chooses follow-up pays €{low} to €{high} a month for app access, depending on commitment, after a {trial}-day trial.",
+              "You can also charge for your programme, €{kine} a month by default, or set it to zero. It goes to your own account and we take no commission. If your patients must not pay anything, choose another tool.",
+              "The patient follows the session on their phone, marks it done and rates their pain, so you can [see whether they do their exercises](/guides/savoir-si-patient-fait-ses-exercices). Data is hosted in France with a [certified health-data host (HDS)](/guides/appli-kine-hebergement-hds); Physitrack's security page lists Frankfurt for its French platform and does not mention HDS.",
+            ],
           },
           {
             heading: "Which alternative fits you?",
-            paragraphs: ["Start from the reason you are looking:"],
-            table: {
-              columns: ["What you want", "Look at", "Good to know"],
-              rows: [
-                ["A lower bill for a team", "Exercise Pro Live", "US$79 per user a year for 6 to 10 users"],
-                ["Clinic software from Jane", "SimpleSet", "Syncs with Jane: see [SimpleSet alternatives](/guides/alternative-simpleset)"],
-                ["A UK vendor with telehealth included", "Rehab My Patient", "14-day trial, no card needed"],
-                ["Printed handouts", "HEP2go", "Free to print, US$7 a month to email or text: see [HEP2go](/guides/alternative-hep2go)"],
-                ["Courses for US clinicians", "MedBridge", "See [MedBridge alternatives](/guides/alternative-medbridge)"],
-                ["No software cost for the physio", "EasyPhysio (ours)", "Patients pay for access. English, French, German and Dutch"],
-              ],
-            },
-          },
-          {
-            heading: "Physitrack or EasyPhysio: who pays?",
             paragraphs: [
-              "With Physitrack the practitioner pays and the patient app is free. With EasyPhysio it is the other way round. A patient who chooses follow-up pays €{low} to €{high} a month for app access, depending on commitment, after a {trial}-day trial.",
-              "You can also charge for your programme, €{kine} a month by default, or set it to zero. It goes to your own account and we take no commission. If your patients shouldn't pay anything, choose one of the other tools.",
             ],
-            table: {
-              columns: ["Criterion", "Physitrack", "EasyPhysio"],
-              rows: [
-                ["Exercises", "18,000+ according to the vendor", "A much shorter library of filmed exercises, plus your own"],
-                ["Trying it", "2 weeks", "[Demo](/demo) with no sign-up, then a free account"],
-                ["Telehealth", "Add-on, $11.99, £11.99 or €11.99 per practitioner per month", "No"],
-                ["Following the patient", "Progress tracking", "[Sessions done and pain](/guides/savoir-si-patient-fait-ses-exercices)"],
-              ],
-            },
+            bullets: [
+              "A lower bill for a team: Exercise Pro Live, US$79 per user a year for 6 to 10 users.",
+              "Practice software from Jane: SimpleSet says it syncs with it. See [SimpleSet alternatives](/guides/alternative-simpleset).",
+              "Prices in pounds with telerehab included: Rehab My Patient.",
+              "Printed handouts: HEP2go is free to print, US$7 a month to email or text them. See [HEP2go alternatives](/guides/alternative-hep2go).",
+              "No software bill for the physio: EasyPhysio, if your patients can pay.",
+            ],
           },
           {
-            heading: "When you should keep Physitrack",
-            paragraphs: ["We would stay if one of these is true:"],
+            heading: "When should you keep Physitrack?",
+            paragraphs: [
+            ],
             bullets: [
-              "you use a wide range of exercises: ours is a far smaller library;",
-              "you run video consultations from the same tool;",
-              "your patients need a language other than English, French, German and Dutch;",
-              "you want booking, notes and exercises from one vendor, which its EMR plan now offers.",
+              "You use a wide range of exercises. Physitrack announces 18,000+ videos; we have about 100 filmed ones, plus your own.",
+              "You run video consultations from the same tool.",
+              "Your patients need a language other than English, French, German, Dutch or Japanese.",
+              "You want scheduling and charting from the same vendor, through its EMR plan.",
+              "You bill remote therapeutic monitoring in the US, which EasyPhysio does not do.",
+            ],
+          },
+          {
+            heading: "What is the Physitrack EMR price?",
+            paragraphs: [
+              "The EMR is a separate, newer plan. In France and most of the euro area, a single practitioner is shown €20.99 a month as a founder rate for practices joining before 1 January 2027, held until 31 December 2027, against a standard €29.99. After the joining deadline, expect the standard price. Some euro countries have other EMR prices, so check yours.",
             ],
           },
           {
             heading: "How to switch without losing a patient",
             paragraphs: [
-              "Leave current patients where they are and start one new patient on the other tool. Compare after two weeks: did they open it, and did you spend less time on it?",
-              "Our [demo](/demo) shows the physio side and the patient side with fictional patients. For more tools, see the [full price comparison](/guides/comparatif-logiciel-exercices-kine).",
+              "Leave current patients where they are and start one new patient on the other tool. After two weeks, check that they opened it and that building it took you no longer. Before cancelling, ask how to export your own exercises and patient records.",
+              "Our [demo](/demo) shows both sides with fictional patients. For more tools, see the [exercise software price comparison](/guides/comparatif-logiciel-exercices-kine).",
             ],
           },
         ],
         sources: [
-          { label: "Physitrack: pricing (price per country, checked 23 and 25/12/2026)", url: "https://www.physitrack.com/pricing" },
-          { label: "SimpleSet: pricing (checked 25/12/2026)", url: "https://www.simpleset.net/pricing" },
-          { label: "Exercise Pro Live: pricing (checked 25/12/2026)", url: "https://www.exerciseprolive.com/hep-software-pricing/" },
-          { label: "Rehab My Patient: pricing (checked 25/12/2026)", url: "https://www.rehabmypatient.com/pricing" },
-          { label: "HEP2go: plans and prices (checked 25/12/2026)", url: "https://www.hep2go.com/register_options.php" },
+          {
+            label: "Physitrack: pricing page and price calculator (read 26/12/2026)",
+            url: "https://www.physitrack.com/pricing",
+          },
+          {
+            label: "Physitrack: trust and security, updated February 2026 (read 26/12/2026)",
+            url: "https://www.physitrack.com/security",
+          },
+          {
+            label: "SimpleSet: pricing (read 26/12/2026)",
+            url: "https://www.simpleset.net/pricing",
+          },
+          {
+            label: "Exercise Pro Live: pricing (read 26/12/2026)",
+            url: "https://www.exerciseprolive.com/hep-software-pricing/",
+          },
+          {
+            label: "Rehab My Patient: pricing (read 26/12/2026)",
+            url: "https://www.rehabmypatient.com/pricing",
+          },
+          {
+            label: "HEP2go: plans and prices (read 26/12/2026)",
+            url: "https://www.hep2go.com/register_options.php",
+          },
         ],
       },
     },
@@ -2720,267 +3078,339 @@ export const GUIDES: Guide[] = [
     slug: "alternative-medbridge",
     audience: "kine",
     published: "2026-12-09",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     text: {
       fr: {
-        title: "Alternative gratuite à MedBridge pour les kinés",
-        summary: "EasyPhysio est une alternative gratuite à MedBridge : là où la formule d'exercices de MedBridge coûte à partir de 169 $ par praticien et par an, EasyPhysio ne coûte rien au kiné, sans limite de patients ni de programmes.",
+        title:
+          "Alternative gratuite à MedBridge pour les kinés",
+        summary:
+          "EasyPhysio, que nous éditons, est une alternative gratuite à MedBridge pour le kiné : le patient paie l'accès, pas vous. MedBridge coûte 169 $ par praticien et par an en première formule pour les cabinets. Il reste le meilleur choix si vous utilisez ses formations ou facturez le suivi à distance aux États-Unis.",
         faq: [
-          { q: "Combien coûte MedBridge ?", a: "Selon sa page de prix pour les cabinets relevée le 25/12/2026 : 169 $ par praticien et par an pour Care Essentials (100 programmes inclus, puis 1,50 $ chacun) et 209 $ pour Care Elite (programmes illimités). Avec la formation continue, 329 $ et 369 $." },
-          { q: "MedBridge a-t-il une formule gratuite ?", a: "Aucune formule gratuite n'est affichée sur sa page de prix. EasyPhysio, lui, est gratuit pour le kiné." },
-          { q: "MedBridge est-il adapté à un kiné en France ?", a: "MedBridge est pensé pour les États-Unis. Il dit pouvoir être utilisé partout, mais ses formules pour cabinets n'acceptent que les paiements d'organisations situées aux États-Unis, au Canada ou en Australie (page consultée le 25/12/2026). EasyPhysio est fait en France, en français, en anglais, en allemand et en néerlandais, avec des données hébergées en France." },
-        ],
-        description:
-          "MedBridge : dès 169 $ par praticien et par an, avec 100 programmes inclus. EasyPhysio est gratuit pour le kiné, sans limite de patients. Les différences.",
-        sections: [
           {
-            heading: "MedBridge, en bref",
-            paragraphs: [
-              "MedBridge est une plateforme américaine pour kinésithérapeutes : programmes d'exercices à domicile (plus de 8 000 exercices dans 20 spécialités selon l'éditeur), formation continue et suivi à distance des patients.",
-              "Sur sa page de prix pour les cabinets (2 praticiens ou plus), relevée le 25 décembre 2026, la formule Care Essentials coûte 169 $ par praticien et par an. Elle inclut 100 programmes d'exercices par praticien et par an, mis en commun dans le cabinet, puis 1,50 $ par programme supplémentaire. Care Elite coûte 209 $, avec des programmes illimités. Avec la formation continue, les formules passent à 329 $ et 369 $. Aucune formule gratuite n'est affichée.",
-            ],
+            q: "MedBridge propose-t-il un essai gratuit ?",
+            a: "Pas de la création de programmes. Sa page indique qu'on peut parcourir la bibliothèque et suivre le premier chapitre des cours, mais pas essayer le reste avant l'achat. Une offre Elite ajoute 15 épisodes de suivi à distance par poste, jusqu'au 31 décembre.",
           },
           {
-            heading: "MedBridge et EasyPhysio, point par point",
-            paragraphs: ["MedBridge vise d'abord les cabinets américains ; EasyPhysio est conçu en France, pour les kinés français. Les données de santé d'EasyPhysio sont hébergées en France chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds)."],
+            q: "Un kiné en France peut-il acheter MedBridge ?",
+            a: "MedBridge dit pouvoir être utilisé partout. Sa page des tarifs de groupe n'accepte que les paiements d'organisations situées aux États-Unis, au Canada ou en Australie, et ses formations ne sont pas accréditées hors des États-Unis.",
+          },
+          {
+            q: "Peut-on résilier MedBridge en cours d'année ?",
+            a: "L'abonnement dure 12 mois et se paie en une fois. Les abonnements de groupe ne sont pas remboursés. Un poste peut être réattribué et retiré au renouvellement.",
+          },
+          {
+            q: "Deux kinés peuvent-ils partager un même identifiant MedBridge ?",
+            a: "Non. Chaque compte correspond à une seule personne : prévoyez un poste par praticien.",
+          },
+        ],
+        description:
+          "Alternative à MedBridge : coût annuel pour 1 et 5 kinés, quel outil choisir selon votre besoin et comment transférer vos patients sans perdre de programmes.",
+        seoTitle:
+          "Alternative à MedBridge : gratuite ou payante, les prix",
+        seoDescription:
+          "Alternative à MedBridge en 2026 : coût annuel pour 1 et 5 kinés, outil à choisir selon votre besoin et méthode pour transférer vos patients sans perte.",
+        sections: [
+          {
+            heading: "Quelle alternative à MedBridge choisir ?",
+            paragraphs: [
+              "Partez de la raison qui vous fait chercher. Le prix, le papier, la vidéo et la facturation mènent à des outils différents.",
+            ],
             table: {
-              columns: ["Critère", "MedBridge", "EasyPhysio"],
+              columns: ["Vous voulez", "Regardez", "La limite"],
               rows: [
-                ["Prix pour le kiné", "169 $ par praticien et par an (Care Essentials), 209 $ (Care Elite)", "0 €"],
-                ["Nombre de programmes", "100 par praticien et par an, puis 1,50 $ chacun (Care Essentials) ; illimités avec Care Elite", "Sans limite"],
-                ["Exercices", "Plus de 8 000 selon l'éditeur", "Exercices filmés, bibliothèque plus courte"],
-                ["Formation continue", "Oui", "Non"],
-                ["Suivi à distance facturable aux États-Unis (RTM)", "Oui", "Non"],
-                ["Pensé d'abord pour", "Les cabinets américains", "Les kinés en France"],
+                ["Des fiches papier presque sans frais", "HEP2go", "En anglais ; envoi par e-mail en version Pro"],
+                ["Le suivi à distance (RTM) à petit prix", "Exercise Pro Live", "Tarifs en dollars"],
+                ["Un outil affiché en livres sterling", "Rehab My Patient", "Formule cabinet à partir de deux praticiens"],
+                ["La synchronisation avec Jane ou Cliniko", "[SimpleSet](/guides/alternative-simpleset)", "Carte bancaire demandée pour l'essai"],
+                ["Une très grande bibliothèque", "[Physitrack](/guides/alternative-physitrack) ou [Wibbi](/guides/alternative-wibbi-physiotec)", "Wibbi n'affiche aucun prix"],
+                ["Filmer vos exercices au téléphone", "Phydeo", "Repose sur vos propres vidéos"],
+                ["Aucun abonnement pour le cabinet", "EasyPhysio (le nôtre)", "Le patient paie, bibliothèque courte"],
               ],
             },
           },
           {
-            heading: "Qui paie, avec chaque outil",
+            heading: "Combien coûtent MedBridge et les autres par an ?",
             paragraphs: [
-              "Avec MedBridge, le cabinet paie par praticien : avec Care Essentials à 169 $, un cabinet de 3 kinés paie 507 $ par an. Les 300 programmes inclus sont mis en commun ; à 400 programmes dans l'année, les 100 de plus coûtent 150 $ (1,50 $ chacun), soit 657 $ au total. À ce volume, Care Elite revient moins cher : 627 $.",
-              "Avec EasyPhysio, ces trois kinés ne paient rien et il n'y a pas de quota de programmes. Ce sont les patients qui choisissent le suivi qui paient : l'accès à l'application ({low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai) et, à leur kiné, le prix du programme qu'il fixe ({kine} € par mois par défaut), versé sur son compte sans commission.",
+              "Prix annuels hors taxes, lus sur la page de chaque éditeur le 26/12/2026. Les devises diffèrent : comparez avec prudence.",
+              "Sur cinq ans, aux prix d'aujourd'hui, cinq postes Care Essentials coûtent 4 225 $ et cinq postes Care Elite 5 225 $. Exercise Pro Live revient à 2 225 $ pour la même équipe. Les tarifs changent : retenez l'ordre de grandeur.",
+            ],
+            table: {
+              columns: ["Outil", "1 praticien", "5 praticiens"],
+              rows: [
+                ["MedBridge Care Essentials", "Non vendu à l'unité", "845 $"],
+                ["MedBridge Care Elite", "Non vendu à l'unité", "1 045 $"],
+                ["MedBridge Premium individuel", "389 $ (prix barré 455 $)", "Les cabinets achètent des postes"],
+                ["Exercise Pro Live", "134 $", "445 $"],
+                ["SimpleSet", "environ 154 $ US", "environ 769 $ US"],
+                ["Phydeo", "190 $ CA", "950 $ CA"],
+                ["Rehab My Patient", "123,34 £", "Formule cabinet dès 155,74 £"],
+                ["HEP2go Pro", "70 $ US", "Tarif de groupe non publié"],
+                ["EasyPhysio (le nôtre)", "0 €", "0 €"],
+              ],
+            },
+          },
+          {
+            heading: "À partir de quand Care Elite devient-il moins cher ?",
+            paragraphs: [
+              "La formule Care Essentials à 169 $ inclut 100 programmes par praticien et par an, mis en commun dans le cabinet. Chaque programme supplémentaire coûte 1,50 $, facturé chaque mois. Care Elite coûte 209 $, sans limite de programmes.",
+              "L'écart de 40 $ équivaut à environ 27 programmes en plus. Elite devient donc plus avantageux au-delà d'environ 127 programmes par praticien et par an.",
+              "Comptez les nouveaux programmes, pas les patients. MedBridge en compte un quand vous ajoutez le premier exercice, document ou questionnaire. Les modifications suivantes sont gratuites et les programmes non utilisés ne sont pas reportés.",
+              "Exemple : un cabinet de cinq praticiens.",
+            ],
+            table: {
+              columns: ["Programmes par an", "Care Essentials", "Care Elite"],
+              rows: [
+                ["500 ou moins", "845 $", "1 045 $"],
+                ["600", "995 $", "1 045 $"],
+                ["800", "1 295 $", "1 045 $"],
+              ],
+            },
+          },
+          {
+            heading: "MedBridge ou EasyPhysio ?",
+            paragraphs: [
+              "Le mode de paiement change tout. Avec MedBridge, le cabinet paie par poste. Avec EasyPhysio, le kiné ne paie rien. Le patient qui choisit le suivi paie l'accès à l'application, de {low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai. Le kiné peut aussi fixer le prix de son programme, {kine} € par mois par défaut ou rien, et nous ne prenons aucune commission.",
+              "L'interface existe en français, anglais, allemand, néerlandais et japonais. Le service de connexion est aux États-Unis. Il n'y a pas de consultation vidéo. Voir ce qu'est un [hébergement HDS pour une application de kiné](/guides/appli-kine-hebergement-hds).",
+            ],
+            table: {
+              columns: ["Critère", "MedBridge", "EasyPhysio"],
+              rows: [
+                ["Programmes", "100 par poste, illimités avec Elite", "Patients illimités"],
+                ["Exercices", "Plus de 8 000 selon l'éditeur", "Environ 100 filmés, plus vos vidéos"],
+                ["Côté patient", "Application iOS et Android, portail web", "Dans le navigateur du téléphone"],
+                ["Formation continue", "Dans les formules groupées", "Non"],
+                ["Facturation du suivi à distance aux États-Unis", "Avec Elite", "Non"],
+                ["Données de santé", "Certification HITRUST, accord HIPAA", "Hébergement HDS en France"],
+              ],
+            },
+          },
+          {
+            heading: "Comment quitter MedBridge sans perdre vos patients ?",
+            paragraphs: [
+              "Ne basculez pas tout le monde un lundi. Gardez les deux outils jusqu'à la fin des suivis en cours.",
+              "Vous pouvez essayer la création d'une séance dans notre [démo](/demo), avec des patients fictifs et sans inscription. Un message à copier, donné à titre d'exemple :",
+              "Exemple : « À partir de la semaine prochaine, vos exercices arriveront par un nouvel outil. Votre programme actuel reste le même jusqu'à notre prochaine séance. Je vous dirai d'abord s'il y a un coût pour vous. »",
+            ],
+            bullets: [
+              "Téléchargez vos programmes et vos modèles avant la fin de l'abonnement. MedBridge indique qu'il ne transfère pas les comptes individuels vers des comptes de groupe : n'attendez pas un transfert automatique vers un autre éditeur.",
+              "Notez la date de renouvellement. Les postes sont facturés pour 12 mois et ne se retirent qu'à ce moment.",
+              "Recréez d'abord vos dix programmes les plus utilisés.",
+              "Envoyez-en un au téléphone d'un collègue et chronométrez le tout.",
+              "Ouvrez les nouveaux suivis dans le nouvel outil et terminez les autres dans l'ancien.",
             ],
           },
           {
-            heading: "Ce que MedBridge fait mieux",
+            heading: "Quand garder MedBridge ?",
             paragraphs: [
-              "MedBridge a une bibliothèque d'exercices bien plus vaste, des cours de formation continue, des parcours de soins guidés et le suivi à distance facturable aux États-Unis (RTM). EasyPhysio a une bibliothèque plus courte, centrée sur des exercices filmés, et ne propose ni formation ni téléconsultation. Pour un grand cabinet américain qui facture le suivi à distance, MedBridge reste un choix solide.",
+              "Les autres prix figurent dans le [comparatif des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine).",
+              "Changer d'outil prend des heures. Restez si l'un de ces cas vous concerne :",
             ],
-          },
-          {
-            heading: "Essayer EasyPhysio",
-            paragraphs: [
-              "Pour comparer sur pièces, ouvrez la [démo](/demo) : pas de compte à créer, des patients fictifs, et vous voyez ce que reçoit le patient sur son téléphone. Si vous hésitez aussi avec Physitrack, voir [Physitrack : prix et alternative](/guides/alternative-physitrack) ; les autres prix sont dans le [comparatif des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine).",
+            bullets: [
+              "vous utilisez ses formations ;",
+              "votre équipe facture déjà le suivi à distance aux États-Unis ;",
+              "votre responsable conformité exige sa certification et son accord signé ;",
+              "vous comptez sur ses parcours de soins guidés ou ses liens avec un logiciel de dossiers.",
             ],
           },
         ],
         sources: [
-          { label: "MedBridge : prix pour les cabinets (page officielle, consultée le 25/12/2026)", url: "https://www.medbridge.com/pricing/business" },
+          {
+            label: "MedBridge : tarifs cabinets et questions fréquentes (lu le 26/12/2026)",
+            url: "https://www.medbridge.com/pricing/business",
+          },
+          {
+            label: "MedBridge : tarifs individuels (lu le 26/12/2026)",
+            url: "https://www.medbridge.com/pricing",
+          },
+          {
+            label: "Exercise Pro Live : tarifs (lu le 26/12/2026)",
+            url: "https://www.exerciseprolive.com/hep-software-pricing/",
+          },
+          {
+            label: "SimpleSet : tarifs (lu le 26/12/2026)",
+            url: "https://www.simpleset.net/pricing",
+          },
+          {
+            label: "Phydeo : présentation et prix (lu le 26/12/2026)",
+            url: "https://phydeo.com/",
+          },
+          {
+            label: "Rehab My Patient : tarifs (lu le 26/12/2026)",
+            url: "https://www.rehabmypatient.com/pricing",
+          },
+          {
+            label: "HEP2go : offres et prix (lu le 25/12/2026)",
+            url: "https://www.hep2go.com/register_options.php",
+          },
         ],
       },
       en: {
-        "title": "MedBridge alternatives in 2026: prices and who each one suits",
-        "seoTitle": "MedBridge alternatives in 2026: real prices compared",
-        "seoDescription": "MedBridge starts at $169 per seat a year with 100 programs. Prices of 6 alternatives, read on the vendors' own pages, and when to stay with MedBridge.",
-        "summary": "The cheapest MedBridge alternatives are HEP2go (free to print, $70 a year for Pro) and Exercise Pro Live ($134 a year for one clinician). If you need remote monitoring billing or courses, look at Exercise Pro Live or Physitrack. EasyPhysio, ours, is free for the therapist because patients pay for access, but it does not suit US clinics that need a HIPAA business associate agreement.",
-        "faq": [
+        title:
+          "MedBridge alternatives in 2026: prices and who each one suits",
+        seoTitle:
+          "MedBridge alternatives in 2026: real prices compared",
+        seoDescription:
+          "MedBridge alternative prices for 2026: yearly cost for 1 and 5 clinicians, who should pick which tool, and how to move patients without losing programs.",
+        summary:
+          "The cheapest MedBridge alternatives are HEP2go (free to print, $70 a year for Pro) and Exercise Pro Live ($134 a year for one clinician). MedBridge is still the better buy if you use its courses or its care pathways. EasyPhysio, which we make, costs the physio nothing because patients pay for access, but it is not for US clinics that need a HIPAA business associate agreement.",
+        faq: [
           {
-            "q": "How much does MedBridge cost?",
-            "a": "On 25 December 2026, a practice (2+ seats) paid $169 per seat a year for Care Essentials or $209 for Care Elite. With continuing education, the prices were $329 and $369. The individual Premium plan was listed at $455 a year and shown at $389."
+            q: "Does MedBridge have a free trial?",
+            a: "Not of the program builder. Its page says you can browse the library and take the first chapter of courses, but the other features cannot be tried before buying. Elite buyers get 15 free remote monitoring episodes per seat in an offer ending 31 December.",
           },
           {
-            "q": "Does MedBridge have a free trial?",
-            "a": "We found no free trial of the exercise builder on its pricing pages. It offers the first chapter of its courses for free, and 15 remote monitoring or Pathways episodes per seat when you buy an Elite plan."
+            q: "Can I buy MedBridge outside the United States?",
+            a: "It says it can be used anywhere. Its group pricing page only accepts payment from organizations in the US, Canada or Australia, and its courses are not accredited outside the US.",
           },
           {
-            "q": "What counts as an episode in MedBridge?",
-            "a": "An episode starts when you add the first exercise, education sheet or outcome questionnaire to a patient's program. Later changes to that episode are free, according to MedBridge."
+            q: "Can I cancel MedBridge mid-year?",
+            a: "Subscriptions run 12 months and are paid in full at sign-up. Group subscriptions are not refunded. Seats can be reassigned to another person, and removed at renewal.",
           },
           {
-            "q": "Can I buy MedBridge outside the US?",
-            "a": "MedBridge says it can be used anywhere, but its practice plans only accept payment from organizations in the United States, Canada or Australia. It also says its courses are not accredited outside the US."
+            q: "Which MedBridge alternative supports RTM?",
+            a: "Exercise Pro Live says remote therapeutic monitoring is on every plan, and Physitrack says it supports it for US clinics. EasyPhysio cannot be used for RTM billing.",
           },
           {
-            "q": "Which MedBridge alternative supports RTM?",
-            "a": "Exercise Pro Live says remote therapeutic monitoring is on every plan, and Physitrack says it supports it for US clinics. EasyPhysio cannot be used for RTM billing."
-          }
+            q: "Can two physios share one MedBridge login?",
+            a: "No. Each account is for one user, so plan one seat per clinician.",
+          },
         ],
-        "description": "Six tools to compare with MedBridge, with the price each vendor published in December 2026 and the cases where MedBridge is still the better buy.",
-        "sections": [
+        description:
+          "MedBridge alternatives with the yearly cost for 1 and 5 clinicians, who should pick which, and how to move your patients without losing programs.",
+        sections: [
           {
-            "heading": "Which MedBridge alternative fits your practice?",
-            "paragraphs": [
-              "We make EasyPhysio, so it comes last. Prices are for one clinician, read on each vendor's own page between 22 and 25 December 2026."
+            heading: "Which MedBridge alternative fits your practice?",
+            paragraphs: [
+              "Start from the reason you want to leave. Price, printing, video and billing lead to different tools.",
             ],
-            "table": {
-              "columns": [
-                "Tool",
-                "Price for one clinician",
-                "Look at it if"
+            table: {
+              columns: ["You want", "Look at", "The catch"],
+              rows: [
+                ["Paper handouts at almost no cost", "HEP2go", "Email, text and QR codes need Pro"],
+                ["Remote monitoring (RTM) at a low price", "Exercise Pro Live", "No courses on its pricing page"],
+                ["A UK tool priced in pounds", "Rehab My Patient", "Clinic plan needs two practitioners or more"],
+                ["Sync with Jane or Cliniko", "[SimpleSet](/guides/alternative-simpleset)", "Credit card needed for the trial"],
+                ["A very large library", "[Physitrack](/guides/alternative-physitrack) or [Wibbi](/guides/alternative-wibbi-physiotec)", "Wibbi shows no price"],
+                ["To film exercises on your phone", "Phydeo", "Built around your own videos"],
+                ["No software bill for the clinic", "EasyPhysio (ours)", "The patient pays, and the library is short"],
               ],
-              "rows": [
-                [
-                  "HEP2go",
-                  "Free, or $70 a year for Pro",
-                  "You mostly print handouts. Email, text and QR codes need Pro"
-                ],
-                [
-                  "Exercise Pro Live",
-                  "$134 a year, or $16.99 a month",
-                  "You want remote monitoring (RTM) at a low price"
-                ],
-                [
-                  "Rehab My Patient",
-                  "£123.34 a year",
-                  "You want a 14-day trial with no card"
-                ],
-                [
-                  "SimpleSet",
-                  "US$14.24 a month",
-                  "Your clinic runs on Jane: see [SimpleSet alternatives](/guides/alternative-simpleset)"
-                ],
-                [
-                  "Physitrack",
-                  "$23.99 a month in the US",
-                  "You want a very large library, or video visits as an add-on: see [Physitrack pricing](/guides/alternative-physitrack)"
-                ],
-                [
-                  "Wibbi",
-                  "Not shown, quote or demo",
-                  "You want over 20,000 exercises and can wait for a quote: see [Wibbi](/guides/alternative-wibbi-physiotec)"
-                ],
-                [
-                  "EasyPhysio (ours)",
-                  "€0, the patient pays",
-                  "You are cash-pay and don't need a HIPAA agreement, or you work outside the US"
-                ]
-              ]
-            }
+            },
           },
           {
-            "heading": "What MedBridge really costs for a small practice",
-            "paragraphs": [
-              "The $169 plan includes 100 programs per seat a year, shared across the practice. After that, each new program costs $1.50.",
-              "Do the math on new patients, not on seats. At $40 more per seat, Care Elite becomes the cheaper plan once you pass about 127 programs per clinician a year, or roughly 11 a month. Here is a practice with three clinicians:"
+            heading: "What do MedBridge and the alternatives cost a year?",
+            paragraphs: [
+              "We read these prices on each vendor's own page on 26 December 2026. They are yearly prices before tax. Currencies differ, so compare with care.",
+              "Over five years at today's prices, five seats of Care Essentials cost $4,225 and Care Elite $5,225. Exercise Pro Live comes to $2,225 for the same five people. Vendors change prices, so treat this as an order of size.",
             ],
-            "table": {
-              "columns": [
-                "Programs a year",
-                "Care Essentials",
-                "Care Elite"
+            table: {
+              columns: ["Tool", "1 clinician", "5 clinicians"],
+              rows: [
+                ["MedBridge Care Essentials", "Not sold for one seat", "$845"],
+                ["MedBridge Care Elite", "Not sold for one seat", "$1,045"],
+                ["MedBridge individual Premium", "$389 (list $455)", "Practices buy seats"],
+                ["Exercise Pro Live", "$134", "$445"],
+                ["SimpleSet", "about US$154", "about US$769"],
+                ["Phydeo", "CA$190", "CA$950"],
+                ["Rehab My Patient", "£123.34", "Clinic plan from £155.74"],
+                ["HEP2go Pro", "US$70", "Group rates not published"],
+                ["EasyPhysio (ours)", "€0", "€0"],
               ],
-              "rows": [
-                [
-                  "300 or fewer",
-                  "$507",
-                  "$627"
-                ],
-                [
-                  "380",
-                  "$627",
-                  "$627"
-                ],
-                [
-                  "500",
-                  "$807",
-                  "$627"
-                ],
-                [
-                  "900",
-                  "$1,407",
-                  "$627"
-                ]
-              ]
-            }
+            },
           },
           {
-            "heading": "MedBridge or EasyPhysio?",
-            "paragraphs": [
-              "The two tools are paid for differently. With MedBridge, the practice pays per seat. With EasyPhysio, the therapist pays nothing and the patients who choose follow-up pay for app access: €{low} to €{high} a month depending on commitment, after a {trial}-day trial. The therapist can also charge for the program (€{kine} a month by default, or nothing) and EasyPhysio takes no commission on it."
+            heading: "When is Care Elite cheaper than Care Essentials?",
+            paragraphs: [
+              "The $169 Care Essentials plan includes 100 programs per seat a year, pooled across the practice. Each extra one costs $1.50, billed monthly. Care Elite costs $209 and has no program limit.",
+              "The $40 gap buys about 27 extra programs. So Elite wins once you pass roughly 127 programs per clinician a year.",
+              "Count new programs, not patients. MedBridge counts one when you add the first exercise, education sheet or outcome questionnaire. Later changes to it are free, and unused ones do not carry over.",
+              "Example: a practice with five clinicians.",
             ],
-            "table": {
-              "columns": [
-                "Criterion",
-                "MedBridge",
-                "EasyPhysio"
+            table: {
+              columns: ["Programs a year", "Care Essentials", "Care Elite"],
+              rows: [
+                ["500 or fewer", "$845", "$1,045"],
+                ["600", "$995", "$1,045"],
+                ["800", "$1,295", "$1,045"],
               ],
-              "rows": [
-                [
-                  "Programs",
-                  "100 per seat a year, or unlimited with Care Elite",
-                  "No limit"
-                ],
-                [
-                  "Exercises",
-                  "8,000+ according to the vendor",
-                  "A much shorter library of filmed exercises"
-                ],
-                [
-                  "Continuing education",
-                  "Yes, on the bundled plans",
-                  "No"
-                ],
-                [
-                  "RTM billing in the US",
-                  "Yes, $10 per episode on Elite",
-                  "No"
-                ],
-                [
-                  "HIPAA",
-                  "HITRUST certified",
-                  "No business associate agreement: [who that rules out](/home-exercise-software/us)"
-                ]
-              ]
-            }
+            },
           },
           {
-            "heading": "When you should stay with MedBridge",
-            "paragraphs": [
-              "Changing tools costs you hours. MedBridge is still the sensible choice if one of these is true:"
+            heading: "MedBridge or EasyPhysio?",
+            paragraphs: [
+              "They are paid for differently. With MedBridge, the practice pays per seat. With EasyPhysio, the physio pays nothing. A patient who chooses follow-up pays €{low} to €{high} a month for app access, depending on commitment, after a {trial}-day trial. The physio can also set a price for the program, €{kine} a month by default or nothing, and we take no commission.",
+              "Our interface is in English, French, German, Dutch and Japanese. Health data is hosted in France on certified health hosting, and the sign-in service is in the US. There are no video visits. For US limits, see [exercise software for US therapists](/en/home-exercise-software/us).",
             ],
-            "bullets": [
-              "you use its courses for your license renewal, since most of the alternatives above sell exercise software without courses (Physitrack says it bundles courses for US clinics);",
-              "you bill RTM and your team already works with its episodes;",
-              "your insurer contracts or your compliance officer ask for a certified vendor;",
-              "you rely on its guided care pathways."
-            ]
+            table: {
+              columns: ["Criterion", "MedBridge", "EasyPhysio"],
+              rows: [
+                ["Programs", "100 per seat, or unlimited on Elite", "Unlimited patients"],
+                ["Exercises", "8,000+ according to the vendor", "About 100 filmed, plus your own videos"],
+                ["Patient side", "iOS and Android app, web portal", "Works in the phone's browser"],
+                ["Courses", "On bundled plans", "No"],
+                ["RTM billing", "On Elite", "No"],
+                ["US health data rules", "HITRUST, agreement included", "No business associate agreement"],
+              ],
+            },
           },
           {
-            "heading": "How to test a replacement in one week",
-            "paragraphs": [
-              "Write down the ten exercises you prescribe most and search for them in the new tool. If three are missing, stop there. Then rebuild two real programs, send them to a colleague's phone, and time yourself.",
-              "Keep both tools until your current patients finish: moving someone mid-program confuses them. Before you cancel, ask MedBridge what happens to your saved programs.",
-              "You can run the same test on ours in the [demo](/demo), with fictional patients and no sign-up. For more tools and prices, see the [full comparison](/guides/comparatif-logiciel-exercices-kine)."
-            ]
-          }
+            heading: "How to move your patients from MedBridge",
+            paragraphs: [
+              "Do not switch everyone on a Monday. Run both tools until current episodes end.",
+              "You can try the building step in our [demo](/demo), with fictional patients and no sign-up. A message you could copy, shown as an example:",
+              "Example: \"From next week your exercises will arrive through a new tool. Your current program stays the same until our next session. I will tell you first if the new one costs you anything.\"",
+            ],
+            bullets: [
+              "Download your programs and templates before the subscription ends. MedBridge says individual accounts cannot be transferred into group accounts, so do not expect a move to another vendor to be automatic.",
+              "Note your renewal date. Seats are billed for 12 months and can only be removed at renewal.",
+              "Rebuild your ten most used programs first.",
+              "Send one to a colleague's phone and time the whole job.",
+              "Start new patients on the new tool and finish the others on the old one.",
+            ],
+          },
+          {
+            heading: "When should you stay with MedBridge?",
+            paragraphs: [
+              "For more prices, see the [full comparison of exercise software](/guides/comparatif-logiciel-exercices-kine).",
+              "Moving costs hours, so stay if one of these is true:",
+            ],
+            bullets: [
+              "you renew your licence with its courses;",
+              "your team already bills RTM with its episodes;",
+              "your compliance officer asks for its certification and signed agreement;",
+              "you rely on its guided care pathways or its record system links.",
+            ],
+          },
         ],
-        "sources": [
+        sources: [
           {
-            "label": "MedBridge: practice pricing and FAQ (checked 25/12/2026)",
-            "url": "https://www.medbridge.com/pricing/business"
+            label: "MedBridge: practice pricing and FAQ (read 26/12/2026)",
+            url: "https://www.medbridge.com/pricing/business",
           },
           {
-            "label": "MedBridge: individual pricing (checked 25/12/2026)",
-            "url": "https://www.medbridge.com/pricing"
+            label: "MedBridge: individual pricing (read 26/12/2026)",
+            url: "https://www.medbridge.com/pricing",
           },
           {
-            "label": "Exercise Pro Live: pricing (checked 25/12/2026)",
-            "url": "https://www.exerciseprolive.com/hep-software-pricing/"
+            label: "Exercise Pro Live: pricing (read 26/12/2026)",
+            url: "https://www.exerciseprolive.com/hep-software-pricing/",
           },
           {
-            "label": "SimpleSet: pricing (checked 25/12/2026)",
-            "url": "https://www.simpleset.net/pricing"
+            label: "SimpleSet: pricing (read 26/12/2026)",
+            url: "https://www.simpleset.net/pricing",
           },
           {
-            "label": "Rehab My Patient: pricing (checked 22/12/2026)",
-            "url": "https://www.rehabmypatient.com/pricing"
+            label: "Phydeo: home page and price (read 26/12/2026)",
+            url: "https://phydeo.com/",
           },
           {
-            "label": "Physitrack: comparison of MedBridge alternatives, by the vendor (read 25 December 2026)",
-            "url": "https://www.physitrack.com/insights/best-medbridge-alternatives-physical-therapy"
-          }
-        ]
+            label: "Rehab My Patient: pricing (read 26/12/2026)",
+            url: "https://www.rehabmypatient.com/pricing",
+          },
+          {
+            label: "HEP2go: plans and prices (read 25/12/2026)",
+            url: "https://www.hep2go.com/register_options.php",
+          },
+        ],
       },
     },
   },
@@ -2989,133 +3419,244 @@ export const GUIDES: Guide[] = [
     "slug": "alternative-rehab-my-patient",
     "audience": "kine",
     "published": "2026-12-09",
-    "updated": "2026-12-21",
+    "updated": "2026-12-26",
     "text": {
       "fr": {
-        "title": "Alternative gratuite à Rehab My Patient pour les kinés",
-        summary: "EasyPhysio est une alternative gratuite à Rehab My Patient : Rehab My Patient coûte 11,42 £ par mois pour un praticien, EasyPhysio ne coûte rien au kiné et héberge les données en France.",
+        title:
+          "Alternative gratuite à Rehab My Patient pour les kinés",
+        summary:
+          "EasyPhysio, que nous éditons, est une alternative à Rehab My Patient qui ne coûte rien au kiné, car le patient paie l'accès à l'application. Rehab My Patient affiche 11,42 £ par mois ou 123,34 £ par an pour un praticien, et reste le meilleur choix s'il vous faut une grande bibliothèque, la télé-rééducation ou des liens avec un logiciel de cabinet.",
         faq: [
-          { q: "Combien coûte Rehab My Patient ?", a: "Selon sa page de prix relevée le 22/12/2026 : 11,42 £ par mois ou 123,34 £ par an pour un praticien, à partir de 14,42 £ par mois pour un cabinet." },
-          { q: "Rehab My Patient a-t-il une version gratuite ?", a: "Non, mais un essai de 14 jours sans carte. EasyPhysio est gratuit pour le kiné, sans limite de durée." },
-          { q: "Où sont hébergées les données ?", a: "Rehab My Patient indique héberger ses données à Londres. EasyPhysio les héberge en France chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds)." },
-        ],
-        "description": "Rehab My Patient coûte 11,42 £ par mois pour un praticien (123,34 £ par an). EasyPhysio est gratuit pour le kiné, sans limite de patients. Les différences.",
-        "sections": [
           {
-            "heading": "Rehab My Patient, en bref",
-            "paragraphs": [
-              "Rehab My Patient est un logiciel britannique de programmes d'exercices pour kinés, avec plus de 5 500 exercices et fiches de conseils selon l'éditeur (vidéos HD, photos, dessins), la télé-rééducation incluse et des liens avec des logiciels de cabinet anglo-saxons (Cliniko, Nookal…).",
-              "Sur sa page de prix, relevée le 21 décembre 2026 : formule Individual (1 praticien) à 11,42 £ par mois ou 123,34 £ par an ; formule Clinic (2 praticiens ou plus) à partir de 14,42 £ par mois ; formule Multi-Clinic (4 praticiens ou plus) à partir de 20,42 £ par mois. Essai de 14 jours sans carte, pas de formule gratuite."
-            ]
+            q: "Rehab My Patient a-t-il une version gratuite ?",
+            a: "Pas de façon durable. Il propose 14 jours avec le service complet, sans carte bancaire.",
           },
           {
-            "heading": "Rehab My Patient et EasyPhysio, point par point",
-            "paragraphs": ["Rehab My Patient héberge ses données à Londres ; EasyPhysio les garde en France, et ne coûte rien au kiné."],
+            q: "EasyPhysio est-il gratuit pour un cabinet de plusieurs kinés ?",
+            a: "Oui, chaque kiné ne paie rien et n'a pas de limite de patients. Les patients paient leur propre accès.",
+          },
+          {
+            q: "Puis-je utiliser mes vidéos d'exercices dans EasyPhysio ?",
+            a: "Oui, en MP4 ou MOV, à côté des exercices filmés de la bibliothèque.",
+          },
+          {
+            q: "Des données hébergées à Londres sont-elles acceptables pour mes patients ?",
+            a: "C'est une question de protection des données pour votre cabinet, et cette page n'est pas un conseil juridique. Demandez à l'éditeur son contrat de traitement et vérifiez les règles d'hébergement des données de santé.",
+          },
+        ],
+        description:
+          "Rehab My Patient coûte 11,42 £ par mois pour un praticien (123,34 £ par an). EasyPhysio est gratuit pour le kiné. Les différences, et quand rester.",
+        seoTitle:
+          "Alternative à Rehab My Patient, gratuite pour le kiné",
+        seoDescription:
+          "Alternative à Rehab My Patient : son prix de 11,42 £ par mois, ses fonctions et son hébergement, face à EasyPhysio, gratuit pour le kiné. Qui doit rester ?",
+        sections: [
+          {
+            heading: "Combien coûte Rehab My Patient ?",
+            paragraphs: [
+              "Sa page de prix, lue le 26 décembre 2026, présente trois formules en livres sterling. Il y a un essai de 14 jours sans carte, mais pas de formule gratuite durable.",
+              "Pour un praticien, douze mensualités font 137,04 £ : payer à l'année économise 13,70 £. Sur trois ans, cela donne 411,12 £ au mois ou 370,02 £ à l'année, aux prix actuels. « À partir de » signifie qu'une équipe plus grande paie davantage : demandez le prix pour votre nombre d'accès.",
+            ],
             table: {
-              columns: ["Critère", "Rehab My Patient", "EasyPhysio"],
+              columns: ["Formule", "Pour qui", "Par mois", "Par an"],
               rows: [
-                ["Prix pour un praticien", "11,42 £ par mois ou 123,34 £ par an", "0 €"],
-                ["Prix pour un cabinet (2 praticiens ou plus)", "À partir de 14,42 £ par mois", "0 €"],
-                ["Essayer", "14 jours, sans carte", "[Démo](/demo) sans inscription, puis compte gratuit sans limite de durée"],
-                ["Exercices", "Plus de 5 500 exercices et fiches de conseils selon l'éditeur", "Exercices filmés, bibliothèque plus courte"],
-                ["Télé-rééducation", "Incluse", "Non"],
-                ["Données des patients", "À Londres", "En France, [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds)"],
+                ["Individual", "1 praticien, 1 cabinet", "11,42 £", "123,34 £"],
+                ["Clinic", "2 praticiens ou plus, 1 cabinet", "À partir de 14,42 £", "À partir de 155,74 £"],
+                ["Multi-Clinic", "4 praticiens ou plus, plusieurs cabinets", "À partir de 20,42 £", "À partir de 220,54 £"],
               ],
             },
           },
           {
-            "heading": "Qui paie, avec chaque outil",
-            "paragraphs": [
-              "Avec Rehab My Patient, le kiné ou le cabinet paie l'abonnement, au mois ou à l'année : pour un praticien, 11,42 £ par mois font 137,04 £ sur douze mois, contre 123,34 £ en payant l'année d'avance.",
-              "Avec EasyPhysio, le kiné ne paie ni au mois ni à l'année. Le patient qui choisit le suivi règle deux choses distinctes : l'accès à l'application ({low} € à {high} € par mois selon la durée d'engagement, après {trial} jours d'essai) et le programme de son kiné, au prix fixé par celui-ci ({kine} € par mois par défaut), versé au kiné sans commission pour EasyPhysio."
-            ]
+            heading: "Rehab My Patient et EasyPhysio comparés",
+            paragraphs: [
+            ],
+            table: {
+              columns: ["Critère", "Rehab My Patient", "EasyPhysio (le nôtre)"],
+              rows: [
+                ["Le kiné paie", "11,42 £ par mois ou 123,34 £ par an, un praticien", "0 €, patients illimités"],
+                ["Le patient paie le logiciel", "Rien d'indiqué sur la page de prix", "L'accès, plus le prix de votre programme si vous en fixez un"],
+                ["Exercices", "Plus de 5 500 exercices et fiches, selon l'éditeur", "Une centaine d'exercices filmés, plus vos vidéos"],
+                ["Envoi du programme", "E-mail, SMS, WhatsApp, PDF ou portail patient", "Le compte du patient, dans le navigateur"],
+                ["Langues des patients", "Programmes traduits en 45 langues, selon l'éditeur", "Interface en français, anglais, allemand, néerlandais et japonais"],
+                ["Télé-rééducation", "Incluse", "Pas d'appel vidéo"],
+                ["Données", "À Londres, chez DigitalOcean", "En France, chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds)"],
+                ["Essai", "14 jours, sans carte", "[Démo](/demo) sans inscription, puis compte gratuit"],
+              ],
+            },
           },
           {
-            "heading": "Ce que Rehab My Patient fait mieux",
-            "paragraphs": [
-              "Sa bibliothèque est bien plus vaste, la télé-rééducation est incluse, il propose des modèles partagés par la communauté et se connecte à plusieurs logiciels de cabinet. EasyPhysio a une bibliothèque plus courte, centrée sur des exercices filmés, et ne propose pas de téléconsultation. Rehab My Patient indique héberger ses données à Londres ; EasyPhysio les héberge en France, chez un hébergeur certifié pour les données de santé."
-            ]
+            heading: "Qui paie, avec chaque outil",
+            paragraphs: [
+              "Avec Rehab My Patient, le cabinet porte le coût, quel que soit le nombre de patients suivis ce mois-là.",
+              "Avec EasyPhysio, vous ne payez rien. Le patient qui choisit le suivi paie l'accès à l'application, {low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai. Il paie aussi votre programme si vous le facturez ({kine} € par mois par défaut, modifiable) ; cet argent vous revient sans commission.",
+              "Le coût passe donc au patient. Si vous préférez le prendre à votre charge pour que le suivi lui soit gratuit, un abonnement comme Rehab My Patient convient mieux.",
+            ],
           },
           {
-            "heading": "Essayer EasyPhysio",
-            "paragraphs": [
-              "Si vos patients sont en France, l'hébergement des données compte autant que le prix : voir [ce qu'impose l'hébergement HDS](/guides/appli-kine-hebergement-hds). La [démo](/demo) montre l'application côté kiné et côté patient avec des patients fictifs, sans compte à créer ; le [comparatif des prix](/guides/comparatif-logiciel-exercices-kine) liste les autres logiciels."
-            ]
-          }
+            heading: "Quand EasyPhysio convient mieux",
+            paragraphs: [
+            ],
+            bullets: [
+              "Vous ne voulez pas de facture de logiciel pendant un mois creux.",
+              "Vous voulez voir d'un coup d'œil quels patients décrochent ou ont mal.",
+              "Vos patients sont en France et vous voulez leurs données hébergées ici. L'identité de connexion est gérée par un service aux États-Unis.",
+              "Vous voulez être [rémunéré pour le suivi entre les séances](/guides/suivi-entre-seances-kine-remuneration).",
+            ],
+          },
+          {
+            heading: "Quand Rehab My Patient est le meilleur choix",
+            paragraphs: [
+            ],
+            bullets: [
+              "Vous prescrivez des mouvements peu courants et voulez une très grande bibliothèque. La nôtre est bien plus courte.",
+              "Vous voulez la télé-rééducation dans le même outil.",
+              "Vous travaillez avec Cliniko, Nookal, SIF.health, PhysioDiary ou MyOsteopath, auxquels il dit se connecter.",
+              "Vous voulez des questionnaires de résultats, des notes cliniques avec schémas du corps, des modèles tout faits ou un générateur de programmes par IA.",
+              "Vous remettez surtout des programmes imprimés.",
+            ],
+          },
+          {
+            heading: "Comment passer de Rehab My Patient à EasyPhysio",
+            paragraphs: [
+              "Gardez votre abonnement pendant le test. Choisissez un nouveau patient, composez son programme dans EasyPhysio et notez le temps que cela prend. Après deux semaines, regardez s'il l'a ouvert et si vous avez appris quelque chose d'utile sur son assiduité.",
+              "Avant de résilier, listez ce qui n'existe que dans l'ancien compte : vos exercices, vos modèles et les dossiers que vous devez conserver. Demandez à l'éditeur comment les exporter. Sa FAQ indique qu'on résilie par e-mail à son équipe.",
+              "Pour d'autres options, voyez [le prix de Physitrack et ses alternatives](/guides/alternative-physitrack) et le [comparatif des prix des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine).",
+            ],
+          },
         ],
-        "sources": [
+        sources: [
           {
-            "label": "Rehab My Patient : tarifs (page officielle, consultée le 22/12/2026)",
-            "url": "https://www.rehabmypatient.com/pricing"
+            label: "Rehab My Patient : tarifs (page officielle, consultée le 26/12/2026)",
+            url: "https://www.rehabmypatient.com/pricing",
           },
           {
-            "label": "Rehab My Patient : RGPD (page officielle, consultée le 09/12/2026)",
-            "url": "https://www.rehabmypatient.com/gdpr"
-          }
-        ]
+            label: "Rehab My Patient : fonctions (page d'accueil officielle, consultée le 26/12/2026)",
+            url: "https://www.rehabmypatient.com/",
+          },
+          {
+            label: "Rehab My Patient : RGPD et stockage des données (page officielle, consultée le 26/12/2026)",
+            url: "https://www.rehabmypatient.com/gdpr",
+          },
+        ],
       },
       "en": {
-        "title": "A free Rehab My Patient alternative for physios",
-        summary: "EasyPhysio is a free Rehab My Patient alternative: Rehab My Patient costs £11.42 a month for one practitioner, EasyPhysio costs the physio nothing and hosts data in France.",
+        title:
+          "A free Rehab My Patient alternative for physios",
+        summary:
+          "EasyPhysio, which we make, is an alternative to Rehab My Patient that costs the physio nothing, because the patient pays for app access. Rehab My Patient lists £11.42 a month or £123.34 a year for one practitioner, and is the better choice if you need a large library, telerehab or practice software links.",
         faq: [
-          { q: "How much does Rehab My Patient cost?", a: "According to its pricing page checked on 22/12/2026: £11.42 a month or £123.34 a year for one practitioner, from £14.42 a month for a clinic." },
-          { q: "Does Rehab My Patient have a free version?", a: "No, but a 14-day trial with no card. EasyPhysio is free for the physio, with no time limit." },
-          { q: "Where is the data hosted?", a: "Rehab My Patient says it stores data in London. EasyPhysio stores it in France with a [certified health-data host](/guides/appli-kine-hebergement-hds)." },
-        ],
-        "description": "Rehab My Patient costs £11.42 a month for one practitioner (£123.34 a year). EasyPhysio is free for the physio, with unlimited patients. What's different.",
-        "sections": [
           {
-            "heading": "Rehab My Patient in short",
-            "paragraphs": [
-              "Rehab My Patient is a UK home exercise software for physios, with 5,500+ exercises and advice sheets according to the vendor (HD videos, photos, line drawings), telerehab included and integrations with practice software such as Cliniko and Nookal.",
-              "On its pricing page, checked on 21 December 2026: Individual plan (1 practitioner) at £11.42 a month or £123.34 a year; Clinic (2+ practitioners) from £14.42 a month; Multi-Clinic (4+ practitioners) from £20.42 a month. 14-day trial with no card, no free plan."
-            ]
+            q: "Does Rehab My Patient have a free version?",
+            a: "Not a permanent one. It offers 14 days with the full service and no credit card.",
           },
           {
-            "heading": "Rehab My Patient and EasyPhysio, point by point",
-            "paragraphs": ["Rehab My Patient keeps its data in London; EasyPhysio keeps it in France, and costs the physio nothing."],
+            q: "Is EasyPhysio really free for a clinic with several physios?",
+            a: "Yes, each physio pays nothing and has no patient limit. Patients pay for their own access.",
+          },
+          {
+            q: "Can I use my own exercise videos in EasyPhysio?",
+            a: "Yes, in MP4 or MOV, next to the filmed exercises in the library.",
+          },
+          {
+            q: "Is data stored in London acceptable for EU patients?",
+            a: "That is a data protection question for your practice, and this page is not legal advice. Ask the vendor for its processing agreement, and in France check the health-data hosting rules.",
+          },
+        ],
+        description:
+          "Rehab My Patient costs £11.42 a month for one practitioner (£123.34 a year). EasyPhysio is free for the physio. What differs, and when to stay.",
+        seoTitle:
+          "Rehab My Patient alternative, free for physios: compared",
+        seoDescription:
+          "A Rehab My Patient alternative compared: its £11.42 monthly price, features and data hosting, against EasyPhysio, free for physios. See who should stay.",
+        sections: [
+          {
+            heading: "How much does Rehab My Patient cost?",
+            paragraphs: [
+              "Its pricing page, read on 26 December 2026, shows three plans in pounds. There is a 14-day free trial with no card and no permanent free plan.",
+              "For one practitioner, twelve monthly payments make £137.04, so paying the year saves £13.70. Over three years that is £411.12 monthly or £370.02 yearly, at today's prices. \"From\" means a larger team pays more: ask for your exact number of logins.",
+            ],
             table: {
-              columns: ["Criterion", "Rehab My Patient", "EasyPhysio"],
+              columns: ["Plan", "Who it is for", "Per month", "Per year"],
               rows: [
-                ["Price for one practitioner", "£11.42 a month or £123.34 a year", "€0"],
-                ["Price for a clinic (2+ practitioners)", "From £14.42 a month", "€0"],
-                ["Trying it", "14 days, no card", "[Demo](/demo) with no sign-up, then a free account with no time limit"],
-                ["Exercises", "5,500+ exercises and advice sheets according to the vendor", "Filmed exercises, shorter library"],
-                ["Telehealth", "Included", "No"],
-                ["Patient data", "In London", "In France, [certified health-data host (HDS)](/guides/appli-kine-hebergement-hds)"],
+                ["Individual", "1 practitioner, 1 clinic", "£11.42", "£123.34"],
+                ["Clinic", "2 or more practitioners, 1 clinic", "From £14.42", "From £155.74"],
+                ["Multi-Clinic", "4 or more practitioners, several clinics", "From £20.42", "From £220.54"],
               ],
             },
           },
           {
-            "heading": "Who pays, with each tool",
-            "paragraphs": [
-              "With Rehab My Patient, the physio or the clinic pays the subscription, monthly or yearly: for one practitioner, £11.42 a month adds up to £137.04 over twelve months, against £123.34 paid a year upfront.",
-              "With EasyPhysio, the physio pays neither monthly nor yearly. A patient who opts for follow-up pays two separate things: app access (€{low} to €{high} a month depending on commitment length, after a {trial}-day trial) and their physio's program, at the price the physio sets (€{kine} a month by default), paid to the physio with no commission for EasyPhysio."
-            ]
+            heading: "Rehab My Patient and EasyPhysio compared",
+            paragraphs: [
+            ],
+            table: {
+              columns: ["Criterion", "Rehab My Patient", "EasyPhysio (ours)"],
+              rows: [
+                ["Physio pays", "£11.42 a month or £123.34 a year, one practitioner", "€0, unlimited patients"],
+                ["Patient pays for the software", "Nothing shown on the pricing page", "App access, plus your programme fee if you set one"],
+                ["Exercises", "5,500+ exercises and advice sheets, says the vendor", "About 100 filmed, plus your own videos"],
+                ["Sending a plan", "Email, SMS, WhatsApp, PDF or patient portal", "The patient's account in the browser"],
+                ["Patient languages", "Plans translated into 45, says the vendor", "Interface in English, French, German, Dutch and Japanese"],
+                ["Telerehab", "Included", "No video calls"],
+                ["Data", "London, on DigitalOcean", "France, with a [certified health-data host](/guides/appli-kine-hebergement-hds)"],
+                ["Trying it", "14 days, no card", "[Demo](/demo) without sign-up, then a free account"],
+              ],
+            },
           },
           {
-            "heading": "What Rehab My Patient does better",
-            "paragraphs": [
-              "Its library is far larger, telerehab is included, it offers community-shared templates and connects to several practice-management tools. EasyPhysio has a shorter library focused on filmed exercises, and offers no telehealth. Rehab My Patient says it stores data in London; EasyPhysio stores it in France with a certified health-data host."
-            ]
+            heading: "Who pays, with each tool",
+            paragraphs: [
+              "With Rehab My Patient the practice carries the cost, however many patients you follow that month.",
+              "With EasyPhysio you pay nothing. A patient who chooses follow-up pays €{low} to €{high} a month for app access, depending on commitment, after a {trial}-day trial. They also pay your programme fee, €{kine} a month by default, which you set and which goes to you with no commission to us.",
+              "That moves the cost to your patient. If you would rather absorb it yourself and keep follow-up free for them, a subscription such as Rehab My Patient fits better.",
+            ],
           },
           {
-            "heading": "Try EasyPhysio",
-            "paragraphs": [
-              "If your patients are in France, where the data is hosted matters as much as the price: see [what HDS hosting requires](/guides/appli-kine-hebergement-hds). The [demo](/demo) shows the app from the physio's and the patient's side with fictional patients, no account needed; the [price comparison](/guides/comparatif-logiciel-exercices-kine) lists the other tools."
-            ]
-          }
+            heading: "When EasyPhysio fits better",
+            paragraphs: [
+              "If you practise in the UK, read our page on [home exercise software for UK physios](/en/home-exercise-software/uk) and check that euro pricing suits your patients.",
+            ],
+            bullets: [
+              "You do not want a software bill in a quiet month.",
+              "You want to see at a glance which patients are behind or in pain.",
+              "Your patients are in France and you want their data hosted there. Sign-in identity is handled by a service in the US.",
+              "You want to be paid for follow-up between sessions.",
+            ],
+          },
+          {
+            heading: "When Rehab My Patient is the better choice",
+            paragraphs: [
+            ],
+            bullets: [
+              "You prescribe unusual movements and want a very large library. Ours is much shorter.",
+              "You want telerehab in the same tool.",
+              "You work with Cliniko, Nookal, SIF.health, PhysioDiary or MyOsteopath, which it says it connects to.",
+              "You want outcome surveys, clinical notes with body charts, ready-made templates or an AI plan generator.",
+              "You hand out printed plans as your main format.",
+            ],
+          },
+          {
+            heading: "How to switch from Rehab My Patient",
+            paragraphs: [
+              "Keep your subscription while you test. Pick one new patient, build their programme in EasyPhysio and note how long it takes you. After two weeks, check whether they opened it and whether you learned something useful about their adherence.",
+              "Before cancelling, list what lives only in the old account: your own exercises, templates and patient records you are required to keep. Ask the vendor how to export them. Its FAQ says you cancel by emailing the team.",
+              "For other options, see [Physitrack pricing and alternatives](/guides/alternative-physitrack) and the [exercise software price comparison](/guides/comparatif-logiciel-exercices-kine).",
+            ],
+          },
         ],
-        "sources": [
+        sources: [
           {
-            "label": "Rehab My Patient: pricing (official page, checked 22/12/2026)",
-            "url": "https://www.rehabmypatient.com/pricing"
+            label: "Rehab My Patient: pricing (official page, read 26/12/2026)",
+            url: "https://www.rehabmypatient.com/pricing",
           },
           {
-            "label": "Rehab My Patient: GDPR (official page, checked 09/12/2026)",
-            "url": "https://www.rehabmypatient.com/gdpr"
-          }
-        ]
+            label: "Rehab My Patient: features (official home page, read 26/12/2026)",
+            url: "https://www.rehabmypatient.com/",
+          },
+          {
+            label: "Rehab My Patient: GDPR and data storage (official page, read 26/12/2026)",
+            url: "https://www.rehabmypatient.com/gdpr",
+          },
+        ],
       }
     }
   },
@@ -3125,24 +3666,46 @@ export const GUIDES: Guide[] = [
     slug: "alternative-hep2go",
     audience: "kine",
     published: "2026-12-22",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     text: {
       fr: {
-        title: "Alternative à HEP2go en français : prix, version gratuite, différences",
-        seoTitle: "Alternative à HEP2go en français : gratuit ou payant ?",
-        summary: "EasyPhysio est une alternative à HEP2go en français, gratuite pour le kiné : la séance arrive en vidéo sur le téléphone du patient, qui paie l'application après {trial} jours d'essai. HEP2go est en anglais. Sa version gratuite sert à imprimer ; l'envoi par e-mail ou SMS demande la version Pro, à 7 $ par mois.",
+        title:
+          "Alternative à HEP2go en français : prix, version gratuite, différences",
+        seoTitle:
+          "Alternative à HEP2go en français : gratuit ou payant ?",
+        summary:
+          "EasyPhysio, que nous éditons, est une alternative à HEP2go en français, gratuite pour le kiné : la séance arrive en vidéo sur le téléphone du patient, qui paie l'accès après {trial} jours d'essai. HEP2go est en anglais. Sa version gratuite sert à imprimer, et l'envoi par e-mail ou SMS demande la version Pro, à 7 $ par mois ou 70 $ par an.",
         faq: [
-          { q: "C'est quoi, HEP2go ?", a: "Un site américain qui sert à composer une fiche d'exercices à domicile. Le kiné choisit les exercices, puis imprime la fiche ou l'enregistre en PDF." },
-          { q: "HEP2go est-il gratuit ?", a: "Oui, en partie. La version gratuite donne accès aux exercices, à l'impression et à 2 modèles enregistrés. Envoyer le programme par e-mail ou SMS est réservé à la version Pro (7 $ par mois)." },
-          { q: "HEP2go existe-t-il en français ?", a: "Le site est en anglais. La version Pro peut traduire un programme avec Google Traduction, dans 95 langues selon l'éditeur. Relisez les consignes avant de les donner." },
-          { q: "HEP2go montre-t-il si le patient a fait ses exercices ?", a: "Sa page d'offres, lue le 22 décembre 2026, n'en parle pas." },
+          {
+            q: "C'est quoi, HEP2go ?",
+            a: "Un site américain qui sert à composer une fiche d'exercices à domicile. Le kiné choisit les exercices, puis imprime la fiche ou l'enregistre en PDF.",
+          },
+          {
+            q: "HEP2go est-il gratuit ?",
+            a: "En partie. La version gratuite donne accès aux exercices, à l'impression et à 2 modèles enregistrés. L'envoi par e-mail, SMS ou QR code est réservé à la version Pro.",
+          },
+          {
+            q: "HEP2go existe-t-il en français ?",
+            a: "Le site est en anglais. La version Pro peut traduire un programme dans 95 langues selon l'éditeur. Relisez les consignes avant de les donner.",
+          },
+          {
+            q: "HEP2go montre-t-il si le patient a fait ses exercices ?",
+            a: "Sa page d'offres, lue le 25 décembre 2026, n'en parle pas.",
+          },
+          {
+            q: "HEP2go a-t-il une offre pour les cabinets ?",
+            a: "Oui. Une offre de groupe permet à un administrateur de payer pour l'équipe et d'ajouter ou retirer des membres. La page n'indique pas les remises.",
+          },
         ],
-        description: "HEP2go gratuit : exercices, impression, 2 modèles. E-mail, SMS et QR code : 7 $ par mois. Ce qui change avec EasyPhysio, et quand garder HEP2go.",
+        description:
+          "Ce que contient HEP2go gratuit, ce qu'ajoute la version Pro à 7 $ par mois, le coût des autres outils pour 1 et 5 kinés, et comment changer.",
+        seoDescription:
+          "Alternative à HEP2go en français : version gratuite et Pro, coût annuel pour 1 et 5 kinés, quel outil choisir selon le besoin et comment déplacer vos patients.",
         sections: [
           {
             heading: "Que contient la version gratuite de HEP2go ?",
             paragraphs: [
-              "HEP2go est un site américain pour composer des fiches d'exercices. Voici ses deux offres individuelles, lues sur la page de l'éditeur le 22 décembre 2026. Il existe aussi des tarifs de groupe.",
+              "HEP2go est un site américain pour composer des fiches d'exercices. Voici ses deux offres individuelles, lues sur la page de l'éditeur le 25 décembre 2026. Il existe aussi des tarifs de groupe.",
             ],
             table: {
               columns: ["Fonction", "Gratuit", "Pro (7 $ par mois ou 70 $ par an)"],
@@ -3154,69 +3717,143 @@ export const GUIDES: Guide[] = [
                 ["Envoi par e-mail ou SMS", "Non", "Oui"],
                 ["Affichage adapté au téléphone du patient", "Non", "Oui"],
                 ["Logo du cabinet", "Non", "Oui"],
-                ["Traduction automatique du programme", "Non", "Oui"],
+                ["Traduction automatique du programme", "Non", "Oui, 95 langues"],
               ],
             },
           },
           {
-            heading: "HEP2go et EasyPhysio, point par point",
-            paragraphs: ["HEP2go sert à fabriquer une fiche. EasyPhysio sert à suivre le patient entre deux rendez-vous."],
+            heading: "Combien coûtent les alternatives pour 1 et 5 kinés ?",
+            paragraphs: [
+              "Prix annuels hors taxes, au tarif annuel quand il existe. HEP2go vient de sa page lue le 25/12/2026, les autres de leurs pages lues le 26/12/2026.",
+              "Pour Physitrack, nous avons pris les 20,66 € par mois affichés en paiement annuel à un visiteur en France. Les prix changent : vérifiez avant de prévoir votre budget.",
+            ],
             table: {
-              columns: ["Critère", "HEP2go", "EasyPhysio"],
+              columns: ["Outil", "1 kiné", "5 kinés", "5 kinés, 5 ans"],
               rows: [
-                ["Prix pour le kiné", "0 $, ou 7 $ par mois en Pro", "0 €"],
-                ["Prix pour le patient", "Aucun prix affiché", "{low} € à {high} € par mois, plus le programme de son kiné, après {trial} jours d'essai"],
-                ["Sur le téléphone du patient", "Version Pro", "Oui, séance guidée en vidéo"],
-                ["Séances faites et douleur", "Non mentionné sur la page d'offres", "Oui"],
-                ["Langues", "Anglais, traduction automatique en Pro", "Français et anglais"],
-                ["Essayer", "Compte gratuit", "[Démo](/demo) sans inscription"],
+                ["HEP2go Pro", "70 $ US", "Tarif de groupe non publié", "À demander"],
+                ["MoveHealth (VALD)", "Annoncé gratuit", "Annoncé gratuit", "Gratuit aux conditions actuelles"],
+                ["Exercise Pro Live", "134 $ US", "445 $ US", "2 225 $ US"],
+                ["SimpleSet", "154 $ US", "769 $ US", "3 846 $ US"],
+                ["Physitrack (prix en euros)", "environ 248 €", "environ 1 240 €", "environ 6 198 €"],
+                ["EasyPhysio (le nôtre)", "0 €", "0 €", "0 €"],
               ],
             },
           },
           {
-            heading: "Quand garder HEP2go ?",
-            paragraphs: ["HEP2go reste le bon choix dans ces cas :"],
+            heading: "Quelle alternative choisir ?",
+            paragraphs: [
+              "Nous éditons EasyPhysio : tenez-en compte en lisant sa ligne.",
+            ],
+            table: {
+              columns: ["Votre besoin", "Choisir", "Pourquoi"],
+              rows: [
+                ["Du papier seulement", "Garder HEP2go", "La version gratuite imprime"],
+                ["Gratuit avec application patient", "[MoveHealth](/guides/alternative-movehealth)", "Plus de 7 000 exercices annoncés"],
+                ["Vidéo et suivi à distance aux États-Unis", "Exercise Pro Live", "RTM dans toutes les formules"],
+                ["Mesures de résultats et logiciel de cabinet", "[SimpleSet](/guides/alternative-simpleset)", "Se connecte à Jane"],
+                ["Une grande bibliothèque", "[Physitrack](/guides/alternative-physitrack)", "Vérifiez les langues"],
+                ["Aucun abonnement, suivi payé au kiné", "EasyPhysio (le nôtre)", "Le patient paie l'accès"],
+              ],
+            },
+          },
+          {
+            heading: "Quand une fiche ne suffit-elle plus ?",
+            paragraphs: [
+              "Souvent quand vous voyez le patient moins souvent. Une feuille ne vous dit pas qu'il s'est arrêté au troisième jour à cause de la douleur : vous l'apprenez deux semaines plus tard. Dans ce cas, cherchez un outil qui enregistre les séances.",
+              "Avec EasyPhysio, le patient suit une séance filmée sur son téléphone, la coche comme faite et note sa douleur. Vous voyez les deux et pouvez changer le programme avant le prochain rendez-vous. Vous pouvez aussi échanger des messages. Il n'y a ni appel vidéo, ni facturation du suivi à distance aux États-Unis.",
+            ],
+          },
+          {
+            heading: "Combien coûte EasyPhysio, et qui paie ?",
+            paragraphs: [
+              "Vous ne payez rien. Le patient qui choisit le suivi paie l'accès à l'application, de {low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai. Vous pouvez aussi faire payer votre programme, {kine} € par mois par défaut, ou le mettre à zéro. Nous ne prenons aucune commission.",
+              "La bibliothèque compte environ 100 exercices filmés, plus vos vidéos : vérifiez que les vôtres y sont dans la [démo](/demo), sans inscription. L'interface existe en français, anglais, allemand, néerlandais et japonais. En France, les données de santé doivent être chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds), ce qui est le cas d'EasyPhysio.",
+            ],
+          },
+          {
+            heading: "Comment transférer vos patients depuis HEP2go ?",
+            paragraphs: [
+              "HEP2go tourne autour des fiches : changer d'outil consiste surtout à recréer, pas à transférer des données.",
+              "Un exemple de message à adapter :",
+              "Exemple : « À notre prochain rendez-vous, je mettrai vos exercices sur votre téléphone. Gardez votre feuille d'ici là. Vous n'avez rien à préparer. »",
+            ],
             bullets: [
-              "vous donnez surtout des fiches papier ;",
-              "vous voulez que le patient n'ait rien à payer ;",
-              "vous cherchez une bibliothèque plus large que la nôtre.",
+              "Imprimez ou enregistrez vos modèles en PDF avant d'arrêter la version Pro, car la version gratuite n'en garde que 2.",
+              "Listez vos exercices les plus utilisés et cherchez-les dans le nouvel outil.",
+              "Recréez d'abord vos cinq programmes principaux.",
+              "Laissez la fiche papier au patient jusqu'au prochain rendez-vous.",
+              "Ouvrez ensuite le nouveau programme sur son téléphone avec lui.",
             ],
           },
           {
-            heading: "Quand choisir EasyPhysio ?",
+            heading: "Et pour rester au papier ?",
             paragraphs: [
-              "Quand une fiche ne suffit plus : vous voulez savoir si la séance a été faite et si elle a fait mal, puis changer le programme à distance. En France, les données de santé doivent aussi être chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds), ce qui est le cas d'EasyPhysio.",
-              "Le kiné ne paie rien. Le patient qui souscrit paie l'application et le programme de son kiné ({kine} € par mois par défaut, prix fixé par le kiné, sans commission). Le détail est sur la page [tarifs](/tarifs).",
-            ],
-          },
-          {
-            heading: "Et les autres logiciels ?",
-            paragraphs: [
-              "Le [comparatif 2026](/guides/comparatif-logiciel-exercices-kine) donne les prix de douze logiciels, dont ceux faits pour la France. Pour rester au papier, notre [fiche vierge à imprimer](/guides/fiche-exercices-kine-imprimer-pdf) est gratuite et sans inscription.",
+              "Notre [fiche vierge à imprimer](/guides/fiche-exercices-kine-imprimer-pdf) est gratuite, sans inscription, et vous trouverez aussi des [fiches pour les patients](/fiches-patients). Le [comparatif des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine) donne d'autres prix.",
             ],
           },
         ],
         sources: [
-          { label: "HEP2go : offres et prix (page officielle, consultée le 22/12/2026)", url: "https://www.hep2go.com/register_options.php" },
+          {
+            label: "HEP2go : offres et prix (lu le 25/12/2026)",
+            url: "https://www.hep2go.com/register_options.php",
+          },
+          {
+            label: "Exercise Pro Live : tarifs (lu le 26/12/2026)",
+            url: "https://www.exerciseprolive.com/hep-software-pricing/",
+          },
+          {
+            label: "SimpleSet : tarifs (lu le 26/12/2026)",
+            url: "https://www.simpleset.net/pricing",
+          },
+          {
+            label: "Physitrack : tarifs (lu le 26/12/2026)",
+            url: "https://www.physitrack.com/pricing",
+          },
+          {
+            label: "VALD : page MoveHealth (lue le 26/12/2026)",
+            url: "https://valdperformance.com/products/movehealth",
+          },
         ],
       },
       en: {
-        title: "HEP2go alternatives in 2026: free and paid options compared",
-        seoTitle: "HEP2go alternatives in 2026: free and paid",
-        seoDescription: "HEP2go is free to print, $7 a month to email or text a program. What the alternatives cost per year, what they add, and when HEP2go is enough.",
-        summary: "HEP2go is hard to beat on price: free for printed handouts, and $7 a month or $70 a year to send programs by email or text. People usually leave it for video, or to see whether the patient did the work. Exercise Pro Live ($134 a year) and SimpleSet (about $154) are the next steps up. EasyPhysio, ours, is free for the therapist and paid for by the patient, but isn't suitable for US clinics covered by HIPAA.",
-        description: "What HEP2go gives you for free, what Pro adds for $7 a month, what the alternatives cost in a year, and when HEP2go is all you need.",
+        title:
+          "HEP2go alternatives in 2026: free and paid options compared",
+        seoTitle:
+          "HEP2go alternatives in 2026: free and paid for physios",
+        seoDescription:
+          "HEP2go alternative options for 2026: what free and Pro include, yearly cost for 1 and 5 therapists, who should pick which, and how to move your patients.",
+        summary:
+          "The best HEP2go alternative depends on what you miss. MoveHealth is advertised as free with patient apps, Exercise Pro Live ($134 a year) adds video and monitoring, and EasyPhysio, which we make, is free for the therapist while the patient pays. HEP2go is hard to beat on price: free for printed handouts, $7 a month or $70 a year to send by email or text.",
+        description:
+          "What HEP2go gives you for free, what Pro adds for $7 a month, what the alternatives cost in a year, and how to move your patients.",
         faq: [
-          { q: "What is HEP2go?", a: "A US website for building home exercise programs (HEP stands for home exercise program). The therapist picks exercises, then prints the handout or saves it as a PDF." },
-          { q: "Is HEP2go free?", a: "Partly. The free version gives access to the exercises, printing and 2 saved routines. Sending a program by email, text or QR code is a Pro feature, at $7 a month or $70 a year." },
-          { q: "Does HEP2go show whether patients did their exercises?", a: "Its plans page, read on 25 December 2026, doesn't mention it." },
-          { q: "What is a free alternative to HEP2go?", a: "MoveHealth, from VALD, is advertised as free for the practitioner, with patient apps. EasyPhysio, ours, is free for the therapist and the patient pays for app access after a {trial}-day trial. We don't offer a business associate agreement, so it isn't suitable for US clinics covered by HIPAA." },
-          { q: "Does HEP2go have a plan for clinics?", a: "Yes. Group plans let one administrator pay for staff and add or remove them. Discounts apply when you upgrade several members, but the page doesn't give the rates." },
+          {
+            q: "What is HEP2go?",
+            a: "A US website for building home exercise programs (HEP stands for home exercise program). The therapist picks exercises, then prints the handout or saves it as a PDF.",
+          },
+          {
+            q: "Is HEP2go free?",
+            a: "Partly. The free version gives access to the exercises, printing and 2 saved routines. Sending by email, text or QR code is a Pro feature.",
+          },
+          {
+            q: "Does HEP2go show whether patients did their exercises?",
+            a: "Its plans page, read on 25 December 2026, does not mention it.",
+          },
+          {
+            q: "Does HEP2go have a plan for clinics?",
+            a: "Yes. Group plans let one administrator pay for staff and add or remove them. Discounts apply when several members upgrade, but the page does not give the rates.",
+          },
+          {
+            q: "Is there a free HEP2go alternative with patient apps?",
+            a: "MoveHealth, from VALD, is advertised as free for practitioners and has a patient app. Check its data terms before you invite patients.",
+          },
         ],
         sections: [
           {
             heading: "What do you get with HEP2go for free?",
-            paragraphs: ["Enough for paper. These are the two individual plans on the vendor's page, read on 25 December 2026."],
+            paragraphs: [
+              "Enough for paper. These are the two individual plans on the vendor's page, read on 25 December 2026.",
+            ],
             table: {
               columns: ["Feature", "Free", "Pro ($7 a month or $70 a year)"],
               rows: [
@@ -3232,54 +3869,97 @@ export const GUIDES: Guide[] = [
             },
           },
           {
-            heading: "What do the alternatives cost in a year?",
-            paragraphs: ["For one therapist, before tax, at the yearly price when there is one. We read each vendor's own page between 23 and 25 December 2026. We make EasyPhysio, so it comes last."],
+            heading: "What do the alternatives cost for 1 and 5 therapists?",
+            paragraphs: [
+              "Yearly prices before tax, at the annual rate where there is one. HEP2go comes from its page read on 25 December 2026, the others from their own pages on 26 December 2026.",
+              "The Physitrack figures take the US$23.99 monthly price with its 10% annual discount. Prices can change, so check before you budget.",
+            ],
             table: {
-              columns: ["Tool", "One year, one therapist", "Good to know"],
+              columns: ["Tool", "1 therapist", "5 therapists", "5 therapists, 5 years"],
               rows: [
-                ["HEP2go Pro", "US$70", "Handouts by email, text or QR code"],
-                ["MoveHealth (VALD)", "Advertised as free", "iPhone and Android apps for patients: see [MoveHealth](/guides/alternative-movehealth)"],
-                ["Exercise Pro Live", "US$134", "Includes RTM features. From 2 users, US$89 each"],
-                ["SimpleSet", "US$154", "Outcome measures, syncs with Jane: see [SimpleSet](/guides/alternative-simpleset)"],
-                ["Physitrack", "US$259", "18,000+ exercises according to the vendor: see [Physitrack pricing](/guides/alternative-physitrack)"],
-                ["EasyPhysio (ours)", "€0", "The patient pays for access. No BAA, so not for US clinics covered by HIPAA"],
+                ["HEP2go Pro", "US$70", "Group rates not published", "Ask HEP2go"],
+                ["MoveHealth (VALD)", "Free, as advertised", "Free, as advertised", "Free at today's terms"],
+                ["Exercise Pro Live", "US$134", "US$445", "US$2,225"],
+                ["SimpleSet", "US$154", "US$769", "US$3,846"],
+                ["Physitrack (US price)", "about US$259", "about US$1,295", "about US$6,477"],
+                ["EasyPhysio (ours)", "€0", "€0", "€0"],
               ],
             },
           },
           {
-            heading: "When is HEP2go all you need?",
-            paragraphs: ["We would stay with it if:"],
-            bullets: [
-              "you mostly hand out paper and your patients are happy with it;",
-              "you want the patient to pay nothing;",
-              "you see most patients every few days, so you hear directly how the exercises went.",
+            heading: "Who should pick which HEP2go alternative?",
+            paragraphs: [
+              "We make EasyPhysio, so weigh our row with that in mind.",
             ],
+            table: {
+              columns: ["Your need", "Pick", "Why"],
+              rows: [
+                ["Paper only", "Stay with HEP2go", "The free plan prints"],
+                ["Free with a patient app", "[MoveHealth](/guides/alternative-movehealth)", "Over 7,000 exercises advertised"],
+                ["Video plus monitoring", "Exercise Pro Live", "RTM on every plan"],
+                ["Outcome measures and clinic software", "[SimpleSet](/guides/alternative-simpleset)", "Connects to Jane"],
+                ["Many languages for patients", "[Physitrack](/guides/alternative-physitrack)", "Large library, check the languages"],
+                ["No software cost, paid follow-up", "EasyPhysio (ours)", "Patients pay for access"],
+              ],
+            },
           },
           {
             heading: "When does a handout stop being enough?",
             paragraphs: [
-              "Usually when you see patients less often. A sheet can't tell you that someone stopped on day three because it hurt, and you find out two weeks later.",
-              "If that sounds familiar, look for a tool that records sessions. In EasyPhysio, the patient follows a filmed session on their phone and rates their pain at the end. You see both, and you can change the program before the next visit.",
+              "Usually when you see patients less often. A sheet cannot tell you that someone stopped on day three because it hurt, and you find out two weeks later. If that sounds familiar, look for a tool that records sessions.",
+              "In EasyPhysio, the patient follows a filmed session on their phone, marks it done and rates their pain. You see both and can change the program before the next visit. You can exchange messages too. There is no video call and no US billing for remote monitoring.",
             ],
           },
           {
-            heading: "What EasyPhysio costs, and who pays",
+            heading: "What does EasyPhysio cost, and who pays?",
             paragraphs: [
               "You pay nothing. A patient who chooses follow-up pays €{low} to €{high} a month for app access, depending on commitment, after a {trial}-day trial. You can also charge for your program, €{kine} a month by default, or set it to zero. We take no commission.",
-              "Our exercise library is short, so check yours are there in the [demo](/demo), which needs no sign-up. For local rules, see [UK](/home-exercise-software/uk), [Ireland](/home-exercise-software/ireland), [US](/home-exercise-software/us), [Australia](/home-exercise-software/australia), [Canada](/home-exercise-software/canada), [New Zealand](/home-exercise-software/new-zealand) and [Singapore](/home-exercise-software/singapore).",
+              "The library is about 100 filmed exercises plus your own videos, so check that yours are there in the [demo](/demo), which needs no sign-up. The interface is in English, French, German, Dutch and Japanese. We offer no HIPAA business associate agreement, so it is not for US clinics covered by that law. Prices and rules differ by country; for example, see [our New Zealand page](/en/home-exercise-software/new-zealand).",
+            ],
+          },
+          {
+            heading: "How to move patients off HEP2go",
+            paragraphs: [
+              "Because HEP2go centres on handouts, moving is mostly rebuilding, not transferring data.",
+              "Example of a message to adapt:",
+              "Example: \"Next time we meet, I will put your exercises on your phone. Keep your paper sheet until then. There is nothing to do before the visit.\"",
+            ],
+            bullets: [
+              "Print or save your routines as PDFs before cancelling Pro, since the free plan keeps only 2 saved routines.",
+              "List the exercises you use most and look for them in the new tool.",
+              "Rebuild your top five programs first.",
+              "Keep patients on their paper sheet until their next visit.",
+              "Then open the new program on their phone together.",
             ],
           },
           {
             heading: "Staying on paper?",
-            paragraphs: ["You can print our [blank exercise sheet](/guides/fiche-exercices-kine-imprimer-pdf) for free, with no sign-up. For more tools, see the [full price comparison](/guides/comparatif-logiciel-exercices-kine)."],
+            paragraphs: [
+              "You can print our [blank exercise sheet](/guides/fiche-exercices-kine-imprimer-pdf) for free, with no sign-up, or pick one of the [patient handouts](/fiches-patients). For more tools, see the [full price comparison](/guides/comparatif-logiciel-exercices-kine). Local pages: [UK](/en/home-exercise-software/uk), [Ireland](/en/home-exercise-software/ireland), [US](/en/home-exercise-software/us), [Australia](/en/home-exercise-software/australia) and [Canada](/en/home-exercise-software/canada).",
+            ],
           },
         ],
         sources: [
-          { label: "HEP2go: plans and prices (checked 25/12/2026)", url: "https://www.hep2go.com/register_options.php" },
-          { label: "Exercise Pro Live: pricing (checked 25/12/2026)", url: "https://www.exerciseprolive.com/hep-software-pricing/" },
-          { label: "SimpleSet: pricing (checked 25/12/2026)", url: "https://www.simpleset.net/pricing" },
-          { label: "Physitrack: pricing (US price checked 23/12/2026)", url: "https://www.physitrack.com/pricing" },
-          { label: "VALD: MoveHealth product page (checked 25/12/2026)", url: "https://valdperformance.com/products/movehealth" },
+          {
+            label: "HEP2go: plans and prices (read 25/12/2026)",
+            url: "https://www.hep2go.com/register_options.php",
+          },
+          {
+            label: "Exercise Pro Live: pricing (read 26/12/2026)",
+            url: "https://www.exerciseprolive.com/hep-software-pricing/",
+          },
+          {
+            label: "SimpleSet: pricing (read 26/12/2026)",
+            url: "https://www.simpleset.net/pricing",
+          },
+          {
+            label: "Physitrack: pricing (read 26/12/2026)",
+            url: "https://www.physitrack.com/pricing",
+          },
+          {
+            label: "VALD: MoveHealth product page (read 26/12/2026)",
+            url: "https://valdperformance.com/products/movehealth",
+          },
         ],
       },
     },
@@ -3289,226 +3969,273 @@ export const GUIDES: Guide[] = [
     slug: "alternative-simpleset",
     "audience": "kine",
     "published": "2026-12-09",
-    "updated": "2026-12-25",
+    "updated": "2026-12-26",
     "text": {
       "fr": {
-        "title": "Alternative gratuite à SimpleSet pour les kinés",
-        summary: "EasyPhysio est une alternative gratuite à SimpleSet : SimpleSet coûte 14,24 $ US par praticien et par mois, EasyPhysio ne coûte rien au kiné, sans limite de patients.",
+        title:
+          "Alternative gratuite à SimpleSet pour les kinés",
+        summary:
+          "EasyPhysio, que nous éditons, est une alternative gratuite à SimpleSet pour le kiné, car c'est le patient qui paie. SimpleSet coûte 14,24 $ US par praticien et par mois, ou 12,82 $ US en paiement annuel (10 % de remise), soit environ 154 $ US par an. Il reste un bon choix si votre cabinet tourne sur Jane ou veut une très grande bibliothèque.",
         faq: [
-          { q: "Combien coûte SimpleSet ?", a: "Selon sa page de prix relevée le 25/12/2026 : 14,24 $ US par praticien et par mois (formule Standard, 1 à 15 praticiens), 10 % de remise en annuel." },
-          { q: "SimpleSet est-il gratuit ?", a: "Seulement pour les étudiants. Pour les kinés en exercice, il y a un essai de 14 jours avec carte bancaire. EasyPhysio est gratuit pour le kiné." },
-          { q: "SimpleSet est-il en français ?", a: "Oui, SimpleSet est disponible en 12 langues dont le français. EasyPhysio est en français, en anglais, en allemand et en néerlandais." },
-        ],
-        "description": "SimpleSet coûte 14,24 $ US par praticien et par mois. EasyPhysio est gratuit pour le kiné, sans limite de patients. Les différences, honnêtement.",
-        "sections": [
           {
-            "heading": "SimpleSet, en bref",
-            "paragraphs": [
-              "SimpleSet est un logiciel canadien de programmes d'exercices, disponible en 12 langues dont le français. Selon l'éditeur : mesures de résultats, vos propres photos et exercices, partage au sein de l'équipe, bibliothèques spécialisées (pédiatrie, périnatalité, amputés, yoga…) et synchronisation avec le logiciel Jane.",
-              "Sur sa page de prix, relevée le 25 décembre 2026 : formule Standard (1 à 15 praticiens) à 14,24 $ US par praticien et par mois, 10 % de remise en annuel ; au-delà de 15 praticiens, sur devis. Essai de 14 jours avec carte bancaire ; gratuit pour les étudiants, pas de formule gratuite pour les kinés en exercice."
-            ]
+            q: "SimpleSet est-il gratuit ?",
+            a: "Sa page de prix le propose gratuitement aux étudiants. Les kinés en exercice ont un essai de 14 jours qui demande une carte bancaire.",
           },
           {
-            "heading": "SimpleSet et EasyPhysio, point par point",
-            "paragraphs": ["SimpleSet se paie par praticien ; avec EasyPhysio, le kiné ne paie rien. Les données de santé d'EasyPhysio sont hébergées en France chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds)."],
+            q: "Combien de praticiens la formule Standard accepte-t-elle ?",
+            a: "De un à quinze. Au-delà, une offre Enterprise sur devis prévoit un tarif dégressif et un accompagnement.",
+          },
+          {
+            q: "SimpleSet a-t-il une application patient ?",
+            a: "Oui, sur iOS et Android. Il propose aussi un portail patient et l'envoi par e-mail ou en PDF imprimé.",
+          },
+          {
+            q: "SimpleSet est-il en français ?",
+            a: "Oui. Il affiche aussi l'anglais, l'allemand, le japonais et d'autres langues. EasyPhysio existe en français, anglais, allemand, néerlandais et japonais.",
+          },
+          {
+            q: "SimpleSet respecte-t-il les règles de confidentialité ?",
+            a: "Sa page de questions dit qu'il est conçu pour HIPAA, PIPEDA et le RGPD, avec un rapport SOC 2 Type II. Demandez les documents utiles à votre cabinet.",
+          },
+        ],
+        description:
+          "Alternative à SimpleSet : coût pour 1 et 5 kinés sur un an et cinq ans, quel outil choisir selon votre besoin, et comment transférer vos patients.",
+        seoTitle:
+          "Alternative à SimpleSet : prix et version gratuite kiné",
+        seoDescription:
+          "Alternative à SimpleSet en 2026 : coût pour 1 et 5 kinés, outil à choisir selon votre cabinet, et méthode pour transférer vos patients sans les perdre.",
+        sections: [
+          {
+            heading: "Combien paient 1 et 5 kinés sur un an et cinq ans ?",
+            paragraphs: [
+              "Totaux calculés à partir des prix lus sur les pages des éditeurs le 26/12/2026, hors taxes, au tarif annuel quand il existe. Les devises diffèrent. Le total sur cinq ans suppose des prix inchangés.",
+              "Au mois, SimpleSet revient à environ 171 $ US par an pour un praticien et 854 $ US pour cinq. MedBridge ajoute un quota de programmes : voyez nos [alternatives à MedBridge](/guides/alternative-medbridge).",
+            ],
             table: {
-              columns: ["Critère", "SimpleSet", "EasyPhysio"],
+              columns: ["Outil", "1 praticien, 1 an", "5 praticiens, 1 an", "5 praticiens, 5 ans"],
               rows: [
-                ["Prix pour le kiné", "14,24 $ US par praticien et par mois (1 à 15 praticiens)", "0 €"],
-                ["Au-delà de 15 praticiens", "Sur devis", "0 €"],
-                ["Essayer", "14 jours, avec carte bancaire", "[Démo](/demo) sans inscription, puis compte gratuit sans limite de durée"],
-                ["Langues", "12, dont le français", "Français et anglais"],
-                ["Bibliothèques spécialisées", "Pédiatrie, périnatalité, amputés, yoga…", "Non"],
-                ["Connexion à un logiciel de cabinet", "Jane", "Non"],
+                ["SimpleSet", "154 $ US", "769 $ US", "3 846 $ US"],
+                ["Exercise Pro Live", "134 $ US", "445 $ US", "2 225 $ US"],
+                ["Phydeo", "190 $ CA", "950 $ CA", "4 750 $ CA"],
+                ["MedBridge Care Essentials", "Non vendu", "845 $ US", "4 225 $ US"],
+                ["EasyPhysio (le nôtre)", "0 €", "0 €", "0 €"],
               ],
             },
           },
           {
-            "heading": "Qui paie, avec chaque outil",
-            "paragraphs": [
-              "Avec SimpleSet, le coût suit la taille de l'équipe : à 14,24 $ US par praticien et par mois, un cabinet de 4 praticiens paie 683,52 $ US par an, ou 615,17 $ US avec la remise annuelle de 10 %.",
-              "Avec EasyPhysio, ajouter un kiné au cabinet ne coûte rien. Le coût est porté par les patients qui souscrivent au suivi : l'application ({low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai) et le programme facturé par leur kiné ({kine} € par mois par défaut, prix fixé par le kiné), qui revient en entier au kiné."
-            ]
+            heading: "Quelle alternative à SimpleSet pour quel cabinet ?",
+            paragraphs: [
+              "Le prix est rarement la seule raison de changer. Partez de ce qui vous gêne aujourd'hui.",
+              "Le détail est dans nos pages sur les [alternatives à HEP2go](/guides/alternative-hep2go), [Physitrack](/guides/alternative-physitrack) et [Wibbi](/guides/alternative-wibbi-physiotec).",
+            ],
+            table: {
+              columns: ["Votre besoin", "À regarder", "Bon à savoir"],
+              rows: [
+                ["Imprimer une fiche de temps en temps", "HEP2go", "La version gratuite imprime seulement, 2 modèles"],
+                ["Payer moins pour une équipe", "Exercise Pro Live", "79 $ US par utilisateur et par an de 6 à 10"],
+                ["Filmer vos propres exercices", "Phydeo", "Essai de 30 jours sans carte"],
+                ["Une bibliothèque plus grande", "Physitrack ou Wibbi", "Vérifiez les langues et le prix"],
+                ["Un essai sans carte bancaire", "Rehab My Patient", "Dès 123,34 £ par an pour un praticien"],
+                ["Des formations pour kinés aux États-Unis", "MedBridge", "Formules cabinet à partir de deux postes"],
+                ["Aucun coût logiciel pour le cabinet", "EasyPhysio (le nôtre)", "Le patient paie l'accès"],
+              ],
+            },
           },
           {
-            "heading": "Ce que SimpleSet fait mieux",
-            "paragraphs": [
-              "SimpleSet propose des bibliothèques spécialisées que nous n'avons pas, des mesures de résultats intégrées, 12 langues et la synchronisation avec Jane, très utilisé au Canada. EasyPhysio a une bibliothèque plus courte, centrée sur des exercices filmés, en français, en anglais, en allemand et en néerlandais. Pour un cabinet canadien déjà sur Jane, SimpleSet est un choix cohérent."
-            ]
+            heading: "Qui paie quand le kiné ne paie rien ?",
+            paragraphs: [
+              "Avec EasyPhysio, ce sont vos patients. Il faut le savoir avant de vous inscrire. Le patient qui choisit le suivi paie l'accès à l'application : {low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai. Vous pouvez aussi faire payer votre programme, {kine} € par mois par défaut, ou le mettre à zéro. Cet argent arrive sur votre compte, sans commission.",
+              "L'outil ne fait pas de consultation vidéo, ne sert pas à facturer le suivi à distance aux États-Unis et ne propose pas d'accord HIPAA. Si vous préférez que le patient ne paie rien, un outil facturé au praticien comme SimpleSet vous conviendra mieux.",
+            ],
           },
           {
-            "heading": "Essayer EasyPhysio",
-            "paragraphs": [
-              "Pour voir les consignes telles que vos patients les liront, ouvrez la [démo](/demo) : des patients fictifs, aucun compte à créer. Les autres options et leurs prix sont dans le [comparatif des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine), dont [Physitrack](/guides/alternative-physitrack)."
-            ]
-          }
+            heading: "Quand garder SimpleSet ?",
+            paragraphs: [
+              "Nous ne changerions pas dans ces cas :",
+            ],
+            bullets: [
+              "vous prenez vos rendez-vous et vos notes dans Jane, Cliniko, coreplus, Nookal, PracSuite, Juvonno ou Epic, que SimpleSet relie et pas nous ;",
+              "vous voulez une très grande bibliothèque : SimpleSet annonce près de 10 000 exercices en 4K, nous en avons environ 100 filmés, plus vos vidéos ;",
+              "vous voulez des questionnaires de résultats dans le même outil ;",
+              "vos patients ont besoin d'une langue que nous n'avons pas, comme l'espagnol, l'italien, le chinois ou le coréen.",
+            ],
+          },
+          {
+            heading: "Comment transférer vos patients depuis SimpleSet ?",
+            paragraphs: [
+              "Changez à un moment naturel, au prochain rendez-vous, et gardez l'ancien compte jusque-là.",
+              "Notre [démo](/demo) montre les côtés kiné et patient avec des patients fictifs, sans inscription. Un message à copier :",
+              "Exemple : « Je change l'outil qui envoie vos exercices. Continuez votre programme actuel jusqu'à notre rendez-vous. Nous installerons le nouveau ensemble. »",
+              "Pour un patient qui préfère le papier en attendant, utilisez nos [fiches d'exercices vierges](/fiches-patients). Les autres options sont dans le [comparatif des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine).",
+            ],
+            bullets: [
+              "Listez les programmes que vous réutilisez et leurs exercices.",
+              "Vérifiez qu'ils existent dans le nouvel outil. Dix manquants sur trente, c'est une raison de renoncer.",
+              "Demandez à SimpleSet comment exporter vos vidéos et vos dossiers avant de résilier. Nous n'avons trouvé aucune méthode d'export sur ses pages publiques.",
+              "Enregistrez en PDF les programmes en cours, par précaution.",
+              "Ouvrez un programme test sur votre téléphone, comme le ferait un patient.",
+            ],
+          },
         ],
-        "sources": [
+        sources: [
           {
-            "label": "SimpleSet : tarifs (page officielle, consultée le 25/12/2026)",
-            "url": "https://www.simpleset.net/pricing"
-          }
-        ]
+            label: "SimpleSet : tarifs (lu le 26/12/2026)",
+            url: "https://www.simpleset.net/pricing",
+          },
+          {
+            label: "SimpleSet : questions fréquentes (lu le 26/12/2026)",
+            url: "https://simpleset.net/faqs",
+          },
+          {
+            label: "Exercise Pro Live : tarifs (lu le 26/12/2026)",
+            url: "https://www.exerciseprolive.com/hep-software-pricing/",
+          },
+          {
+            label: "MedBridge : tarifs cabinets (lu le 26/12/2026)",
+            url: "https://www.medbridge.com/pricing/business",
+          },
+          {
+            label: "Phydeo : présentation et prix (lu le 26/12/2026)",
+            url: "https://phydeo.com/",
+          },
+          {
+            label: "Rehab My Patient : tarifs (lu le 26/12/2026)",
+            url: "https://www.rehabmypatient.com/pricing",
+          },
+        ],
       },
       en: {
-        "title": "SimpleSet alternatives in 2026 for small physio clinics",
-        "seoTitle": "SimpleSet alternatives in 2026: prices for small clinics",
-        "seoDescription": "SimpleSet costs US$14.24 per clinician a month. What 1, 4 and 10 clinicians pay with SimpleSet and its alternatives, and which trials need no card.",
-        "summary": "SimpleSet costs US$14.24 per clinician a month, or about US$154 a year with the yearly discount. Exercise Pro Live is cheaper for a team (US$89 per clinician a year for 2 to 5 users), and HEP2go is free if you only print. EasyPhysio, ours, is free for the physio because the patient pays for access. If your clinic runs on Jane, SimpleSet is probably still the better fit.",
-        "faq": [
+        title:
+          "SimpleSet alternatives in 2026 for small physio clinics",
+        seoTitle:
+          "SimpleSet alternatives in 2026: prices for small clinics",
+        seoDescription:
+          "SimpleSet alternative prices for 2026: yearly cost for 1 and 5 clinicians, who should pick which tool, and how to move your patients without losing them.",
+        summary:
+          "A SimpleSet alternative is worth a look if you want to pay less for a team or nothing at all. SimpleSet costs US$14.24 per clinician a month, or US$12.82 when billed yearly (10% off), about US$154 a year. Exercise Pro Live is cheaper for five users, and EasyPhysio, which we make, is free for the physio because the patient pays.",
+        faq: [
           {
-            "q": "How much does SimpleSet cost?",
-            "a": "US$14.24 per clinician a month for 1 to 15 clinicians, with 10% off when you pay yearly, according to its pricing page on 25 December 2026. Larger teams get a quote. Some software directories show other prices."
+            q: "Is SimpleSet free?",
+            a: "Its pricing page offers it free to students. Working clinicians get a 14-day trial that asks for a credit card.",
           },
           {
-            "q": "Is SimpleSet free?",
-            "a": "Only for students. Working clinicians get a 14-day trial, and it asks for a credit card."
+            q: "How many clinicians can the Standard plan hold?",
+            a: "One to fifteen. Larger organizations are quoted an Enterprise plan with volume pricing and onboarding.",
           },
           {
-            "q": "Which SimpleSet alternatives have a trial without a card?",
-            "a": "Rehab My Patient (14 days) and Phydeo (30 days) both say no card is needed. EasyPhysio has a demo you can open without an account."
+            q: "Does SimpleSet have a patient app?",
+            a: "Yes, for iOS and Android. It also offers a client portal and lets you share programs by email or printed PDF.",
           },
           {
-            "q": "Does SimpleSet work with Jane?",
-            "a": "Yes. SimpleSet announces a sync with Jane on its website. EasyPhysio does not connect to Jane."
+            q: "Which languages does SimpleSet list?",
+            a: "English, French, Icelandic, Spanish, Portuguese, German, Italian, Greek, Japanese, Chinese and Korean. EasyPhysio is in English, French, German, Dutch and Japanese.",
           },
           {
-            "q": "Which alternatives work in French?",
-            "a": "SimpleSet itself does: it lists 12 languages, including French. EasyPhysio is fully available in English, French, German and Dutch."
-          }
+            q: "Does SimpleSet meet privacy rules?",
+            a: "Its FAQ says it is built to meet HIPAA, PIPEDA and GDPR, with a SOC 2 Type II report. Ask for the documents your clinic needs.",
+          },
         ],
-        "description": "What SimpleSet and its alternatives cost for 1, 4 and 10 clinicians, which ones you can try without a card, and when to keep SimpleSet.",
-        "sections": [
+        description:
+          "SimpleSet alternative prices for 1 and 5 clinicians over one and five years, who should pick which, and how to move your patients to another tool.",
+        sections: [
           {
-            "heading": "What 1, 4 or 10 clinicians pay in a year",
-            "paragraphs": [
-              "We worked out these yearly totals from the prices on each vendor's own page, read between 22 and 25 December 2026. They are before tax and use the yearly price when there is one. We make EasyPhysio, so it comes last."
+            heading: "What do 1 and 5 clinicians pay over one and five years?",
+            paragraphs: [
+              "Totals come from prices read on each vendor's page on 26 December 2026, before tax, at the yearly rate where there is one. Currencies differ. Five years assumes prices do not change.",
+              "Billed monthly, SimpleSet comes to about US$171 a year for one clinician and US$854 for five. MedBridge Care Essentials also includes a program quota: see [MedBridge alternatives](/guides/alternative-medbridge).",
             ],
-            "table": {
-              "columns": [
-                "Tool",
-                "1 clinician",
-                "4 clinicians",
-                "10 clinicians"
+            table: {
+              columns: ["Tool", "1 clinician, 1 year", "5 clinicians, 1 year", "5 clinicians, 5 years"],
+              rows: [
+                ["SimpleSet", "US$154", "US$769", "US$3,846"],
+                ["Exercise Pro Live", "US$134", "US$445", "US$2,225"],
+                ["Phydeo", "CA$190", "CA$950", "CA$4,750"],
+                ["MedBridge Care Essentials", "Not sold", "US$845", "US$4,225"],
+                ["EasyPhysio (ours)", "€0", "€0", "€0"],
               ],
-              "rows": [
-                [
-                  "SimpleSet",
-                  "US$154",
-                  "US$615",
-                  "US$1,538"
-                ],
-                [
-                  "Exercise Pro Live",
-                  "US$134",
-                  "US$356",
-                  "US$790"
-                ],
-                [
-                  "MedBridge Care Essentials",
-                  "Not sold",
-                  "US$676",
-                  "US$1,690"
-                ],
-                [
-                  "EasyPhysio (ours)",
-                  "€0",
-                  "€0",
-                  "€0"
-                ]
-              ]
-            }
+            },
           },
           {
-            "heading": "Who pays when the physio pays nothing?",
-            "paragraphs": [
-              "With EasyPhysio, your patients do, and you should know that before you sign up. A patient who chooses follow-up pays for app access: €{low} to €{high} a month depending on commitment, after a {trial}-day trial.",
-              "You can also charge for the program itself, €{kine} a month by default, or set it to zero. That money goes to your own account and we take no commission. If you would rather not ask patients to pay anything, a per-clinician tool like SimpleSet suits you better."
-            ]
-          },
-          {
-            "heading": "Which alternative for which clinic?",
-            "paragraphs": [
-              "Price is rarely the only reason to switch. Start from what bothers you today:"
+            heading: "Which SimpleSet alternative suits which clinic?",
+            paragraphs: [
+              "Price is rarely the only reason to switch. Start from what bothers you today.",
+              "Details are in our pages on [HEP2go alternatives](/guides/alternative-hep2go), [Physitrack pricing](/guides/alternative-physitrack) and [Wibbi](/guides/alternative-wibbi-physiotec).",
             ],
-            "table": {
-              "columns": [
-                "What you want",
-                "Look at",
-                "Good to know"
+            table: {
+              columns: ["What you want", "Look at", "Good to know"],
+              rows: [
+                ["To print handouts now and then", "HEP2go", "Free version prints only, with 2 saved routines"],
+                ["A lower price for a team", "Exercise Pro Live", "US$79 per user a year for 6 to 10 users"],
+                ["To film your own exercises", "Phydeo", "30-day trial with no card"],
+                ["A larger or specialist library", "Physitrack or Wibbi", "Check languages and price before moving"],
+                ["A UK tool with a no-card trial", "Rehab My Patient", "From £123.34 a year for one practitioner"],
+                ["Courses for US clinicians", "MedBridge", "Practice plans start at two seats"],
+                ["No software cost for the clinic", "EasyPhysio (ours)", "Patients pay for access"],
               ],
-              "rows": [
-                [
-                  "To print handouts now and then",
-                  "HEP2go",
-                  "Free version is print only, with 2 saved routines: see [HEP2go](/guides/alternative-hep2go)"
-                ],
-                [
-                  "A lower price for a team",
-                  "Exercise Pro Live",
-                  "US$79 per clinician a year for 6 to 10 users"
-                ],
-                [
-                  "To film your own exercises",
-                  "Phydeo",
-                  "CA$190 a year, 30-day trial with no card"
-                ],
-                [
-                  "A bigger library",
-                  "Physitrack or Wibbi",
-                  "See [Physitrack pricing](/guides/alternative-physitrack) and [Wibbi](/guides/alternative-wibbi-physiotec)"
-                ],
-                [
-                  "Courses for US clinicians",
-                  "MedBridge",
-                  "See [MedBridge alternatives](/guides/alternative-medbridge)"
-                ],
-                [
-                  "No software cost for the clinic",
-                  "EasyPhysio (ours)",
-                  "Patients pay for access. English, French, German and Dutch"
-                ]
-              ]
-            }
+            },
           },
           {
-            "heading": "When you should keep SimpleSet",
-            "paragraphs": [
-              "We would not switch if your clinic is in one of these cases:"
+            heading: "Who pays when the physio pays nothing?",
+            paragraphs: [
+              "With EasyPhysio, your patients do. Know that before you sign up. A patient who chooses follow-up pays for app access: €{low} to €{high} a month depending on commitment, after a {trial}-day trial. You can also charge for your program, €{kine} a month by default, or set it to zero. That money goes to your own account and we take no commission.",
+              "You cannot use it to bill US remote monitoring, it offers no video visits, and we do not offer a HIPAA business associate agreement. If you would rather not ask patients to pay, a per-clinician tool like SimpleSet suits you better.",
             ],
-            "bullets": [
-              "you book and chart in Jane, because SimpleSet syncs with it and we don't;",
-              "you treat children, perinatal patients or amputees, because it has dedicated libraries for them;",
-              "your patients need a language other than English, French, German and Dutch;",
-              "you want outcome measures in the same tool."
-            ]
           },
           {
-            "heading": "Try before you move your patients",
-            "paragraphs": [
-              "Pick one patient you know well and rebuild their program in the new tool. Then open it on your own phone, the way they would: is the video clear, and can you tell what to do without the clinic's help?",
-              "Our [demo](/demo) shows both sides, physio and patient, with fictional patients and no sign-up. Our library is still short, so check that yours are there. For local rules in Canada, see [exercise software for Canadian physios](/home-exercise-software/canada); for other tools, the [full price comparison](/guides/comparatif-logiciel-exercices-kine)."
-            ]
-          }
+            heading: "When should you keep SimpleSet?",
+            paragraphs: [
+              "We would not switch in these cases:",
+            ],
+            bullets: [
+              "you book and chart in Jane, Cliniko, coreplus, Nookal, PracSuite, Juvonno or Epic, because SimpleSet connects to them and we do not;",
+              "you need a very large library: SimpleSet advertises nearly 10,000 exercises in 4K, we have about 100 filmed ones plus your own videos;",
+              "you want outcome questionnaires in the same tool;",
+              "your patients need a language we do not have, such as Spanish, Italian, Chinese or Korean.",
+            ],
+          },
+          {
+            heading: "How to move your patients from SimpleSet",
+            paragraphs: [
+              "Move people at a natural point, such as their next appointment, and keep the old account until then.",
+              "Our [demo](/demo) shows the physio and patient sides with fictional patients and no sign-up. A message you could copy:",
+              "Example: \"I am changing the tool that sends your exercises. Keep doing your current program until our appointment. We will set up the new one together.\"",
+              "If a patient prefers paper meanwhile, use our [blank exercise sheets](/fiches-patients). For local questions, see [exercise software for Canadian physios](/en/home-exercise-software/canada), and for other options the [full price comparison](/guides/comparatif-logiciel-exercices-kine).",
+            ],
+            bullets: [
+              "List the programs you reuse and the exercises inside them.",
+              "Check each one exists in the new tool. Ten missing out of thirty is a reason to stop.",
+              "Ask SimpleSet how to export your own videos and patient records before you cancel. We found no export method on its public pages.",
+              "Save printed PDFs of the active programs as a backup.",
+              "Open a test program on your own phone, the way a patient would.",
+            ],
+          },
         ],
-        "sources": [
+        sources: [
           {
-            "label": "SimpleSet: pricing (checked 25/12/2026)",
-            "url": "https://www.simpleset.net/pricing"
+            label: "SimpleSet: pricing (read 26/12/2026)",
+            url: "https://www.simpleset.net/pricing",
           },
           {
-            "label": "Exercise Pro Live: pricing (checked 25/12/2026)",
-            "url": "https://www.exerciseprolive.com/hep-software-pricing/"
+            label: "SimpleSet: frequently asked questions (read 26/12/2026)",
+            url: "https://simpleset.net/faqs",
           },
           {
-            "label": "MedBridge: practice pricing (checked 25/12/2026)",
-            "url": "https://www.medbridge.com/pricing/business"
+            label: "Exercise Pro Live: pricing (read 26/12/2026)",
+            url: "https://www.exerciseprolive.com/hep-software-pricing/",
           },
           {
-            "label": "Rehab My Patient: pricing (checked 22/12/2026)",
-            "url": "https://www.rehabmypatient.com/pricing"
-          }
-        ]
+            label: "MedBridge: practice pricing (read 26/12/2026)",
+            url: "https://www.medbridge.com/pricing/business",
+          },
+          {
+            label: "Phydeo: home page and price (read 26/12/2026)",
+            url: "https://phydeo.com/",
+          },
+          {
+            label: "Rehab My Patient: pricing (read 26/12/2026)",
+            url: "https://www.rehabmypatient.com/pricing",
+          },
+        ],
       }
     }
   },
@@ -3518,146 +4245,293 @@ export const GUIDES: Guide[] = [
     "slug": "kine-sans-ordonnance-acces-direct",
     "audience": "patient",
     "published": "2026-12-09",
-    "updated": "2026-12-20",
+    "updated": "2026-12-26",
     text: {
       fr: {
-        title: "Kiné sans ordonnance : l'accès direct en 2026",
-        description: "Depuis 2023, on peut consulter un kiné sans ordonnance dans certaines structures : jusqu'à 8 séances sans diagnostic médical. Où, combien, et le compte-rendu.",
-        summary: "Oui, on peut aller chez le kiné sans ordonnance dans certains cas : en établissement de santé, en maison ou centre de santé, en équipe de soins coordonnés, et dans les CPTS des départements de l'expérimentation. Sans diagnostic médical préalable, c'est 8 séances au plus, avec un compte-rendu au médecin traitant.",
+        title:
+          "Kiné sans ordonnance : l'accès direct en 2026",
+        description:
+          "Depuis 2023, on peut consulter un kiné sans ordonnance dans certaines structures : jusqu'à 8 séances sans diagnostic médical. Où, pour qui et à quel coût.",
+        summary:
+          "Oui, vous pouvez consulter un kiné sans ordonnance, mais seulement dans certains lieux d'exercice. Sans diagnostic médical préalable, c'est 8 séances au plus. En cabinet libéral hors de ces cadres, il faut toujours une prescription médicale.",
         faq: [
           {
-            q: "Peut-on aller chez le kiné sans ordonnance ?",
-            a: "Oui, en accès direct, quand le kiné exerce en établissement de santé ou médico-social, en maison ou centre de santé, en équipe de soins primaires ou spécialisés, ou dans une CPTS participant à l'expérimentation. Ailleurs, le kiné intervient sur prescription médicale."
+            q: "Un kiné en cabinet libéral isolé peut-il me recevoir sans ordonnance ?",
+            a: "Seulement s'il entre dans un des cadres ci-dessus, comme une CPTS d'un département pilote.",
           },
           {
-            q: "Combien de séances sans ordonnance ?",
-            a: "Sans diagnostic médical préalable, 8 séances au plus par patient, selon l'article L.4321-1 du Code de la santé publique."
+            q: "Et si j'ai déjà un diagnostic ?",
+            a: "Le nombre de séances n'est alors pas plafonné, dans le respect des recommandations de la Haute Autorité de santé (HAS).",
           },
           {
-            q: "Le médecin traitant est-il prévenu ?",
-            a: "Oui : le kiné adresse un bilan initial et un compte-rendu des soins au médecin traitant et au patient, et les reporte dans le dossier médical partagé (DMP)."
-          }
+            q: "Mon médecin traitant est-il prévenu ?",
+            a: "Oui, le kiné adresse le bilan et le compte-rendu à vous et à votre médecin traitant s'il est connu.",
+          },
+          {
+            q: "Le kiné peut-il m'envoyer chez un médecin avant la fin ?",
+            a: "Oui, à tout moment s'il le juge nécessaire, y compris aux urgences.",
+          },
+          {
+            q: "La mutuelle paie-t-elle la franchise ?",
+            a: "Ameli indique que la franchise de 1 € reste à votre charge. Le reste peut être pris en charge par votre complémentaire.",
+          },
         ],
+        seoTitle:
+          "Kiné sans ordonnance : l'accès direct en France en 2026",
+        seoDescription:
+          "Kiné sans ordonnance : possible dans certaines structures, 8 séances sans diagnostic médical. Tableau de décision, les 20 départements pilotes et les coûts.",
         sections: [
           {
-            heading: "Ce que dit la loi",
+            heading: "Faut-il une ordonnance dans votre cas ?",
             paragraphs: [
-              "Depuis la loi du 19 mai 2023 (dite loi Rist), un kinésithérapeute peut, dans certains lieux d'exercice, prendre en charge un patient sans prescription médicale. La règle figure à l'article L.4321-1 du Code de la santé publique."
-            ]
+              "Ceci est un résumé des sources officielles citées en bas de page, pas un conseil juridique. Une CPTS est une communauté professionnelle territoriale de santé, un réseau local de soignants.",
+              "Un « diagnostic médical préalable » peut être par exemple un certificat d'affection de longue durée, un compte-rendu d'urgence ou de chirurgie, ou une ordonnance antérieure liée à la même prise en charge.",
+            ],
+            table: {
+              columns: ["Où exerce le kiné", "Sans ordonnance ?", "Séances"],
+              rows: [
+                ["Établissement de santé public ou privé, établissement social ou médico-social", "Oui", "8 sans diagnostic ; pas de plafond avec un diagnostic"],
+                ["Maison de santé, centre de santé, équipe de soins primaires ou spécialisés", "Oui", "8 sans diagnostic ; pas de plafond avec un diagnostic"],
+                ["Membre d'une CPTS dans un des 20 départements pilotes", "Oui", "8 sans diagnostic ; pas de plafond avec un diagnostic"],
+                ["Cabinet libéral hors de ces cadres", "Non, ordonnance nécessaire", "Selon la prescription"],
+                ["Remplaçant dans l'expérimentation CPTS", "Non, pas d'inscription possible", "Selon la prescription"],
+              ],
+            },
           },
           {
-            heading: "Où l'accès direct est possible",
-            paragraphs: ["L'accès direct concerne les kinés qui exercent :"],
+            heading: "Quels départements pour l'accès direct en CPTS ?",
+            paragraphs: [
+              "L'arrêté du 6 juin 2025 en liste 20 : Aude, Côtes-d'Armor, Deux-Sèvres, Gers, Haute-Corse, Haut-Rhin, Isère, Loiret, Martinique, Mayotte, Meurthe-et-Moselle, Nord, La Réunion, Rhône, Seine-Maritime, Tarn, Var, Vendée, Yonne et Yvelines. Le kiné doit adhérer à une CPTS couvrant l'un d'eux, y exercer et s'inscrire auprès de l'agence régionale de santé (ARS). L'expérimentation dure cinq ans, jusqu'au 31 décembre 2029 selon l'ARS PACA.",
+            ],
+          },
+          {
+            heading: "Que se passe-t-il au bout de 8 séances ?",
+            paragraphs: [
+              "Sans diagnostic préalable, le kiné réalise au plus 8 séances par épisode de soins. Sans amélioration, vous êtes orienté vers votre médecin traitant ou un autre médecin, au plus tard à la fin de ces séances. Le kiné établit un bilan initial et un compte-rendu, adressés à vous et à votre médecin traitant et reportés dans le dossier médical partagé (DMP).",
+            ],
+          },
+          {
+            heading: "Est-ce remboursé ?",
+            paragraphs: [
+              "Pour les CPTS, l'ARS PACA indique que les séances sans ordonnance sont prises en charge dans les mêmes conditions que les séances prescrites. Ameli.fr donne le taux général : 60 % pour la kinésithérapie, avec une franchise de 1 € par séance que la mutuelle ne rembourse pas. Son exemple est une séance pour une entorse à 16,58 €.",
+              "Exemple : notre calcul à partir des chiffres d'ameli, avec huit séances identiques et sans bilan. Les taux diffèrent en affection de longue durée, en accident du travail et pour certains régimes, et certaines personnes sont exonérées de franchise, comme les moins de 18 ans.",
+            ],
+            table: {
+              columns: ["Pour 8 séances de ce type", "Montant"],
+              rows: [
+                ["Total facturé", "132,64 €"],
+                ["60 % pris en charge par l'Assurance Maladie", "79,60 €"],
+                ["Franchise retenue, 8 x 1 €", "8,00 €"],
+                ["Versé à vous", "71,60 €"],
+                ["Reste avant mutuelle", "61,04 €"],
+              ],
+            },
+          },
+          {
+            heading: "Comment l'accès direct s'est mis en place",
+            paragraphs: [
+              "La règle figure à l'article L.4321-1 du Code de la santé publique.",
+            ],
+            table: {
+              columns: ["Date", "Étape"],
+              rows: [
+                ["19 mai 2023", "Loi Rist (n° 2023-379), base de l'accès direct"],
+                ["13 juillet 2023", "Signature de l'avenant 7 à la convention des kinés"],
+                ["22 août 2023", "Entrée en vigueur de l'avenant 7"],
+                ["27 juin 2024", "Décret 2024-618 créant l'expérimentation en CPTS"],
+                ["6 juin 2025", "Arrêté listant les 20 départements"],
+                ["15 juillet 2025", "Le ministère de la Santé annonce le lancement"],
+              ],
+            },
+          },
+          {
+            heading: "Que demander à la prise de rendez-vous ?",
+            paragraphs: [
+              "Entre les séances, votre kiné peut vous confier des [exercices à faire à la maison](/guides/exercices-kine-a-la-maison). Voyez aussi [le remboursement d'une séance de kiné](/guides/remboursement-seance-kine) et [la durée de validité d'une ordonnance](/guides/ordonnance-kine-validite-nombre-seances). En Belgique, les règles diffèrent : lisez [notre page sur la Belgique](/guides/kine-sans-prescription-belgique).",
+              "Message à copier :",
+            ],
             bullets: [
-              "dans un établissement de santé, ou un établissement social ou médico-social ;",
-              "dans une maison de santé ou un centre de santé ;",
-              "au sein d'une équipe de soins primaires ou spécialisés (exercice coordonné) ;",
-              "dans une CPTS participant à l'expérimentation lancée en 2024 (décret du 27 juin 2024), dans 20 départements fixés par un arrêté du 6 juin 2025, dont le Nord, le Rhône, l'Isère, le Var, les Yvelines et La Réunion."
-            ]
+              "« Recevez-vous les patients sans ordonnance ? Dans quel cadre exercez-vous ? Combien vais-je payer et serai-je remboursé ? »",
+            ],
           },
-          {
-            heading: "Combien de séances, et avec quel suivi",
-            paragraphs: [
-              "Sans diagnostic médical préalable, le kiné peut réaliser au plus 8 séances par patient. Il établit un bilan initial et un compte-rendu des soins, qu'il adresse au médecin traitant et au patient et reporte dans le dossier médical partagé (DMP). Si votre situation le demande, il vous oriente vers un médecin.",
-              "Selon l'avenant 7 à la convention des kinés, avec un diagnostic médical déjà posé, il n'y a pas de plafond de séances, dans le respect des recommandations de la HAS."
-            ]
-          },
-          {
-            heading: "Et en dehors de ces cas ?",
-            paragraphs: [
-              "En dehors de ces lieux d'exercice, la prise en charge se fait sur prescription médicale. Pour savoir ce qui est remboursé, voir [le remboursement d'une séance de kiné](/guides/remboursement-seance-kine). Entre les séances, votre kiné peut vous confier vos [exercices à faire à la maison](/guides/exercices-kine-a-la-maison). Pour la durée de validité et le nombre de séances, voir [l'ordonnance de kiné](/guides/ordonnance-kine-validite-nombre-seances).",
-              "Ces informations sont générales et datées : la loi a encore été modifiée en 2026. Votre kiné, votre caisse ou ameli.fr restent les références."
-            ]
-          }
         ],
         sources: [
           {
             label: "Légifrance : article L.4321-1 du Code de la santé publique (consulté le 09/12/2026)",
-            url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054527102"
+            url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054527102",
           },
           {
-            label: "ameli.fr : avenants à la convention des kinés (consulté le 09/12/2026)",
-            url: "https://www.ameli.fr/masseur-kinesitherapeute/textes-reference/convention/avenants"
+            label: "ameli.fr : avenants à la convention des kinés (lu le 26/12/2026)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/textes-reference/convention/avenants",
+          },
+          {
+            label: "ARS PACA : l'accès direct aux masseurs-kinésithérapeutes (lu le 26/12/2026)",
+            url: "https://www.paca.ars.sante.fr/lacces-direct-aux-masseurs-kinesitherapeutes-1",
+          },
+          {
+            label: "Ministère de la Santé : lancement de l'expérimentation en CPTS, 15 juillet 2025 (lu le 26/12/2026)",
+            url: "https://www.sante.gouv.fr/lancement-de-lexperimentation-permettant-lacces-direct-aux-masseurs-kinesitherapeutes-adherant-une-communaute-professionnelle-territoriale-de-sante",
+          },
+          {
+            label: "ameli.fr : tableau des taux de remboursement (lu le 26/12/2026)",
+            url: "https://www.ameli.fr/assure/remboursements/rembourse/tableau-recapitulatif-taux-remboursement",
+          },
+          {
+            label: "ameli.fr : la franchise médicale (lu le 26/12/2026)",
+            url: "https://www.ameli.fr/assure/remboursements/reste-charge/franchise-medicale",
           },
           {
             label: "Légifrance : décret n° 2024-618 du 27 juin 2024 (expérimentation en CPTS)",
-            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049797957"
+            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049797957",
           },
           {
             label: "Légifrance : arrêté du 6 juin 2025 (départements de l'expérimentation)",
-            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051700427"
-          }
-        ]
+            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051700427",
+          },
+        ],
       },
       en: {
-        title: "Seeing a physio without a prescription in France (2026)",
-        description: "Since 2023, you can see a physio without a prescription in some settings in France: up to 8 sessions without a medical diagnosis. Where, how many, and the report.",
-        seoDescription: "Since 2023, some settings in France let you see a physio without a prescription: up to 8 sessions without a medical diagnosis. Where and how many.",
-        summary: "Yes, in France you can see a physio without a prescription in some cases: in a health facility, a health centre or multi-professional practice, a coordinated care team, and in CPTS networks of the pilot départements. Without a prior medical diagnosis, it's 8 sessions at most, with a report to your GP.",
+        title:
+          "Seeing a physio without a prescription in France (2026)",
+        description:
+          "In France you can see a physio without a prescription in some settings: up to 8 sessions without a medical diagnosis. Where, who is eligible and what it costs.",
+        seoDescription:
+          "See a physio without a prescription in France: allowed in some settings, 8 sessions without a diagnosis. Decision table, 20 pilot départements and costs.",
+        summary:
+          "Yes, in France you can see a physio without a prescription in some settings, not everywhere. Without a prior medical diagnosis the limit is 8 sessions. In a private practice outside these settings you still need a doctor's prescription.",
         faq: [
           {
-            q: "Can I see a physio without a prescription in France?",
-            a: "Yes, through direct access, when the physio works in a health or medico-social facility, a health centre or multi-professional practice, a primary or specialised care team, or a CPTS in the pilot. Elsewhere, the physio works on medical prescription."
+            q: "Can a physio in private practice alone see me without a prescription?",
+            a: "Not unless they fall in one of the settings above, such as a CPTS in a pilot département.",
           },
           {
-            q: "How many sessions without a prescription?",
-            a: "Without a prior medical diagnosis, 8 sessions at most per patient, under article L.4321-1 of the Public Health Code."
+            q: "What if I already have a diagnosis?",
+            a: "The number of sessions is then not capped, within good-practice guidelines from the French health authority (HAS).",
           },
           {
             q: "Is my GP informed?",
-            a: "Yes: the physio sends an initial assessment and a care report to your GP and to you, and records them in your shared medical record (DMP)."
-          }
+            a: "Yes, the physio sends the assessment and report to you and your GP if known.",
+          },
+          {
+            q: "Can the physio send me to a doctor before the end?",
+            a: "Yes, at any time if they judge it necessary, including to emergency care.",
+          },
+          {
+            q: "Does a private health insurer pay the franchise?",
+            a: "Ameli says the €1 franchise stays with you. The rest may be covered by your complementary insurance.",
+          },
         ],
+        seoTitle:
+          "Physio without a prescription in France: the 2026 rules",
         sections: [
           {
-            heading: "What the law says",
+            heading: "Do you need a prescription in your case?",
             paragraphs: [
-              "Since the law of 19 May 2023 (the \"Rist law\"), a physiotherapist in France can, in some settings, treat a patient without a medical prescription. The rule is in article L.4321-1 of the Public Health Code."
-            ]
+              "This is a summary of the official sources listed below, not legal advice. CPTS means a local network of health professionals (communauté professionnelle territoriale de santé).",
+              "A \"prior medical diagnosis\" can be, for instance, a long-term illness certificate, an emergency or surgery report, or an earlier prescription linked to the same care.",
+            ],
+            table: {
+              columns: ["Where the physio works", "Without a prescription?", "Sessions"],
+              rows: [
+                ["Public or private health establishment, social or medico-social facility", "Yes", "8 without a diagnosis, no set limit with one"],
+                ["Multi-professional practice, health centre, primary or specialised care team", "Yes", "8 without a diagnosis, no set limit with one"],
+                ["CPTS member in one of the 20 pilot départements", "Yes", "8 without a diagnosis, no set limit with one"],
+                ["Private practice outside these settings", "No, prescription needed", "As prescribed"],
+                ["Locum in the CPTS pilot", "No, locums cannot register", "As prescribed"],
+              ],
+            },
           },
           {
-            heading: "Where direct access applies",
-            paragraphs: ["Direct access concerns physios who work:"],
+            heading: "Which départements are in the CPTS pilot?",
+            paragraphs: [
+              "The order of 6 June 2025 lists 20: Aude, Côtes-d'Armor, Deux-Sèvres, Gers, Haute-Corse, Haut-Rhin, Isère, Loiret, Martinique, Mayotte, Meurthe-et-Moselle, Nord, Réunion, Rhône, Seine-Maritime, Tarn, Var, Vendée, Yonne and Yvelines. The physio must belong to a CPTS covering one of them, practise there and register with the regional health agency (ARS). The pilot runs for five years, until 31 December 2029 according to ARS PACA.",
+            ],
+          },
+          {
+            heading: "What happens after 8 sessions?",
+            paragraphs: [
+              "Without a prior diagnosis, the physio gives at most 8 sessions per episode of care. If there is no improvement, you are referred to your GP or another doctor, at the latest at the end of the 8 sessions. The physio writes an initial assessment and a care report, sent to you and your GP and recorded in your shared medical record (DMP).",
+            ],
+          },
+          {
+            heading: "Is it reimbursed?",
+            paragraphs: [
+              "For the CPTS pilot, ARS PACA states that sessions without a prescription are paid on the same terms as prescribed ones. Ameli.fr gives the general rate: 60% for physiotherapy, with a €1 franchise per session that complementary insurance does not repay. Its example is a sprain session at €16.58.",
+              "Example: our calculation from the ameli figures, assuming eight identical sessions and no assessment fee. Rates differ for long-term illness, work accidents and some other schemes, and some people are exempt from the franchise, such as under-18s.",
+            ],
+            table: {
+              columns: ["For 8 such sessions", "Amount"],
+              rows: [
+                ["Total billed", "€132.64"],
+                ["60% covered by the health insurance", "€79.60"],
+                ["Franchise kept back, 8 x €1", "€8.00"],
+                ["Paid to you", "€71.60"],
+                ["Left before complementary insurance", "€61.04"],
+              ],
+            },
+          },
+          {
+            heading: "How did direct access arrive?",
+            paragraphs: [
+              "The rule is in article L.4321-1 of the Public Health Code.",
+            ],
+            table: {
+              columns: ["Date", "Step"],
+              rows: [
+                ["19 May 2023", "\"Rist law\" (no. 2023-379), basis for direct access"],
+                ["13 July 2023", "Amendment 7 to the physios' national agreement concluded"],
+                ["22 August 2023", "Amendment 7 in force"],
+                ["27 June 2024", "Decree 2024-618 sets up the CPTS pilot"],
+                ["6 June 2025", "Order listing the 20 départements"],
+                ["15 July 2025", "Health ministry announces the pilot launch"],
+              ],
+            },
+          },
+          {
+            heading: "What can you ask when booking?",
+            paragraphs: [
+              "Between sessions, your physio can give you [exercises to do at home](/guides/exercices-kine-a-la-maison). Also see [physio session reimbursement](/guides/remboursement-seance-kine) and [how long a physio prescription lasts](/guides/ordonnance-kine-validite-nombre-seances). Across the border, the rules differ: see [Belgium](/guides/kine-sans-prescription-belgique).",
+              "Copy this message:",
+            ],
             bullets: [
-              "in a health facility, or a social or medico-social facility;",
-              "in a multi-professional practice (maison de santé) or a health centre;",
-              "within a primary or specialised care team (coordinated care);",
-              "in a CPTS taking part in the pilot launched in 2024 (decree of 27 June 2024), in 20 départements set by an order of 6 June 2025, including Nord, Rhône, Isère, Var, Yvelines and La Réunion."
-            ]
+              "\"Do you see patients without a prescription? Which setting are you in? What will I pay, and will it be reimbursed?\"",
+            ],
           },
-          {
-            heading: "How many sessions, with what follow-up",
-            paragraphs: [
-              "Without a prior medical diagnosis, the physio can give at most 8 sessions per patient. They write an initial assessment and a care report, sent to your GP and to you, and recorded in your shared medical record (DMP). If needed, they refer you to a doctor.",
-              "According to amendment 7 of the physios' national agreement, when a medical diagnosis already exists there is no cap on sessions, within HAS guidelines."
-            ]
-          },
-          {
-            heading: "And outside these settings?",
-            paragraphs: [
-              "Outside these settings, care is on medical prescription. For what is reimbursed, see [physio session reimbursement](/guides/remboursement-seance-kine). Between sessions, your physio can give you [exercises to do at home](/guides/exercices-kine-a-la-maison). For how long it is valid and how many sessions it covers, see [the physio prescription](/guides/ordonnance-kine-validite-nombre-seances).",
-              "This is general, dated information: the law was amended again in 2026. Check with your physio, your CPAM or ameli.fr."
-            ]
-          }
         ],
         sources: [
           {
             label: "Légifrance: article L.4321-1, Public Health Code (checked 09/12/2026)",
-            url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054527102"
+            url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054527102",
           },
           {
-            label: "ameli.fr: amendments to the physios' agreement (checked 09/12/2026)",
-            url: "https://www.ameli.fr/masseur-kinesitherapeute/textes-reference/convention/avenants"
+            label: "ameli.fr: amendments to the physios' agreement (in French; read 26/12/2026)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/textes-reference/convention/avenants",
+          },
+          {
+            label: "ARS PACA: direct access to physiotherapists (in French; read 26/12/2026)",
+            url: "https://www.paca.ars.sante.fr/lacces-direct-aux-masseurs-kinesitherapeutes-1",
+          },
+          {
+            label: "French health ministry: launch of the CPTS pilot, 15 July 2025 (in French; read 26/12/2026)",
+            url: "https://www.sante.gouv.fr/lancement-de-lexperimentation-permettant-lacces-direct-aux-masseurs-kinesitherapeutes-adherant-une-communaute-professionnelle-territoriale-de-sante",
+          },
+          {
+            label: "ameli.fr: reimbursement rates (in French; read 26/12/2026)",
+            url: "https://www.ameli.fr/assure/remboursements/rembourse/tableau-recapitulatif-taux-remboursement",
+          },
+          {
+            label: "ameli.fr: the medical franchise (in French; read 26/12/2026)",
+            url: "https://www.ameli.fr/assure/remboursements/reste-charge/franchise-medicale",
           },
           {
             label: "Légifrance: decree no. 2024-618 of 27 June 2024 (CPTS pilot)",
-            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049797957"
+            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049797957",
           },
           {
             label: "Légifrance: order of 6 June 2025 (pilot départements)",
-            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051700427"
-          }
-        ]
+            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051700427",
+          },
+        ],
       }
     }
   },
@@ -4620,7 +5494,7 @@ export const GUIDES: Guide[] = [
     slug: "appli-kine-hebergement-hds",
     audience: "kine",
     published: "2026-11-25",
-    updated: "2026-12-24",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "Quelle application kiné est hébergée HDS ? Comment le vérifier",
@@ -4840,6 +5714,8 @@ export const GUIDES: Guide[] = [
           }
         ],
         description: "Since 16 May 2026 only HDS 2.0 certificates are valid in France. How to check a physio app's host in 3 minutes, and the questions to ask.",
+        seoDescription:
+          "HDS hosting for physio apps in France: since 16 May 2026 only HDS 2.0 certificates are valid. How to check a host in 3 minutes, and what to ask the vendor.",
         sections: [
           {
             heading: "Check a vendor in three steps",
@@ -5027,11 +5903,12 @@ export const GUIDES: Guide[] = [
     audience: "patient",
     tool: "refund",
     published: "2026-12-06",
-    updated: "2026-12-20",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "Remboursement kiné (physiothérapie) : 60 %, mutuelle, tiers payant",
-        seoTitle: "Remboursement kiné : 60 %, mutuelle, tiers payant",
+        seoTitle:
+          "Remboursement kiné 2026 : 60 %, mutuelle, tiers payant",
         summary: "Une séance de kiné est remboursée à 60 % sur le tarif conventionnel (10,74 € sur 17,90 € en 2026), moins 1 € de franchise ; le taux passe à 80 % avec l'Aspa et à 100 % en ALD. Le calculateur ci-dessous estime votre reste à charge.",
         faq: [
           {
@@ -5052,6 +5929,8 @@ export const GUIDES: Guide[] = [
           }
         ],
         description: "Remboursement d'une séance de kiné en 2026 : 60 % en général, 80 % avec l'Aspa, 100 % en ALD. Ce qui reste à payer sur 10 séances, cas par cas.",
+        seoDescription:
+          "Remboursement d'une séance de kiné en 2026 : 60 % en général, 80 % avec l'Aspa, 100 % en ALD. Ce qui reste à votre charge sur 10 séances, cas par cas.",
         sections: [
           {
             heading: "Combien reste-t-il à payer sur 10 séances ?",
@@ -5142,6 +6021,8 @@ export const GUIDES: Guide[] = [
           }
         ],
         description: "Physio reimbursement in France in 2026: 60% in general, 80% with Aspa, 100% for long-term illness. What you pay on 10 sessions, case by case.",
+        seoDescription:
+          "Physiotherapy reimbursement in France in 2026: 60% in general, 80% with Aspa, 100% for a long-term illness. What you pay yourself on 10 sessions, by case.",
         sections: [
           {
             heading: "What do you pay on 10 sessions?",
@@ -5343,145 +6224,217 @@ export const GUIDES: Guide[] = [
     slug: "exercices-kine-a-la-maison",
     audience: "patient",
     published: "2026-11-16",
-    updated: "2026-12-21",
+    updated: "2026-12-26",
     text: {
       fr: {
-        title: "Exercices de kiné à la maison : comment s'y tenir",
-        summary: "Pour tenir vos exercices de kiné à la maison, fixez des jours et une heure, gardez la consigne sous les yeux et notez chaque séance aussitôt. Si un exercice fait mal ou si vous avez arrêté, dites-le à votre kiné : il peut adapter le programme.",
+        title:
+          "Exercices de kiné à la maison : comment s'y tenir",
+        summary:
+          "Pour tenir vos exercices de kiné à la maison, fixez des jours, une heure et un lieu, gardez la consigne sous les yeux et notez chaque séance aussitôt. Si un exercice fait mal ou si vous avez arrêté, dites-le à votre kiné : il peut adapter le programme.",
         faq: [
           {
-            q: "Est-ce grave de rater une séance d'exercices ?",
-            a: "Demandez à votre kiné s'il faut la rattraper : cela dépend de votre programme. Dites-lui combien vous en avez vraiment fait, pour qu'il puisse l'adapter."
+            q: "Vaut-il mieux faire ses exercices le matin ou le soir ?",
+            a: "Pour garder l'habitude, l'heure que vous pouvez répéter compte le plus. Si votre kiné a une raison d'en préférer une, suivez-la.",
           },
           {
-            q: "Que faire si un exercice fait mal ?",
-            a: "En cas de douleur vive ou inhabituelle, arrêtez l'exercice et parlez-en à votre kiné, en précisant lequel et à quel moment."
+            q: "Faut-il rattraper une séance manquée ?",
+            a: "Demandez à votre kiné, car cela dépend de votre programme. N'en faites pas le double de vous-même.",
+          },
+          {
+            q: "Un proche peut-il aider ?",
+            a: "Oui. Il peut vous le rappeler, vous tenir compagnie ou noter la séance, sans corriger des mouvements que votre kiné ne lui a pas montrés.",
           },
           {
             q: "Le suivi par application est-il remboursé ?",
-            a: "Non, c'est un service hors nomenclature que vous choisissez et pouvez arrêter à tout moment. Voir [ce qui est remboursé chez le kiné](/guides/remboursement-seance-kine)."
-          }
+            a: "Non, c'est un service hors nomenclature que vous choisissez. Voir [ce qui est remboursé chez le kiné](/guides/remboursement-seance-kine).",
+          },
         ],
-        description: "Vous oubliez vos exercices de kiné ? C'est fréquent. Les 6 questions à poser avant de quitter le cabinet, et quoi faire quand ça coince à la maison.",
+        description:
+          "Oublier ses exercices de kiné est fréquent. Quoi demander avant de quitter le cabinet, quand et où les faire, et quand contacter son kiné.",
+        seoTitle:
+          "Exercices de kiné à la maison : comment vraiment s'y tenir",
+        seoDescription:
+          "Exercices de kiné à la maison : quoi demander au cabinet, quand et où les faire, que faire quand ça coince et à quel moment il faut contacter votre kiné.",
         sections: [
           {
             heading: "Vous n'êtes pas le seul à les oublier",
             paragraphs: [
-              "Selon une revue de 30 études publiée en 2017, jusqu'à 70 % des patients ne suivent pas complètement leurs exercices à domicile. Ce n'est donc pas une question de mauvaise volonté, et votre kiné le sait.",
-              "La même revue montre ce qui aide : se sentir capable de faire les mouvements, avoir décidé de les faire, et avoir quelqu'un qui vous soutient."
-            ]
+              "Des chercheurs qui ont passé en revue 30 études en 2017 partent d'un problème connu : jusqu'à 70 % des patients peuvent ne pas suivre complètement leurs exercices à domicile. L'oubli est fréquent, et votre kiné le sait.",
+              "Leur revue associe un meilleur suivi à quelques éléments : avoir l'intention de faire les exercices, se sentir motivé et capable, l'avoir déjà fait, et avoir des proches qui vous soutiennent.",
+              "Dites donc à quelqu'un de la maison ce que vous faites, et décidez du programme avec votre kiné au lieu de simplement le recevoir.",
+            ],
           },
           {
             heading: "6 questions à poser avant de quitter le cabinet",
-            paragraphs: ["Copiez cette liste sur votre téléphone et remplissez-la devant lui."]
+            paragraphs: [
+              "Recopiez les six lignes ci-dessous dans votre téléphone et remplissez-les avec votre kiné. Demandez-lui de vous regarder refaire chaque mouvement une fois. Le service de santé britannique (NHS) rappelle qu'un kiné peut donner des exercices à faire avant le rendez-vous suivant, et qu'il est important de les faire régulièrement.",
+            ],
           },
           {
             heading: "Quand ça coince à la maison",
-            paragraphs: ["Les situations les plus courantes, et quoi faire :"],
+            paragraphs: [
+              "Les situations les plus courantes, et quoi faire :",
+            ],
             table: {
               columns: ["Ce qui se passe", "Ce que vous pouvez faire", "À dire à votre kiné"],
               rows: [
-                ["J'oublie", "Accrochez la séance à une habitude : après le café, avant la douche", "L'heure qui marche pour vous"],
-                ["Je ne sais plus faire le mouvement", "Ne l'inventez pas, passez au suivant", "« Pouvez-vous me le remontrer ? » et filmez-le avec votre téléphone"],
-                ["Je n'ai pas le temps", "Faites l'exercice que votre kiné a désigné comme prioritaire", "Le temps dont vous disposez vraiment"],
+                ["J'oublie", "Accrochez la séance à une habitude, comme le café du matin", "L'heure qui marche pour vous"],
+                ["Je ne sais plus faire le mouvement", "Ne l'inventez pas : laissez-le de côté tant que vous n'avez pas vérifié", "« Pouvez-vous me le remontrer ? »"],
+                ["Je n'ai pas le temps", "Faites ce que votre kiné a désigné comme prioritaire", "Le temps dont vous disposez vraiment"],
                 ["Ça fait mal", "En cas de douleur vive ou inhabituelle, arrêtez l'exercice", "Lequel, à quel moment, et combien sur 10"],
-                ["J'ai arrêté depuis deux semaines", "Appelez avant de reprendre", "Que vous avez arrêté : il adaptera la reprise"]
-              ]
-            }
+                ["Je pars ou mon rythme change", "Demandez quoi faire avant de partir", "Vos dates et l'endroit où vous serez"],
+                ["J'ai arrêté depuis deux semaines", "Appelez avant de reprendre", "Que vous avez arrêté, pour qu'il adapte la reprise"],
+              ],
+            },
           },
           {
-            heading: "Notez vos séances le jour même",
+            heading: "Choisir un moment et un lieu, puis noter le jour même",
             paragraphs: [
-              "Dans une étude de 2018, des patients avaient noté 220 exercices dans leur carnet alors qu'un capteur en avait compté 176. On se souvient mieux de ce qu'on voulait faire que de ce qu'on a fait. Cochez juste après la séance, même si vous n'en avez fait que la moitié : votre kiné a besoin du vrai chiffre."
-            ]
+              "Prenez un moment qui existe déjà chaque jour : après le petit-déjeuner, en rentrant, avant la douche. Choisissez un coin où vos affaires peuvent rester sorties. Mettez un rappel dans votre téléphone les jours choisis avec votre kiné.",
+              "Cochez ensuite la séance juste après, même si vous n'en avez fait que la moitié. Dans une étude de 2018 sur 54 adultes ayant mal au genou, sur 12 semaines, le carnet médian indiquait 220 exercices et un capteur en comptait 176. La mémoire peut être généreuse : notez tout de suite. Vous pouvez imprimer un [tableau de suivi des exercices](/guides/tableau-suivi-exercices-imprimer-pdf) ou un [carnet de douleur](/guides/carnet-douleur-imprimer-pdf).",
+              "Exemple : « Jours : lundi, mercredi, samedi. Heure : après le petit-déjeuner. Lieu : le salon. Si j'en rate une : je le note et je le dis à mon kiné. »",
+            ],
           },
           {
             heading: "Faire ses exercices avec EasyPhysio",
             paragraphs: [
-              "Si votre kiné utilise EasyPhysio, il prépare votre programme et vous invite. Chaque exercice est montré en vidéo ou en dessin animé, la séance avance pas à pas avec les répétitions et le repos, et vous notez votre douleur à la fin. Votre kiné la voit, et vous pouvez lui écrire. L'application ne remplace pas votre kiné.",
-              "Après {trial} jours offerts, l'accès coûte de {low} € à {high} € par mois selon l'engagement, plus le prix du programme fixé par votre kiné ({kine} € par défaut, parfois offert), versé à votre kiné les mois où il met à jour votre programme. Ce n'est pas remboursé (voir [ce qui est remboursé chez le kiné](/guides/remboursement-seance-kine)) et vous pouvez arrêter à tout moment."
-            ]
-          }
+              "Si votre kiné utilise EasyPhysio, que nous éditons, il prépare votre programme et vous invite. L'application marche dans le navigateur. Les exercices sont montrés en vidéo ou en dessin, vous cochez la séance, vous notez votre douleur et vous pouvez écrire à votre kiné. Elle ne remplace pas vos rendez-vous et ne propose pas d'appel vidéo.",
+              "Après {trial} jours offerts, l'accès coûte de {low} € à {high} € par mois selon l'engagement, plus le prix du programme fixé par votre kiné ({kine} € par défaut, parfois offert), versé à votre kiné les mois où il met à jour votre programme. Ce n'est pas remboursé et vous pouvez arrêter à tout moment.",
+            ],
+          },
+          {
+            heading: "Quand contacter votre kiné",
+            paragraphs: [
+              "N'attendez pas le prochain rendez-vous si un exercice provoque une douleur vive ou inhabituelle, si votre état a changé ou si vous avez arrêté. Si quelque chose vous paraît urgent, appelez un médecin ou le 15.",
+              "Pour des fiches d'exercices sur papier, voyez les [fiches patients](/fiches-patients).",
+              "Un message à recopier :",
+            ],
+            bullets: [
+              "« Bonjour, j'ai une question sur mes exercices à la maison. »",
+              "« Exercice : ___. Ce qui s'est passé : ___. Depuis quand : ___. Douleur sur 10 : ___. »",
+              "« Séances que j'ai vraiment faites depuis notre dernier rendez-vous : ___. »",
+            ],
+          },
         ],
         sources: [
           {
-            label: "Essery et al., Disability and Rehabilitation, 2017 : revue de 30 études (résumé lu le 20/12/2026)",
-            url: "https://pubmed.ncbi.nlm.nih.gov/27097761/"
+            label: "Essery et al., Disability and Rehabilitation, 2017 : revue de 30 études, en anglais (résumé lu le 26/12/2026)",
+            url: "https://pubmed.ncbi.nlm.nih.gov/27097761/",
           },
           {
-            label: "Nicolson et al., JOSPT, 2018 : carnets comparés à un capteur (résumé lu le 20/12/2026)",
-            url: "https://pubmed.ncbi.nlm.nih.gov/30053792/"
-          }
-        ]
+            label: "Nicolson et al., JOSPT, 2018 : carnets comparés à un capteur, en anglais (résumé lu le 26/12/2026)",
+            url: "https://pubmed.ncbi.nlm.nih.gov/30053792/",
+          },
+          {
+            label: "NHS : physiotherapy, page revue le 3 avril 2025, en anglais (lu le 26/12/2026)",
+            url: "https://www.nhs.uk/conditions/physiotherapy/",
+          },
+        ],
       },
       en: {
-        title: "Physio exercises at home: how to keep them up",
-        summary: "To keep up your physio exercises at home, set days and a time, keep the instructions in view and note each session straight away. If an exercise hurts or you have stopped, tell your physio: they can adapt the programme.",
+        title:
+          "Physio exercises at home: how to keep them up",
+        summary:
+          "To keep up your physio exercises at home, choose set days, a time and a place, keep the instructions in view and note each session straight away. If an exercise hurts or you have stopped, tell your physio so they can adapt the programme.",
         faq: [
           {
-            q: "Does it matter if I miss an exercise session?",
-            a: "Ask your physio whether to make it up: it depends on your programme. Tell them how many you really did so they can adapt it."
+            q: "Is it better to exercise in the morning or the evening?",
+            a: "For keeping the habit, the time you can repeat matters most. If your physio has a reason to prefer one, follow that.",
           },
           {
-            q: "What if an exercise hurts?",
-            a: "If the pain is sharp or unusual, stop the exercise and tell your physio which one it was and when it hurt."
+            q: "Should I make up a missed session?",
+            a: "Ask your physio, because it depends on your programme. Do not double up on your own.",
+          },
+          {
+            q: "Can a family member help?",
+            a: "Yes. They can remind you, keep you company or note the session, without correcting movements your physio has not shown them.",
           },
           {
             q: "Is app-based follow-up reimbursed in France?",
-            a: "No, it is an out-of-schedule service that you choose and can stop at any time. See [what is reimbursed at the physio](/guides/remboursement-seance-kine)."
-          }
+            a: "No, it is an out-of-schedule service that you choose. See [what is reimbursed at the physio](/guides/remboursement-seance-kine).",
+          },
         ],
-        description: "Forgetting your physio exercises? It's common. 6 questions to ask before leaving the clinic, and what to do when you get stuck at home.",
+        description:
+          "Forgetting your physio exercises is common. What to ask before leaving the clinic, when and where to do them, and when to contact your physio.",
+        seoTitle:
+          "Physiotherapy exercises at home: how to keep them up",
+        seoDescription:
+          "Physio exercises at home: how to keep them up. What to ask at the clinic, when and where to do them, what to do if stuck and when to contact your physio.",
         sections: [
           {
             heading: "You're not the only one who forgets",
             paragraphs: [
-              "According to a review of 30 studies published in 2017, up to 70% of patients don't fully follow their home exercises. So it isn't about bad will, and your physio knows it.",
-              "The same review shows what helps: feeling able to do the movements, having decided to do them, and having someone who supports you."
-            ]
+              "Researchers who reviewed 30 studies in 2017 start from a known problem: up to 70% of patients may not fully follow their home exercises. Forgetting is common, and your physio knows it.",
+              "Their review links better follow-through with a few things: intending to do the exercises, feeling motivated and able, having done it before, and having people around who support you.",
+              "So tell someone at home what you are doing, and agree the plan with your physio instead of simply receiving it.",
+            ],
           },
           {
             heading: "6 questions to ask before you leave the clinic",
-            paragraphs: ["Copy this list to your phone and fill it in with your physio."]
+            paragraphs: [
+              "Copy the six lines below to your phone and fill them in with your physio. Ask them to show each movement once more while you do it. The NHS notes that a physio may give you exercises to do before the next appointment, and that doing them regularly matters.",
+            ],
           },
           {
             heading: "When you get stuck at home",
-            paragraphs: ["The most common situations, and what to do:"],
+            paragraphs: [
+              "The most common situations, and what to do:",
+            ],
             table: {
               columns: ["What happens", "What you can do", "Tell your physio"],
               rows: [
-                ["I forget", "Tie the session to a habit: after coffee, before your shower", "The time of day that works for you"],
-                ["I can't remember the movement", "Don't invent it, move on to the next one", "\"Can you show me again?\" and film it on your phone"],
-                ["I have no time", "Do the exercise your physio named as the priority", "The time you really have"],
+                ["I forget", "Tie the session to a habit, such as your morning coffee", "The time of day that works for you"],
+                ["I can't remember the movement", "Don't invent it: leave it out until you have checked", "\"Can you show me again?\""],
+                ["I have no time", "Do what your physio named as the priority", "The time you really have"],
                 ["It hurts", "If the pain is sharp or unusual, stop the exercise", "Which one, when, and how much out of 10"],
-                ["I stopped two weeks ago", "Call before starting again", "That you stopped: they will adapt the restart"]
-              ]
-            }
+                ["I'm away or my routine changed", "Ask what to do before you leave", "Your dates and where you will be"],
+                ["I stopped two weeks ago", "Call before starting again", "That you stopped, so they can adapt the restart"],
+              ],
+            },
           },
           {
-            heading: "Note your sessions the same day",
+            heading: "Choose a time and place, then note it the same day",
             paragraphs: [
-              "In a 2018 study, patients had written down 220 exercises in their diary while a sensor had counted 176. We remember what we meant to do better than what we did. Tick it off right after the session, even if you only did half: your physio needs the real number."
-            ]
+              "Pick a moment that already happens every day: after breakfast, when you get home, before your shower. Choose a spot where the things you need can stay out. Put a reminder in your phone for the days your physio chose.",
+              "Then tick the session off right after it, even if you did only half. In a 2018 study of 54 adults with knee pain, over 12 weeks, the median diary showed 220 exercises and a sensor counted 176. Memory and paper can be generous, so write it down at once. You can print an [exercise tracking sheet](/guides/tableau-suivi-exercices-imprimer-pdf) or a [pain diary](/guides/carnet-douleur-imprimer-pdf).",
+              "Example: \"Days: Monday, Wednesday, Saturday. Time: after breakfast. Place: living room. If I miss one: I write it down and tell my physio.\"",
+            ],
           },
           {
             heading: "Doing your exercises with EasyPhysio",
             paragraphs: [
-              "If your physio uses EasyPhysio, they prepare your programme and invite you. Each exercise is shown on video or as an animated drawing, the session moves step by step with repetitions and rest, and you rate your pain at the end. Your physio sees it, and you can write to them. The app does not replace your physio.",
-              "After a {trial}-day free trial, access costs €{low} to €{high} a month depending on commitment, plus the programme price your physio sets (€{kine} by default, sometimes free), paid to your physio in months when they update your programme. It is not reimbursed (see [what is reimbursed at the physio](/guides/remboursement-seance-kine)) and you can stop at any time."
-            ]
-          }
+              "If your physio uses EasyPhysio, which we make, they prepare your programme and invite you. It works in your browser. Exercises are shown on video or as drawings, you mark the session done and rate your pain, and you can write to your physio. It does not replace your appointments and has no video calls.",
+              "After a {trial}-day free trial, access costs €{low} to €{high} a month depending on commitment, plus your physio's programme price (€{kine} by default, sometimes free), paid to your physio in months when they update your programme. It is not reimbursed, and you can stop at any time.",
+            ],
+          },
+          {
+            heading: "When to contact your physio",
+            paragraphs: [
+              "Do not wait for the next appointment if an exercise brings sharp or unusual pain, if something has changed in your condition, or if you have stopped. For anything that feels urgent, call a doctor or the emergency number.",
+              "For paper versions of exercise sheets, see [patient handouts](/fiches-patients).",
+              "A message you can copy:",
+            ],
+            bullets: [
+              "\"Hello, I have a question about my home exercises.\"",
+              "\"Exercise: ___. What happened: ___. Since when: ___. Pain out of 10: ___.\"",
+              "\"Sessions I really did since our last appointment: ___.\"",
+            ],
+          },
         ],
         sources: [
           {
-            label: "Essery et al., Disability and Rehabilitation, 2017: review of 30 studies (abstract read 20/12/2026)",
-            url: "https://pubmed.ncbi.nlm.nih.gov/27097761/"
+            label: "Essery et al., Disability and Rehabilitation, 2017: review of 30 studies (abstract read 26/12/2026)",
+            url: "https://pubmed.ncbi.nlm.nih.gov/27097761/",
           },
           {
-            label: "Nicolson et al., JOSPT, 2018: diaries compared with a sensor (abstract read 20/12/2026)",
-            url: "https://pubmed.ncbi.nlm.nih.gov/30053792/"
-          }
-        ]
+            label: "Nicolson et al., JOSPT, 2018: diaries compared with a sensor (abstract read 26/12/2026)",
+            url: "https://pubmed.ncbi.nlm.nih.gov/30053792/",
+          },
+          {
+            label: "NHS: physiotherapy, page reviewed 3 April 2025 (read 26/12/2026)",
+            url: "https://www.nhs.uk/conditions/physiotherapy/",
+          },
+        ],
       }
     },
   },
@@ -6938,114 +7891,258 @@ export const GUIDES: Guide[] = [
     slug: "nouveau-tarif-physiotherapie-2027-suisse",
     audience: "kine",
     published: "2026-12-25",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     text: {
       fr: {
-        title: "Nouveau tarif de la physiothérapie en Suisse en 2027 : où en est-on ?",
-        seoTitle: "Nouveau tarif physiothérapie 2027 en Suisse : le point",
-        summary: "Non, le nouveau tarif ne s'applique pas au 1er janvier 2027. Au 10 décembre 2026, Physioswiss attend la décision du Conseil fédéral au premier trimestre 2027, puis une entrée en vigueur repoussée de plusieurs mois. Aucune nouvelle date n'est fixée : la structure actuelle continue de s'appliquer.",
+        title:
+          "Nouveau tarif de la physiothérapie en Suisse en 2027 : où en est-on ?",
+        seoTitle:
+          "Nouveau tarif physiothérapie 2027 en Suisse : le point",
+        summary:
+          "Non, le nouveau tarif ne s'applique pas au 1er janvier 2027. Le 10 décembre 2026, Physioswiss indiquait attendre la décision du Conseil fédéral au 1er trimestre 2027, puis une entrée en vigueur repoussée de plusieurs mois. Aucune nouvelle date n'est fixée : la structure actuelle continue de s'appliquer.",
         faq: [
-          { q: "Dois-je changer ma facturation en janvier 2027 ?", a: "Pas pour la nouvelle structure : elle n'est pas approuvée. Vérifiez la valeur du point de votre canton auprès de votre association." },
-          { q: "Le nouveau tarif est-il certain ?", a: "Non. Le Conseil fédéral doit encore l'approuver." },
-          { q: "La caisse maladie rembourse-t-elle une application d'exercices ?", a: "Pour la nôtre, ne comptez pas dessus : l'accès à l'application est un achat du patient, pas une séance." },
+          {
+            q: "Dois-je changer ma facturation en janvier 2027 ?",
+            a: "Pas pour la nouvelle structure, qui n'est pas approuvée.",
+          },
+          {
+            q: "Le nouveau tarif est-il certain ?",
+            a: "Non. Le Conseil fédéral doit encore l'approuver, puis les partenaires négocient la valeur du point.",
+          },
+          {
+            q: "Faut-il une prescription médicale ?",
+            a: "Selon le projet, la physiothérapie se fait sur prescription d'un médecin, comme le prévoit l'ordonnance sur les prestations (OPAS).",
+          },
+          {
+            q: "Peut-on faire deux traitements individuels le même jour ?",
+            a: "Pour un même diagnostic, le projet l'admet seulement sur prescription médicale, et jamais d'affilée.",
+          },
+          {
+            q: "La caisse-maladie rembourse-t-elle une application d'exercices ?",
+            a: "Pour la nôtre, ne comptez pas dessus : l'accès à l'application est un achat du patient, pas une séance.",
+          },
         ],
-        description: "Le nouveau tarif LAMal des physiothérapeutes ne s'applique pas au 1er janvier 2027. Calendrier, unités de 5 minutes, téléconsultation et suivi des exercices.",
-        seoDescription: "Le nouveau tarif LAMal des physios ne s'applique pas au 1er janvier 2027. Calendrier, unités de 5 minutes, téléconsultation : le point au 25 décembre.",
+        description:
+          "Le nouveau tarif LAMal des physiothérapeutes ne s'applique pas au 1er janvier 2027. Calendrier, temps facturable selon le projet et exercices à domicile.",
+        seoDescription:
+          "Nouveau tarif de la physiothérapie 2027 : pas au 1er janvier. Calendrier de la décision, ce qui compterait comme temps de traitement et téléconsultation.",
         sections: [
           {
             heading: "Quand le nouveau tarif entrera-t-il en vigueur ?",
-            paragraphs: ["Personne ne peut encore donner de date. L'OFSP examine la demande et ne communique pas sur l'avancement."],
+            paragraphs: [
+              "Personne ne peut encore donner de date. L'Office fédéral de la santé publique (OFSP) examine la demande et ne communique pas avant la fin de la procédure.",
+              "Les propositions de la consultation de 2023 ne sont pas le texte aujourd'hui soumis au Conseil fédéral.",
+            ],
             table: {
               columns: ["Date", "Étape"],
               rows: [
-                ["2 avril 2026", "Physioswiss, H+ et prio.swiss déposent la nouvelle structure auprès du Conseil fédéral"],
-                ["1er trimestre 2027", "Décision attendue par Physioswiss"],
-                ["Date inconnue", "Entrée en vigueur, si la structure est approuvée"],
+                ["1er septembre 1997", "Convention entre Physioswiss et santésuisse, approuvée le 1er juillet 1998"],
+                ["1er octobre 2016 et 1er janvier 2018", "Le Conseil fédéral modifie lui-même la structure"],
+                ["16 août au 17 novembre 2023", "Consultation sur un projet du Département fédéral de l'intérieur"],
+                ["Printemps 2024", "Projet suspendu, délai donné aux partenaires jusqu'en avril 2026"],
+                ["2 avril 2026", "Physioswiss, H+ et prio.swiss déposent la nouvelle structure"],
+                ["10 décembre 2026", "Communiqué : la procédure d'approbation se poursuit"],
+                ["1er trimestre 2027", "Décision du Conseil fédéral attendue par les partenaires"],
+                ["Non fixée", "Entrée en vigueur, si la structure est approuvée"],
               ],
             },
           },
           {
             heading: "Qu'est-ce qui changerait ?",
             paragraphs: [
-              "La facturation passerait à des unités de 5 minutes. Selon les trois partenaires tarifaires (6 juillet 2026), le volume total des prestations reste inchangé, mais sa répartition entre les types de traitement change. L'effet sur le revenu ne sera connu qu'une fois les négociations tarifaires terminées.",
+              "La facturation passerait à des unités de 5 minutes. Selon les trois partenaires tarifaires (6 juillet 2026), le volume total des prestations reste inchangé, mais sa répartition entre les types de traitement change. Ils n'annoncent aucune tâche administrative nouvelle. L'effet sur le revenu ne sera connu qu'après les négociations sur la valeur du point.",
               "La profession est divisée. Une nouvelle association, PROphysio, s'oppose au projet. Elle cite un sondage de l'institut Sotomo auprès de 2800 physiothérapeutes, rapporté par la RTS le 8 juillet 2026 : plus de 70 % jugeaient le nouveau tarif plutôt ou très négatif.",
             ],
           },
           {
+            heading: "Qu'est-ce qui compterait comme temps de traitement ?",
+            paragraphs: [
+              "Ce tableau résume le document explicatif joint au projet de convention. Rien n'est en vigueur et ce n'est pas un conseil de facturation.",
+              "Le même document prévoit une seule position de traitement par séance et au maximum neuf séances par prescription, sauf pour la thérapie médicale d'entraînement (trois mois, 36 séances au plus).",
+              "Exemple : un patient arrive, fait dix minutes d'exercices seul puis travaille trente minutes avec vous. Selon le projet, les dix minutes seules ne compteraient pas.",
+            ],
+            table: {
+              columns: ["Activité", "Selon le projet"],
+              rows: [
+                ["Temps passé avec le patient, sur place ou au téléphone", "Compté"],
+                ["Tenue du dossier", "Fait partie du traitement, si possible en présence du patient"],
+                ["Préparation et remise en ordre de la salle", "Fait partie du traitement, sans double facturation"],
+                ["Exercices faits seul par le patient avant ou après la séance", "Non comptés, non facturables"],
+                ["Usage des appareils avant ou après un accompagnement d'entraînement", "Non facturable comme accompagnement"],
+                ["Temps de changement à domicile", "5 minutes au plus"],
+              ],
+            },
+          },
+          {
             heading: "Vérifier les exercices d'un patient, est-ce une téléconsultation ?",
             paragraphs: [
-              "Non, pas dans le projet. Son document explicatif prévoit une position de téléconsultation en vidéo, pour établir le tableau clinique et conseiller. Il en exclut le contrôle des séquences d'exercice, et la vidéo par une application mobile de type WhatsApp.",
-              "Avant de facturer quoi que ce soit en plus au patient, demandez à votre association cantonale comment la protection tarifaire de la LAMal s'applique à votre cas.",
+              "Non, pas dans le projet. La position de téléconsultation en vidéo sert à établir le tableau clinique et à conseiller. Elle exclut les examens, les soins, l'enseignement ou le contrôle des séquences d'exercice, et la vidéo par une application mobile de type WhatsApp. Elle demande aussi un écran assez grand et un lieu calme et fixe.",
+            ],
+          },
+          {
+            heading: "Que faire maintenant ?",
+            paragraphs: [
+              "Continuez à facturer avec la structure actuelle et la valeur du point de votre canton. Message possible à votre association cantonale :",
+            ],
+            bullets: [
+              "« Tant que la nouvelle structure n'est pas approuvée, dois-je changer quelque chose dans ma facturation ? Comment présenter le suivi des exercices à domicile à un patient qui paie un outil en ligne, au regard de la protection tarifaire ? »",
             ],
           },
           {
             heading: "Comment suivre les exercices à domicile en attendant ?",
             paragraphs: [
-              "Une feuille papier suffit à certains patients. Un outil en ligne ajoute les vidéos et le retour sur les séances faites. EasyPhysio, que nous éditons, est gratuit pour le physiothérapeute ; le patient paie son accès de {low} à {high} € par mois, plus le prix que vous fixez si vous en fixez un.",
-              "Ce n'est ni une position tarifaire, ni un outil de téléconsultation, ni un logiciel de facturation. L'application existe en français, en anglais, en allemand et en néerlandais, et les données de santé sont hébergées en France. Prix des autres logiciels, ordonnances et protection des données : [notre page pour la Suisse](/logiciel-exercices-kine/suisse).",
+              "Une feuille imprimée suffit à certains patients : voyez notre [fiche d'exercices à imprimer](/guides/fiche-exercices-kine-imprimer-pdf). Un outil en ligne ajoute les vidéos et le retour sur les séances faites, comme l'explique [comment savoir si un patient fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices).",
+              "EasyPhysio, que nous éditons, est gratuit pour le physiothérapeute ; le patient paie son accès de {low} à {high} € par mois, plus le prix que vous fixez si vous en fixez un. Ce n'est ni une position tarifaire, ni un outil de téléconsultation, ni un logiciel de facturation. L'application existe en français, en anglais, en allemand, en néerlandais et en japonais, les données de santé sont hébergées en France, et vous pouvez [voir la démo](/demo). Avant de faire payer quoi que ce soit en plus à un patient, demandez comment la protection tarifaire de la LAMal s'applique à votre cas. Les détails pour la Suisse sont sur [notre page Suisse](/logiciel-exercices-kine/suisse).",
             ],
           },
         ],
         sources: [
-          { label: "Physioswiss, 10 décembre 2026 (en allemand)", url: "https://physioswiss.ch/beitraege/neue-tarifstruktur-fuer-physiotherapie-auf-kurs/" },
-          { label: "OFSP : modification de l'ordonnance sur les structures tarifaires, physiothérapie", url: "https://www.bag.admin.ch/fr/modification-de-lordonnance-sur-la-fixation-et-ladaptation-de-structures-tarifaires-dans-lassurance-maladie-prestations-de-physiotherapie" },
-          { label: "Communiqué des partenaires tarifaires, 6 juillet 2026 (PDF)", url: "https://physioswiss.ch/fr/wp-content/uploads/sites/1/260706_mm_tarifstruktur_physio_fakten_fr_final.pdf" },
-          { label: "Document explicatif de la structure tarifaire (PDF)", url: "https://physioswiss.ch/fr/wp-content/uploads/sites/1/260225_fr_a01b_erlaeuterungsdokument_zur_tarifstruktur_v1.pdf" },
-          { label: "RTS, 8 juillet 2026", url: "https://www.rts.ch/info/sante/2026/article/physiotherapie-la-future-tarification-divise-profondement-la-branche-29297730.html" },
+          {
+            label: "Physioswiss, 10 décembre 2026 (en allemand ; lu le 26/12/2026)",
+            url: "https://physioswiss.ch/beitraege/neue-tarifstruktur-fuer-physiotherapie-auf-kurs/",
+          },
+          {
+            label: "OFSP : modification de l'ordonnance sur les structures tarifaires, physiothérapie (lu le 26/12/2026)",
+            url: "https://www.bag.admin.ch/fr/modification-de-lordonnance-sur-la-fixation-et-ladaptation-de-structures-tarifaires-dans-lassurance-maladie-prestations-de-physiotherapie",
+          },
+          {
+            label: "Communiqué des partenaires tarifaires, 6 juillet 2026 (PDF ; lu le 26/12/2026)",
+            url: "https://physioswiss.ch/fr/wp-content/uploads/sites/1/260706_mm_tarifstruktur_physio_fakten_fr_final.pdf",
+          },
+          {
+            label: "Document explicatif de la structure tarifaire (PDF ; lu le 26/12/2026)",
+            url: "https://physioswiss.ch/fr/wp-content/uploads/sites/1/260225_fr_a01b_erlaeuterungsdokument_zur_tarifstruktur_v1.pdf",
+          },
+          {
+            label: "RTS, 8 juillet 2026 (lu le 26/12/2026)",
+            url: "https://www.rts.ch/info/sante/2026/article/physiotherapie-la-future-tarification-divise-profondement-la-branche-29297730.html",
+          },
         ],
       },
       en: {
-        title: "New Swiss physiotherapy tariff in 2027: where does it stand?",
-        seoTitle: "New Swiss physiotherapy tariff 2027: current status",
-        summary: "No, the new tariff does not start on 1 January 2027. As of 10 December 2026, Physioswiss expects the Federal Council to decide in the first quarter of 2027, with the start pushed back by several months. No new date is set, so the current structure still applies.",
+        title:
+          "New Swiss physiotherapy tariff in 2027: where does it stand?",
+        seoTitle:
+          "New Swiss physiotherapy tariff 2027: current status",
+        summary:
+          "No, the new tariff does not start on 1 January 2027. On 10 December 2026, Physioswiss said it expects the Federal Council to decide in the first quarter of 2027, with the start pushed back by several months. No new date is set, so the current structure still applies.",
         faq: [
-          { q: "Do I need to change my billing in January 2027?", a: "Not for the new structure: it has not been approved. Check your canton's point value with your association." },
-          { q: "Is the new tariff certain?", a: "No. The Federal Council still has to approve it." },
-          { q: "Does Swiss health insurance pay for an exercise app?", a: "For ours, don't count on it: app access is bought by the patient and is not a session." },
+          {
+            q: "Do I need to change my billing in January 2027?",
+            a: "Not for the new structure, which has not been approved.",
+          },
+          {
+            q: "Is the new tariff certain?",
+            a: "No. The Federal Council still has to approve it, and the partners then negotiate the point value.",
+          },
+          {
+            q: "Does a session need a doctor's prescription?",
+            a: "Under the draft, physiotherapy is carried out on a doctor's prescription, as the health benefits ordinance (OPAS) provides.",
+          },
+          {
+            q: "Can two individual treatments happen on the same day?",
+            a: "The draft allows it for the same diagnosis only on medical prescription, and not back to back.",
+          },
+          {
+            q: "Does Swiss health insurance pay for an exercise app?",
+            a: "For ours, do not count on it: app access is bought by the patient and is not a session.",
+          },
         ],
-        description: "The new Swiss physiotherapy tariff does not start on 1 January 2027. Timeline, five-minute units, video consultations and home exercise follow-up.",
-        seoDescription: "The new Swiss physiotherapy tariff does not start on 1 January 2027. Timeline, five-minute units and video consultations, as of 25 December 2026.",
+        description:
+          "The new Swiss physiotherapy tariff does not start on 1 January 2027. Timeline, what the draft would let you count, and how home exercises fit in.",
+        seoDescription:
+          "New Swiss physiotherapy tariff 2027: it does not start on 1 January. See the decision timeline, what counts as treatment time and the video consultation rule.",
         sections: [
           {
             heading: "When will the new tariff start?",
-            paragraphs: ["Nobody can give a date yet. The Federal Office of Public Health is examining the request and does not comment on progress."],
+            paragraphs: [
+              "Nobody can give a date yet. The Federal Office of Public Health (FOPH) is examining the request and does not comment before the procedure is over.",
+              "The 2023 proposals in the consultation are not the text now before the Federal Council.",
+            ],
             table: {
               columns: ["Date", "Step"],
               rows: [
-                ["2 April 2026", "Physioswiss, H+ and prio.swiss file the new structure with the Federal Council"],
-                ["First quarter of 2027", "Decision expected by Physioswiss"],
-                ["Unknown", "Start date, if the structure is approved"],
+                ["1 September 1997", "Agreement between Physioswiss and santésuisse, approved on 1 July 1998"],
+                ["1 October 2016 and 1 January 2018", "Federal Council changes the structure itself"],
+                ["16 August to 17 November 2023", "Consultation on a Federal Department of Home Affairs proposal"],
+                ["Spring 2024", "Project put on hold, partners given until April 2026"],
+                ["2 April 2026", "Physioswiss, H+ and prio.swiss file the new structure"],
+                ["10 December 2026", "Release: approval procedure still running"],
+                ["First quarter of 2027", "Federal Council decision expected by the partners"],
+                ["Not set", "Start date, if the structure is approved"],
               ],
             },
           },
           {
             heading: "What would change?",
             paragraphs: [
-              "Billing would move to five-minute units. The three tariff partners said on 6 July 2026 that the total volume stays the same while its split between treatment types changes. The effect on income will only be known once tariff negotiations are over.",
-              "The profession is divided. A new association, PROphysio, opposes the plan. It cites a Sotomo survey of 2,800 physiotherapists, reported by RTS on 8 July 2026: more than 70% rated the new tariff rather or very negative.",
+              "Billing would move to five-minute units. The three tariff partners said on 6 July 2026 that total volume of services stays the same, but its split between treatment types changes. They say there are no new administrative tasks. The effect on income will only be known once the point value negotiations are over.",
+              "The profession is divided. A new association, PROphysio, opposes the plan. It cites a Sotomo survey of 2,800 physiotherapists, reported by RTS on 8 July 2026: more than 70% rated the new tariff fairly or very negatively.",
             ],
+          },
+          {
+            heading: "What would count as treatment time?",
+            paragraphs: [
+              "This table summarises the explanatory document attached to the draft agreement. It is not yet in force and this is not billing advice.",
+              "The same document keeps one treatment position per session and at most nine sessions per prescription, except medical training therapy (three months, 36 sessions at most).",
+              "Example: a patient comes in, does ten minutes of exercises alone, then works with you for thirty minutes. Under the draft, the ten minutes alone would not count.",
+            ],
+            table: {
+              columns: ["Activity", "Under the draft"],
+              rows: [
+                ["Time with the patient, in person or by phone", "Counted"],
+                ["Record keeping", "Part of treatment time, if possible with the patient present"],
+                ["Preparing and tidying the room", "Part of treatment time, never billed twice"],
+                ["Exercises the patient does alone before or after the session", "Not counted, cannot be billed"],
+                ["Using training equipment before or after supervised training", "Not billable as supervision"],
+                ["Home visit changeover", "5 minutes at most"],
+              ],
+            },
           },
           {
             heading: "Does checking a patient's exercises count as a video consultation?",
             paragraphs: [
-              "Not in the proposal. Its explanatory document has a video consultation item for building the clinical picture and giving advice. It excludes checking exercise sequences, and video through a WhatsApp-type mobile app.",
-              "Before charging a patient anything extra, ask your cantonal association how tariff protection under the health insurance act applies to you.",
+              "Not in the draft. The video consultation item is for building the clinical picture and giving advice. It excludes examinations, care, teaching or checking exercise sequences, and video through a WhatsApp-type mobile app. It also requires a large enough screen and a calm, fixed place.",
+            ],
+          },
+          {
+            heading: "What should you do now?",
+            paragraphs: [
+              "Keep billing with the current structure and your canton's point value. A message you can send your cantonal association:",
+            ],
+            bullets: [
+              "\"Until the new structure is approved, is there anything I should change in my billing? How should I describe home exercise follow-up to a patient who pays for an online tool, given tariff protection?\"",
             ],
           },
           {
             heading: "How can you follow home exercises in the meantime?",
             paragraphs: [
-              "Paper is enough for some patients. An online tool adds videos and shows which sessions were done. EasyPhysio, which we make, is free for the physiotherapist; the patient pays €{low} to €{high} a month for access, plus your own price if you set one.",
-              "It is not a tariff item, a video consultation tool or billing software. The app is in French, English, German and Dutch, and health data is hosted in France. Prices and rules are on [our Switzerland page, in French](/logiciel-exercices-kine/suisse).",
+              "A printed sheet is enough for some patients; a [printable exercise sheet](/guides/fiche-exercices-kine-imprimer-pdf) costs nothing. An online tool adds videos and shows which sessions were done, as explained in [how to check whether patients do their exercises](/guides/savoir-si-patient-fait-ses-exercices).",
+              "EasyPhysio, which we make, is free for the physiotherapist; the patient pays €{low} to €{high} a month for access, plus your own price if you set one. It is not a tariff item, a video consultation tool or billing software. The app is in English, French, German, Dutch and Japanese, health data is hosted in France, and you can [try the demo](/demo). Before charging a patient anything extra, ask how tariff protection under the health insurance act applies to you. Details for Switzerland are on [our Switzerland page, in French](/logiciel-exercices-kine/suisse).",
             ],
           },
         ],
         sources: [
-          { label: "Physioswiss, 10 December 2026 (in German)", url: "https://physioswiss.ch/beitraege/neue-tarifstruktur-fuer-physiotherapie-auf-kurs/" },
-          { label: "Federal Office of Public Health: tariff structure ordinance, physiotherapy (in French)", url: "https://www.bag.admin.ch/fr/modification-de-lordonnance-sur-la-fixation-et-ladaptation-de-structures-tarifaires-dans-lassurance-maladie-prestations-de-physiotherapie" },
-          { label: "Tariff partners' release, 6 July 2026 (PDF, in French)", url: "https://physioswiss.ch/fr/wp-content/uploads/sites/1/260706_mm_tarifstruktur_physio_fakten_fr_final.pdf" },
-          { label: "Explanatory document of the tariff structure (PDF, in French)", url: "https://physioswiss.ch/fr/wp-content/uploads/sites/1/260225_fr_a01b_erlaeuterungsdokument_zur_tarifstruktur_v1.pdf" },
-          { label: "RTS, 8 July 2026 (in French)", url: "https://www.rts.ch/info/sante/2026/article/physiotherapie-la-future-tarification-divise-profondement-la-branche-29297730.html" },
+          {
+            label: "Physioswiss, 10 December 2026 (in German; read 26/12/2026)",
+            url: "https://physioswiss.ch/beitraege/neue-tarifstruktur-fuer-physiotherapie-auf-kurs/",
+          },
+          {
+            label: "Federal Office of Public Health: tariff structure ordinance, physiotherapy (in French; read 26/12/2026)",
+            url: "https://www.bag.admin.ch/fr/modification-de-lordonnance-sur-la-fixation-et-ladaptation-de-structures-tarifaires-dans-lassurance-maladie-prestations-de-physiotherapie",
+          },
+          {
+            label: "Tariff partners' release, 6 July 2026 (PDF, in French; read 26/12/2026)",
+            url: "https://physioswiss.ch/fr/wp-content/uploads/sites/1/260706_mm_tarifstruktur_physio_fakten_fr_final.pdf",
+          },
+          {
+            label: "Explanatory document of the tariff structure (PDF, in French; read 26/12/2026)",
+            url: "https://physioswiss.ch/fr/wp-content/uploads/sites/1/260225_fr_a01b_erlaeuterungsdokument_zur_tarifstruktur_v1.pdf",
+          },
+          {
+            label: "RTS, 8 July 2026 (in French; read 26/12/2026)",
+            url: "https://www.rts.ch/info/sante/2026/article/physiotherapie-la-future-tarification-divise-profondement-la-branche-29297730.html",
+          },
         ],
       },
     },
@@ -7056,110 +8153,278 @@ export const GUIDES: Guide[] = [
     slug: "kine-sans-prescription-belgique",
     audience: "kine",
     published: "2026-12-25",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     text: {
       fr: {
-        title: "Kiné sans prescription en Belgique : où en est-on en 2027 ?",
-        seoTitle: "Kiné sans prescription en Belgique : le point pour 2027",
-        summary: "Pas encore possible sous le nouveau régime, à notre connaissance au 25 décembre 2026. Le Conseil des ministres a approuvé un projet d'arrêté royal en septembre 2026, transmis au Conseil d'État pour avis. Nous n'avons trouvé ni publication au Moniteur belge ni date d'application.",
+        title:
+          "Kiné sans prescription en Belgique : où en est-on en 2027 ?",
+        seoTitle:
+          "Kiné sans prescription en Belgique : le point pour 2027",
+        summary:
+          "Non, vous ne pouvez pas encore vous faire rembourser de la kinésithérapie sans prescription en Belgique. Un projet d'arrêté royal sur l'accès direct a été approuvé par le Conseil des ministres et envoyé au Conseil d'État, mais nous n'avons trouvé ni publication ni date d'application au 26 décembre 2026. D'ici là, l'assurance obligatoire exige une prescription médicale.",
         faq: [
-          { q: "Puis-je recevoir un patient sans prescription dès janvier 2027 sous ce nouveau régime ?", a: "Non, tant que l'arrêté n'est pas publié et entré en vigueur." },
-          { q: "Tous les kinés pourront-ils le faire ?", a: "Non. Le projet le réserve aux kinés qui remplissent des conditions de formation et d'expérience." },
-          { q: "Toutes les douleurs sont-elles concernées ?", a: "Non, le projet se limite à certaines affections musculosquelettiques." },
+          {
+            q: "Peut-on déjà se préparer à l'accès direct ?",
+            a: "Vous pouvez comparer votre parcours aux conditions rapportées plus haut, mais attendez l'arrêté publié avant de vous y fier.",
+          },
+          {
+            q: "La règle des deux mois vaut-elle pour toute prescription ?",
+            a: "La nomenclature la prévoit quand la date de début indiquée diffère de la date de la prescription.",
+          },
+          {
+            q: "Que se passe-t-il après les 18 séances ?",
+            a: "Un code moins bien payé, le 560055, existe pour les séances suivantes : 11,65 € en 2027, dont 5,40 € remboursés sans BIM.",
+          },
+          {
+            q: "Les séances en vidéo sont-elles possibles ?",
+            a: "Depuis le 1er juillet 2026, certaines séances individuelles peuvent se faire en vidéo, après au moins une séance en présence et jamais plus de deux à distance de suite.",
+          },
+          {
+            q: "L'accès direct arrive-t-il en janvier 2027 ?",
+            a: "Nous n'avons trouvé aucune date. Le projet doit encore être finalisé et publié.",
+          },
         ],
-        description: "En Belgique, l'accès direct au kiné n'est pas encore en vigueur. Projet d'arrêté royal, conditions annoncées, limite de 7 séances et règles actuelles.",
-        seoDescription: "En Belgique, l'accès direct au kiné n'est pas encore en vigueur. Projet d'arrêté royal, conditions, limite de 7 séances et ce qui vaut aujourd'hui.",
+        description:
+          "En Belgique, l'accès direct au kiné n'est pas en vigueur. Ce que prévoit le projet d'arrêté royal, ce qui est remboursé aujourd'hui et un calcul pour 2027.",
+        seoDescription:
+          "Kiné sans prescription en Belgique en 2027 : pas encore en vigueur. Projet d'arrêté, limite de 7 séances, règles actuelles et ticket modérateur calculé.",
         sections: [
           {
-            heading: "Que prévoit le projet d'arrêté royal ?",
-            paragraphs: ["Voici ce que la presse médicale belge en a rapporté en septembre 2026. Le texte peut encore changer."],
+            heading: "Faut-il une prescription dans votre cas ?",
+            paragraphs: [
+              "Ceci est un résumé des sources citées en bas de page, pas un conseil juridique. L'INAMI est l'Institut national d'assurance maladie-invalidité.",
+            ],
             table: {
-              columns: ["", "Projet"],
+              columns: ["Situation", "Prescription ?", "Remboursé ?"],
               rows: [
-                ["Domaine", "Certaines affections musculosquelettiques"],
-                ["Limite", "7 séances par an pour une même pathologie"],
-                ["Kinés concernés", "Master en deux ans et au moins deux ans d'expérience, sur une liste tenue par le SPF Santé publique"],
-                ["Médecin généraliste", "Informé au début, pendant et à la fin du traitement"],
+                ["Kinésithérapie attestée à l'assurance obligatoire aujourd'hui", "Oui", "Oui, selon les règles de la nomenclature"],
+                ["Intake à la première séance d'un traitement prescrit", "Ne doit pas être prescrit à part", "Oui, une fois par année civile"],
+                ["Accès direct prévu par le projet", "Non, pour certaines affections", "Non vérifié, pas en vigueur"],
               ],
             },
           },
           {
-            heading: "Qu'est-ce qui peut encore bouger ?",
-            paragraphs: ["Le Cartel, un syndicat de médecins, demande un lien formel entre le kiné et une pratique de médecine générale. Quant au remboursement précis des séances en accès direct, nous n'avons pas pu le vérifier."],
-          },
-          {
-            heading: "Qu'est-ce qui vaut déjà en 2027 ?",
-            bullets: [
-              "La séance de 30 minutes au cabinet (code 560011) d'un kiné conventionné passe à 32,27 € au 1er janvier 2027.",
-              "Depuis le 1er juillet 2026, un kiné peut attester des séances individuelles en vidéo, après au moins une séance en présence du patient et sans dépasser deux séances à distance de suite.",
-            ],
-            paragraphs: [],
-          },
-          {
-            heading: "Et les exercices entre les séances ?",
+            heading: "Que doit contenir la prescription du kiné ?",
             paragraphs: [
-              "Avec ou sans prescription, un programme suivi à la maison n'est pas une séance : n'attestez rien pour lui. EasyPhysio, que nous éditons, vous montre les séances faites et la douleur notée. Il est gratuit pour le kiné ; le patient paie son accès de {low} à {high} € par mois, plus le prix que vous fixez si vous en fixez un.",
-              "Vous êtes conventionné ? Demandez à votre union professionnelle ou à l'INAMI avant de fixer un prix, ou laissez-le à 0 €. L'application existe en français, en néerlandais, en anglais et en allemand. Prix des autres logiciels et règles du dossier patient : [notre page pour la Belgique](/logiciel-exercices-kine/belgique).",
+              "La nomenclature (article 7, la liste officielle des prestations de kinésithérapie) demande au moins ces mentions. Le patient peut les vérifier avant le premier rendez-vous.",
+            ],
+            bullets: [
+              "Nom et prénom du patient.",
+              "Nom, prénom et numéro INAMI du prescripteur.",
+              "Date et signature.",
+              "Nombre maximum de séances.",
+              "Diagnostic, ou éléments de diagnostic de l'affection à traiter.",
+              "Localisation anatomique, si le diagnostic ne la précise pas.",
+              "Date de début du traitement, si elle diffère de la date de prescription. Le traitement doit alors commencer dans les deux mois suivant la prescription pour être remboursé.",
+            ],
+          },
+          {
+            heading: "Combien de séances sont remboursées pour une pathologie courante ?",
+            paragraphs: [
+              "Pour les pathologies courantes, les séances de 30 minutes au cabinet sont limitées à 18 par année civile et par situation pathologique. Les 9 premières se portent en compte sous le code 567011, les 9 suivantes sous le code 560011, au même honoraire. Le kiné peut demander au médecin-conseil 18 séances de plus pour une nouvelle situation pathologique, au maximum deux fois dans l'année. Les pathologies lourdes et les listes Fa et Fb suivent d'autres règles.",
+            ],
+          },
+          {
+            heading: "Quel ticket modérateur en 2027 ?",
+            paragraphs: [
+              "La circulaire de l'INAMI du 24 décembre 2026 fixe l'honoraire d'une séance de 30 minutes au cabinet d'un kiné conventionné à partir du 1er janvier 2027 : 32,27 €. « BIM » désigne le bénéficiaire de l'intervention majorée.",
+              "Exemple : une patiente sans BIM fait 18 séances pour une entorse en 2027 chez un kiné conventionné. La mutualité paie 468,36 € et la patiente 112,50 €. C'est notre multiplication des montants officiels. Un kiné non conventionné peut demander davantage.",
+            ],
+            table: {
+              columns: ["Poste", "Honoraire", "Part du patient, sans BIM", "Part du patient, BIM"],
+              rows: [
+                ["Une séance", "32,27 €", "6,25 €", "2,50 €"],
+                ["18 séances", "580,86 €", "112,50 €", "45,00 €"],
+                ["Intake, une fois par an", "8,17 €", "rien", "rien"],
+              ],
+            },
+          },
+          {
+            heading: "Que dit le projet sur l'accès direct ?",
+            paragraphs: [
+              "Voici ce que la presse médicale belge en a rapporté les 11 et 20 septembre 2026. Le texte peut encore changer.",
+              "Le Cartel, un syndicat de médecins, demande un lien formel entre le kiné et une pratique de médecine générale, ou une place dans une équipe pluridisciplinaire. Nous n'avons trouvé aucune règle d'honoraire ou de remboursement pour les séances en accès direct.",
+            ],
+            table: {
+              columns: ["Sujet", "Projet"],
+              rows: [
+                ["Domaine", "Certaines affections musculosquelettiques, par exemple une entorse de la cheville ou un tennis elbow"],
+                ["Limite", "7 séances par an pour une même pathologie"],
+                ["Kinés", "Formation spécifique, rapportée comme un master en deux ans et deux ans d'expérience"],
+                ["Liste", "Tenue par le SPF Santé publique"],
+                ["Médecin généraliste", "S'il est connu, informé au début, pendant et à la fin"],
+              ],
+            },
+          },
+          {
+            heading: "Que faire en tant que kiné aujourd'hui ?",
+            paragraphs: [
+              "Pour les exercices entre les séances, voyez [comment envoyer des vidéos d'exercices au patient](/guides/envoyer-exercices-video-patient) et les [obligations MyCareNet de janvier 2027](/guides/kine-mycarenet-2027-belgique). Vous pouvez aussi comparer avec [l'accès direct en France](/guides/kine-sans-ordonnance-acces-direct).",
+              "Un programme à la maison n'est pas une séance et ne s'atteste pas comme telle. EasyPhysio, que nous éditons, montre les exercices cochés et la douleur notée. Il est gratuit pour le kiné ; le patient paie {low} à {high} € par mois, plus le prix que vous fixez si vous en fixez un. Il ne facture rien aux mutualités. Si vous êtes conventionné, renseignez-vous auprès de votre union professionnelle avant de fixer un prix, ou laissez-le à 0 €. Le détail est sur [notre page Belgique](/logiciel-exercices-kine/belgique).",
+              "Continuez à demander une prescription et surveillez le Moniteur belge. Message à envoyer à un patient qui pose la question :",
+            ],
+            bullets: [
+              "« L'accès direct est annoncé mais pas en vigueur. Pour que vos séances soient remboursées, apportez une prescription de votre médecin, avec le nombre de séances et le diagnostic. »",
             ],
           },
         ],
         sources: [
-          { label: "Le Spécialiste, 11 septembre 2026 : projet approuvé et transmis au Conseil d'État", url: "https://www.lespecialiste.be/fr/actualites/bij-milde-klachten-kan-je-binnenkort-zonder-voorschrift-naar-kinesist.html" },
-          { label: "Le Spécialiste, 20 septembre 2026 : position du Cartel", url: "https://www.lespecialiste.be/fr/actualites/socio-professionnel/acces-direct-a-la-kinesitherapie-le-cartel-veut-preserver-le-role-central-du-generaliste.html" },
-          { label: "INAMI : tarifs des kinésithérapeutes 2027 (PDF)", url: "https://www.inami.fgov.be/SiteCollectionDocuments/tarif_kinesitherapeutes_20270701.pdf" },
-          { label: "INAMI : prestations à distance", url: "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/kinesitherapeutes/kinesitherapeutes-prestations-a-distance" },
+          {
+            label: "INAMI : nomenclature, article 7, version au 1er janvier 2027 (PDF ; lu le 26/12/2026)",
+            url: "https://www.inami.fgov.be/SiteCollectionDocuments/nomenclatureart07_20270101_01.pdf",
+          },
+          {
+            label: "INAMI : circulaire des tarifs des kinésithérapeutes au 1er janvier 2027 (PDF ; lu le 26/12/2026)",
+            url: "https://www.inami.fgov.be/SiteCollectionDocuments/tarif_kinesitherapeutes_20270701.pdf",
+          },
+          {
+            label: "INAMI : prestations à distance (lu le 26/12/2026)",
+            url: "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/kinesitherapeutes/kinesitherapeutes-prestations-a-distance",
+          },
+          {
+            label: "Le Spécialiste, 11 septembre 2026 : projet approuvé et transmis au Conseil d'État (lu le 26/12/2026)",
+            url: "https://www.lespecialiste.be/fr/actualites/bij-milde-klachten-kan-je-binnenkort-zonder-voorschrift-naar-kinesist.html",
+          },
+          {
+            label: "Le Spécialiste, 20 septembre 2026 : position du Cartel (lu le 26/12/2026)",
+            url: "https://www.lespecialiste.be/fr/actualites/socio-professionnel/acces-direct-a-la-kinesitherapie-le-cartel-veut-preserver-le-role-central-du-generaliste.html",
+          },
         ],
       },
       en: {
-        title: "Physiotherapy without a prescription in Belgium: where does it stand in 2027?",
-        seoTitle: "Physio without a prescription in Belgium: 2027 status",
-        summary: "Not yet possible under the new scheme, as far as we know on 25 December 2026. The Council of Ministers approved a draft royal decree in September 2026, now with the Council of State for its opinion. We found no publication in the Belgian official gazette and no start date.",
+        title:
+          "Physiotherapy without a prescription in Belgium: where does it stand in 2027?",
+        seoTitle:
+          "Physio without a prescription in Belgium: 2027 status",
+        summary:
+          "No, you cannot yet have physiotherapy reimbursed without a prescription in Belgium. A draft royal decree for direct access was approved by the Council of Ministers and sent to the Council of State, but we found no publication and no start date on 26 December 2026. Until it is in force, compulsory insurance requires a medical prescription.",
         faq: [
-          { q: "Can I see a patient without a prescription from January 2027 under the new scheme?", a: "No, not until the decree is published and in force." },
-          { q: "Will every physiotherapist be able to?", a: "No. The draft limits it to physiotherapists who meet training and experience conditions." },
-          { q: "Does it cover every kind of pain?", a: "No, only certain musculoskeletal conditions." },
+          {
+            q: "Can a physiotherapist start preparing for direct access now?",
+            a: "You can check the training and experience conditions reported above, but wait for the published decree before relying on them.",
+          },
+          {
+            q: "Does the two-month rule apply to every prescription?",
+            a: "The nomenclature states it for prescriptions whose start date differs from the date they were written.",
+          },
+          {
+            q: "What happens after the 18 sessions?",
+            a: "A lower-fee code, 560055, exists for further sessions: €11.65 in 2027, of which the insurer pays €5.40 at the ordinary rate.",
+          },
+          {
+            q: "Can video sessions replace visits?",
+            a: "Since 1 July 2026, some individual sessions can be given by video, after at least one in-person session and never more than two remote ones in a row.",
+          },
+          {
+            q: "Is direct access coming in January 2027?",
+            a: "We found no date. The draft still has to be finalised and published.",
+          },
         ],
-        description: "Direct access to physiotherapy is not yet in force in Belgium. The draft royal decree, its conditions, the seven-session limit and today's rules.",
-        seoDescription: "Direct access to physiotherapy is not yet in force in Belgium. The draft royal decree, its conditions, the seven-session limit and today's rules.",
+        description:
+          "Direct access to physiotherapy is not yet in force in Belgium. What the draft royal decree says, what is reimbursed today and a worked 2027 patient share.",
+        seoDescription:
+          "Physio without a prescription in Belgium in 2027: not in force yet. The draft decree, the 7-session limit, today's reimbursement rules and a worked example.",
         sections: [
           {
-            heading: "What does the draft royal decree say?",
-            paragraphs: ["This is what the Belgian medical press reported in September 2026. The text may still change."],
+            heading: "Do you need a prescription in your case?",
+            paragraphs: [
+              "This is a summary of the sources at the end, not legal advice. INAMI (RIZIV in Dutch) is the national health and disability insurance institute.",
+            ],
             table: {
-              columns: ["", "Draft"],
+              columns: ["Situation", "Prescription needed?", "Reimbursed?"],
               rows: [
-                ["Scope", "Certain musculoskeletal conditions"],
-                ["Limit", "7 sessions a year for the same condition"],
-                ["Which physiotherapists", "Two-year master's degree and at least two years' experience, on a list kept by the federal health ministry"],
-                ["GP", "Informed at the start, during and at the end of treatment"],
+                ["Physiotherapy billed to compulsory insurance today", "Yes", "Yes, within the nomenclature rules"],
+                ["Intake fee at the first session of a prescribed treatment", "It must not be prescribed separately", "Yes, once per calendar year"],
+                ["Direct access under the draft decree", "No, for listed conditions only", "Not verified, and not in force"],
               ],
             },
           },
           {
-            heading: "What could still change?",
-            paragraphs: ["The Cartel, a doctors' union, wants a formal link between the physiotherapist and a general practice. We could not verify how direct access sessions would be reimbursed."],
-          },
-          {
-            heading: "What already applies in 2027?",
-            bullets: [
-              "A 30-minute session at the practice (code 560011) with a contracted physiotherapist goes to €32.27 on 1 January 2027.",
-              "Since 1 July 2026, physiotherapists can bill individual video sessions, after at least one in-person session and with no more than two remote sessions in a row.",
-            ],
-            paragraphs: [],
-          },
-          {
-            heading: "What about exercises between sessions?",
+            heading: "What must the prescription contain?",
             paragraphs: [
-              "With or without a prescription, a home programme is not a session, so do not bill it as one. EasyPhysio, which we make, shows you which sessions were done and the pain score. It is free for the physiotherapist; the patient pays €{low} to €{high} a month for access, plus your own price if you set one.",
-              "Under contract with the national insurer? Ask your professional body or INAMI before setting a price, or leave it at €0. The app is in French, Dutch, English and German. Prices and patient record rules are on [our Belgium page, in French](/logiciel-exercices-kine/belgique).",
+              "The nomenclature (article 7, the official list of physiotherapy services) asks for at least these points. Patients can check them before the first appointment.",
+            ],
+            bullets: [
+              "Patient's first name and surname.",
+              "Prescriber's name and INAMI number.",
+              "Date and signature.",
+              "Maximum number of sessions.",
+              "Diagnosis, or the diagnostic elements of the condition to treat.",
+              "Where on the body the problem is, if the diagnosis does not say.",
+              "Start date of treatment, if it differs from the prescription date. Treatment must then begin within two months of the prescription date to be reimbursed.",
+            ],
+          },
+          {
+            heading: "How many sessions are reimbursed for a common condition?",
+            paragraphs: [
+              "For common conditions, sessions of 30 minutes at the practice are limited to 18 per calendar year and per condition. The first 9 are billed under code 567011, the next 9 under code 560011, at the same fee. The physiotherapist can ask the insurer's advising doctor for 18 more for a new condition, at most twice in the year. Heavy pathologies and the Fa and Fb lists follow other rules.",
+            ],
+          },
+          {
+            heading: "How much does a patient pay in 2027?",
+            paragraphs: [
+              "INAMI's circular of 24 December 2026 gives the fee for a 30-minute session at a contracted practice from 1 January 2027: €32.27. \"Preferential regime\" means the increased reimbursement for people with low incomes.",
+              "Example: an ordinary insured patient has 18 sessions for one sprain in 2027 with a contracted physiotherapist. The insurer pays €468.36 and the patient €112.50. This is our multiplication of the official figures. A physiotherapist who is not under contract may charge more.",
+            ],
+            table: {
+              columns: ["Item", "Fee", "Patient share, ordinary", "Patient share, preferential"],
+              rows: [
+                ["One session", "€32.27", "€6.25", "€2.50"],
+                ["18 sessions", "€580.86", "€112.50", "€45.00"],
+                ["Intake, once a year", "€8.17", "nothing", "nothing"],
+              ],
+            },
+          },
+          {
+            heading: "What does the draft say about direct access?",
+            paragraphs: [
+              "This is what the Belgian medical press reported on 11 and 20 September 2026. The text may still change.",
+              "The doctors' union Le Cartel wants a formal link between the physiotherapist and a general practice, or a place in a multidisciplinary team. We found no fee or reimbursement rule for direct access sessions.",
+            ],
+            table: {
+              columns: ["Topic", "Draft"],
+              rows: [
+                ["Scope", "Certain musculoskeletal conditions, such as an ankle sprain or tennis elbow"],
+                ["Limit", "7 sessions a year for the same condition"],
+                ["Physiotherapists", "Specific training, reported as a two-year master's degree and two years' experience"],
+                ["List", "Kept by the federal public health department"],
+                ["GP", "If known, informed at the start, during and at the end"],
+              ],
+            },
+          },
+          {
+            heading: "What should physiotherapists do now?",
+            paragraphs: [
+              "For exercises between sessions, see [how to send exercise videos to patients](/guides/envoyer-exercices-video-patient) and the [MyCareNet obligations from January 2027](/guides/kine-mycarenet-2027-belgique). You can also compare with [direct access in France](/guides/kine-sans-ordonnance-acces-direct).",
+              "A home programme is not a session and is not billed as one. EasyPhysio, which we make, shows which exercises were marked done and the pain noted. It is free for the physiotherapist; the patient pays €{low} to €{high} a month, plus any price you set. It does not bill insurers. If you are under contract, check with your professional body before setting a price, or leave it at €0. Details are on [our Belgium page, in French](/logiciel-exercices-kine/belgique).",
+              "Keep asking for a prescription and watch the Belgian official gazette. A message you can send a patient who asks:",
+            ],
+            bullets: [
+              "\"Direct access is announced but not in force. For your sessions to be reimbursed, please bring a prescription from your doctor, with the number of sessions and the diagnosis.\"",
             ],
           },
         ],
         sources: [
-          { label: "Le Spécialiste, 11 September 2026: draft approved and sent to the Council of State (in French)", url: "https://www.lespecialiste.be/fr/actualites/bij-milde-klachten-kan-je-binnenkort-zonder-voorschrift-naar-kinesist.html" },
-          { label: "Le Spécialiste, 20 September 2026: the Cartel's position (in French)", url: "https://www.lespecialiste.be/fr/actualites/socio-professionnel/acces-direct-a-la-kinesitherapie-le-cartel-veut-preserver-le-role-central-du-generaliste.html" },
-          { label: "INAMI: physiotherapy rates 2027 (PDF, in French)", url: "https://www.inami.fgov.be/SiteCollectionDocuments/tarif_kinesitherapeutes_20270701.pdf" },
-          { label: "INAMI: remote sessions (in French)", url: "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/kinesitherapeutes/kinesitherapeutes-prestations-a-distance" },
+          {
+            label: "INAMI: nomenclature article 7, version from 1 January 2027 (PDF, in French; read 26/12/2026)",
+            url: "https://www.inami.fgov.be/SiteCollectionDocuments/nomenclatureart07_20270101_01.pdf",
+          },
+          {
+            label: "INAMI: circular with physiotherapy rates from 1 January 2027 (PDF, in French; read 26/12/2026)",
+            url: "https://www.inami.fgov.be/SiteCollectionDocuments/tarif_kinesitherapeutes_20270701.pdf",
+          },
+          {
+            label: "INAMI: remote sessions (in French; read 26/12/2026)",
+            url: "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/kinesitherapeutes/kinesitherapeutes-prestations-a-distance",
+          },
+          {
+            label: "Le Spécialiste, 11 September 2026: draft approved and sent to the Council of State (in French; read 26/12/2026)",
+            url: "https://www.lespecialiste.be/fr/actualites/bij-milde-klachten-kan-je-binnenkort-zonder-voorschrift-naar-kinesist.html",
+          },
+          {
+            label: "Le Spécialiste, 20 September 2026: Le Cartel's position (in French; read 26/12/2026)",
+            url: "https://www.lespecialiste.be/fr/actualites/socio-professionnel/acces-direct-a-la-kinesitherapie-le-cartel-veut-preserver-le-role-central-du-generaliste.html",
+          },
         ],
       },
     },
@@ -7170,118 +8435,264 @@ export const GUIDES: Guide[] = [
     slug: "kine-mycarenet-2027-belgique",
     audience: "kine",
     published: "2026-12-25",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     text: {
       fr: {
-        title: "Kinés en Belgique : ce qui devient obligatoire au 1er janvier 2027",
-        seoTitle: "eAttest, eFact, eAgreement : kinés au 1er janvier 2027",
-        summary: "À partir du 1er janvier 2027, les kinés doivent utiliser quatre services MyCareNet : eFact, eAttest, eAgreement et Member Data. Ceux qui ont 67 ans ou plus à cette date en sont dispensés.",
-        description: "eFact, eAttest, eAgreement et Member Data deviennent obligatoires pour les kinés belges : à quoi sert chaque service, qui est dispensé, quoi vérifier.",
-        seoDescription: "eFact, eAttest, eAgreement et Member Data deviennent obligatoires le 1er janvier 2027 pour les kinés. Qui est dispensé, ce qu'il faut vérifier.",
+        title:
+          "Kinés en Belgique : ce qui devient obligatoire au 1er janvier 2027",
+        seoTitle:
+          "eAttest, eFact, eAgreement : kinés au 1er janvier 2027",
+        summary:
+          "À partir du 1er janvier 2027, les kinés belges doivent utiliser quatre services MyCareNet pour les patients dont les soins sont remboursés par l'assurance obligatoire : eFact, eAttest, eAgreement et Member Data. Les kinés de 67 ans ou plus à cette date sont dispensés, et aucune dérogation individuelle n'est prévue.",
+        description:
+          "eFact, eAttest, eAgreement et Member Data deviennent obligatoires pour les kinés belges : délais, dispenses, quoi vérifier et la prime télématique.",
+        seoDescription:
+          "MyCareNet obligatoire pour les kinés belges au 1er janvier 2027 : à quoi servent eFact, eAttest, eAgreement et Member Data, délais et qui est dispensé.",
         faq: [
-          { q: "eAttest est-il obligatoire en tiers payant ?", a: "Non. L'INAMI indique qu'eAttest sera obligatoire si vous n'appliquez pas le tiers payant. Le tiers payant passe par eFact." },
-          { q: "Puis-je envoyer l'attestation par eAttest et remettre aussi un papier ?", a: "Non, pas pour la même prestation : l'INAMI l'interdit." },
-          { q: "Que risque-t-on sans ces services ?", a: "Les deux pages de l'INAMI citées plus bas, lues le 25 décembre 2026, n'indiquent pas de sanction." },
+          {
+            q: "eAttest est-il obligatoire en tiers payant ?",
+            a: "Non. L'INAMI indique qu'eAttest est obligatoire quand vous n'appliquez pas le tiers payant. Le tiers payant passe par eFact.",
+          },
+          {
+            q: "Puis-je envoyer une eAttest et remettre aussi une attestation papier ?",
+            a: "Pas pour la même prestation.",
+          },
+          {
+            q: "La date a-t-elle été reportée ?",
+            a: "Nous n'avons trouvé aucun report sur les pages de l'INAMI le 26 décembre 2026.",
+          },
+          {
+            q: "Que faire si le réseau tombe en panne ?",
+            a: "Cela ne vous dispense que si la panne répond à la définition de la force majeure. Demandez à l'assistance de votre logiciel et gardez une trace.",
+          },
+          {
+            q: "Ces obligations valent-elles pour les prestations non remboursées ?",
+            a: "La formulation de l'INAMI vise les patients dont les soins sont remboursés par l'assurance obligatoire.",
+          },
         ],
         sections: [
           {
-            heading: "Quels services, et pour quoi ?",
-            paragraphs: ["D'après l'INAMI, pages lues le 25 décembre 2026. Jusqu'au 31 décembre, eAttest reste volontaire."],
+            heading: "Quels services, et quand les utiliser ?",
+            paragraphs: [
+              "MyCareNet est l'échange électronique sécurisé avec les mutualités. Quatre services sont concernés. Ceci est un résumé des pages de l'INAMI, pas un conseil juridique.",
+            ],
             table: {
-              columns: ["Service", "Quand il vous concerne"],
+              columns: ["Service", "À quoi il sert", "Quand il vous concerne", "Délai ou précision"],
               rows: [
-                ["eFact", "Facturation en tiers payant"],
-                ["eAttest", "Attestation de soins quand vous n'appliquez pas le tiers payant"],
-                ["eAgreement", "Demandes d'accord"],
-                ["Member Data", "Consultation des données d'assurabilité du patient"],
+                ["eFact", "Facturation électronique en tiers payant", "La mutualité vous paie directement", "Envoi dans les deux mois"],
+                ["eAttest", "Attestation de soins électronique", "Le patient vous paie, sans tiers payant", "Créée le jour de la séance, patient présent"],
+                ["eAgreement", "Notifications et demandes d'accord aux médecins-conseils", "Les traitements qui en demandent", "Maisons médicales à l'acte : pas obligatoire tant qu'aucun outil n'existe"],
+                ["Member Data", "Données d'assurabilité du patient", "Avant de facturer", "Obligatoire à la même date"],
               ],
             },
           },
           {
             heading: "Qui est dispensé ?",
+            paragraphs: [
+              "Selon l'INAMI, ce sont les seuls cas.",
+            ],
             bullets: [
               "Les kinés âgés de 67 ans ou plus au 1er janvier 2027.",
-              "Au cas par cas : facturation hors du cabinet quand l'électronique est techniquement impossible, ou force majeure.",
-              "Les kinés hospitaliers qui facturent par le système central de l'hôpital.",
+              "Au cas par cas, la facturation hors du cabinet quand l'électronique est techniquement impossible.",
+              "La force majeure. Une panne de logiciel ou de réseau ne compte que si elle répond à cette définition.",
+              "La facturation centrale des hôpitaux.",
             ],
-            paragraphs: ["En dehors de ces situations, l'INAMI n'accorde aucune dérogation individuelle. Dans ces cas, le papier reste possible."],
+          },
+          {
+            heading: "Que faire en cas d'erreur avec eAttest ?",
+            paragraphs: [
+              "Une fois le numéro de reçu attribué, l'attestation ne peut plus être modifiée. Vous pouvez l'annuler le jour même. Ensuite, la correction passe par une nouvelle eFact ou une attestation papier. Pour eFact, l'INAMI évoque une amende administrative possible en cas d'envoi tardif, sans en donner le montant.",
+            ],
+          },
+          {
+            heading: "Que remettre au patient ?",
+            paragraphs: [
+              "Le patient reçoit un document justificatif qui montre l'honoraire total, la part couverte par la mutualité et le numéro de reçu, sur papier ou via l'eBox avec son accord. Il est gratuit. L'INAMI demande d'en garder une copie 10 ans, à partir de l'exercice 2023. En cas de justificatif manquant, la page mentionne une amende de 50 € par assuré, plafonnée à 5 000 €.",
+            ],
+          },
+          {
+            heading: "La prime télématique : combien et pour qui ?",
+            paragraphs: [
+              "L'INAMI verse une prime télématique de 800 € par an. Il faut être conventionné toute l'année, réaliser au moins 500 prestations dans l'année (condition levée l'année de la première inscription et la suivante) et utiliser un logiciel agréé. Pour 2025, la demande était ouverte du 28 août au 30 novembre 2026 via ProSanté.",
+              "Ces trois profils sont des exemples inventés.",
+            ],
+            table: {
+              columns: ["Exemple", "Prestations de l'année", "Prime"],
+              rows: [
+                ["Cabinet à temps plein, conventionné toute l'année, logiciel agréé", "1 400", "800 €"],
+                ["Temps partiel, troisième année d'inscription", "420", "aucune, sous 500"],
+                ["Première année d'inscription", "120", "800 € si les autres conditions sont remplies"],
+              ],
+            },
           },
           {
             heading: "Que vérifier avant le 1er janvier ?",
-            bullets: [
-              "Demandez à l'éditeur de votre logiciel s'il gère les quatre services, et depuis quelle version.",
-              "Faites un essai avec votre certificat eHealth avant le premier jour de soins de janvier.",
-              "Décidez à l'avance quoi faire en cas de panne.",
+            paragraphs: [
+              "L'INAMI n'a pas de service d'assistance jour et nuit et renvoie d'abord vers l'assistance de votre logiciel. Testez ensuite un cas de chaque type le premier jour ouvrable, et décidez à l'avance quoi faire si ça échoue.",
+              "Pour les tarifs et les prescriptions à la même date, voyez [la kiné sans prescription en Belgique](/guides/kine-sans-prescription-belgique).",
+              "Envoyez à l'éditeur de votre logiciel un message comme celui-ci :",
             ],
-            paragraphs: [],
+            bullets: [
+              "« Gérez-vous eFact, eAttest, eAgreement et Member Data pour les kinés ? Depuis quelle version ? Comment annuler une eAttest le jour même ? Qui appeler en cas de panne ? »",
+            ],
           },
           {
             heading: "Et les programmes d'exercices ?",
             paragraphs: [
-              "Ces obligations concernent la facturation, pas les exercices à domicile. EasyPhysio, que nous éditons, ne facture rien aux mutuelles et ne remplace pas votre logiciel de cabinet : il sert à envoyer un programme d'exercices filmés et à voir si le patient le suit. Il est gratuit pour le kiné ; le patient paie son accès de {low} à {high} € par mois, plus le prix que vous fixez, que vous pouvez laisser à 0 €.",
-              "[Voir la démo](/demo) ou [notre page pour la Belgique](/logiciel-exercices-kine/belgique).",
+              "Ces obligations concernent la facturation. EasyPhysio, que nous éditons, ne facture rien aux mutualités et ne remplace pas votre logiciel de cabinet. Il sert à [envoyer des exercices en vidéo](/guides/envoyer-exercices-video-patient) et à [voir si le patient les fait](/guides/savoir-si-patient-fait-ses-exercices). Il est gratuit pour le kiné ; le patient paie son accès de {low} à {high} € par mois, plus le prix que vous fixez, que vous pouvez laisser à 0 €. L'application existe en français, en anglais, en allemand, en néerlandais et en japonais ; [voir la démo](/demo). Le détail est sur [notre page Belgique](/logiciel-exercices-kine/belgique).",
             ],
           },
         ],
         sources: [
-          { label: "INAMI : MyCareNet pour les kinésithérapeutes (lu le 25 décembre 2026)", url: "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/kinesitherapeutes/mycarenet-pour-les-kinesitherapeutes" },
-          { label: "INAMI : attester les soins avec eAttest (lu le 25 décembre 2026)", url: "https://www.inami.fgov.be/fr/professionnels/info-pour-tous/attester-les-soins-de-maniere-electronique-avec-eattest" },
+          {
+            label: "INAMI : MyCareNet pour les kinésithérapeutes (lu le 26/12/2026)",
+            url: "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/kinesitherapeutes/mycarenet-pour-les-kinesitherapeutes",
+          },
+          {
+            label: "INAMI : questions fréquentes sur les services obligatoires (lu le 26/12/2026)",
+            url: "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/kinesitherapeutes/mycarenet-pour-les-kinesitherapeutes/kinesitherapeutes-utilisation-obligatoire-des-services-electroniques-securises-eagreement-efact-eattest-et-member-data-de-mycarenet-questions-frequemment-posees",
+          },
+          {
+            label: "INAMI : attester les soins avec eAttest (lu le 26/12/2026)",
+            url: "https://www.inami.fgov.be/fr/professionnels/info-pour-tous/attester-les-soins-de-maniere-electronique-avec-eattest",
+          },
+          {
+            label: "INAMI : remettre un document justificatif au patient (lu le 26/12/2026)",
+            url: "https://www.inami.fgov.be/fr/professionnels/info-pour-tous/remettre-un-document-justificatif-au-patient",
+          },
+          {
+            label: "INAMI : prime télématique (lu le 26/12/2026)",
+            url: "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/kinesitherapeutes/prime-telematique",
+          },
         ],
       },
       en: {
-        title: "Physiotherapists in Belgium: what becomes compulsory on 1 January 2027",
-        seoTitle: "MyCareNet: compulsory for Belgian physios from 2027",
-        summary: "From 1 January 2027, physiotherapists must use four MyCareNet services: eFact, eAttest, eAgreement and Member Data. Those aged 67 or over on that date are exempt.",
-        description: "eFact, eAttest, eAgreement and Member Data become compulsory for Belgian physiotherapists: what each does, who is exempt, what to check.",
-        seoDescription: "eFact, eAttest, eAgreement and Member Data are compulsory for Belgian physios from 1 January 2027. Who is exempt and what to check.",
+        title:
+          "Physiotherapists in Belgium: what becomes compulsory on 1 January 2027",
+        seoTitle:
+          "MyCareNet: compulsory for Belgian physios from 2027",
+        summary:
+          "From 1 January 2027, physiotherapists in Belgium must use four MyCareNet services for patients covered by compulsory health insurance: eFact, eAttest, eAgreement and Member Data. Physiotherapists aged 67 or over on that date are exempt, and there is no individual exemption.",
+        description:
+          "eFact, eAttest, eAgreement and Member Data become compulsory for Belgian physiotherapists: deadlines, exemptions, what to check and the telematics bonus.",
+        seoDescription:
+          "MyCareNet becomes compulsory for Belgian physios on 1 January 2027: what eFact, eAttest, eAgreement and Member Data do, deadlines and who is exempted.",
         faq: [
-          { q: "Is eAttest compulsory under third-party payment?", a: "No. The health insurance institute (INAMI) says eAttest is compulsory if you do not apply third-party payment. Third-party billing goes through eFact." },
-          { q: "Can I send the certificate by eAttest and also hand over a paper one?", a: "No, not for the same treatment: INAMI forbids it." },
-          { q: "What happens without these services?", a: "The two INAMI pages cited below, read on 25 December 2026, state no penalty." },
+          {
+            q: "Is eAttest compulsory under third-party payment?",
+            a: "No. INAMI says eAttest is compulsory when you do not apply third-party payment. Third-party billing goes through eFact.",
+          },
+          {
+            q: "Can I send an eAttest and also hand over a paper certificate?",
+            a: "Not for the same treatment.",
+          },
+          {
+            q: "Has the date been postponed?",
+            a: "We found no postponement on the INAMI pages on 26 December 2026.",
+          },
+          {
+            q: "What if my network is down on the day?",
+            a: "It only exempts you if it meets the definition of force majeure. Ask your software helpdesk how to proceed and keep a trace.",
+          },
+          {
+            q: "Do these obligations apply to non-reimbursed services?",
+            a: "INAMI's wording concerns patients whose care is reimbursed by compulsory insurance.",
+          },
         ],
         sections: [
           {
-            heading: "Which services, and for what?",
-            paragraphs: ["According to INAMI, pages read on 25 December 2026. Until 31 December, eAttest is still voluntary."],
+            heading: "Which four services, and when do you need them?",
+            paragraphs: [
+              "MyCareNet is the secure electronic exchange with the mutual insurers. INAMI (RIZIV in Dutch) is the national health and disability insurance institute. Four services are concerned. This is a summary of its pages, not legal advice.",
+            ],
             table: {
-              columns: ["Service", "When it applies to you"],
+              columns: ["Service", "What it does", "When you need it", "Deadline or detail"],
               rows: [
-                ["eFact", "Third-party payment billing"],
-                ["eAttest", "Treatment certificate when you do not apply third-party payment"],
-                ["eAgreement", "Requests for approval"],
-                ["Member Data", "Looking up the patient's insurance status"],
+                ["eFact", "Electronic billing under third-party payment", "The mutual insurer pays you directly", "Send within two months"],
+                ["eAttest", "Electronic certificate of care", "The patient pays you and you do not apply third-party payment", "Created on the day of the session, patient present"],
+                ["eAgreement", "Notifications and approval requests to the insurer's advising doctors", "Treatments that need them", "Fee-for-service medical centres: not required until a tool exists"],
+                ["Member Data", "The patient's insurance status", "Before billing", "Compulsory from the same date"],
               ],
             },
           },
           {
             heading: "Who is exempt?",
-            bullets: [
-              "Physiotherapists aged 67 or over on 1 January 2027.",
-              "Case by case: billing outside your practice when electronic billing is technically impossible, or force majeure.",
-              "Hospital physiotherapists who bill through the hospital's central system.",
+            paragraphs: [
+              "According to INAMI, these are the only cases.",
             ],
-            paragraphs: ["Outside these situations, INAMI grants no individual exemption. In these cases paper is still possible."],
+            bullets: [
+              "Physiotherapists who are 67 or older on 1 January 2027.",
+              "Occasional cases where you bill outside your practice and electronic billing is technically impossible.",
+              "Force majeure. A software or network failure only counts if it meets that legal definition.",
+              "Hospital central billing.",
+            ],
+          },
+          {
+            heading: "What happens if you make a mistake with eAttest?",
+            paragraphs: [
+              "Once a receipt number has been issued, the certificate cannot be changed. You can cancel it on the same day. Later, you correct it with a new eFact or a paper certificate. For eFact, INAMI mentions a possible administrative fine for late sending, without stating the amount.",
+            ],
+          },
+          {
+            heading: "What must you give the patient?",
+            paragraphs: [
+              "The patient receives a supporting document showing the total fee, what the insurer covers and the receipt number, on paper or through eBox if they agree. It is free. INAMI asks you to keep a copy for 10 years, from the 2023 accounting year. For a missing supporting document, the page states a fine of €50 per insured person, up to €5,000.",
+            ],
+          },
+          {
+            heading: "Is there money for going digital?",
+            paragraphs: [
+              "INAMI pays a telematics bonus of €800 a year. The conditions: be a contracted physiotherapist for the whole year, deliver at least 500 services in the year (waived for the year of first registration and the following one) and use approved software. For 2025, claims were open from 28 August to 30 November 2026 through ProSanté.",
+              "These three profiles are invented examples.",
+            ],
+            table: {
+              columns: ["Example", "Sessions in the year", "Bonus"],
+              rows: [
+                ["Full-time practice, contracted all year, approved software", "1,400", "€800"],
+                ["Part-time practice, third year of registration", "420", "none, below 500"],
+                ["First year of registration", "120", "€800 if the other conditions are met"],
+              ],
+            },
           },
           {
             heading: "What should you check before 1 January?",
-            bullets: [
-              "Ask your software publisher whether it handles all four services, and from which version.",
-              "Run a test with your eHealth certificate before your first day of treatment in January.",
-              "Decide in advance what to do if something fails.",
+            paragraphs: [
+              "INAMI has no round-the-clock helpdesk and asks you to contact your software helpdesk first. Then try one session of each type on the first working day, and decide what you will do if something fails.",
+              "For what changes in fees and prescriptions at the same date, see [physiotherapy without a prescription in Belgium](/guides/kine-sans-prescription-belgique).",
+              "Send your software publisher a message like this:",
             ],
-            paragraphs: [],
+            bullets: [
+              "\"Do you handle eFact, eAttest, eAgreement and Member Data for physiotherapists? From which version? How do I cancel an eAttest the same day? Who do I call if it fails?\"",
+            ],
           },
           {
-            heading: "What about exercise programmes?",
+            heading: "Does this cover exercise programmes?",
             paragraphs: [
-              "These rules are about billing, not home exercises. EasyPhysio, which we make, bills nothing to insurers and does not replace your practice software: it sends a programme of filmed exercises and shows whether the patient follows it. It is free for the physiotherapist; the patient pays €{low} to €{high} a month for access, plus your own price, which you can leave at €0.",
-              "[Try the demo](/demo). The app is in French, Dutch, English and German.",
+              "No. These rules are about billing. EasyPhysio, which we make, bills nothing to insurers and does not replace your practice software. It sends [exercise videos to patients](/guides/envoyer-exercices-video-patient) and shows [whether they do them](/guides/savoir-si-patient-fait-ses-exercices). It is free for the physiotherapist; the patient pays €{low} to €{high} a month for access, plus your own price, which you can leave at €0. The app is in English, French, German, Dutch and Japanese; [try the demo](/demo). Details are on [our Belgium page, in French](/logiciel-exercices-kine/belgique).",
             ],
           },
         ],
         sources: [
-          { label: "INAMI: MyCareNet for physiotherapists (in French, read 25 December 2026)", url: "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/kinesitherapeutes/mycarenet-pour-les-kinesitherapeutes" },
-          { label: "INAMI: certifying treatment with eAttest (in French, read 25 December 2026)", url: "https://www.inami.fgov.be/fr/professionnels/info-pour-tous/attester-les-soins-de-maniere-electronique-avec-eattest" },
+          {
+            label: "INAMI: MyCareNet for physiotherapists (in French; read 26/12/2026)",
+            url: "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/kinesitherapeutes/mycarenet-pour-les-kinesitherapeutes",
+          },
+          {
+            label: "INAMI: frequently asked questions on the compulsory services (in French; read 26/12/2026)",
+            url: "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/kinesitherapeutes/mycarenet-pour-les-kinesitherapeutes/kinesitherapeutes-utilisation-obligatoire-des-services-electroniques-securises-eagreement-efact-eattest-et-member-data-de-mycarenet-questions-frequemment-posees",
+          },
+          {
+            label: "INAMI: certifying care with eAttest (in French; read 26/12/2026)",
+            url: "https://www.inami.fgov.be/fr/professionnels/info-pour-tous/attester-les-soins-de-maniere-electronique-avec-eattest",
+          },
+          {
+            label: "INAMI: the supporting document for the patient (in French; read 26/12/2026)",
+            url: "https://www.inami.fgov.be/fr/professionnels/info-pour-tous/remettre-un-document-justificatif-au-patient",
+          },
+          {
+            label: "INAMI: telematics bonus (in French; read 26/12/2026)",
+            url: "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/kinesitherapeutes/prime-telematique",
+          },
         ],
       },
     },
