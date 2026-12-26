@@ -448,149 +448,229 @@ export const GUIDES: Guide[] = [
     slug: "suivi-entre-seances-kine-remuneration",
     audience: "kine",
     published: "2026-11-16",
-    updated: "2026-12-20",
+    updated: "2026-12-26",
     text: {
       fr: {
-        title: "Suivi entre les séances : être rémunéré comme kiné",
-        summary: "Le suivi d'un programme entre les séances n'est pas dans la nomenclature : le patient peut le payer, sans remboursement, au prix que vous fixez. Avec EasyPhysio, ce prix vous est versé sans commission ({kine} € par mois par défaut), les mois où vous mettez à jour le programme.",
+        title:
+          "Suivi entre les séances : comment le kiné peut être payé",
+        summary:
+          "L'Assurance maladie ne paie pas le temps passé entre les séances à adapter les exercices. Vous pouvez le facturer comme un acte hors nomenclature, à un prix accepté d'avance. À {kine} par mois, 20 patients représentent 120 €.",
         sources: [
           { label: "Ordre des masseurs-kinésithérapeutes : article R.4321-98 commenté (consulté le 21/12/2026)", url: "https://deontologie.ordremk.fr/devoirs-envers-les-patients/r-4321-98-fixation-des-honoraires-avec-tact-et-mesure/" },
           { label: "ameli.fr : guide pratique de la NGAP en masso-kinésithérapie (consulté le 21/12/2026)", url: "https://www.ameli.fr/content/kine-guide-ngap" }
         ],
         faq: [
           {
-            q: "Le suivi à distance entre les séances est-il remboursé ?",
-            a: "Non. Il n'entre pas dans les actes remboursés par l'Assurance Maladie ; le patient choisit d'y souscrire et peut l'arrêter à tout moment."
+            q: "Le suivi entre les séances est-il remboursé ?",
+            a: "Non. L'Assurance maladie rembourse les séances inscrites à la nomenclature. Le travail sur le programme entre deux séances est un acte à part, payé par le patient.",
           },
           {
-            q: "EasyPhysio prend-il une commission sur ce que touche le kiné ?",
-            a: "Non. Les deux paiements sont séparés : l'accès pour EasyPhysio, le programme pour le kiné, versé sur son compte Stripe."
+            q: "Peut-on facturer tous les mois automatiquement ?",
+            a: "Seulement un travail réellement fait. La déontologie n'autorise des honoraires que pour des actes effectués : un mois sans mise à jour ne se facture pas.",
           },
           {
-            q: "Suis-je payé chaque mois ?",
-            a: "Seulement les mois où vous mettez à jour le programme du patient. Un mois sans mise à jour n'est pas facturé au titre du programme."
-          }
+            q: "EasyPhysio prend-il une commission sur mon prix ?",
+            a: "Non. Le paiement arrive sur votre compte Stripe. Stripe garde ses frais de carte habituels.",
+          },
+          {
+            q: "Et si le patient refuse ?",
+            a: "Les soins continuent comme avant. Vous pouvez lui remettre un [tableau de suivi à imprimer](/guides/tableau-suivi-exercices-imprimer-pdf), gratuit.",
+          },
         ],
         description: "Combien facturer le suivi d'un programme entre les séances ? Exemples chiffrés, règles d'honoraires et fonctionnement du paiement avec EasyPhysio.",
+        seoTitle:
+          "Suivi entre les séances de kiné : comment le facturer",
+        seoDescription:
+          "Le suivi entre les séances est un vrai travail, rarement payé. Calculez votre prix à la minute, voyez ce que dit la règle et comment en parler au patient.",
         sections: [
           {
-            heading: "Quel travail, au juste ?",
-            paragraphs: ["Comptez une semaine, montre en main. Pour un seul patient, le suivi à distance comprend :"],
+            heading: "Qu'est-ce que le suivi entre les séances ?",
+            paragraphs: [
+              "C'est le travail fait sur le dossier d'un patient quand il n'est pas dans la salle. Si vous le faites déjà sans le noter, vous ne pouvez pas lui donner de prix.",
+              "Chronométrez-vous pendant une semaine, patient par patient. Ce total est la seule base solide pour un prix.",
+            ],
             bullets: [
-              "composer le programme et choisir les vidéos ;",
-              "relire les séances faites et la douleur notée ;",
-              "retirer, remplacer ou doser un exercice ;",
-              "répondre à ses messages."
-            ]
+              "Choisir les exercices à faire chez soi et fixer le nombre, le rythme et la durée.",
+              "Lire ce que le patient a fait et ce qu'il en dit.",
+              "Modifier le programme quand il ne convient plus.",
+              "Répondre aux questions du patient sur ses exercices.",
+            ],
           },
           {
-            heading: "Combien cela peut-il rapporter ?",
+            heading: "Quel prix couvre le temps passé ?",
             paragraphs: [
-              "De simples multiplications, avant les éventuels frais de paiement et vos cotisations. Un mois sans mise à jour du programme n'est pas facturé."
+              "Divisez le prix par les minutes. Le tableau donne le tarif horaire caché derrière chaque prix, avant charges et impôt.",
+              "À 6 €, le compte n'y est que si la mise à jour est rapide. C'est une bonne raison de choisir un outil où changer un programme prend deux ou trois minutes au lieu de quinze.",
             ],
             table: {
-              columns: ["Votre prix mensuel", "10 patients suivis", "30 patients suivis"],
+              columns: ["Prix par mois", "10 minutes par patient", "15 minutes par patient", "20 minutes par patient"],
               rows: [
-                ["6 €", "60 € par mois", "180 € par mois"],
-                ["15 €", "150 € par mois", "450 € par mois"],
-                ["25 €", "250 € par mois", "750 € par mois"]
-              ]
-            }
+                ["6 €", "36 € de l'heure", "24 € de l'heure", "18 € de l'heure"],
+                ["15 €", "90 € de l'heure", "60 € de l'heure", "45 € de l'heure"],
+                ["25 €", "150 € de l'heure", "100 € de l'heure", "75 € de l'heure"],
+              ],
+            },
           },
           {
-            heading: "Comment fixer son prix ?",
+            heading: "Combien cela représente-t-il par mois ?",
             paragraphs: [
-              "Le code de déontologie demande des honoraires fixés avec tact et mesure, et une réponse à toute question du patient sur le prix. Partez de votre temps : si la relecture et l'ajustement vous prennent dix minutes par mois, quel montant vous paraît juste pour dix minutes ?",
-              "Vous pouvez aussi l'offrir (0 €). Les règles complètes, avec un modèle d'information à recopier, sont dans [acte hors nomenclature : ce que dit la règle](/guides/acte-hors-nomenclature-kine)."
-            ]
+              "Tous les patients n'ont pas besoin d'une mise à jour chaque mois. Comptez seulement ceux dont vous retravaillez vraiment le programme.",
+              "Ce sont des montants bruts, en supposant que chaque patient a accepté et payé.",
+            ],
+            table: {
+              columns: ["Prix par mois", "10 patients", "20 patients", "30 patients"],
+              rows: [
+                ["6 €", "60 €", "120 €", "180 €"],
+                ["15 €", "150 €", "300 €", "450 €"],
+                ["25 €", "250 €", "500 €", "750 €"],
+              ],
+            },
           },
           {
-            heading: "Qui paie quoi, avec EasyPhysio",
-            paragraphs: ["Le patient qui souscrit paie deux choses distinctes, sur deux factures :"],
+            heading: "Que demande la règle ?",
+            paragraphs: [
+              "L'acte est hors nomenclature : vous fixez le prix. La déontologie encadre la manière de faire (article R.4321-98 du code de la santé publique).",
+              "Notre guide sur [l'acte hors nomenclature](/guides/acte-hors-nomenclature-kine) donne les seuils de l'information écrite et une affiche à recopier.",
+            ],
             bullets: [
-              "à EasyPhysio, l'accès à l'application : de {low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai ;",
-              "à son kiné, le programme, au prix que celui-ci a fixé (de 0 à 500 €), versé sur le compte Stripe du kiné."
-            ]
+              "Fixez le prix avec tact et mesure, pour un travail réellement effectué.",
+              "Annoncez-le avant de commencer et obtenez l'accord du patient.",
+              "Remettez une note avec le montant complet.",
+              "Pas de forfait pour un traitement entier, pas d'acompte.",
+              "N'inscrivez pas ce montant sur la feuille de soins.",
+            ],
           },
           {
-            heading: "Comment en parler au patient",
+            heading: "Comment en parler au patient ?",
             paragraphs: [
-              "Dites ce qu'il achète : « Entre nos séances, je regarde ce que vous avez fait et j'adapte vos exercices. C'est facultatif, ce n'est pas remboursé, et vous arrêtez quand vous voulez. » Le patient accepte le prix par écrit avant tout paiement, et vous recevez une note d'honoraires à votre nom.",
-              "Cet article décrit le fonctionnement d'EasyPhysio ; ce n'est pas un conseil juridique ou fiscal."
-            ]
-          }
-        ]
+              "Dites ce qu'il reçoit, ce que cela coûte et qu'il peut refuser. Deux phrases en fin de séance suffisent :",
+              "« Entre nos séances, je peux suivre vos exercices et les adapter si besoin. C'est {kine} les mois où je modifie votre programme, ce n'est pas remboursé, et vos séances ne changent pas si vous refusez. »",
+              "Donnez-lui la même chose par écrit. Cette page informe ; elle ne remplace pas un conseil juridique ou fiscal.",
+            ],
+          },
+          {
+            heading: "Qui paie quoi avec EasyPhysio ?",
+            paragraphs: [
+              "EasyPhysio est notre outil, et il sépare deux paiements. Le kiné ne paie rien.",
+              "Votre prix n'est prélevé que les mois où vous travaillez sur le programme. Vous voyez aussi [si le patient a fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices), ce qui raccourcit la mise à jour. La [démo](/demo) s'essaie sans compte.",
+            ],
+            bullets: [
+              "L'application : le patient paie entre {low} € et {high} € par mois à EasyPhysio, après {trial} jours d'essai.",
+              "Votre suivi : le patient vous paie, directement sur votre compte Stripe, et nous ne prenons aucune part. Vous choisissez le prix, de 0 à 500 €.",
+            ],
+          },
+        ],
       },
       en: {
-        title: "Follow-up between sessions: getting paid as a physio",
-        summary: "In France, following a programme between sessions is outside the fee schedule: the patient can pay for it, with no reimbursement, at the price you set. With EasyPhysio that price is paid to you with no commission (€{kine} a month by default), in months when you update the programme.",
+        title:
+          "Follow-up between sessions: how a physio can charge for it",
+        summary:
+          "In France, health insurance does not pay for the time you spend between sessions adapting home exercises. You can charge for it as a service outside the official fee schedule, with a price agreed in advance. At {kine} a month, 20 patients bring in €120.",
         sources: [
           { label: "French Order of physiotherapists: article R.4321-98 with commentary (read on 21/12/2026)", url: "https://deontologie.ordremk.fr/devoirs-envers-les-patients/r-4321-98-fixation-des-honoraires-avec-tact-et-mesure/" },
           { label: "ameli.fr: practical guide to the physiotherapy fee schedule (NGAP) (read on 21/12/2026)", url: "https://www.ameli.fr/content/kine-guide-ngap" }
         ],
         faq: [
           {
-            q: "Is remote follow-up between sessions reimbursed in France?",
-            a: "No. It is not among the acts reimbursed by the national health insurance; the patient chooses to subscribe and can stop at any time."
+            q: "Does French health insurance pay for follow-up between sessions?",
+            a: "No. It pays for the sessions in the fee schedule. Work on the programme between two sessions is a separate service, paid by the patient.",
           },
           {
-            q: "Does EasyPhysio take a commission on what the physio earns?",
-            a: "No. The two payments are separate: access for EasyPhysio, the programme for the physio, paid into their Stripe account."
+            q: "Can I charge every month automatically?",
+            a: "Only for work you did. The Ordre's rules allow fees for services really provided, so a month without any update should not be charged.",
           },
           {
-            q: "Am I paid every month?",
-            a: "Only in months when you update the patient's programme. A month with no update is not billed for the programme."
-          }
+            q: "Does EasyPhysio take a commission on my fee?",
+            a: "No. The payment goes to your own Stripe account. Stripe keeps its usual card fee.",
+          },
+          {
+            q: "What if the patient refuses?",
+            a: "The treatment goes on as before. You can still hand over a [printed exercise log](/guides/tableau-suivi-exercices-imprimer-pdf), which costs nothing.",
+          },
         ],
         description: "What to charge for following a programme between sessions? Worked examples, fee rules in France and how payment works with EasyPhysio.",
+        seoTitle:
+          "Physio follow-up between sessions: how to charge for it",
+        seoDescription:
+          "Follow-up between physio sessions is real work that rarely gets paid. Work out your own price, see what the French rules allow and how to tell the patient.",
         sections: [
           {
-            heading: "What work, exactly?",
-            paragraphs: ["Time yourself for a week. For one patient, remote follow-up includes:"],
+            heading: "What counts as follow-up between sessions?",
+            paragraphs: [
+              "It is the work you do on a patient's file when the patient is not in the room. If you already do it without writing it down, you cannot price it.",
+              "Time yourself for one week, patient by patient. The total is the only solid base for a price.",
+            ],
             bullets: [
-              "building the programme and choosing the videos;",
-              "reviewing sessions done and pain rated;",
-              "removing, replacing or re-dosing an exercise;",
-              "answering their messages."
-            ]
+              "Choosing the home exercises and setting how many, how often and for how long.",
+              "Reading what the patient did, and what they said about it.",
+              "Changing the programme when it no longer fits.",
+              "Answering the patient's questions about the exercises.",
+            ],
           },
           {
-            heading: "How much could it bring in?",
+            heading: "What price covers the time you spend?",
             paragraphs: [
-              "Simple multiplication, before any payment fees and your own contributions. A month with no programme update is not billed."
+              "Divide the price by the minutes. The table shows the hourly rate behind each price, before social charges and tax.",
+              "At €6 the sum only works if the update is quick. That is a good reason to use a tool where changing a programme takes two or three minutes rather than fifteen.",
             ],
             table: {
-              columns: ["Your monthly price", "10 patients followed", "30 patients followed"],
+              columns: ["Monthly price", "10 minutes per patient", "15 minutes per patient", "20 minutes per patient"],
               rows: [
-                ["€6", "€60 a month", "€180 a month"],
-                ["€15", "€150 a month", "€450 a month"],
-                ["€25", "€250 a month", "€750 a month"]
-              ]
-            }
+                ["€6", "€36 an hour", "€24 an hour", "€18 an hour"],
+                ["€15", "€90 an hour", "€60 an hour", "€45 an hour"],
+                ["€25", "€150 an hour", "€100 an hour", "€75 an hour"],
+              ],
+            },
           },
           {
-            heading: "How do you set your price?",
+            heading: "What would it add up to each month?",
             paragraphs: [
-              "The French code of ethics asks for fees set with tact and moderation, and an answer to any question the patient has about price. Start from your time: if reviewing and adjusting takes ten minutes a month, what feels fair for ten minutes?",
-              "You can also offer it (€0). The full rules, with a notice you can copy, are in [non-reimbursed physio services: the rules](/guides/acte-hors-nomenclature-kine)."
-            ]
+              "Not every patient needs an update every month. Count only those whose programme you really work on.",
+              "These are gross amounts, on the assumption that every patient agreed and paid.",
+            ],
+            table: {
+              columns: ["Monthly price", "10 patients", "20 patients", "30 patients"],
+              rows: [
+                ["€6", "€60", "€120", "€180"],
+                ["€15", "€150", "€300", "€450"],
+                ["€25", "€250", "€500", "€750"],
+              ],
+            },
           },
           {
-            heading: "Who pays what, with EasyPhysio",
-            paragraphs: ["A patient who subscribes pays for two separate things, on two invoices:"],
+            heading: "What do the French rules ask of you?",
+            paragraphs: [
+              "The service is outside the fee schedule, so you set the price. The Ordre's rules still frame how you do it (article R.4321-98 of the public health code).",
+              "Our guide to [services outside the fee schedule](/guides/acte-hors-nomenclature-kine) gives the thresholds for written information and a notice to copy. Outside France, check with your own professional body.",
+            ],
             bullets: [
-              "to EasyPhysio, app access: €{low} to €{high} a month depending on commitment, after a {trial}-day trial;",
-              "to their physio, the programme, at the price the physio set (€0 to €500), paid into the physio's Stripe account."
-            ]
+              "Set the price with \"tact and moderation\", and charge only for work you really did.",
+              "Tell the patient the price before you start, and get their agreement.",
+              "Give an invoice with the full amount.",
+              "Never charge a flat fee for a whole treatment, and never take a deposit.",
+              "Leave the amount off the reimbursement form.",
+            ],
           },
           {
-            heading: "How to bring it up with the patient",
+            heading: "How do you bring it up with a patient?",
             paragraphs: [
-              "Say what they are buying: \"Between our sessions I look at what you did and adapt your exercises. It's optional, it isn't reimbursed, and you stop whenever you like.\" The patient accepts the price in writing before any payment, and you get a fee note in your name.",
-              "This article describes how EasyPhysio works; it is not legal or tax advice."
-            ]
-          }
-        ]
+              "Say what they get, what it costs and that they can refuse. Two sentences at the end of a session are enough:",
+              "\"Between our sessions I can follow your exercises and adapt them when needed. It is {kine} in the months when I change your programme, it is not refunded, and your sessions stay the same if you say no.\"",
+              "Put the same words in writing. This page is information, not legal or tax advice.",
+            ],
+          },
+          {
+            heading: "Who pays what with EasyPhysio?",
+            paragraphs: [
+              "EasyPhysio is our own tool, and it keeps two payments apart. The physio pays nothing.",
+              "Your fee is charged only in a month when you work on the programme. You also see [whether the patient did the exercises](/guides/savoir-si-patient-fait-ses-exercices), which makes the update quicker. Try it in the [demo](/demo), without an account.",
+            ],
+            bullets: [
+              "The app: the patient pays between €{low} and €{high} a month to EasyPhysio, after a {trial}-day trial.",
+              "Your follow-up: the patient pays you, straight into your own Stripe account, and we take no share. You choose the price, from €0 to €500.",
+            ],
+          },
+        ],
       }
     },
   },
@@ -1441,85 +1521,167 @@ export const GUIDES: Guide[] = [
     slug: "tableau-suivi-exercices-imprimer-pdf",
     audience: "kine",
     published: "2026-12-22",
-    updated: "2026-12-23",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "Tableau de suivi d'exercices à imprimer : PDF et Excel gratuits, 4 semaines",
         seoTitle: "Tableau de suivi d'exercices kiné : PDF et Excel gratuits",
-        seoDescription: "Tableau de suivi d'exercices gratuit, en PDF et Excel : 7 exercices, 4 semaines, une case par jour et la douleur de 0 à 10. Et ce que valent les cases cochées.",
+        seoDescription:
+          "Tableau de suivi d'exercices gratuit en PDF et Excel : quatre semaines sur une page A4. Comment le remplir, un exemple commenté et ce que valent les croix.",
         description: "Un tableau d'exercices à cocher sur 4 semaines, gratuit en PDF et en Excel, et ce qu'une étude dit des carnets remplis à la maison.",
         summary: "Le PDF tient sur une page : 7 exercices, 28 jours à cocher et une ligne pour la douleur. La version Excel compte les jours faits et la douleur moyenne. Lisez-le comme un début de conversation : dans une étude de 2018, les carnets indiquaient 220 exercices quand un capteur en comptait 176.",
         sections: [
           {
-            heading: "Comment remplir le tableau ?",
-            paragraphs: ["Remplissez les deux premières colonnes avec le patient, avant qu'il parte."],
-            bullets: [
-              "Un exercice par ligne, avec le nom que vous utilisez en séance.",
-              "La dose en entier : « 3 fois 10 », pas « 3 × 10 ».",
-              "Barrez les jours sans exercice. Une case vide veut alors dire « pas fait », et non « pas prévu ».",
-              "La douleur se note une fois par jour, après la séance, de 0 à 10.",
+            heading: "Comment remplir le tableau de suivi ?",
+            paragraphs: [
+              "Écrivez un exercice par ligne et laissez le patient cocher chaque jour où il l'a fait. La feuille contient 7 exercices sur 28 jours, avec une ligne pour noter la douleur de 0 à 10 chaque jour. Elle se télécharge sans inscription.",
             ],
+            bullets: [
+              "Avant le départ du patient, notez le nom des exercices et l'objectif, par exemple « 3 × 10, un jour sur deux ».",
+              "Demandez-lui de cocher juste après l'exercice, pas le dimanche soir pour toute la semaine.",
+              "Marquez les jours de repos d'un tiret : on distingue ainsi un oubli d'un repos prévu.",
+              "Demandez la feuille au début de chaque séance et lisez-la ensemble une minute.",
+            ],
+          },
+          {
+            heading: "À quoi ressemble une ligne remplie ?",
+            paragraphs: [
+              "Cet exemple est inventé. L'objectif est de trois jours par semaine.",
+              "Le patient a coché 12 cases pour un objectif de 12. Le total semble parfait, et il cache une semaine manquée et une semaine trop chargée. Lisez semaine par semaine.",
+            ],
+            table: {
+              columns: ["Semaine", "Objectif", "Cases cochées", "Question à poser"],
+              rows: [
+                ["1", "3", "3", "Comment ça s'est passé ?"],
+                ["2", "3", "1", "Qu'est-ce qui a gêné ?"],
+                ["3", "3", "5", "L'objectif était-il clair ?"],
+                ["4", "3", "3", "On garde ce rythme ?"],
+              ],
+            },
           },
           {
             heading: "Peut-on se fier aux cases cochées ?",
             paragraphs: [
-              "En partie. Des chercheurs australiens ont caché un capteur dans le poids de cheville de 54 adultes qui avaient mal au genou. Pendant 12 semaines, ils ont comparé le carnet papier et le capteur.",
-              "Au rendez-vous, une question ouverte en dit plus que le tableau : « Lequel avez-vous sauté le plus souvent ? » Elle suppose que des séances ont été sautées, donc le patient n'a rien à avouer. D'autres questions sont dans [comment savoir si un patient fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices).",
+              "En partie seulement : les patients cochent plus qu'ils ne font. Une équipe australienne l'a vérifié en 2018 avec 54 adultes de 45 ans et plus, gênés par un genou, qui faisaient leurs exercices chez eux pendant 12 semaines.",
+              "Un capteur caché dans le poids de cheville comptait les vrais exercices. L'écart ne juge pas les patients : la mémoire est mauvaise pour ce genre de compte.",
+              "Le carnet fait mieux que la note sur 10. Une feuille reste donc utile, à condition de s'en servir pour lancer la discussion et non comme preuve.",
             ],
+            table: {
+              columns: ["Méthode", "Résultat"],
+              rows: [
+                ["Carnet papier (médiane)", "220 exercices"],
+                ["Capteur caché (médiane)", "176 exercices"],
+                ["Écart", "25 % de plus sur le papier"],
+                ["Note du patient sur 10, toutes les deux semaines", "Accord faible à moyen avec le capteur"],
+              ],
+            },
           },
           {
-            heading: "Le même tableau, rempli par le téléphone du patient",
+            heading: "Quand le téléphone vaut-il mieux que le papier ?",
             paragraphs: [
-              "Sur EasyPhysio, la séance s'enregistre quand le patient la termine, avec sa douleur. Vous voyez la semaine sans attendre le prochain rendez-vous, et sans feuille à rapporter. C'est [gratuit pour le kiné](/guides/logiciel-exercices-kine-gratuit).",
-              "Cela reste ce que le patient déclare, pas la mesure d'un capteur. Pour un patient sans smartphone, gardez le papier.",
+              "Le papier gagne pour un programme court et pour les patients qui n'aiment pas le téléphone. Le téléphone aide quand le programme change souvent, ou quand vous voulez savoir avant la visite suivante.",
+              "EasyPhysio, notre outil, coche pendant la séance : le patient suit la vidéo et l'exercice est noté comme fait. Vous voyez la semaine sur votre écran. C'est gratuit pour le kiné, et notre guide présente [d'autres façons de savoir si un patient fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices).",
             ],
           },
         ],
         faq: [
-          { q: "Combien d'exercices mettre dans le tableau ?", a: "Il y a 7 lignes, mais rien n'oblige à les remplir. Voir [les 5 principes d'un programme à domicile](/guides/programme-exercices-domicile-patient)." },
-          { q: "Existe-t-il une fiche avec la place pour dessiner les exercices ?", a: "Oui, la [fiche d'exercices vierge](/guides/fiche-exercices-kine-imprimer-pdf) : trois exercices, deux cadres de dessin chacun. Les autres fiches pour vos patients sont sur [cette page](/fiches-patients)." },
-          { q: "Comment remplir la version Excel ?", a: "Mettez « x » les jours faits et « - » les jours sans exercice. Le total par exercice et la douleur moyenne se calculent seuls. Si le fichier porte le nom du patient, rangez-le comme le reste de son dossier." },
-          { q: "Puis-je photocopier ce PDF pour mes patients ?", a: "Oui, librement, sans inscription et sans limite." },
+          {
+            q: "Combien d'exercices tiennent sur la feuille ?",
+            a: "Sept. Moins, c'est souvent plus facile à tenir. Notre guide aide à [construire un programme à domicile](/guides/programme-exercices-domicile-patient).",
+          },
+          {
+            q: "Existe-t-il une version avec des dessins ?",
+            a: "Oui. Vous pouvez [imprimer des fiches d'exercices avec dessins](/guides/fiche-exercices-kine-imprimer-pdf) ou en composer une avec [l'outil de fiches patients](/fiches-patients).",
+          },
+          {
+            q: "Peut-on remplir la version Excel sur un téléphone ?",
+            a: "Oui. Le patient tape « x » pour fait ou « - » pour un jour de repos.",
+          },
+          {
+            q: "Puis-je le photocopier pour mon cabinet ?",
+            a: "Oui, autant que vous voulez, gratuitement.",
+          },
         ],
         sources: [{ label: "Nicolson et al., JOSPT, 2018 : carnet comparé à un capteur (résumé lu le 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/30053792/" }],
       },
       en: {
         title: "Physical therapy exercise log: free printable PDF and Excel, 4 weeks",
-        seoTitle: "Physical therapy exercise log: free PDF and Excel",
-        seoDescription: "Free printable physio exercise log (PDF, Excel): 7 exercises, 4 weeks, one box per day and a 0 to 10 pain row. Plus how far ticked boxes can be trusted.",
+        seoTitle: "Physical therapy exercise log: free printable PDF, Excel",
+        seoDescription:
+          "Free printable exercise log for physio patients: four weeks on one A4 page, in PDF and Excel. How to fill it in, with an example, and how far to trust it.",
         description: "A home exercise log to tick over 4 weeks, free in PDF and Excel, and what one study found about diaries filled in at home.",
         summary: "The PDF fits on one page: 7 exercises, 28 days to tick and a row for pain. The Excel version counts the days done and the average pain. Read it as the start of a conversation: in a 2018 study, diaries showed 220 exercises where a sensor counted 176.",
         sections: [
           {
-            heading: "How do you fill in the log?",
-            paragraphs: ["Fill in the first two columns with the patient before they leave."],
-            bullets: [
-              "One exercise per line, using the name you use in the clinic.",
-              "The dose in full: \"3 sets of 10\", not \"3 × 10\".",
-              "Cross out the days off. An empty box then means \"not done\", not \"not planned\".",
-              "Pain is scored once a day, after the session, from 0 to 10.",
+            heading: "How do you fill in the exercise log?",
+            paragraphs: [
+              "Write one exercise per line and let the patient tick a box on each day it is done. The sheet holds 7 exercises over 28 days, with a line for a pain score from 0 to 10 each day. It needs no sign-up.",
             ],
+            bullets: [
+              "Before the patient leaves, write the exercise names and the target, for example \"3 × 10, every other day\".",
+              "Ask them to tick right after the exercise, not on Sunday evening for the whole week.",
+              "Put a dash on days off, so that a missed day and a rest day can be told apart at the next visit.",
+              "Ask for the sheet at the start of each session and read it together for one minute.",
+            ],
+          },
+          {
+            heading: "What does a filled-in line look like?",
+            paragraphs: [
+              "This example is invented. It shows a target of three days a week and how to read the result.",
+              "The patient ticked 12 boxes for a target of 12. The total looks perfect, and it hides one week that was missed and one that was overdone. Read week by week.",
+            ],
+            table: {
+              columns: ["Week", "Target", "Boxes ticked", "What to ask"],
+              rows: [
+                ["1", "3", "3", "How did it go?"],
+                ["2", "3", "1", "What got in the way?"],
+                ["3", "3", "5", "Was the target clear?"],
+                ["4", "3", "3", "Do we keep this rhythm?"],
+              ],
+            },
           },
           {
             heading: "Can you trust the ticked boxes?",
             paragraphs: [
-              "Partly. Australian researchers hid a sensor in the ankle weight of 54 adults with knee pain. For 12 weeks they compared the paper diary with the sensor.",
-              "At the appointment, one open question tells you more than the sheet: \"Which one did you skip most often?\" It assumes some were skipped, so the patient has nothing to confess. More questions are in [how to know if a patient does their exercises](/guides/savoir-si-patient-fait-ses-exercices).",
+              "Only up to a point: patients tick more than they do. An Australian team checked this in 2018 with 54 adults aged 45 and over who had knee pain and exercised at home for 12 weeks.",
+              "A sensor hidden in the ankle weight counted the real sessions. Neither figure is a judgment on the patients: memory is simply poor at this.",
+              "The diary did better than the score out of 10. A paper log is still worth having, as long as you use it to start a conversation and not as proof.",
             ],
+            table: {
+              columns: ["How it was measured", "Result"],
+              rows: [
+                ["Paper diary (median)", "220 exercises"],
+                ["Hidden sensor (median)", "176 exercises"],
+                ["Gap", "25% more on paper"],
+                ["Patient's own score out of 10, every two weeks", "Poor to fair match with the sensor"],
+              ],
+            },
           },
           {
-            heading: "The same log, filled in by the patient's phone",
+            heading: "When is a phone better than paper?",
             paragraphs: [
-              "On EasyPhysio, the session is saved when the patient finishes it, along with their pain. You see the week without waiting for the next visit, and there is no sheet to bring back. It is [free for the physio](/guides/logiciel-exercices-kine-gratuit).",
-              "It is still what the patient reports, not a sensor reading. For a patient without a smartphone, keep the paper.",
+              "Paper wins for a short programme and for patients who dislike phones. A phone helps when the programme changes often, or when you want to know before the next visit.",
+              "EasyPhysio, our tool, does the ticking during the session: the patient follows the video and the exercise is marked as done. You see the week on your screen. It is free for the physio, and our guide explains [other ways to know if a patient does the exercises](/guides/savoir-si-patient-fait-ses-exercices).",
             ],
           },
         ],
         faq: [
-          { q: "How many exercises should go on the log?", a: "There are 7 lines, but you don't have to fill them. See [the 5 principles of a home programme](/guides/programme-exercices-domicile-patient)." },
-          { q: "Is there a sheet with space to draw the exercises?", a: "Yes, the [blank exercise sheet](/guides/fiche-exercices-kine-imprimer-pdf): three exercises, two drawing boxes each. The other sheets for your patients are on [this page](/fiches-patients)." },
-          { q: "How do I fill in the Excel version?", a: "Type \"x\" on days done and \"-\" on days off. The total per exercise and the average pain are worked out for you. If the file carries the patient's name, store it like the rest of their record." },
-          { q: "Can I photocopy this PDF for my patients?", a: "Yes, freely, with no sign-up and no limit. It comes in A4 and in US Letter." },
+          {
+            q: "How many exercises fit on the sheet?",
+            a: "Seven. Fewer is often easier to keep up. Our guide helps you [build a home programme](/guides/programme-exercices-domicile-patient).",
+          },
+          {
+            q: "Is there a version with drawings?",
+            a: "Yes. You can [print exercise sheets with drawings](/guides/fiche-exercices-kine-imprimer-pdf) or make one with your own choice in the [patient sheet tool](/fiches-patients).",
+          },
+          {
+            q: "Can I use the Excel file on a phone?",
+            a: "Yes. The patient types \"x\" for done or \"-\" for a day off, and the totals can be read at a glance.",
+          },
+          {
+            q: "May I photocopy it for my practice?",
+            a: "Yes, as many copies as you like, for free.",
+          },
         ],
         sources: [{ label: "Nicolson et al., JOSPT, 2018: diary compared with a sensor (abstract read 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/30053792/" }],
       },
@@ -3679,147 +3841,267 @@ export const GUIDES: Guide[] = [
     "slug": "acte-hors-nomenclature-kine",
     "audience": "kine",
     "published": "2026-12-09",
-    "updated": "2026-12-20",
+    "updated": "2026-12-26",
     text: {
       fr: {
         title: "Acte hors nomenclature kiné : ce que dit la règle",
         description: "Un acte hors nomenclature n'est pas remboursé et ne figure pas sur la feuille de soins. Information préalable, tact et mesure, note d'honoraires : les règles.",
-        summary: "Un kiné peut réaliser des actes hors nomenclature s'ils relèvent de sa compétence et sont fondés sur les données actuelles de la science. Ils ne sont pas remboursés, ne figurent pas sur la feuille de soins, et le patient doit en être informé avant ; les honoraires sont fixés avec tact et mesure.",
+        summary:
+          "Un kiné peut proposer un acte hors nomenclature s'il relève de sa compétence et s'appuie sur les données actuelles de la science. Le patient est prévenu avant, paie la totalité et n'est pas remboursé par l'Assurance Maladie. Ni forfait pour un traitement, ni acompte.",
         faq: [
           {
             q: "Un kiné peut-il facturer un acte hors nomenclature ?",
-            a: "Oui, si l'acte relève de sa compétence et est fondé sur les données actuelles de la science. Il n'est pas remboursé par l'Assurance Maladie et ne figure pas sur la feuille de soins."
+            a: "Oui, si l'acte relève de sa compétence et s'appuie sur les données actuelles de la science. Le patient doit être prévenu avant. Le montant ne figure pas sur la feuille de soins.",
           },
           {
-            q: "Faut-il prévenir le patient ?",
-            a: "Oui : le kiné informe le patient, avant, qu'une prestation n'est pas remboursée. L'information doit être écrite dès que les dépassements atteignent 70 € (arrêté du 30 mai 2018)."
+            q: "La mutuelle rembourse-t-elle un acte hors nomenclature ?",
+            a: "Cela dépend du contrat. L'Assurance Maladie ne verse rien ; certaines complémentaires ont leur propre forfait. Le patient pose la question à sa mutuelle avant la séance, puis lui envoie la note d'honoraires.",
           },
           {
-            q: "Peut-on demander un forfait ou un acompte ?",
-            a: "Non : le code de déontologie (article R.4321-98) interdit le forfait pour un traitement et la demande d'acompte, et impose de fixer les honoraires avec tact et mesure."
-          }
+            q: "Faut-il un écrit signé par le patient ?",
+            a: "L'information écrite est obligatoire à partir de 70 € de dépassement (arrêté du 30 mai 2018). En dessous, elle reste une bonne habitude : elle prouve que le patient connaissait le prix.",
+          },
+          {
+            q: "Peut-on vendre un forfait de séances ou demander un acompte ?",
+            a: "Non. L'article R.4321-98 interdit le forfait pour un traitement et la demande d'acompte.",
+          },
+          {
+            q: "Peut-on facturer une séance manquée ?",
+            a: "Le guide NGAP de l'Assurance Maladie, qui cite une circulaire de l'Ordre, exclut l'indemnité pour rendez-vous manqué. Seuls les actes réellement effectués donnent lieu à des honoraires.",
+          },
         ],
+        seoTitle:
+          "Acte hors nomenclature kiné : règles, prix et modèle",
+        seoDescription:
+          "Un acte hors nomenclature kiné n'est pas remboursé. Prix, information écrite dès 70 €, note dès 25 €, acompte interdit : les règles et un modèle à recopier.",
         sections: [
           {
-            heading: "Ce qu'est un acte hors nomenclature",
+            heading: "Acte hors nomenclature : la définition",
             paragraphs: [
-              "Un acte hors nomenclature est un acte qui ne figure pas dans la nomenclature générale des actes professionnels (NGAP). Selon le guide de l'Assurance Maladie sur la NGAP des kinés, le kiné peut le réaliser s'il relève de sa compétence et s'il est fondé sur les données actuelles de la science. Il n'est pas remboursé par l'Assurance Maladie, et les honoraires non remboursables ne doivent pas figurer sur la feuille de soins."
-            ]
+              "Un acte hors nomenclature est un acte absent de la nomenclature générale des actes professionnels (NGAP), la liste des actes que l'Assurance Maladie rembourse. Pour le réaliser, le guide NGAP de l'Assurance Maladie (version du 28 mai 2026) pose deux conditions : l'acte relève de la compétence du kiné, et il est fondé sur les données actuelles de la science.",
+              "Un prix libre n'ouvre donc pas de nouvelles compétences. Une pratique étrangère au métier le reste, même si le patient accepte de payer. Pour les actes qui figurent dans la liste, voyez [la cotation NGAP des kinés](/guides/cotation-kine-ngap-2026).",
+            ],
           },
           {
-            heading: "Les règles sur les honoraires",
-            paragraphs: ["L'article R.4321-98 du Code de la santé publique (code de déontologie des kinés) prévoit notamment :"],
+            heading: "Hors nomenclature ou dépassement : la différence",
+            paragraphs: [
+              "On confond souvent les deux. Un dépassement s'ajoute à une séance qui figure dans la NGAP ; un acte hors nomenclature n'y figure pas du tout.",
+              "Pour le montant de la séance ordinaire et ce que le patient récupère, voyez [le prix d'une séance de kiné](/guides/prix-seance-kine).",
+            ],
+            table: {
+              columns: ["Question", "Séance de la NGAP", "Séance avec dépassement", "Acte hors nomenclature"],
+              rows: [
+                ["Figure dans la NGAP ?", "Oui", "Oui", "Non"],
+                ["Qui fixe le prix ?", "La convention", "Tarif de la convention plus un supplément", "Le kiné, avec tact et mesure"],
+                ["Remboursé par l'Assurance Maladie ?", "Oui, selon les droits du patient", "Le tarif de base, pas le supplément", "Non"],
+                ["Sur la feuille de soins ?", "Oui", "Oui", "Non"],
+              ],
+            },
+          },
+          {
+            heading: "Fixer et encaisser ses honoraires",
+            paragraphs: [
+              "L'article R.4321-98 du Code de la santé publique demande des honoraires fixés avec tact et mesure. Aucun plafond en euros n'est écrit : le kiné doit pouvoir expliquer son prix. Le commentaire publié par l'Ordre précise ce que cela change au quotidien.",
+            ],
             bullets: [
-              "des honoraires fixés avec tact et mesure ;",
-              "l'obligation de répondre à toute demande d'information préalable sur les honoraires ;",
-              "pas de refus de délivrer une note d'honoraires, pas de mode de paiement imposé ;",
-              "l'interdiction du forfait pour un traitement et de l'acompte."
-            ]
+              "Seuls les actes réellement effectués se facturent.",
+              "Le kiné répond à toute demande d'information sur ses honoraires, et les indique sur son site professionnel s'il en a un.",
+              "Il ne peut pas refuser une note d'honoraires.",
+              "Il n'impose pas un mode de paiement unique : les espèces, plus au moins le chèque ou la carte.",
+              "Le forfait pour un traitement et l'acompte sont interdits. Un lot de dix séances payé d'avance pose donc problème.",
+            ],
           },
           {
-            heading: "L'information préalable du patient",
+            heading: "Information écrite et note : les deux seuils",
             paragraphs: [
-              "L'arrêté du 30 mai 2018 (article 7) impose au kiné d'informer le patient, avant, qu'une prestation n'est pas remboursée par la Sécurité sociale. L'information doit être donnée par écrit lorsque les dépassements d'honoraires atteignent 70 €. Pour une prestation non remboursable, une note est due à partir de 25 €."
-            ]
+              "L'arrêté du 30 mai 2018 (article 7) impose de prévenir le patient, avant, qu'une prestation n'est pas remboursée. Deux montants sont à retenir.",
+              "Exemple inventé : une prestation à 40 €. Le patient est prévenu avant et reçoit une note. L'écrit n'est pas imposé par le seuil de 70 €, mais il évite le « on ne me l'avait pas dit ».",
+            ],
+            table: {
+              columns: ["Montant", "Ce que doit faire le kiné"],
+              rows: [
+                ["Quel que soit le prix", "Prévenir avant que la prestation n'est pas remboursée"],
+                ["À partir de 25 €", "Remettre une note pour la prestation non remboursable"],
+                ["À partir de 70 € de dépassement", "Donner l'information par écrit"],
+              ],
+            },
           },
           {
             heading: "Un modèle d'information à recopier",
             paragraphs: [
-              "À remettre avant la première séance ou le premier paiement. Par écrit dans tous les cas : la règle l'impose à partir de 70 € de dépassement, mais une trace évite les malentendus. Faites-le relire par votre conseil départemental de l'Ordre."
+              "À remettre avant la première séance et avant tout paiement. Faites-le relire par votre conseil départemental de l'Ordre avant de l'utiliser.",
             ],
-            bullets: ["« Je vous propose : [la prestation, en mots simples]. »", "« Cette prestation ne figure pas dans la nomenclature. Elle n'est pas remboursée par l'Assurance Maladie. »", "« Son prix est de [montant] €, à régler [quand]. Elle est facultative : la refuser ne change rien à vos séances prescrites. »", "« Une note d'honoraires vous sera remise. »", "« Date, nom du patient, signature. »"]
+            bullets: [
+              "« Je vous propose : [la prestation, en mots simples]. »",
+              "« Cette prestation ne figure pas dans la nomenclature. Elle n'est pas remboursée par l'Assurance Maladie. »",
+              "« Son prix est de [montant] €, à régler [quand]. Elle est facultative : la refuser ne change rien à vos séances prescrites. »",
+              "« Une note d'honoraires vous sera remise. »",
+              "« Date, nom du patient, signature. »",
+            ],
+          },
+          {
+            heading: "Au cabinet : séparer les deux activités",
+            paragraphs: [
+              "Le guide de l'Assurance Maladie rappelle que proposer des actes hors nomenclature oblige à s'organiser : le cabinet, la publicité et l'information du patient sont concernés. En pratique, trois habitudes aident.",
+            ],
+            bullets: [
+              "Un créneau à part dans l'agenda, pour qu'une séance prescrite ne se transforme pas en prestation payante.",
+              "Une note séparée, sans aucun montant hors nomenclature sur la feuille de soins.",
+              "Un prix affiché dans la salle d'attente et sur le site, identique à celui annoncé au patient.",
+            ],
           },
           {
             heading: "Le cas du suivi entre les séances",
             paragraphs: [
-              "Le suivi d'un programme d'exercices à distance n'est pas un acte de la nomenclature. Avec EasyPhysio, le patient accepte par écrit le prix du programme fixé par son kiné avant tout paiement, et le kiné reçoit une note d'honoraires à son nom, sans commission (voir [être rémunéré pour le suivi entre les séances](/guides/suivi-entre-seances-kine-remuneration)).",
-              "Cet article résume des textes publics à une date donnée ; ce n'est pas un conseil juridique. En cas de doute, votre conseil départemental de l'Ordre reste l'interlocuteur."
-            ]
-          }
+              "Le suivi à distance d'un programme d'exercices n'est pas un acte de la nomenclature. Dans EasyPhysio, notre application, le programme mensuel du kiné est à {kine}. Le patient en accepte le prix par écrit avant tout paiement, la note d'honoraires est au nom du kiné et nous ne prenons aucune commission dessus.",
+              "Le calcul complet, avec ses limites, est dans [être rémunéré pour le suivi entre les séances](/guides/suivi-entre-seances-kine-remuneration). Cet article résume des textes publics à une date donnée ; ce n'est pas un conseil juridique. En cas de doute, demandez à votre conseil départemental de l'Ordre.",
+            ],
+          },
         ],
         sources: [
           {
-            label: "ameli.fr : guide pratique de la NGAP en masso-kinésithérapie, V8 du 28/05/2026 (consulté le 09/12/2026)",
-            url: "https://www.ameli.fr/content/kine-guide-ngap"
+            label: "ameli.fr : guide pratique de la NGAP en masso-kinésithérapie, V8 du 28/05/2026 (consulté le 26/12/2026)",
+            url: "https://www.ameli.fr/content/kine-guide-ngap",
           },
           {
-            label: "Ordre des masseurs-kinésithérapeutes : article R.4321-98 commenté (consulté le 09/12/2026)",
-            url: "https://deontologie.ordremk.fr/devoirs-envers-les-patients/r-4321-98-fixation-des-honoraires-avec-tact-et-mesure/"
+            label: "Ordre des masseurs-kinésithérapeutes : article R.4321-98 commenté (consulté le 26/12/2026)",
+            url: "https://deontologie.ordremk.fr/devoirs-envers-les-patients/r-4321-98-fixation-des-honoraires-avec-tact-et-mesure/",
           },
           {
             label: "Légifrance : arrêté du 30 mai 2018, article 7 (consulté le 09/12/2026)",
-            url: "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000037033183"
-          }
-        ]
+            url: "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000037033183",
+          },
+        ],
       },
       en: {
         title: "Non-reimbursed physio services in France: the rules",
         description: "In France, an act outside the physio fee schedule isn't reimbursed and isn't on the care form. Prior information, fair fees, receipts: the rules.",
-        summary: "In France, a physio may provide services outside the fee schedule (hors nomenclature) if they fall within their competence and rest on current scientific evidence. They aren't reimbursed, don't go on the care form, and the patient must be told beforehand; fees must be set with moderation.",
+        summary:
+          "A physio in France may offer a service outside the fee schedule (hors nomenclature) if it falls within their competence and rests on current scientific evidence. The patient is told first, pays the full price and gets nothing back from health insurance. No package price for a treatment, and no deposit.",
         faq: [
           {
             q: "Can a French physio bill a service outside the fee schedule?",
-            a: "Yes, if it falls within their competence and rests on current scientific evidence. It isn't reimbursed by health insurance and doesn't go on the care form."
+            a: "Yes, if it falls within their competence and rests on current scientific evidence. The patient must be told first. The amount does not go on the care form.",
           },
           {
-            q: "Must the patient be told?",
-            a: "Yes: the physio tells the patient beforehand that a service isn't reimbursed. It must be in writing once extra fees reach €70 (order of 30 May 2018)."
+            q: "Does top-up insurance (mutuelle) pay for it?",
+            a: "It depends on the policy. Health insurance pays nothing; some top-up insurers have an allowance of their own. The patient should ask before the session, then send in the bill.",
           },
           {
-            q: "Can a physio ask for a package price or deposit?",
-            a: "No: the code of ethics (article R.4321-98) forbids package prices for a treatment and deposits, and requires fees set with moderation."
-          }
+            q: "Does the patient have to sign something?",
+            a: "Written information is mandatory from €70 of extra fees (order of 30 May 2018). Below that it is still a good habit: it shows the patient knew the price.",
+          },
+          {
+            q: "Can a physio sell a package of sessions or ask for a deposit?",
+            a: "No. Article R.4321-98 forbids package prices for a treatment, and deposits.",
+          },
+          {
+            q: "Can a missed appointment be billed?",
+            a: "The health insurance guide, citing a circular from the Ordre, rules out compensation for a missed appointment. Only services actually provided can be charged.",
+          },
         ],
+        seoTitle:
+          "Non-reimbursed physio services in France: the rules",
+        seoDescription:
+          "Non-reimbursed physio services in France: written notice from €70 of extra fees, a bill from €25, no deposit allowed. The rules, plus a notice you can copy.",
         sections: [
           {
             heading: "What \"hors nomenclature\" means",
             paragraphs: [
-              "A hors nomenclature act is one not listed in the French fee schedule (NGAP). According to the health insurance guide to the physio NGAP, the physio may provide it if it falls within their competence and rests on current scientific evidence. It isn't reimbursed by health insurance, and non-reimbursable fees must not appear on the care form."
-            ]
+              "A hors nomenclature service is one missing from the NGAP, the list of procedures French health insurance pays for. The insurer's own guide for physios (28 May 2026 version) sets two conditions: the service falls within a physio's competence, and it rests on current scientific evidence.",
+              "Setting your own price therefore does not widen what you may do. A practice outside the profession stays outside it, even when the patient is happy to pay. For the services that are on the list, see [physio billing codes in France](/guides/cotation-kine-ngap-2026).",
+            ],
           },
           {
-            heading: "Fee rules",
-            paragraphs: ["Article R.4321-98 of the Public Health Code (physios' code of ethics) provides in particular:"],
-            bullets: [
-              "fees set with moderation (tact et mesure);",
-              "a duty to answer any request for prior information about fees;",
-              "no refusal to issue a receipt, no imposed payment method;",
-              "no package price for a treatment and no deposit."
-            ]
-          },
-          {
-            heading: "Informing the patient beforehand",
+            heading: "Outside the schedule, or an extra fee?",
             paragraphs: [
-              "The order of 30 May 2018 (article 7) requires the physio to tell the patient beforehand that a service isn't reimbursed by social security. It must be in writing once extra fees reach €70. For a non-reimbursable service, a receipt is due from €25."
-            ]
+              "The two are often confused. An extra fee (dépassement) is added to a session that is on the schedule. A hors nomenclature service is not on it at all.",
+              "For the price of an ordinary session and what the patient gets back, see [what a physio session costs in France](/guides/prix-seance-kine).",
+            ],
+            table: {
+              columns: ["Question", "Scheduled session", "Session with an extra fee", "Outside the schedule"],
+              rows: [
+                ["Listed in the NGAP?", "Yes", "Yes", "No"],
+                ["Who sets the price?", "The national agreement", "Agreed price plus a supplement", "The physio, with moderation"],
+                ["Paid back by health insurance?", "Yes, depending on the patient's cover", "The base price, not the supplement", "No"],
+                ["On the care form?", "Yes", "Yes", "No"],
+              ],
+            },
           },
           {
-            heading: "A notice you can copy",
-            paragraphs: ["Give it before the first session or payment. Do it in writing every time: the rule requires it from €70 of extra fees, but a written record avoids misunderstandings. Have your local council of the Ordre review it. In French for French patients; translated here:"],
-            bullets: ["\"I am offering you: [the service, in plain words].\"", "\"This service is not in the national fee schedule. It is not reimbursed by the Assurance Maladie.\"", "\"Its price is €[amount], payable [when]. It is optional: refusing it changes nothing about your prescribed sessions.\"", "\"You will receive a fee note.\"", "\"Date, patient's name, signature.\""]
+            heading: "Setting and collecting the fee",
+            paragraphs: [
+              "Article R.4321-98 of the Public Health Code asks for fees set \"with tact and moderation\". No ceiling in euros is written down: the physio has to be able to explain the price. The commentary published by the professional body (the Ordre) spells out what that means day to day.",
+            ],
+            bullets: [
+              "Only services actually provided can be billed.",
+              "The physio answers any question about fees, and shows them on the practice website if there is one.",
+              "The physio cannot refuse to give a bill.",
+              "No single payment method can be imposed: cash, plus at least cheque or card.",
+              "Package prices for a treatment and deposits are banned. Ten sessions paid up front is therefore a problem.",
+            ],
+          },
+          {
+            heading: "Written notice and bill: the two thresholds",
+            paragraphs: [
+              "Article 7 of the order of 30 May 2018 requires the physio to tell the patient beforehand that a service is not reimbursed. Two amounts matter.",
+              "Invented example: a service priced at €40. The patient is told first and receives a bill. The €70 threshold does not force a written notice, but one avoids \"nobody told me\".",
+            ],
+            table: {
+              columns: ["Amount", "What the physio must do"],
+              rows: [
+                ["Any price", "Say beforehand that the service is not reimbursed"],
+                ["From €25", "Give a bill for the non-reimbursed service"],
+                ["From €70 of extra fees", "Give the information in writing"],
+              ],
+            },
+          },
+          {
+            heading: "A patient notice you can copy",
+            paragraphs: [
+              "Hand it over before the first session and before any payment. Have your departmental council of the Ordre read it before you use it. Patients in France need it in French; this is a translation of the French version.",
+            ],
+            bullets: [
+              "\"I am offering you: [the service, in plain words].\"",
+              "\"This service is not on the official fee schedule. Health insurance does not reimburse it.\"",
+              "\"It costs €[amount], payable [when]. It is optional: refusing it changes nothing about your prescribed sessions.\"",
+              "\"You will receive a bill.\"",
+              "\"Date, patient's name, signature.\"",
+            ],
+          },
+          {
+            heading: "Keeping the two activities apart",
+            paragraphs: [
+              "The insurer's guide points out that offering services outside the schedule takes organisation: it affects the practice itself, its advertising and what patients are told. Three habits help.",
+            ],
+            bullets: [
+              "A separate slot in the diary, so that a prescribed session never turns into a paid extra.",
+              "A separate bill, with no hors nomenclature amount on the care form.",
+              "One price, shown in the waiting room and on the website, and the same one the patient is told.",
+            ],
           },
           {
             heading: "Follow-up between sessions",
             paragraphs: [
-              "Remote follow-up of an exercise program isn't a scheduled act. With EasyPhysio, the patient accepts in writing the program price set by their physio before any payment, and the physio receives a fee note in their own name, with no commission (see [getting paid for follow-up between sessions](/guides/suivi-entre-seances-kine-remuneration)).",
-              "This article summarises public texts at a given date; it isn't legal advice. If in doubt, ask your departmental council of the Order (conseil départemental de l'Ordre)."
-            ]
-          }
+              "Following an exercise programme remotely is not on the fee schedule. In EasyPhysio, our own app, the physio's monthly programme costs {kine}. The patient accepts that price in writing before paying anything, the bill is in the physio's name and we take no commission on it.",
+              "The full calculation, limits included, is in [getting paid for follow-up between sessions](/guides/suivi-entre-seances-kine-remuneration). This article sums up public texts as they stood on a given date; it is not legal advice. If in doubt, ask your departmental council of the Ordre.",
+            ],
+          },
         ],
         sources: [
           {
-            label: "ameli.fr: practical guide to the physio fee schedule (NGAP), V8 of 28/05/2026 (checked 09/12/2026)",
-            url: "https://www.ameli.fr/content/kine-guide-ngap"
+            label: "ameli.fr: practical guide to the physio NGAP, V8 of 28/05/2026, in French (read 26/12/2026)",
+            url: "https://www.ameli.fr/content/kine-guide-ngap",
           },
           {
-            label: "Order of physiotherapists: article R.4321-98 with commentary (checked 09/12/2026)",
-            url: "https://deontologie.ordremk.fr/devoirs-envers-les-patients/r-4321-98-fixation-des-honoraires-avec-tact-et-mesure/"
+            label: "Ordre des masseurs-kinésithérapeutes: article R.4321-98 with commentary, in French (read 26/12/2026)",
+            url: "https://deontologie.ordremk.fr/devoirs-envers-les-patients/r-4321-98-fixation-des-honoraires-avec-tact-et-mesure/",
           },
           {
-            label: "Légifrance: order of 30 May 2018, article 7 (checked 09/12/2026)",
-            url: "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000037033183"
-          }
-        ]
+            label: "Légifrance: order of 30 May 2018, article 7, in French (read 09/12/2026)",
+            url: "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000037033183",
+          },
+        ],
       }
     }
   },

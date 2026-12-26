@@ -58,6 +58,18 @@ export const GUIDE_FIGURES: Record<string, { fr: KeyFigure[]; en: KeyFigure[] }>
     fr: [["8 séances", "au plus sans diagnostic médical préalable"], ["19 mai 2023", "la loi Rist, qui ouvre l'accès direct"]],
     en: [["8 sessions", "at most without a prior medical diagnosis"], ["19 May 2023", "the Rist law, which opened direct access"]],
   },
+  "remboursement-kine-irlande-impots-assurance": {
+    fr: [["20 %", "du coût resté à votre charge, rendus par le fisc"], ["quatre ans", "pour faire la demande"]],
+    en: [["20%", "of the cost left to you, refunded by Revenue"], ["four years", "to make the claim"]],
+  },
+  "suivi-entre-seances-kine-remuneration": {
+    fr: [["120 €", "par mois pour 20 patients suivis"]],
+    en: [["€120", "a month for 20 patients followed"]],
+  },
+  "donnees-patients-physiotherapie-inde": {
+    fr: [["2011", "les règles qui s'appliquent aujourd'hui"], ["2023", "la loi qui prend le relais"], ["mi-mai 2027", "date attendue des principales obligations"]],
+    en: [["2011", "the rules that apply today"], ["2023", "the Act taking over"], ["mid-May 2027", "when the main duties are expected"]],
+  },
   "acte-hors-nomenclature-kine": {
     fr: [["70 €", "de dépassement : l'information écrite devient obligatoire"], ["25 €", "une note est due à partir de ce montant"]],
     en: [["€70", "of extra fees: written information becomes mandatory"], ["€25", "a bill is due from this amount"]],

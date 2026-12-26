@@ -1042,88 +1042,117 @@ export const OVERSEAS_GUIDES: Guide[] = [
     slug: "remboursement-kine-irlande-impots-assurance",
     audience: "patient",
     published: "2026-12-25",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     text: {
       fr: {
-        title: "Kiné en Irlande : se faire rembourser (impôts et assurance)",
-        seoTitle: "Kiné en Irlande : remboursement impôts et assurance",
-        seoDescription: "Déduction Revenue de 20 %, délais des assureurs Vhi, Laya, Irish Life et Level Health, reçus à garder. Sources officielles, 25/12/2026.",
+        title:
+          "Kiné en Irlande : crédit d'impôt et assurance santé",
+        seoTitle:
+          "Remboursement kiné en Irlande : impôts et assurance 2027",
+        seoDescription:
+          "En Irlande, les impôts rendent 20 % du coût des séances de kiné, après l'assurance. Condition de prescription, délais de quatre assureurs et exemple chiffré.",
         description: "En Irlande, la kiné peut donner droit à 20 % d'allègement d'impôt sur la part que l'assurance ne rembourse pas.",
+        summary:
+          "Le fisc irlandais rend 20 % de ce que vous avez payé pour la kinésithérapie, si un praticien l'a prescrite, demandée ou conseillée. Commencez par l'assureur : seul le reste à charge compte pour l'impôt.",
         sections: [
           {
-            heading: "La réponse",
+            heading: "Combien le fisc irlandais rend-il sur la kiné ?",
             paragraphs: [
-              "Si la séance vous a été prescrite, adressée ou conseillée par un praticien au sens de Revenue (un médecin, par exemple), la part que vous avez payée et que personne ne rembourse donne en général droit à un allègement de 20 %. Vos reçus servent deux fois : à l'assureur d'abord, à Revenue ensuite pour le reste."
-            ]
-          },
-          {
-            heading: "La condition de Revenue",
-            paragraphs: [
-              "Revenue range la physiothérapie parmi les dépenses admises « if you are prescribed, referred or advised to, by a practitioner » (si elle vous est prescrite, adressée ou conseillée par un praticien). La page cite comme praticiens le médecin et le dentiste. Si vous avez pris rendez-vous de vous-même, vérifiez ce point avant de compter sur l'allègement."
+              "Vous récupérez 20 % du coût resté à votre charge. C'est le taux standard de Revenue, l'administration fiscale irlandaise. Il s'applique à la kinésithérapie prescrite, demandée ou conseillée par un praticien.",
+              "Il faut retirer tout ce qui a déjà été couvert par un assureur, par le HSE (le service public de santé), par un autre organisme public ou par une indemnisation. Vous pouvez aussi demander pour un proche ou une autre personne, si c'est vous qui avez payé.",
+              "Vous avez quatre ans pour demander. En 2027, les frais payés en 2023 sont encore acceptés.",
             ],
-            bullets: [
-              "pas d'allègement sur ce qu'une assurance, le HSE ou une indemnisation rembourse ;",
-              "demande en ligne avec myAccount (salariés) ou ROS ;",
-              "quatre ans en arrière, chaque année à part ;",
-              "gardez les reçus originaux six ans, sans les envoyer."
-            ]
           },
           {
-            heading: "Les délais des assureurs",
+            heading: "Exemple chiffré : huit séances, puis l'assureur, puis les impôts",
             paragraphs: [
-              "Le plus souvent, vous payez la séance puis vous demandez le remboursement. Votre contrat peut prévoir un reste à charge annuel avant tout remboursement et un nombre limité de séances : regardez votre tableau de garanties. La Health Insurance Authority indique ces délais, après la fin de l'année du contrat :"
+              "Les prix ci-dessous sont inventés pour montrer l'ordre des étapes. Remplacez-les par ceux de vos reçus.",
+              "Sans assurance, les mêmes huit séances donneraient 96 € de retour d'impôt, car les 480 € compteraient en entier.",
             ],
             table: {
-              columns: [
-                "Assureur",
-                "Délai pour les soins courants"
-              ],
+              columns: ["Étape", "Calcul", "Montant"],
               rows: [
-                [
-                  "Vhi",
-                  "3 ans"
-                ],
-                [
-                  "Laya",
-                  "12 mois"
-                ],
-                [
-                  "Irish Life Health",
-                  "6 mois"
-                ],
-                [
-                  "Level Health",
-                  "6 mois"
-                ]
-              ]
-            }
+                ["Vous payez le kiné", "8 séances × 60 €", "480 €"],
+                ["L'assureur rembourse", "8 × 25 €", "200 €"],
+                ["Reste à votre charge", "480 € − 200 €", "280 €"],
+                ["Les impôts rendent", "20 % de 280 €", "56 €"],
+                ["Coût final pour vous", "280 € − 56 €", "224 €"],
+              ],
+            },
           },
           {
-            heading: "Ce que doit montrer le reçu",
+            heading: "L'assureur ou les impôts d'abord ?",
             paragraphs: [
-              "Vhi demande le nom, la date, le détail du soin et du praticien, et rappelle que le praticien doit être enregistré selon ses conditions. Demandez un reçu à chaque séance et photographiez-le : Vhi et Laya acceptent la photo dans leur application."
-            ]
+              "Commencez par l'assureur. Son remboursement change le montant à déclarer : demander l'impôt en premier oblige souvent à corriger ensuite.",
+            ],
+            bullets: [
+              "Vérifiez votre franchise de soins de ville. L'autorité irlandaise de l'assurance santé (HIA) explique qu'elle est en général annuelle et porte sur le total des frais admis. Avec 250 € de franchise, rien n'est remboursé tant que ces frais ne dépassent pas 250 €.",
+              "Vérifiez le plafond par visite. Beaucoup de contrats remboursent une somme fixe ou une part de chaque séance, pour un nombre limité de visites.",
+              "Gardez le relevé de l'assureur. Il prouve la part que vous avez payée vous-même.",
+            ],
           },
           {
-            heading: "Vous êtes kiné ?",
+            heading: "Les délais des assureurs irlandais",
             paragraphs: [
-              "Nous faisons EasyPhysio, une appli de programmes d'exercices à domicile : [ce qu'elle fait et coûte en Irlande](/en/home-exercise-software/ireland)."
-            ]
-          }
+              "Passé le délai, le remboursement est perdu, même avec un reçu valable. Voici les limites publiées par les assureurs ou par le régulateur, lues le 25 décembre 2026.",
+              "Votre contrat a le dernier mot : les formules anciennes peuvent prévoir autre chose.",
+            ],
+            table: {
+              columns: ["Assureur", "Délai"],
+              rows: [
+                ["Vhi", "3 ans"],
+                ["Laya Healthcare", "12 mois"],
+                ["Irish Life Health", "6 mois"],
+                ["Level Health", "6 mois après la fin de l'année de contrat"],
+              ],
+            },
+          },
+          {
+            heading: "Que doit contenir le reçu ?",
+            paragraphs: [
+              "Demandez le reçu le jour même. Vhi exige quatre éléments, qui conviennent aussi aux autres assureurs et au fisc.",
+              "Un numéro d'inscription au CORU aide, car les assureurs ne remboursent que les kinésithérapeutes reconnus. Vous pouvez [vérifier l'inscription d'un kiné irlandais](/guides/verifier-inscription-physiotherapeute-royaume-uni-irlande) avant la première visite.",
+            ],
+            bullets: [
+              "Le nom complet du patient.",
+              "La date de chaque visite.",
+              "Le traitement réalisé.",
+              "Le nom du praticien et ses coordonnées.",
+            ],
+          },
+          {
+            heading: "Comment envoyer la demande à Revenue ?",
+            paragraphs: [
+              "Salariés et retraités passent par myAccount, en ligne. Pour l'année en cours, ouvrez « Manage your tax for the current year », puis ajoutez un crédit dans Health, puis Health expenses. Pour une année passée, remplissez la déclaration de l'année concernée.",
+              "Les indépendants utilisent le formulaire 11 dans ROS. L'ancien formulaire papier Med 1 n'existe plus.",
+              "Aucun reçu n'est à joindre. Gardez-les six ans : Revenue peut demander à les voir.",
+            ],
+          },
+          {
+            heading: "Si vous êtes le kinésithérapeute",
+            paragraphs: [
+              "Un reçu complet évite un second appel du patient. Mettez les quatre éléments ci-dessus sur chacun, avec votre numéro CORU. Notre guide détaille [le coût de l'inscription au CORU en 2027](/guides/frais-coru-physiotherapeute-irlande).",
+              "Entre deux visites, le patient doit aussi se rappeler quoi faire chez lui. EasyPhysio est notre outil : il envoie en vidéo les exercices que vous choisissez et vous montre ce qui a été fait. Il est gratuit pour le kiné. Voir [EasyPhysio pour les kinés d'Irlande](/en/home-exercise-software/ireland) (page en anglais).",
+            ],
+          },
         ],
         faq: [
           {
-            q: "Faut-il une ordonnance pour déduire la kiné en Irlande ?",
-            a: "Revenue exige que la kiné soit prescrite, adressée ou conseillée par un praticien. La page ne demande pas un formulaire précis pour la physiothérapie."
+            q: "Faut-il une ordonnance pour le crédit d'impôt en Irlande ?",
+            a: "Il faut qu'un praticien ait prescrit, demandé ou conseillé le traitement. On peut consulter un kiné irlandais sans médecin, mais le crédit d'impôt dépend de cet avis : gardez-en une trace écrite.",
           },
           {
-            q: "Peut-on cumuler assurance et allègement ?",
-            a: "Oui, mais seulement sur la part que l'assurance n'a pas remboursée."
+            q: "Peut-on demander à la fois à l'assureur et aux impôts ?",
+            a: "Oui, pour des parts différentes de la facture. Le fisc ne compte que ce que l'assureur n'a pas remboursé.",
           },
           {
-            q: "Jusqu'où peut-on remonter ?",
-            a: "Revenue permet de demander sur les quatre dernières années."
-          }
+            q: "Jusqu'à quand peut-on demander ?",
+            a: "Quatre ans pour le fisc. Les assureurs sont plus stricts : de six mois à trois ans selon la compagnie.",
+          },
+          {
+            q: "Peut-on demander pour son enfant ou un parent ?",
+            a: "Oui. Revenue accepte les frais d'un proche ou d'une autre personne, si vous les avez payés vous-même.",
+          },
         ],
         sources: [
           {
@@ -1153,85 +1182,114 @@ export const OVERSEAS_GUIDES: Guide[] = [
         ]
       },
       en: {
-        title: "Physio in Ireland: claiming back tax relief and insurance",
-        seoTitle: "Claim physio tax relief and insurance in Ireland",
-        seoDescription: "20% tax relief from Revenue, claim deadlines for Vhi, Laya, Irish Life and Level Health, receipts to keep. Official sources, 25/12/2026.",
+        title:
+          "Physio in Ireland: claiming tax relief and insurance",
+        seoTitle:
+          "Physio tax relief and insurance claims in Ireland (2027)",
+        seoDescription:
+          "Physio tax relief in Ireland is 20% of what you paid, after any insurer refund. See the referral rule, the deadlines of four insurers and a worked example.",
         description: "In Ireland, physio can qualify for 20% tax relief on the part your insurer does not pay.",
+        summary:
+          "Revenue refunds 20% of what you paid for physiotherapy, if a practitioner prescribed, referred or advised it. Claim from your insurer first: only the part nobody refunded counts for tax.",
         sections: [
           {
-            heading: "The short answer",
+            heading: "How much physio tax relief can you get in Ireland?",
             paragraphs: [
-              "If a practitioner such as your doctor prescribed, referred or advised the physio, the part you paid and nobody refunded generally gets 20% tax relief. Use the same receipts twice: with your insurer first, then with Revenue for what is left."
-            ]
-          },
-          {
-            heading: "Revenue's condition",
-            paragraphs: [
-              "Revenue lists physiotherapy as a qualifying expense \"if you are prescribed, referred or advised to, by a practitioner\". The page names a doctor or a dentist as examples of a registered practitioner. If you booked on your own, check this before you count on the relief."
+              "You get back 20% of the cost that stayed with you. Revenue calls it relief at the standard rate, and it applies to physiotherapy that was prescribed, referred or advised by a practitioner.",
+              "You must take off any amount already covered by an insurer, the HSE, another public body or a compensation payment. You can also claim for a relative or anyone else, as long as you paid the bill.",
+              "You have four years to claim. In 2027 you can still go back to costs paid in 2023.",
             ],
-            bullets: [
-              "no relief on anything refunded by an insurer, the HSE or compensation;",
-              "claim online with myAccount (PAYE) or ROS;",
-              "you can go back four years, each year separately;",
-              "keep the original receipts for six years; you don't send them in."
-            ]
           },
           {
-            heading: "Insurer claim deadlines",
+            heading: "Worked example: eight sessions, then the insurer, then Revenue",
             paragraphs: [
-              "You usually pay the physio and claim afterwards. Your plan may have a yearly out-patient excess and a limit on visits, so check your table of benefits. The Health Insurance Authority gives these deadlines, counted from the end of the policy year:"
+              "The prices below are invented to show the order of the steps. Replace them with your own receipts.",
+              "Without insurance, the same eight sessions would give €96 back from Revenue, because the full €480 would count.",
             ],
             table: {
-              columns: [
-                "Insurer",
-                "Out-patient claim deadline"
-              ],
+              columns: ["Step", "Calculation", "Amount"],
               rows: [
-                [
-                  "Vhi",
-                  "3 years"
-                ],
-                [
-                  "Laya",
-                  "12 months"
-                ],
-                [
-                  "Irish Life Health",
-                  "6 months"
-                ],
-                [
-                  "Level Health",
-                  "6 months"
-                ]
-              ]
-            }
+                ["You pay the physio", "8 sessions × €60", "€480"],
+                ["Your insurer refunds", "8 × €25", "€200"],
+                ["Cost left with you", "€480 − €200", "€280"],
+                ["Revenue refunds", "20% of €280", "€56"],
+                ["Final cost to you", "€280 − €56", "€224"],
+              ],
+            },
           },
           {
-            heading: "What the receipt should show",
+            heading: "Which comes first, the insurer or Revenue?",
             paragraphs: [
-              "Vhi asks for the name, date, treatment and practitioner details, and says practitioners must be registered as its terms require. Ask for a receipt at every visit and photograph it: Vhi and Laya take photos in their apps."
-            ]
+              "Start with the insurer. Its refund changes the amount you may declare to Revenue, so claiming tax first often means correcting the claim later.",
+            ],
+            bullets: [
+              "Check your out-patient excess. The Health Insurance Authority explains that it is usually yearly and applies to your total allowable expenses. With a €250 excess, nothing is refunded until those expenses go over €250.",
+              "Check the cap per visit. Many policies refund a set amount or a share of each physio session, up to a number of visits.",
+              "Keep the insurer's statement. It proves which part of the bill you paid yourself.",
+            ],
           },
           {
-            heading: "Are you a physiotherapist?",
+            heading: "Insurer deadlines for a physio claim",
             paragraphs: [
-              "We make EasyPhysio, a home exercise programme app: [what it does and costs in Ireland](/en/home-exercise-software/ireland)."
-            ]
-          }
+              "Miss the deadline and the refund is lost, even with a valid receipt. These are the limits each company or the regulator published on 25 December 2026.",
+              "Your own policy document has the last word. Older plans can differ.",
+            ],
+            table: {
+              columns: ["Insurer", "Time limit"],
+              rows: [
+                ["Vhi", "3 years"],
+                ["Laya Healthcare", "12 months"],
+                ["Irish Life Health", "6 months"],
+                ["Level Health", "6 months from the end of the policy year"],
+              ],
+            },
+          },
+          {
+            heading: "What should the receipt show?",
+            paragraphs: [
+              "Ask for the receipt on the day. Vhi asks for four things, and they suit the other insurers and Revenue too.",
+              "A CORU registration number helps, because insurers only refund recognised physiotherapists. You can [check that a physio is registered](/guides/verifier-inscription-physiotherapeute-royaume-uni-irlande) before the first visit.",
+            ],
+            bullets: [
+              "The patient's full name.",
+              "The date of each visit.",
+              "The treatment given.",
+              "The name of the practitioner, with their details.",
+            ],
+          },
+          {
+            heading: "How do you send the claim to Revenue?",
+            paragraphs: [
+              "Employees and pensioners claim online in myAccount. For this year's costs, open \"Manage your tax for the current year\", then add a new credit under Health, then Health expenses. For past years, complete an income tax return for the year concerned.",
+              "Self-assessed taxpayers use Form 11 in ROS. The old Med 1 paper form is no longer available.",
+              "You do not send receipts with the claim. Keep them for six years, because Revenue may ask to see them.",
+            ],
+          },
+          {
+            heading: "If you are the physiotherapist",
+            paragraphs: [
+              "A clear receipt saves your patient a second phone call. Put the four items above on every one, along with your CORU number. Our guide covers [what CORU registration costs in 2027](/guides/frais-coru-physiotherapeute-irlande).",
+              "Between visits, patients also need to remember what to do at home. EasyPhysio is our own tool: it sends the exercises you choose, on video, and shows you what was done. It is free for the physio. See [EasyPhysio for physios in Ireland](/en/home-exercise-software/ireland).",
+            ],
+          },
         ],
         faq: [
           {
-            q: "Do I need a referral to get tax relief on physio in Ireland?",
-            a: "Revenue requires the physio to be prescribed, referred or advised by a practitioner. The page names no specific form for physiotherapy."
+            q: "Do I need a GP referral to claim tax relief on physio?",
+            a: "You need a practitioner to have prescribed, referred or advised the treatment. You can book a physio in Ireland without a GP, but the relief depends on that advice, so keep a written trace of it.",
           },
           {
-            q: "Can I claim on both my insurance and my tax?",
-            a: "Yes, but tax relief only applies to the part your insurer did not pay."
+            q: "Can I claim from both my insurer and Revenue?",
+            a: "Yes, for different parts of the bill. Revenue only counts what was not refunded by the insurer.",
           },
           {
-            q: "How far back can I claim?",
-            a: "Revenue allows claims for the last four years."
-          }
+            q: "How far back can I claim physio costs?",
+            a: "Four years for Revenue. Insurers are stricter: from six months to three years depending on the company.",
+          },
+          {
+            q: "Can I claim for my child or a parent?",
+            a: "Yes. Revenue lets you claim for a relative or any other person, provided you paid the cost yourself.",
+          },
         ],
         sources: [
           {
@@ -1266,101 +1324,108 @@ export const OVERSEAS_GUIDES: Guide[] = [
     slug: "prix-logiciel-exercices-kine-royaume-uni",
     audience: "kine",
     published: "2026-12-25",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "Logiciels d'exercices pour kinés au Royaume-Uni : les prix en livres",
-        seoTitle: "Prix des logiciels d'exercices kiné au Royaume-Uni",
-        seoDescription: "Physitrack, Rehab My Patient, Rehab Guru, Wibbi, MoveHealth : prix en livres lus chez chaque éditeur le 25/12/2026, TVA comprise quand elle s'ajoute.",
+        seoTitle:
+          "Logiciel d'exercices kiné au Royaume-Uni : les prix 2027",
+        seoDescription:
+          "Un logiciel d'exercices pour kiné coûte de 0 à 250 £ par an au Royaume-Uni. Sept outils comparés TVA comprise, avec les limites des formules gratuites.",
         description: "Pour un kiné seul, de 0 £ à environ 250 £ par an selon l'outil.",
+        summary:
+          "Les prix publiés pour un kiné seul au Royaume-Uni vont de 0 à 250 £ par an environ. Physitrack revient à 252,59 £ par an TVA comprise, Rehab Guru Basic à 120 £, Rehab My Patient à 123,34 £. MoveHealth et EasyPhysio sont gratuits pour le kiné. Prix lus les 24 et 25 décembre 2026.",
         sections: [
           {
-            heading: "La réponse",
+            heading: "Combien coûte un logiciel d'exercices au Royaume-Uni ?",
             paragraphs: [
-              "Pour un seul kiné, les prix publiés vont de 0 £ à environ 250 £ par an. Attention à la TVA : Physitrack et Rehab Guru affichent des prix hors taxes, et 20 % s'ajoutent."
+              "Entre 0 et 250 £ par an pour un kiné. Trois outils publient un prix payant, deux sont gratuits pour le kiné et un seul fonctionne sur devis. La TVA complique la comparaison : la dernière colonne l'ajoute.",
+              "Si vous n'êtes pas assujetti à la TVA, les 20 % sont un vrai coût : 19,49 £ par mois deviennent 23,39 £.",
             ],
             table: {
-              columns: [
-                "Outil",
-                "Prix publié pour un kiné",
-                "Sur un an, payé à l'année"
-              ],
+              columns: ["Outil", "Prix publié pour un kiné", "Sur un an, payé à l'année"],
               rows: [
-                [
-                  "Physitrack",
-                  "19,49 £ HT par mois ou 210,49 £ HT par an",
-                  "252,59 £ TTC"
-                ],
-                [
-                  "Rehab My Patient",
-                  "11,42 £ par mois payé à l'année (TVA non précisée)",
-                  "123,34 £ affichés"
-                ],
-                [
-                  "Rehab Guru Basic",
-                  "10 £ HT par mois ou 100 £ HT par an",
-                  "120 £ TTC"
-                ],
-                [
-                  "Rehab Guru Pro",
-                  "20 £ HT par mois ou 200 £ HT par an",
-                  "240 £ TTC"
-                ],
-                [
-                  "Wibbi",
-                  "sur devis, essai gratuit",
-                  "non publié"
-                ],
-                [
-                  "MoveHealth (VALD)",
-                  "gratuit",
-                  "0 £"
-                ],
-                [
-                  "EasyPhysio (le nôtre)",
-                  "gratuit pour le kiné ; le patient paie l'accès",
-                  "0 £"
-                ]
-              ]
-            }
+                ["Physitrack", "19,49 £ + TVA par mois ou 210,49 £ + TVA par an", "252,59 £ TTC"],
+                ["Rehab My Patient", "11,42 £ par mois ou 123,34 £ par an (TVA non précisée)", "123,34 £ affichés"],
+                ["Rehab Guru Basic", "10 £ + TVA par mois ou 100 £ + TVA par an", "120 £ TTC"],
+                ["Rehab Guru Pro", "20 £ + TVA par mois ou 200 £ + TVA par an", "240 £ TTC"],
+                ["Wibbi", "sur devis, essai gratuit", "non publié"],
+                ["MoveHealth (VALD)", "gratuit", "0 £"],
+                ["EasyPhysio (notre outil)", "gratuit pour le kiné ; le patient paie l'accès", "0 £"],
+              ],
+            },
           },
           {
-            heading: "Ce que les prix ne disent pas",
+            heading: "Vaut-il mieux payer au mois ou à l'année ?",
             paragraphs: [
-              "Nous fabriquons l'un de ces outils : comparez avant de nous croire."
+              "À l'année, avec 13,70 à 48 £ d'écart. En échange, vous êtes engagé douze mois : faites d'abord un essai avec deux ou trois vrais programmes.",
+              "Calcul fait par nous à partir des prix publiés, avec 20 % de TVA ajoutés pour Physitrack et Rehab Guru.",
+            ],
+            table: {
+              columns: ["Outil", "Douze paiements mensuels", "Un paiement annuel", "Économie"],
+              rows: [
+                ["Physitrack", "280,66 £", "252,59 £", "28,07 £"],
+                ["Rehab My Patient", "137,04 £", "123,34 £", "13,70 £"],
+                ["Rehab Guru Basic", "144 £", "120 £", "24 £"],
+                ["Rehab Guru Pro", "288 £", "240 £", "48 £"],
+              ],
+            },
+          },
+          {
+            heading: "Combien cela fait-il par patient ?",
+            paragraphs: [
+              "Divisez le prix annuel par le nombre de patients qui reçoivent vraiment un programme. Avec 60 patients par an, 252,59 £ font 4,21 £ chacun et 120 £ font 2 £. Avec 10 patients, les mêmes outils coûtent 25,26 £ et 12 £ chacun.",
+              "Si vous envoyez peu de programmes, commencez par une formule gratuite ou des [fiches d'exercices à imprimer](/guides/fiche-exercices-kine-imprimer-pdf).",
+            ],
+          },
+          {
+            heading: "Que laissent de côté les formules gratuites ?",
+            paragraphs: [
             ],
             bullets: [
-              "Essai : 14 jours sans carte chez Rehab My Patient ; essai de l'offre Pro chez Rehab Guru.",
-              "Offre gratuite de Rehab Guru : limitée (la page cite 6 clients), sans les options rendez-vous, paiements et notes.",
-              "Cabinets à plusieurs : Rehab My Patient annonce à partir de 14,42 £ par mois pour deux kinés ou plus ."
-            ]
+              "MoveHealth : gratuit, édité par VALD, une société qui vend des appareils de mesure. Nous l'avons comparé en détail dans notre [guide MoveHealth](/guides/alternative-movehealth).",
+              "Rehab Guru : la formule gratuite s'arrête à 6 clients, sans les options rendez-vous, paiements et notes.",
+              "Rehab My Patient : pas de formule gratuite, mais 14 jours d'essai sans carte bancaire.",
+              "EasyPhysio : aucun plafond de patients pour le kiné. L'outil n'a ni visio, ni agenda, ni dossier clinique, ni facturation aux assureurs.",
+            ],
           },
           {
-            heading: "Où EasyPhysio se place",
+            heading: "Où se place EasyPhysio ?",
             paragraphs: [
-              "EasyPhysio est gratuit pour le kiné, sans limite de clients : environ 100 exercices filmés, des séances cochées par le patient, sa douleur et la messagerie. Il n'y a ni visio, ni agenda, ni dossier clinique, ni facturation aux assureurs. Le patient paie l'accès en euros ({low} à {high} € par mois selon l'engagement, après {trial} jours d'essai) : [détails pour le Royaume-Uni](/en/home-exercise-software/uk). [Voir la démo](/demo)."
-            ]
+              "EasyPhysio est notre outil : lisez cette partie en le sachant. Le kiné ne paie rien. Le patient paie l'accès, de {low} à {high} € par mois selon l'engagement, après {trial} jours d'essai. Les prix sont en euros.",
+              "Vous avez une centaine d'exercices filmés, vos propres vidéos, les séances cochées par le patient, ses douleurs et une messagerie. La [page Royaume-Uni](/en/home-exercise-software/uk) (en anglais) dit ce qui manque, et la [démo](/demo) s'ouvre sans compte.",
+            ],
           },
           {
-            heading: "Comment choisir",
-            paragraphs: [],
+            heading: "Lequel choisir ?",
+            paragraphs: [
+              "Dans tous les cas, demandez où sont stockées les données et réclamez le contrat de sous-traitance. Notre guide sur [l'envoi de vidéos aux patients au Royaume-Uni](/guides/envoyer-videos-patient-royaume-uni) détaille ce point.",
+            ],
             bullets: [
-              "Il vous faut rendez-vous, notes ou facturation : regardez les options de Rehab Guru, EasyPhysio ne le fait pas.",
-              "Vous ne voulez rien payer et le patient non plus : MoveHealth.",
-              "Vous voulez un grand catalogue et un éditeur établi : Physitrack ou Rehab My Patient.",
-              "Dans tous les cas, vérifiez où sont stockées les données et demandez le contrat de sous-traitance (voir [envoyer des vidéos à un patient au Royaume-Uni](/guides/envoyer-videos-patient-royaume-uni))."
-            ]
-          }
+              "Vous voulez rendez-vous, notes ou paiements au même endroit : Rehab Guru et ses options.",
+              "Vous voulez une grande bibliothèque chez un éditeur installé : Physitrack ou Rehab My Patient. Voir notre [comparaison avec Physitrack](/guides/alternative-physitrack) et celle [avec Rehab My Patient](/guides/alternative-rehab-my-patient).",
+              "Ni vous ni vos patients ne devez payer : MoveHealth.",
+              "Vous voulez que le patient suive des séances filmées et savoir s'il les a faites : essayez EasyPhysio à côté d'un des autres.",
+            ],
+          },
         ],
         faq: [
           {
             q: "Combien coûte Physitrack au Royaume-Uni ?",
-            a: "19,49 £ hors TVA par mois et par praticien, ou 210,49 £ hors TVA par an, selon le centre d'aide de Physitrack lu le 25/12/2026."
+            a: "19,49 £ + TVA par praticien et par mois, ou 210,49 £ + TVA par an, soit 252,59 £ TTC, d'après le centre d'aide de Physitrack lu le 25/12/2026.",
           },
           {
-            q: "Existe-t-il un logiciel gratuit ?",
-            a: "MoveHealth de VALD est gratuit, Rehab Guru a une offre gratuite limitée, et EasyPhysio est gratuit pour le kiné (le patient paie l'accès)."
-          }
+            q: "Existe-t-il un logiciel d'exercices gratuit pour les kinés ?",
+            a: "Oui. MoveHealth de VALD est gratuit, Rehab Guru a une formule gratuite limitée à 6 clients, et EasyPhysio est gratuit pour le kiné, le patient payant l'accès.",
+          },
+          {
+            q: "Quel prix pour une équipe ?",
+            a: "Rehab My Patient affiche des prix à partir de 14,42 £ par mois pour deux praticiens ou plus. Physitrack facture par praticien. Demandez un devis écrit avant de signer pour plusieurs personnes.",
+          },
+          {
+            q: "Ces prix comprennent-ils la TVA ?",
+            a: "Pas chez Physitrack ni Rehab Guru, qui affichent des prix hors TVA. La page de Rehab My Patient ne le précisait pas le 25/12/2026.",
+          },
         ],
         sources: [
           {
@@ -1387,97 +1452,104 @@ export const OVERSEAS_GUIDES: Guide[] = [
       },
       en: {
         title: "Exercise prescription software for UK physios: prices in pounds",
-        seoTitle: "UK exercise prescription software prices (2027)",
-        seoDescription: "Physitrack, Rehab My Patient, Rehab Guru, Wibbi, MoveHealth: prices in pounds read on each vendor's page on 25/12/2026, with VAT where it is added.",
+        seoTitle:
+          "UK exercise prescription software: 2027 prices compared",
+        seoDescription:
+          "Exercise prescription software for UK physios costs £0 to £250 a year. Seven tools compared with VAT included, yearly savings and the limits of free plans.",
         description: "For one physio, from £0 to about £250 a year depending on the tool.",
+        summary:
+          "Published prices for one UK physio run from £0 to about £250 a year. Physitrack costs £252.59 a year with VAT, Rehab Guru Basic £120, Rehab My Patient £123.34. MoveHealth and EasyPhysio are free for the physio. Prices read on 24 and 25 December 2026.",
         sections: [
           {
-            heading: "The short answer",
+            heading: "How much does exercise prescription software cost in the UK?",
             paragraphs: [
-              "For a single physio, published prices run from £0 to about £250 a year. Watch the VAT: Physitrack and Rehab Guru show prices before tax, so 20% is added."
+              "Between £0 and £250 a year for one physio. Three tools publish a paid price, two are free for the physio and one only gives quotes. VAT makes the prices hard to compare, so the last column adds it.",
+              "If you are not VAT-registered, the 20% is a real cost. £19.49 a month becomes £23.39.",
             ],
             table: {
-              columns: [
-                "Tool",
-                "Published price for one physio",
-                "Over a year, paid yearly"
-              ],
+              columns: ["Tool", "Published price for one physio", "Over a year, paid yearly"],
               rows: [
-                [
-                  "Physitrack",
-                  "£19.49 + VAT a month or £210.49 + VAT a year",
-                  "£252.59 incl. VAT"
-                ],
-                [
-                  "Rehab My Patient",
-                  "£11.42 a month, billed yearly (VAT not stated)",
-                  "£123.34 as shown"
-                ],
-                [
-                  "Rehab Guru Basic",
-                  "£10 + VAT a month or £100 + VAT a year",
-                  "£120 incl. VAT"
-                ],
-                [
-                  "Rehab Guru Pro",
-                  "£20 + VAT a month or £200 + VAT a year",
-                  "£240 incl. VAT"
-                ],
-                [
-                  "Wibbi",
-                  "quote only, free trial",
-                  "not published"
-                ],
-                [
-                  "MoveHealth (VALD)",
-                  "free",
-                  "£0"
-                ],
-                [
-                  "EasyPhysio (ours)",
-                  "free for the physio; the patient pays for access",
-                  "£0"
-                ]
-              ]
-            }
+                ["Physitrack", "£19.49 + VAT a month or £210.49 + VAT a year", "£252.59 incl. VAT"],
+                ["Rehab My Patient", "£11.42 a month or £123.34 a year (VAT not stated)", "£123.34 as shown"],
+                ["Rehab Guru Basic", "£10 + VAT a month or £100 + VAT a year", "£120 incl. VAT"],
+                ["Rehab Guru Pro", "£20 + VAT a month or £200 + VAT a year", "£240 incl. VAT"],
+                ["Wibbi", "quote only, free trial", "not published"],
+                ["MoveHealth (VALD)", "free", "£0"],
+                ["EasyPhysio (ours)", "free for the physio; the patient pays for access", "£0"],
+              ],
+            },
           },
           {
-            heading: "What the prices don't tell you",
+            heading: "Is it cheaper to pay monthly or yearly?",
             paragraphs: [
-              "We make one of these tools, so check before you take our word."
+              "Yearly, by £13.70 to £48. The catch is that you are committed for twelve months, so run a trial first with two or three real programmes.",
+              "Our calculation from the published prices, with 20% VAT added for Physitrack and Rehab Guru.",
+            ],
+            table: {
+              columns: ["Tool", "Twelve monthly payments", "One yearly payment", "You save"],
+              rows: [
+                ["Physitrack", "£280.66", "£252.59", "£28.07"],
+                ["Rehab My Patient", "£137.04", "£123.34", "£13.70"],
+                ["Rehab Guru Basic", "£144", "£120", "£24"],
+                ["Rehab Guru Pro", "£288", "£240", "£48"],
+              ],
+            },
+          },
+          {
+            heading: "What does that make per patient?",
+            paragraphs: [
+              "Divide the yearly price by the number of patients who really get a programme. With 60 patients a year, £252.59 comes to £4.21 each and £120 to £2. With 10 patients, the same tools cost £25.26 and £12 each.",
+              "If you send few programmes, start with a free plan or [printable exercise sheets](/guides/fiche-exercices-kine-imprimer-pdf).",
+            ],
+          },
+          {
+            heading: "What do the free plans leave out?",
+            paragraphs: [
             ],
             bullets: [
-              "Trials: 14 days with no card at Rehab My Patient; a trial of the Pro plan at Rehab Guru.",
-              "Rehab Guru's free plan is limited (the page lists 6 clients) and has no bookings, payments or notes add-ons.",
-              "For teams: Rehab My Patient shows from £14.42 a month for two or more practitioners."
-            ]
+              "MoveHealth: free, made by VALD, a company that sells testing equipment. We compared it in detail in our [MoveHealth guide](/guides/alternative-movehealth).",
+              "Rehab Guru: the free plan is limited to 6 clients, without the bookings, payments and notes add-ons.",
+              "Rehab My Patient: no free plan, but a 14-day trial that asks for no card.",
+              "EasyPhysio: no client limit for the physio. It has no video calls, diary, clinical records or insurer billing.",
+            ],
           },
           {
-            heading: "Where EasyPhysio fits",
+            heading: "Where does EasyPhysio fit?",
             paragraphs: [
-              "EasyPhysio is free for the physio with no client limit: about 100 filmed exercises, sessions ticked off by the patient, pain reports and messaging. It has no video calls, diary, clinical records or insurer billing. The patient pays for access in euros (€{low} to €{high} a month depending on commitment, after a {trial}-day trial): [details for the UK](/en/home-exercise-software/uk). [See the demo](/demo)."
-            ]
+              "EasyPhysio is our own tool, so weigh this part accordingly. The physio pays nothing. The patient pays for access, €{low} to €{high} a month depending on the commitment, after a {trial}-day trial. Prices are in euros.",
+              "You get about 100 filmed exercises, your own videos, sessions ticked off by the patient, pain reports and messages. The [UK page](/en/home-exercise-software/uk) lists what is missing, and the [demo](/demo) opens without an account.",
+            ],
           },
           {
-            heading: "How to choose",
-            paragraphs: [],
+            heading: "Which one should you choose?",
+            paragraphs: [
+              "Whatever you pick, ask where the data is stored and get the processor contract. Our guide on [sending videos to patients in the UK](/guides/envoyer-videos-patient-royaume-uni) covers that point.",
+            ],
             bullets: [
-              "If you need bookings, notes or billing, look at Rehab Guru's add-ons; EasyPhysio does not do this.",
-              "If neither you nor your patients should pay: MoveHealth.",
-              "If you want a large library from an established vendor: Physitrack or Rehab My Patient.",
-              "Whatever you pick, check where data is stored and ask for the processor contract (see [sending videos to patients in the UK](/guides/envoyer-videos-patient-royaume-uni))."
-            ]
-          }
+              "You need bookings, notes or payments in the same place: Rehab Guru and its add-ons.",
+              "You want a large library from an established vendor: Physitrack or Rehab My Patient. See our [Physitrack comparison](/guides/alternative-physitrack) and our [Rehab My Patient comparison](/guides/alternative-rehab-my-patient).",
+              "Neither you nor your patients should pay: MoveHealth.",
+              "You want patients to follow filmed sessions and see whether they did them: try EasyPhysio next to one of the others.",
+            ],
+          },
         ],
         faq: [
           {
             q: "How much does Physitrack cost in the UK?",
-            a: "£19.49 plus VAT per practitioner a month, or £210.49 plus VAT a year, according to Physitrack's help centre read on 25/12/2026."
+            a: "£19.49 plus VAT per practitioner a month, or £210.49 plus VAT a year. That is £252.59 with VAT, according to Physitrack's help centre read on 25/12/2026.",
           },
           {
             q: "Is there free exercise software for physios?",
-            a: "MoveHealth by VALD is free, Rehab Guru has a limited free plan, and EasyPhysio is free for the physio (the patient pays for access)."
-          }
+            a: "Yes. MoveHealth by VALD is free, Rehab Guru has a free plan limited to 6 clients, and EasyPhysio is free for the physio while the patient pays for access.",
+          },
+          {
+            q: "What does it cost for a team?",
+            a: "Rehab My Patient shows prices from £14.42 a month for two or more practitioners. Physitrack charges per practitioner. Ask for a written quote before you sign for several people.",
+          },
+          {
+            q: "Do these prices include VAT?",
+            a: "Not at Physitrack or Rehab Guru, which show prices before VAT. Rehab My Patient's page did not say on 25/12/2026.",
+          },
         ],
         sources: [
           {
@@ -1508,90 +1580,112 @@ export const OVERSEAS_GUIDES: Guide[] = [
     slug: "cotisations-physiotherapeute-royaume-uni",
     audience: "kine",
     published: "2026-12-25",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     text: {
       fr: {
-        title: "Physiothérapeute au Royaume-Uni : ce que coûtent HCPC et CSP",
-        seoTitle: "Cotisations physio au Royaume-Uni : HCPC et CSP",
-        seoDescription: "HCPC 246,68 £ pour deux ans, CSP 480,84 £ en 2027, déduction fiscale HMRC. Montants lus sur les pages officielles le 25/12/2026.",
+        title:
+          "Cotisations d'un kiné au Royaume-Uni en 2027 : HCPC, CSP et impôt",
+        seoTitle:
+          "Cotisations kiné au Royaume-Uni en 2027 : HCPC et CSP",
+        seoDescription:
+          "Au Royaume-Uni, un kiné paie 604,18 £ de cotisations en 2027 : 123,34 £ au HCPC et 480,84 £ au CSP. Voici tous les tarifs et le calcul du retour d'impôt.",
         description: "Un physiothérapeute en exercice paie environ 604 £ par an pour le HCPC et la CSP en 2027, avant déduction fiscale.",
+        summary:
+          "Un kiné en exercice au Royaume-Uni paie 604,18 £ en 2027 : 123,34 £ par an au HCPC, obligatoire, et 480,84 £ au CSP, facultatif. S'il les paie lui-même, l'impôt lui en rend environ 121 £ au taux de 20 %.",
         sections: [
           {
-            heading: "La réponse",
+            heading: "Combien coûtent les cotisations en 2027 ?",
             paragraphs: [
-              "L'inscription au HCPC coûte 246,68 £ pour deux ans, soit 123,34 £ par an. La cotisation CSP 2027 d'un membre en exercice au Royaume-Uni est de 480,84 £ par an (40,07 £ par mois). Ensemble : 604,18 £ par an. Le HCPC est obligatoire pour porter le titre de physiotherapist ; la CSP est un choix."
-            ]
-          },
-          {
-            heading: "HCPC",
-            paragraphs: [
-              "Le renouvellement se paie en une fois ou par prélèvement. Un nouveau diplômé d'une formation britannique agréée paie moitié prix les deux premières années professionnelles (123,34 £ au total, 61,67 £ par an)."
-            ]
-          },
-          {
-            heading: "CSP, du 1er janvier au 31 décembre 2027",
-            paragraphs: [],
+              "Les deux principales cotisations font 604,18 £ par an pour un membre en exercice. Seule celle du HCPC est exigée par la loi pour travailler comme physiotherapist.",
+            ],
             table: {
-              columns: [
-                "Catégorie",
-                "Par an"
-              ],
+              columns: ["Cotisation", "Coût par an", "Obligatoire ?"],
               rows: [
-                [
-                  "En exercice au Royaume-Uni (chartered)",
-                  "480,84 £"
-                ],
-                [
-                  "Sans exercer",
-                  "220,92 £"
-                ],
-                [
-                  "En exercice à l'étranger",
-                  "300,48 £"
-                ],
-                [
-                  "Associate",
-                  "149,52 £"
-                ],
-                [
-                  "Jeune diplômé",
-                  "71,88 £"
-                ],
-                [
-                  "Étudiant",
-                  "49,92 £"
-                ]
-              ]
-            }
+                ["Inscription au HCPC", "123,34 £", "Oui"],
+                ["Adhésion au CSP, en exercice", "480,84 £", "Non"],
+                ["Les deux", "604,18 £", "HCPC seul"],
+              ],
+            },
           },
           {
-            heading: "La déduction HMRC",
+            heading: "HCPC : 246,68 £ pour deux ans",
             paragraphs: [
-              "HMRC permet un allègement sur les cotisations professionnelles obligatoires pour exercer et sur les abonnements à des organismes agréés (sa liste 3, où figurent le HCPC et la Chartered Society of Physiotherapy). Rien si votre employeur paie. La demande porte sur l'année en cours et les quatre précédentes. L'allègement porte sur votre impôt : il ne rembourse pas la cotisation entière."
-            ]
+              "Le HCPC demande 246,68 £ pour un cycle de deux ans, soit 123,34 £ par an. Il faut figurer sur son registre pour porter le titre de physiotherapist au Royaume-Uni.",
+              "Les jeunes diplômés du Royaume-Uni paient moitié prix les deux premières années : 123,34 £ au total, soit 61,67 £ par an.",
+            ],
           },
           {
-            heading: "À prévoir aussi",
+            heading: "Les tarifs du CSP en 2027",
             paragraphs: [
-              "Selon votre activité, la cotisation de protection des données à l'ICO : 52 £ ou 78 £ par an pour la plupart des structures. L'assurance responsabilité est à vérifier selon votre statut et votre adhésion."
-            ]
+              "Le CSP est à la fois l'organisation professionnelle et le syndicat. L'adhésion comprend son assurance, des conseils et une aide au travail : comparez avec le prix d'une assurance seule avant d'y renoncer.",
+              "Un jeune diplômé aux deux tarifs réduits paie 133,55 £ par an : 61,67 £ au HCPC et 71,88 £ au CSP.",
+            ],
+            table: {
+              columns: ["Type de membre", "Tarif 2027 par an"],
+              rows: [
+                ["En exercice", "480,84 £ (40,07 £ par mois)"],
+                ["À l'étranger", "300,48 £"],
+                ["Sans exercice", "220,92 £"],
+                ["Associé", "149,52 £"],
+                ["Jeune diplômé", "71,88 £"],
+                ["Étudiant", "49,92 £"],
+              ],
+            },
           },
           {
-            heading: "Côté logiciel",
+            heading: "Récupérer une partie sur l'impôt",
             paragraphs: [
-              "EasyPhysio, que nous fabriquons, ne coûte rien au kiné : [détails pour le Royaume-Uni](/en/home-exercise-software/uk)."
-            ]
-          }
+              "Le fisc britannique (HMRC) accorde un allègement sur les cotisations nécessaires au métier et sur celles des organismes agréés. Sa liste 3 contient le HCPC et le CSP.",
+              "L'allègement veut dire que la somme n'est pas imposée. Vous récupérez votre taux d'impôt, pas la cotisation entière.",
+              "En Écosse, les taux ne sont pas les mêmes : prenez votre propre tranche.",
+            ],
+            bullets: [
+              "La demande porte sur l'année fiscale en cours et les quatre précédentes.",
+              "Elle est refusée si l'employeur a payé ou remboursé la cotisation.",
+              "Une adhésion à vie n'ouvre pas ce droit.",
+              "Si vous remplissez une déclaration Self Assessment, demandez l'allègement dans la déclaration.",
+            ],
+            table: {
+              columns: ["Votre taux", "Calcul", "Retour par an"],
+              rows: [
+                ["20 %", "20 % de 604,18 £", "120,84 £"],
+                ["40 %", "40 % de 604,18 £", "241,67 £"],
+              ],
+            },
+          },
+          {
+            heading: "Les autres frais d'un kiné indépendant",
+            paragraphs: [
+              "L'autorité des données (ICO) demande une redevance dès que des dossiers de patients sont tenus sur ordinateur : 52 £ par an au premier palier, celui de la plupart des indépendants, et 78 £ au suivant.",
+              "Les assureurs posent leurs conditions avant d'envoyer des patients. Notre guide liste [ce que Bupa, AXA et les autres demandent au kiné](/guides/reconnaissance-assureurs-physiotherapeute-royaume-uni).",
+              "Pour comparer ces frais aux recettes, voyez [le prix d'une séance de kiné privée au Royaume-Uni](/guides/prix-seance-kine-prive-royaume-uni).",
+            ],
+          },
+          {
+            heading: "La place du logiciel dans ce budget",
+            paragraphs: [
+              "Le logiciel d'exercices est souvent la facture suivante, de zéro à environ 250 £ par an. Nous avons comparé les prix publiés dans [les logiciels d'exercices au Royaume-Uni, en livres](/guides/prix-logiciel-exercices-kine-royaume-uni).",
+              "EasyPhysio est notre outil et ne coûte rien au kiné. Après {trial} jours d'essai, le patient paie entre {low} € et {high} € par mois pour l'application. Le détail est sur la page [EasyPhysio au Royaume-Uni](/en/home-exercise-software/uk) (en anglais).",
+            ],
+          },
         ],
         faq: [
           {
-            q: "Combien coûte le HCPC pour un physiothérapeute ?",
-            a: "246,68 £ pour un cycle de deux ans, selon la page du HCPC lue le 25/12/2026."
+            q: "L'adhésion au CSP est-elle obligatoire ?",
+            a: "Non. Seule l'inscription au HCPC est exigée par la loi. Une assurance professionnelle est nécessaire pour exercer, et l'adhésion au CSP est une façon de l'avoir.",
           },
           {
-            q: "La cotisation CSP est-elle déductible ?",
-            a: "La Chartered Society of Physiotherapy figure sur la liste des organismes agréés par HMRC. La déduction suppose que vous ayez payé vous-même et que l'adhésion soit liée à votre métier."
-          }
+            q: "Combien coûte l'inscription au HCPC en 2027 ?",
+            a: "246,68 £ pour deux ans, soit 123,34 £ par an. Un jeune diplômé du Royaume-Uni paie 123,34 £ pour ses deux premières années.",
+          },
+          {
+            q: "Peut-on déduire ces cotisations de l'impôt britannique ?",
+            a: "Oui, si vous les avez payées vous-même et si vous payez l'impôt sur le revenu. Au taux de 20 %, les deux cotisations rendent 120,84 £ par an.",
+          },
+          {
+            q: "Jusqu'à quand peut-on demander ?",
+            a: "L'année fiscale en cours et les quatre précédentes, si vous avez payé vous-même chaque année.",
+          },
         ],
         sources: [
           {
@@ -1617,87 +1711,109 @@ export const OVERSEAS_GUIDES: Guide[] = [
         ]
       },
       en: {
-        title: "UK physiotherapist fees in 2027: HCPC, CSP and tax relief",
-        seoTitle: "UK physio fees 2027: HCPC, CSP and tax relief",
-        seoDescription: "HCPC £246.68 for two years, CSP £480.84 in 2027, and HMRC tax relief. Figures read on official pages on 25/12/2026.",
+        title:
+          "UK physiotherapist fees in 2027: HCPC, CSP and tax relief",
+        seoTitle:
+          "UK physio fees 2027: HCPC, CSP costs and tax relief",
+        seoDescription:
+          "UK physiotherapist fees in 2027 total £604.18 a year: £123.34 for the HCPC and £480.84 for the CSP. See every rate and how much tax relief you can claim back.",
         description: "A practising physiotherapist pays about £604 a year for HCPC and CSP in 2027, before tax relief.",
+        summary:
+          "A practising physio in the UK pays £604.18 in 2027: £123.34 a year to the HCPC, which is compulsory, and £480.84 to the CSP, which is optional. If you pay them yourself, tax relief brings back about £121 at the 20% rate.",
         sections: [
           {
-            heading: "The short answer",
+            heading: "How much are UK physio fees in 2027?",
             paragraphs: [
-              "HCPC registration costs £246.68 for two years, or £123.34 a year. The 2027 CSP fee for a chartered member practising in the UK is £480.84 a year (£40.07 a month). Together: £604.18 a year. HCPC registration is required to use the title physiotherapist; CSP membership is your choice."
-            ]
-          },
-          {
-            heading: "HCPC",
-            paragraphs: [
-              "You can pay the renewal in one go or by direct debit. New graduates of an approved UK course pay half for their first two professional years (£123.34 in total, £61.67 a year)."
-            ]
-          },
-          {
-            heading: "CSP, 1 January to 31 December 2027",
-            paragraphs: [],
+              "The two main fees add up to £604.18 a year for a full practising member. Only the HCPC fee is a legal requirement to work as a physiotherapist.",
+            ],
             table: {
-              columns: [
-                "Category",
-                "A year"
-              ],
+              columns: ["Fee", "Yearly cost", "Compulsory?"],
               rows: [
-                [
-                  "Chartered, practising in the UK",
-                  "£480.84"
-                ],
-                [
-                  "Non-practising",
-                  "£220.92"
-                ],
-                [
-                  "Practising overseas",
-                  "£300.48"
-                ],
-                [
-                  "Associate",
-                  "£149.52"
-                ],
-                [
-                  "Graduate",
-                  "£71.88"
-                ],
-                [
-                  "Student",
-                  "£49.92"
-                ]
-              ]
-            }
+                ["HCPC registration", "£123.34", "Yes"],
+                ["CSP membership, practising", "£480.84", "No"],
+                ["Both", "£604.18", "HCPC only"],
+              ],
+            },
           },
           {
-            heading: "HMRC tax relief",
+            heading: "HCPC: £246.68 for two years",
             paragraphs: [
-              "HMRC gives relief on professional fees you must pay to do your job and on subscriptions to approved bodies (its List 3, which includes HCPC and the Chartered Society of Physiotherapy). No relief if your employer pays. You can claim for this tax year and the four before. Relief reduces your tax: it does not refund the whole fee."
-            ]
+              "The HCPC charges £246.68 for a two-year cycle, so £123.34 a year. You must be on its register to call yourself a physiotherapist in the UK.",
+              "New UK graduates pay half for the first two years: £123.34 in total, or £61.67 a year.",
+            ],
           },
           {
-            heading: "Also budget for",
+            heading: "CSP membership rates for 2027",
             paragraphs: [
-              "Depending on your work, the ICO data protection fee: £52 or £78 a year for most organisations. Indemnity insurance depends on your status and memberships, so check yours."
-            ]
+              "The CSP is the professional body and trade union. Membership brings its insurance, advice and workplace support, so compare it with buying cover alone before you leave it out.",
+              "A new graduate on both reduced rates pays £133.55 a year: £61.67 to the HCPC and £71.88 to the CSP.",
+            ],
+            table: {
+              columns: ["CSP member type", "2027 rate per year"],
+              rows: [
+                ["Practising", "£480.84 (£40.07 a month)"],
+                ["Overseas", "£300.48"],
+                ["Non-practising", "£220.92"],
+                ["Associate", "£149.52"],
+                ["Graduate", "£71.88"],
+                ["Student", "£49.92"],
+              ],
+            },
           },
           {
-            heading: "Software",
+            heading: "Claim tax relief on both fees",
             paragraphs: [
-              "EasyPhysio, which we make, costs the physio nothing: [details for the UK](/en/home-exercise-software/uk)."
-            ]
-          }
+              "HMRC gives relief on professional fees you must pay to do your job and on subscriptions to approved bodies. Its List 3 includes the HCPC and the CSP.",
+              "Relief means you pay no tax on the amount. You get back your tax rate, not the full fee.",
+              "Rates in Scotland differ from the two shown, so use your own tax band.",
+            ],
+            bullets: [
+              "You can claim for the current tax year and the four before it.",
+              "You cannot claim if your employer paid the fee or refunded you.",
+              "Life membership does not qualify.",
+              "If you file a Self Assessment return, claim there instead of using the separate form.",
+            ],
+            table: {
+              columns: ["Your tax rate", "Calculation", "Back per year"],
+              rows: [
+                ["20%", "20% of £604.18", "£120.84"],
+                ["40%", "40% of £604.18", "£241.67"],
+              ],
+            },
+          },
+          {
+            heading: "Other costs for a self-employed physio",
+            paragraphs: [
+              "The Information Commissioner's Office charges a data protection fee when you hold patient records on a computer: £52 a year in the lowest tier, which covers most sole traders, and £78 in the next one.",
+              "Insurers have their own conditions before they send you patients. Our guide lists [what Bupa, AXA and the others ask of a physio](/guides/reconnaissance-assureurs-physiotherapeute-royaume-uni).",
+              "To set these costs against income, look at [what a private physio session costs in the UK](/guides/prix-seance-kine-prive-royaume-uni).",
+            ],
+          },
+          {
+            heading: "Where software fits in the budget",
+            paragraphs: [
+              "Exercise software is often the next yearly bill, from nothing to about £250. We compared the published prices in [exercise software for UK physios, in pounds](/guides/prix-logiciel-exercices-kine-royaume-uni).",
+              "EasyPhysio is ours and costs the physio nothing. After a {trial}-day trial, the patient pays between €{low} and €{high} a month for the app. Details are on the page about [EasyPhysio in the UK](/en/home-exercise-software/uk).",
+            ],
+          },
         ],
         faq: [
           {
-            q: "How much is HCPC registration for physiotherapists?",
-            a: "£246.68 for a two-year cycle, according to the HCPC page read on 25/12/2026."
+            q: "Is CSP membership compulsory for physiotherapists?",
+            a: "No. Only HCPC registration is required by law. You do need professional indemnity cover to practise, and CSP membership is one way to have it.",
           },
           {
-            q: "Can I claim tax relief on my CSP membership?",
-            a: "The Chartered Society of Physiotherapy is on HMRC's approved list. Relief requires that you paid it yourself and that membership is relevant to your job."
-          }
+            q: "How much does HCPC registration cost in 2027?",
+            a: "£246.68 for two years, which is £123.34 a year. New UK graduates pay £123.34 for their first two years.",
+          },
+          {
+            q: "Can I claim tax back on HCPC and CSP fees?",
+            a: "Yes, if you paid them yourself and you pay income tax. At the 20% rate, both fees together give back £120.84 a year.",
+          },
+          {
+            q: "How far back can I claim?",
+            a: "The current tax year and the four previous ones, provided you paid the fees yourself in each year.",
+          },
         ],
         sources: [
           {
@@ -2232,36 +2348,92 @@ export const OVERSEAS_GUIDES: Guide[] = [
     slug: "donnees-patients-physiotherapie-inde",
     audience: "kine",
     published: "2026-12-25",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "Inde : données de santé des patients et logiciel hébergé à l'étranger",
-        seoTitle: "Inde : données patients hébergées à l'étranger",
-        summary: "En Inde, les données de santé sont « sensibles » : les envoyer à l'étranger est possible si le destinataire les protège autant et si c'est nécessaire à un contrat ou accepté par la personne. Recueillez un accord écrit et dites où les données sont stockées.",
+        seoTitle:
+          "Données de patients en Inde : un logiciel à l'étranger ?",
+        summary:
+          "Oui, un kinésithérapeute en Inde peut utiliser un logiciel qui stocke les données à l'étranger. Les règles de 2011 l'autorisent si la protection est la même et si le transfert est nécessaire à un contrat ou accepté par le patient. La loi de 2023 permet au gouvernement de bloquer certains pays. Nous n'avons trouvé aucune liste au 25 décembre 2026.",
         description: "Ce que disent les règles de 2011 et la loi DPDP de 2023 pour un physiothérapeute indien qui utilise un logiciel hébergé hors d'Inde.",
-        seoDescription: "Données de santé en Inde et logiciel hébergé à l'étranger : règles SPDI de 2011, loi DPDP, et quoi demander au patient.",
+        seoDescription:
+          "Les données de patients en Inde peuvent être stockées à l'étranger sous conditions : même protection, et contrat ou accord. Calendrier, modèle et questions.",
+        faq: [
+          {
+            q: "Les données de patients doivent-elles rester en Inde ?",
+            a: "Aucune règle générale que nous ayons lue ne l'impose. Les règles de 2011 autorisent le transfert avec une protection équivalente et un contrat ou un accord. La loi de 2023 permet au gouvernement de restreindre certains pays.",
+          },
+          {
+            q: "Une vidéo envoyée par WhatsApp est-elle concernée ?",
+            a: "Un message qui dit quelque chose de la santé d'un patient contient une information de santé. Notre guide sur [l'envoi de vidéos d'exercices](/guides/envoyer-exercices-video-patient) dit ce qu'il faut éviter d'écrire.",
+          },
+          {
+            q: "La certification HDS française compte-t-elle en Inde ?",
+            a: "Elle montre que l'hébergeur a été audité pour les données de santé en France. Ce n'est pas une certification indienne et elle ne remplace pas l'accord du patient.",
+          },
+          {
+            q: "Quand la loi de 2023 s'applique-t-elle entièrement ?",
+            a: "Ses règles entrent en vigueur par étapes. Les principales obligations sont attendues vers la mi-mai 2027 : vérifiez le texte officiel avant cette date.",
+          },
+        ],
         sections: [
           {
-            heading: "Ce qui s'applique aujourd'hui",
-            paragraphs: ["Les règles de 2011 sur les données personnelles sensibles classent les informations de santé parmi elles. Elles autorisent le transfert hors d'Inde seulement si le destinataire assure le même niveau de protection, et si le transfert est nécessaire à l'exécution d'un contrat ou si la personne y a consenti."],
-          },
-          {
-            heading: "La loi DPDP de 2023",
-            paragraphs: ["Elle permet au gouvernement de restreindre par notification les transferts vers certains pays. Ses règles entrent en vigueur par étapes, les principales environ à la mi-mai 2027. Au 25 décembre 2026 nous n'avons trouvé aucune liste de pays restreints."],
-          },
-          {
-            heading: "En pratique",
-            paragraphs: [],
+            heading: "Les données de patients peuvent-elles sortir de l'Inde ?",
+            paragraphs: [
+              "Oui, sous conditions. Les règles de 2011 classent les informations de santé parmi les données sensibles. Elles autorisent un transfert vers un autre pays si deux critères sont remplis.",
+              "Dans un cabinet, l'accord écrit est le critère le plus simple à prouver. Gardez-le dans le dossier du patient.",
+            ],
             bullets: [
-              "Demandez un accord écrit au patient avant de l'inviter.",
-              "Dites le pays de stockage et le nom de l'outil.",
-              "Ne notez que ce qui sert au programme d'exercices.",
-              "Vérifiez de nouveau avant mai 2027, avec un conseil indien.",
+              "Le destinataire protège les données au même niveau que ce qu'exigent les règles de 2011.",
+              "Le transfert est nécessaire à un contrat légal avec la personne, ou la personne l'a accepté.",
+            ],
+          },
+          {
+            heading: "Quelle loi s'applique, et quand ?",
+            paragraphs: [
+              "Deux textes se superposent tant que le plus récent n'est pas entièrement en vigueur. Appliquez aujourd'hui les règles de 2011 et préparez la loi de 2023.",
+              "Revérifiez cette liste avant de signer un contrat d'un an : un avis officiel peut changer la réponse.",
+            ],
+            table: {
+              columns: ["Texte", "Ce qu'il dit des transferts à l'étranger", "Où il en est"],
+              rows: [
+                ["Règles de 2011 sur les données sensibles", "même protection, plus contrat ou accord", "s'appliquent aujourd'hui"],
+                ["Loi de 2023 sur les données personnelles (DPDP Act)", "autorisés, sauf vers les pays restreints par le gouvernement", "principales obligations attendues vers la mi-mai 2027"],
+                ["Liste des pays restreints", "nommerait les pays bloqués", "aucune trouvée au 25 décembre 2026"],
+              ],
+            },
+          },
+          {
+            heading: "Que demander à l'éditeur du logiciel ?",
+            paragraphs: [
+              "Envoyez ces questions par e-mail, pour garder les réponses par écrit.",
+              "Un éditeur incapable de nommer le pays d'hébergement a répondu à la question.",
+            ],
+            bullets: [
+              "Dans quel pays et chez quel hébergeur sont stockées les données de santé ?",
+              "La connexion est-elle gérée par une autre société, dans un autre pays ?",
+              "Qui, dans l'entreprise, peut ouvrir un dossier, et cet accès est-il enregistré ?",
+              "Pouvez-vous exporter et supprimer les données d'un seul patient, et en combien de temps ?",
+              "Signez-vous un contrat écrit de protection des données ?",
+              "Sous quel délai me prévenez-vous d'une fuite de données ?",
+            ],
+          },
+          {
+            heading: "Comment formuler l'accord du patient ?",
+            paragraphs: [
+              "Dites ce qui est stocké, où et pourquoi, en un court paragraphe et dans une langue que le patient lit. Voici un exemple rédigé par nous. Faites-le vérifier par votre conseil avant de l'utiliser.",
+              "« J'accepte que mon nom, mon programme d'exercices et mes notes de douleur soient stockés par [logiciel] sur des serveurs en [pays], pour que mon kinésithérapeute suive mes exercices à la maison. Je peux retirer cet accord à tout moment en écrivant au cabinet. »",
             ],
           },
           {
             heading: "Et EasyPhysio ?",
-            paragraphs: ["Les données de santé sont stockées en France chez un [hébergeur certifié pour les données de santé](/guides/appli-kine-hebergement-hds). Cette certification est française : elle ne vaut pas approbation indienne. Nous ne publions pas encore de contrat de sous-traitance type ; écrivez à contact@easyphysio.fr avant d'inviter un vrai patient."],
+            paragraphs: [
+              "EasyPhysio est notre outil, et voici ses limites. Les données de santé sont stockées en France, chez un hébergeur certifié pour les données de santé selon le droit français (HDS). Ce certificat est français : ce n'est pas l'agrément d'une autorité indienne. La connexion est gérée par une société aux États-Unis, qui ne reçoit aucune donnée de santé.",
+              "Nous n'avons pas encore publié de contrat de protection des données. Écrivez à contact@easyphysio.fr avant d'inviter un vrai patient. En attendant, la [démo](/demo) utilise des patients inventés.",
+              "La [page Inde](/en/home-exercise-software/india) (en anglais) donne les prix locaux. Pour comparer les outils, voyez notre guide des [logiciels d'exercices en Inde](/guides/logiciel-exercices-kine-inde). S'il vous reste à vous inscrire, lisez celui sur le [portail NCAHP](/guides/enregistrement-ncahp-physiotherapeutes).",
+              "Cette page informe et ne remplace pas un conseil juridique.",
+            ],
           },
         ],
         sources: [
@@ -2271,32 +2443,88 @@ export const OVERSEAS_GUIDES: Guide[] = [
       },
       en: {
         title: "India: patient health data in software hosted abroad",
-        seoTitle: "India: patient data in software hosted abroad",
-        summary: "In India health information is sensitive personal data: it may be sent abroad where the receiver protects it to the same level and the transfer is needed for a contract or the person has consented. Get written consent and say where the data is stored.",
+        seoTitle:
+          "Patient data in India: can your software store it abroad?",
+        summary:
+          "Yes, an Indian physiotherapist can use software that stores patient data abroad. The 2011 rules allow it if the data gets the same level of protection and the transfer is needed for a contract or the patient has agreed. The 2023 Act lets the government block named countries. We found no such list on 25 December 2026.",
         description: "What India's 2011 rules and the DPDP Act, 2023 say for a physiotherapist using software hosted outside India.",
-        seoDescription: "Patient health data in India and software hosted abroad: the 2011 SPDI rules, the DPDP Act, and what to ask your patient.",
+        seoDescription:
+          "Patient data in India may be stored abroad if the 2011 rules are met: same protection and a contract or consent. Timeline, sample wording and vendor checklist.",
+        faq: [
+          {
+            q: "Is patient data required to stay in India?",
+            a: "No general rule we read requires it. The 2011 rules allow a transfer with the same level of protection and a contract or consent. The government may restrict named countries under the 2023 Act.",
+          },
+          {
+            q: "Is a WhatsApp video covered by these rules?",
+            a: "A message that says something about a patient's health contains health information. Our guide on [sending exercise videos](/guides/envoyer-exercices-video-patient) lists what to leave out.",
+          },
+          {
+            q: "Does French HDS certification count in India?",
+            a: "It shows that the host was audited for health data in France. It is not an Indian certification and does not replace the patient's consent.",
+          },
+          {
+            q: "When does the 2023 Act fully apply?",
+            a: "The rules start in stages. The main duties are expected around mid-May 2027, so check the official text before that date.",
+          },
+        ],
         sections: [
           {
-            heading: "What applies today",
-            paragraphs: ["The 2011 rules on sensitive personal data count health information among it. They allow it to be sent outside India only where the receiver ensures the same level of data protection, and where the transfer is necessary to perform a contract or the person has consented."],
-          },
-          {
-            heading: "The DPDP Act, 2023",
-            paragraphs: ["It lets the government restrict, by notification, transfers to named countries. Its rules are being phased in, the main ones around mid-May 2027. On 25 December 2026 we found no list of restricted countries."],
-          },
-          {
-            heading: "In practice",
-            paragraphs: [],
+            heading: "Can patient data leave India?",
+            paragraphs: [
+              "Yes, under conditions. The information technology rules of 2011 treat health information as sensitive personal data. They allow a transfer to another country when two tests are met.",
+              "In a physiotherapy clinic, written consent is the simpler test to prove. Keep it with the patient's file.",
+            ],
             bullets: [
-              "Ask your patient for written consent before you invite them.",
-              "Name the tool and the country where the data is stored.",
-              "Record only what the exercise programme needs.",
-              "Check again before May 2027, with an Indian adviser.",
+              "The recipient gives the data the same level of protection as the 2011 rules require.",
+              "The transfer is needed to carry out a lawful contract with the person, or the person has consented to it.",
+            ],
+          },
+          {
+            heading: "Which law applies, and when?",
+            paragraphs: [
+              "Two texts overlap until the newer one is fully in force. For now, plan for the 2011 rules and prepare for the 2023 Act.",
+              "Check the list again before you sign a yearly contract, because a notification can change the answer.",
+            ],
+            table: {
+              columns: ["Text", "What it says about transfers abroad", "Where it stands"],
+              rows: [
+                ["2011 rules on sensitive data", "same protection, plus contract or consent", "apply today"],
+                ["Digital Personal Data Protection Act 2023", "allowed, except to countries the government restricts", "main duties expected around mid-May 2027"],
+                ["List of restricted countries", "would name the blocked countries", "none found on 25 December 2026"],
+              ],
+            },
+          },
+          {
+            heading: "What should you ask the vendor?",
+            paragraphs: [
+              "Send these questions by e-mail, so that you have the answers in writing.",
+              "A vendor who cannot name the hosting country has answered the question.",
+            ],
+            bullets: [
+              "In which country, and with which hosting company, is the health data stored?",
+              "Is sign-in handled by another company, in another country?",
+              "Who inside the company can open a patient file, and is that access logged?",
+              "Can you export and delete one patient's data, and how long does it take?",
+              "Will you sign a written data protection agreement?",
+              "How soon will you tell me about a data breach?",
+            ],
+          },
+          {
+            heading: "How do you word the patient's consent?",
+            paragraphs: [
+              "Say what is stored, where and why, in one short paragraph in a language the patient reads. This is an example we wrote. Have it checked by your adviser before you use it.",
+              "\"I agree that my name, my exercise programme and my pain scores are stored by [software] on servers in [country], so that my physiotherapist can follow my exercises at home. I can withdraw this agreement at any time by writing to the clinic.\"",
             ],
           },
           {
             heading: "What about EasyPhysio?",
-            paragraphs: ["Health data is stored in France with a [host certified for French health data](/guides/appli-kine-hebergement-hds). That certification is French: it is not an Indian approval. We don't publish a ready-made data-processing agreement yet; write to contact@easyphysio.fr before inviting a real patient."],
+            paragraphs: [
+              "EasyPhysio is our tool, and these are its limits. Health data is stored in France, with a host certified for health data under French law. That certificate is French: it is not an approval by an Indian authority. Sign-in is handled by a company in the United States, which receives no health data.",
+              "We have not published a data protection agreement yet. Write to contact@easyphysio.fr before you invite a real patient. Until then, the [demo](/demo) uses invented patients.",
+              "The [India page](/en/home-exercise-software/india) gives local prices. To compare tools, see our guide to [exercise software in India](/guides/logiciel-exercices-kine-inde). If you still have to register, read our guide to the [NCAHP portal](/guides/enregistrement-ncahp-physiotherapeutes).",
+              "This page is general information and not legal advice.",
+            ],
           },
         ],
         sources: [
@@ -2310,44 +2538,96 @@ export const OVERSEAS_GUIDES: Guide[] = [
     slug: "enregistrement-ncahp-physiotherapeutes",
     audience: "kine",
     published: "2026-12-25",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "Inde : s'enregistrer comme physiothérapeute sur Swasthya Sangam (NCAHP)",
-        seoTitle: "Inde : enregistrement NCAHP des physiothérapeutes",
-        summary: "Le portail Swasthya Sangam a été lancé le 7 décembre 2026. Au lancement il ne fonctionne que dans l'Himachal Pradesh, le Gujarat et le Karnataka ; les autres États suivront. On dépose le formulaire R-1 dans l'État où l'on est domicilié, et l'enregistrement vaut cinq ans.",
+        seoTitle:
+          "Inscription NCAHP des kinésithérapeutes en Inde (2026)",
+        summary:
+          "En Inde, les kinésithérapeutes s'inscrivent sur le portail Swasthya Sangam, ouvert le 7 décembre 2026 pour l'Himachal Pradesh, le Gujarat et le Karnataka. Trois États sont ouverts ; les Indiens diplômés en Inde remplissent le formulaire R-1. L'inscription dure cinq ans. Nous n'avons trouvé ni tarif ni date limite au 25 décembre 2026.",
         description: "Qui est concerné, dans quels États le portail fonctionne, quelles pièces préparer et ce que la loi de 2021 dit de l'exercice indépendant.",
-        seoDescription: "Physiothérapeutes en Inde : portail Swasthya Sangam, États ouverts, pièces du formulaire R-1 et validité de l'enregistrement.",
+        seoDescription:
+          "L'inscription NCAHP des kinésithérapeutes a ouvert le 7 décembre 2026 dans trois États indiens. Formulaire, documents à préparer et points non publiés.",
+        faq: [
+          {
+            q: "Combien de temps l'inscription NCAHP est-elle valable ?",
+            a: "Cinq ans pour l'inscription ordinaire faite avec le formulaire R-1.",
+          },
+          {
+            q: "L'inscription est-elle ouverte dans tous les États ?",
+            a: "Non. Au 25 décembre 2026, le portail couvrait l'Himachal Pradesh, le Gujarat et le Karnataka. Là où aucun conseil d'État ne fonctionne, l'inscription directe au registre central est possible.",
+          },
+          {
+            q: "Quelle est la date limite d'inscription ?",
+            a: "Nous n'avons trouvé aucune date publiée au 25 décembre 2026. Fiez-vous au portail officiel, pas à un message transféré.",
+          },
+          {
+            q: "Peut-on s'inscrire avec un diplôme inférieur à la licence ?",
+            a: "La loi de 2021 demande au moins une licence pour les professionnels de santé. Si vous exercez avec une autre qualification, interrogez l'assistance sur l'article 38 avant de payer quoi que ce soit.",
+          },
+        ],
         sections: [
           {
-            heading: "Où le portail fonctionne-t-il ?",
-            paragraphs: ["Au 7 décembre 2026, dans trois États : Himachal Pradesh, Gujarat et Karnataka. Un Conseil d'État peut figurer dans la liste du portail sans que le portail y soit encore opérationnel. Ailleurs, demandez à votre Conseil d'État quelle voie suivre : les pages officielles lues ne le disent pas.", "Le règlement d'enregistrement, publié au Journal officiel indien le 15 septembre 2026, ajoute deux points : on n'est autorisé à exercer une profession reconnue qu'après enregistrement, et les professionnels d'un État ou territoire sans conseil d'État en fonction peuvent s'inscrire directement au registre central."],
-          },
-          {
-            heading: "Quelles pièces préparer (formulaire R-1) ?",
-            paragraphs: ["Le formulaire R-1 concerne les ressortissants indiens diplômés en Inde."],
-            bullets: [
-              "Photo sur fond blanc et pièce d'identité (Aadhaar, passeport ou carte d'électeur).",
-              "Certificats de la 10e et de la 12e année.",
-              "Diplôme de physiothérapie et relevé de notes.",
-              "Certificat médical d'aptitude, lorsqu'il s'applique.",
-              "Selon le cas : justificatif de domicile, attestation de stage, expérience, changement de nom.",
-            ],
-          },
-          {
-            heading: "Combien ça coûte et jusqu'à quand ?",
-            paragraphs: ["Des frais sont prévus et ne sont en principe pas remboursables. Les pages officielles lues n'indiquent ni leur montant ni une date limite ; la loi laisse les frais à chaque État. Ne vous fiez pas aux montants qui circulent sans les vérifier auprès de votre Conseil."],
-          },
-          {
-            heading: "Que dit la loi de 2021 ?",
+            heading: "Où peut-on s'inscrire aujourd'hui ?",
             paragraphs: [
-              "Elle décrit le physiothérapeute comme un praticien qui peut exercer de façon indépendante ou en équipe, avec au minimum un diplôme de niveau licence.",
-              "Elle réserve l'exercice des professions reconnues aux personnes enregistrées, et prévoit pour celles qui exerçaient déjà une inscription provisoire dans un délai fixé par règlement (article 38). Au 11 novembre 2026, le règlement sur l'inscription provisoire était encore un projet. Faites vérifier votre situation.",
+              "Dans trois États : Himachal Pradesh, Gujarat et Karnataka. Le portail y a ouvert le 7 décembre 2026, après la publication du règlement au journal officiel le 15 septembre 2026.",
+              "Le numéro d'assistance du portail était le +91 7290009950, de 9 h à 17 h, lors de notre vérification du 26 décembre 2026.",
+            ],
+            table: {
+              columns: ["Votre situation", "Que faire"],
+              rows: [
+                ["Vous habitez dans l'un des trois États", "déposer la demande sur le portail, par votre État de domicile"],
+                ["Le conseil de votre État ne fonctionne pas encore", "s'inscrire directement au registre central est possible"],
+                ["Vous êtes diplômé à l'étranger ou non indien", "le formulaire R-1 n'est pas pour vous ; demandez le bon à l'assistance du portail"],
+              ],
+            },
+          },
+          {
+            heading: "Quels documents pour le formulaire R-1 ?",
+            paragraphs: [
+              "Le formulaire R-1 est l'inscription ordinaire des Indiens diplômés en Inde. Numérisez ces pièces avant de commencer.",
+              "Selon votre cas, ajoutez un certificat d'aptitude médicale, un justificatif de domicile, l'attestation de stage, une preuve d'expérience ou de changement de nom.",
+              "Vérifiez que votre nom est écrit de la même façon partout. Sinon, préparez d'abord la preuve du changement de nom.",
+            ],
+            bullets: [
+              "Une photo sur fond blanc",
+              "Une pièce d'identité : Aadhaar, passeport ou carte d'électeur",
+              "Les certificats de fin de classe 10 et de classe 12",
+              "Votre diplôme et votre relevé de notes",
             ],
           },
           {
-            heading: "Et les exercices à domicile de vos patients ?",
-            paragraphs: ["EasyPhysio est gratuit pour le physiothérapeute : programme en vidéo, suivi des séances et de la douleur. Il ne s'occupe pas de l'enregistrement professionnel et n'est pas lié au NCAHP. Voir [les logiciels d'exercices en Inde](/guides/logiciel-exercices-kine-inde)."],
+            heading: "Combien cela coûte-t-il, et y a-t-il une date limite ?",
+            paragraphs: [
+              "Nous n'avons trouvé ni l'un ni l'autre au 25 décembre 2026. Les frais ne sont pas remboursables, mais les instructions lues ne donnent aucun montant ni aucune date de clôture.",
+              "Méfiez-vous d'un site ou d'un intermédiaire qui annonce un tarif ou une dernière date sans lien vers le portail officiel. Le site ncahp.org appartient à un organisme américain sans rapport.",
+            ],
+          },
+          {
+            heading: "Que dit la loi de 2021 sur les kinésithérapeutes ?",
+            paragraphs: [
+              "La loi qui crée cette commission nationale (NCAHP Act) range les kinésithérapeutes parmi les professionnels de santé. Elle demande au moins une licence (bachelor) et précise qu'ils peuvent exercer de façon indépendante.",
+              "Elle prévoit aussi, à son article 38, une inscription provisoire pour ceux qui exercent déjà. Au 11 novembre 2026, les règles d'application étaient encore un projet.",
+            ],
+          },
+          {
+            heading: "Que faire en attendant l'ouverture dans votre État ?",
+            paragraphs: [
+            ],
+            bullets: [
+              "Rassemblez et numérisez les documents ci-dessus dans un seul dossier.",
+              "Demandez dès maintenant à votre école un relevé de notes manquant.",
+              "Notez votre État de domicile : la demande passe par lui.",
+              "Regardez le portail une fois par mois et gardez une capture des instructions, avec la date.",
+            ],
+          },
+          {
+            heading: "L'inscription change-t-elle les exercices à la maison ?",
+            paragraphs: [
+              "Rien de ce que nous avons lu dans ces textes ne traite des logiciels d'exercices. Si vous envoyez des programmes sur téléphone, les règles sur les [données de patients en Inde](/guides/donnees-patients-physiotherapie-inde) comptent davantage.",
+              "EasyPhysio est notre outil pour cela : gratuit pour le kinésithérapeute, avec des exercices filmés et des séances cochées par le patient. Vous pouvez lire la [page Inde](/en/home-exercise-software/india) (en anglais), essayer la [démo](/demo) ou comparer avec [d'autres logiciels d'exercices en Inde](/guides/logiciel-exercices-kine-inde).",
+            ],
           },
         ],
         sources: [
@@ -2359,40 +2639,92 @@ export const OVERSEAS_GUIDES: Guide[] = [
       },
       en: {
         title: "NCAHP registration for physiotherapists: the Swasthya Sangam portal",
-        seoTitle: "NCAHP registration for physiotherapists (2026)",
-        summary: "The Swasthya Sangam portal opened on 7 December 2026. At launch it works only in Himachal Pradesh, Gujarat and Karnataka, with other states to follow. You file Form R-1 through the state where you are domiciled, and registration is valid for five years.",
+        seoTitle:
+          "NCAHP registration for physiotherapists: 2026 guide",
+        summary:
+          "Physiotherapists in India register on the Swasthya Sangam portal, opened on 7 December 2026 for Himachal Pradesh, Gujarat and Karnataka. Indian nationals with an Indian qualification use Form R-1. Registration lasts five years. We found no published fee or deadline on 25 December 2026.",
         description: "Who it covers, which states the portal works in, which documents to prepare and what the 2021 Act says about independent practice.",
-        seoDescription: "NCAHP registration for physiotherapists: which states are live on Swasthya Sangam, Form R-1 documents and how long it lasts.",
+        seoDescription:
+          "NCAHP registration opened on 7 December 2026 in three Indian states. Which form a physiotherapist needs, the documents to scan and what is still unpublished.",
+        faq: [
+          {
+            q: "How long is NCAHP registration valid?",
+            a: "Five years for the regular registration made with Form R-1.",
+          },
+          {
+            q: "Is NCAHP registration open in every state?",
+            a: "No. On 25 December 2026 the portal covered Himachal Pradesh, Gujarat and Karnataka. Where no State Council works yet, direct registration with the Central Register is possible.",
+          },
+          {
+            q: "What is the last date for registration?",
+            a: "We found no published deadline on 25 December 2026. Rely on the official portal and not on a forwarded message.",
+          },
+          {
+            q: "Can a diploma holder register as a physiotherapist?",
+            a: "The 2021 Act asks for at least a bachelor's degree for healthcare professionals. If you practise with another qualification, ask the helpdesk about section 38 before you pay anything.",
+          },
+        ],
         sections: [
           {
-            heading: "Which states are live?",
-            paragraphs: ["As of 7 December 2026, three: Himachal Pradesh, Gujarat and Karnataka. A State Council can appear in the portal's list without the portal being operational there yet. Elsewhere, ask your State Council which route to use: the official pages we read do not say.", "The registration regulations, gazetted on 15 September 2026, add two points: a person is entitled to practise a recognised profession only after registering, and professionals living in a State or Union Territory with no functioning State Council may register directly with the Central Register."],
-          },
-          {
-            heading: "Which documents for Form R-1?",
-            paragraphs: ["Form R-1 is regular registration for Indian nationals with an Indian qualification."],
-            bullets: [
-              "A photo on a white background and an ID (Aadhaar, passport or voter ID).",
-              "Class 10 and class 12 certificates.",
-              "Your physiotherapy qualification certificate and transcript.",
-              "A medical fitness certificate, wherever applicable.",
-              "Where applicable: proof of residence, internship or practice certificate, experience, name change.",
-            ],
-          },
-          {
-            heading: "What is the fee, and is there a deadline?",
-            paragraphs: ["There is a fee, non-refundable except as otherwise provided. The official pages we read show neither the amount nor a deadline, and the Act leaves fees to each state. Check any figure you see with your State Council."],
-          },
-          {
-            heading: "What does the 2021 Act say?",
+            heading: "Where can physiotherapists register today?",
             paragraphs: [
-              "It describes a physiotherapy professional who can practise independently or as part of a multi-disciplinary team, with at least a bachelor's degree.",
-              "It also limits practice in the recognised categories to registered professionals, and lets people already practising be provisionally registered within a period set by regulations (section 38). On 11 November 2026 the provisional registration rules were still a draft. Check your own position.",
+              "In three states: Himachal Pradesh, Gujarat and Karnataka. The portal opened there on 7 December 2026, after the regulations were published in the official gazette on 15 September 2026.",
+              "The portal's helpdesk number was +91 7290009950, from 9 am to 5 pm, when we checked on 26 December 2026.",
+            ],
+            table: {
+              columns: ["Your situation", "What to do"],
+              rows: [
+                ["You live in one of the three states", "apply on the portal through your state of domicile"],
+                ["Your State Council does not work yet", "you may register directly with the Central Register"],
+                ["You trained abroad or are not an Indian national", "Form R-1 is not for you; ask the portal helpdesk which form applies"],
+              ],
+            },
+          },
+          {
+            heading: "Which documents do you need for Form R-1?",
+            paragraphs: [
+              "Form R-1 is the regular registration for Indian nationals with an Indian qualification. Scan these before you start.",
+              "If they apply to you, add a medical fitness certificate, proof of residence, internship certificate, proof of experience and proof of a name change.",
+              "Check that your name is spelled the same way on every document. If it is not, prepare the proof of name change first.",
+            ],
+            bullets: [
+              "A photo on a white background",
+              "Proof of identity: Aadhaar, passport or voter ID",
+              "Class 10 and class 12 certificates",
+              "Your qualification certificate and transcript",
             ],
           },
           {
-            heading: "And your patients' home exercises?",
-            paragraphs: ["EasyPhysio is free for the physiotherapist: video programmes, sessions done and pain reported. It does not handle professional registration and has no link with NCAHP. See [physiotherapy exercise software in India](/guides/logiciel-exercices-kine-inde)."],
+            heading: "How much does it cost, and is there a deadline?",
+            paragraphs: [
+              "We found neither on 25 December 2026. The fee is not refundable, but the instructions we read give no amount. They give no closing date either.",
+              "Be careful with any site or agent who quotes a fee or a last date without a link to the official portal. The site ncahp.org belongs to an unrelated body in the United States.",
+            ],
+          },
+          {
+            heading: "What does the 2021 Act say about physiotherapists?",
+            paragraphs: [
+              "The National Commission for Allied and Healthcare Professions Act places physiotherapists among healthcare professionals. The law asks for at least a bachelor's degree and says they may practise independently.",
+              "It also provides for provisional registration of people already in practice, in section 38. On 11 November 2026 the rules for that were still a draft.",
+            ],
+          },
+          {
+            heading: "What can you do while you wait for your state?",
+            paragraphs: [
+            ],
+            bullets: [
+              "Gather and scan the documents above, in one folder.",
+              "Ask your college for a missing transcript now.",
+              "Note your state of domicile, since the application goes through it.",
+              "Look at the portal once a month and keep a screenshot of the instructions, with the date.",
+            ],
+          },
+          {
+            heading: "Does registration change how you give home exercises?",
+            paragraphs: [
+              "Nothing we read in these texts deals with exercise software. If you share programmes on a phone, the rules on [patient data in India](/guides/donnees-patients-physiotherapie-inde) matter more.",
+              "EasyPhysio is our tool for that: free for the physiotherapist, with filmed exercises and sessions ticked off by the patient. You can read the [India page](/en/home-exercise-software/india), try the [demo](/demo) or compare it with [other exercise software in India](/guides/logiciel-exercices-kine-inde).",
+            ],
           },
         ],
         sources: [
