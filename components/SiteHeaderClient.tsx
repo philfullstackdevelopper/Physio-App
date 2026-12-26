@@ -160,7 +160,7 @@ export default function SiteHeaderClient({ signedIn }: { signedIn: boolean }) {
                 la pastille défilée (1000 px) n'a pas la place — et pas sur
                 téléphone, où l'en-tête est déjà plein (il est alors dans le
                 pied de page). */}
-            {!scrolled && <LanguageSwitcher className="max-sm:hidden" />}
+            {!scrolled && <LanguageSwitcher className="max-sm:hidden max-[600px]:hidden" />}
             <Link
               href={isSignedIn ? "/dashboard" : "/login"}
               // Connexion : préparée d'avance. L'espace privé (données de santé) :
