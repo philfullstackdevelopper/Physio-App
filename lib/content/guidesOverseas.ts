@@ -42,6 +42,20 @@ const IN_PIB = "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2346613";
 const IN_PORTAL = "https://swasthyasangam.ncahp.gov.in/ncahp/ApplicationInstructions";
 const IN_ACT = "https://cdnbbsr.s3waas.gov.in/s3feecee9f1643651799ede2740927317a/uploads/2025/07/202507151122014282.pdf";
 
+const V_PHYSITRACK = "https://www.physitrack.com/security";
+const V_PHYSITRACK_BAA = "https://www.physitrack.com/legal/sign-a-business-associate-agreement-baa";
+const V_SIMPLESET = "https://www.simpleset.net/priv/priv.html";
+const V_SIMPLESET_TOS = "https://www.simpleset.net/tos/tos.html";
+const V_JANE = "https://jane.app/security-and-trust";
+const V_CLINIKO = "https://cliniko.com/security/";
+const V_MEDBRIDGE = "https://www.medbridge.com/privacy";
+const V_MEDBRIDGE_TOS = "https://www.medbridge.com/terms";
+const V_REHABGURU = "https://rehabguru.com/trust/security";
+const V_PHYDEO = "https://phydeo.com/confidentialite/";
+const CAI = "https://www.cai.gouv.qc.ca/protection-renseignements-personnels/information-entreprises-privees/utilisation-communication-renseignements-personnels";
+const AB_PIA = "https://oipc.ab.ca/privacy-impact-assessments/";
+const BC_OIPC = "https://www.oipc.bc.ca/for-private-organizations/";
+
 export const OVERSEAS_GUIDES: Guide[] = [
   {
     slug: "nombre-physiotherapeutes-dans-le-monde",
@@ -186,7 +200,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
     slug: "remboursement-kine-australie-medicare",
     audience: "kine",
     published: "2026-12-25",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "Kiné en Australie : ce que Medicare rembourse en 2026 (item 10960)",
@@ -194,27 +208,64 @@ export const OVERSEAS_GUIDES: Guide[] = [
         summary: "En Australie, l'item 10960 de Medicare a un tarif de 74,55 AUD, remboursé 63,40 AUD, pour une séance d'au moins 20 minutes, avec un maximum de 5 par année civile dans le cadre d'un plan pour maladie chronique.",
         description: "Item Medicare 10960 pour la physiothérapie : tarif et remboursement au 1er juillet 2026, conditions, plan du médecin et lettre d'adressage.",
         seoDescription: "Item Medicare 10960 : 74,55 AUD, remboursé 63,40 AUD, 5 séances par an sous conditions. Sources officielles.",
+        faq: [
+          { q: "Combien Medicare rembourse-t-il une séance de kiné en 2026 ?", a: "63,40 A$ pour l'item 10960, soit 85 % du tarif de référence de 74,55 A$, à jour au 1er juillet 2026." },
+          { q: "Combien de séances sont remboursées par an ?", a: "Jusqu'à 5 actes par année civile, comptés avec les autres actes paramédicaux du groupe." },
+          { q: "Faut-il une lettre d'un médecin ?", a: "Oui. Il faut une lettre d'adressage, et la kinésithérapie doit être recommandée dans votre plan." },
+          { q: "Mon ancien Team Care Arrangement est-il encore valable ?", a: "Oui, jusqu'au 30 juin 2027. Ensuite, il faut un GP chronic condition management plan." },
+          { q: "Que se passe-t-il après la cinquième séance ?", a: "Medicare ne verse plus rien à ce titre jusqu'au 1er janvier. Vous payez le prix entier du cabinet." },
+        ],
         sections: [
           {
-            heading: "Le montant",
-            paragraphs: ["Depuis le 1er juillet 2026, l'item 10960 a un tarif de référence de 74,55 AUD. Medicare rembourse 85 %, soit 63,40 AUD. Le cabinet fixe son prix : la différence reste à la charge du patient."],
+            heading: "Ce que Medicare rend, et ce qui reste à payer",
+            paragraphs: ["Le tarif de référence de l'item 10960 est de 74,55 A$ depuis le 1er juillet 2026. Medicare en verse 85 %, soit 63,40 A$, quel que soit le prix du cabinet. Le reste est à votre charge. Les prix ci-dessous sont des exemples, pour montrer le calcul :"],
+            table: {
+              columns: ["Si le cabinet demande", "Medicare verse", "Vous payez par séance", "Vous payez pour 5 séances"],
+              rows: [
+                ["63,40 A$ (bulk billing)", "63,40 A$", "0 A$", "0 A$"],
+                ["80 A$", "63,40 A$", "16,60 A$", "83 A$"],
+                ["100 A$", "63,40 A$", "36,60 A$", "183 A$"],
+                ["120 A$", "63,40 A$", "56,60 A$", "283 A$"],
+              ],
+            },
           },
           {
-            heading: "Les conditions",
-            paragraphs: ["Cet item n'ouvre pas la kinésithérapie à tout le monde."],
-            bullets: [
-              "le patient a une maladie chronique et des besoins complexes, suivis par son médecin avec un plan de prise en charge ;",
-              "la séance de physiothérapie est recommandée dans ce plan ;",
-              "la séance dure au moins 20 minutes ;",
-              "au plus 5 actes par année civile, partagés avec les autres professions paramédicales du même groupe.",
-            ],
-          },
-          {
-            heading: "Le plan et la lettre d'adressage",
+            heading: "Cinq séances par an, partagées avec d'autres professions",
             paragraphs: [
-              "Depuis juillet 2025, il s'agit d'un plan de gestion de maladie chronique du médecin généraliste, préparé ou revu dans les 18 derniers mois. Les anciens plans (GPMP et TCA) restent valables jusqu'au 30 juin 2027.",
-              "Le patient a besoin d'une lettre d'adressage, valable 18 mois à partir du premier acte, sauf indication contraire du médecin.",
+              "La limite est de 5 actes par année civile, soit 317 A$ au total. Ils sont comptés avec les autres actes paramédicaux du groupe et avec les items de téléconsultation 93000 et 93013. Deux rendez-vous chez un podologue dans le même plan en laissent trois pour le kiné.",
+              "Le compteur repart le 1er janvier. Avant de réserver, demandez au cabinet combien il vous en reste.",
             ],
+          },
+          {
+            heading: "Qui y a droit",
+            paragraphs: ["Ce n'est pas un remboursement pour toute séance de kiné. Il faut remplir toutes ces conditions :"],
+            bullets: [
+              "avoir une maladie chronique et des besoins de soins complexes, suivis par un médecin dans un plan de soins ;",
+              "que la kinésithérapie soit recommandée dans ce plan ;",
+              "avoir une lettre d'adressage ;",
+              "que la séance dure au moins 20 minutes.",
+            ],
+          },
+          {
+            heading: "Le plan et l'adressage : quelles dates comptent",
+            paragraphs: [
+              "Depuis juillet 2025, on passe en général par un « GP chronic condition management plan ». Il doit avoir été établi ou revu dans les 18 derniers mois. Les anciens GP Management Plans et Team Care Arrangements restent valables jusqu'au 30 juin 2027.",
+              "La lettre d'adressage a son propre délai : 18 mois à partir du premier acte, sauf si le médecin écrit autre chose. Une lettre peut être encore valable alors que le plan ne l'est plus : vérifiez les deux.",
+            ],
+          },
+          {
+            heading: "Quatre questions à poser avant de réserver",
+            bullets: [
+              "Pratiquez-vous le « bulk billing » pour l'item 10960, ou y a-t-il un reste à payer ? Combien ?",
+              "Combien de mes cinq actes me reste-t-il cette année ?",
+              "Mon plan est-il assez récent, et avez-vous la lettre d'adressage ?",
+              "La séance durera-t-elle au moins 20 minutes ?",
+            ],
+            paragraphs: ["Un appel suffit, et il évite une facture inattendue."],
+          },
+          {
+            heading: "Pour les kinés : une application d'exercices compte-t-elle ?",
+            paragraphs: ["L'item 10960 paie une séance. Ne dites pas à un patient qu'une application d'exercices, ou le temps que vous y passez, peut être facturé à ce titre. EasyPhysio, que nous éditons, est séparé de Medicare : voyez [notre page pour les kinés d'Australie](/home-exercise-software/australia) et [où stocker les données des patients](/guides/donnees-patients-hors-australie)."],
           },
         ],
         sources: [
@@ -229,36 +280,64 @@ export const OVERSEAS_GUIDES: Guide[] = [
         summary: "MBS item 10960 has a schedule fee of A$74.55 and a benefit of A$63.40 (85%) for a physiotherapy attendance of at least 20 minutes, up to 5 services per calendar year under a chronic condition management plan.",
         faq: [
           { q: "How much is the Medicare rebate for physio in 2026?", a: "A$63.40 for item 10960, which is 85% of the schedule fee of A$74.55, updated 1 July 2026." },
-          { q: "How many physio sessions can I claim on Medicare?", a: "Up to 5 services per calendar year under item 10960 and related allied health items, counted together." },
-          { q: "Do I need a referral?", a: "Yes. You need a referral from a doctor and the service must be recommended in your plan." },
+          { q: "How many physio sessions can I claim on Medicare?", a: "Up to 5 services per calendar year, counted together with the other allied health items in the group." },
+          { q: "Do I need a referral?", a: "Yes. You need a referral letter, and physiotherapy must be recommended in your plan." },
+          { q: "Is my old Team Care Arrangement still valid?", a: "Yes, until 30 June 2027. After that you need a GP chronic condition management plan." },
+          { q: "What happens after the fifth visit?", a: "Medicare pays nothing more under this item until 1 January. You pay the clinic's full fee." },
         ],
         description: "Medicare item 10960 for physiotherapy: the fee and rebate from 1 July 2026, who is eligible, the GP plan and the referral letter.",
         seoDescription: "Medicare item 10960: fee A$74.55, rebate A$63.40, 5 services a year with a GP plan. Official sources.",
         sections: [
           {
-            heading: "The amount",
-            paragraphs: ["The schedule fee for item 10960 is A$74.55 from 1 July 2026 and the benefit is 85%, A$63.40. The practice sets its own price, so the patient pays any difference. The item page also lists an Extended Medicare Safety Net cap of A$223.65."],
+            heading: "What you get back, and what you still pay",
+            paragraphs: ["The schedule fee for item 10960 is A$74.55 from 1 July 2026. Medicare pays 85% of it, A$63.40, whatever the clinic charges. The rest is the gap. The fees below are examples, to show the sum:"],
+            table: {
+              columns: ["If the clinic charges", "Medicare pays", "You pay per visit", "You pay for 5 visits"],
+              rows: [
+                ["A$63.40 (bulk billed)", "A$63.40", "A$0", "A$0"],
+                ["A$80", "A$63.40", "A$16.60", "A$83"],
+                ["A$100", "A$63.40", "A$36.60", "A$183"],
+                ["A$120", "A$63.40", "A$56.60", "A$283"],
+              ],
+            },
           },
           {
-            heading: "Who is eligible",
-            paragraphs: ["This is not a general physiotherapy rebate. All of these apply:"],
-            bullets: [
-              "the patient has a chronic condition and complex care needs, managed by a medical practitioner under a care plan;",
-              "physiotherapy is recommended in that plan;",
-              "the attendance lasts at least 20 minutes;",
-              "no more than 5 services in a calendar year, counted together with the other allied health items in the group and telehealth items 93000 and 93013.",
-            ],
-          },
-          {
-            heading: "The plan and the referral",
+            heading: "Five visits a year, shared with other professions",
             paragraphs: [
-              "Since July 2025 the usual route is a GP chronic condition management plan, prepared or reviewed in the last 18 months. Older GP Management Plans and Team Care Arrangements keep working until 30 June 2027.",
-              "Patients need a referral letter. It is valid for 18 months from the first service unless the referrer says otherwise.",
+              "The limit is 5 services per calendar year, so A$317 in total. They are counted together with the other allied health items in the group and with telehealth items 93000 and 93013. Two visits to a podiatrist under the same plan leave three for physiotherapy.",
+              "The count starts again on 1 January. Before you book, ask the clinic how many you have left.",
             ],
           },
           {
-            heading: "Does a home exercise app count?",
-            paragraphs: ["Item 10960 pays for an attendance. Don't tell a patient that a home exercise app or the time you spend on it can be claimed under it. EasyPhysio, which we make, is separate from Medicare: see [home exercise software for Australian physios](/en/home-exercise-software/australia)."],
+            heading: "Who can claim",
+            paragraphs: ["This isn't a rebate for every physio visit. All of these must be true:"],
+            bullets: [
+              "you have a chronic condition and complex care needs, managed by a medical practitioner under a care plan;",
+              "physiotherapy is recommended in that plan;",
+              "you have a referral letter;",
+              "the visit lasts at least 20 minutes.",
+            ],
+          },
+          {
+            heading: "The plan and the referral: which dates count",
+            paragraphs: [
+              "Since July 2025 the usual route is a GP chronic condition management plan. It must have been prepared or reviewed in the last 18 months. Older GP Management Plans and Team Care Arrangements keep working until 30 June 2027.",
+              "The referral letter has its own clock: 18 months from the first service, unless the referrer writes something else. A letter can still be valid when the plan is not, so check both.",
+            ],
+          },
+          {
+            heading: "Four questions to ask before you book",
+            bullets: [
+              "Do you bulk bill item 10960, or is there a gap? How much?",
+              "How many of my five services are left this year?",
+              "Is my plan recent enough, and do you have the referral letter?",
+              "Will the visit last at least 20 minutes?",
+            ],
+            paragraphs: ["The answers fit in one phone call, and they spare you a bill you didn't expect."],
+          },
+          {
+            heading: "For physios: does a home exercise app count?",
+            paragraphs: ["Item 10960 pays for an attendance. Don't tell a patient that a home exercise app, or the time you spend on it, can be claimed under it. EasyPhysio, which we make, is separate from Medicare: see [home exercise software for Australian physios](/home-exercise-software/australia) and [where patient data may be stored](/guides/donnees-patients-hors-australie)."],
           },
         ],
         sources: [
@@ -2345,7 +2424,7 @@ OVERSEAS_GUIDES.push(
     slug: "donnees-patients-hors-australie",
     audience: "kine",
     published: "2026-12-25",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "Physiothérapeute en Australie : envoyer des données de patients hors du pays",
@@ -2367,6 +2446,38 @@ OVERSEAS_GUIDES.push(
             ],
           },
           {
+            heading: "Un exemple : un logiciel d'exercices hébergé en France",
+            paragraphs: ["Prenons un cabinet de Brisbane qui veut envoyer des programmes avec un outil européen. Voici ce que chaque point de la loi devient dans son dossier."],
+            table: {
+              columns: ["Point de la loi", "Ce que le cabinet garde par écrit"],
+              rows: [
+                ["Mesures raisonnables (APP 8.1)", "Les réponses de l'éditeur aux quatre questions ci-dessous, datées"],
+                ["Responsabilité (article 16C)", "Le nom de la personne qui suit ce fournisseur, et la marche à suivre en cas d'incident"],
+                ["Loi comparable (APP 8.2(a))", "L'avis d'un conseil si le cabinet veut s'appuyer dessus, sinon rien : l'APP 8.1 s'applique"],
+                ["Consentement (APP 8.2(b))", "La phrase exacte lue par le patient, et la trace de son accord"],
+                ["Le moins de données possible", "Un prénom et un programme suffisent souvent : pas de compte rendu ni de numéro Medicare"],
+              ],
+            },
+          },
+          {
+            heading: "Où les outils courants gardent les données",
+            paragraphs: [
+              "Lu sur le site de chaque éditeur le 26 décembre 2026. Si les données restent à Sydney, la question de l'envoi à l'étranger se pose surtout pour les sous-traitants.",
+            ],
+            table: {
+              columns: ["Outil", "Lieu des données", "À noter"],
+              rows: [
+                ["Physitrack", "Sydney (espace australien)", "Vérifiez que votre compte est bien sur cet espace"],
+                ["Cliniko", "Australie", "Aussi Canada, Royaume-Uni, Irlande"],
+                ["Jane", "Sydney", "Selon le pays choisi à l'inscription"],
+                ["SimpleSet", "Canada", "Toutes les données clients, sauvegardes comprises"],
+                ["Rehab Guru", "Londres", "Un autre lieu est possible avec l'offre Enterprise"],
+                ["MedBridge", "États-Unis", "Ses conditions interdisent d'écrire des données de santé dans les programmes"],
+                ["EasyPhysio", "France", "Connexion par un service aux États-Unis"],
+              ],
+            },
+          },
+          {
             heading: "Les questions à poser à un logiciel",
             paragraphs: ["Posez-les par écrit et gardez les réponses :"],
             bullets: [
@@ -2380,15 +2491,25 @@ OVERSEAS_GUIDES.push(
             heading: "Et EasyPhysio ?",
             paragraphs: [
               "Les données de santé et de suivi sont hébergées en France, sous le RGPD, chez un [hébergeur certifié pour les données de santé](/guides/appli-kine-hebergement-hds). La connexion (nom et adresse e-mail) passe par Clerk, une société américaine, et les paiements par Stripe.",
-              "Deux limites : nous ne proposons pas de contrat de traitement prêt à signer adapté au droit australien, et nous n'affirmons pas que le droit français remplit l'exception de l'APP 8.2. C'est à vous, ou à votre conseil, d'en juger.",
+              "Deux limites : nous ne proposons pas de contrat de traitement prêt à signer adapté au droit australien, et nous n'affirmons pas que le droit français remplit l'exception de l'APP 8.2. C'est à vous, ou à votre conseil, d'en juger. Si vous voulez des données à Sydney, regardez plutôt [Physitrack](/guides/alternative-physitrack). Le reste est présenté sur la page [logiciel d'exercices en Australie](/home-exercise-software/australia).",
             ],
           },
         ],
         faq: [
           { q: "Puis-je utiliser un logiciel dont les données sont en Europe ?", a: "La loi ne l'interdit pas en soi. Elle vous demande des mesures raisonnables avant de communiquer les données, et peut vous tenir responsable des manquements du destinataire." },
           { q: "Le consentement du patient suffit-il ?", a: "Seulement sous les conditions de l'APP 8.2(b) : l'informer expressément que l'APP 8.1 ne s'appliquera pas, puis obtenir son accord. Demandez conseil avant de vous y fier." },
+          { q: "Un petit cabinet est-il dispensé ?", a: "Non, s'il fournit un service de santé et détient des informations de santé. L'exception des petites entreprises (article 6D) ne le couvre pas, même pour une personne seule." },
+          { q: "Envoyer une vidéo par e-mail, est-ce concerné ?", a: "Oui, si le message permet d'identifier le patient et passe par un service à l'étranger. Le guide sur [l'envoi d'exercices en vidéo](/guides/envoyer-exercices-video-patient) compare les moyens courants." },
         ],
-        sources: [{ label: "Privacy Act 1988, APP 8 et articles 6D et 16C (lu le 25/12/2026)", url: APP8 }],
+        sources: [
+          { label: "Privacy Act 1988, APP 8 et articles 6D et 16C (lu le 25/12/2026)", url: APP8 },
+          { label: "Physitrack : sécurité (lu le 26/12/2026)", url: V_PHYSITRACK },
+          { label: "Cliniko : sécurité (lu le 26/12/2026)", url: V_CLINIKO },
+          { label: "Jane : sécurité (lu le 26/12/2026)", url: V_JANE },
+          { label: "SimpleSet : confidentialité (lu le 26/12/2026)", url: V_SIMPLESET },
+          { label: "Rehab Guru : sécurité (lu le 26/12/2026)", url: V_REHABGURU },
+          { label: "MedBridge : confidentialité (lu le 26/12/2026)", url: V_MEDBRIDGE },
+        ],
       },
       en: {
         title: "Physiotherapists in Australia: sending patient data overseas",
@@ -2410,6 +2531,38 @@ OVERSEAS_GUIDES.push(
             ],
           },
           {
+            heading: "An example: exercise software hosted in France",
+            paragraphs: ["Take a Brisbane practice that wants to send programs with a European tool. This is what each point of the Act becomes in its file."],
+            table: {
+              columns: ["Point of the Act", "What the practice keeps in writing"],
+              rows: [
+                ["Reasonable steps (APP 8.1)", "The vendor's dated answers to the four questions below"],
+                ["Accountability (section 16C)", "Who looks after this vendor, and what to do if there is a breach"],
+                ["Similar law (APP 8.2(a))", "An adviser's opinion if the practice wants to rely on it. Otherwise APP 8.1 applies"],
+                ["Consent (APP 8.2(b))", "The exact sentence the patient read, and a record that they agreed"],
+                ["As little data as possible", "A first name and a program are often enough: no clinical letters, no Medicare number"],
+              ],
+            },
+          },
+          {
+            heading: "Where the usual tools keep the data",
+            paragraphs: [
+              "Read on each company's own site on 26 December 2026. If the data stays in Sydney, the overseas question is mostly about the subcontractors.",
+            ],
+            table: {
+              columns: ["Tool", "Where the data is", "Worth knowing"],
+              rows: [
+                ["Physitrack", "Sydney (Australian instance)", "Check that your account really is on that instance"],
+                ["Cliniko", "Australia", "Also Canada, UK and Ireland"],
+                ["Jane", "Sydney", "Follows the country chosen at sign-up"],
+                ["SimpleSet", "Canada", "All customer data, backups included"],
+                ["Rehab Guru", "London", "Another location is possible on the Enterprise plan"],
+                ["MedBridge", "United States", "Its terms forbid health information in exercise programs"],
+                ["EasyPhysio", "France", "Sign-in through a US service"],
+              ],
+            },
+          },
+          {
             heading: "Questions to put to a software vendor",
             paragraphs: ["Ask in writing and keep the answers:"],
             bullets: [
@@ -2423,15 +2576,25 @@ OVERSEAS_GUIDES.push(
             heading: "What about EasyPhysio?",
             paragraphs: [
               "Health and follow-up data are held in France, under the GDPR, with a [host certified for health data](/guides/appli-kine-hebergement-hds). Sign-in (name and e-mail address) is handled by Clerk, a United States company, and payments by Stripe.",
-              "Two limits: we have no ready-made processing agreement drafted for Australian law, and we do not claim that French law meets the APP 8.2 exception. That is for you or your adviser to judge. More on [exercise software in Australia](/home-exercise-software/australia).",
+              "Two limits: we have no ready-made processing agreement drafted for Australian law, and we do not claim that French law meets the APP 8.2 exception. That is for you or your adviser to judge. If you want the data in Sydney, look at [Physitrack](/guides/alternative-physitrack) instead. The rest is on our page about [exercise software in Australia](/home-exercise-software/australia).",
             ],
           },
         ],
         faq: [
           { q: "Can I use software that keeps data in Europe?", a: "The Act does not ban it as such. It asks for reasonable steps before you disclose the information, and can hold you accountable for the recipient's breaches." },
           { q: "Is patient consent enough?", a: "Only on the terms of APP 8.2(b): you tell the person expressly that APP 8.1 will not apply, and they then consent. Take advice before relying on it." },
+          { q: "Is a small practice exempt?", a: "Not if it provides a health service and holds health information. The small business exemption (section 6D) does not cover it, even for a sole practitioner." },
+          { q: "Does this cover e-mailing a video?", a: "Yes, if the message identifies the patient and goes through an overseas service. Our guide to [sending exercise videos](/guides/envoyer-exercices-video-patient) compares the usual ways." },
         ],
-        sources: [{ label: "Privacy Act 1988, APP 8 and sections 6D and 16C (read 25/12/2026)", url: APP8 }],
+        sources: [
+          { label: "Privacy Act 1988, APP 8 and sections 6D and 16C (read 25/12/2026)", url: APP8 },
+          { label: "Physitrack: security (read 26/12/2026)", url: V_PHYSITRACK },
+          { label: "Cliniko: security (read 26/12/2026)", url: V_CLINIKO },
+          { label: "Jane: security (read 26/12/2026)", url: V_JANE },
+          { label: "SimpleSet: privacy (read 26/12/2026)", url: V_SIMPLESET },
+          { label: "Rehab Guru: security (read 26/12/2026)", url: V_REHABGURU },
+          { label: "MedBridge: privacy (read 26/12/2026)", url: V_MEDBRIDGE },
+        ],
       },
     },
   },
@@ -2439,14 +2602,14 @@ OVERSEAS_GUIDES.push(
     slug: "donnees-patients-hors-canada",
     audience: "kine",
     published: "2026-12-25",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "Physiothérapeute au Canada : héberger des données de patients hors du pays",
         seoTitle: "Physio au Canada : données de santé à l'étranger",
         seoDescription: "Ce que disent le Commissariat fédéral et celui de l'Ontario sur les données de santé traitées hors du Canada, et quoi vérifier.",
         description: "La position du Commissariat à la protection de la vie privée du Canada et du commissaire de l'Ontario sur le traitement de données hors du pays.",
-        summary: "La loi fédérale (LPRPDE) et la loi ontarienne sur les renseignements de santé n'exigent pas, selon les textes lus ici, que les données restent au Canada. Vous restez responsable, il faut un contrat ou des garanties, et informer les patients. Information générale, pas un avis juridique.",
+        summary: "Oui, c'est possible : ni la position fédérale ni celle de l'Ontario n'exigent que les données restent au Canada. Le Québec demande une évaluation écrite avant tout envoi hors de la province, l'Alberta une évaluation déposée auprès du commissaire pour les dépositaires de santé. Dans tous les cas, vous restez responsable. Information générale, pas un avis juridique.",
         sections: [
           {
             heading: "La règle fédérale",
@@ -2463,22 +2626,75 @@ OVERSEAS_GUIDES.push(
             ],
           },
           {
-            heading: "Les autres provinces",
-            paragraphs: ["Le Québec, l'Alberta, la Colombie-Britannique et d'autres ont leurs propres textes. Cette page ne les couvre pas : vérifiez auprès de votre ordre et du commissaire de votre province avant de choisir un outil."],
+            heading: "Québec, Alberta, Colombie-Britannique : ce qui change",
+            paragraphs: [
+              "Le Québec est la province où il y a le plus à écrire avant de commencer. L'évaluation doit conclure que les renseignements seront bien protégés là où ils vont ; sans cette conclusion, pas d'envoi.",
+              "En Alberta, tout dépend de votre statut. Un dépositaire au sens de la Health Information Act dépose son évaluation avant de mettre l'outil en service. Une clinique privée soumise à la loi générale (PIPA) n'y est pas obligée, mais le commissaire la recommande.",
+            ],
+            table: {
+              columns: ["Province", "Données hors du pays", "À faire avant de commencer"],
+              rows: [
+                ["Ontario", "Permis par la PHIPA", "Vérifier les garanties, signer un contrat"],
+                ["Québec", "Permis après évaluation", "Évaluation des facteurs relatifs à la vie privée et entente écrite"],
+                ["Alberta", "À évaluer", "Évaluation déposée auprès du commissaire si vous êtes dépositaire (art. 64 HIA)"],
+                ["Colombie-Britannique", "Pas de règle claire trouvée", "Le commissaire signale des enjeux avec l'infonuagique : posez-lui la question"],
+              ],
+            },
+          },
+          {
+            heading: "Où les outils courants gardent les données",
+            paragraphs: [
+              "Voici ce que chaque éditeur écrit sur son site, lu le 26 décembre 2026. Une réponse par courriel de l'éditeur vaut mieux qu'une page web : gardez-la avec votre contrat.",
+              "Chez Physitrack et Jane, le lieu dépend de l'espace ou du pays choisi à l'inscription. Vérifiez le vôtre avant de saisir un premier patient.",
+            ],
+            table: {
+              columns: ["Outil", "Lieu des données", "À noter"],
+              rows: [
+                ["Physitrack", "Montréal (espace canadien)", "D'autres espaces sont en Europe, en Asie ou aux États-Unis"],
+                ["SimpleSet", "Montréal, sauvegardes à Calgary", "Entente prévue pour les dépositaires albertains"],
+                ["Jane", "Montréal et Calgary", "Selon le pays choisi à l'inscription"],
+                ["Cliniko", "Canada", "Aussi Australie, Royaume-Uni, Irlande"],
+                ["Phydeo", "Québec et ailleurs", "Certains fournisseurs hors Québec, notamment aux États-Unis"],
+                ["MedBridge", "États-Unis", "Ses conditions interdisent d'écrire des données de santé dans les programmes"],
+                ["EasyPhysio", "France", "Connexion par un service aux États-Unis, pas d'entente canadienne"],
+              ],
+            },
+          },
+          {
+            heading: "Les cinq questions à envoyer à l'éditeur",
+            paragraphs: ["Copiez-les dans un courriel. Les réponses remplissent l'essentiel d'une évaluation."],
+            bullets: [
+              "Dans quel pays et dans quelle ville sont les données, et où sont les sauvegardes ?",
+              "Quels sous-traitants y ont accès, et depuis quels pays ?",
+              "Quel contrat signez-vous, et couvre-t-il la loi de ma province ?",
+              "Sous quel délai me prévenez-vous en cas d'incident ?",
+              "Que deviennent les dossiers si je ferme mon compte, et puis-je les exporter ?",
+            ],
           },
           {
             heading: "Et EasyPhysio ?",
             paragraphs: [
-              "Les données de santé et de suivi sont en France, chez un [hébergeur certifié pour les données de santé](/guides/appli-kine-hebergement-hds) (certification française, pas canadienne). La connexion (nom et e-mail) passe par Clerk, aux États-Unis, et les paiements par Stripe. Nous n'avons pas de contrat de traitement prêt à signer adapté à une loi canadienne. L'application existe en français, en anglais, en allemand et en néerlandais.",
+              "Les données de santé et de suivi sont en France, chez un [hébergeur certifié pour les données de santé](/guides/appli-kine-hebergement-hds) (certification française, pas canadienne). La connexion (nom et e-mail) passe par Clerk, aux États-Unis, et les paiements par Stripe. Nous n'avons pas d'entente prête à signer pour une loi canadienne : si votre province ou votre ordre en exige une, prenez un outil hébergé au Canada, comme [SimpleSet](/guides/alternative-simpleset) ou [Physitrack](/guides/alternative-physitrack). Sinon, l'application est gratuite pour le physiothérapeute et présentée ici : [logiciel d'exercices au Canada](/home-exercise-software/canada).",
             ],
           },
         ],
         faq: [
           { q: "Dois-je demander le consentement pour un hébergement à l'étranger ?", a: "Selon les lignes directrices fédérales, pas de nouveau consentement si l'usage ne change pas, mais les personnes doivent être informées clairement. Des règles provinciales peuvent être plus strictes." },
+          { q: "Que dire au patient ?", a: "Une phrase suffit souvent dans votre formulaire d'accueil : le nom de l'outil, le pays où sont les données, et le fait que les autorités de ce pays peuvent y avoir accès selon leurs lois. Le Commissariat fédéral demande que ce soit écrit en langage clair." },
+          { q: "Un outil hébergé au Canada règle-t-il tout ?", a: "Non. Vous restez responsable du choix de l'outil, du contrat et des accès donnés à votre équipe. Un hébergement à Montréal reste aussi hors de l'Alberta ou de l'Ontario." },
         ],
         sources: [
           { label: "Commissariat à la protection de la vie privée du Canada : traitement transfrontalier (2009, lu le 25/12/2026)", url: OPC },
           { label: "IPC Ontario : questions fréquentes sur la PHIPA (lu le 25/12/2026)", url: IPC_FAQ },
+          { label: "Commission d'accès à l'information du Québec : communication hors Québec (lu le 26/12/2026)", url: CAI },
+          { label: "Commissaire de l'Alberta : évaluations des facteurs relatifs à la vie privée (lu le 26/12/2026)", url: AB_PIA },
+          { label: "Commissaire de la Colombie-Britannique : organisations privées (lu le 26/12/2026)", url: BC_OIPC },
+          { label: "Physitrack : sécurité", url: V_PHYSITRACK },
+          { label: "SimpleSet : confidentialité", url: V_SIMPLESET },
+          { label: "Jane : sécurité", url: V_JANE },
+          { label: "Cliniko : sécurité", url: V_CLINIKO },
+          { label: "Phydeo : confidentialité", url: V_PHYDEO },
+          { label: "MedBridge : confidentialité", url: V_MEDBRIDGE },
         ],
       },
       en: {
@@ -2486,7 +2702,7 @@ OVERSEAS_GUIDES.push(
         seoTitle: "Canadian physio: patient data stored abroad",
         seoDescription: "What the federal and Ontario privacy commissioners say about health information processed outside Canada, and what to check in any tool.",
         description: "The position of the Privacy Commissioner of Canada and Ontario's commissioner on processing personal and health information outside the country.",
-        summary: "Neither the federal guidance nor Ontario's health privacy FAQ read here says the data must stay in Canada. You stay accountable, you need contractual or other safeguards, and patients should be told. General information, not legal advice.",
+        summary: "Yes, it can be done: neither the federal position nor Ontario's says the data must stay in Canada. Quebec asks for a written assessment before information leaves the province, and Alberta requires health custodians to file one with the commissioner. In every case you remain accountable. General information, not legal advice.",
         sections: [
           {
             heading: "The federal position",
@@ -2503,22 +2719,75 @@ OVERSEAS_GUIDES.push(
             ],
           },
           {
-            heading: "Other provinces",
-            paragraphs: ["Quebec, Alberta, British Columbia and others have their own laws. This page does not cover them: check with your college and your provincial commissioner before choosing a tool."],
+            heading: "Quebec, Alberta and British Columbia: what changes",
+            paragraphs: [
+              "Quebec is where you have the most to write before you start. The assessment has to conclude that the information will be properly protected where it is going. Without that conclusion, it cannot be sent.",
+              "In Alberta it depends on your status. A custodian under the Health Information Act submits a privacy impact assessment before the tool goes live. A private clinic under the general law (PIPA) does not have to, although the commissioner recommends it.",
+            ],
+            table: {
+              columns: ["Province", "Data outside the country", "Before you start"],
+              rows: [
+                ["Ontario", "Allowed under PHIPA", "Check the safeguards and sign a contract"],
+                ["Quebec", "Allowed after an assessment", "Privacy impact assessment and a written agreement"],
+                ["Alberta", "To be assessed", "Assessment submitted to the commissioner if you are a custodian (HIA s. 64)"],
+                ["British Columbia", "No clear rule found", "The commissioner says cloud services raise privacy issues: ask that office"],
+              ],
+            },
+          },
+          {
+            heading: "Where the usual tools keep the data",
+            paragraphs: [
+              "This is what each company says on its own site, read on 26 December 2026. An e-mailed answer from the company is worth more than a web page: file it with your contract.",
+              "With Physitrack and Jane, the location depends on the instance or country chosen at sign-up. Check yours before you enter a first patient.",
+            ],
+            table: {
+              columns: ["Tool", "Where the data is", "Worth knowing"],
+              rows: [
+                ["Physitrack", "Montreal (Canadian instance)", "Other instances are in Europe, Asia or the US"],
+                ["SimpleSet", "Montreal, backups in Calgary", "Has an agreement for Alberta custodians"],
+                ["Jane", "Montreal and Calgary", "Follows the country chosen at sign-up"],
+                ["Cliniko", "Canada", "Also Australia, UK and Ireland"],
+                ["Phydeo", "Quebec and elsewhere", "Some providers are outside Quebec, notably in the US"],
+                ["MedBridge", "United States", "Its terms forbid health information in exercise programs"],
+                ["EasyPhysio", "France", "Sign-in through a US service, no Canadian agreement"],
+              ],
+            },
+          },
+          {
+            heading: "Five questions to send the vendor",
+            paragraphs: ["Paste them into an e-mail. The answers fill in most of an assessment."],
+            bullets: [
+              "Which country and city hold the data, and where are the backups?",
+              "Which subcontractors can see it, and from which countries?",
+              "What contract do you sign, and does it cover my province's law?",
+              "How quickly do you tell me about a breach?",
+              "What happens to the records if I close my account, and can I export them?",
+            ],
           },
           {
             heading: "What about EasyPhysio?",
             paragraphs: [
-              "Health and follow-up data are held in France with a [host certified for health data](/guides/appli-kine-hebergement-hds) (a French certification, not a Canadian one). Sign-in (name and e-mail) goes through Clerk in the United States, and payments through Stripe. We have no ready-made processing agreement drafted for a Canadian law. The app is available in English, French, German and Dutch. More on [exercise software in Canada](/home-exercise-software/canada).",
+              "Health and follow-up data are held in France with a [host certified for health data](/guides/appli-kine-hebergement-hds) (a French certification, not a Canadian one). Sign-in (name and e-mail) goes through Clerk in the United States, and payments through Stripe. We have no agreement drafted for a Canadian law: if your province or college requires one, choose a tool hosted in Canada such as [SimpleSet](/guides/alternative-simpleset) or [Physitrack](/guides/alternative-physitrack). Otherwise the app is free for the physio, and this page shows how it works: [exercise software in Canada](/home-exercise-software/canada).",
             ],
           },
         ],
         faq: [
           { q: "Do I need consent to host data abroad?", a: "Under the federal guidelines, no new consent if the purpose does not change, but people must be clearly informed. Provincial rules may be stricter." },
+          { q: "What do I tell the patient?", a: "One sentence on your intake form is often enough: the name of the tool, the country where the data is held, and the fact that authorities there may access it under their own laws. The federal commissioner asks for plain language." },
+          { q: "Does a tool hosted in Canada settle everything?", a: "No. You still answer for the choice of tool, the contract and the access you give your team. Data in Montreal is also outside Alberta and outside Ontario." },
         ],
         sources: [
           { label: "Office of the Privacy Commissioner of Canada: processing personal data across borders (2009, read 25/12/2026)", url: OPC },
           { label: "IPC Ontario: PHIPA frequently asked questions (read 25/12/2026)", url: IPC_FAQ },
+          { label: "Quebec's Commission d'accès à l'information: sending information outside Quebec (read 26/12/2026, in French)", url: CAI },
+          { label: "Alberta's commissioner: privacy impact assessments (read 26/12/2026)", url: AB_PIA },
+          { label: "British Columbia's commissioner: private organizations (read 26/12/2026)", url: BC_OIPC },
+          { label: "Physitrack: security", url: V_PHYSITRACK },
+          { label: "SimpleSet: privacy", url: V_SIMPLESET },
+          { label: "Jane: security", url: V_JANE },
+          { label: "Cliniko: security", url: V_CLINIKO },
+          { label: "Phydeo: privacy (in French)", url: V_PHYDEO },
+          { label: "MedBridge: privacy", url: V_MEDBRIDGE },
         ],
       },
     },
@@ -2633,7 +2902,7 @@ OVERSEAS_GUIDES.push(
     slug: "acces-direct-kine-hong-kong",
     audience: "patient",
     published: "2026-12-25",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "Kiné à Hong Kong : faut-il encore une ordonnance ?",
@@ -2643,34 +2912,102 @@ OVERSEAS_GUIDES.push(
         summary: "Pas toujours. Depuis le 25 juillet 2025, la loi permet de consulter un physiothérapeute sans adressage, mais seulement dans des circonstances précises.",
         sections: [
           {
-            heading: "Ce qui a changé",
-            paragraphs: ["La Supplementary Medical Professions (Amendment) Ordinance 2025 (ordonnance 33 de 2025) est entrée en vigueur le 25 juillet 2025, selon un document du Conseil législatif de mars 2026. La loi s'appelle désormais Allied Health Professions Ordinance."],
+            heading: "Qu'est-ce qui a changé ?",
+            paragraphs: [
+              "Jusqu'en juillet 2025, le code de conduite des physiothérapeutes de Hong Kong leur interdisait de traiter un patient sans l'ordonnance d'un médecin inscrit, sauf urgence et quelques cas précis. Un kiné qui passait outre risquait une sanction disciplinaire.",
+              "L'ordonnance n° 33 de 2025, en vigueur depuis le 25 juillet 2025, a ouvert d'autres portes. Elle a aussi rebaptisé la loi du métier : le chapitre 359 s'appelle maintenant Allied Health Professions Ordinance.",
+            ],
+            table: {
+              columns: ["Situation", "Avant", "Depuis le 25 juillet 2025"],
+              rows: [
+                ["Ordonnance d'un médecin", "Obligatoire, sauf exceptions", "Toujours valable"],
+                ["Ordonnance d'un praticien de médecine chinoise inscrit", "Non acceptée", "Acceptée"],
+                ["Venir sans ordonnance", "Urgences et cas précis", "Quatre cas prévus par la loi"],
+              ],
+            },
           },
           {
-            heading: "Les circonstances",
-            paragraphs: ["D'après les recommandations de la Primary Healthcare Commission de décembre 2025, l'accès sans adressage vaut dans ces cas :"],
+            heading: "Dans quels cas peut-on venir sans ordonnance ?",
+            paragraphs: [
+              "La loi prévoit quatre cas. Le premier est le plus simple pour un patient déjà diagnostiqué : un papier de moins de 12 mois suffit, et les soins portent alors sur ce diagnostic seulement.",
+            ],
+            table: {
+              columns: ["Cas prévu", "Ce qu'il faut", "À apporter"],
+              rows: [
+                ["Diagnostic déjà posé", "Un écrit d'un médecin ou d'un praticien de médecine chinoise inscrit, daté de moins de 12 mois", "Le certificat ou le courrier"],
+                ["Problème couvert par un guide officiel", "Le kiné suit un guide reconnu, par exemple celui de décembre 2025 sur les troubles musculosquelettiques courants", "Vos anciens comptes rendus, si vous en avez"],
+                ["Programme de soins primaires", "Être inscrit à un parcours de la Primary Healthcare Commission", "Votre preuve d'inscription"],
+                ["Urgence ou service de proximité", "Un cas listé par le code de conduite des physiothérapeutes", "Rien de particulier"],
+              ],
+            },
+          },
+          {
+            heading: "Tous les kinés peuvent-ils vous recevoir directement ?",
+            paragraphs: [
+              "Non. Pour les trois premiers cas, le code de conduite de décembre 2025 exige une formation avant de commencer.",
+              "Le guide officiel fixe le profil du kiné de premier contact :",
+            ],
             bullets: [
-              "vous avez un certificat d'un médecin ou d'un praticien de médecine chinoise avec un diagnostic de moins de 12 mois, pour ce problème ;",
-              "votre problème est couvert par une recommandation clinique reconnue ;",
-              "le physiothérapeute travaille dans un dispositif de collaboration de la Primary Healthcare Commission ;",
-              "il s'agit d'une urgence ou d'un service communautaire prévu par le code de pratique.",
+              "être inscrit à Hong Kong, avec un certificat d'exercice en cours de validité ;",
+              "avoir au moins 2 000 heures de pratique clinique ;",
+              "avoir suivi une formation reconnue par le gouvernement et réussi l'examen ;",
+              "figurer avec son lieu d'exercice sur le site du Primary Care Directory, s'il participe au dispositif.",
             ],
           },
           {
-            heading: "Avant de prendre rendez-vous",
+            heading: "Sans ordonnance veut-il dire sans médecin ?",
             paragraphs: [
-              "Demandez au cabinet si votre situation entre dans l'un de ces cas. Sans adressage ne veut pas dire sans diagnostic.",
-              "Votre assurance privée peut encore exiger une lettre d'un médecin pour rembourser : vérifiez votre contrat. En cas de douleur intense, de traumatisme ou de symptôme inquiétant, consultez un médecin ou les urgences.",
+              "Pas toujours. Le guide officiel l'écrit noir sur blanc : se passer d'ordonnance n'est pas se passer d'un diagnostic médical. Le kiné doit vous adresser à un médecin s'il repère un signe d'alerte.",
+              "Le secteur public teste aussi l'accès direct. Selon un document remis au Conseil législatif en mars 2026, trois District Health Centres le proposent en phase pilote. Il faut s'inscrire à eHealth pour utiliser ces centres.",
+            ],
+          },
+          {
+            heading: "Quelles questions poser au cabinet avant de réserver ?",
+            paragraphs: [
+              "Un appel de deux minutes évite un déplacement pour rien. Demandez :",
+            ],
+            bullets: [
+              "« Recevez-vous sans ordonnance, et pour lequel des quatre cas ? »",
+              "« Le kiné que je verrai a-t-il suivi la formation au premier contact ? »",
+              "« Mon courrier date de mars : est-il encore valable ? »",
+              "À votre assureur : « Demandez-vous une lettre de médecin pour rembourser ? » La loi a changé, votre contrat peut-être pas.",
+            ],
+          },
+          {
+            heading: "Et pour les kinés de Hong Kong ?",
+            paragraphs: [
+              "Un patient venu sans ordonnance n'a parfois qu'une seule consultation derrière lui. Les exercices à la maison comptent d'autant plus. Notre page [logiciel d'exercices à Hong Kong](/home-exercise-software/hong-kong) montre comment les envoyer et suivre ce qui est fait.",
+              "Pour comparer avec l'Europe, lisez [l'accès direct en France](/guides/kine-sans-ordonnance-acces-direct) et [en Belgique](/guides/kine-sans-prescription-belgique).",
+              "Ce guide résume des textes officiels lus le 26 décembre 2026. Ce n'est pas un avis juridique.",
             ],
           },
         ],
         faq: [
-          { q: "Puis-je aller directement chez un physiothérapeute à Hong Kong ?", a: "Oui dans certaines circonstances seulement, par exemple avec un diagnostic datant de moins de 12 mois ou pour un problème couvert par une recommandation reconnue." },
+          {
+            q: "Mon diagnostic date de deux ans, est-il valable ?",
+            a: "Pas pour ce cas-là : l'écrit doit dater de moins de 12 mois. Demandez un nouveau courrier, ou voyez si votre problème est couvert par un guide officiel.",
+          },
+          {
+            q: "Un praticien de médecine chinoise peut-il m'envoyer chez un kiné ?",
+            a: "Oui, s'il est inscrit à Hong Kong. Les physiothérapeutes peuvent accepter son ordonnance depuis le 25 juillet 2025.",
+          },
+          {
+            q: "Où trouver un kiné formé au premier contact ?",
+            a: "Les kinés inscrits au dispositif figurent sur le site du Primary Care Directory, avec leur lieu d'exercice.",
+          },
+          {
+            q: "Mon assurance remboursera-t-elle sans lettre de médecin ?",
+            a: "Cela dépend de votre contrat. Posez la question par écrit avant la première séance.",
+          },
+          {
+            q: "Quels problèmes le guide officiel couvre-t-il ?",
+            a: "Des troubles musculosquelettiques courants. Il cite par exemple la douleur mécanique du cou, le tennis elbow et l'entorse d'un ligament du genou.",
+          },
         ],
         sources: [
-          { label: "Conseil législatif : document du Panel on Health Services, mars 2026 (lu le 25/12/2026)", url: HK_LEGCO },
-          { label: "Ordonnance 33 de 2025 (lue le 25/12/2026)", url: HK_ORD },
-          { label: "Primary Healthcare Commission : recommandation pour les physiothérapeutes de premier contact, décembre 2025 (lue le 25/12/2026)", url: HK_GUIDE },
+          { label: "Conseil législatif : document du Panel on Health Services, mars 2026 (lu le 26/12/2026)", url: HK_LEGCO },
+          { label: "Ordonnance 33 de 2025 (lue le 26/12/2026)", url: HK_ORD },
+          { label: "Primary Healthcare Commission : recommandation pour les physiothérapeutes de premier contact, décembre 2025 (lue le 26/12/2026)", url: HK_GUIDE },
         ],
       },
       en: {
@@ -2681,34 +3018,102 @@ OVERSEAS_GUIDES.push(
         summary: "Not always. Since 25 July 2025 the law lets you see a physiotherapist without a referral, but only in specified circumstances.",
         sections: [
           {
-            heading: "What changed",
-            paragraphs: ["The Supplementary Medical Professions (Amendment) Ordinance 2025 (Ordinance 33 of 2025) came into effect on 25 July 2025, according to a Legislative Council paper of March 2026. The law is now called the Allied Health Professions Ordinance."],
+            heading: "What changed?",
+            paragraphs: [
+              "Until July 2025, the code of practice for Hong Kong physiotherapists stopped them from treating anyone without a referral from a registered doctor, apart from emergencies and a few set cases. A physio who ignored it risked disciplinary action.",
+              "Ordinance No. 33 of 2025, in force since 25 July 2025, opened other doors. It also renamed the law behind the profession: Chapter 359 is now the Allied Health Professions Ordinance.",
+            ],
+            table: {
+              columns: ["Situation", "Before", "Since 25 July 2025"],
+              rows: [
+                ["Referral from a doctor", "Required, with exceptions", "Still valid"],
+                ["Referral from a registered Chinese medicine practitioner", "Not accepted", "Accepted"],
+                ["Coming without a referral", "Emergencies and set cases", "Four routes set by law"],
+              ],
+            },
           },
           {
-            heading: "The circumstances",
-            paragraphs: ["The Primary Healthcare Commission's guideline of December 2025 lists these:"],
+            heading: "When can you go without a referral?",
+            paragraphs: [
+              "The law sets out four routes. The first is the simplest if you already have a diagnosis: a document less than 12 months old is enough, and treatment then covers that diagnosis only.",
+            ],
+            table: {
+              columns: ["Route", "What it takes", "What to bring"],
+              rows: [
+                ["You already have a diagnosis", "A document from a registered doctor or Chinese medicine practitioner, dated within the past 12 months", "The certificate or letter"],
+                ["Your problem is covered by an official guideline", "The physio follows a recognised guideline, such as the December 2025 one on common musculoskeletal problems", "Any earlier reports you have"],
+                ["A primary care programme", "Being enrolled in a Primary Healthcare Commission arrangement", "Proof that you are enrolled"],
+                ["Emergency or community service", "A case listed in the physiotherapists' code of practice", "Nothing in particular"],
+              ],
+            },
+          },
+          {
+            heading: "Can every physio see you directly?",
+            paragraphs: [
+              "No. For the first three routes, the December 2025 code of practice requires training before a physio starts.",
+              "The official guideline describes who can be a first-contact physiotherapist:",
+            ],
             bullets: [
-              "you hold a certificate from a doctor or Chinese medicine practitioner with a diagnosis made within the past 12 months, for that condition;",
-              "your condition is covered by a recognised clinical guideline;",
-              "the physiotherapist works within a Primary Healthcare Commission collaboration arrangement;",
-              "it is an emergency or a community service set out in the code of practice.",
+              "registered in Hong Kong, with a valid practising certificate;",
+              "at least 2,000 hours of clinical practice;",
+              "a training programme recognised by the Government, with the exam passed;",
+              "listed with their practice address on the Primary Care Directory website, if they are enrolled in the scheme.",
             ],
           },
           {
-            heading: "Before you book",
+            heading: "Does no referral mean no doctor?",
             paragraphs: [
-              "Ask the clinic whether your situation falls under one of these. Without a referral does not mean without a diagnosis.",
-              "Your private insurer may still ask for a doctor's letter before paying a claim: check your policy. For severe pain, an injury or a worrying symptom, see a doctor or go to emergency care. Physiotherapists: see [exercise software in Hong Kong](/home-exercise-software/hong-kong).",
+              "Not always. The official guideline says it plainly: doing without a referral is not doing without a medical diagnosis. The physio must send you to a doctor if they find a warning sign.",
+              "The public sector is testing direct access too. According to a paper given to the Legislative Council in March 2026, three District Health Centres offer it as a pilot. You need to register with eHealth to use these centres.",
+            ],
+          },
+          {
+            heading: "What should you ask the clinic before booking?",
+            paragraphs: [
+              "A two-minute call can save you a wasted trip. Ask:",
+            ],
+            bullets: [
+              "“Do you see people without a referral, and under which of the four routes?”",
+              "“Has the physio I will see done the first-contact training?”",
+              "“My letter is dated March: is it still valid?”",
+              "And your insurer: “Do you need a doctor's letter to pay the claim?” The law has changed. Your policy may not have.",
+            ],
+          },
+          {
+            heading: "What about physios in Hong Kong?",
+            paragraphs: [
+              "Someone who comes without a referral may have had only one appointment so far. What they do at home matters all the more. Our page on [exercise software in Hong Kong](/home-exercise-software/hong-kong) shows how to send exercises and see what gets done.",
+              "To compare with Europe, read about [direct access in France](/guides/kine-sans-ordonnance-acces-direct) and [in Belgium](/guides/kine-sans-prescription-belgique).",
+              "This guide sums up official texts read on 26 December 2026. It is not legal advice.",
             ],
           },
         ],
         faq: [
-          { q: "Can I go straight to a physiotherapist in Hong Kong?", a: "Only in specified circumstances, for example with a diagnosis less than 12 months old or for a condition covered by a recognised guideline." },
+          {
+            q: "My diagnosis is two years old. Is it valid?",
+            a: "Not for that route: the document must be less than 12 months old. Ask for a new letter, or check whether your problem is covered by an official guideline.",
+          },
+          {
+            q: "Can a Chinese medicine practitioner refer me to a physio?",
+            a: "Yes, if they are registered in Hong Kong. Physiotherapists have been able to accept their referrals since 25 July 2025.",
+          },
+          {
+            q: "Where can I find a physio trained for first contact?",
+            a: "Physios enrolled in the scheme are listed on the Primary Care Directory website, with their practice address.",
+          },
+          {
+            q: "Will my insurance pay without a doctor's letter?",
+            a: "It depends on your policy. Ask in writing before the first session.",
+          },
+          {
+            q: "Which problems does the official guideline cover?",
+            a: "Common musculoskeletal problems. Its examples include mechanical neck pain, tennis elbow and a sprained knee ligament.",
+          },
         ],
         sources: [
-          { label: "Legislative Council: Panel on Health Services paper, March 2026 (read 25/12/2026)", url: HK_LEGCO },
-          { label: "Ordinance 33 of 2025 (read 25/12/2026)", url: HK_ORD },
-          { label: "Primary Healthcare Commission: guideline for first-contact physiotherapists, December 2025 (read 25/12/2026)", url: HK_GUIDE },
+          { label: "Legislative Council: Panel on Health Services paper, March 2026 (read 26/12/2026)", url: HK_LEGCO },
+          { label: "Ordinance 33 of 2025 (read 26/12/2026)", url: HK_ORD },
+          { label: "Primary Healthcare Commission: guideline for first-contact physiotherapists, December 2025 (read 26/12/2026)", url: HK_GUIDE },
         ],
       },
     },
@@ -2717,7 +3122,7 @@ OVERSEAS_GUIDES.push(
     slug: "logiciel-exercices-hipaa-baa",
     audience: "kine",
     published: "2026-12-25",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "États-Unis : faut-il un BAA pour un logiciel d'exercices à domicile ?",
@@ -2734,8 +3139,38 @@ OVERSEAS_GUIDES.push(
             ],
           },
           {
+            heading: "Êtes-vous une covered entity ?",
+            paragraphs: [
+              "Un soignant l'est s'il transmet des informations de santé par voie électronique pour une transaction couverte par la réglementation. Le cas le plus courant : envoyer une demande de paiement à un assureur.",
+              "Un cabinet payé directement par ses patients, qui n'envoie rien aux assureurs, peut donc se trouver hors de cette définition. Des lois d'État sur les données de santé peuvent s'appliquer quand même : faites confirmer votre cas.",
+            ],
+          },
+          {
+            heading: "Qui signe un BAA parmi les logiciels d'exercices",
+            paragraphs: [
+              "Ce que chaque éditeur écrit sur son site, lu le 26 décembre 2026. « Non précisé » veut dire que la page lue n'en parle pas, pas que l'éditeur refuse : posez la question par écrit.",
+              "Le cas de MedBridge surprend. Ses conditions (article 4.5) demandent aux utilisateurs de ne mettre aucune information de santé protégée dans les programmes d'exercices à domicile. Un nom à côté d'un diagnostic n'a donc rien à y faire.",
+            ],
+            table: {
+              columns: ["Outil", "BAA", "Lieu des données"],
+              rows: [
+                ["Physitrack", "Oui, formulaire à signer et à renvoyer", "Selon l'espace, dont les États-Unis"],
+                ["SimpleSet", "Oui, pour les clients soumis à la HIPAA", "Canada"],
+                ["Cliniko", "Oui, sur demande", "Selon le compte : Australie, Royaume-Uni, Canada, Irlande"],
+                ["Jane", "Non précisé sur la page sécurité", "États-Unis (Portland)"],
+                ["MedBridge", "Non précisé sur les pages lues", "États-Unis"],
+                ["Rehab Guru", "Non précisé (badge « HIPAA Compliant »)", "Londres, sauf offre Enterprise"],
+                ["EasyPhysio", "Non", "France"],
+              ],
+            },
+          },
+          {
+            heading: "Un badge « HIPAA compliant » ne remplace pas l'accord",
+            paragraphs: ["Ce que la réglementation demande, c'est un contrat ou un accord écrit entre vous et l'éditeur. Un logo sur une page d'accueil n'en est pas un. Demandez le document, lisez la partie sur les incidents et la fin du contrat, puis classez la version signée."],
+          },
+          {
             heading: "Ce qu'il faut demander à un éditeur",
-            paragraphs: [],
+            paragraphs: ["Quatre questions suffisent pour un premier tri :"],
             bullets: [
               "Signez-vous un BAA, et avec quelle formule ?",
               "Vos sous-traitants en ont-ils signé un avec vous ?",
@@ -2745,15 +3180,23 @@ OVERSEAS_GUIDES.push(
           },
           {
             heading: "Et EasyPhysio ?",
-            paragraphs: ["EasyPhysio ne signe pas de BAA aux États-Unis et ne convient pas à la facturation du suivi à distance (RTM). Si la HIPAA s'applique à votre activité, n'y mettez pas d'informations de santé protégées : choisissez un éditeur qui signe cet accord."],
+            paragraphs: ["EasyPhysio ne signe pas de BAA aux États-Unis et ne convient pas à la facturation du suivi à distance (RTM). Si la HIPAA s'applique à votre activité, n'y mettez pas d'informations de santé protégées : choisissez un éditeur qui signe cet accord, comme [Physitrack](/guides/alternative-physitrack) ou [SimpleSet](/guides/alternative-simpleset). Les prix sont sur notre [page États-Unis](/home-exercise-software/us)."],
           },
         ],
         faq: [
           { q: "Un logiciel gratuit doit-il signer un BAA ?", a: "Le prix ne change pas la définition : ce qui compte, c'est qu'il reçoive ou conserve pour vous des informations de santé protégées." },
+          { q: "Et si je n'écris que le prénom du patient ?", a: "Cela réduit ce que l'éditeur reçoit, mais une adresse e-mail ou un numéro de téléphone relié à un programme de soins peut encore identifier la personne. Ne comptez pas sur le prénom seul pour vous passer d'accord." },
+          { q: "Une feuille imprimée pose-t-elle la même question ?", a: "Un programme imprimé au cabinet et remis en main propre ne passe par aucun éditeur. Si vous l'avez préparé dans un outil en ligne qui garde le nom du patient, la question revient." },
         ],
         sources: [
           { label: "45 CFR 160.103, définitions, sur Cornell LII (lu le 25/12/2026)", url: CFR_BA },
           { label: "45 CFR 164.502, usages et communications, sur Cornell LII (lu le 25/12/2026)", url: CFR_DISCLOSE },
+          { label: "Physitrack : signer un BAA (lu le 26/12/2026)", url: V_PHYSITRACK_BAA },
+          { label: "SimpleSet : conditions (lu le 26/12/2026)", url: V_SIMPLESET_TOS },
+          { label: "Cliniko : sécurité (lu le 26/12/2026)", url: V_CLINIKO },
+          { label: "Jane : sécurité (lu le 26/12/2026)", url: V_JANE },
+          { label: "MedBridge : conditions, article 4.5 (lu le 26/12/2026)", url: V_MEDBRIDGE_TOS },
+          { label: "Rehab Guru : sécurité (lu le 26/12/2026)", url: V_REHABGURU },
         ],
       },
       en: {
@@ -2771,8 +3214,38 @@ OVERSEAS_GUIDES.push(
             ],
           },
           {
+            heading: "Are you a covered entity?",
+            paragraphs: [
+              "A health care provider is one if it transmits health information electronically in connection with a transaction the rules cover. The usual case is sending a claim to an insurer.",
+              "A cash practice that sends nothing to insurers may therefore fall outside the definition. State health privacy laws can still apply, so have your own case confirmed.",
+            ],
+          },
+          {
+            heading: "Which exercise tools sign a BAA",
+            paragraphs: [
+              "This is what each company says on its own site, read on 26 December 2026. “Not stated” means the page we read is silent, not that the company refuses: ask in writing.",
+              "MedBridge is the surprise. Its terms (section 4.5) ask users not to put any protected health information in home exercise programs. A name next to a diagnosis has no place there.",
+            ],
+            table: {
+              columns: ["Tool", "BAA", "Where the data is"],
+              rows: [
+                ["Physitrack", "Yes, a form to sign and return", "Depends on the instance, US included"],
+                ["SimpleSet", "Yes, for customers subject to HIPAA", "Canada"],
+                ["Cliniko", "Yes, on request", "By account: Australia, UK, Canada or Ireland"],
+                ["Jane", "Not stated on its security page", "United States (Portland)"],
+                ["MedBridge", "Not stated on the pages read", "United States"],
+                ["Rehab Guru", "Not stated (shows a “HIPAA Compliant” badge)", "London, unless on the Enterprise plan"],
+                ["EasyPhysio", "No", "France"],
+              ],
+            },
+          },
+          {
+            heading: "A “HIPAA compliant” badge is not the agreement",
+            paragraphs: ["What the rules ask for is a written contract or agreement between you and the vendor. A logo on a home page is not one. Ask for the document, read the parts on breaches and on what happens at the end, then file the signed copy."],
+          },
+          {
             heading: "What to ask a vendor",
-            paragraphs: [],
+            paragraphs: ["Four questions are enough for a first cut:"],
             bullets: [
               "Do you sign a BAA, and on which plan?",
               "Have your subcontractors signed one with you?",
@@ -2782,15 +3255,23 @@ OVERSEAS_GUIDES.push(
           },
           {
             heading: "What about EasyPhysio?",
-            paragraphs: ["EasyPhysio does not sign BAAs in the United States and is not for billing remote therapeutic monitoring (RTM). If HIPAA applies to your practice, do not put protected health information in it: choose a vendor that signs one. Prices of other tools are on our [US page](/home-exercise-software/us)."],
+            paragraphs: ["EasyPhysio does not sign BAAs in the United States and is not for billing remote therapeutic monitoring (RTM). If HIPAA applies to your practice, do not put protected health information in it: choose a vendor that signs one, such as [Physitrack](/guides/alternative-physitrack) or [SimpleSet](/guides/alternative-simpleset). Prices of other tools are on our [US page](/home-exercise-software/us)."],
           },
         ],
         faq: [
           { q: "Does free software need a BAA?", a: "Price does not change the definition: what matters is whether it receives or keeps protected health information for you." },
+          { q: "What if I only type the patient's first name?", a: "It reduces what the vendor receives, but an e-mail address or phone number tied to a treatment program can still identify the person. Do not rely on first names to go without an agreement." },
+          { q: "Does a printed sheet raise the same question?", a: "A program printed at the clinic and handed over goes through no vendor. If you built it in an online tool that stores the patient's name, the question is back." },
         ],
         sources: [
           { label: "45 CFR 160.103, definitions, on Cornell LII (read 25/12/2026)", url: CFR_BA },
           { label: "45 CFR 164.502, uses and disclosures, on Cornell LII (read 25/12/2026)", url: CFR_DISCLOSE },
+          { label: "Physitrack: sign a BAA (read 26/12/2026)", url: V_PHYSITRACK_BAA },
+          { label: "SimpleSet: terms (read 26/12/2026)", url: V_SIMPLESET_TOS },
+          { label: "Cliniko: security (read 26/12/2026)", url: V_CLINIKO },
+          { label: "Jane: security (read 26/12/2026)", url: V_JANE },
+          { label: "MedBridge: terms, section 4.5 (read 26/12/2026)", url: V_MEDBRIDGE_TOS },
+          { label: "Rehab Guru: security (read 26/12/2026)", url: V_REHABGURU },
         ],
       },
     },
@@ -3278,65 +3759,88 @@ OVERSEAS_GUIDES.push(
     slug: "verifier-inscription-physiotherapeute-royaume-uni-irlande",
     audience: "patient",
     published: "2026-12-25",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "Vérifier qu'un physiothérapeute est bien inscrit, au Royaume-Uni et en Irlande",
         seoTitle: "Vérifier un physio au Royaume-Uni et en Irlande",
-        seoDescription: "Registre HCPC au Royaume-Uni, registre CORU en Irlande : comment chercher, ce que « Chartered » veut dire, où signaler. Lu le 25/12/2026.",
+        seoDescription: "Registre HCPC au Royaume-Uni, registre CORU en Irlande : comment chercher, ce que « Chartered » veut dire, où signaler. Lu le 26/12/2026.",
         description: "Où vérifier l'inscription d'un physiothérapeute, ce que montre le registre et où faire un signalement.",
         summary: "Au Royaume-Uni, cherchez la personne au registre du HCPC ; en Irlande, au registre de CORU. « Chartered » désigne l'adhésion à l'association professionnelle, en plus de l'inscription obligatoire.",
         sections: [
           {
-            heading: "Royaume-Uni : le registre HCPC",
-            paragraphs: [
-              "Choisissez la profession puis saisissez le nom de famille ou le numéro d'inscription. La fiche montre le nom, le statut, le numéro et une zone géographique approximative. « Registered » signifie sans restriction, avertissement ni condition d'exercice.",
-              "Une personne non inscrite n'apparaît pas. Le HCPC signale qu'elle peut exercer sous un autre nom ou avoir été radiée."
-            ]
+            heading: "Royaume-Uni et Irlande côte à côte",
+            paragraphs: ["Chaque pays a son registre officiel. Les deux se consultent gratuitement et sans créer de compte."],
+            table: {
+              columns: ["Ce que vous cherchez", "Royaume-Uni", "Irlande"],
+              rows: [
+                ["Registre officiel", "HCPC", "CORU"],
+                ["Rechercher avec", "La profession et le nom, ou le numéro", "Le nom ou le numéro"],
+                ["Ce que montre la fiche", "Nom, statut, numéro, zone de travail approximative", "Au moins le nom et le numéro"],
+                ["Titre protégé", "Physiotherapist, physical therapist", "Physiotherapist"],
+                ["Organisme des membres « chartered »", "CSP", "ISCP"],
+                ["Où signaler un fait grave", "HCPC", "CORU, un formulaire par professionnel"],
+              ],
+            },
           },
           {
-            heading: "Irlande : le registre CORU",
+            heading: "Royaume-Uni : consulter le registre HCPC",
             paragraphs: [
-              "Le titre « Physiotherapist » est protégé par la loi. Pour exercer en Irlande, il faut être inscrit chez CORU. Le lien « Check the Register » est sur la page d'accueil de coru.ie."
-            ]
+              "Choisissez la profession dans la liste, puis tapez le nom de famille. Si vous avez le numéro d'inscription, utilisez-le : il ouvre directement la bonne fiche. Celui d'un kiné commence par PH, suivi de six chiffres au plus.",
+              "Regardez d'abord le statut. « Registered » veut dire qu'aucune restriction, aucun avertissement ni aucune condition ne pèse sur son exercice. S'il y en a, la fiche l'indique et donne un lien vers le détail.",
+              "Cliquez sur le nom pour voir les dates de l'inscription en cours. Le registre ne donne ni téléphone ni adresse : il sert à vérifier un kiné que vous avez déjà trouvé.",
+            ],
           },
           {
-            heading: "Que veut dire « Chartered » ?",
+            heading: "Irlande : consulter le registre CORU",
             paragraphs: [
-              "Au Royaume-Uni, un « chartered physiotherapist » est membre de la Chartered Society of Physiotherapy (CSP), en plus de son inscription au HCPC. En Irlande, le titre « Chartered Physiotherapist » est réservé aux membres de l'ISCP, dont l'annuaire permet de vérifier."
-            ]
+              "CORU inscrit les kinés en Irlande. Depuis la fin de la période de transition, le 30 septembre 2018, seules les personnes inscrites peuvent porter le titre de physiotherapist.",
+              "Un nom introuvable, un doute entre deux personnes ? CORU répond à registration@coru.ie ou au 01 293 3160.",
+            ],
           },
           {
-            heading: "Signaler un problème",
-            paragraphs: [],
+            heading: "Le nom n'apparaît pas : que faut-il comprendre ?",
+            paragraphs: ["Pas forcément le pire. Vérifiez dans cet ordre :"],
             bullets: [
-              "HCPC : toute personne peut signaler un doute sur l'aptitude d'un inscrit à exercer.",
-              "HCPC, usage abusif d'un titre : par écrit, avec des éléments, à ftp@hcpc-uk.org.",
-              "CORU : formulaire de plainte contre un praticien inscrit."
-            ]
-          }
+              "L'orthographe. Essayez le nom seul, puis le nom de naissance ou d'usage.",
+              "Le pays. Un kiné de Belfast figure au registre HCPC, un kiné de Dublin à celui de CORU.",
+              "Le numéro. Demandez-le au cabinet. La question est normale et la réponse tient en une ligne.",
+              "Toujours rien ? La personne n'est peut-être pas inscrite, ou a été radiée après une audience. Interrogez le registre avant de prendre rendez-vous.",
+            ],
+          },
+          {
+            heading: "Que veut dire « chartered » en plus ?",
+            paragraphs: [
+              "L'inscription est le minimum légal. « Chartered » veut dire que la personne adhère aussi à l'organisme professionnel : la Chartered Society of Physiotherapy au Royaume-Uni, ou l'Irish Society of Chartered Physiotherapists en Irlande, où seuls les membres de l'ISCP peuvent se dire Chartered Physiotherapist.",
+              "L'annuaire de l'ISCP sert aussi à trouver quelqu'un : il se filtre par problème, comté, ville ou code postal. Au Royaume-Uni, les assureurs privés ont [leurs propres listes de kinés reconnus](/guides/reconnaissance-assureurs-physiotherapeute-royaume-uni) : vérifiez-les aussi si votre assurance paie.",
+            ],
+          },
+          {
+            heading: "Si quelque chose ne va pas",
+            paragraphs: [
+              "Au Royaume-Uni, porter un titre protégé pour tromper le public est une infraction pénale, passible d'une forte amende et d'un casier judiciaire. Écrivez à ftp@hcpc-uk.org avec ce que vous avez : une capture du site, un dépliant, une facture.",
+              "En Irlande, CORU propose un formulaire de plainte à télécharger. Donnez le nom, la profession, le lieu de travail, les dates et les faits, et joignez vos documents. CORU traite les faits graves, ceux qui font douter de l'aptitude à exercer. Pour un retard ou une facture contestée, parlez-en d'abord au cabinet.",
+            ],
+          },
         ],
         faq: [
-          {
-            q: "Comment vérifier un physio au Royaume-Uni ?",
-            a: "Sur le registre du HCPC, avec le nom de famille ou le numéro d'inscription."
-          },
-          {
-            q: "Un « chartered physiotherapist » est-il différent ?",
-            a: "C'est un physiothérapeute qui est aussi membre de son association professionnelle (CSP ou ISCP)."
-          }
+          { q: "Comment vérifier qu'un kiné est inscrit au Royaume-Uni ?", a: "Cherchez-le au registre HCPC par profession et nom, ou par numéro d'inscription. Le statut doit indiquer Registered." },
+          { q: "À quoi ressemble le numéro HCPC d'un kiné ?", a: "Il commence par PH, suivi de six chiffres au plus, par exemple PH123456." },
+          { q: "Comment vérifier un kiné en Irlande ?", a: "Cherchez-le au registre CORU par nom ou par numéro. CORU répond aussi à registration@coru.ie." },
+          { q: "Le registre montre-t-il les sanctions ?", a: "Au Royaume-Uni, la fiche indique les avertissements et les conditions d'exercice en cours, avec un lien vers le détail. La mention Registered seule veut dire qu'il n'y en a pas." },
+          { q: "Un kiné inscrit est-il remboursé ?", a: "L'inscription ne dit rien du prix. Voyez [le prix d'une séance privée au Royaume-Uni](/guides/prix-seance-kine-prive-royaume-uni) et [ce qui se récupère en Irlande](/guides/remboursement-kine-irlande-impots-assurance)." },
         ],
         sources: [
           {
-            label: "HCPC : comment consulter le registre (lu le 25/12/2026)",
+            label: "HCPC : comment consulter le registre (lu le 26/12/2026)",
             url: "https://www.hcpc-uk.org/check-the-register/how-to-check/"
           },
           {
-            label: "HCPC : signaler un problème (lu le 25/12/2026)",
+            label: "HCPC : signaler un problème (lu le 26/12/2026)",
             url: "https://www.hcpc-uk.org/concerns/raising-concerns/"
           },
           {
-            label: "HCPC : usage abusif d'un titre (lu le 25/12/2026)",
+            label: "HCPC : usage abusif d'un titre (lu le 26/12/2026)",
             url: "https://www.hcpc-uk.org/concerns/what-we-investigate/misuse-of-title/"
           },
           {
@@ -3344,11 +3848,11 @@ OVERSEAS_GUIDES.push(
             url: "https://www.csp.org.uk/public-patient/find-physiotherapist/why-chartered-physiotherapist"
           },
           {
-            label: "CORU : questions fréquentes (lu le 25/12/2026)",
+            label: "CORU : questions fréquentes (lu le 26/12/2026)",
             url: "https://www.coru.ie/public-protection/frequently-asked-questions/"
           },
           {
-            label: "CORU : faire une plainte (lu le 25/12/2026)",
+            label: "CORU : faire une plainte (lu le 26/12/2026)",
             url: "https://www.coru.ie/public-protection/fitness-to-practise/how-to-make-a-complaint-service-user-member-of-the-public/"
           },
           {
@@ -3356,7 +3860,7 @@ OVERSEAS_GUIDES.push(
             url: "https://www.iscp.ie/become-a-member/"
           },
           {
-            label: "ISCP : trouver un physiothérapeute (lu le 25/12/2026)",
+            label: "ISCP : trouver un physiothérapeute (lu le 26/12/2026)",
             url: "https://www.iscp.ie/find-a-physio/"
           }
         ]
@@ -3364,60 +3868,83 @@ OVERSEAS_GUIDES.push(
       en: {
         title: "How to check a physiotherapist is registered in the UK and Ireland",
         seoTitle: "Check a physio is registered: UK and Ireland",
-        seoDescription: "HCPC register in the UK, CORU register in Ireland: how to search, what chartered means, where to report. Read 25/12/2026.",
+        seoDescription: "HCPC register in the UK, CORU register in Ireland: how to search, what chartered means, where to report. Read 26/12/2026.",
         description: "Where to check a physiotherapist's registration, what the register shows and where to raise a concern.",
         summary: "In the UK, look the person up on the HCPC register; in Ireland, on the CORU register. Chartered means membership of the professional body on top of the compulsory registration.",
         sections: [
           {
-            heading: "UK: the HCPC register",
-            paragraphs: [
-              "Choose the profession, then enter the surname or registration number. The entry shows the name, status, number and approximate area of work. Registered means no restrictions, cautions or conditions of practice.",
-              "Someone who is not registered does not show. The HCPC notes they may be using a different name or may have been removed."
-            ]
+            heading: "UK and Ireland side by side",
+            paragraphs: ["Each country has its own official register. Both are free to search and neither asks you to create an account."],
+            table: {
+              columns: ["What you want to know", "United Kingdom", "Ireland"],
+              rows: [
+                ["Official register", "HCPC", "CORU"],
+                ["What to search with", "Profession and surname, or registration number", "Name or registration number"],
+                ["What the entry shows", "Name, status, number, approximate work area", "At least the name and registration number"],
+                ["Protected title", "Physiotherapist, physical therapist", "Physiotherapist"],
+                ["Body for chartered members", "CSP", "ISCP"],
+                ["Where to report a serious concern", "HCPC", "CORU, with one form per physiotherapist"],
+              ],
+            },
           },
           {
-            heading: "Ireland: the CORU register",
+            heading: "UK: check the HCPC register",
             paragraphs: [
-              "The title Physiotherapist is protected by law. To work as a physiotherapist in Ireland you must be registered with CORU. The Check the Register link is on the coru.ie home page."
-            ]
+              "Choose the profession in the list, then type the surname. If you have the registration number, use that instead: it opens the right record directly. A physiotherapist's number starts with PH, followed by up to six digits.",
+              "Look at the status first. \"Registered\" means there are no restrictions, cautions or conditions on the person's practice. If there is a caution or a condition, the entry says so and links to the details.",
+              "Click the name to see the dates of the current registration period. The register doesn't give a phone number or an address, so use it to check someone you have already found.",
+            ],
           },
           {
-            heading: "What does chartered mean?",
+            heading: "Ireland: check the CORU register",
             paragraphs: [
-              "In the UK, a chartered physiotherapist is a member of the Chartered Society of Physiotherapy (CSP), as well as being registered with the HCPC. In Ireland, only ISCP members may use the title Chartered Physiotherapist, and its directory lets you check."
-            ]
+              "CORU registers physiotherapists in Ireland. Since 30 September 2018, when the transition period ended, only people on its register can use the title physiotherapist.",
+              "Can't find someone, or not sure you have the right person? CORU answers questions at registration@coru.ie or on 01 293 3160.",
+            ],
           },
           {
-            heading: "Raising a concern",
-            paragraphs: [],
+            heading: "The name isn't there: what does it mean?",
+            paragraphs: ["Don't assume the worst. Check these points in order:"],
             bullets: [
-              "HCPC: anyone can raise a concern about a registrant's fitness to practise.",
-              "HCPC, misuse of a title: in writing, with evidence, to ftp@hcpc-uk.org.",
-              "CORU: a complaint form for registered practitioners."
-            ]
-          }
+              "Spelling. Try the surname alone, then a maiden or married name.",
+              "The country. A physio working in Belfast is on the HCPC register, one in Dublin is on CORU's.",
+              "The number. Ask the clinic for it. It is a normal question and takes one line to answer.",
+              "Still nothing? The person may not be registered, or may have been removed after a hearing. Ask the regulator before you book.",
+            ],
+          },
+          {
+            heading: "What does chartered add?",
+            paragraphs: [
+              "Registration is the legal minimum. Chartered means the person also belongs to the professional body: the Chartered Society of Physiotherapy in the UK, or the Irish Society of Chartered Physiotherapists in Ireland, where only ISCP members may use the title Chartered Physiotherapist.",
+              "The ISCP directory is also a way to find someone: you can filter by condition, county, city or postcode. In the UK, private insurers have [their own recognition lists](/guides/reconnaissance-assureurs-physiotherapeute-royaume-uni), so check that as well if your insurer is paying.",
+            ],
+          },
+          {
+            heading: "If something is wrong",
+            paragraphs: [
+              "In the UK, using a protected title to deceive people is a criminal offence. It can lead to a large fine and a criminal record. Write to ftp@hcpc-uk.org with what you have: a screenshot of the website, a leaflet, an invoice.",
+              "In Ireland, CORU has a complaint form to download. Give the name, profession and workplace, the dates and what happened, and attach your documents. CORU deals with serious matters that raise a doubt about someone's ability to practise. For a late appointment or a disputed bill, talk to the clinic first.",
+            ],
+          },
         ],
         faq: [
-          {
-            q: "How do I check a physiotherapist in the UK?",
-            a: "On the HCPC register, with their surname or registration number."
-          },
-          {
-            q: "Is a chartered physiotherapist different?",
-            a: "They are a physiotherapist who is also a member of the professional body (CSP or ISCP)."
-          }
+          { q: "How do I check if a physiotherapist is registered in the UK?", a: "Search the HCPC register by profession and surname, or by registration number. The status should say Registered." },
+          { q: "What does an HCPC physiotherapist number look like?", a: "It starts with PH, followed by up to six digits, for example PH123456." },
+          { q: "How do I check a physiotherapist in Ireland?", a: "Search the CORU register by name or registration number. CORU also answers at registration@coru.ie." },
+          { q: "Does the register show complaints?", a: "In the UK, the entry shows cautions and conditions of practice that are in force, with a link to the details. Registered on its own means there are none." },
+          { q: "Does being registered mean the first visit is free or refunded?", a: "No. Registration says nothing about price. See [what a private session costs in the UK](/guides/prix-seance-kine-prive-royaume-uni) and [what you can claim back in Ireland](/guides/remboursement-kine-irlande-impots-assurance)." },
         ],
         sources: [
           {
-            label: "HCPC: how to check the register (read 25/12/2026)",
+            label: "HCPC: how to check the register (read 26/12/2026)",
             url: "https://www.hcpc-uk.org/check-the-register/how-to-check/"
           },
           {
-            label: "HCPC: raising concerns (read 25/12/2026)",
+            label: "HCPC: raising concerns (read 26/12/2026)",
             url: "https://www.hcpc-uk.org/concerns/raising-concerns/"
           },
           {
-            label: "HCPC: misuse of title (read 25/12/2026)",
+            label: "HCPC: misuse of title (read 26/12/2026)",
             url: "https://www.hcpc-uk.org/concerns/what-we-investigate/misuse-of-title/"
           },
           {
@@ -3425,11 +3952,11 @@ OVERSEAS_GUIDES.push(
             url: "https://www.csp.org.uk/public-patient/find-physiotherapist/why-chartered-physiotherapist"
           },
           {
-            label: "CORU: frequently asked questions (read 25/12/2026)",
+            label: "CORU: frequently asked questions (read 26/12/2026)",
             url: "https://www.coru.ie/public-protection/frequently-asked-questions/"
           },
           {
-            label: "CORU: how to make a complaint (read 25/12/2026)",
+            label: "CORU: how to make a complaint (read 26/12/2026)",
             url: "https://www.coru.ie/public-protection/fitness-to-practise/how-to-make-a-complaint-service-user-member-of-the-public/"
           },
           {
@@ -3437,7 +3964,7 @@ OVERSEAS_GUIDES.push(
             url: "https://www.iscp.ie/become-a-member/"
           },
           {
-            label: "ISCP: find a physio (read 25/12/2026)",
+            label: "ISCP: find a physio (read 26/12/2026)",
             url: "https://www.iscp.ie/find-a-physio/"
           }
         ]

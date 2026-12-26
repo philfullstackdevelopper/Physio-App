@@ -1,9 +1,10 @@
+import { GuideKeyFigures } from "@/components/GuideKeyFigures";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import GuidesShell, { GuideCta, GuideTopicCta } from "@/components/GuidesShell";
-import Reveal from "@/components/Reveal";
+import { GuideFigure, GuideTile } from "@/components/GuideFigure";
 import GuideTool from "@/components/GuideTools";
 import EmbedCode from "@/components/EmbedCode";
 import CotationTable from "@/components/CotationTable";
@@ -102,39 +103,39 @@ export default async function GuidePage({ params }: Props) {
           ...(text.faq?.length ? [faqLd(text.faq.map((f) => ({ question: f.q, answer: f.a.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1") })))] : []),
         )}
       />
-      <main className="mx-auto max-w-5xl px-6 pt-24 sm:pt-28">
+      <main>
+        {/* En-tête clair, comme la page des chiffres : titre, date, puis les chiffres clés. */}
+        <header className="mx-auto max-w-5xl px-6 pt-24 sm:pt-28">
+          <div className="grid gap-x-12 md:grid-cols-[minmax(0,1fr)_12rem] md:items-center lg:grid-cols-[minmax(0,1fr)_15.5rem]">
+            <div>
+              <nav aria-label={t("breadcrumb")} className="flex items-center gap-1 text-sm text-slate-500">
+                <Link href={guidesHref} prefetch className="font-medium text-blue-600 hover:underline">{t("title")}</Link>
+                <ChevronRight className="h-3.5 w-3.5" strokeWidth={2} />
+                <span>{guide.audience === "kine" ? t("forKine") : t("forPatient")}</span>
+              </nav>
+              <h1 className="font-display mt-4 text-balance text-[2rem] font-semibold leading-[1.1] tracking-[-0.025em] text-slate-900 sm:text-[2.35rem] lg:text-[2.6rem]">{text.title}</h1>
+              <p className="mt-5 text-sm text-slate-500">
+                {t.rich("byline", {
+                  name: AUTHOR,
+                  link: (c) => <Link href={localizedHref("/a-propos", locale)} className="underline underline-offset-4 hover:text-slate-900">{c}</Link>,
+                })}. {t("updated", { date: updated })}
+              </p>
+            </div>
+            <GuideFigure slug={slug} className="hidden w-full md:block" />
+          </div>
+          <GuideKeyFigures slug={slug} locale={locale} />
+        </header>
+
+        <div className="mx-auto max-w-5xl px-6 pt-10 sm:pt-14">
         <div className="lg:grid lg:grid-cols-[minmax(0,42rem)_15.5rem] lg:justify-between lg:gap-10">
         <article className="mx-auto w-full max-w-2xl lg:mx-0">
-          <header className="animate-[pageIn_0.22s_ease-out_both]">
-            <nav aria-label={t("breadcrumb")} className="flex items-center gap-1 text-sm text-slate-500">
-              <Link href={guidesHref} prefetch className="font-medium text-blue-600 hover:underline">{t("title")}</Link>
-              <ChevronRight className="h-3.5 w-3.5" strokeWidth={2} />
-              <span>{guide.audience === "kine" ? t("forKine") : t("forPatient")}</span>
-            </nav>
-            <h1 className="font-display mt-4 text-3xl font-semibold leading-[1.15] tracking-tight text-slate-900 sm:text-[2.4rem]">
-              {text.title}
-            </h1>
-            {/* « En bref » répond déjà : la description ne reste que pour Google
-                (2026-12-21 : elle disait deux fois la même chose avant la réponse). */}
-            {!text.summary && <p className="mt-5 text-lg leading-relaxed text-slate-600">{text.description}</p>}
-            {/* Auteur visible (expérience vécue, E-E-A-T) — même nom que articleLd. */}
-            <p className="mt-3 text-sm text-slate-500">
-              {t.rich("byline", {
-                name: AUTHOR,
-                link: (c) => <Link href={localizedHref("/a-propos", locale)} className="underline underline-offset-4 hover:text-slate-900">{c}</Link>,
-              })}{" "}
-              · {t("updated", { date: updated })}
-            </p>
-          </header>
+          {!text.summary && <p className="text-pretty text-xl leading-normal text-ink">{text.description}</p>}
 
           {text.summary && (
-            <div className="mt-5 rounded-2xl border-l-4 border-blue-500 bg-blue-50/60 px-5 py-4">
-              <p className="text-xs font-semibold uppercase tracking-wide text-blue-700">{t("summary")}</p>
-              <p className="mt-1.5 text-[1.0625rem] leading-relaxed text-slate-800"><RichText text={text.summary} locale={locale} /></p>
-            </div>
+            <p className="text-pretty text-[1.2rem] font-medium leading-relaxed text-ink sm:text-[1.375rem] sm:leading-[1.5]"><RichText text={text.summary} locale={locale} /></p>
           )}
 
-          {visuals?.hero && !(visuals.heroFrOnly && locale !== "fr") && <GuideVisual visual={visuals.hero} locale={locale === "fr" ? "fr" : "en"} className="mt-6" />}
+          {visuals?.hero && !(visuals.heroFrOnly && locale !== "fr") && <GuideVisual visual={visuals.hero} locale={locale === "fr" ? "fr" : "en"} className="mt-9" />}
 
           {/* Téléphone et tablette : le bouton juste après la réponse (ou après le
               calculateur). Ordinateur : il reste visible à droite. */}
@@ -144,7 +145,7 @@ export default async function GuidePage({ params }: Props) {
           {toc.length >= 4 && (
             <details className="group mt-6 lg:hidden">
               <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 py-1 text-sm font-medium text-blue-600 [&::-webkit-details-marker]:hidden">
-                <ChevronRight className="h-4 w-4 transition group-open:rotate-90" strokeWidth={2} />
+                <ChevronRight className="h-4 w-4 transition-transform duration-150 ease-out group-open:rotate-90" strokeWidth={2} />
                 {t("onThisPage", { count: toc.length })}
               </summary>
               <nav aria-label={t("onThisPage", { count: toc.length })}>
@@ -165,20 +166,17 @@ export default async function GuidePage({ params }: Props) {
           {guide.tool === "cotation" && <CotationTable />}
           {guide.slug === "prix-seance-kine" && <PatientPriceTable lang={locale === "fr" ? "fr" : "en"} />}
 
-          <div className="mt-10 border-t border-slate-200/70 pt-2">
+          <div className="mt-4">
             {text.sections.map((s, i) => (
-              <section key={s.heading} id={anchor(s.heading)} className="mt-10 scroll-mt-28">
-                <h2 className="font-display text-xl font-semibold leading-snug text-slate-900 sm:text-2xl">{s.heading}</h2>
+              <section key={s.heading} id={anchor(s.heading)} className="mt-14 scroll-mt-28">
+                <h2 className="font-display text-balance text-[1.45rem] font-semibold leading-[1.2] tracking-[-0.02em] text-ink sm:text-[1.75rem]">{s.heading}</h2>
                 {s.paragraphs.map((p) => (
                   <p key={p} className="mt-4 text-[1.0625rem] leading-relaxed text-slate-700"><RichText text={p} locale={locale} /></p>
                 ))}
                 {s.bullets && (
-                  <ul className="mt-4 space-y-2.5">
+                  <ul className="mt-4 list-disc space-y-2.5 pl-5 marker:text-brand">
                     {s.bullets.map((b) => (
-                      <li key={b} className="flex gap-3 text-[1.0625rem] leading-relaxed text-slate-700">
-                        <span aria-hidden className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500" />
-                        <span><RichText text={b} locale={locale} /></span>
-                      </li>
+                      <li key={b} className="pl-1.5 text-[1.0625rem] leading-relaxed text-slate-700"><RichText text={b} locale={locale} /></li>
                     ))}
                   </ul>
                 )}
@@ -187,18 +185,20 @@ export default async function GuidePage({ params }: Props) {
               </section>
             ))}
             {text.faq && text.faq.length > 0 && (
-              <section id="faq" className="mt-10 scroll-mt-28">
-                <h2 className="font-display text-xl font-semibold leading-snug text-slate-900 sm:text-2xl">{t("faq")}</h2>
-                {text.faq.map((f) => (
-                  <div key={f.q} className="mt-5">
-                    <h3 className="font-semibold text-slate-900">{f.q}</h3>
-                    <p className="mt-1.5 text-[1.0625rem] leading-relaxed text-slate-700"><RichText text={f.a} locale={locale} /></p>
-                  </div>
-                ))}
+              <section id="faq" className="mt-14 scroll-mt-28">
+                <h2 className="font-display text-balance text-[1.45rem] font-semibold leading-[1.2] tracking-[-0.02em] text-ink sm:text-[1.75rem]">{t("faq")}</h2>
+                <div className="mt-6 divide-y divide-line border-y border-line">
+                  {text.faq.map((f) => (
+                    <div key={f.q} className="py-5">
+                      <h3 className="text-pretty text-lg font-semibold leading-snug tracking-[-0.01em] text-ink">{f.q}</h3>
+                      <p className="mt-2 text-[1.0625rem] leading-relaxed text-slate-700"><RichText text={f.a} locale={locale} /></p>
+                    </div>
+                  ))}
+                </div>
               </section>
             )}
             {text.sources && text.sources.length > 0 && (
-              <section className="mt-10">
+              <section className="mt-14">
                 <h2 className="font-display text-lg font-semibold text-slate-900">{t("sources")}</h2>
                 <ul className="mt-3 space-y-1.5 text-[0.95rem]">
                   {text.sources.map((s) => (
@@ -213,7 +213,7 @@ export default async function GuidePage({ params }: Props) {
             )}
           </div>
 
-          <aside className="mt-12 rounded-2xl border border-slate-200/70 bg-white p-5 text-[0.95rem] leading-relaxed text-slate-600">
+          <aside className="mt-10 border-t border-line pt-6 text-[0.95rem] leading-relaxed text-slate-600">
             <p className="font-semibold text-slate-900">{t("authorTitle")}</p>
             <p className="mt-1.5">
               {t("authorBody", { name: AUTHOR })}{" "}
@@ -242,34 +242,28 @@ export default async function GuidePage({ params }: Props) {
         </div>
         </div>
 
-        <Reveal>
-          <section className="mt-20 sm:mt-24">
-            <GuideCta audience={guide.audience} source={`guide-${slug}`} />
-          </section>
-        </Reveal>
+        <section className="mt-20 sm:mt-28">
+          <h2 className="font-display text-2xl font-semibold leading-tight tracking-[-0.02em] text-ink sm:text-[1.75rem]">{t("more")}</h2>
+          <ul className="mt-6 grid gap-x-6 gap-y-5 sm:grid-cols-[1.5fr_1fr_1fr]">
+            {others.map((o) => (
+              <li key={o.slug}>
+                <Link
+                  href={localizedHref(`/guides/${o.slug}`, locale)}
+                  prefetch
+                  className="group flex gap-4 rounded-xl outline-offset-4 focus-visible:outline-2 focus-visible:outline-brand sm:flex-col sm:gap-3.5"
+                >
+                  <GuideTile slug={o.slug} className="h-24 w-28 shrink-0 rounded-xl sm:h-44 sm:w-full" />
+                  <span className="font-display text-pretty font-semibold leading-snug text-ink underline-offset-4 group-hover:underline max-sm:self-center sm:text-lg">{o.title}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-        <Reveal>
-          <section className="my-20 sm:my-24">
-            <h2 className="font-display text-2xl font-semibold leading-tight text-slate-900">{t("more")}</h2>
-            <ul className="mt-6 grid gap-4 sm:grid-cols-3">
-              {others.map((o) => (
-                <li key={o.slug}>
-                  <Link
-                    href={localizedHref(`/guides/${o.slug}`, locale)}
-                    prefetch
-                    className="group flex h-full flex-col rounded-2xl border border-slate-200/70 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md"
-                  >
-                    <span className="font-display flex-1 font-semibold leading-snug text-slate-900">{o.title}</span>
-                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-blue-600">
-                      {t("read")}
-                      <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" strokeWidth={2} />
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        </Reveal>
+        <section className="my-20 sm:my-28">
+          <GuideCta audience={guide.audience} source={`guide-${slug}`} />
+        </section>
+        </div>
       </main>
     </GuidesShell>
   );

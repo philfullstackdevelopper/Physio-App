@@ -1529,7 +1529,7 @@ export const GUIDES: Guide[] = [
     slug: "carnet-douleur-imprimer-pdf",
     audience: "patient",
     published: "2026-12-22",
-    updated: "2026-12-22",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "Carnet de douleur à imprimer : PDF gratuit sur 14 jours",
@@ -1540,37 +1540,85 @@ export const GUIDES: Guide[] = [
         sections: [
           {
             heading: "Que noter dans un carnet de douleur ?",
-            paragraphs: ["Peu de choses, mais tous les jours."],
+            paragraphs: [
+              "Peu de choses, mais tous les jours. Une ligne prend moins d'une minute.",
+            ],
             bullets: [
-              "Une note de 0 (aucune douleur) à 10 (la pire que vous puissiez imaginer).",
+              "Une note de 0 (aucune douleur) à 10 (la pire que vous puissiez imaginer), matin et soir.",
               "Ce que vous faisiez quand vous avez eu mal : « monter l'escalier », « une heure en voiture ».",
               "Ce qui vous a soulagé : du repos, une position, un médicament.",
               "Si vous avez fait vos exercices ce jour-là.",
             ],
           },
           {
+            heading: "À quoi ressemble une page bien remplie ?",
+            paragraphs: [
+              "Voici quatre jours inventés, pour vous montrer le niveau de détail utile. Des mots courts suffisent. La ligne du jeudi est restée vide, et c'est la bonne façon de faire quand on a oublié.",
+            ],
+            table: {
+              columns: ["Exemple", "Matin et soir", "Ce qui s'est passé", "Exercices"],
+              rows: [
+                ["Lundi", "3 et 5", "Une heure de voiture, mal en sortant", "Oui"],
+                ["Mardi", "4 et 3", "Courses faites à pied, rien de spécial", "Oui"],
+                ["Mercredi", "3 et 6", "Porté des cartons, soulagé allongé", "Non"],
+                ["Jeudi", "", "", ""],
+              ],
+            },
+          },
+          {
             heading: "Pourquoi écrire sur le moment ?",
             paragraphs: [
-              "Des chercheurs américains ont équipé des carnets papier d'un détecteur qui enregistrait chaque ouverture. Les patients rendaient des fiches qui semblaient remplies à l'heure 9 fois sur 10. En réalité, un jour sur trois, le carnet n'avait même pas été ouvert.",
+              "Des chercheurs américains ont équipé des carnets papier d'un détecteur qui enregistrait chaque ouverture. Les patients rendaient des fiches qui semblaient remplies à l'heure 9 fois sur 10. Le détecteur, lui, donnait 11 %. Un jour sur trois, le carnet n'avait même pas été ouvert.",
               "Remplir une semaine d'un coup sur le parking, c'est humain. Mais votre kiné verra alors un souvenir, pas votre semaine. Un jour oublié ? Laissez la ligne vide.",
             ],
           },
           {
-            heading: "Où laisser le carnet pour ne pas l'oublier ?",
-            paragraphs: ["Là où vous passez déjà matin et soir : à côté de la brosse à dents, sur la table de nuit, avec un stylo attaché. Prenez-le en photo la veille du rendez-vous, au cas où la feuille resterait à la maison."],
+            heading: "Que montrer au rendez-vous ?",
+            paragraphs: [
+              "Votre kiné n'a pas le temps de lire 28 notes une par une. Relisez la feuille la veille et entourez trois choses.",
+            ],
+            bullets: [
+              "Le jour où vous avez eu le plus mal, et ce que vous aviez fait ce jour-là.",
+              "Une activité qui revient plusieurs fois à côté des notes hautes.",
+              "Les jours sans exercices, avec la vraie raison : pas le temps, trop mal, consigne oubliée.",
+            ],
           },
           {
-            heading: "Et sur téléphone ?",
+            heading: "Où laisser le carnet pour ne pas l'oublier ?",
             paragraphs: [
+              "Là où vous passez déjà matin et soir : à côté de la brosse à dents, sur la table de nuit, avec un stylo attaché. Prenez-le en photo la veille du rendez-vous, au cas où la feuille resterait à la maison.",
+            ],
+          },
+          {
+            heading: "Papier ou téléphone ?",
+            paragraphs: [
+              "Le papier marche sans compte et sans batterie. Pour cocher surtout vos exercices, prenez plutôt [le tableau de suivi des exercices à imprimer](/guides/tableau-suivi-exercices-imprimer-pdf).",
               "Si votre kiné utilise EasyPhysio, l'application vous demande votre douleur à la fin de chaque séance d'exercices. Il voit la courbe avant de vous revoir. Votre accès passe par lui : [voir comment suivre ses exercices à la maison](/guides/exercices-kine-a-la-maison).",
               "Un carnet ne remplace pas un avis. Si une douleur est nouvelle, très forte ou vous inquiète, n'attendez pas le prochain rendez-vous : appelez.",
             ],
           },
         ],
         faq: [
-          { q: "Combien de temps tenir un carnet de douleur ?", a: "Celui-ci couvre 14 jours. Votre kiné ou votre médecin vous dira s'il faut continuer : réimprimez la page." },
-          { q: "Faut-il noter les jours sans douleur ?", a: "Oui, écrivez 0. Une ligne vide veut dire que vous avez oublié, pas que tout allait bien." },
-          { q: "Le carnet est-il vraiment gratuit ?", a: "Oui, sans inscription. Vous pouvez l'imprimer et le photocopier." },
+          {
+            q: "Combien de temps tenir un carnet de douleur ?",
+            a: "Celui-ci couvre 14 jours. Votre kiné ou votre médecin vous dira s'il faut continuer : réimprimez la page.",
+          },
+          {
+            q: "Faut-il noter les jours sans douleur ?",
+            a: "Oui, écrivez 0. Une ligne vide veut dire que vous avez oublié, pas que tout allait bien.",
+          },
+          {
+            q: "Comment choisir entre 4 et 5 ?",
+            a: "Ne cherchez pas la note exacte. Gardez la même façon de noter du premier au dernier jour : c'est l'évolution qui se lit, pas un chiffre isolé.",
+          },
+          {
+            q: "Puis-je remplir le carnet pour un proche ?",
+            a: "Oui, si vous lui demandez sa note au lieu de la deviner. Écrivez en haut de la page que c'est vous qui tenez le stylo.",
+          },
+          {
+            q: "Le carnet est-il vraiment gratuit ?",
+            a: "Oui, sans inscription. Vous pouvez l'imprimer et le photocopier. Il existe en format A4 et en format américain Letter.",
+          },
         ],
         sources: [{ label: "Stone et al., Controlled Clinical Trials, 2003 : carnets papier et électroniques (résumé lu le 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/12689739/" }],
       },
@@ -1583,37 +1631,85 @@ export const GUIDES: Guide[] = [
         sections: [
           {
             heading: "What should you write in a pain diary?",
-            paragraphs: ["Not much, but every day."],
+            paragraphs: [
+              "Not much, but every day. One line takes less than a minute.",
+            ],
             bullets: [
-              "A score from 0 (no pain) to 10 (the worst you can imagine).",
-              "What you were doing when it hurt: \"climbing the stairs\", \"an hour in the car\".",
+              "A score from 0 (no pain) to 10 (the worst you can imagine), morning and evening.",
+              "What you were doing when it hurt: “climbing the stairs”, “an hour in the car”.",
               "What eased it: rest, a position, a medicine.",
               "Whether you did your exercises that day.",
             ],
           },
           {
-            heading: "Why write at the time?",
+            heading: "What does a well-filled page look like?",
             paragraphs: [
-              "American researchers fitted paper diaries with a detector that recorded each opening. Patients handed in cards that looked on time 9 times out of 10. In fact, on one day in three, the diary had not been opened at all.",
-              "Filling in a whole week in the car park is human. But your physio then sees a memory, not your week. Missed a day? Leave the line empty.",
+              "Here are four invented days, to show how much detail is useful. Short words are enough. Thursday is blank, which is the right thing to do when you forgot.",
+            ],
+            table: {
+              columns: ["Example", "Morning and evening", "What happened", "Exercises"],
+              rows: [
+                ["Monday", "3 and 5", "An hour in the car, sore getting out", "Yes"],
+                ["Tuesday", "4 and 3", "Walked to the shops, nothing special", "Yes"],
+                ["Wednesday", "3 and 6", "Carried boxes, better lying down", "No"],
+                ["Thursday", "", "", ""],
+              ],
+            },
+          },
+          {
+            heading: "Why write it down at the time?",
+            paragraphs: [
+              "American researchers fitted paper diaries with a sensor that recorded every opening. Patients handed in cards that looked filled in on time 9 times out of 10. The sensor said 11%. On one day in three, the diary had not been opened at all.",
+              "Filling in a whole week in the car park is human. But your physio then sees a memory, not your week. Missed a day? Leave the line blank.",
+            ],
+          },
+          {
+            heading: "What should you show at your appointment?",
+            paragraphs: [
+              "Your physio does not have time to read 28 scores one by one. Go over the page the day before and circle three things.",
+            ],
+            bullets: [
+              "The day it hurt most, and what you had done that day.",
+              "An activity that keeps turning up next to the high scores.",
+              "The days without exercises, with the real reason: no time, too sore, forgot how to do it.",
             ],
           },
           {
             heading: "Where should you keep it so you don't forget?",
-            paragraphs: ["Somewhere you already go morning and evening: next to your toothbrush or on the bedside table, with a pen attached. Take a photo of it the day before your appointment, in case the sheet stays at home."],
+            paragraphs: [
+              "Somewhere you already go morning and evening: next to your toothbrush, on the bedside table, with a pen attached. Take a photo of it the day before your appointment, in case the sheet stays at home.",
+            ],
           },
           {
-            heading: "What about on a phone?",
+            heading: "Paper or phone?",
             paragraphs: [
-              "If your physio uses EasyPhysio, the app asks about your pain at the end of each exercise session. They see the curve before they see you. You get access through them: [see how to follow your exercises at home](/guides/exercices-kine-a-la-maison).",
+              "Paper works with no account and no battery. If you mostly want to tick off exercises, use [the printable exercise log](/guides/tableau-suivi-exercices-imprimer-pdf) instead.",
+              "If your physio uses EasyPhysio, the app asks for your pain score at the end of each exercise session. They see the curve before they see you. You get access through them: [how to keep up with your home exercises](/guides/exercices-kine-a-la-maison).",
               "A diary does not replace advice. If a pain is new, very strong or worries you, don't wait for the next appointment: call.",
             ],
           },
         ],
         faq: [
-          { q: "How long should I keep a pain diary?", a: "This one covers 14 days. Your physio or doctor will tell you whether to go on: just print the page again." },
-          { q: "Should I write down days without pain?", a: "Yes, write 0. An empty line means you forgot, not that all was well." },
-          { q: "Is the diary really free?", a: "Yes, with no sign-up. You can print and photocopy it. It comes in A4 and in US Letter." },
+          {
+            q: "How long should you keep a pain diary?",
+            a: "This one covers 14 days. Your physio or doctor will tell you whether to carry on: just print the page again.",
+          },
+          {
+            q: "Should you write down days without pain?",
+            a: "Yes, write 0. A blank line means you forgot, not that everything was fine.",
+          },
+          {
+            q: "How do you choose between a 4 and a 5?",
+            a: "Don't look for the exact score. Keep the same way of scoring from the first day to the last: the trend is what gets read, not a single number.",
+          },
+          {
+            q: "Can I fill it in for a relative?",
+            a: "Yes, if you ask them for their score instead of guessing it. Write at the top of the page that you are the one holding the pen.",
+          },
+          {
+            q: "Is the diary really free?",
+            a: "Yes, with no sign-up. You can print it and photocopy it. It comes in A4 and US Letter.",
+          },
         ],
         sources: [{ label: "Stone et al., Controlled Clinical Trials, 2003: paper and electronic diaries (abstract read 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/12689739/" }],
       },

@@ -228,6 +228,22 @@ body {
   }
 }
 
+/* Dessin en tête d'un guide (components/GuideFigure.tsx) : le geste est joué
+   deux fois, puis l'image fixe revient. Rien ne bouge en « mouvement réduit ». */
+.guide-figure-frame { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .guide-figure-frame { animation: guideFrame 1.76s step-end 2; }
+  .guide-figure-still { animation: guideStill 3.52s step-end 1.2s; }
+}
+@keyframes guideFrame {
+  0% { opacity: 1; }
+  12.5%, 100% { opacity: 0; }
+}
+@keyframes guideStill {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
 /* Faint paper grain — an ambient background texture (colorless noise, tints
    with whatever sits under it), kept subtle enough to read as tactile rather
    than "background pattern." Shared by the dashboard's warm background and
