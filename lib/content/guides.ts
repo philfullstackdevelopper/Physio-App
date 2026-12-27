@@ -7262,7 +7262,7 @@ export const GUIDES: Guide[] = [
             paragraphs: [
               "Le kiné fixe le nombre de séances après son bilan, sauf si l'ordonnance le précise. Demandez-lui une estimation dès ce premier rendez-vous. Vous saurez alors combien de franchises prévoir, et si votre kiné pratique le [tiers payant](/guides/kine-tiers-payant).",
               "Entre deux rendez-vous, votre kiné peut vous donner des exercices à refaire chez vous. Notre guide sur les [exercices de kiné à la maison](/guides/exercices-kine-a-la-maison) explique comment s'organiser.",
-              "Vous cherchez le prix d'une séance de physiothérapie ailleurs ? Au Canada, la [prise en charge de la physiothérapie](/guides/remboursement-kine-canada) dépend de la province. En Suisse, une [ordonnance couvre 9 séances](/suisse) au plus et le patient paie souvent une partie.",
+              "Vous cherchez le prix d'une séance de physiothérapie ailleurs ? Au Canada, la [prise en charge de la physiothérapie](/guides/remboursement-kine-canada) dépend de la province. En Suisse, une [ordonnance couvre 9 séances](/logiciel-exercices-kine/suisse) au plus et le patient paie souvent une partie.",
             ],
           },
         ],
