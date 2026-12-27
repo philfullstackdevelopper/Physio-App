@@ -4540,173 +4540,205 @@ export const GUIDES: Guide[] = [
     "slug": "ordonnance-kine-validite-nombre-seances",
     "audience": "patient",
     "published": "2026-12-09",
-    "updated": "2026-12-20",
+    "updated": "2026-12-27",
     "text": {
       "fr": {
         "title": "Ordonnance de kiné : validité, séances, changer de kiné",
-        "description": "Une ordonnance de kiné n'a pas de durée de validité réglementaire ; c'est le kiné qui fixe le nombre de séances après son bilan, et vous pouvez changer de kiné avec la même ordonnance.",
-        "seoDescription": "Une ordonnance de kiné n’a pas de durée de validité réglementaire ; le kiné fixe le nombre de séances, et vous pouvez changer de kiné en la gardant.",
-        "summary": "Une ordonnance de kiné n'a pas de durée de validité fixée par la réglementation, mais il est conseillé de ne pas commencer les soins sur une ordonnance de plus d'un an. Le nombre de séances remboursables est fixé par le kiné après son bilan, et il peut renouveler une ordonnance de moins d'un an. Vous pouvez aussi changer de kiné en cours de traitement avec la même ordonnance.",
-        "faq": [
+        description:
+          "Ordonnance de kiné : durée de validité, nombre de séances, accord préalable dès la 16e séance pour une lombalgie, renouvellement et changement de kiné.",
+        "seoDescription": "Ordonnance de kiné : durée de validité, nombre de séances, accord préalable dès la 16e séance pour une lombalgie, renouvellement et changement de kiné.",
+        summary:
+          "Une ordonnance de kiné n'a pas de durée de validité fixée par la réglementation. L'Assurance maladie conseille tout de même de ne pas commencer sur une ordonnance de plus d'un an. Si le médecin n'a pas écrit de nombre de séances, votre kiné le fixe après son bilan. Vous pouvez changer de kiné à tout moment.",
+        faq: [
           {
-            "q": "Combien de temps une ordonnance de kiné est-elle valable ?",
-            "a": "Il n'y a pas de limite réglementaire. Le guide de l'Assurance Maladie conseille seulement de ne pas débuter des soins sur une ordonnance de plus d'un an."
+            q: "Une ordonnance de kiné de plus d'un an est-elle encore valable ?",
+            a: "Aucun texte ne l'interdit, mais l'Assurance maladie recommande de ne pas commencer des soins sur une ordonnance de plus d'un an. Le plus simple est de revoir votre médecin.",
           },
           {
-            "q": "Qui décide du nombre de séances de kiné ?",
-            "a": "Le kiné, à partir de son bilan-diagnostic kinésithérapique, sauf si le médecin a précisé sa prescription : elle s'impose alors au kiné."
+            q: "Le médecin doit-il écrire le nombre de séances ?",
+            a: "Non. S'il ne précise rien, le kiné fixe le nombre de séances après son bilan. S'il écrit un nombre, le kiné le respecte.",
           },
           {
-            "q": "Le kiné peut-il renouveler mon ordonnance ?",
-            "a": "Oui : il peut adapter et renouveler une prescription initiale de moins d'un an, sauf si le médecin s'y est opposé, et il en informe le prescripteur."
+            q: "Peut-on voir un kiné sans ordonnance ?",
+            a: "En règle générale, il faut une ordonnance pour que la séance soit remboursée. Demandez à votre médecin avant le premier rendez-vous, ou à votre kiné s'il reçoit en accès direct.",
           },
           {
-            "q": "Peut-on changer de kiné avec la même ordonnance ?",
-            "a": "Oui, même en cours de traitement. L'ancien kiné doit vous rendre l'ordonnance initiale en indiquant le nombre de séances déjà faites ; le nouveau reprend à partir de là."
-          }
+            q: "Que devient mon ordonnance si je change de kiné ?",
+            a: "Votre ancien kiné vous rend l'original en indiquant les séances déjà faites. Le nouveau kiné réalise celles qui restent.",
+          },
         ],
-        "sections": [
+        sections: [
           {
-            "heading": "Une ordonnance sans date limite… mais pas trop ancienne",
-            "paragraphs": [
-              "La réglementation ne fixe pas de durée de validité à une ordonnance de kinésithérapie. Le guide pratique de l'Assurance Maladie sur la nomenclature des kinés (commission paritaire Auvergne-Rhône-Alpes) conseille toutefois de ne pas commencer un traitement sur une ordonnance de plus d'un an."
-            ]
-          },
-          {
-            "heading": "C'est le kiné qui fixe le nombre de séances",
-            "paragraphs": [
-              "Au début de chaque traitement, le kiné réalise un bilan-diagnostic kinésithérapique. Sauf si le médecin a précisé sa prescription, c'est le kiné qui fixe le nombre de séances remboursables. Pour un traitement de 10 séances ou plus, une fiche de synthèse du bilan est envoyée au médecin prescripteur au début et à la fin."
-            ]
-          },
-          {
-            "heading": "Quand faut-il un accord préalable ?",
-            "paragraphs": [
-              "Pour certaines situations, au-delà d'un nombre de séances, la poursuite des soins demande un accord préalable de l'Assurance Maladie. Exemples donnés par le guide de l'Assurance Maladie :"
+            heading: "Combien de temps une ordonnance de kiné est-elle valable ?",
+            paragraphs: [
+              "Aucun texte ne fixe de limite. Le guide de l'Assurance maladie recommande de ne pas démarrer des soins avec une ordonnance de plus d'un an. Votre état a pu changer, et le bilan de départ ne correspondrait plus.",
             ],
-            "bullets": [
-              "lombalgie commune : à partir de la 16e séance ;",
-              "entorse récente de la cheville : à partir de la 11e séance ;",
-              "après une prothèse totale de genou : à partir de la 26e séance ;",
-              "après une ligamentoplastie du croisé antérieur (LCA) : à partir de la 41e séance."
-            ]
+            table: {
+              columns: ["Votre ordonnance", "Ce que vous pouvez faire"],
+              rows: [
+                ["Moins d'un an, soins pas commencés", "Prendre rendez-vous directement"],
+                ["Moins d'un an, séances terminées", "Demander au kiné s'il peut la renouveler"],
+                ["Plus d'un an, soins pas commencés", "Revoir votre médecin avant de commencer"],
+              ],
+            },
           },
           {
-            "heading": "Changer de kiné avec la même ordonnance",
-            "paragraphs": [
-              "C'est possible à tout moment, y compris au milieu des séances. Un expert d'ameli.fr l'a confirmé à un patient qui avait fait 4 séances sur 10 : l'ancien kiné doit lui remettre l'ordonnance initiale et indiquer le nombre de séances réalisées.",
-              "En pratique :"
+            heading: "Qui décide du nombre de séances ?",
+            paragraphs: [
+              "Le kiné, dans la plupart des cas. Il fait un bilan, puis fixe le nombre et le rythme des séances. Si le médecin a écrit un nombre précis, le kiné le suit.",
+              "À partir de 10 séances, le kiné envoie une fiche de synthèse au médecin, au début et à la fin du traitement. Vous n'avez rien à faire pour cela.",
             ],
-            "bullets": [
-              "demandez l'ordonnance à votre kiné actuel, avec le nombre de séances faites écrit dessus ;",
-              "donnez ce nombre au nouveau kiné dès l'appel : avec 10 séances prescrites et 4 déjà faites, il en reste 6 ;",
-              "si vous suivez un programme d'exercices à la maison, gardez-en une copie pour le montrer au nouveau kiné."
-            ]
           },
           {
-            "heading": "Le renouvellement par le kiné",
-            "paragraphs": [
-              "Le kiné peut adapter et renouveler une prescription initiale de moins d'un an, sauf si le médecin s'y est opposé (article L.4321-1 du Code de la santé publique). Il peut modifier le nombre ou le type de séances, pour la même pathologie, et en informe le prescripteur.",
-              "Pour savoir ce qui est remboursé, voir [le remboursement d'une séance de kiné](/guides/remboursement-seance-kine) ; sans ordonnance, voir [l'accès direct au kiné](/guides/kine-sans-ordonnance-acces-direct). Ces informations sont générales : votre kiné et votre caisse restent les références."
-            ]
-          }
+            heading: "Quand faut-il l'accord préalable de la caisse ?",
+            paragraphs: [
+              "Certaines situations ont un nombre de séances de référence. Au-delà, le kiné demande l'accord de l'Assurance maladie avant de continuer.",
+              "Le kiné s'occupe de la demande. Le guide de la [cotation kiné 2026](/guides/cotation-kine-ngap-2026) donne le code et le tarif de chaque situation.",
+            ],
+            table: {
+              columns: ["Situation", "Accord demandé à partir de"],
+              rows: [
+                ["Entorse récente de la cheville", "la 11e séance"],
+                ["Lombalgie", "la 16e séance"],
+                ["Prothèse totale de genou", "la 26e séance"],
+                ["Ligament croisé antérieur opéré", "la 41e séance"],
+              ],
+            },
+          },
+          {
+            heading: "Le kiné peut-il renouveler l'ordonnance ?",
+            paragraphs: [
+              "Oui. L'article L. 4321-1 du code de la santé publique lui permet d'adapter ou de renouveler une prescription médicale initiale de moins d'un an. Le médecin peut s'y opposer en l'écrivant sur l'ordonnance.",
+              "Demandez-le avant la dernière séance. Vous éviterez une interruption, et parfois un rendez-vous médical.",
+            ],
+          },
+          {
+            heading: "Comment changer de kiné en cours de traitement ?",
+            paragraphs: [
+              "Vous êtes libre de changer à tout moment, sans vous justifier. Les séances restantes suivent l'ordonnance.",
+              "Pour savoir ce que vous aurez à avancer dans le nouveau cabinet, lisez [kiné et tiers payant](/guides/kine-tiers-payant). Pour le tarif, voyez le [prix d'une séance](/guides/prix-seance-kine).",
+            ],
+            bullets: [
+              "Demandez à votre premier kiné l'original de l'ordonnance, avec le nombre de séances déjà faites.",
+              "Vérifiez combien il en reste. Sur 10 séances prescrites et 4 faites, il en reste 6.",
+              "Demandez votre bilan, il fera gagner du temps au suivant.",
+              "Remettez le tout au nouveau kiné, qui refait un point avec vous.",
+            ],
+          },
         ],
-        "sources": [
+        sources: [
           {
-            "label": "ameli.fr : guide pratique de la NGAP en masso-kinésithérapie, V8 du 28/05/2026 (consulté le 09/12/2026)",
-            "url": "https://www.ameli.fr/content/kine-guide-ngap"
+            label: "Guide de la NGAP des masseurs-kinésithérapeutes, ameli.fr (version du 28 mai 2026)",
+            url: "https://www.ameli.fr/content/kine-guide-ngap",
           },
           {
-            "label": "Forum ameli.fr : « Changement de kiné en cours de soins », réponse certifiée du 11/04/2022 (consultée le 20/12/2026)",
-            "url": "https://forum-assures.ameli.fr/questions/2920152-changement-kine-cours-soins"
+            label: "Changement de kiné en cours de soins, forum des assurés ameli (11 avril 2022)",
+            url: "https://forum-assures.ameli.fr/questions/2920152-changement-kine-cours-soins",
           },
           {
-            "label": "Légifrance : article L.4321-1 du Code de la santé publique (consulté le 09/12/2026)",
-            "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054527102"
-          }
-        ]
+            label: "Article L. 4321-1 du code de la santé publique, Légifrance",
+            url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054527102",
+          },
+        ],
       },
       "en": {
         "title": "Physio prescription in France: validity, sessions, switching",
-        "description": "In France, a physio prescription has no regulatory expiry date; the physio sets the number of sessions after their assessment, and you can switch physio on the same one.",
-        "seoDescription": "In France a physio prescription has no legal expiry date; the physio sets the number of sessions, and you can switch physio on the same prescription.",
-        "summary": "In France, a physio prescription has no regulatory expiry date, but it's advised not to start care on a prescription over a year old. The number of reimbursable sessions is set by the physio after their assessment, and they can renew a prescription less than a year old. You can also switch physio mid-treatment on the same prescription.",
-        "faq": [
+        description:
+          "Physio prescription in France: how long it lasts, who sets the number of sessions, prior approval from session 16 for low back pain, and changing physio.",
+        "seoDescription": "Physio prescription in France: how long it lasts, who sets the number of sessions, prior approval from session 16 for low back pain, and changing physio.",
+        summary:
+          "A physio prescription in France has no expiry date set by regulation. The health insurance still advises against starting on one that is more than a year old. If the doctor wrote no number of sessions, your physio sets it after an assessment. You can change physio at any time.",
+        faq: [
           {
-            "q": "How long is a physio prescription valid in France?",
-            "a": "There is no regulatory limit. Health insurance guidance only advises not to start care on a prescription over a year old."
+            q: "Is a physio prescription more than a year old still valid in France?",
+            a: "No text forbids it, but the health insurance advises against starting care on a prescription more than a year old. The simplest step is to see your doctor again.",
           },
           {
-            "q": "Who decides the number of physio sessions?",
-            "a": "The physio, based on their physiotherapy assessment, unless the doctor specified the prescription, in which case it binds the physio."
+            q: "Does the doctor have to write the number of sessions?",
+            a: "No. If nothing is written, the physio sets the number after an assessment. If the doctor wrote a number, the physio respects it.",
           },
           {
-            "q": "Can the physio renew my prescription?",
-            "a": "Yes: they can adapt and renew an initial prescription less than a year old, unless the doctor objected, and they inform the prescriber."
+            q: "Can you see a physio in France without a prescription?",
+            a: "As a rule, you need a prescription for the session to be refunded. Ask your doctor before the first appointment, or ask your physio whether they offer direct access.",
           },
           {
-            "q": "Can I change physio with the same prescription in France?",
-            "a": "Yes, even mid-treatment. Your former physio must give you back the original prescription with the number of sessions already done; the new one carries on from there."
-          }
+            q: "What happens to my prescription if I change physio?",
+            a: "Your former physio returns the original with the sessions already done. The new physio carries out the ones that remain.",
+          },
         ],
-        "sections": [
+        sections: [
           {
-            "heading": "No expiry date, but not too old",
-            "paragraphs": [
-              "French regulations set no validity period for a physiotherapy prescription. The health insurance's practical guide to the physio fee schedule (Auvergne-Rhône-Alpes joint committee) still advises not to start treatment on a prescription over a year old."
-            ]
-          },
-          {
-            "heading": "The physio sets the number of sessions",
-            "paragraphs": [
-              "At the start of each treatment, the physio carries out a physiotherapy diagnostic assessment. Unless the doctor specified the prescription, the physio sets the number of reimbursable sessions. For 10 sessions or more, a summary is sent to the prescribing doctor at the start and at the end."
-            ]
-          },
-          {
-            "heading": "When is prior approval needed?",
-            "paragraphs": [
-              "In some situations, beyond a number of sessions, continuing care needs prior approval from health insurance. Examples from the health insurance guide:"
+            heading: "How long is a physio prescription valid in France?",
+            paragraphs: [
+              "No text sets a limit. The health insurance guide advises against starting care with a prescription more than a year old. Your condition may have changed, and the starting point would no longer be right.",
             ],
-            "bullets": [
-              "common low back pain: from the 16th session;",
-              "recent ankle sprain: from the 11th session;",
-              "after total knee replacement: from the 26th session;",
-              "after ACL reconstruction: from the 41st session."
-            ]
+            table: {
+              columns: ["Your prescription", "What you can do"],
+              rows: [
+                ["Under a year old, care not started", "Book directly"],
+                ["Under a year old, sessions finished", "Ask the physio whether they can renew it"],
+                ["Over a year old, care not started", "See your doctor before you start"],
+              ],
+            },
           },
           {
-            "heading": "Switching physio on the same prescription",
-            "paragraphs": [
-              "You can do it at any time, including halfway through. An ameli.fr expert confirmed it to a patient who had done 4 sessions out of 10: the former physio must hand over the original prescription and state how many sessions were done.",
-              "In practice:"
+            heading: "Who decides the number of sessions?",
+            paragraphs: [
+              "The physio, in most cases. They carry out an assessment, then set the number and pace of sessions. If the doctor wrote a precise number, the physio follows it.",
+              "From 10 sessions, the physio sends the doctor a summary at the start and at the end of care. You have nothing to do for this.",
             ],
-            "bullets": [
-              "ask your current physio for the prescription, with the number of sessions done written on it;",
-              "give that number to the new physio when you call: with 10 sessions prescribed and 4 done, 6 are left;",
-              "if you follow a home exercise programme, keep a copy to show the new physio."
-            ]
           },
           {
-            "heading": "Renewal by the physio",
-            "paragraphs": [
-              "The physio can adapt and renew an initial prescription less than a year old, unless the doctor objected (article L.4321-1 of the Public Health Code). They may change the number or type of sessions, for the same condition, and inform the prescriber.",
-              "For reimbursement, see [physio session reimbursement](/guides/remboursement-seance-kine); without a prescription, see [direct access to a physio](/guides/kine-sans-ordonnance-acces-direct). This is general information: for your own case, ask your physio or your CPAM."
-            ]
-          }
+            heading: "When is prior approval needed?",
+            paragraphs: [
+              "Some conditions have a reference number of sessions. Beyond it, the physio asks the health insurance for approval before going on.",
+              "Your physio handles the request. The [French physio billing table for 2026](/guides/cotation-kine-ngap-2026) gives the code and the rate for each condition.",
+            ],
+            table: {
+              columns: ["Condition", "Approval needed from"],
+              rows: [
+                ["Recent ankle sprain", "session 11"],
+                ["Low back pain", "session 16"],
+                ["Total knee replacement", "session 26"],
+                ["Operated cruciate ligament (ACL)", "session 41"],
+              ],
+            },
+          },
+          {
+            heading: "Can the physio renew the prescription?",
+            paragraphs: [
+              "Yes. Article L. 4321-1 of the French public health code lets a physio adapt or renew an initial medical prescription under a year old. The doctor can object by writing it on the prescription.",
+              "Ask before your last session. You avoid a gap in your care, and sometimes a trip to the doctor.",
+            ],
+          },
+          {
+            heading: "How do you change physio during treatment?",
+            paragraphs: [
+              "You are free to change at any time, without giving a reason. The remaining sessions follow the prescription.",
+              "To know what you will pay upfront in the new practice, read [physio and tiers payant](/guides/kine-tiers-payant). For rates, see the [cost of a session](/guides/prix-seance-kine).",
+            ],
+            bullets: [
+              "Ask your first physio for the original prescription, with the number of sessions already done.",
+              "Check how many are left. With 10 sessions prescribed and 4 done, 6 remain.",
+              "Ask for your assessment, as it saves time for the next physio.",
+              "Give everything to the new physio, who will review your situation with you.",
+            ],
+          },
         ],
-        "sources": [
+        sources: [
           {
-            "label": "ameli.fr: practical guide to the physio fee schedule (NGAP), V8 of 28/05/2026 (checked 09/12/2026)",
-            "url": "https://www.ameli.fr/content/kine-guide-ngap"
+            label: "NGAP guide for physiotherapists, ameli.fr, in French (version of 28 May 2026)",
+            url: "https://www.ameli.fr/content/kine-guide-ngap",
           },
           {
-            "label": "ameli.fr forum: “Changement de kiné en cours de soins”, certified answer of 11/04/2022, in French (checked 20/12/2026)",
-            "url": "https://forum-assures.ameli.fr/questions/2920152-changement-kine-cours-soins"
+            label: "Changing physio during care, ameli forum, in French (11 April 2022)",
+            url: "https://forum-assures.ameli.fr/questions/2920152-changement-kine-cours-soins",
           },
           {
-            "label": "Légifrance: article L.4321-1, Public Health Code (checked 09/12/2026)",
-            "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054527102"
-          }
-        ]
+            label: "Article L. 4321-1 of the French public health code, Légifrance, in French",
+            url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054527102",
+          },
+        ],
       }
     }
   },
@@ -4987,175 +5019,261 @@ export const GUIDES: Guide[] = [
     audience: "kine",
     tool: "fami",
     published: "2026-12-09",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
     text: {
       fr: {
         title: "FAMI kiné 2026 : montants, indicateurs et dates de déclaration",
         seoTitle: "FAMI kiné 2026 : montants, indicateurs, déclaration",
         summary: "Le FAMI du kiné verse 490 € par an si les 5 indicateurs obligatoires sont remplis, plus 100 € pour l'exercice coordonné, 175 € pour des appareils connectés et 350 € pour la vidéotransmission, soit jusqu'à 1 115 €. Pour l'année 2026, la déclaration sur amelipro est ouverte du 11 janvier au 1er mars 2027, et le paiement arrive au deuxième trimestre 2027.",
         faq: [
-          { q: "L'aide à la télétransmission existe-t-elle encore pour les kinés ?", a: "Non, pas séparément : depuis l'avenant 5 à la convention des masseurs-kinésithérapeutes (signé le 6 novembre 2017), le FAMI regroupe et remplace les anciennes aides à la télétransmission, à la maintenance et à SCOR, selon ameli.fr. La télétransmission compte désormais dans ses indicateurs obligatoires : au moins 70 % de l'activité en feuilles de soins électroniques, et des envois SCOR." },
-          { q: "Quel est le montant du FAMI pour un kiné ?", a: "490 € pour les 5 indicateurs obligatoires, et jusqu'à 1 115 € par an avec les indicateurs facultatifs (100 €, 175 € et 350 €), selon ameli.fr." },
-          { q: "Quand le FAMI est-il versé ?", a: "L'année suivant l'année de référence. Pour le FAMI 2026, la saisie sur amelipro est ouverte du 11/01/2027 au 01/03/2027 et le paiement est prévu au deuxième trimestre 2027, selon le guide méthodologique de l'Assurance Maladie (mis à jour en septembre 2026)." },
-          { q: "Quand déclarer le FAMI 2026 sur amelipro ?", a: "Du 11 janvier au 1er mars 2027, dans « Ma convention » (lien « Convention » de la rubrique « Activités » d'amelipro). Seuls le logiciel compatible DMP, la messagerie sécurisée, l'exercice coordonné et la télésanté se déclarent ; le reste est mesuré automatiquement." },
-          { q: "Quelle version SESAM-Vitale pour le FAMI 2026 ?", a: "La version 1.40 addendum 8 du cahier des charges, installée au 31/12/2026, avec au moins une facture conforme émise avant cette date." },
-          { q: "Le FAMI finance-t-il un logiciel d'exercices ?", a: "Pas directement : le seul indicateur lié à un logiciel concerne le logiciel métier compatible DMP. Un logiciel d'exercices gratuit comme EasyPhysio n'en a pas besoin." },
+          {
+            q: "Quel est le montant du FAMI pour un kiné en 2026 ?",
+            a: "490 € si les cinq indicateurs obligatoires sont remplis. Les options ajoutent 100 €, 175 € et 350 €, soit 1 115 € au maximum.",
+          },
+          {
+            q: "Quand déclarer le FAMI 2026 ?",
+            a: "Entre le 11 janvier et le 1er mars 2027, sur amelipro. Le versement arrive au deuxième trimestre 2027.",
+          },
+          {
+            q: "Le FAMI est-il réduit si je me suis installé en cours d'année ?",
+            a: "Non. Il n'y a pas de prorata : la somme est versée entière si les conditions sont remplies.",
+          },
+          {
+            q: "Zoom ou WhatsApp comptent-ils pour l'aide à la vidéotransmission ?",
+            a: "Non. L'Assurance maladie écarte Skype, WhatsApp, Zoom et FaceTime. Il faut un équipement prévu pour les soins à distance.",
+          },
         ],
         description:
-          "FAMI kiné 2026 : 490 € pour les 5 indicateurs, jusqu'à 1 115 € au total. Déclaration amelipro du 11/01 au 01/03/2027, paiement au 2e trimestre 2027. Les pièges.",
+          "FAMI kiné 2026 : 490 € pour les 5 indicateurs obligatoires, jusqu'à 1 115 € avec les options. Dates de déclaration sur amelipro et erreurs fréquentes à éviter.",
         sections: [
           {
             heading: "Le FAMI en deux phrases",
             paragraphs: [
-              "Le forfait d'aide à la modernisation et à l'informatisation du cabinet (FAMI) est une aide annuelle de l'Assurance Maladie aux masseurs-kinésithérapeutes libéraux conventionnés. Elle est calculée sur des indicateurs à déclarer chaque année sur amelipro, et versée l'année suivante.",
+              "Le FAMI est le forfait d'aide à la modernisation et à l'informatisation du cabinet, versé par l'Assurance maladie aux kinés conventionnés. Il a remplacé l'ancienne aide à la télétransmission avec l'avenant 5, publié en novembre 2017.",
             ],
+            table: {
+              columns: ["Partie du forfait", "Montant par an", "Condition"],
+              rows: [
+                ["Aide de base", "490 €", "Les 5 indicateurs obligatoires, tous remplis"],
+                ["Exercice coordonné", "100 €", "Aide de base acquise"],
+                ["Appareils connectés", "175 €", "Achat d'un appareil de la liste"],
+                ["Équipement de vidéotransmission", "350 €", "Matériel ou abonnement conforme"],
+                ["Total possible", "1 115 €", "Tout est rempli"],
+              ],
+            },
           },
           {
             heading: "Les 5 indicateurs obligatoires : 490 €",
-            paragraphs: ["Pour toucher l'aide de base de 490 €, il faut remplir les cinq indicateurs « prérequis » :"],
-            bullets: [
-              "disposer d'un logiciel métier compatible DMP (justificatif : facture ou attestation de l'éditeur, la première année ou après un changement) ;",
-              "disposer d'une version à jour du cahier des charges SESAM-Vitale au 31 décembre de l'année précédente ;",
-              "utiliser la solution SCOR (pièces justificatives numérisées) ;",
-              "atteindre au moins 70 % de feuilles de soins électroniques SESAM-Vitale ;",
-              "disposer d'une messagerie sécurisée de santé.",
+            paragraphs: [
+              "Il faut les cinq. S'il en manque un seul, l'aide de base n'est pas versée.",
+              "La caisse relève seule la version SESAM-Vitale, SCOR et le taux de télétransmission. Vous déclarez le logiciel DMP et la messagerie. Un mot vous échappe ? Il est dans le [lexique des sigles du kiné](/guides/lexique-kine-abreviations).",
             ],
+            table: {
+              columns: ["Indicateur", "Ce qui est demandé pour 2026"],
+              rows: [
+                ["Logiciel compatible DMP", "Un logiciel métier homologué, pas le seul accès au DMP par internet"],
+                ["Version SESAM-Vitale", "Version 1.40 addendum 8 au 31 décembre 2026, avec au moins une facture conforme"],
+                ["SCOR", "Au moins un envoi d'ordonnance scannée"],
+                ["Télétransmission", "Au moins 70 % de feuilles de soins électroniques"],
+                ["Messagerie sécurisée", "Une adresse de messagerie sécurisée de santé"],
+              ],
+            },
           },
           {
             heading: "Les indicateurs facultatifs",
-            bullets: [
-              "exercice coordonné (participation à une ESP, une CPTS, une MSP…) : 100 € ;",
-              "équipement en appareils médicaux connectés (par exemple podomètre, dynamomètre, plateforme de stabilométrie, oxymètre de pouls, tensiomètre) : 175 € ;",
-              "équipement en vidéotransmission (télésoin) : 350 €.",
-            ],
             paragraphs: [
-              "En additionnant les montants affichés par l'Assurance Maladie, l'aide peut donc atteindre 1 115 € par an.",
+              "Les deux aides à l'équipement de télésanté sont versées même si l'aide de base ne l'est pas. L'aide de 100 € pour l'exercice coordonné suit la règle inverse.",
+            ],
+            bullets: [
+              "Exercice coordonné : une maison de santé, une équipe de soins primaires, une CPTS, un réseau de soins ou au moins 4 réunions pluriprofessionnelles par an.",
+              "Appareils connectés : spiromètre, impédancemètre, podomètre, dynamomètre, plateforme de stabilométrie, oxymètre, stéthoscope, dermatoscope ou tensiomètre.",
+              "Vidéotransmission : un équipement prévu pour le soin. Skype, WhatsApp, Zoom et FaceTime ne comptent pas.",
             ],
           },
           {
             heading: "Le FAMI rembourse-t-il un logiciel d'exercices ?",
             paragraphs: [
-              "Pas directement. Le FAMI n'est pas le remboursement d'un logiciel précis : c'est une aide forfaitaire versée si le kiné remplit les indicateurs. Le seul indicateur lié à un logiciel concerne le logiciel métier compatible DMP (facturation, dossier), pas les logiciels de programmes d'exercices. Quand un éditeur affiche un prix « après FAMI », il compte sur cette aide pour réduire le coût de son abonnement.",
-              "Avec un logiciel d'exercices gratuit comme EasyPhysio, il n'y a rien à compenser : l'aide reste disponible pour le reste du cabinet. Voir le [comparatif des prix des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine).",
+              "Non, aucune ligne ne finance directement un logiciel d'exercices. Le FAMI aide surtout à payer le logiciel de facturation et ses mises à jour. Notre relevé des [prix des logiciels de facturation](/guides/logiciel-facturation-kine-prix) permet de comparer avec les 490 €.",
+              "Pour les exercices à la maison, il existe des outils sans abonnement pour le kiné. Le [comparatif des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine) donne leurs prix.",
             ],
           },
           {
             heading: "FAMI 2026 : le calendrier",
-            bullets: [
-              "jusqu'au 31/12/2026 : être équipé de la version 1.40 addendum 8 du cahier des charges SESAM-Vitale et avoir émis au moins une facture conforme ; avoir envoyé au moins un flux SCOR dans l'année ;",
-              "du 11/01/2027 au 01/03/2027 : déclarer sur amelipro, dans « Ma convention » (lien « Convention » de la rubrique « Activités ») ;",
-              "deuxième trimestre 2027 : paiement, en une fois. Le détail (indicateur atteint ou non) s'affiche ensuite sur amelipro.",
-            ],
             paragraphs: [
-              "Les indicateurs sont appréciés au 31 décembre, sans proratisation : un logiciel compatible DMP acheté en décembre 2026 valide l'indicateur pour toute l'année.",
+              "Le forfait n'est pas calculé au prorata. Un kiné installé en cours d'année peut toucher la somme entière si les conditions sont remplies.",
             ],
+            table: {
+              columns: ["Date", "Ce qui se passe"],
+              rows: [
+                ["31 décembre 2026", "Fin de la période évaluée, logiciel à jour"],
+                ["11 janvier 2027", "Ouverture de la déclaration sur amelipro"],
+                ["1er mars 2027", "Fermeture de la déclaration"],
+                ["Deuxième trimestre 2027", "Versement par la caisse"],
+              ],
+            },
           },
           {
             heading: "Ce qui fait perdre l'indicateur",
-            bullets: [
-              "utiliser seulement le « Web DMP » : il ne valide pas l'indicateur, il faut un logiciel métier compatible DMP (ou un connecteur) et au moins une action sur un DMP dans l'année, ou déclarer l'équipement avec justificatif ;",
-              "changer d'éditeur de logiciel sans renvoyer de justificatif (facture ou attestation de l'éditeur) à sa caisse ;",
-              "Apicrypt en version 1 : seule la version 2 interopérable, avec la case « Interopérabilité avec l'Espace de Confiance » cochée, compte pour la messagerie sécurisée ;",
-              "pour la vidéotransmission (350 €) : Skype, FaceTime, WhatsApp ou Zoom seuls ne suffisent pas, il faut une solution sécurisée dédiée ;",
-              "pour l'exercice coordonné (100 €) : un groupe qualité, PAERPA, PRADO ou une sollicitation d'un DAC ne comptent pas ; une MSP, une ESP, une CPTS, au moins quatre réunions de concertation pluridisciplinaire par an ou un réseau de soins comptent.",
-            ],
             paragraphs: [
-              "Les deux aides télésanté (175 € et 350 €) sont versées même si les indicateurs obligatoires ne sont pas tous remplis ; les 100 € de l'exercice coordonné, non. Pour 2026, la liste des appareils connectés est : spiromètre, impédancemètre, podomètre, dynamomètre, plateforme de stabilométrie, oxymètre, stéthoscope, dermatoscope et appareil de mesure de la pression artérielle, tous connectés.",
+            ],
+            bullets: [
+              "Consulter le DMP par le site internet, sans logiciel compatible.",
+              "Changer de logiciel en cours d'année sans garder les justificatifs.",
+              "Utiliser Apicrypt version 1 comme messagerie sécurisée.",
+              "Compter un groupe qualité, PAERPA, PRADO ou un DAC comme exercice coordonné.",
+              "Oublier la déclaration : sans elle, rien n'est payé, même avec un cabinet en règle.",
             ],
           },
           {
             heading: "Comment le déclarer",
             paragraphs: [
-              "La déclaration se fait chaque année sur amelipro, pendant la période de saisie indiquée par l'Assurance Maladie. Le guide méthodologique et le formulaire des indicateurs déclaratifs sont en lien ci-dessous. Ces informations sont générales : la page ameli.fr et votre caisse restent les références.",
+              "Contrôlez aussi vos rejets de factures avant la fin de l'année. Le guide de la [gestion du tiers payant](/guides/gestion-tiers-payant-kine) explique comment les traiter.",
+            ],
+            bullets: [
+              "Connectez-vous à amelipro avec votre carte ou votre compte.",
+              "Ouvrez la rubrique du forfait et contrôlez les indicateurs déjà remplis par la caisse.",
+              "Déclarez les autres et joignez vos justificatifs : facture du logiciel, attestation de l'éditeur, preuve d'exercice coordonné.",
+              "Validez avant le 1er mars 2027 et gardez une copie de l'écran final.",
             ],
           },
         ],
         sources: [
-          { label: "ameli.fr : forfait d'aide à la modernisation et à l'informatisation du cabinet (masseur-kinésithérapeute), consulté le 09/12/2026", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/vie-cabinet/forfait-d-aide-la-modernisation-et-l-informatisation-du-cabinet" },
-          { label: "Assurance Maladie : guide méthodologique FAMI exercice 2026, masseurs-kinésithérapeutes (PDF, mis à jour en septembre 2026, lu le 16/12/2026)", url: "https://www.ameli.fr/sites/default/files/Documents/Guide_Methodologique_FAMI_2026%20MK.pdf" },
+          {
+            label: "Forfait d'aide à la modernisation et à l'informatisation du cabinet, ameli.fr (relu le 27 décembre 2026)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/vie-cabinet/forfait-d-aide-la-modernisation-et-l-informatisation-du-cabinet",
+          },
+          {
+            label: "Guide méthodologique FAMI 2026 des masseurs-kinésithérapeutes, Assurance maladie (septembre 2026)",
+            url: "https://www.ameli.fr/sites/default/files/Documents/Guide_Methodologique_FAMI_2026%20MK.pdf",
+          },
         ],
       },
       en: {
         title: "FAMI 2026 for French physios: amounts, indicators, deadlines",
         summary: "France's FAMI pays physios €490 a year if the 5 mandatory indicators are met, plus €100 for coordinated care, €175 for connected devices and €350 for video equipment: up to €1,115. For 2026, the amelipro declaration is open from 11 January to 1 March 2027, and payment comes in the second quarter of 2027.",
         faq: [
-          { q: "Does the remote-transmission aid (aide à la télétransmission) still exist for physios?", a: "Not separately: since amendment 5 to the physiotherapists' agreement (signed on 6 November 2017), the FAMI groups and replaces the former aids for remote transmission, maintenance and SCOR, according to ameli.fr. Remote transmission now counts in its mandatory indicators: at least 70% of activity billed with electronic claims, and SCOR submissions." },
-          { q: "How much is the FAMI for a physio?", a: "€490 for the 5 mandatory indicators, and up to €1,115 a year with the optional ones (€100, €175 and €350), according to ameli.fr." },
-          { q: "When is the FAMI paid?", a: "The year after the reference year. For FAMI 2026, the amelipro entry is open from 11/01/2027 to 01/03/2027 and payment is planned for the second quarter of 2027, according to the Assurance Maladie methodological guide (updated September 2026)." },
-          { q: "When do I declare FAMI 2026 on amelipro?", a: "From 11 January to 1 March 2027, under « Ma convention » (the « Convention » link in amelipro's « Activités » section). Only DMP-compatible software, secure messaging, coordinated care and telehealth are declared; the rest is measured automatically." },
-          { q: "Which SESAM-Vitale version for FAMI 2026?", a: "Version 1.40 addendum 8 of the specification, installed by 31/12/2026, with at least one compliant claim sent before that date." },
-          { q: "Does FAMI pay for exercise software?", a: "Not directly: the only software indicator concerns DMP-compatible practice software. Free exercise software like EasyPhysio doesn't need it." },
+          {
+            q: "How much is FAMI for a physio in 2026?",
+            a: "€490 if all five mandatory indicators are met. The options add €100, €175 and €350, for a maximum of €1,115.",
+          },
+          {
+            q: "When do you declare FAMI 2026?",
+            a: "Between 11 January and 1 March 2027, on amelipro. Payment comes in the second quarter of 2027.",
+          },
+          {
+            q: "Is FAMI reduced if I set up during the year?",
+            a: "No. There is no pro rata: the full amount is paid if the conditions are met.",
+          },
+          {
+            q: "Do Zoom or WhatsApp count for the video payment?",
+            a: "No. The health insurance excludes Skype, WhatsApp, Zoom and FaceTime. You need equipment designed for remote care.",
+          },
         ],
         description:
-          "FAMI 2026 for French physios: €490 for the 5 indicators, up to €1,115 in total. Declare on amelipro 11/01–01/03/2027, paid in Q2 2027. Common pitfalls.",
+          "FAMI 2026 for French physios: €490 for the 5 mandatory indicators, up to €1,115 with the options. Declaration dates on amelipro and the traps to avoid.",
+        seoTitle:
+          "FAMI 2026 for French physios: amounts and deadlines",
         sections: [
           {
             heading: "What is FAMI?",
             paragraphs: [
-              "The FAMI (forfait d'aide à la modernisation et à l'informatisation du cabinet) is a yearly allowance from French health insurance (Assurance Maladie) to self-employed, contracted physiotherapists. It is based on indicators declared every year on amelipro, and paid the following year.",
+              "FAMI is a yearly grant from the French health insurance that helps contracted physios equip and computerise their practice. It replaced the former electronic claims grant with amendment 5, published in November 2017.",
             ],
+            table: {
+              columns: ["Part of the grant", "Amount per year", "Condition"],
+              rows: [
+                ["Basic payment", "€490", "All 5 mandatory indicators met"],
+                ["Coordinated care", "€100", "Basic payment obtained"],
+                ["Connected devices", "€175", "Purchase of a device on the list"],
+                ["Video equipment", "€350", "Compliant equipment or subscription"],
+                ["Possible total", "€1,115", "Everything is met"],
+              ],
+            },
           },
           {
             heading: "The 5 mandatory indicators: €490",
-            paragraphs: ["To receive the €490 base amount, all five prerequisite indicators must be met:"],
-            bullets: [
-              "practice software compatible with the DMP (shared medical record), with an invoice or vendor certificate the first year or after a change;",
-              "an up-to-date SESAM-Vitale specification version at 31 December of the previous year;",
-              "using SCOR (digitised supporting documents);",
-              "at least 70% electronic SESAM-Vitale claims;",
-              "a secure health messaging service.",
+            paragraphs: [
+              "You need all five. If a single one is missing, the basic payment is not made.",
+              "The insurance collects the SESAM-Vitale version, SCOR and the electronic claims rate itself. You declare the DMP software and the messaging. Lost with a term? See the [glossary of French physio acronyms](/guides/lexique-kine-abreviations).",
             ],
+            table: {
+              columns: ["Indicator", "What is required for 2026"],
+              rows: [
+                ["DMP-compatible software", "Approved practice software, not just web access to the shared record"],
+                ["SESAM-Vitale version", "Version 1.40 addendum 8 by 31 December 2026, with at least one compliant claim"],
+                ["SCOR", "At least one scanned prescription sent"],
+                ["Electronic claims", "At least 70% of claims sent electronically"],
+                ["Secure messaging", "A secure health messaging address"],
+              ],
+            },
           },
           {
             heading: "Optional indicators",
-            bullets: [
-              "coordinated care (taking part in an ESP, CPTS, MSP…): €100;",
-              "connected medical devices (e.g. pedometer, dynamometer, stabilometry platform, pulse oximeter, blood-pressure monitor): €175;",
-              "video-transmission equipment (telehealth): €350.",
+            paragraphs: [
+              "The two telehealth equipment payments are made even if the basic payment is not. The €100 for coordinated care follows the opposite rule.",
             ],
-            paragraphs: ["Adding up the amounts published by Assurance Maladie, the allowance can reach €1,115 a year."],
+            bullets: [
+              "Coordinated care: a health centre, a primary care team, a CPTS, a care network or at least 4 multidisciplinary meetings a year.",
+              "Connected devices: spirometer, impedance meter, pedometer, dynamometer, force platform, oximeter, stethoscope, dermatoscope or blood pressure monitor.",
+              "Video: equipment designed for care. Skype, WhatsApp, Zoom and FaceTime do not count.",
+            ],
           },
           {
             heading: "Does FAMI pay for exercise software?",
             paragraphs: [
-              "Not directly. FAMI does not reimburse a specific piece of software: it is a flat allowance paid when the physio meets the indicators. The only software indicator concerns DMP-compatible practice software (billing, records), not home exercise programme software. When a French vendor shows a price \"after FAMI\", it counts on this allowance to offset its subscription.",
-              "With free exercise software such as EasyPhysio there is nothing to offset: the allowance stays available for the rest of the practice. See the [exercise software price comparison](/guides/comparatif-logiciel-exercices-kine).",
+              "No, no line pays directly for exercise software. FAMI mostly helps with billing software and its updates. Our list of [billing software prices in France](/guides/logiciel-facturation-kine-prix) lets you compare them with the €490.",
+              "For home exercises, some tools have no subscription for the physio. The [comparison of exercise software](/guides/comparatif-logiciel-exercices-kine) gives their prices.",
             ],
           },
           {
             heading: "FAMI 2026: the timeline",
-            bullets: [
-              "by 31/12/2026: have version 1.40 addendum 8 of the SESAM-Vitale specification and have sent at least one compliant claim; have sent at least one SCOR batch during the year;",
-              "from 11/01/2027 to 01/03/2027: declare on amelipro, under « Ma convention » (the « Convention » link in the « Activités » section);",
-              "second quarter of 2027: payment, in one go. The detail (each indicator met or not) then shows on amelipro.",
-            ],
             paragraphs: [
-              "Indicators are assessed at 31 December, with no pro-rating: DMP-compatible software bought in December 2026 counts for the whole year.",
+              "The grant is not reduced pro rata. A physio who set up during the year can receive the full amount if the conditions are met.",
             ],
+            table: {
+              columns: ["Date", "What happens"],
+              rows: [
+                ["31 December 2026", "End of the assessed period, software up to date"],
+                ["11 January 2027", "Declaration opens on amelipro"],
+                ["1 March 2027", "Declaration closes"],
+                ["Second quarter of 2027", "Payment by the insurance"],
+              ],
+            },
           },
           {
             heading: "What makes you lose an indicator",
-            bullets: [
-              "using only the « Web DMP »: it doesn't count; you need DMP-compatible practice software (or a connector) and at least one DMP action in the year, or a declared setup with proof;",
-              "changing software vendor without sending new proof (invoice or vendor certificate) to your fund;",
-              "Apicrypt version 1: only the interoperable version 2, with « Interopérabilité avec l'Espace de Confiance » ticked, counts as secure messaging;",
-              "for video transmission (€350): Skype, FaceTime, WhatsApp or Zoom alone are not enough; a dedicated secure solution is required;",
-              "for coordinated care (€100): a quality group, PAERPA, PRADO or a DAC request don't count; an MSP, ESP, CPTS, at least four multidisciplinary meetings a year or a care network do.",
-            ],
             paragraphs: [
-              "The two telehealth amounts (€175 and €350) are paid even if not all mandatory indicators are met; the €100 for coordinated care is not. For 2026, the connected-device list is: spirometer, impedance meter, pedometer, dynamometer, stabilometry platform, oximeter, stethoscope, dermatoscope and blood-pressure monitor, all connected.",
+            ],
+            bullets: [
+              "Opening the shared record through its website, without compatible software.",
+              "Changing software during the year without keeping the proof.",
+              "Using Apicrypt version 1 as your secure messaging.",
+              "Counting a quality group, PAERPA, PRADO or a DAC as coordinated care.",
+              "Forgetting to declare: without it nothing is paid, even if the practice meets every rule.",
             ],
           },
           {
             heading: "How to declare it",
             paragraphs: [
-              "The declaration is made every year on amelipro, during the entry period set by Assurance Maladie. The methodological guide is linked below. This is general information: for your own amount, check the ameli.fr page or ask your CPAM.",
+              "Check your rejected claims before the end of the year too. The guide to [managing tiers payant](/guides/gestion-tiers-payant-kine) explains how to handle them.",
+            ],
+            bullets: [
+              "Log in to amelipro with your card or your account.",
+              "Open the grant section and check the indicators the insurance has already filled in.",
+              "Declare the others and attach your proof: software invoice, vendor certificate, proof of coordinated care.",
+              "Confirm before 1 March 2027 and keep a copy of the final screen.",
             ],
           },
         ],
         sources: [
-          { label: "ameli.fr: FAMI for physiotherapists (official page, checked 09/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/vie-cabinet/forfait-d-aide-la-modernisation-et-l-informatisation-du-cabinet" },
-          { label: "Assurance Maladie: FAMI 2026 methodological guide for physiotherapists (PDF, updated September 2026, read 16/12/2026)", url: "https://www.ameli.fr/sites/default/files/Documents/Guide_Methodologique_FAMI_2026%20MK.pdf" },
+          {
+            label: "FAMI, the practice modernisation grant, ameli.fr, in French (read again on 27 December 2026)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/vie-cabinet/forfait-d-aide-la-modernisation-et-l-informatisation-du-cabinet",
+          },
+          {
+            label: "FAMI 2026 method guide for physiotherapists, French health insurance, in French (September 2026)",
+            url: "https://www.ameli.fr/sites/default/files/Documents/Guide_Methodologique_FAMI_2026%20MK.pdf",
+          },
         ],
       },
     },
@@ -6098,124 +6216,228 @@ export const GUIDES: Guide[] = [
     slug: "kine-tiers-payant",
     audience: "patient",
     published: "2026-12-11",
-    updated: "2026-12-11",
+    updated: "2026-12-27",
     text: {
       fr: {
-        title: "Kiné et tiers payant : quand ne rien avancer ?",
-        summary: "Avec le tiers payant, l'Assurance Maladie paie directement le kiné : vous n'avancez pas sa part (60 % du tarif conventionnel). Il est automatique en ALD, accident du travail, maladie professionnelle, grossesse, CSS ou AME ; sinon le kiné peut vous le proposer.",
+        title:
+          "Kiné et tiers payant : quand ne rien avancer ?",
+        summary:
+          "Le tiers payant chez le kiné est automatique si vos soins sont liés à une ALD, une maternité ou un accident du travail, ou si vous avez la complémentaire santé solidaire. Dans les autres cas, le kiné peut le proposer sans y être obligé. L'Assurance maladie rembourse 60 % du tarif. Le reste dépend de votre mutuelle.",
         faq: [
-          { q: "Le kiné fait-il le tiers payant ?", a: "Il l'applique d'office dans certaines situations (ALD, accident du travail ou maladie professionnelle, assurance maternité, complémentaire santé solidaire, AME). Dans les autres cas, il peut vous le proposer sur la part de l'Assurance Maladie, quelle que soit votre situation." },
-          { q: "Que reste-t-il à payer avec le tiers payant ?", a: "En tiers payant partiel, la part non remboursée par l'Assurance Maladie (le ticket modérateur, souvent repris par la mutuelle). Les franchises médicales restent dues, sauf exonération (mineurs, femmes enceintes, CSS, AME…)." },
-          { q: "Faut-il sa carte Vitale ?", a: "Oui : présentez une carte Vitale à jour. Mettez-la à jour au moins une fois par an et à chaque changement de situation (ALD, grossesse…)." },
+          {
+            q: "Le kiné est-il obligé de faire le tiers payant ?",
+            a: "Oui, dans les cas prévus par la loi : ALD, maternité, accident du travail, CSS, AME. En dehors de ces cas, il peut le proposer sur la part de l'Assurance maladie, mais il n'y est pas obligé.",
+          },
+          {
+            q: "Pourquoi ma caisse retient-elle 1 € par séance de kiné ?",
+            a: "C'est la franchise médicale. Elle vaut 1 € par acte paramédical, avec un maximum de 4 € par jour et de 70 € par an. En tiers payant, la caisse la déduit d'un remboursement suivant.",
+          },
+          {
+            q: "Le tiers payant fonctionne-t-il sans carte Vitale ?",
+            a: "C'est plus difficile, car la carte prouve vos droits. Demandez au cabinet s'il accepte une attestation de droits. Sinon, vous réglez la séance et envoyez la feuille de soins à votre caisse.",
+          },
+          {
+            q: "Faut-il payer si j'ai la complémentaire santé solidaire ?",
+            a: "Non, pour les soins au tarif conventionné. La CSS couvre la part de la caisse et la part complémentaire, et vous êtes dispensé de la franchise médicale.",
+          },
         ],
         description:
-          "Tiers payant chez le kiné : quand il est automatique (ALD, accident du travail, grossesse, CSS, AME), ce qui reste à payer, et la carte Vitale.",
+          "Kiné et tiers payant : qui y a droit d'office, ce que le kiné peut proposer aux autres, et ce qui reste à payer malgré tout, franchise de 1 € comprise.",
+        seoTitle:
+          "Kiné et tiers payant : quand ne rien avancer en 2026 ?",
+        seoDescription:
+          "Kiné et tiers payant : qui y a droit d'office, ce que le kiné peut proposer aux autres et ce qui reste à payer. Vérifiez votre situation dans le tableau.",
         sections: [
           {
-            heading: "Le tiers payant, c'est quoi ?",
+            heading: "Qu'est-ce que le tiers payant chez le kiné ?",
             paragraphs: [
-              "Le tiers payant, c'est l'Assurance Maladie qui paie directement le professionnel de santé. Chez le kiné, vous n'avancez donc pas la part de la séance remboursée par l'Assurance Maladie, soit 60 % du tarif conventionnel dans le cas général (voir [le remboursement d'une séance de kiné](/guides/remboursement-seance-kine)).",
-              "Il existe deux formes : le tiers payant total, où vous n'avez rien à régler sur le moment, et le tiers payant partiel, où vous payez seulement la part que l'Assurance Maladie ne prend pas en charge.",
+              "Avec le tiers payant, votre caisse paie directement le kiné. Vous n'avancez pas la part qu'elle rembourse. Il existe deux formes, et la différence compte au moment de payer.",
+            ],
+            table: {
+              columns: ["Forme", "Ce que vous avancez", "Exemple sur une séance à 17,88 €"],
+              rows: [
+                ["Aucun tiers payant", "Tout, puis vous êtes remboursé", "17,88 €"],
+                ["Tiers payant partiel", "La part de la mutuelle, soit 40 %", "7,15 €"],
+                ["Tiers payant complet", "Rien sur le tarif conventionné", "0 €"],
+              ],
+            },
+          },
+          {
+            heading: "Qui a droit au tiers payant automatique ?",
+            paragraphs: [
+              "Dans ces situations, le professionnel ne peut pas vous demander d'avancer la part de l'Assurance maladie.",
+            ],
+            table: {
+              columns: ["Votre situation", "Ce qui est couvert"],
+              rows: [
+                ["Affection de longue durée (ALD)", "Les soins liés à cette maladie"],
+                ["Maternité", "Les soins couverts par l'assurance maternité"],
+                ["Accident du travail ou maladie professionnelle", "Les soins liés à l'accident ou à la maladie"],
+                ["Complémentaire santé solidaire (CSS)", "La part de la caisse et la part complémentaire"],
+                ["Aide médicale de l'État (AME)", "Les soins pris en charge par l'AME"],
+                ["Victime d'un acte de terrorisme", "Les soins liés à l'acte"],
+              ],
+            },
+          },
+          {
+            heading: "Que se passe-t-il si vous n'êtes dans aucun de ces cas ?",
+            paragraphs: [
+              "Le kiné peut proposer le tiers payant sur la part de l'Assurance maladie. Il peut aussi refuser. Beaucoup dépend de son logiciel et de son organisation, donc posez la question au premier appel.",
+              "La part de la mutuelle suit une autre règle. Le cabinet doit pouvoir facturer votre complémentaire directement. Apportez votre carte de mutuelle à jour au premier rendez-vous.",
             ],
           },
           {
-            heading: "Quand il s'applique d'office",
-            paragraphs: ["Selon service-public.gouv.fr, le tiers payant s'applique automatiquement notamment si :"],
+            heading: "Que reste-t-il à payer malgré le tiers payant ?",
+            paragraphs: [
+              "Trois sommes peuvent rester à votre charge. Le guide du [prix d'une séance de kiné](/guides/prix-seance-kine) détaille les tarifs, et celui du [remboursement](/guides/remboursement-seance-kine) fait le calcul complet.",
+              "La franchise n'est pas réglée au cabinet en tiers payant. La caisse la retient sur un remboursement suivant.",
+            ],
+            table: {
+              columns: ["Ce qui reste", "Montant", "Qui n'est pas concerné"],
+              rows: [
+                ["Franchise médicale", "1 € par acte, 4 € par jour, 70 € par an au maximum", "Moins de 18 ans, CSS, AME, femmes enceintes dès le 6e mois"],
+                ["Part non remboursée", "40 % du tarif, sans mutuelle", "ALD pour les soins liés, maternité, accident du travail"],
+                ["Dépassement d'honoraires", "Variable, annoncé avant la séance", "Patients dont le kiné applique le tarif conventionné"],
+              ],
+            },
+          },
+          {
+            heading: "Quels documents apporter pour en profiter ?",
+            paragraphs: [
+              "Une carte Vitale périmée est une cause classique de refus. Le cabinet voit alors d'anciens droits, et la facture peut être rejetée.",
+            ],
             bullets: [
-              "vous êtes en affection de longue durée (ALD) ;",
-              "vos séances font suite à un accident du travail ou à une maladie professionnelle ;",
-              "vous êtes enceinte et relevez de l'assurance maternité ;",
-              "vous avez la complémentaire santé solidaire (CSS) : le tiers payant porte alors aussi sur la part complémentaire ;",
-              "vous bénéficiez de l'aide médicale de l'État (AME).",
-            ],
-          },
-          {
-            heading: "Dans les autres cas : demandez à votre kiné",
-            paragraphs: [
-              "En dehors de ces situations, un professionnel de santé de ville peut vous proposer le tiers payant sur la part obligatoire, quelle que soit votre situation. Posez la question en prenant rendez-vous.",
-              "Pour la part de la mutuelle, cela dépend du cabinet et de votre contrat : renseignez-vous auprès des deux.",
-            ],
-          },
-          {
-            heading: "Ce qui reste à votre charge",
-            bullets: [
-              "la part non remboursée par l'Assurance Maladie en tiers payant partiel, que votre mutuelle peut prendre en charge selon votre contrat ;",
-              "les franchises médicales (1 € par acte paramédical, plafonnées), sauf si vous en êtes exonéré : mineurs, femmes enceintes, bénéficiaires de la CSS ou de l'AME notamment ;",
-              "un éventuel dépassement d'honoraires, que l'Assurance Maladie ne rembourse pas.",
-            ],
-            paragraphs: [],
-          },
-          {
-            heading: "Pensez à votre carte Vitale",
-            paragraphs: [
-              "Pour bénéficier du tiers payant, présentez votre carte Vitale. Mettez-la à jour au moins une fois par an, et à chaque changement de situation (reconnaissance d'une ALD, déclaration de grossesse…), en pharmacie ou sur une borne de l'Assurance Maladie.",
-              "Le suivi de vos exercices à la maison avec une application comme EasyPhysio n'entre pas dans le tiers payant : c'est un service hors nomenclature, facultatif (voir [faire ses exercices de kiné à la maison](/guides/exercices-kine-a-la-maison)).",
-              "Ces informations sont générales et peuvent évoluer : votre caisse d'Assurance Maladie reste la référence pour votre situation.",
+              "Votre carte Vitale, mise à jour une fois par an et après chaque changement de situation. La mise à jour se fait en pharmacie ou sur une borne.",
+              "Votre [ordonnance de kinésithérapie](/guides/ordonnance-kine-validite-nombre-seances).",
+              "Votre carte de mutuelle de l'année en cours.",
+              "Votre attestation si vous avez la CSS ou l'AME.",
+              "La feuille d'accident du travail si vos soins en découlent.",
             ],
           },
         ],
         sources: [
-          { label: "service-public.gouv.fr : tiers payant (vérifié le 30/10/2026, consulté le 11/12/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F167" },
-          { label: "service-public.gouv.fr : ticket modérateur, forfait, franchises (vérifié le 01/10/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F165" },
+          {
+            label: "Tiers payant, service-public.gouv.fr (vérifié le 30 octobre 2026)",
+            url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F167",
+          },
+          {
+            label: "Remboursement des soins par l'Assurance maladie, service-public.gouv.fr (vérifié le 1er octobre 2026)",
+            url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F165",
+          },
+          {
+            label: "Franchise médicale, ameli.fr (22 décembre 2026)",
+            url: "https://www.ameli.fr/assure/remboursements/reste-charge/franchise-medicale",
+          },
         ],
       },
       en: {
-        title: "Physio and tiers payant in France: when you pay nothing",
-        summary: "With tiers payant, French health insurance pays the physio directly: you don't advance its share (60% of the contracted rate). It's automatic for long-term conditions (ALD), work accidents, occupational disease, pregnancy, CSS or AME; otherwise your physio may offer it.",
+        title:
+          "Physio and tiers payant in France: when you pay nothing",
+        summary:
+          "Tiers payant means the French health insurance pays your physio directly. It is automatic for care linked to a long-term illness, maternity or a work accident, and if you have the CSS top-up cover. Otherwise your physio may offer it but does not have to. The state refunds 60% of the rate, and your top-up plan covers the rest.",
         faq: [
-          { q: "Do physios in France offer tiers payant?", a: "They apply it automatically in some situations (ALD, work accident or occupational disease, maternity insurance, CSS, AME). Otherwise they may offer it on the health-insurance share, whatever your situation." },
-          { q: "What do I still pay with tiers payant?", a: "With partial tiers payant, the share health insurance doesn't cover (the ticket modérateur, often covered by your mutuelle). Medical deductibles still apply unless you're exempt (minors, pregnant women, CSS, AME…)." },
-          { q: "Do I need my carte Vitale?", a: "Yes: show an up-to-date carte Vitale. Update it at least once a year and whenever your situation changes (ALD, pregnancy…)." },
+          {
+            q: "Does a French physio have to offer tiers payant?",
+            a: "Yes, in the cases set by law: ALD, maternity, work accident, CSS and AME. Outside these cases, the physio may offer it on the state insurance share but does not have to.",
+          },
+          {
+            q: "Why does the insurance keep €1 per physio session?",
+            a: "It is the medical deductible. It is €1 per treatment, with a maximum of €4 per day and €70 per year. With tiers payant, the insurance takes it from a later refund.",
+          },
+          {
+            q: "Does tiers payant work without a Vitale card?",
+            a: "It is harder, because the card proves your rights. Ask whether the practice accepts a certificate of rights. If not, you pay for the session and send the claim form to your insurance.",
+          },
+          {
+            q: "Do I pay anything with the CSS top-up cover?",
+            a: "Not for care at the standard rate. CSS covers the state share and the top-up share, and you are exempt from the medical deductible.",
+          },
         ],
         description:
-          "Tiers payant at a French physio: when it's automatic (ALD, work accident, pregnancy, CSS, AME), what you still pay, and the carte Vitale.",
+          "Physio and tiers payant in France: who gets it by right, what your physio can offer everyone else, and what you still pay. Check your case in the table.",
+        seoTitle:
+          "Physio and tiers payant in France: when you pay nothing",
         sections: [
           {
-            heading: "What is tiers payant?",
+            heading: "What is tiers payant at the physio?",
             paragraphs: [
-              "Tiers payant means the French health insurance pays the health professional directly. At the physio, you don't advance the share of the session it reimburses, 60% of the contracted rate in the general case (see [physio session reimbursement](/guides/remboursement-seance-kine)).",
-              "There are two forms: full tiers payant, where you pay nothing at the time, and partial tiers payant, where you only pay the share the health insurance doesn't cover.",
+              "With tiers payant, your insurance pays the physio directly. You do not advance the share it refunds. There are two forms, and the difference matters when you pay.",
+            ],
+            table: {
+              columns: ["Form", "What you pay upfront", "Example for a €17.88 session"],
+              rows: [
+                ["No tiers payant", "Everything, then you are refunded", "€17.88"],
+                ["Partial tiers payant", "The top-up share, 40%", "€7.15"],
+                ["Full tiers payant", "Nothing on the standard rate", "€0"],
+              ],
+            },
+          },
+          {
+            heading: "Who gets tiers payant automatically?",
+            paragraphs: [
+              "In these situations, the physio cannot ask you to advance the state insurance share.",
+            ],
+            table: {
+              columns: ["Your situation", "What is covered"],
+              rows: [
+                ["Long-term illness (ALD)", "Care linked to that illness"],
+                ["Maternity", "Care covered by maternity insurance"],
+                ["Work accident or occupational disease", "Care linked to the accident or disease"],
+                ["Complémentaire santé solidaire (CSS)", "The state share and the top-up share"],
+                ["State medical aid (AME)", "Care covered by AME"],
+                ["Victim of an act of terrorism", "Care linked to the act"],
+              ],
+            },
+          },
+          {
+            heading: "What if none of these cases applies to you?",
+            paragraphs: [
+              "Your physio can offer tiers payant on the state insurance share. They can also refuse. Much depends on their software and on how the practice works, so ask when you first call.",
+              "The top-up share follows another rule. The practice must be able to bill your insurer directly. Bring your current top-up insurance card to the first appointment.",
             ],
           },
           {
-            heading: "When it applies automatically",
-            paragraphs: ["According to service-public.gouv.fr, tiers payant applies automatically in particular if:"],
+            heading: "What do you still pay with tiers payant?",
+            paragraphs: [
+              "Three amounts can remain. The guide to the [cost of a physio session in France](/guides/prix-seance-kine) lists the rates, and the [refund guide](/guides/remboursement-seance-kine) shows the full calculation.",
+              "You do not pay the deductible at the practice with tiers payant. The insurance takes it from a later refund.",
+            ],
+            table: {
+              columns: ["What remains", "Amount", "Who is not concerned"],
+              rows: [
+                ["Medical deductible", "€1 per treatment, €4 per day, €70 per year at most", "Under 18s, CSS, AME, pregnant women from the 6th month"],
+                ["Share not refunded", "40% of the rate, without top-up cover", "ALD for linked care, maternity, work accidents"],
+                ["Extra fees", "Varies, announced before the session", "Patients whose physio charges the standard rate"],
+              ],
+            },
+          },
+          {
+            heading: "What should you bring?",
+            paragraphs: [
+              "An outdated Vitale card is a classic reason for refusal. The practice then sees old rights, and the claim can be rejected.",
+            ],
             bullets: [
-              "you have a long-term condition (ALD);",
-              "your sessions follow a work accident or an occupational disease;",
-              "you are pregnant and covered by maternity insurance;",
-              "you have the complémentaire santé solidaire (CSS): tiers payant then also covers the top-up share;",
-              "you receive state medical aid (AME).",
-            ],
-          },
-          {
-            heading: "Otherwise: ask your physio",
-            paragraphs: [
-              "Outside these situations, a community health professional may offer tiers payant on the mandatory share, whatever your situation. Ask when you book.",
-              "For the mutuelle share, it depends on the practice and your contract: check with both.",
-            ],
-          },
-          {
-            heading: "What you still pay",
-            bullets: [
-              "with partial tiers payant, the share not reimbursed by the health insurance, which your mutuelle may cover depending on your contract;",
-              "medical deductibles (€1 per paramedical act, capped), unless you're exempt: minors, pregnant women, CSS or AME beneficiaries in particular;",
-              "any extra fee above the agreed rate, which the health insurance doesn't reimburse.",
-            ],
-            paragraphs: [],
-          },
-          {
-            heading: "Bring your carte Vitale",
-            paragraphs: [
-              "To get tiers payant, show your carte Vitale. Update it at least once a year and whenever your situation changes (ALD recognised, pregnancy declared…), at a pharmacy or a health-insurance terminal.",
-              "Following your home exercises with an app such as EasyPhysio is not covered by tiers payant: it's an optional out-of-schedule service (see [doing your physio exercises at home](/guides/exercices-kine-a-la-maison)).",
-              "This is general information and may change: for your own situation, ask your CPAM.",
+              "Your Vitale card, updated once a year and after any change in your situation. You can update it at a pharmacy or a terminal.",
+              "Your [physio prescription](/guides/ordonnance-kine-validite-nombre-seances).",
+              "Your top-up insurance card for the current year.",
+              "Your certificate if you have CSS or AME.",
+              "The work accident form if your care comes from one.",
             ],
           },
         ],
         sources: [
-          { label: "service-public.gouv.fr: tiers payant (checked 30/10/2026, read 11/12/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F167" },
-          { label: "service-public.gouv.fr: ticket modérateur, flat fees, deductibles (checked 01/10/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F165" },
+          {
+            label: "Tiers payant, service-public.gouv.fr, in French (checked on 30 October 2026)",
+            url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F167",
+          },
+          {
+            label: "How the French health insurance refunds care, service-public.gouv.fr, in French (checked on 1 October 2026)",
+            url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F165",
+          },
+          {
+            label: "Medical deductible, ameli.fr, in French (22 December 2026)",
+            url: "https://www.ameli.fr/assure/remboursements/reste-charge/franchise-medicale",
+          },
         ],
       },
     },
@@ -6628,7 +6850,7 @@ export const GUIDES: Guide[] = [
     slug: "cotation-kine-ngap-2026",
     audience: "kine",
     published: "2026-12-15",
-    updated: "2026-12-20",
+    updated: "2026-12-27",
     tool: "cotation",
     text: {
       fr: {
@@ -6636,77 +6858,141 @@ export const GUIDES: Guide[] = [
         seoTitle: "Cotation kiné 2026 : tableau NGAP et calculateur",
         summary: "En 2026, la lettre clé des kinés vaut 2,21 € en métropole et 2,43 € dans les DOM, et une séance vaut coefficient × lettre clé : une lombalgie (RAM 8,09) est à 17,88 €, une rééducation après ligamentoplastie du LCA (RIC 8,08) à 17,86 €. Le [tableau complet](#tableau) donne les 95 cotations ; le calculateur ajoute déplacements, majorations et remboursement.",
         faq: [
-          { q: "Combien vaut l'AMK en 2026 ?", a: "2,21 € en métropole et 2,43 € dans les DOM, comme toutes les lettres clés des kinés (RAM, RIC, NMI, ARL…), une valeur inchangée depuis le 22 février 2024. Les revalorisations passent depuis par les coefficients." },
-          { q: "Quelle est la cotation d'une lombalgie chez le kiné ?", a: "RAM 8,09 pour une lombalgie commune prise en charge selon le référentiel, soit 17,88 € en métropole (NGAP en vigueur au 06/11/2026). L'accord préalable est demandé à partir de la 16e séance." },
-          { q: "Combien est payée une séance de kiné en 2026 ?", a: "La plupart des séances valent entre 17,66 € et 17,97 € en métropole (coefficients 7,99 à 8,13). Les rééducations plus lourdes vont plus haut : TER 9,79 (21,64 €), NMI 12,01 pour une paraplégie (26,54 €)." },
-          { q: "Quand aura lieu la prochaine revalorisation des kinés ?", a: "L'avenant 7 prévoit +0,3 point sur les actes ex-AMS 7,5 au 1er juillet 2027, sous réserve d'un nouveau report par le comité d'alerte de l'Assurance Maladie." },
+          {
+            q: "Combien vaut l'AMK en 2026 ?",
+            a: "L'AMK vaut 2,21 € en métropole et 2,43 € dans les DOM. Toutes les autres lettres clés de la kinésithérapie ont la même valeur.",
+          },
+          {
+            q: "Quelle est la cotation d'une lombalgie chez le kiné ?",
+            a: "Une lombalgie se cote RAM 8,09, soit 17,88 € en métropole et 19,66 € dans les DOM.",
+          },
+          {
+            q: "Combien est payée une séance de kiné en 2026 ?",
+            a: "Entre 17,66 € et 17,97 € pour la plupart des séances en métropole. Les suppléments de déplacement s'ajoutent à domicile. Le guide du [prix d'une séance](/guides/prix-seance-kine) détaille ce que paie le patient.",
+          },
+          {
+            q: "Quand aura lieu la prochaine revalorisation des kinés ?",
+            a: "Elle est prévue le 1er juillet 2027 : +0,3 point sur les anciens actes AMS 7,5, sauf report comme en 2025.",
+          },
         ],
         description:
-          "Les 95 cotations kiné de la NGAP 2026 en un tableau : code, coefficient, tarif métropole et DOM, accord préalable. Avec calculateur gratuit. Source ameli.fr.",
+          "Cotation kiné 2026 : tableau NGAP des actes courants avec coefficient et prix, frais de déplacement, majorations de nuit et calculateur pour chaque séance.",
         sections: [
           {
             heading: "Comment se calcule une séance de kiné",
             paragraphs: [
-              "Le montant d'un acte de kinésithérapie est égal à son coefficient multiplié par la valeur de la lettre clé. Depuis le 22 février 2024, toutes les lettres clés valent 2,21 € en métropole et 2,43 € dans les DOM : l'AMK (bilans, balnéothérapie) et les vingt lettres clés par région du corps ou type de rééducation, comme RAM (rachis), RSM et RSC (membre supérieur), RIM et RIC (membre inférieur), NMI (neurologie, rhumatologie inflammatoire), ARL (respiratoire, vestibulaire), RAB (abdomen, périnée) ou TER (plusieurs territoires). Le résultat est arrondi au centime.",
-              "L'avenant 7 à la convention ne touche plus la lettre clé : il relève les coefficients par étapes.",
+              "Le prix d'une séance est le coefficient de l'acte multiplié par la lettre clé. Celle-ci vaut 2,21 € en métropole et 2,43 € dans les DOM. Le résultat est arrondi au centime.",
+              "Exemple avec une lombalgie, cotée RAM 8,09 : 8,09 × 2,21 = 17,88 €. Dans les DOM, la même séance vaut 19,66 €.",
+              "La lettre indique la zone ou le type de soin. AMK sert aux bilans et à la balnéothérapie. Une vingtaine de lettres couvrent le reste, dont voici les principales.",
             ],
+            table: {
+              columns: ["Lettre", "Soin concerné"],
+              rows: [
+                ["RAM", "Rachis"],
+                ["RSM, RSC", "Membre supérieur"],
+                ["RIM, RIC", "Membre inférieur"],
+                ["TER", "Plusieurs territoires"],
+                ["NMI", "Neurologie et rhumatismes inflammatoires"],
+                ["ARL", "Respiratoire et vestibulaire"],
+                ["RAB", "Abdomen et périnée"],
+              ],
+            },
           },
           {
             heading: "Les revalorisations récentes",
-            paragraphs: ["D'après la NGAP publiée par ameli.fr (version en vigueur au 6 novembre 2026) :"],
-            bullets: [
-              "1er janvier 2026 : +0,6 point sur les actes anciennement cotés AMS 7,5 (reportée du 1er juillet 2025 par le comité d'alerte) ; une lombalgie passe de 16,58 € à 17,88 € ;",
-              "28 mai 2026 (avenant 8) : TER passe à 9,79 et 9,81, APM pour plusieurs membres à 9,80 ;",
-              "automne 2026 : +1 point sur plusieurs actes NMI (par exemple paraplégie 12,01) et création d'un bilan de repérage de la fragilité à 70 ans et plus (AMK 10) ;",
-              "1er juillet 2027 (prévu) : +0,3 point sur les actes ex-AMS 7,5, sous réserve d'un nouveau report.",
+            paragraphs: [
+              "Depuis l'avenant 7, ce sont les coefficients qui augmentent, pas la lettre clé. Une séance de lombalgie est ainsi passée de 16,58 € à 17,88 € le 1er janvier 2026.",
             ],
+            table: {
+              columns: ["Date", "Ce qui change"],
+              rows: [
+                ["1er janvier 2026", "+0,6 point sur les anciens actes AMS 7,5, une hausse d'abord prévue le 1er juillet 2025"],
+                ["28 mai 2026", "Avenant 8 : TER à 9,79 et 9,81, APM de plusieurs membres à 9,80"],
+                ["Automne 2026", "+1 point sur plusieurs actes NMI et nouveau bilan de fragilité dès 70 ans, coté AMK 10"],
+                ["1er juillet 2027", "+0,3 point prévu sur les anciens AMS 7,5, sauf nouveau report"],
+              ],
+            },
           },
           {
             heading: "Les cotations les plus courantes",
-            paragraphs: ["Montants en métropole (DOM entre parenthèses) :"],
-            bullets: [
-              "bilan-diagnostic kinésithérapique (BDK) : AMK 10,7, soit 23,65 € (26,00 €) ;",
-              "lombalgie commune, référentiel : RAM 8,09, soit 17,88 € (19,66 €) ;",
-              "cervicalgie non spécifique, référentiel : RAM 8,07, soit 17,83 € (19,61 €) ;",
-              "tendinopathie de la coiffe non opérée : RSM 8,09, soit 17,88 € (19,66 €) ;",
-              "entorse récente de la cheville : RIM 8,10, soit 17,90 € (19,68 €) ;",
-              "après ligamentoplastie du LCA : RIC 8,08, soit 17,86 € (19,63 €) ;",
-              "après prothèse totale de genou : RIC 8,12, soit 17,95 € (19,73 €) ;",
-              "plusieurs territoires : TER 9,79 sans chirurgie, soit 21,64 € (23,79 €) ;",
-              "hémiplégie : NMI 9, soit 19,89 € (21,87 €) ;",
-              "désencombrement urgent du nourrisson (bronchiolite) : ARL 8,49, soit 18,76 € (20,63 €) ;",
-              "rééducation vestibulaire : ARL 8, soit 17,68 € (19,44 €) ;",
-              "rééducation périnéale : RAB 8,5, soit 18,79 € (20,66 €).",
+            paragraphs: [
+              "La plupart des séances sont payées entre 17,66 € et 17,97 €. Les soins neurologiques et ceux de plusieurs territoires sont cotés plus haut. Le [tableau complet](#tableau) donne les 95 cotations.",
             ],
+            table: {
+              columns: ["Acte", "Cotation", "Métropole", "DOM"],
+              rows: [
+                ["Bilan-diagnostic (BDK)", "AMK 10,7", "23,65 €", "26,00 €"],
+                ["Lombalgie", "RAM 8,09", "17,88 €", "19,66 €"],
+                ["Cervicalgie", "RAM 8,07", "17,83 €", "19,61 €"],
+                ["Coiffe des rotateurs non opérée", "RSM 8,09", "17,88 €", "19,66 €"],
+                ["Entorse de cheville", "RIM 8,10", "17,90 €", "19,68 €"],
+                ["Ligament croisé opéré (LCA)", "RIC 8,08", "17,86 €", "19,63 €"],
+                ["Prothèse de genou (PTG)", "RIC 8,12", "17,95 €", "19,73 €"],
+                ["Plusieurs territoires, sans chirurgie", "TER 9,79", "21,64 €", "23,79 €"],
+                ["Hémiplégie", "NMI 9", "19,89 €", "21,87 €"],
+                ["Paraplégie", "NMI 12,01", "26,54 €", "29,18 €"],
+                ["Bronchiolite", "ARL 8,49", "18,76 €", "20,63 €"],
+                ["Rééducation vestibulaire", "ARL 8", "17,68 €", "19,44 €"],
+                ["Rééducation périnéale", "RAB 8,5", "18,79 €", "20,66 €"],
+              ],
+            },
           },
           {
             heading: "Déplacements et majorations",
-            paragraphs: ["À domicile, la séance garde sa cotation ; s'ajoutent :"],
-            bullets: [
-              "l'indemnité forfaitaire de déplacement IFD (2,50 €), ou l'IFS (4 €) pour TER, NMI, RPE, ARL 8,5 et ARL 10, jamais les deux ;",
-              "hors agglomération, des indemnités kilométriques par kilomètre aller-retour, après un abattement de 4 km en plaine ou 2 km en montagne : 0,38 € en plaine et 0,61 € en montagne (0,43 € et 0,66 € dans les DOM) ;",
-              "la majoration de nuit (9,15 €) ou de dimanche et jour férié (7,62 €), pour un acte médicalement justifié à ces horaires ; elles ne se cumulent pas entre elles.",
+            paragraphs: [
+              "À domicile, une indemnité de déplacement s'ajoute à la séance : l'IFD ou l'IFS, jamais les deux. L'IFS remplace l'IFD pour les actes TER, NMI, RPE, ARL 8,5 et ARL 10.",
+              "Hors agglomération, les kilomètres comptent aller et retour, après un abattement de 4 km en plaine ou 2 km en montagne. Exemple : pour une lombalgie à 10 km en plaine, 17,88 € de séance, 2,50 € d'IFD et 16 km à 0,38 € font 26,46 €.",
+              "La majoration de nuit et celle du dimanche demandent une justification médicale. Elles ne se cumulent pas.",
             ],
+            table: {
+              columns: ["Supplément", "Métropole", "DOM"],
+              rows: [
+                ["IFD, déplacement à domicile", "2,50 €", "2,50 €"],
+                ["IFS, déplacement spécifique", "4,00 €", "4,00 €"],
+                ["Kilomètre en plaine", "0,38 €", "0,43 €"],
+                ["Kilomètre en montagne", "0,61 €", "0,66 €"],
+                ["Majoration de nuit", "9,15 €", "9,15 €"],
+                ["Dimanche ou jour férié", "7,62 €", "7,62 €"],
+              ],
+            },
           },
           {
             heading: "Remboursement et franchise",
             paragraphs: [
-              "L'Assurance Maladie rembourse 60 % du tarif conventionnel, et 100 % pour la rééducation liée à une ALD, un accident du travail ou une maladie professionnelle, ou prise en charge par l'assurance maternité. Une franchise de 1 € par acte est retenue sur le remboursement, dans la limite de 4 € par jour et de 70 € par an depuis le 1er octobre 2026 (décret n° 2026-858) ; les mineurs, les bénéficiaires de la CSS ou de l'AME et les femmes enceintes à partir du 6e mois en sont exonérés. Voir aussi [le remboursement d'une séance de kiné](/guides/remboursement-seance-kine) et [le tiers payant](/guides/kine-tiers-payant).",
+              "L'Assurance Maladie rembourse 60 % du tarif. Elle passe à 100 % en ALD, après un accident du travail, pour une maladie professionnelle ou au titre de la maternité.",
+              "Une franchise de 1 € par acte reste à la charge du patient. Depuis le 1er octobre 2026, elle est plafonnée à 4 € par jour et 70 € par an. Le détail figure dans le guide du [remboursement d'une séance](/guides/remboursement-seance-kine).",
+              "Pour une lombalgie, l'accord préalable de la caisse est nécessaire dès la 16e séance. Notre guide de l'[ordonnance de kiné](/guides/ordonnance-kine-validite-nombre-seances) explique la démarche.",
             ],
           },
           {
             heading: "Dépassements d'honoraires",
             paragraphs: [
-              "Le kiné conventionné applique les tarifs opposables : il n'existe pas de secteur 2. Seul le dépassement exceptionnel (DE) est permis, pour une exigence particulière du patient sur l'heure ou le lieu ; il n'est pas remboursé. Les soins hors nomenclature, eux, ne figurent pas sur la feuille de soins et sont fixés avec tact et mesure (article R.4321-98 du Code de la santé publique) : c'est le cas du [suivi entre les séances](/guides/suivi-entre-seances-kine-remuneration).",
+              "Il n'existe pas de secteur 2 en kinésithérapie. Un kiné conventionné ne facture un dépassement (DE) que si le patient demande un horaire ou un lieu particulier. Ce supplément n'est pas remboursé.",
+              "Un acte absent de la nomenclature ne figure pas sur la feuille de soins. Le kiné en fixe le prix avec tact et mesure (article R.4321-98 du Code de la santé publique). C'est le cas du [suivi entre les séances](/guides/suivi-entre-seances-kine-remuneration).",
             ],
           },
         ],
         sources: [
-          { label: "Ameli : NGAP, version en vigueur au 06/11/2026 (Titre XIV, consultée le 15/12/2026)", url: "https://www.ameli.fr/sites/default/files/Documents/NGAP%2006.11.2026%20VF.pdf" },
-          { label: "Ameli : tarifs conventionnels des masseurs-kinésithérapeutes (consultée le 15/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs" },
-          { label: "Assurance Maladie Auvergne-Rhône-Alpes : guide pratique de la NGAP en masso-kinésithérapie (28/05/2026)", url: "https://local.pastel.cpam-isere.fr/wp-content/uploads/2026/08/GUIDE-PRATIQUE-DE-LA-NGAP-MASSO-KINESITHERAPIE_Assurance-Maladie-AURA_28-mai_2-2026.pdf" },
-          { label: "Ameli : avenants à la convention des masseurs-kinésithérapeutes (consultée le 15/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/textes-reference/convention/avenants" },
-          { label: "Ameli : franchise médicale (consultée le 15/12/2026)", url: "https://www.ameli.fr/assure/remboursements/reste-charge/franchise-medicale" },
+          {
+            label: "Assurance Maladie : NGAP, version du 06/11/2026",
+            url: "https://www.ameli.fr/sites/default/files/Documents/NGAP%2006.11.2026%20VF.pdf",
+          },
+          {
+            label: "Ameli : tarifs conventionnels des masseurs-kinésithérapeutes (consultée le 27/12/2026)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs",
+          },
+          {
+            label: "Assurance Maladie Auvergne-Rhône-Alpes : guide pratique de la NGAP, 28 mai 2026",
+            url: "https://local.pastel.cpam-isere.fr/wp-content/uploads/2026/08/GUIDE-PRATIQUE-DE-LA-NGAP-MASSO-KINESITHERAPIE_Assurance-Maladie-AURA_28-mai_2-2026.pdf",
+          },
+          {
+            label: "Ameli : avenants à la convention nationale",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/textes-reference/convention/avenants",
+          },
+          {
+            label: "Ameli : la franchise médicale (consultée le 27/12/2026)",
+            url: "https://www.ameli.fr/assure/remboursements/reste-charge/franchise-medicale",
+          },
         ],
       },
       en: {
@@ -6714,77 +7000,141 @@ export const GUIDES: Guide[] = [
         seoTitle: "Physio billing codes France 2026: full NGAP table",
         summary: "In 2026 the key letter for French physiotherapists is worth €2.21 in mainland France and €2.43 in the overseas departments, and a session is worth coefficient × key letter: low back pain (RAM 8.09) is €17.88, rehabilitation after ACL reconstruction (RIC 8.08) €17.86. The [full table](#tableau) lists all 95 codes; the calculator adds travel, surcharges and reimbursement.",
         faq: [
-          { q: "What is the AMK worth in 2026?", a: "€2.21 in mainland France and €2.43 in the overseas departments, like every physio key letter (RAM, RIC, NMI, ARL…), unchanged since 22 February 2024. Increases now go through the coefficients." },
-          { q: "What is the billing code for low back pain?", a: "RAM 8.09 for common low back pain treated under the official protocol, i.e. €17.88 in mainland France (NGAP in force on 06/11/2026). Prior approval is required from the 16th session." },
-          { q: "How much is a physio session paid in France in 2026?", a: "Most sessions are worth €17.66 to €17.97 in mainland France (coefficients 7.99 to 8.13). Heavier rehabilitation pays more: TER 9.79 (€21.64), NMI 12.01 for paraplegia (€26.54)." },
-          { q: "When is the next increase for physios?", a: "Amendment 7 plans +0.3 point on the former AMS 7.5 acts on 1 July 2027, unless the health-insurance alert committee postpones it again." },
+          {
+            q: "How much is the AMK worth in 2026?",
+            a: "The AMK is worth €2.21 in mainland France and €2.43 overseas. Every other physiotherapy key letter has the same value.",
+          },
+          {
+            q: "What is the code for low back pain?",
+            a: "Low back pain is coded RAM 8.09, which is €17.88 in mainland France and €19.66 overseas.",
+          },
+          {
+            q: "How much is a physio session paid in 2026?",
+            a: "Between €17.66 and €17.97 for most sessions in mainland France. Travel fees are added for home visits. The guide to the [cost of a session](/guides/prix-seance-kine) shows what the patient pays.",
+          },
+          {
+            q: "When is the next increase for French physios?",
+            a: "It is planned for 1 July 2027: +0.3 point on the former AMS 7.5 acts, unless it is postponed as in 2025.",
+          },
         ],
         description:
-          "All 95 French physio billing codes (NGAP 2026) in one table: code, coefficient, mainland and overseas rates, prior approval. With a free calculator.",
+          "Physio billing codes in France for 2026: NGAP table with coefficients and prices, travel fees, night and Sunday surcharges, and a calculator for any session.",
         sections: [
           {
             heading: "How a physio session is priced",
             paragraphs: [
-              "The amount of a physiotherapy act equals its coefficient multiplied by the value of the key letter. Since 22 February 2024 every key letter is worth €2.21 in mainland France and €2.43 in the overseas departments: the AMK (assessments, balneotherapy) and the twenty key letters by body region or type of rehabilitation, such as RAM (spine), RSM and RSC (upper limb), RIM and RIC (lower limb), NMI (neurology, inflammatory rheumatism), ARL (respiratory, vestibular), RAB (abdomen, pelvic floor) or TER (several areas). The result is rounded to the cent.",
-              "Amendment 7 to the national agreement no longer changes the key letter: it raises the coefficients in steps.",
+              "The price is the coefficient of the act multiplied by the key letter. That letter is worth €2.21 in mainland France and €2.43 in the overseas departments. The result is rounded to the cent.",
+              "Take low back pain, coded RAM 8.09: 8.09 × 2.21 = €17.88. Overseas, the same session is worth €19.66.",
+              "The letters show the body area or the type of care. AMK is for assessments and pool therapy. About twenty letters cover the rest, and these are the main ones.",
             ],
+            table: {
+              columns: ["Letter", "Care covered"],
+              rows: [
+                ["RAM", "Spine"],
+                ["RSM, RSC", "Upper limb"],
+                ["RIM, RIC", "Lower limb"],
+                ["TER", "Several body areas"],
+                ["NMI", "Neurology and inflammatory rheumatology"],
+                ["ARL", "Respiratory and vestibular"],
+                ["RAB", "Abdomen and pelvic floor"],
+              ],
+            },
           },
           {
             heading: "Recent increases",
-            paragraphs: ["According to the NGAP published by ameli.fr (version in force on 6 November 2026):"],
-            bullets: [
-              "1 January 2026: +0.6 point on the acts formerly coded AMS 7.5 (postponed from 1 July 2025 by the alert committee); low back pain went from €16.58 to €17.88;",
-              "28 May 2026 (amendment 8): TER rose to 9.79 and 9.81, APM for several limbs to 9.80;",
-              "autumn 2026: +1 point on several NMI acts (e.g. paraplegia 12.01) and a new frailty screening assessment for people aged 70 and over (AMK 10);",
-              "1 July 2027 (planned): +0.3 point on the former AMS 7.5 acts, unless postponed again.",
+            paragraphs: [
+              "Since amendment 7 to the national agreement, the coefficients go up and the key letter stays put. A low back pain session rose from €16.58 to €17.88 on 1 January 2026.",
             ],
+            table: {
+              columns: ["Date", "What changes"],
+              rows: [
+                ["1 January 2026", "+0.6 point on the former AMS 7.5 acts, first planned for 1 July 2025"],
+                ["28 May 2026", "Amendment 8: TER at 9.79 and 9.81, APM for several limbs at 9.80"],
+                ["Autumn 2026", "+1 point on several NMI acts, and a new frailty assessment from age 70, coded AMK 10"],
+                ["1 July 2027", "+0.3 point planned on the former AMS 7.5 acts, unless postponed again"],
+              ],
+            },
           },
           {
             heading: "The most common codes",
-            paragraphs: ["Amounts in mainland France (overseas departments in brackets). Labels are translated from the official French NGAP:"],
-            bullets: [
-              "physiotherapy diagnostic assessment (BDK): AMK 10.7, i.e. €23.65 (€26.00);",
-              "common low back pain, protocol: RAM 8.09, i.e. €17.88 (€19.66);",
-              "non-specific neck pain, protocol: RAM 8.07, i.e. €17.83 (€19.61);",
-              "non-operated rotator cuff tendinopathy: RSM 8.09, i.e. €17.88 (€19.66);",
-              "recent ankle sprain: RIM 8.10, i.e. €17.90 (€19.68);",
-              "after ACL reconstruction: RIC 8.08, i.e. €17.86 (€19.63);",
-              "after total knee replacement: RIC 8.12, i.e. €17.95 (€19.73);",
-              "several areas: TER 9.79 without surgery, i.e. €21.64 (€23.79);",
-              "hemiplegia: NMI 9, i.e. €19.89 (€21.87);",
-              "urgent airway clearance in infants (bronchiolitis): ARL 8.49, i.e. €18.76 (€20.63);",
-              "vestibular rehabilitation: ARL 8, i.e. €17.68 (€19.44);",
-              "pelvic floor rehabilitation: RAB 8.5, i.e. €18.79 (€20.66).",
+            paragraphs: [
+              "Most sessions are paid between €17.66 and €17.97. Neurological care and care of several body areas are coded higher. The [full table](#tableau) lists all 95 codes.",
             ],
+            table: {
+              columns: ["Act", "Code", "Mainland", "Overseas"],
+              rows: [
+                ["Physio assessment (BDK)", "AMK 10.7", "€23.65", "€26.00"],
+                ["Low back pain", "RAM 8.09", "€17.88", "€19.66"],
+                ["Neck pain", "RAM 8.07", "€17.83", "€19.61"],
+                ["Rotator cuff, not operated", "RSM 8.09", "€17.88", "€19.66"],
+                ["Ankle sprain", "RIM 8.10", "€17.90", "€19.68"],
+                ["Operated cruciate ligament (ACL)", "RIC 8.08", "€17.86", "€19.63"],
+                ["Knee replacement", "RIC 8.12", "€17.95", "€19.73"],
+                ["Several areas, no surgery", "TER 9.79", "€21.64", "€23.79"],
+                ["Hemiplegia", "NMI 9", "€19.89", "€21.87"],
+                ["Paraplegia", "NMI 12.01", "€26.54", "€29.18"],
+                ["Bronchiolitis", "ARL 8.49", "€18.76", "€20.63"],
+                ["Vestibular rehab", "ARL 8", "€17.68", "€19.44"],
+                ["Pelvic floor rehab", "RAB 8.5", "€18.79", "€20.66"],
+              ],
+            },
           },
           {
             heading: "Travel and surcharges",
-            paragraphs: ["At home, the session keeps its code; on top of it come:"],
-            bullets: [
-              "the flat travel allowance IFD (€2.50), or IFS (€4) for TER, NMI, RPE, ARL 8.5 and ARL 10, never both;",
-              "outside the town, mileage per round-trip kilometre after deducting 4 km on flat land or 2 km in mountains: €0.38 flat and €0.61 mountain (€0.43 and €0.66 overseas);",
-              "the night surcharge (€9.15) or Sunday and public holiday surcharge (€7.62), for an act medically justified at those hours; they cannot be combined.",
+            paragraphs: [
+              "For a home visit, one travel fee is added to the session: the IFD or the IFS, never both. The IFS replaces the IFD for TER, NMI, RPE, ARL 8.5 and ARL 10 acts.",
+              "Outside a built-up area, kilometres count both ways, after the first 4 km on flat land or 2 km in the mountains. For low back pain 10 km away on flat land, a €17.88 session, a €2.50 IFD and 16 km at €0.38 make €26.46.",
+              "Night and Sunday surcharges need a medical reason. They cannot be combined.",
             ],
+            table: {
+              columns: ["Extra", "Mainland", "Overseas"],
+              rows: [
+                ["IFD, home visit fee", "€2.50", "€2.50"],
+                ["IFS, specific travel fee", "€4.00", "€4.00"],
+                ["Kilometre on flat land", "€0.38", "€0.43"],
+                ["Kilometre in the mountains", "€0.61", "€0.66"],
+                ["Night surcharge", "€9.15", "€9.15"],
+                ["Sunday or public holiday", "€7.62", "€7.62"],
+              ],
+            },
           },
           {
             heading: "Reimbursement and deductible",
             paragraphs: [
-              "French health insurance reimburses 60% of the agreed rate, and 100% for rehabilitation linked to a long-term condition (ALD), a work accident or occupational disease, or covered by maternity insurance. A €1 deductible per act is withheld from the reimbursement, capped at €4 a day and €70 a year since 1 October 2026 (decree 2026-858); minors, CSS or AME beneficiaries and women from the 6th month of pregnancy are exempt. See also [reimbursement of a physio session](/guides/remboursement-seance-kine) and [third-party payment](/guides/kine-tiers-payant).",
+              "The state health insurance refunds 60% of the rate. It pays 100% for a long-term condition (ALD), a work accident, an occupational disease or maternity care.",
+              "A €1 deductible per act stays with the patient. Since 1 October 2026 it is capped at €4 a day and €70 a year. The guide to [physio reimbursement](/guides/remboursement-seance-kine) gives the details.",
+              "For low back pain, prior approval is needed from the 16th session. Our guide to the [physio prescription](/guides/ordonnance-kine-validite-nombre-seances) explains how it works.",
             ],
           },
           {
             heading: "Extra fees",
             paragraphs: [
-              "A physio under the national agreement must apply the agreed rates: there is no \"sector 2\". Only the exceptional extra fee (DE) is allowed, for a specific patient demand about time or place; it is not reimbursed. Care outside the nomenclature does not appear on the claim form and is priced with moderation (article R.4321-98 of the Public Health Code): this is the case for [follow-up between sessions](/guides/suivi-entre-seances-kine-remuneration).",
+              "French physiotherapy has no \"secteur 2\", the band where doctors set their own fees. A contracted physio may add an extra fee (DE) only when the patient asks for a particular time or place. It is not refunded.",
+              "An act outside the official list does not appear on the care sheet. The physio sets its price \"with tact and moderation\" (article R.4321-98 of the Public Health Code). [Follow-up between sessions](/guides/suivi-entre-seances-kine-remuneration) is one example.",
             ],
           },
         ],
         sources: [
-          { label: "Ameli: NGAP, version in force on 06/11/2026 (Title XIV, checked 15/12/2026)", url: "https://www.ameli.fr/sites/default/files/Documents/NGAP%2006.11.2026%20VF.pdf" },
-          { label: "Ameli: agreed rates for physiotherapists (checked 15/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs" },
-          { label: "Assurance Maladie Auvergne-Rhône-Alpes: practical NGAP guide for physiotherapy (28/05/2026)", url: "https://local.pastel.cpam-isere.fr/wp-content/uploads/2026/08/GUIDE-PRATIQUE-DE-LA-NGAP-MASSO-KINESITHERAPIE_Assurance-Maladie-AURA_28-mai_2-2026.pdf" },
-          { label: "Ameli: amendments to the physiotherapists' agreement (checked 15/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/textes-reference/convention/avenants" },
-          { label: "Ameli: medical deductible (checked 15/12/2026)", url: "https://www.ameli.fr/assure/remboursements/reste-charge/franchise-medicale" },
+          {
+            label: "Assurance Maladie: NGAP, version of 06/11/2026 (in French)",
+            url: "https://www.ameli.fr/sites/default/files/Documents/NGAP%2006.11.2026%20VF.pdf",
+          },
+          {
+            label: "Ameli: agreed rates for physiotherapists (checked 27/12/2026)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs",
+          },
+          {
+            label: "Assurance Maladie Auvergne-Rhône-Alpes: practical NGAP guide, 28 May 2026",
+            url: "https://local.pastel.cpam-isere.fr/wp-content/uploads/2026/08/GUIDE-PRATIQUE-DE-LA-NGAP-MASSO-KINESITHERAPIE_Assurance-Maladie-AURA_28-mai_2-2026.pdf",
+          },
+          {
+            label: "Ameli: amendments to the national agreement",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/textes-reference/convention/avenants",
+          },
+          {
+            label: "Ameli: the medical deductible (checked 27/12/2026)",
+            url: "https://www.ameli.fr/assure/remboursements/reste-charge/franchise-medicale",
+          },
         ],
       },
     },
@@ -6797,180 +7147,269 @@ export const GUIDES: Guide[] = [
     slug: "prix-seance-kine",
     audience: "patient",
     published: "2026-12-15",
-    updated: "2026-12-20",
+    updated: "2026-12-27",
     tool: "refund",
     text: {
       fr: {
-        title: "Prix d'une séance de kiné en 2026 : tarifs, domicile, bilan",
-        summary: "En 2026, une séance de kiné coûte le plus souvent entre 17,66 € et 17,97 € au tarif conventionnel (17,88 € pour une lombalgie, par exemple). L'Assurance Maladie en rembourse 60 %, moins 1 € de franchise, et la mutuelle peut prendre le reste : il vous reste en général 1 € par séance.",
+        title:
+          "Prix d'une séance de kiné en 2026 : tarifs, domicile, bilan",
+        summary:
+          "En 2026, une séance de kiné conventionné coûte le plus souvent entre 17,66 € et 17,97 €. Le bilan coûte 23,65 € pour le dos, le cou ou un membre. À domicile, le déplacement ajoute 2,50 €. L'Assurance maladie rembourse 60 % de la séance, moins 1 € de franchise.",
         faq: [
-          { q: "Quel est le prix d'une séance de kiné en 2026 ?", a: "Au tarif conventionnel, la plupart des séances valent entre 17,66 € et 17,97 € en métropole (par exemple 17,88 € pour une lombalgie, 17,90 € pour une entorse de la cheville), selon la NGAP publiée par ameli.fr. Un bilan-diagnostic vaut 23,65 €." },
-          { q: "Combien coûtent 10 séances de kiné ?", a: "Pour une lombalgie, 10 séances à 17,88 € font 178,80 €. L'Assurance Maladie rembourse 97,28 € (60 % moins 10 € de franchise) et la mutuelle 71,52 € : il vous reste 10 €, ou 81,52 € sans mutuelle." },
-          { q: "Combien coûte une séance de kiné à domicile ?", a: "Le même tarif que la séance, plus une indemnité de déplacement de 2,50 € (4 € pour certaines rééducations), et des indemnités kilométriques hors agglomération. La visite à domicile doit être justifiée médicalement." },
-          { q: "Combien me reste-t-il à payer pour une séance de kiné ?", a: "Pour une séance à 17,88 €, l'Assurance Maladie verse 9,73 € (60 % moins 1 € de franchise) et une mutuelle qui rembourse le ticket modérateur verse 7,15 € : il vous reste 1 €, la franchise, que la mutuelle ne peut pas rembourser." },
-          { q: "Combien vaut la lettre clé AMK en 2026 ?", a: "2,21 € en métropole et 2,43 € dans les DOM, depuis le 22 février 2024 (avenant 7 à la convention des kinés), selon ameli.fr. Toutes les lettres clés des kinés (AMK, RAM, RIM, RIC…) ont la même valeur : le prix d'une séance est son coefficient multiplié par 2,21 €." },
-          { q: "Le kiné peut-il demander plus que le tarif ?", a: "Un kiné conventionné doit appliquer les tarifs de l'Assurance Maladie. Seul un dépassement exceptionnel est permis, à votre demande particulière (horaire ou lieu) ; il n'est pas remboursé et doit vous être annoncé." },
-          { q: "Mon kiné me demande un supplément à chaque séance : est-ce normal ?", a: "Un supplément sur une séance remboursée suppose une demande particulière de votre part (horaire, lieu, jour). Un acte « hors nomenclature » (HN) peut être facturé à part, mais le kiné doit vous en informer avant et vous dire ce qui reste à votre charge. Sans explication claire, un expert ameli conseille de déposer une réclamation auprès de votre CPAM (réponses certifiées de 2024 et 2026)." },
-          { q: "Pourquoi trouve-t-on encore le prix de 16,13 € ?", a: "C'est un ancien tarif : 7,5 × 2,15 €, la valeur de la lettre clé avant le 22 février 2024. En 2026, la lettre clé vaut 2,21 € et la plupart des séances entre 17,66 € et 17,97 €." },
-          { q: "Ces prix valent-ils en Belgique, en Suisse ou au Québec ?", a: "Non : cette page concerne la France. En Belgique, en Suisse et au Québec, les tarifs de physiothérapie et leur remboursement suivent d'autres règles ; renseignez-vous auprès de votre mutualité, de votre assurance ou de votre physiothérapeute." },
+          {
+            q: "Quel est le prix d'une séance de kiné sans mutuelle ?",
+            a: "Pour une séance à 17,88 €, l'Assurance maladie verse 9,73 €. Il reste 8,15 € à votre charge, franchise de 1 € comprise.",
+          },
+          {
+            q: "Combien coûte la première séance chez le kiné ?",
+            a: "Le bilan est tarifé 23,65 € pour le dos, le cou ou un membre. Demandez au cabinet, avant de venir, si des soins sont prévus dès ce premier rendez-vous.",
+          },
+          {
+            q: "Quel est le prix d'une séance de kiné à domicile ?",
+            a: "Le tarif de la séance, plus 2,50 € de déplacement et d'éventuels kilomètres. Une séance de lombalgie à domicile coûte donc 20,38 € hors kilomètres.",
+          },
+          {
+            q: "Pourquoi certains sites affichent-ils 16,13 € ?",
+            a: "C'est l'ancien tarif. La lettre-clé est passée de 2,15 € à 2,21 € en février 2024, et les coefficients ont changé depuis.",
+          },
+          {
+            q: "Ces prix valent-ils en Belgique ou en Suisse ?",
+            a: "Non. Ces tarifs sont ceux des kinésithérapeutes conventionnés en France. La Belgique, la Suisse et le Québec ont chacun leurs propres règles.",
+          },
         ],
         description:
-          "Prix d'une séance de kiné (kinésithérapie ou physiothérapie) en 2026 : 17,66 € à 17,97 € au tarif conventionnel, 23,65 € le bilan, majorations à domicile.",
+          "Prix d'une séance de kiné en 2026 : 17,66 à 17,97 € le plus souvent. Tarifs par type de soin, bilan, domicile, dépassements et ce qui reste à votre charge.",
         sections: [
           {
-            heading: "Le tarif d'une séance de kiné en 2026",
+            heading: "Le prix d'une séance de kiné selon le soin",
             paragraphs: [
-              "En France, le prix d'une séance de kinésithérapie (on dit aussi physiothérapie) chez un kiné conventionné est fixé par l'Assurance Maladie, que ce soit la première consultation ou une séance de suivi : c'est un coefficient, propre à chaque type de rééducation, multiplié par la valeur de la lettre clé, 2,21 € en métropole et 2,43 € dans les DOM. D'après la NGAP publiée par ameli.fr (version en vigueur au 6 novembre 2026) :",
+              "Le tarif dépend de la zone soignée et du type de rééducation, pas de la durée affichée ni de la réputation du cabinet. Voici les séances les plus courantes, selon la nomenclature en vigueur depuis le 6 novembre 2026.",
+              "Outre-mer, comptez environ 10 % de plus : la séance pour une lombalgie y vaut 19,66 €. Le détail par code se trouve dans notre [tableau complet de la cotation](/guides/cotation-kine-ngap-2026#tableau).",
             ],
-            bullets: [
-              "la plupart des séances valent entre 17,66 € et 17,97 € : 17,88 € pour une lombalgie ou une tendinopathie de l'épaule, 17,90 € pour une entorse de la cheville, 17,86 € après une ligamentoplastie du genou (LCA) ;",
-              "le bilan-diagnostic du kiné, en début de traitement puis à intervalles réguliers, vaut 23,65 € ;",
-              "les rééducations plus lourdes valent davantage : 21,64 € quand plusieurs régions du corps sont touchées, 19,89 € après un AVC (hémiplégie), jusqu'à 26,54 € pour une paraplégie ;",
-              "dans les DOM, comptez environ 10 % de plus (19,66 € pour une lombalgie).",
+            table: {
+              columns: ["Type de séance", "Tarif en métropole"],
+              rows: [
+                ["Lombalgie (mal de dos)", "17,88 €"],
+                ["Tendinopathie de l'épaule, sans opération", "17,88 €"],
+                ["Entorse de cheville", "17,90 €"],
+                ["Ligament croisé du genou", "17,86 €"],
+                ["Plusieurs régions du corps, sans opération", "21,64 €"],
+                ["Hémiplégie", "19,89 €"],
+                ["Paraplégie", "26,54 €"],
+                ["Bilan du dos, du cou ou d'un membre", "23,65 €"],
+              ],
+            },
+          },
+          {
+            heading: "Comment ce prix est calculé",
+            paragraphs: [
+              "Chaque soin porte un coefficient. On le multiplie par la valeur d'une lettre-clé : 2,21 € en métropole et 2,43 € outre-mer depuis le 22 février 2024. Une séance de lombalgie a un coefficient de 8,09, soit 8,09 × 2,21 € = 17,88 €.",
+              "Vous lirez encore 16,13 € sur beaucoup de sites. C'est l'ancien tarif, calculé avec un coefficient de 7,5 et une lettre-clé à 2,15 €.",
             ],
           },
           {
-            heading: "Ce que vous payez vraiment",
+            heading: "Ce que vous payez vraiment, sur une séance puis sur dix",
             paragraphs: [
-              "L'Assurance Maladie rembourse 60 % du tarif, moins une franchise de 1 € par séance (au plus 4 € par jour et 70 € par an). La mutuelle rembourse en général le reste du tarif, appelé ticket modérateur (le détail, mutuelle par mutuelle, est dans [le remboursement d'une séance de kiné](/guides/remboursement-seance-kine)). Exemple pour une séance à 17,88 € :",
+              "L'Assurance maladie rembourse 60 % du tarif, puis retire 1 € de franchise par séance. Votre mutuelle prend en général les 40 % restants. La franchise, elle, reste toujours pour vous.",
+              "Certaines situations donnent droit à 100 % : affection de longue durée, accident du travail, maternité à partir du sixième mois. Le guide sur le [remboursement des séances](/guides/remboursement-seance-kine) les passe toutes en revue.",
             ],
-            bullets: [
-              "Assurance Maladie : 10,73 €, moins 1 € de franchise, soit 9,73 € ;",
-              "mutuelle : 7,15 € (le ticket modérateur) ;",
-              "reste pour vous : 1 €, la franchise, qu'aucune mutuelle ne peut rembourser.",
+            table: {
+              columns: ["Qui paie, pour une lombalgie", "1 séance", "10 séances"],
+              rows: [
+                ["Tarif total", "17,88 €", "178,80 €"],
+                ["Assurance maladie, franchise déduite", "9,73 €", "97,28 €"],
+                ["Mutuelle", "7,15 €", "71,52 €"],
+                ["Vous, avec une mutuelle", "1 €", "10 €"],
+                ["Vous, sans mutuelle", "8,15 €", "81,52 €"],
+              ],
+            },
+          },
+          {
+            heading: "Le prix d'une séance de kiné à domicile",
+            paragraphs: [
+              "Quand le médecin prescrit des soins à domicile, le kiné ajoute un forfait de déplacement au prix de la séance. Pour une lombalgie, cela donne 17,88 € + 2,50 € = 20,38 €, hors kilomètres.",
+              "Les majorations de nuit et de dimanche s'appliquent seulement si l'état du patient l'exige.",
+            ],
+            table: {
+              columns: ["Supplément", "Montant en métropole"],
+              rows: [
+                ["Déplacement", "2,50 €"],
+                ["Déplacement, certains soins neurologiques ou respiratoires", "4 €"],
+                ["Kilomètre en plaine", "0,38 €"],
+                ["Kilomètre en montagne", "0,61 €"],
+                ["Nuit", "9,15 €"],
+                ["Dimanche ou jour férié", "7,62 €"],
+              ],
+            },
+          },
+          {
+            heading: "Un kiné peut-il demander plus que le tarif ?",
+            paragraphs: [
+              "Oui, dans deux cas seulement. Le premier est une demande particulière de votre part, par exemple un horaire en dehors des plages habituelles. Le second est un acte que la Sécurité sociale ne rembourse pas, dit « hors nomenclature ». Le kiné doit vous annoncer son prix avant.",
+              "Un supplément systématique sur chaque séance remboursée n'entre dans aucun de ces cas. Demandez d'abord une explication au cabinet. Sur le forum de l'Assurance maladie, un expert conseillait en novembre 2026 de le signaler ensuite à votre CPAM. Le conseil départemental de l'Ordre peut aussi vous répondre.",
             ],
           },
           {
-            heading: "Quand c'est remboursé à 100 %",
+            heading: "Combien de séances prévoir dans son budget",
             paragraphs: [
-              "L'Assurance Maladie prend en charge 100 % du tarif pour la rééducation liée à une affection de longue durée (ALD), à un accident du travail ou à une maladie professionnelle, et pendant la grossesse à partir du 6e mois (assurance maternité). Dans ces cas, le kiné applique le tiers payant : vous n'avancez pas les frais. Les mineurs, les bénéficiaires de la complémentaire santé solidaire ou de l'AME et les femmes enceintes à partir du 6e mois ne paient pas de franchise. Voir [le tiers payant chez le kiné](/guides/kine-tiers-payant).",
-            ],
-          },
-          {
-            heading: "À domicile, la nuit ou le dimanche",
-            paragraphs: ["Le prix de la séance ne change pas, mais s'y ajoutent, quand c'est médicalement justifié :"],
-            bullets: [
-              "une indemnité de déplacement de 2,50 € (4 € pour certaines rééducations, neurologiques ou respiratoires notamment) ;",
-              "hors agglomération, des indemnités kilométriques (0,38 € par kilomètre en plaine, 0,61 € en montagne, après un abattement) ;",
-              "une majoration de 9,15 € la nuit ou de 7,62 € le dimanche et les jours fériés.",
-            ],
-          },
-          {
-            heading: "16,13 € ou 17,88 € : quel est le bon prix ?",
-            paragraphs: [
-              "Beaucoup de sites affichent encore 16,13 € la séance. Ce montant correspond à un coefficient de 7,5 multiplié par 2,15 €, la lettre clé d'avant le 22 février 2024. Depuis, la lettre clé est passée à 2,21 € et les coefficients ont augmenté : une séance pour une lombalgie est à 17,88 €. Pour vérifier le vôtre, regardez la cotation écrite sur votre facture (par exemple RAM 8,09) et cherchez-la dans le [tableau complet des cotations](/guides/cotation-kine-ngap-2026#tableau).",
-            ],
-          },
-          {
-            heading: "Dépassements et soins non remboursés",
-            paragraphs: [
-              "Un kiné conventionné ne peut pas fixer librement le prix d'une séance remboursable. Seul un dépassement exceptionnel est permis, si vous demandez un horaire ou un lieu particulier pour votre confort ; il n'est pas remboursé. Certains services ne figurent pas dans la nomenclature (programme d'exercices suivi entre les séances, par exemple) : ils ne sont pas remboursés et leur prix doit vous être annoncé avant.",
-              "Si un supplément revient à chaque séance sans que vous ayez rien demandé, commencez par demander à votre kiné à quoi il correspond et une facture détaillée. Si la réponse ne vous convient pas, vous pouvez déposer une réclamation auprès de votre CPAM : c'est ce que conseille un expert ameli dans une réponse du 17 novembre 2026. L'Ordre des masseurs-kinésithérapeutes peut aussi être saisi.",
-              "Kinés : le détail des cotations est dans notre [calculateur de cotation kiné](/guides/cotation-kine-ngap-2026).",
-            ],
-          },
-          {
-            heading: "Entre les séances",
-            paragraphs: [
-              "Demandez à votre kiné quels exercices faire chez vous et à quel rythme. Voir [les exercices de kiné à la maison](/guides/exercices-kine-a-la-maison).",
+              "Le kiné fixe le nombre de séances après son bilan, sauf si l'ordonnance le précise. Demandez-lui une estimation dès ce premier rendez-vous. Vous saurez alors combien de franchises prévoir, et si votre kiné pratique le [tiers payant](/guides/kine-tiers-payant).",
+              "Entre deux rendez-vous, votre kiné peut vous donner des exercices à refaire chez vous. Notre guide sur les [exercices de kiné à la maison](/guides/exercices-kine-a-la-maison) explique comment s'organiser.",
             ],
           },
         ],
         sources: [
-          { label: "Ameli : NGAP, version en vigueur au 06/11/2026 (Titre XIV, consultée le 15/12/2026)", url: "https://www.ameli.fr/sites/default/files/Documents/NGAP%2006.11.2026%20VF.pdf" },
-          { label: "Ameli : tarifs conventionnels des masseurs-kinésithérapeutes (consultée le 15/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs" },
-          { label: "Ameli : tableaux des taux de remboursement (consultée le 15/12/2026)", url: "https://www.ameli.fr/assure/remboursements/rembourse/tableau-recapitulatif-taux-remboursement" },
-          { label: "Ameli : franchise médicale (consultée le 15/12/2026)", url: "https://www.ameli.fr/assure/remboursements/reste-charge/franchise-medicale" },
-          { label: "Forum ameli, réponse certifiée du 07/03/2024 : quand un kiné peut dépasser le tarif (consultée le 20/12/2026)", url: "https://forum-assures.ameli.fr/questions/3311557-kinesitherapeutes-peuvent-facturer-secteur-2" },
-          { label: "Forum ameli, réponses certifiées des 10 et 17/11/2026 : supplément « HN » à chaque séance (consultées le 20/12/2026)", url: "https://forum-assures.ameli.fr/questions/3775075-depassement-systematique-7-hn-seance-kine-autorise" },
-          { label: "Assemblée nationale, question n° 9719 : lettre clé à 2,15 € depuis 2012 (consultée le 20/12/2026)", url: "https://questions.assemblee-nationale.fr/q16/16-9719QE.htm" },
+          {
+            label: "Assurance maladie : nomenclature (NGAP) en vigueur au 6 novembre 2026",
+            url: "https://www.ameli.fr/sites/default/files/Documents/NGAP%2006.11.2026%20VF.pdf",
+          },
+          {
+            label: "Assurance maladie : tarifs conventionnels des kinésithérapeutes (consulté le 27 décembre 2026)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs",
+          },
+          {
+            label: "Assurance maladie : taux de remboursement",
+            url: "https://www.ameli.fr/assure/remboursements/rembourse/tableau-recapitulatif-taux-remboursement",
+          },
+          {
+            label: "Assurance maladie : franchise médicale (consulté le 27 décembre 2026)",
+            url: "https://www.ameli.fr/assure/remboursements/reste-charge/franchise-medicale",
+          },
+          {
+            label: "Forum de l'Assurance maladie : dépassement systématique chez le kiné, novembre 2026",
+            url: "https://forum-assures.ameli.fr/questions/3775075-depassement-systematique-7-hn-seance-kine-autorise",
+          },
         ],
       },
       en: {
-        title: "Cost of a physio session in France in 2026: rates, home visits, assessment",
-        seoTitle: "Cost of a physio session in France: 2026 rates",
-        summary: "In 2026, a physio session in France usually costs €17.66 to €17.97 at the agreed rate (€17.88 for low back pain, for example). French health insurance reimburses 60%, minus a €1 deductible, and a top-up insurer can cover the rest: you usually pay €1 per session.",
+        title:
+          "Cost of a physio session in France in 2026: rates, home visits, assessment",
+        seoTitle:
+          "Cost of a physio session in France: 2026 rates, home visits",
+        summary:
+          "In 2026, a session with a state-contracted physio in France usually costs between €17.66 and €17.97. The assessment costs €23.65 for the back, neck or a limb. A home visit adds €2.50 for travel. The health insurance refunds 60% of the session, minus a €1 deductible.",
         faq: [
-          { q: "How much is a physio session in France in 2026?", a: "At the agreed rate, most sessions cost €17.66 to €17.97 in mainland France (e.g. €17.88 for low back pain, €17.90 for an ankle sprain), according to the NGAP published by ameli.fr. A diagnostic assessment costs €23.65." },
-          { q: "How much do 10 physio sessions cost?", a: "For low back pain, 10 sessions at €17.88 come to €178.80. Health insurance reimburses €97.28 (60% minus €10 of deductibles) and top-up insurance €71.52: you pay €10, or €81.52 without top-up insurance." },
-          { q: "How much does a home physio visit cost?", a: "The same rate as the session, plus a travel allowance of €2.50 (€4 for some types of rehabilitation) and mileage outside the town. The home visit must be medically justified." },
-          { q: "How much do I pay out of pocket?", a: "For a €17.88 session, health insurance pays €9.73 (60% minus the €1 deductible) and a top-up insurer covering the remainder pays €7.15: you pay €1, the deductible, which top-up insurers cannot reimburse." },
-          { q: "What is the AMK key letter worth in 2026?", a: "€2.21 in mainland France and €2.43 in the overseas departments, since 22 February 2024 (amendment 7 of the physios' agreement), according to ameli.fr. All physio key letters (AMK, RAM, RIM, RIC…) have the same value: a session's price is its coefficient multiplied by €2.21." },
-          { q: "Can a physio charge more than the agreed rate?", a: "A physio under the national agreement must apply the health-insurance rates. Only an exceptional extra fee is allowed, at your specific request (time or place); it is not reimbursed and must be announced to you." },
-          { q: "My physio charges a supplement at every session: is that normal?", a: "An extra fee on a reimbursed session requires a particular request from you (time, place, day). Care outside the official fee list (marked HN) can be charged separately, but the physio must tell you beforehand and say what you will pay. Without a clear explanation, an ameli expert advises filing a complaint with your local health-insurance office, the CPAM (certified answers from 2024 and 2026)." },
-          { q: "Why do some sites still quote €16.13?", a: "It is an old rate: 7.5 × €2.15, the key-letter value before 22 February 2024. In 2026 the key letter is worth €2.21 and most sessions cost €17.66 to €17.97." },
-          { q: "Do these prices apply in Belgium, Switzerland or Canada?", a: "No: this page is about France. In Belgium, Switzerland and Quebec, physiotherapy fees and reimbursement follow other rules; ask your health fund, your insurer or your physiotherapist." },
+          {
+            q: "How much is a physio session in France without top-up insurance?",
+            a: "On a €17.88 session, the health insurance pays €9.73. That leaves €8.15 for you, including the €1 deductible.",
+          },
+          {
+            q: "How much does the first physio appointment cost in France?",
+            a: "The assessment costs €23.65 for the back, neck or a limb. Ask the practice beforehand whether treatment will also start at that first appointment.",
+          },
+          {
+            q: "How much does a physio home visit cost in France?",
+            a: "The session rate, plus €2.50 for travel and any mileage. A low back pain session at home therefore costs €20.38 before mileage.",
+          },
+          {
+            q: "Why do some websites say €16.13?",
+            a: "That is the old rate. The key letter went from €2.15 to €2.21 in February 2024, and coefficients have changed since.",
+          },
+          {
+            q: "Do these prices apply in Belgium or Switzerland?",
+            a: "No. They are the rates of state-contracted physios in France. Belgium, Switzerland and Quebec each have their own rules.",
+          },
         ],
         description:
-          "Cost of a physio session in France in 2026: €17.66 to €17.97 at the agreed rate, 60% reimbursed, home visits, assessments, extra fees. What you actually pay.",
+          "Cost of a physio session in France in 2026: usually €17.66 to €17.97. See rates by type of care, the assessment, home visits, extra fees and what you pay.",
         sections: [
           {
-            heading: "The price of a physio session in 2026",
+            heading: "What a physio session costs by type of care",
             paragraphs: [
-              "In France, the price of a session with a physio under the national agreement is set by the health insurance: a coefficient specific to each type of rehabilitation, multiplied by the key-letter value, €2.21 in mainland France and €2.43 in the overseas departments. According to the NGAP published by ameli.fr (version in force on 6 November 2026):",
+              "The rate depends on the area treated and the type of rehab. It doesn't depend on session length or on how well known the practice is. These are the most common sessions, under the official fee schedule in force since 6 November 2026.",
+              "In the French overseas departments, expect about 10% more: a low back pain session costs €19.66 there. Every code is listed in our [full table of billing codes](/guides/cotation-kine-ngap-2026#tableau).",
             ],
-            bullets: [
-              "most sessions cost €17.66 to €17.97: €17.88 for low back pain or shoulder tendinopathy, €17.90 for an ankle sprain, €17.86 after knee ligament (ACL) reconstruction;",
-              "the physio's diagnostic assessment, at the start of treatment and at regular intervals, costs €23.65;",
-              "heavier rehabilitation costs more: €21.64 when several body areas are affected, €19.89 after a stroke (hemiplegia), up to €26.54 for paraplegia;",
-              "in the overseas departments, count about 10% more (€19.66 for low back pain).",
+            table: {
+              columns: ["Type of session", "Rate in mainland France"],
+              rows: [
+                ["Low back pain", "€17.88"],
+                ["Shoulder tendinopathy, no surgery", "€17.88"],
+                ["Ankle sprain", "€17.90"],
+                ["Knee ACL", "€17.86"],
+                ["Several body regions, no surgery", "€21.64"],
+                ["Hemiplegia", "€19.89"],
+                ["Paraplegia", "€26.54"],
+                ["Assessment of the back, neck or a limb", "€23.65"],
+              ],
+            },
+          },
+          {
+            heading: "How that price is worked out",
+            paragraphs: [
+              "Each treatment carries a coefficient. It is multiplied by the value of a \"key letter\": €2.21 in mainland France and €2.43 overseas since 22 February 2024. A low back pain session has a coefficient of 8.09, so 8.09 × €2.21 = €17.88.",
+              "Many websites still quote €16.13. That is the old rate, based on a coefficient of 7.5 and a key letter worth €2.15.",
             ],
           },
           {
-            heading: "What you actually pay",
+            heading: "What you really pay, for one session and for ten",
             paragraphs: [
-              "French health insurance reimburses 60% of the rate, minus a €1 deductible per session (at most €4 a day and €70 a year). Top-up insurance usually covers the rest of the rate, called the ticket modérateur (details in [physio session reimbursement](/guides/remboursement-seance-kine)). Example for a €17.88 session:",
+              "The French health insurance refunds 60% of the rate, then keeps a €1 deductible per session. Top-up insurance (a \"mutuelle\") usually covers the other 40%. The deductible always stays with you.",
+              "Some situations are covered at 100%: a recognised long-term condition, a work accident, or pregnancy from the sixth month. Our guide to [physio reimbursement in France](/guides/remboursement-seance-kine) goes through them all.",
             ],
-            bullets: [
-              "health insurance: €10.73, minus the €1 deductible, i.e. €9.73;",
-              "top-up insurance: €7.15 (the ticket modérateur);",
-              "left for you: €1, the deductible, which no top-up insurer can reimburse.",
+            table: {
+              columns: ["Who pays, for low back pain", "1 session", "10 sessions"],
+              rows: [
+                ["Full rate", "€17.88", "€178.80"],
+                ["Health insurance, after the deductible", "€9.73", "€97.28"],
+                ["Top-up insurance", "€7.15", "€71.52"],
+                ["You, with top-up insurance", "€1", "€10"],
+                ["You, without it", "€8.15", "€81.52"],
+              ],
+            },
+          },
+          {
+            heading: "The cost of a physio home visit",
+            paragraphs: [
+              "When the doctor prescribes care at home, the physio adds a flat travel fee to the session. For low back pain, that makes €17.88 + €2.50 = €20.38, before any mileage.",
+              "Night and Sunday surcharges apply only when the patient's condition requires it.",
+            ],
+            table: {
+              columns: ["Supplement", "Amount in mainland France"],
+              rows: [
+                ["Travel", "€2.50"],
+                ["Travel, some neurological or respiratory care", "€4"],
+                ["Kilometre, flat terrain", "€0.38"],
+                ["Kilometre, mountain", "€0.61"],
+                ["Night", "€9.15"],
+                ["Sunday or public holiday", "€7.62"],
+              ],
+            },
+          },
+          {
+            heading: "Can a physio charge more than the set rate?",
+            paragraphs: [
+              "Yes, in two cases only. The first is a special request from you, such as an appointment outside normal hours. The second is a service the health insurance doesn't cover at all. The physio must tell you the price beforehand.",
+              "A systematic extra on every refunded session fits neither case. Ask the practice to explain it first. On the health insurance forum, an expert advised in November 2026 to report it to your local office (the CPAM) next. The local council of the physio Order can also answer you.",
             ],
           },
           {
-            heading: "When it is covered at 100%",
+            heading: "How many sessions to budget for",
             paragraphs: [
-              "Health insurance covers 100% of the rate for rehabilitation linked to a long-term condition (ALD), a work accident or occupational disease, and during pregnancy from the 6th month (maternity insurance). In those cases the physio applies third-party payment: you pay nothing upfront. Minors, beneficiaries of the CSS or AME schemes and women from the 6th month of pregnancy pay no deductible. See [third-party payment at the physio](/guides/kine-tiers-payant).",
-            ],
-          },
-          {
-            heading: "At home, at night or on Sundays",
-            paragraphs: ["The session price does not change, but these are added when medically justified:"],
-            bullets: [
-              "a travel allowance of €2.50 (€4 for some types of rehabilitation, notably neurological or respiratory);",
-              "outside the town, mileage (€0.38 per km on flat land, €0.61 in mountains, after a deduction);",
-              "a surcharge of €9.15 at night or €7.62 on Sundays and public holidays.",
-            ],
-          },
-          {
-            heading: "€16.13 or €17.88: which price is right?",
-            paragraphs: [
-              "Many sites still quote €16.13 a session. That is a coefficient of 7.5 multiplied by €2.15, the key letter before 22 February 2024. Since then the key letter has risen to €2.21 and the coefficients have gone up: a session for low back pain costs €17.88. To check yours, find the code on your invoice (RAM 8.09, for example) and look it up in the [full table of physio codes](/guides/cotation-kine-ngap-2026#tableau).",
-            ],
-          },
-          {
-            heading: "Extra fees and non-reimbursed care",
-            paragraphs: [
-              "A physio under the national agreement cannot freely set the price of a reimbursable session. Only an exceptional extra fee is allowed, if you ask for a particular time or place for your convenience; it is not reimbursed. Some services are outside the nomenclature (a home exercise programme followed between sessions, for example): they are not reimbursed and their price must be announced beforehand.",
-              "If a supplement comes back at every session and you asked for nothing special, first ask your physio what it is for and request an itemised invoice. If the answer does not satisfy you, you can file a complaint with your CPAM: that is what an ameli expert advises in an answer of 17 November 2026. You can also contact the physiotherapists' professional body, the Ordre.",
-              "Physios will find the code details in our [physio billing code calculator](/guides/cotation-kine-ngap-2026).",
-            ],
-          },
-          {
-            heading: "Between sessions",
-            paragraphs: [
-              "Ask your physio which exercises to do at home and how often. See [physio exercises at home](/guides/exercices-kine-a-la-maison).",
+              "The physio sets the number of sessions after the assessment, unless the prescription states it. Ask for an estimate at that first appointment. You will then know how many deductibles to expect, and whether the practice offers [direct billing](/guides/kine-tiers-payant).",
+              "Between appointments, your physio may give you exercises to repeat at home. Our guide to [physio exercises at home](/guides/exercices-kine-a-la-maison) explains how to fit them in.",
             ],
           },
         ],
         sources: [
-          { label: "Ameli: NGAP, version in force on 06/11/2026 (Title XIV, checked 15/12/2026)", url: "https://www.ameli.fr/sites/default/files/Documents/NGAP%2006.11.2026%20VF.pdf" },
-          { label: "Ameli: agreed rates for physiotherapists (checked 15/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs" },
-          { label: "Ameli: reimbursement rate tables (checked 15/12/2026)", url: "https://www.ameli.fr/assure/remboursements/rembourse/tableau-recapitulatif-taux-remboursement" },
-          { label: "Ameli: medical deductible (checked 15/12/2026)", url: "https://www.ameli.fr/assure/remboursements/reste-charge/franchise-medicale" },
-          { label: "Ameli forum, certified answer of 07/03/2024: when a physio may exceed the rate (in French, checked 20/12/2026)", url: "https://forum-assures.ameli.fr/questions/3311557-kinesitherapeutes-peuvent-facturer-secteur-2" },
-          { label: "Ameli forum, certified answers of 10 and 17/11/2026: « HN » supplement at every session (in French, checked 20/12/2026)", url: "https://forum-assures.ameli.fr/questions/3775075-depassement-systematique-7-hn-seance-kine-autorise" },
-          { label: "French National Assembly, question no. 9719: key letter at €2.15 since 2012 (in French, checked 20/12/2026)", url: "https://questions.assemblee-nationale.fr/q16/16-9719QE.htm" },
+          {
+            label: "French health insurance: fee schedule (NGAP) in force on 6 November 2026, in French",
+            url: "https://www.ameli.fr/sites/default/files/Documents/NGAP%2006.11.2026%20VF.pdf",
+          },
+          {
+            label: "French health insurance: agreed physio rates, in French (read 27 December 2026)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs",
+          },
+          {
+            label: "French health insurance: refund rates, in French",
+            url: "https://www.ameli.fr/assure/remboursements/rembourse/tableau-recapitulatif-taux-remboursement",
+          },
+          {
+            label: "French health insurance: the deductible, in French (read 27 December 2026)",
+            url: "https://www.ameli.fr/assure/remboursements/reste-charge/franchise-medicale",
+          },
+          {
+            label: "Health insurance forum: systematic extra fees at the physio, November 2026, in French",
+            url: "https://forum-assures.ameli.fr/questions/3775075-depassement-systematique-7-hn-seance-kine-autorise",
+          },
         ],
       },
     },
@@ -6983,185 +7422,271 @@ export const GUIDES: Guide[] = [
     slug: "logiciel-facturation-kine-prix",
     audience: "kine",
     published: "2026-12-15",
-    updated: "2026-12-20",
+    updated: "2026-12-27",
     text: {
       fr: {
         title: "Logiciel de facturation kiné : prix 2026 (Vega, Topaze, Milo, Maiia…)",
-        seoTitle: "Logiciel de facturation kiné : prix 2026",
-        summary: "En décembre 2026, seuls deux logiciels de facturation pour kiné affichent un prix : Vega, à partir de 45 € par mois, et Topaze Air Kiné, à 35 € TTC par mois (64 € avec la facturation mobile). Milo Kiné, Maiia Kiné et Kiné+4000 sont sur devis. Une partie du coût est compensée par le forfait FAMI de l'Assurance Maladie.",
+        seoTitle:
+          "Logiciel de facturation kiné : prix 2026 comparés, 5 outils",
+        summary:
+          "En décembre 2026, deux logiciels de facturation kiné sur cinq affichent un prix : Topaze Air Kiné, à 35 € TTC par mois après l'offre de départ, et Vega, à partir de 45 € par mois. Milo Kiné, Maiia Kiné et Kiné+4000 n'en publient pas. Le forfait FAMI de l'Assurance Maladie rapporte au moins 490 € par an au kiné équipé qui remplit ses conditions.",
         faq: [
           {
-            q: "Combien coûte le logiciel Vega pour un kiné ?",
-            a: "Vega affiche « à partir de 45 € par mois » sur sa page kinésithérapeute, sans préciser HT ou TTC, sans engagement, avec un tarif dégressif à partir du 2e praticien ; le lecteur de cartes et l'agenda sont en plus (page consultée le 15/12/2026)."
+            q: "Quel est le prix de Vega pour un kiné ?",
+            a: "À partir de 45 € par mois, selon la page de Vega lue le 27 décembre 2026. Le tarif baisse dès le deuxième praticien.",
           },
           {
             q: "Quel est le logiciel de facturation kiné le moins cher ?",
-            a: "Parmi les prix publiés, Topaze Air Kiné à 35 € TTC par mois. Les autres éditeurs donnent leurs prix sur devis : comparez des devis écrits, matériel et maintenance compris."
+            a: "Parmi les deux prix publiés, Topaze Air Kiné est le plus bas : 35 € TTC par mois. Milo, Maiia et Kiné+4000 demandent un devis ou une démonstration.",
           },
           {
-            q: "Le FAMI rembourse-t-il le logiciel du kiné ?",
-            a: "Le FAMI n'est pas un remboursement de facture : c'est un forfait annuel de 490 € (jusqu'à 1 115 € avec les options) versé si le cabinet remplit des indicateurs, dont un logiciel compatible DMP et à jour du cahier des charges SESAM-Vitale. Voir notre [guide du FAMI](/guides/forfait-fami-kine)."
+            q: "Le FAMI rembourse-t-il le logiciel ?",
+            a: "Pas directement. C'est une aide annuelle de 490 € à 1 115 €, versée si vous remplissez ses conditions, quel que soit le prix du logiciel.",
           },
           {
-            q: "EasyPhysio fait-il la facturation ?",
-            a: "Non. EasyPhysio sert aux programmes d'exercices à domicile et au suivi des patients entre les séances ; il s'utilise à côté de votre logiciel de facturation, et il est gratuit pour le kiné."
-          }
+            q: "EasyPhysio remplace-t-il un logiciel de facturation ?",
+            a: "Non. EasyPhysio gère les exercices et le suivi à la maison. Gardez votre logiciel pour la carte Vitale et les feuilles de soins.",
+          },
         ],
-        description: "Prix 2026 des logiciels de facturation et télétransmission pour kiné : Vega dès 45 €/mois, Topaze 35 € TTC/mois, Milo, Maiia, Kiné+4000 sur devis. FAMI et critères de choix.",
-        seoDescription: "Prix 2026 des logiciels de facturation kiné : Vega dès 45 €/mois, Topaze 35 € TTC/mois, Milo, Maiia, Kiné+4000 sur devis. FAMI et critères de choix.",
+        description:
+          "Logiciel de facturation kiné : les prix 2026 de Vega, Topaze, Milo, Maiia et Kiné+4000, ce qui est inclus, l'aide FAMI et les questions à poser avant de signer.",
+        seoDescription: "Logiciel de facturation kiné : les prix 2026 de Vega, Topaze, Milo, Maiia et Kiné+4000, ce qui est inclus, l'aide FAMI et les questions à poser avant de signer.",
         sections: [
           {
-            heading: "Les prix affichés par les éditeurs",
+            heading: "Les prix affichés par cinq logiciels",
             paragraphs: [
-              "Relevés le 15 décembre 2026 sur les sites des éditeurs : Les sigles (FSE, SCOR, LGC…) sont expliqués dans [le lexique du kiné](/guides/lexique-kine-abreviations)."
+              "Nous avons relu les pages de Vega, Topaze et Milo le 27 décembre 2026. Celles de Cegedim, qui édite Maiia Kiné et Kiné+4000, datent de notre lecture du 15 décembre.",
             ],
-            bullets: [
-              "Vega (Epsilog, groupe CompuGroup Medical, Castries) : « à partir de 45 € par mois », HT ou TTC non précisé, sans engagement, dégressif à partir du 2e praticien ; lecteur de cartes et agenda en plus. Logiciel installé sur Windows, avec une tablette pour les visites à domicile ; ADRi, SCOR et DMP cités ;",
-              "Topaze Air Kiné (Sofia Dev, Antibes) : 35 € TTC par mois, 64 € TTC avec l'option de facturation mobile ; en ligne sur Mac ou PC, avec une application iOS et Android. Offre jusqu'au 31 décembre 2026 pour les nouveaux clients : un an offert avec un engagement de 12 mois ;",
-              "Milo Kiné (CBA Informatique Libérale) : trois formules sur devis, lecteur inclus ; agréé SESAM-Vitale addendum 8 ; Mac, PC et mobile. Offre jusqu'au 31 décembre 2026 : six mois offerts ;",
-              "Maiia Kiné (Cegedim Santé) : en ligne, deux niveaux, prix sur demande de démonstration ; SCOR et DMP cités ;",
-              "Kiné+4000 (Cegedim Santé) : logiciel installé, prix non publié."
-            ]
+            table: {
+              columns: ["Logiciel", "Prix affiché", "Fonctionne sur"],
+              rows: [
+                ["Topaze Air Kiné", "35 € TTC par mois après l'offre", "En ligne, Mac et PC, application iOS et Android"],
+                ["Vega", "À partir de 45 € par mois, dégressif dès le 2e praticien", "Windows, avec tablette pour le domicile"],
+                ["Milo Kiné", "Aucun prix, trois formules : Start, Boost, Perform", "Mac, PC et mobile"],
+                ["Maiia Kiné", "Donné lors d'une démonstration, deux niveaux", "En ligne"],
+                ["Kiné+4000", "Non publié", "Logiciel installé"],
+              ],
+            },
           },
           {
-            heading: "Ce qu'il faut vérifier avant de signer",
-            paragraphs: ["Au-delà du prix mensuel, demandez par écrit :"],
-            bullets: [
-              "le prix HT ou TTC, la durée d'engagement et le prix après une offre promotionnelle ;",
-              "ce qui est compris : lecteur de cartes Vitale, maintenance, mises à jour, assistance, agenda en ligne ;",
-              "la version du cahier des charges SESAM-Vitale (addendum 8 exigé pour le FAMI 2025), ADRi, SCOR et la compatibilité DMP (ADRi évite la plupart des rejets en tiers payant : voir [la gestion du tiers payant](/guides/gestion-tiers-payant-kine)) ;",
-              "la facturation à domicile (lecteur mobile, application) si vous faites des visites ;",
-              "l'hébergement des données de santé chez un hébergeur certifié HDS, et la récupération de vos données si vous changez de logiciel."
-            ]
-          },
-          {
-            heading: "Le FAMI compense une partie du coût",
+            heading: "Ce que le prix comprend, et ce qui s'ajoute",
             paragraphs: [
-              "Le forfait d'aide à la modernisation et à l'informatisation du cabinet (FAMI) verse 490 € par an au kiné qui remplit cinq indicateurs : logiciel compatible DMP, cahier des charges SESAM-Vitale à jour, utilisation de SCOR, au moins 70 % de feuilles de soins électroniques et une messagerie sécurisée de santé. Il a remplacé l'ancienne aide à la télétransmission. Détail et calculateur : [forfait FAMI kiné](/guides/forfait-fami-kine)."
-            ]
+              "Chez Vega, toutes les fonctions du logiciel sont comprises. Les lecteurs de carte et l'agenda CLICKDOC se paient en plus. La page ne dit rien de la durée d'engagement.",
+              "Chez Topaze, l'offre du moment donne 12 mois gratuits et une carte cadeau de 50 € contre 12 mois d'engagement. La page indique deux dates de fin : le 31 décembre 2026 et le 15 janvier 2027. Faites-vous confirmer la bonne.",
+              "Milo offre 6 mois sans engagement jusqu'au 31 décembre 2026. Le lecteur de carte est inclus dans ses formules.",
+              "Sur un an, hors offre, Topaze revient à 420 € TTC et Vega à 540 € au minimum pour un kiné seul.",
+            ],
           },
           {
-            heading: "Facturation et suivi des patients : deux outils différents",
+            heading: "Les questions à poser avant de signer",
             paragraphs: [
-              "Un logiciel de facturation gère les feuilles de soins, la télétransmission et l'agenda. Il ne suit pas ce que fait le patient entre les séances. C'est ce que fait EasyPhysio, gratuit pour le kiné : programmes d'exercices filmés sur le téléphone du patient, séances faites et douleur notée, messagerie. Les deux s'utilisent côte à côte. Voir le [comparatif des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine) et notre [calculateur de cotation kiné](/guides/cotation-kine-ngap-2026)."
-            ]
-          }
+              "Demandez un devis écrit et comparez le coût sur deux ans, pas le prix du premier mois.",
+            ],
+            table: {
+              columns: ["À vérifier", "La question à poser"],
+              rows: [
+                ["Prix", "Est-il HT ou TTC ? Que devient-il après l'offre ?"],
+                ["Engagement", "Quelle durée, et quel préavis pour partir ?"],
+                ["Matériel", "Le lecteur de carte et sa maintenance sont-ils compris ?"],
+                ["Services", "Les mises à jour, l'assistance et l'agenda sont-ils payants ?"],
+                ["SESAM-Vitale", "La version est-elle à jour de l'addendum 8 ?"],
+                ["Téléservices", "[ADRi, SCOR et DMP](/guides/lexique-kine-abreviations) sont-ils intégrés ?"],
+                ["Domicile", "Peut-on facturer chez le patient ?"],
+                ["Données", "Où sont-elles hébergées (HDS), et comment les récupérer si je pars ?"],
+              ],
+            },
+          },
+          {
+            heading: "Le FAMI paie une partie de la facture",
+            paragraphs: [
+              "Le [forfait FAMI](/guides/forfait-fami-kine) verse 490 € par an au kiné qui remplit cinq conditions. Avec les options, il atteint 1 115 €.",
+              "Le logiciel pèse dans plusieurs conditions : compatibilité avec le DMP, version SESAM-Vitale à jour, envoi des pièces par SCOR et 70 % de feuilles de soins électroniques. Une messagerie sécurisée de santé est aussi demandée.",
+            ],
+            table: {
+              columns: ["Dépense ou aide", "Montant par an"],
+              rows: [
+                ["Topaze Air Kiné, hors offre", "420 € TTC"],
+                ["Vega, un praticien, au minimum", "540 €"],
+                ["FAMI, aide de base", "490 €"],
+                ["FAMI, maximum avec les options", "1 115 €"],
+              ],
+            },
+          },
+          {
+            heading: "Facturer et suivre ses patients : deux outils",
+            paragraphs: [
+              "Un logiciel de facturation lit la carte Vitale, applique la [cotation NGAP](/guides/cotation-kine-ngap-2026) et envoie les feuilles de soins. Il aide aussi à la [gestion du tiers payant](/guides/gestion-tiers-payant-kine).",
+              "Un logiciel d'exercices sert à autre chose : envoyer un programme au patient et voir ce qu'il fait chez lui. EasyPhysio fait ce travail, gratuitement pour le kiné, à côté du logiciel de facturation. Il ne facture aucun acte à l'Assurance Maladie. Le [comparatif des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine) présente les autres choix.",
+            ],
+            table: {
+              columns: ["Besoin", "Logiciel de facturation", "Logiciel d'exercices"],
+              rows: [
+                ["Lire la carte Vitale", "Oui", "Non"],
+                ["Envoyer les feuilles de soins", "Oui", "Non"],
+                ["Envoyer un programme en vidéo", "Selon l'éditeur", "Oui"],
+                ["Voir les séances faites à la maison", "À demander à l'éditeur", "Oui, avec EasyPhysio"],
+              ],
+            },
+          },
         ],
         sources: [
           {
-            label: "Vega : logiciel kinésithérapeute (page officielle, consultée le 15/12/2026)",
-            url: "https://www.vega-logiciel.fr/kinesitherapeute/"
+            label: "Vega : logiciel kinésithérapeute (page officielle, consultée le 27/12/2026)",
+            url: "https://www.vega-logiciel.fr/kinesitherapeute/",
           },
           {
-            label: "Topaze : conditions des offres (page officielle, consultée le 15/12/2026)",
-            url: "https://www.topaze.com/conditions-des-offres/"
+            label: "Topaze : conditions des offres (page officielle, consultée le 27/12/2026)",
+            url: "https://www.topaze.com/conditions-des-offres/",
           },
           {
-            label: "Milo Kiné : offres (page officielle, consultée le 15/12/2026)",
-            url: "https://www.milo-kine.fr/nos-offres/"
+            label: "Milo Kiné : offres (page officielle, consultée le 27/12/2026)",
+            url: "https://www.milo-kine.fr/nos-offres/",
           },
           {
             label: "Cegedim Santé : Maiia Kiné (page officielle, consultée le 15/12/2026)",
-            url: "https://www.cegedim-sante.com/solutions-sante-cegedim/solutions-web/maiia-kine/"
+            url: "https://www.cegedim-sante.com/solutions-sante-cegedim/solutions-web/maiia-kine/",
           },
           {
-            label: "Ameli : forfait d'aide à la modernisation et à l'informatisation du cabinet (consultée le 15/12/2026)",
-            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/vie-cabinet/forfait-d-aide-la-modernisation-et-l-informatisation-du-cabinet"
+            label: "Ameli : forfait d'aide à la modernisation et à l'informatisation du cabinet (consultée le 27/12/2026)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/vie-cabinet/forfait-d-aide-la-modernisation-et-l-informatisation-du-cabinet",
           },
           {
             label: "GIE SESAM-Vitale : catalogue des produits homologués",
-            url: "https://www.sesam-vitale.fr/web/sesam-vitale/catalogue-produits"
-          }
-        ]
+            url: "https://www.sesam-vitale.fr/web/sesam-vitale/catalogue-produits",
+          },
+        ],
       },
       en: {
         title: "Physio billing software in France: 2026 prices (Vega, Topaze, Milo, Maiia…)",
-        seoTitle: "Physio billing software in France: 2026 prices",
-        summary: "In December 2026, only two French physio billing programs publish a price: Vega, from €45 a month, and Topaze Air Kiné, €35 a month including VAT (€64 with mobile billing). Milo Kiné, Maiia Kiné and Kiné+4000 are priced on request. Part of the cost is offset by the health insurance's FAMI allowance.",
+        seoTitle:
+          "Physio billing software in France: 2026 prices compared",
+        summary:
+          "In December 2026, two out of five French physio billing programs publish a price: Topaze Air Kiné, at €35 a month including VAT once the opening offer ends, and Vega, from €45 a month. Milo Kiné, Maiia Kiné and Kiné+4000 publish none. The health insurance's FAMI allowance pays at least €490 a year to an equipped physio who meets its conditions.",
         faq: [
           {
             q: "How much does Vega cost for a physio?",
-            a: "Vega states \"from €45 a month\" on its physiotherapist page, without saying whether VAT is included, with no commitment and a lower rate from the 2nd practitioner; the card reader and calendar cost extra (page checked 15/12/2026)."
+            a: "From €45 a month, according to the Vega page read on 27 December 2026. The price drops from the second practitioner.",
           },
           {
             q: "What is the cheapest physio billing software in France?",
-            a: "Among published prices, Topaze Air Kiné at €35 a month including VAT. Other vendors quote on request: compare written quotes, including hardware and maintenance."
+            a: "Of the two published prices, Topaze Air Kiné is the lowest: €35 a month including VAT. Milo, Maiia and Kiné+4000 ask for a quote or a demo.",
           },
           {
-            q: "Does the FAMI pay for the physio's software?",
-            a: "The FAMI is not an invoice refund: it is a yearly allowance of €490 (up to €1,115 with options) paid if the practice meets indicators, including DMP-compatible software up to date with the SESAM-Vitale specifications. See our [FAMI guide](/guides/forfait-fami-kine)."
+            q: "Does FAMI refund the software?",
+            a: "Not directly. It is a yearly payment of €490 to €1,115 if you meet its conditions, whatever the software costs.",
           },
           {
-            q: "Does EasyPhysio handle billing?",
-            a: "No. EasyPhysio is for home exercise programmes and patient follow-up between sessions; it is used alongside your billing software, and it is free for the physio."
-          }
+            q: "Does EasyPhysio replace billing software?",
+            a: "No. EasyPhysio handles exercises and follow-up at home. Keep your billing software for the Vitale card and care sheets.",
+          },
         ],
-        description: "2026 prices of French physio billing and remote-transmission software: Vega from €45/month, Topaze €35/month, Milo, Maiia, Kiné+4000 on request. FAMI and how to choose.",
-        seoDescription: "2026 prices of French physio billing software: Vega from €45/month, Topaze €35/month, Milo, Maiia, Kiné+4000 on request. FAMI and how to choose.",
+        description:
+          "Physio billing software in France: 2026 prices for Vega, Topaze, Milo, Maiia and Kiné+4000, what is included, the FAMI allowance and what to ask before signing.",
+        seoDescription: "Physio billing software in France: 2026 prices for Vega, Topaze, Milo, Maiia and Kiné+4000, what is included, the FAMI allowance and what to ask before signing.",
         sections: [
           {
-            heading: "Prices published by the vendors",
+            heading: "Prices published by five programs",
             paragraphs: [
-              "Checked on 15 December 2026 on the vendors' websites: The acronyms (FSE, SCOR, LGC…) are explained in [the French physio glossary](/guides/lexique-kine-abreviations)."
+              "We reread the Vega, Topaze and Milo pages on 27 December 2026. The Cegedim pages, for Maiia Kiné and Kiné+4000, date from our reading of 15 December.",
             ],
-            bullets: [
-              "Vega (Epsilog, CompuGroup Medical group, Castries): \"from €45 a month\", VAT not stated, no commitment, lower rate from the 2nd practitioner; card reader and calendar extra. Installed on Windows, with a tablet for home visits; ADRi, SCOR and DMP mentioned;",
-              "Topaze Air Kiné (Sofia Dev, Antibes): €35 a month including VAT, €64 with the mobile billing option; online on Mac or PC, with an iOS and Android app. Offer until 31 December 2026 for new customers: one year free with a 12-month commitment;",
-              "Milo Kiné (CBA Informatique Libérale): three plans on request, card reader included; SESAM-Vitale addendum 8 approved; Mac, PC and mobile. Offer until 31 December 2026: six months free;",
-              "Maiia Kiné (Cegedim Santé): online, two tiers, price on demo request; SCOR and DMP mentioned;",
-              "Kiné+4000 (Cegedim Santé): installed software, price not published."
-            ]
+            table: {
+              columns: ["Program", "Published price", "Runs on"],
+              rows: [
+                ["Topaze Air Kiné", "€35 a month incl. VAT after the offer", "Online, Mac and PC, iOS and Android app"],
+                ["Vega", "From €45 a month, lower from the 2nd practitioner", "Windows, with a tablet for home visits"],
+                ["Milo Kiné", "No price, three plans: Start, Boost, Perform", "Mac, PC and mobile"],
+                ["Maiia Kiné", "Given during a demo, two levels", "Online"],
+                ["Kiné+4000", "Not published", "Installed software"],
+              ],
+            },
           },
           {
-            heading: "What to check before signing",
-            paragraphs: ["Beyond the monthly price, ask in writing for:"],
-            bullets: [
-              "the price with or without VAT, the commitment period and the price after any promotional offer;",
-              "what is included: Vitale card reader, maintenance, updates, support, online calendar;",
-              "the SESAM-Vitale specification version (addendum 8 required for the 2025 FAMI), ADRi, SCOR and DMP compatibility (ADRi prevents most tiers payant rejections: see [managing tiers payant](/guides/gestion-tiers-payant-kine));",
-              "home-visit billing (mobile reader, app) if you do home visits;",
-              "health data hosting with a certified health-data host (HDS), and how to get your data back if you switch."
-            ]
-          },
-          {
-            heading: "The FAMI offsets part of the cost",
+            heading: "What the price includes, and what is extra",
             paragraphs: [
-              "The practice modernisation and computerisation allowance (FAMI) pays €490 a year to a physio who meets five indicators: DMP-compatible software, up-to-date SESAM-Vitale specifications, use of SCOR, at least 70% electronic claims and a secure health messaging service. It replaced the former remote-transmission aid. Details and calculator: [FAMI for physios](/guides/forfait-fami-kine)."
-            ]
+              "With Vega, every software feature is included. Card readers and the CLICKDOC diary cost extra. The page says nothing about a minimum term.",
+              "Topaze currently gives 12 free months and a €50 gift card in return for a 12-month commitment. The page shows two end dates: 31 December 2026 and 15 January 2027. Ask which one is right.",
+              "Milo offers 6 months with no commitment until 31 December 2026. Its plans include the card reader.",
+              "Over a year, without any offer, Topaze comes to €420 including VAT and Vega to at least €540 for one physio.",
+            ],
           },
           {
-            heading: "Billing and patient follow-up: two different tools",
+            heading: "What to ask before you sign",
             paragraphs: [
-              "Billing software handles claims, remote transmission and the calendar. It does not follow what the patient does between sessions. That is what EasyPhysio does, free for the physio: filmed exercise programmes on the patient's phone, sessions done and pain rated, messaging. The two are used side by side. See the [exercise software comparison](/guides/comparatif-logiciel-exercices-kine) and our [physio billing code calculator](/guides/cotation-kine-ngap-2026)."
-            ]
-          }
+              "Ask for a written quote and compare the cost over two years, not the price of the first month.",
+            ],
+            table: {
+              columns: ["To check", "What to ask"],
+              rows: [
+                ["Price", "Does it include VAT? What happens after the offer?"],
+                ["Commitment", "How long, and how much notice to leave?"],
+                ["Equipment", "Are the card reader and its maintenance included?"],
+                ["Services", "Do updates, support and the diary cost extra?"],
+                ["SESAM-Vitale", "Is the version up to date with addendum 8?"],
+                ["Online services", "Are [ADRi, SCOR and DMP](/guides/lexique-kine-abreviations) built in?"],
+                ["Home visits", "Can you bill at the patient's home?"],
+                ["Data", "Where is it hosted (HDS), and how do I get it back if I leave?"],
+              ],
+            },
+          },
+          {
+            heading: "FAMI pays part of the bill",
+            paragraphs: [
+              "The [FAMI allowance](/guides/forfait-fami-kine) pays €490 a year to a physio who meets five conditions. With the options, it reaches €1,115.",
+              "The software matters for several conditions: DMP compatibility, an up-to-date SESAM-Vitale version, sending documents through SCOR and 70% electronic care sheets. A secure health messaging service is also required.",
+            ],
+            table: {
+              columns: ["Cost or allowance", "Amount a year"],
+              rows: [
+                ["Topaze Air Kiné, without the offer", "€420 incl. VAT"],
+                ["Vega, one practitioner, at least", "€540"],
+                ["FAMI, basic payment", "€490"],
+                ["FAMI, maximum with the options", "€1,115"],
+              ],
+            },
+          },
+          {
+            heading: "Billing and following patients: two tools",
+            paragraphs: [
+              "Billing software reads the Vitale card, applies the [NGAP code](/guides/cotation-kine-ngap-2026) and sends the care sheets. It also helps with [third-party payment](/guides/gestion-tiers-payant-kine).",
+              "Exercise software does another job: it sends a programme to the patient and shows what they do at home. EasyPhysio does this, free for the physio, alongside the billing software. It bills nothing to the health insurance. The [exercise software comparison](/guides/comparatif-logiciel-exercices-kine) covers the other options.",
+            ],
+            table: {
+              columns: ["What you need", "Billing software", "Exercise software"],
+              rows: [
+                ["Read the Vitale card", "Yes", "No"],
+                ["Send care sheets", "Yes", "No"],
+                ["Send a video programme", "Depends on the publisher", "Yes"],
+                ["See sessions done at home", "Ask the publisher", "Yes, with EasyPhysio"],
+              ],
+            },
+          },
         ],
         sources: [
           {
-            label: "Vega: physiotherapist software (official page, checked 15/12/2026)",
-            url: "https://www.vega-logiciel.fr/kinesitherapeute/"
+            label: "Vega: physiotherapist software (official page, checked 27/12/2026)",
+            url: "https://www.vega-logiciel.fr/kinesitherapeute/",
           },
           {
-            label: "Topaze: offer conditions (official page, checked 15/12/2026)",
-            url: "https://www.topaze.com/conditions-des-offres/"
+            label: "Topaze: offer conditions (official page, checked 27/12/2026)",
+            url: "https://www.topaze.com/conditions-des-offres/",
           },
           {
-            label: "Milo Kiné: plans (official page, checked 15/12/2026)",
-            url: "https://www.milo-kine.fr/nos-offres/"
+            label: "Milo Kiné: plans (official page, checked 27/12/2026)",
+            url: "https://www.milo-kine.fr/nos-offres/",
           },
           {
             label: "Cegedim Santé: Maiia Kiné (official page, checked 15/12/2026)",
-            url: "https://www.cegedim-sante.com/solutions-sante-cegedim/solutions-web/maiia-kine/"
+            url: "https://www.cegedim-sante.com/solutions-sante-cegedim/solutions-web/maiia-kine/",
           },
           {
-            label: "Ameli: practice modernisation allowance (FAMI) (checked 15/12/2026)",
-            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/vie-cabinet/forfait-d-aide-la-modernisation-et-l-informatisation-du-cabinet"
+            label: "Ameli: practice modernisation allowance (FAMI) (checked 27/12/2026)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/vie-cabinet/forfait-d-aide-la-modernisation-et-l-informatisation-du-cabinet",
           },
           {
             label: "GIE SESAM-Vitale: catalogue of approved products",
-            url: "https://www.sesam-vitale.fr/web/sesam-vitale/catalogue-produits"
-          }
-        ]
+            url: "https://www.sesam-vitale.fr/web/sesam-vitale/catalogue-produits",
+          },
+        ],
       }
     },
   },
@@ -7172,130 +7697,240 @@ export const GUIDES: Guide[] = [
     slug: "cotisation-ordre-kine",
     audience: "kine",
     published: "2026-12-16",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
     text: {
       fr: {
         title: "Cotisation à l'Ordre des kinés 2026 : montant et paiement",
-        summary: "En 2026, la cotisation à l'Ordre des masseurs-kinésithérapeutes est de 280 € pour un kiné libéral ou mixte, 75 € pour un salarié et 50 € pour un retraité. Elle se paie au plus tard à la fin du premier trimestre, par carte, chèque, prélèvement ou TIP. Les diplômés de l'année et les kinés ayant accouché dans l'année ne paient rien.",
+        summary:
+          "La cotisation à l'Ordre des kinés est de 280 € en 2026 pour un libéral ou un exercice mixte, et de 75 € pour un salarié. Un diplômé de 2026 ne paie rien. L'année suivant le diplôme, le montant est réduit de moitié. Le paiement est attendu avant la fin du premier trimestre.",
         faq: [
-          { q: "Combien coûte la cotisation à l'Ordre des kinés en 2026 ?", a: "280 € pour un kiné libéral ou à exercice mixte, 75 € pour un salarié, 50 € pour un retraité, 90 € pour une société d'exercice (SEL, SCP, SISA) et 450 € pour une SPFPL, selon la page « Cotisations 2026 » de l'Ordre." },
-          { q: "Comment payer sa cotisation ordinale ?", a: "Par carte bancaire sur la page de paiement en ligne de l'Ordre, par chèque, par prélèvement automatique ou par TIP. L'attestation de paiement se télécharge ensuite dans Mon portail Kiné." },
-          { q: "Quand faut-il payer la cotisation de l'Ordre ?", a: "Au plus tard au cours du premier trimestre de l'année, soit avant le 31 mars. Un kiné inscrit en cours d'année paie dans le mois qui suit l'appel à cotisation." },
-          { q: "Un jeune diplômé paie-t-il la cotisation ?", a: "Non l'année du diplôme : un diplômé 2026 ne paie rien en 2026. L'année suivante, il paie la moitié : 140 € en libéral, 37,50 € en salarié." },
+          {
+            q: "La cotisation à l'Ordre des kinés est-elle obligatoire ?",
+            a: "Oui, pour tout kiné inscrit au tableau au 1er janvier, qu'il soit libéral, salarié ou retraité inscrit. C'est prévu par l'article L. 4321-16 du code de la santé publique.",
+          },
+          {
+            q: "Combien paie un jeune diplômé ?",
+            a: "Rien l'année du diplôme. L'année suivante, il paie la moitié : 140 € en libéral ou 37,50 € en salarié.",
+          },
+          {
+            q: "Un remplaçant doit-il payer la cotisation entière ?",
+            a: "Un remplaçant exerce en libéral, donc il paie 280 €. La réduction de moitié s'applique seulement l'année qui suit le diplôme.",
+          },
+          {
+            q: "Quelle est la date limite pour payer en 2026 ?",
+            a: "Le 31 mars, fin du premier trimestre. Pour une inscription en cours d'année, le délai est d'un mois après l'appel de cotisation.",
+          },
         ],
         description:
-          "Cotisation à l'Ordre des kinés 2026 : 280 € en libéral, 75 € salarié, 50 € retraité. Date limite, moyens de paiement, exonérations et demande de minoration.",
+          "Cotisation à l'Ordre des kinés 2026 : 280 € en libéral, 75 € pour un salarié, 0 € l'année du diplôme. Dates, moyens de paiement, réductions et attestation.",
         sections: [
           {
-            heading: "Les montants 2026",
+            heading: "Combien coûte la cotisation à l'Ordre en 2026 ?",
             paragraphs: [
-              "Tout kiné inscrit au tableau de l'Ordre au 1er janvier doit la cotisation de l'année, de même que les sociétés inscrites. Le Conseil national l'a fixée pour 2026 (article L. 4321-16 du code de la santé publique) :",
+              "Si vous exercez en société, la cotisation de la société s'ajoute à la vôtre. Les montants 2027 n'étaient pas publiés sur la page de l'Ordre le 27 décembre 2026.",
+            ],
+            table: {
+              columns: ["Votre situation", "Cotisation 2026"],
+              rows: [
+                ["Libéral", "280 €"],
+                ["Exercice mixte, libéral et salarié", "280 €"],
+                ["Salarié", "75 €"],
+                ["Retraité inscrit", "50 €"],
+                ["Société SEL, SCP ou SISA", "90 €"],
+                ["SPFPL, holding de profession libérale", "450 €"],
+              ],
+            },
+          },
+          {
+            heading: "Qui paie moins, ou rien ?",
+            paragraphs: [
+            ],
+            table: {
+              columns: ["Cas", "Montant"],
+              rows: [
+                ["Diplômé en 2026", "0 €"],
+                ["Année qui suit le diplôme, libéral", "140 € au lieu de 280 €"],
+                ["Année qui suit le diplôme, salarié", "37,50 € au lieu de 75 €"],
+                ["Kinésithérapeute ayant accouché dans l'année", "0 €, sur justificatif"],
+              ],
+            },
+          },
+          {
+            heading: "Quand et comment payer ?",
+            paragraphs: [
+              "Tout kiné inscrit au tableau au 1er janvier doit la cotisation, selon l'article L. 4321-16 du code de la santé publique. L'échéance est la fin du premier trimestre, soit le 31 mars. Si vous vous inscrivez en cours d'année, vous avez un mois après l'appel de cotisation.",
+              "Un paiement rejeté par la banque peut vous être refacturé. Vérifiez votre compte avant la date du prélèvement.",
             ],
             bullets: [
-              "kiné libéral : 280 € ;",
-              "exercice mixte (libéral et salarié) : 280 € ;",
-              "kiné salarié : 75 € ;",
-              "kiné retraité : 50 € ;",
-              "société d'exercice (SEL, SCP, SISA) : 90 € ;",
-              "SPFPL (holding de kinés) : 450 €.",
+              "La carte bancaire en ligne, depuis votre espace Mon portail Kiné.",
+              "Le prélèvement automatique.",
+              "Le chèque ou le TIP joint à l'appel.",
             ],
           },
           {
-            heading: "Exonérations et réductions",
-            paragraphs: ["Trois cas sont prévus par l'Ordre :"],
+            heading: "Où trouver l'attestation de paiement ?",
+            paragraphs: [
+              "Dans Mon portail Kiné, ouvrez « Consulter mes attestations de paiement de cotisations ». Gardez-la pour votre comptabilité, car un cabinet libéral la classe avec ses charges professionnelles. Vous devez être à jour de cotisation pour obtenir le caducée de l'année.",
+            ],
+          },
+          {
+            heading: "Que faire si vous ne pouvez pas payer ?",
+            paragraphs: [
+              "Écrivez à votre conseil départemental, qui examine les demandes de réduction. Chaque conseil fixe ses pièces. Celui de l'Yonne demande par exemple :",
+              "Faites la demande avant l'échéance. Un impayé sans explication conduit à des relances.",
+            ],
             bullets: [
-              "diplômé de l'année : rien à payer (un diplômé 2026 ne paie pas la cotisation 2026) ;",
-              "l'année suivant le diplôme : 50 % de réduction, soit 140 € en libéral et 37,50 € en salarié ;",
-              "kiné ayant accouché dans l'année : rien à payer, sur envoi des justificatifs.",
+              "une lettre qui explique votre situation,",
+              "la copie de votre dernier avis d'imposition,",
+              "un chèque de 50 €.",
             ],
           },
           {
-            heading: "Payer avant la fin mars",
+            heading: "À quoi sert cet argent ?",
             paragraphs: [
-              "La cotisation se règle au plus tard au cours du premier trimestre de l'année. Quatre moyens sont acceptés : la carte bancaire sur la page de paiement en ligne de l'Ordre (lien sur sa page « Cotisations 2026 »), le chèque, le prélèvement automatique et le TIP. Un chèque ou un prélèvement rejeté peut vous être refacturé.",
-              "Une fois le paiement fait, l'attestation est dans Mon portail Kiné, rubrique « Consulter mes attestations de paiement de cotisations ». Le caducée n'est délivré qu'aux kinés à jour de toutes leurs cotisations.",
+              "Le conseil de l'Yonne publie la répartition de chaque cotisation.",
+              "La cotisation à l'Ordre n'est qu'une des charges d'un libéral. La plus lourde est souvent la [cotisation CARPIMKO](/guides/cotisation-carpimko-kine). Le [prix du logiciel de facturation](/guides/logiciel-facturation-kine-prix) s'y ajoute, en partie compensé par le [FAMI](/guides/forfait-fami-kine).",
             ],
-          },
-          {
-            heading: "Demander une minoration",
-            paragraphs: [
-              "Si la cotisation pèse trop lourd au regard de vos revenus, vous pouvez demander une minoration à votre conseil départemental, qui l'examine en commission. Le conseil de l'Yonne, par exemple, demande un courrier argumenté, la copie de l'avis d'imposition de l'année précédente et un chèque de 50 € ; les délais figurent sur l'appel à cotisation. Les conditions peuvent varier d'un département à l'autre : vérifiez auprès du vôtre.",
-            ],
-          },
-          {
-            heading: "Où va l'argent",
-            paragraphs: [
-              "D'après le conseil départemental de l'Yonne, la cotisation est répartie ainsi : 74 % pour le Conseil national, 6 % pour le conseil régional et 20 % pour le conseil départemental.",
-              "Les autres montants qui reviennent chaque année au cabinet : le [forfait FAMI](/guides/forfait-fami-kine), versé par l'Assurance Maladie, et le prix du [logiciel de facturation](/guides/logiciel-facturation-kine-prix).",
-            ],
+            table: {
+              columns: ["Niveau de l'Ordre", "Part"],
+              rows: [
+                ["Conseil national", "74 %"],
+                ["Conseils départementaux", "20 %"],
+                ["Conseils régionaux", "6 %"],
+              ],
+            },
           },
         ],
         sources: [
-          { label: "Ordre des masseurs-kinésithérapeutes : Cotisations 2026 (page officielle, consultée le 16/12/2026)", url: "https://www.ordremk.fr/actualites/ordre/cotisations-2026/" },
-          { label: "Ordre des masseurs-kinésithérapeutes, conseil départemental de l'Yonne : la cotisation ordinale (consultée le 16/12/2026)", url: "https://yonne.ordremk.fr/la-cotisation-ordinale/" },
-          { label: "Ordre des masseurs-kinésithérapeutes : faire une demande de minoration", url: "https://www.ordremk.fr/je-suis-kinesitherapeute/exercice/cotiser-a-lordre/faire-une-demande-de-minoration/" },
+          {
+            label: "Cotisations 2026, Ordre des masseurs-kinésithérapeutes (mis à jour le 13 mai 2026)",
+            url: "https://www.ordremk.fr/actualites/ordre/cotisations-2026/",
+          },
+          {
+            label: "La cotisation ordinale, conseil départemental de l'Yonne",
+            url: "https://yonne.ordremk.fr/la-cotisation-ordinale/",
+          },
+          {
+            label: "Faire une demande de minoration, Ordre des masseurs-kinésithérapeutes",
+            url: "https://www.ordremk.fr/je-suis-kinesitherapeute/exercice/cotiser-a-lordre/faire-une-demande-de-minoration/",
+          },
         ],
       },
       en: {
         title: "French physio council fee 2026: amount and payment",
-        summary: "In 2026, the annual fee of the French Order of physiotherapists (Ordre des masseurs-kinésithérapeutes) is €280 for a self-employed or mixed-practice physio, €75 for an employee and €50 for a retiree. It is due by the end of the first quarter, by card, cheque, direct debit or TIP. New graduates and physios who gave birth during the year pay nothing.",
+        summary:
+          "The French physio council fee is €280 in 2026 if you are self-employed or in mixed practice, and €75 if you are employed. Physios who graduate in 2026 pay nothing. The year after graduation, the fee is halved. Payment is due by the end of the first quarter.",
         faq: [
-          { q: "How much is the French physio council fee in 2026?", a: "€280 for a self-employed or mixed-practice physio, €75 for an employee, €50 for a retiree, €90 for a practice company (SEL, SCP, SISA) and €450 for an SPFPL holding, according to the Order's « Cotisations 2026 » page." },
-          { q: "How do I pay the fee?", a: "By card on the Order's online payment page, by cheque, by direct debit or by TIP. The payment certificate can then be downloaded from Mon portail Kiné." },
-          { q: "When is the fee due?", a: "By the end of the first quarter of the year, i.e. before 31 March. A physio registered during the year pays within the month after the fee notice." },
-          { q: "Do new graduates pay?", a: "Not in the year they graduate: a 2026 graduate pays nothing in 2026. The following year they pay half: €140 self-employed, €37.50 employed." },
+          {
+            q: "Is the French physio council fee mandatory?",
+            a: "Yes, for every physio registered on 1 January, whether self-employed, employed or retired and still registered. Article L. 4321-16 of the public health code says so.",
+          },
+          {
+            q: "How much does a new graduate pay?",
+            a: "Nothing in the graduation year. The next year, half the fee: €140 if self-employed or €37.50 if employed.",
+          },
+          {
+            q: "Does a locum pay the full fee?",
+            a: "A locum is self-employed, so the fee is €280. The half rate only applies in the year after graduation.",
+          },
+          {
+            q: "What is the deadline to pay in 2026?",
+            a: "31 March, the end of the first quarter. If you register during the year, you have one month after the request for payment.",
+          },
         ],
         description:
-          "French physio council fee 2026: €280 self-employed, €75 employed, €50 retired. Deadline, how to pay, exemptions and how to ask for a reduction.",
+          "French physio council fee 2026: €280 if self-employed, €75 if employed, nothing in your graduation year. Deadline, ways to pay, reductions and certificate.",
         sections: [
           {
-            heading: "The 2026 amounts",
+            heading: "How much is the French physio council fee in 2026?",
             paragraphs: [
-              "Every physio on the Order's register on 1 January owes that year's fee, and so do registered companies. The national council set it for 2026 (article L. 4321-16 of the French Public Health Code):",
+              "If you work through a company, its fee is added to your own. The 2027 amounts were not on the council's page on 27 December 2026.",
+            ],
+            table: {
+              columns: ["Your situation", "2026 fee"],
+              rows: [
+                ["Self-employed", "€280"],
+                ["Mixed practice, self-employed and employed", "€280"],
+                ["Employed", "€75"],
+                ["Retired and still registered", "€50"],
+                ["SEL, SCP or SISA company", "€90"],
+                ["SPFPL holding company", "€450"],
+              ],
+            },
+          },
+          {
+            heading: "Who pays less, or nothing?",
+            paragraphs: [
+            ],
+            table: {
+              columns: ["Case", "Amount"],
+              rows: [
+                ["Graduated in 2026", "€0"],
+                ["Year after graduation, self-employed", "€140 instead of €280"],
+                ["Year after graduation, employed", "€37.50 instead of €75"],
+                ["Physio who gave birth during the year", "€0, with proof"],
+              ],
+            },
+          },
+          {
+            heading: "When and how do you pay?",
+            paragraphs: [
+              "Every physio registered on 1 January owes the fee, under article L. 4321-16 of the public health code. The deadline is the end of the first quarter, 31 March. If you register during the year, you have one month after the request for payment.",
+              "The cost of a rejected payment can be charged back to you. Check your account before the debit date.",
             ],
             bullets: [
-              "self-employed physio: €280;",
-              "mixed practice (self-employed and employed): €280;",
-              "employed physio: €75;",
-              "retired physio: €50;",
-              "practice company (SEL, SCP, SISA): €90;",
-              "SPFPL (physios' holding company): €450.",
+              "By card online, from your Mon portail Kiné account.",
+              "By direct debit.",
+              "By cheque or with the payment slip attached to the request.",
             ],
           },
           {
-            heading: "Exemptions and reductions",
-            paragraphs: ["The Order provides for three cases:"],
+            heading: "Where do you find the payment certificate?",
+            paragraphs: [
+              "In Mon portail Kiné, open « Consulter mes attestations de paiement de cotisations ». Keep it for your accounts, as a self-employed practice files it with its business expenses. You must be up to date to receive the yearly caducée badge.",
+            ],
+          },
+          {
+            heading: "What if you cannot pay?",
+            paragraphs: [
+              "Write to your departmental council, which reviews requests for a reduction. Each council sets its own documents. The one in Yonne, for example, asks for:",
+              "Ask before the deadline. An unpaid fee with no explanation leads to reminders.",
+            ],
             bullets: [
-              "graduate of the year: nothing to pay (a 2026 graduate does not pay the 2026 fee);",
-              "the year after graduating: 50% off, i.e. €140 self-employed and €37.50 employed;",
-              "physio who gave birth during the year: nothing to pay, on sending the supporting documents.",
+              "a letter explaining your situation,",
+              "a copy of your latest tax notice,",
+              "a cheque for €50.",
             ],
           },
           {
-            heading: "Pay before the end of March",
+            heading: "Where does the money go?",
             paragraphs: [
-              "The fee is due by the end of the first quarter of the year. Four methods are accepted: card on the Order's online payment page (linked from its « Cotisations 2026 » page), cheque, direct debit and TIP. A rejected cheque or direct debit may be charged back to you.",
-              "Once paid, the certificate is in Mon portail Kiné, under « Consulter mes attestations de paiement de cotisations ». The caduceus is only issued to physios who are up to date with all their fees.",
+              "The Yonne council publishes how each fee is shared.",
+              "The council fee is only one cost of self-employed practice. The largest is often the [CARPIMKO contribution](/guides/cotisation-carpimko-kine). The [price of billing software](/guides/logiciel-facturation-kine-prix) comes on top, partly offset by the [FAMI grant](/guides/forfait-fami-kine).",
             ],
-          },
-          {
-            heading: "Asking for a reduction",
-            paragraphs: [
-              "If the fee is too heavy for your income, you can ask your departmental council for a reduction (minoration), which a committee reviews. The Yonne council, for example, asks for a reasoned letter, a copy of the previous year's tax notice and a €50 cheque; deadlines are on the fee notice. Conditions may differ between departments: check with yours.",
-            ],
-          },
-          {
-            heading: "Where the money goes",
-            paragraphs: [
-              "According to the Yonne departmental council, the fee is split as follows: 74% to the national council, 6% to the regional council and 20% to the departmental council.",
-              "Other yearly amounts for the practice: the [FAMI allowance](/guides/forfait-fami-kine), paid by health insurance, and the price of [billing software](/guides/logiciel-facturation-kine-prix).",
-            ],
+            table: {
+              columns: ["Level of the council", "Share"],
+              rows: [
+                ["National council", "74%"],
+                ["Departmental councils", "20%"],
+                ["Regional councils", "6%"],
+              ],
+            },
           },
         ],
         sources: [
-          { label: "Ordre des masseurs-kinésithérapeutes: Cotisations 2026 (official page, checked 16/12/2026)", url: "https://www.ordremk.fr/actualites/ordre/cotisations-2026/" },
-          { label: "Ordre des masseurs-kinésithérapeutes, Yonne departmental council: the annual fee (checked 16/12/2026)", url: "https://yonne.ordremk.fr/la-cotisation-ordinale/" },
-          { label: "Ordre des masseurs-kinésithérapeutes: asking for a reduction (minoration)", url: "https://www.ordremk.fr/je-suis-kinesitherapeute/exercice/cotiser-a-lordre/faire-une-demande-de-minoration/" },
+          {
+            label: "2026 fees, French council of physiotherapists, in French (updated 13 May 2026)",
+            url: "https://www.ordremk.fr/actualites/ordre/cotisations-2026/",
+          },
+          {
+            label: "The council fee, Yonne departmental council, in French",
+            url: "https://yonne.ordremk.fr/la-cotisation-ordinale/",
+          },
+          {
+            label: "Asking for a reduced fee, French council of physiotherapists, in French",
+            url: "https://www.ordremk.fr/je-suis-kinesitherapeute/exercice/cotiser-a-lordre/faire-une-demande-de-minoration/",
+          },
         ],
       },
     },
@@ -7309,251 +7944,305 @@ export const GUIDES: Guide[] = [
     slug: "gestion-tiers-payant-kine",
     audience: "kine",
     published: "2026-12-16",
-    updated: "2026-12-20",
+    updated: "2026-12-27",
     text: {
       fr: {
-        title: "Gestion du tiers payant au cabinet de kiné : paiement, suivi, rejets",
-        seoTitle: "Gestion tiers payant kiné : paiement, suivi, rejets",
-        summary: "En tiers payant, l'Assurance Maladie doit payer une feuille de soins électronique dans les 7 jours ouvrés, sinon elle vous doit une pénalité. Avec une FSE sécurisée faite avec la carte Vitale, sans forçage, le paiement est garanti. Les rejets les plus fréquents viennent de droits mal transmis (ALD, maternité, C2S) : vérifiez-les avec ADRi avant de facturer.",
+        title:
+          "Gestion du tiers payant au cabinet de kiné : paiement, suivi, rejets",
+        seoTitle:
+          "Gestion du tiers payant kiné : paiement, suivi et rejets",
+        summary:
+          "L'Assurance maladie doit payer une feuille de soins électronique en 7 jours ouvrés. Au-delà, elle vous doit une pénalité. Un rejet vient presque toujours de droits périmés ou d'une exonération oubliée. Vérifiez les droits avant de facturer, puis lisez les retours chaque semaine : c'est l'essentiel du travail.",
         faq: [
           {
             q: "Quel est le délai de paiement du tiers payant pour un kiné ?",
-            a: "7 jours ouvrés au plus pour une feuille de soins électronique (décret n° 2016-1069 du 3 août 2016). Payée le 8e ou le 9e jour ouvré, chaque facture vous rapporte une pénalité de 1 € ; à partir du 10e, 10 % de la part de l'Assurance Maladie. Les pénalités sont versées le semestre suivant."
+            a: "7 jours ouvrés pour une feuille de soins électronique. À partir du 10e jour, la caisse vous doit 10 % de sa part.",
           },
           {
-            q: "Quand le paiement en tiers payant est-il garanti ?",
-            a: "Quand la FSE est sécurisée, faite avec la carte Vitale du patient et sans forçage. Vous êtes alors payé sur la base des droits inscrits dans la carte, qu'elle soit à jour ou non, et même si le patient n'a pas déclaré de médecin traitant."
+            q: "Un kiné peut-il refuser le tiers payant ?",
+            a: "Oui, sauf pour les patients qui y ont droit par la loi : accident du travail, C2S, AME, ALD et maternité notamment.",
           },
           {
-            q: "Pourquoi mes factures de tiers payant sont-elles rejetées ?",
-            a: "Le plus souvent pour une question de droits : exonération (ALD, maternité) non transmise ou plus valable, contrat C2S différent de celui de la caisse, régime incompatible avec un accident du travail, carte Vitale inconnue. ADRi, intégré au logiciel SESAM-Vitale, vérifie ces droits avant la facturation."
+            q: "Que veut dire le rejet 0450 056 ?",
+            a: "La caisse connaît l'exonération du patient, mais votre facture ne la mentionne pas. Renvoyez la facture avec le code d'exonération.",
           },
           {
-            q: "Un kiné doit-il faire le tiers payant ?",
-            a: "Oui dans certains cas : accident du travail ou maladie professionnelle, complémentaire santé solidaire (C2S), AME, ALD, maternité, soins liés à un acte de terrorisme. Dans les autres cas, il peut le proposer, sur la part obligatoire au moins."
-          }
+            q: "La caisse paie-t-elle si la carte Vitale n'est pas à jour ?",
+            a: "Oui, si la feuille est sécurisée avec la carte et si vous n'avez pas forcé les droits à la main.",
+          },
+          {
+            q: "Qui appeler pour une facture impayée ?",
+            a: "Le 36 08, ligne de l'Assurance maladie pour les professionnels de santé, du lundi au vendredi de 8 h 30 à 17 h 30.",
+          },
         ],
-        description: "Tiers payant chez le kiné, côté cabinet : délai de paiement de 7 jours ouvrés, garantie de paiement, retour NOEMIE, rejets les plus courants et feuille papier.",
+        description:
+          "Gestion du tiers payant kiné : délais de paiement, rapprochement des virements, codes de rejet courants et marche à suivre pour récupérer une facture impayée.",
         sections: [
           {
-            heading: "Les cas où vous devez le faire",
+            heading: "Quand le tiers payant est-il obligatoire pour un kiné ?",
             paragraphs: [
-              "Selon ameli.fr, le kiné pratique le tiers payant pour : Un sigle vous échappe (FSE, SCOR, ADRi) ? Voir [le lexique du kiné](/guides/lexique-kine-abreviations)."
+              "Il est obligatoire pour les patients pris en charge à 100 % ou protégés par la loi. Dans les autres cas, c'est vous qui choisissez.",
+              "Les patients vous demanderont souvent ce qui reste à payer. Vous pouvez leur envoyer notre guide [kiné et tiers payant](/guides/kine-tiers-payant), écrit pour eux.",
+            ],
+            table: {
+              columns: ["Situation du patient", "Tiers payant"],
+              rows: [
+                ["Accident du travail, maladie professionnelle", "Obligatoire"],
+                ["Complémentaire santé solidaire (C2S)", "Obligatoire, part complémentaire comprise"],
+                ["Aide médicale de l'État (AME)", "Obligatoire"],
+                ["Affection de longue durée (ALD)", "Obligatoire pour les soins liés"],
+                ["Maternité", "Obligatoire"],
+                ["Victime d'acte de terrorisme", "Obligatoire"],
+                ["Tous les autres patients", "Au choix du kiné"],
+              ],
+            },
+          },
+          {
+            heading: "En combien de temps la caisse doit-elle vous payer ?",
+            paragraphs: [
+              "Pour une feuille de soins électronique, le délai légal est de 7 jours ouvrés. Si la caisse le dépasse, une pénalité s'ajoute, versée au semestre suivant.",
+              "Il existe une exception depuis fin 2023. La caisse peut prendre jusqu'à 30 jours ouvrés, sur trois mois maximum, si elle a porté plainte contre le professionnel ou l'a déjà sanctionné.",
+            ],
+            table: {
+              columns: ["Paiement reçu", "Pénalité due par la caisse"],
+              rows: [
+                ["Jusqu'au 7e jour ouvré", "Aucune"],
+                ["8e ou 9e jour ouvré", "1 € par facture"],
+                ["À partir du 10e jour ouvré", "10 % de la part Assurance maladie"],
+              ],
+            },
+          },
+          {
+            heading: "La garantie de paiement, et ce qui la fait perdre",
+            paragraphs: [
+              "Une feuille sécurisée avec la carte Vitale du patient est garantie. La caisse paie même si la carte n'était pas à jour. Elle ne peut pas non plus rejeter la facture au motif que le patient est hors du parcours de soins.",
+              "Cette garantie tombe si vous forcez les droits à la main dans le logiciel. Avant de forcer, interrogez plutôt ADRi, le service qui donne les droits à jour. Amelipro et l'attestation du patient sont les deux autres solutions.",
+            ],
+          },
+          {
+            heading: "Rapprocher les virements et les factures",
+            paragraphs: [
+              "Après l'envoi, la caisse renvoie un accusé de réception, puis un retour de paiement sous 48 h. Les logiciels l'appellent NOEMIE ou RSP. Ces sigles sont expliqués dans notre [lexique du kiné](/guides/lexique-kine-abreviations).",
             ],
             bullets: [
-              "les accidents du travail et maladies professionnelles ;",
-              "les bénéficiaires de la complémentaire santé solidaire (C2S) et de l'AME ;",
-              "les soins en rapport avec une ALD, et l'assurance maternité (depuis le 1er janvier 2017) ;",
-              "les soins liés à un acte de terrorisme."
-            ]
+              "Sur votre relevé bancaire, cherchez « Virement CPAM » suivi du nom de la caisse. Les six derniers chiffres donnent la date, dans l'ordre année, mois, jour.",
+              "Additionnez les lots de cette date dans votre logiciel. Le total doit être égal au virement.",
+              "Deux virements le même jour sont normaux quand la part complémentaire passe aussi par l'Assurance maladie.",
+              "Un écart se cherche dans les factures rejetées, puis dans les relevés mensuels d'amelipro, rubrique « Mes Paiements », gardés 18 mois.",
+            ],
           },
           {
-            heading: "Ailleurs, c'est votre choix",
+            heading: "Les rejets les plus fréquents et leur solution",
             paragraphs: [
-              "Pour les autres patients, le tiers payant est facultatif. Vous pouvez le proposer sur la part de l'Assurance Maladie seule, ou sur la part obligatoire et la part complémentaire, à condition d'avoir signé des conventions avec les complémentaires concernées. Le patient paie alors ce qui n'est pas pris en charge (voir [le remboursement d'une séance](/guides/remboursement-seance-kine)).",
-              "Le refus du tiers payant obligatoire n'est aujourd'hui pas sanctionné, indique ameli.fr. Mais c'est un droit du patient, et un patient en ALD qui doit avancer ses séances risque de changer de cabinet."
-            ]
+              "La CPAM de Gironde a publié un mémo des rejets chez les kinés. Il date de novembre 2019 : les codes servent toujours de repère, mais vérifiez le libellé affiché par votre logiciel.",
+              "Après correction, renvoyez la facture. Ne la doublez pas par une feuille papier : la caisse verrait deux demandes pour le même soin.",
+            ],
+            table: {
+              columns: ["Code", "Ce que la caisse vous dit", "Ce qu'il faut faire"],
+              rows: [
+                ["0450 056", "L'exonération est connue, mais absente de la facture", "Renvoyer avec le bon code d'exonération"],
+                ["0450 054", "L'exonération n'est pas trouvée", "Vérifier les droits avec ADRi ou amelipro"],
+                ["0480 054", "Le type de contrat complémentaire est incompatible", "Contrôler la complémentaire du patient"],
+                ["0317 051", "L'assurance indiquée ne correspond pas au régime", "Corriger la nature d'assurance"],
+                ["9080 036", "La carte Vitale est inconnue", "Demander l'attestation et la mise à jour de la carte"],
+              ],
+            },
           },
           {
-            heading: "Être payé : la garantie et le délai",
+            heading: "Une facture n'est toujours pas payée : que faire ?",
             paragraphs: [
-              "La garantie de paiement joue quand la FSE est sécurisée, faite avec la carte Vitale du patient et sans forçage. Vous êtes payé sur la base de ce que contient la carte, même si elle n'est pas à jour. Les rejets liés au parcours de soins ont été supprimés : un patient sans médecin traitant déclaré ne vous fait pas perdre la séance. Si une FSE faite sans forçage est quand même rejetée, ameli.fr rappelle que la cause est ailleurs : appelez votre caisse au 36 08 (du lundi au vendredi, 8 h 30 – 17 h 30).",
-              "Le délai est fixé par le code de la sécurité sociale (article L. 161-36-3) et le décret n° 2016-1069 du 3 août 2016 : 7 jours ouvrés au plus pour une FSE. Une facture payée le 8e ou le 9e jour ouvré vous donne droit à 1 € de pénalité ; à partir du 10e jour ouvré, à 10 % de la part de l'Assurance Maladie. Ces pénalités sont versées au semestre suivant.",
-              "Exception : depuis le décret n° 2023-1423 du 29 décembre 2023, la caisse peut porter ce délai à 30 jours ouvrés, pour trois mois au plus, quand le professionnel fait l'objet d'une plainte pénale ou d'une sanction antérieure."
-            ]
-          },
-          {
-            heading: "Suivre ses paiements : retour NOEMIE et amelipro",
-            paragraphs: [
-              "Après chaque envoi de lot, votre logiciel reçoit d'abord l'ARL (accusé de réception logique). Un ARL positif dit seulement que le lot est arrivé : la facture peut encore être rejetée au moment du paiement.",
-              "Le retour NOEMIE, appelé « RSP » (rejet, signalement, paiement) dans beaucoup de logiciels, arrive dans les 48 heures. Il dit, facture par facture, ce qui est payé et ce qui est rejeté, avec le motif. Le motif « Traitement Caisse » signifie que la caisse étudie la facture : un second retour donnera le résultat."
+              "Suivez cet ordre, il évite de renvoyer deux fois la même facture.",
             ],
             bullets: [
-              "sur le relevé bancaire, le virement s'appelle « Virement CPAM » suivi du nom de la caisse ; les 6 derniers chiffres de la référence sont la date comptable (AAMMJJ) ;",
-              "la somme des lots d'un même retour NOEMIE égale le montant du virement ;",
-              "quand une complémentaire passe par l'Assurance Maladie, le retour donne le total des deux parts, mais la banque affiche deux crédits à la même date ;",
-              "le module « suivi des factures tiers payant » du logiciel SESAM-Vitale rapproche rejets, régularisations et virements ;",
-              "sur amelipro, « Mes Paiements » donne les relevés mensuels en PDF sur 18 mois."
-            ]
+              "Vérifiez dans le logiciel que le lot a bien reçu son accusé de réception. Sans accusé, renvoyez-le.",
+              "Ouvrez le retour de paiement : la facture est peut-être rejetée, pas en retard.",
+              "Appelez la caisse au 36 08, du lundi au vendredi de 8 h 30 à 17 h 30, avec le numéro de facture et la date.",
+              "Si vous facturez sur papier, cochez les deux cases du tiers payant. Joignez l'attestation C2S ou AME, ou notez le numéro et la date de l'accident du travail.",
+            ],
           },
           {
-            heading: "Les rejets les plus courants",
-            paragraphs: ["La CPAM de la Gironde a publié pour les kinés un mémo des rejets de télétransmission les plus fréquents (mis à jour le 22/11/2019, d'où les anciens noms CMU-C et ACS, aujourd'hui C2S) :"],
-            bullets: [
-              "0450 056 « ETM connue en BDO mais non transmise » : le patient a une exonération (ALD, maternité…) que la facture n'indique pas ; télétransmettez avec le code d'exonération ;",
-              "0450 054 « ETM non trouvée en BDO » : le patient n'est pas ou plus pris en charge à 100 %, ou le code d'exonération est faux ;",
-              "0480 054 « Fact TPC incom. type contrat » : le contrat de complémentaire santé solidaire transmis ne correspond pas à celui de la caisse ;",
-              "0317 051 « Incompatibilité ASU-NAT régime » : le régime du patient et la nature d'assurance (par exemple un accident du travail) ne vont pas ensemble ;",
-              "9080 036 « Carte Vitale inexistante » : le numéro de carte utilisé est inconnu."
-            ]
-          },
-          {
-            heading: "Les éviter avant de facturer",
+            heading: "Un quart d'heure par semaine suffit si l'outil suit",
             paragraphs: [
-              "Presque tous ces rejets viennent de droits mal connus au moment de la facture. Le mémo donne trois moyens de les vérifier : ADRi, le service intégré au logiciel SESAM-Vitale qui interroge les droits à jour du patient (ALD, maternité, C2S, AME) ; la consultation des droits sur amelipro ; l'attestation de droits du patient, qu'il peut aussi vous montrer sur l'application ameli de son téléphone. Avec ADRi, il n'y a plus de rejet lié aux droits du patient, précise ameli.fr.",
-              "Demandez aussi au patient de mettre à jour sa carte Vitale après une reconnaissance d'ALD ou une déclaration de grossesse, et tenez votre logiciel à jour. ADRi et SCOR comptent d'ailleurs dans le [forfait FAMI](/guides/forfait-fami-kine) ; pour comparer les logiciels qui les proposent, voir [le prix des logiciels de facturation kiné](/guides/logiciel-facturation-kine-prix)."
-            ]
+              "Choisissez un jour fixe pour lire les retours. Un rejet vu dans la semaine se corrige avec le patient encore en soins, quand sa carte est à portée de main.",
+              "Votre logiciel compte pour beaucoup ici. Un module de suivi du tiers payant affiche seul les factures payées, en attente et rejetées. Notre comparatif des [logiciels de facturation](/guides/logiciel-facturation-kine-prix) donne les prix, et le [FAMI](/guides/forfait-fami-kine) peut couvrir une partie de la dépense.",
+            ],
           },
-          {
-            heading: "Sans carte Vitale : la feuille papier",
-            paragraphs: [
-              "Sans carte Vitale, le tiers payant reste possible en mode dégradé, avec une feuille de soins papier envoyée à la caisse du patient, qui vous paie directement. Pour être payé, cochez les deux cases « l'assuré n'a pas payé la part obligatoire » et « l'assuré n'a pas payé la part complémentaire ». Ajoutez « C2S » ou « AME » près de la signature pour ces patients, avec leur attestation. Pour un accident du travail, cochez aussi la case AT/MP et indiquez le numéro ou la date de l'accident.",
-              "Le suivi des exercices à la maison (par exemple avec EasyPhysio, gratuit pour le kiné) est un service hors nomenclature : il ne passe ni par la FSE ni par le tiers payant (voir [l'acte hors nomenclature](/guides/acte-hors-nomenclature-kine)). Côté patient, ses questions sur le tiers payant sont dans [kiné et tiers payant](/guides/kine-tiers-payant)."
-            ]
-          }
         ],
         sources: [
           {
-            label: "ameli.fr, masseurs-kinésithérapeutes : tiers payant, mode d'emploi (publié le 09/04/2025, consulté le 16/12/2026)",
-            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/tiers-payant-mode-emploi"
+            label: "Assurance maladie : le tiers payant, mode d'emploi pour les kinésithérapeutes (9 avril 2025)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/tiers-payant-mode-emploi",
           },
           {
-            label: "ameli.fr, masseurs-kinésithérapeutes : tiers payant, réponses à vos questions (10/06/2025, consulté le 16/12/2026)",
-            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/tiers-payant-faq"
+            label: "Assurance maladie : questions fréquentes sur le tiers payant (10 juin 2025)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/tiers-payant-faq",
           },
           {
-            label: "ameli.fr, masseurs-kinésithérapeutes : le retour NOEMIE (22/08/2025, consulté le 16/12/2026)",
-            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/la-teletransmission-des-feuilles-de-soins/retour-noemie"
+            label: "Assurance maladie : le retour NOEMIE (22 août 2025)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/la-teletransmission-des-feuilles-de-soins/retour-noemie",
           },
           {
-            label: "ameli.fr, masseurs-kinésithérapeutes : suivi des factures en tiers payant",
-            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/suivi-factures-tiers-payant"
+            label: "CPAM de Gironde : mémo des rejets pour les kinésithérapeutes (22 novembre 2019)",
+            url: "https://www.ameli.fr/sites/default/files/memo_mk_rejets_ok_0.pdf",
           },
           {
-            label: "CPAM de la Gironde : rejets de télétransmission les plus courants, mémo kinés (PDF, MAJ 22/11/2019)",
-            url: "https://www.ameli.fr/sites/default/files/memo_mk_rejets_ok_0.pdf"
+            label: "Décret n° 2016-1069 du 3 août 2016 : délai de paiement et pénalités",
+            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000032967626",
           },
           {
-            label: "Légifrance : décret n° 2016-1069 du 3 août 2016, garanties et délais de paiement du tiers payant",
-            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000032967626"
+            label: "Décret n° 2023-1423 du 29 décembre 2023 : allongement du délai",
+            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000048737315",
           },
-          {
-            label: "Légifrance : décret n° 2023-1423 du 29 décembre 2023, allongement dérogatoire des délais",
-            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000048737315"
-          }
-        ]
+        ],
       },
       en: {
-        title: "Managing tiers payant in a French physio practice: payment, tracking, rejections",
-        seoTitle: "Tiers payant for French physios: payment and rejections",
-        summary: "Under tiers payant, French health insurance must pay an electronic claim (FSE) within 7 working days, or it owes you a penalty. A secure FSE made with the patient's carte Vitale, without forcing, is guaranteed to be paid. Most rejections come from patient rights sent wrongly (ALD, maternity, C2S): check them with ADRi before billing.",
+        title:
+          "Managing tiers payant in a French physio practice: payment, tracking, rejections",
+        seoTitle:
+          "Tiers payant for French physios: payment and rejections",
+        summary:
+          "French health insurance must pay an electronic claim within 7 working days, or it owes you a penalty. Most rejections come from outdated patient rights or a missing exemption code. Check rights before you bill, then read the payment returns every week: that is most of the job.",
         faq: [
           {
-            q: "How fast does French health insurance pay a physio under tiers payant?",
-            a: "Within 7 working days for an electronic claim (decree no. 2016-1069 of 3 August 2016). Paid on the 8th or 9th working day, each claim earns you a €1 penalty; from the 10th, 10% of the health-insurance share. Penalties are paid the following half-year."
+            q: "How long does tiers payant take to be paid to a physio?",
+            a: "7 working days for an electronic claim. From the 10th day, the insurer owes you 10% of its share.",
           },
           {
-            q: "When is a tiers payant payment guaranteed?",
-            a: "When the FSE is secure, made with the patient's carte Vitale and without forcing. You are then paid on the rights recorded in the card, up to date or not, even if the patient has no declared GP."
+            q: "Can a French physio refuse tiers payant?",
+            a: "Yes, except for patients entitled to it by law, including work accidents, C2S, AME, long-term conditions and maternity.",
           },
           {
-            q: "Why are my tiers payant claims rejected?",
-            a: "Mostly because of patient rights: an exemption (ALD, maternity) not sent or no longer valid, a C2S contract that differs from the fund's, a scheme incompatible with a work accident, an unknown carte Vitale. ADRi, built into SESAM-Vitale software, checks these rights before billing."
+            q: "What does rejection 0450 056 mean?",
+            a: "The insurer knows about the patient's exemption, but your invoice doesn't mention it. Resend the invoice with the exemption code.",
           },
           {
-            q: "Must a physio in France offer tiers payant?",
-            a: "Yes in some cases: work accident or occupational disease, complémentaire santé solidaire (C2S), AME, ALD, maternity, care linked to a terrorist act. Otherwise it is optional, at least on the mandatory share."
-          }
+            q: "Does the insurer pay if the carte Vitale is out of date?",
+            a: "Yes, if the claim is secured with the card and you didn't override the rights by hand.",
+          },
+          {
+            q: "Who do I call about an unpaid invoice?",
+            a: "36 08, the health insurance line for health professionals, Monday to Friday from 8:30 to 17:30.",
+          },
         ],
-        description: "Tiers payant for French physios, practice side: 7-working-day payment deadline, payment guarantee, NOEMIE returns, most common rejections and paper claims.",
+        description:
+          "Tiers payant for physios in France: legal payment times, matching bank transfers, common rejection codes and the steps to recover any unpaid invoice yourself.",
         sections: [
           {
-            heading: "When you must apply it",
+            heading: "When is tiers payant mandatory for a physio?",
             paragraphs: [
-              "According to ameli.fr, the physio applies tiers payant for: Lost in the acronyms (FSE, SCOR, ADRi)? See [the French physio glossary](/guides/lexique-kine-abreviations)."
+              "\"Tiers payant\" means the insurer pays you directly and the patient advances nothing. It is mandatory for patients covered at 100% or protected by law. In every other case, you decide.",
+              "Patients will often ask what is left to pay. You can send them our guide to [physio and tiers payant](/guides/kine-tiers-payant), written for them.",
+            ],
+            table: {
+              columns: ["Patient's situation", "Tiers payant"],
+              rows: [
+                ["Work accident or occupational disease", "Mandatory"],
+                ["State top-up cover (C2S)", "Mandatory, top-up share included"],
+                ["State medical aid (AME)", "Mandatory"],
+                ["Long-term condition (ALD)", "Mandatory for related care"],
+                ["Maternity", "Mandatory"],
+                ["Victim of terrorism", "Mandatory"],
+                ["All other patients", "The physio's choice"],
+              ],
+            },
+          },
+          {
+            heading: "How fast must the insurer pay you?",
+            paragraphs: [
+              "For an electronic claim, the legal limit is 7 working days. If the local office misses it, a penalty is added and paid in the next half-year.",
+              "There has been one exception since late 2023. The office may take up to 30 working days, for three months at most, if it has filed a complaint against the professional or already sanctioned them.",
+            ],
+            table: {
+              columns: ["Payment received", "Penalty owed by the insurer"],
+              rows: [
+                ["By the 7th working day", "None"],
+                ["8th or 9th working day", "€1 per invoice"],
+                ["From the 10th working day", "10% of the health insurance share"],
+              ],
+            },
+          },
+          {
+            heading: "The payment guarantee, and what makes you lose it",
+            paragraphs: [
+              "A claim secured with the patient's carte Vitale is guaranteed. The insurer pays even if the card was out of date. It also can't reject the invoice because the patient is outside the usual care pathway.",
+              "You lose this guarantee if you override the rights by hand in your software. Before doing that, query ADRi, the service that returns up-to-date rights. Amelipro and the patient's certificate are the two other options.",
+            ],
+          },
+          {
+            heading: "Matching bank transfers and invoices",
+            paragraphs: [
+              "After you send a batch, the insurer returns an acknowledgement, then a payment return within 48 hours. Software calls it NOEMIE or RSP. Our [French physio glossary](/guides/lexique-kine-abreviations) explains these acronyms.",
             ],
             bullets: [
-              "work accidents and occupational diseases;",
-              "patients with the complémentaire santé solidaire (C2S) or AME;",
-              "care related to a long-term condition (ALD), and maternity insurance (since 1 January 2017);",
-              "care linked to a terrorist act."
-            ]
+              "On your bank statement, look for \"Virement CPAM\" followed by the name of the office. The last six digits give the date, as year, month, day.",
+              "Add up the batches for that date in your software. The total should equal the transfer.",
+              "Two transfers on the same day are normal when the top-up share also goes through the state insurer.",
+              "If there is a gap, look at rejected invoices first. Then check the monthly statements on amelipro, under \"Mes Paiements\", kept for 18 months.",
+            ],
           },
           {
-            heading: "Elsewhere, it's your choice",
+            heading: "The most common rejections and how to fix them",
             paragraphs: [
-              "For other patients, tiers payant is optional. You can offer it on the health-insurance share only, or on both the mandatory and top-up shares, provided you have signed agreements with the top-up insurers concerned. The patient then pays what isn't covered (see [physio session reimbursement](/guides/remboursement-seance-kine)).",
-              "Refusing mandatory tiers payant is currently not penalised, ameli.fr says. But it is the patient's right, and a patient with an ALD who has to pay upfront may well change practice."
-            ]
+              "The Gironde health insurance office published a memo on physio rejections. It dates from November 2019: the codes are still a useful guide, but check the wording shown in your software.",
+              "Once corrected, send the invoice again. Don't add a paper claim on top: the insurer would see two requests for the same care.",
+            ],
+            table: {
+              columns: ["Code", "What the insurer is saying", "What to do"],
+              rows: [
+                ["0450 056", "The exemption is known but missing from the invoice", "Resend with the right exemption code"],
+                ["0450 054", "The exemption can't be found", "Check rights with ADRi or amelipro"],
+                ["0480 054", "The top-up contract type is incompatible", "Check the patient's top-up cover"],
+                ["0317 051", "The insurance type doesn't match the scheme", "Correct the type of insurance"],
+                ["9080 036", "The carte Vitale is unknown", "Ask for the certificate and a card update"],
+              ],
+            },
           },
           {
-            heading: "Getting paid: the guarantee and the deadline",
+            heading: "An invoice is still unpaid: what to do",
             paragraphs: [
-              "The payment guarantee applies when the FSE is secure, made with the patient's carte Vitale and without forcing. You are paid on what the card contains, even if it isn't up to date. Rejections linked to the care pathway were removed: a patient with no declared GP doesn't cost you the session. If an FSE made without forcing is still rejected, ameli.fr notes the cause lies elsewhere: call your fund on 36 08 (Monday to Friday, 8:30am–5:30pm).",
-              "The deadline is set by the Social Security Code (article L. 161-36-3) and decree no. 2016-1069 of 3 August 2016: at most 7 working days for an FSE. A claim paid on the 8th or 9th working day entitles you to a €1 penalty; from the 10th working day, to 10% of the health-insurance share. These penalties are paid in the following half-year.",
-              "Exception: since decree no. 2023-1423 of 29 December 2023, the fund may extend this deadline to 30 working days, for three months at most, when the professional is subject to a criminal complaint or a previous sanction."
-            ]
-          },
-          {
-            heading: "Tracking payments: NOEMIE returns and amelipro",
-            paragraphs: [
-              "After each batch is sent, your software first receives the ARL (logical acknowledgement). A positive ARL only says the batch arrived: the claim can still be rejected at payment.",
-              "The NOEMIE return, called « RSP » (rejection, notice, payment) in many programs, arrives within 48 hours. It says, claim by claim, what is paid and what is rejected, with the reason. The reason « Traitement Caisse » means the fund is reviewing the claim: a second return will give the outcome."
+              "Follow this order, so that you don't send the same invoice twice.",
             ],
             bullets: [
-              "on your bank statement, the transfer reads « Virement CPAM » followed by the fund's name; the last 6 digits of the reference are the accounting date (YYMMDD);",
-              "the sum of the batches in one NOEMIE return equals the transfer amount;",
-              "when a top-up insurer goes through health insurance, the return shows the total of both shares, but the bank shows two credits on the same date;",
-              "the « suivi des factures tiers payant » module of SESAM-Vitale software matches rejections, adjustments and transfers;",
-              "on amelipro, « Mes Paiements » gives monthly statements as PDFs over 18 months."
-            ]
+              "Check in the software that the batch received its acknowledgement. If not, resend it.",
+              "Open the payment return: the invoice may be rejected rather than late.",
+              "Call the insurer on 36 08, Monday to Friday, 8:30 to 17:30, with the invoice number and date.",
+              "If you bill on paper, tick both tiers payant boxes. Attach the C2S or AME certificate, or write the work accident number and date.",
+            ],
           },
           {
-            heading: "The most common rejections",
-            paragraphs: ["The Gironde health-insurance fund (CPAM) published for physios a memo of the most frequent transmission rejections (updated 22/11/2019, hence the old names CMU-C and ACS, now C2S):"],
-            bullets: [
-              "0450 056 « ETM connue en BDO mais non transmise »: the patient has an exemption (ALD, maternity…) the claim doesn't show; send it with the exemption code;",
-              "0450 054 « ETM non trouvée en BDO »: the patient is not, or no longer, covered at 100%, or the exemption code is wrong;",
-              "0480 054 « Fact TPC incom. type contrat »: the C2S contract sent doesn't match the fund's;",
-              "0317 051 « Incompatibilité ASU-NAT régime »: the patient's scheme and the insurance type (a work accident, for instance) don't match;",
-              "9080 036 « Carte Vitale inexistante »: the card number used is unknown."
-            ]
-          },
-          {
-            heading: "Avoiding them before billing",
+            heading: "Fifteen minutes a week is enough with the right tool",
             paragraphs: [
-              "Nearly all these rejections come from rights not known at billing time. The memo gives three ways to check them: ADRi, the service built into SESAM-Vitale software that queries the patient's current rights (ALD, maternity, C2S, AME); checking rights on amelipro; the patient's rights certificate, which they can also show you in the ameli app on their phone. With ADRi, there are no more rejections linked to patient rights, ameli.fr says.",
-              "Also ask the patient to update their carte Vitale after an ALD is recognised or a pregnancy declared, and keep your software up to date. ADRi and SCOR also count toward the [FAMI allowance](/guides/forfait-fami-kine); to compare programs that offer them, see [physio billing software prices](/guides/logiciel-facturation-kine-prix)."
-            ]
+              "Pick a fixed day to read the returns. A rejection spotted within the week can be fixed while the patient is still coming in, card at hand.",
+              "Your software matters a lot here. A tiers payant tracking module lists paid, pending and rejected invoices by itself. Our comparison of [physio billing software in France](/guides/logiciel-facturation-kine-prix) gives prices, and the [FAMI grant](/guides/forfait-fami-kine) can cover part of the cost.",
+            ],
           },
-          {
-            heading: "No carte Vitale: the paper claim",
-            paragraphs: [
-              "Without a carte Vitale, tiers payant is still possible in degraded mode, with a paper claim (feuille de soins) sent to the patient's fund, which pays you directly. To get paid, tick both boxes « l'assuré n'a pas payé la part obligatoire » and « l'assuré n'a pas payé la part complémentaire ». Write « C2S » or « AME » near the signature for those patients, with their certificate. For a work accident, also tick the AT/MP box and give the accident number or date.",
-              "Home-exercise follow-up (for instance with EasyPhysio, free for the physio) is an off-schedule service (hors nomenclature): it goes through neither the FSE nor tiers payant (see [off-schedule services](/guides/acte-hors-nomenclature-kine)). For the patient's side of tiers payant, see [physio and tiers payant](/guides/kine-tiers-payant)."
-            ]
-          }
         ],
         sources: [
           {
-            label: "ameli.fr, physiotherapists: tiers payant, how it works (published 09/04/2025, checked 16/12/2026)",
-            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/tiers-payant-mode-emploi"
+            label: "French health insurance: how tiers payant works for physios, in French (9 April 2025)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/tiers-payant-mode-emploi",
           },
           {
-            label: "ameli.fr, physiotherapists: tiers payant FAQ (10/06/2025, checked 16/12/2026)",
-            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/tiers-payant-faq"
+            label: "French health insurance: tiers payant FAQ, in French (10 June 2025)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/tiers-payant-faq",
           },
           {
-            label: "ameli.fr, physiotherapists: the NOEMIE return (22/08/2025, checked 16/12/2026)",
-            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/la-teletransmission-des-feuilles-de-soins/retour-noemie"
+            label: "French health insurance: the NOEMIE return, in French (22 August 2025)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/la-teletransmission-des-feuilles-de-soins/retour-noemie",
           },
           {
-            label: "ameli.fr, physiotherapists: tracking tiers payant claims",
-            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/suivi-factures-tiers-payant"
+            label: "Gironde health insurance office: physio rejection memo, in French (22 November 2019)",
+            url: "https://www.ameli.fr/sites/default/files/memo_mk_rejets_ok_0.pdf",
           },
           {
-            label: "CPAM Gironde: most common transmission rejections, physio memo (PDF, updated 22/11/2019)",
-            url: "https://www.ameli.fr/sites/default/files/memo_mk_rejets_ok_0.pdf"
+            label: "Decree 2016-1069 of 3 August 2016: payment time and penalties, in French",
+            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000032967626",
           },
           {
-            label: "Légifrance: decree no. 2016-1069 of 3 August 2016, tiers payant payment guarantees and deadlines",
-            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000032967626"
+            label: "Decree 2023-1423 of 29 December 2023: longer payment time, in French",
+            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000048737315",
           },
-          {
-            label: "Légifrance: decree no. 2023-1423 of 29 December 2023, exceptional deadline extension",
-            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000048737315"
-          }
-        ]
+        ],
       }
     },
   },
@@ -7566,71 +8255,129 @@ export const GUIDES: Guide[] = [
     audience: "kine",
     tool: "carpimko",
     published: "2026-12-16",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
     text: {
       fr: {
         title: "Cotisation CARPIMKO 2026 du kiné : taux, montants et calculateur",
         seoTitle: "Cotisation CARPIMKO 2026 kiné : taux et calculateur",
         summary: "En 2026, un kiné libéral conventionné qui gagne 40 000 € paie environ 9 126 € à la CARPIMKO : 4 240 € de régime de base, 3 480 € de complémentaire, 384 € d'ASV (sa part) et 1 022 € d'invalidité-décès. Les taux : 8,73 % jusqu'à 48 060 € et 1,87 % jusqu'à 240 300 € pour la base, 8,70 % pour la complémentaire.",
         faq: [
-          { q: "Combien paie un kiné à la CARPIMKO ?", a: "Pour 40 000 € de revenu en 2026 : environ 9 126 € par an, soit 760 € par mois (base 4 240 €, complémentaire 3 480 €, ASV 384 €, invalidité-décès 1 022 €). Pour 30 000 € : environ 7 156 €. Pour 60 000 € : environ 12 024 €." },
-          { q: "Quels sont les taux CARPIMKO 2026 ?", a: "Régime de base : 8,73 % du revenu jusqu'à 48 060 € (1 PASS) et 1,87 % jusqu'à 240 300 € (5 PASS). Complémentaire : 8,70 % d'une assiette comprise entre 24 030 € et 144 180 €. ASV : forfait de 671 € dont 224 € pour le kiné, plus 0,40 %. Invalidité-décès : 1 022 €." },
-          { q: "La CARPIMKO, c'est tout ce que paie un kiné libéral ?", a: "Non. La CARPIMKO couvre la retraite et la prévoyance. L'Urssaf appelle à part la maladie, la CSG-CRDS, les allocations familiales et la contribution aux URPS." },
-          { q: "Comment baisser ses prélèvements CARPIMKO si ses revenus chutent ?", a: "En déclarant un revenu estimé dans l'espace personnel, avant le 10 du mois pour changer l'échéance du mois suivant. Attention : si le revenu réel dépasse de plus d'un tiers l'estimation, la CARPIMKO applique des majorations." },
+          {
+            q: "Combien paie un kiné à la CARPIMKO en 2026 ?",
+            a: "Environ 7 156 € pour 30 000 € de revenu, 9 126 € pour 40 000 € et 12 024 € pour 60 000 €, pour un kiné conventionné au revenu stable.",
+          },
+          {
+            q: "Pourquoi mon appel CARPIMKO est-il si élevé ?",
+            a: "Souvent parce que la caisse n'a pas reçu votre revenu. Elle calcule alors sur 240 300 €. Vérifiez votre déclaration sur impots.gouv.fr et votre espace personnel.",
+          },
+          {
+            q: "Peut-on payer la CARPIMKO tous les mois ?",
+            a: "Oui, par prélèvement mensuel. Le prélèvement semestriel et le paiement en ligne existent aussi.",
+          },
+          {
+            q: "La cotisation invalidité-décès est-elle due par tous ?",
+            a: "Oui. Depuis le 1er janvier 2025, tous les affiliés la paient, y compris ceux qui touchent une prestation de ce régime.",
+          },
+          {
+            q: "Les taux de 2027 sont-ils connus ?",
+            a: "Non. Au 27 décembre 2026, la CARPIMKO n'affichait que ceux de 2026.",
+          },
         ],
         description:
-          "Cotisation CARPIMKO 2026 : base 8,73 % et 1,87 %, complémentaire 8,70 %, ASV 224 €, invalidité-décès 1 022 €. Exemples à 30 000, 40 000 et 60 000 €, et calculateur.",
+          "Cotisation CARPIMKO 2026 : les quatre régimes, leurs taux, trois exemples à 30 000, 40 000 et 60 000 €, les pénalités de retard et un calculateur gratuit.",
         seoDescription: "CARPIMKO 2026 : base 8,73 % et 1,87 %, complémentaire 8,70 %, ASV 224 €, invalidité-décès 1 022 €. Exemples à 30 000, 40 000 et 60 000 €, calculateur.",
         sections: [
           {
             heading: "Les quatre cotisations de 2026",
-            paragraphs: ["Un kiné libéral cotise à quatre régimes obligatoires de la CARPIMKO. Les montants 2026 publiés par la caisse :"],
-            bullets: [
-              "régime de base (retraite) : 8,73 % du revenu jusqu'à 48 060 €, plus 1,87 % du revenu jusqu'à 240 300 € ;",
-              "régime complémentaire (retraite) : 8,70 % du revenu, avec une assiette bornée entre 24 030 € et 144 180 € ; la cotisation va donc de 2 091 € à 12 544 € ;",
-              "ASV, l'avantage social vieillesse des conventionnés : forfait de 671 €, dont 447 € payés par l'Assurance Maladie et 224 € par le kiné, plus 0,40 % de l'assiette conventionnée de 2025 ;",
-              "invalidité-décès (prévoyance) : 1 022 €, quel que soit le revenu.",
+            paragraphs: [
+              "La CARPIMKO appelle quatre cotisations. Deux suivent votre revenu, une est fixe, et l'ASV mélange les deux.",
+              "Le régime de base additionne deux taux : 8,73 % sur la part du revenu jusqu'à 48 060 €, et 1,87 % sur tout le revenu jusqu'à 240 300 €.",
             ],
+            table: {
+              columns: ["Cotisation", "Calcul en 2026", "Montant"],
+              rows: [
+                ["Régime de base", "8,73 % jusqu'à 48 060 € + 1,87 % jusqu'à 240 300 €", "4 240 € pour 40 000 €"],
+                ["Complémentaire", "8,70 % entre 24 030 € et 144 180 €", "De 2 091 € à 12 544 €"],
+                ["ASV, conventionnés", "Forfait de 671 €, dont 447 € payés par l'Assurance Maladie, + 0,40 % du revenu conventionné 2025", "224 € + 0,40 %"],
+                ["Invalidité-décès", "Forfait", "1 022 €"],
+              ],
+            },
           },
           {
             heading: "Trois exemples",
             paragraphs: [
-              "Pour un kiné conventionné, en comptant la part de 0,40 % de l'ASV en entier (la page de la CARPIMKO ne dit pas si l'Assurance Maladie en paie une partie) :",
+              "Ces montants supposent un revenu stable d'une année à l'autre et une activité conventionnée. Le calculateur ci-dessus fait le même calcul avec votre revenu.",
+              "La part de 0,40 % de l'ASV est comptée en entier. La page de la CARPIMKO ne précise pas si l'Assurance Maladie en prend une partie.",
             ],
-            bullets: [
-              "30 000 € de revenu : base 3 180 €, complémentaire 2 610 €, ASV 344 €, invalidité-décès 1 022 €, soit 7 156 € par an (596 € par mois) ;",
-              "40 000 € : base 4 240 €, complémentaire 3 480 €, ASV 384 €, invalidité-décès 1 022 €, soit 9 126 € (760 € par mois) ;",
-              "60 000 € : base 5 318 €, complémentaire 5 220 €, ASV 464 €, invalidité-décès 1 022 €, soit 12 024 € (1 002 € par mois).",
-            ],
+            table: {
+              columns: ["Revenu annuel", "Base", "Complémentaire", "ASV", "Invalidité-décès", "Total par an", "Par mois"],
+              rows: [
+                ["30 000 €", "3 180 €", "2 610 €", "344 €", "1 022 €", "7 156 €", "596 €"],
+                ["40 000 €", "4 240 €", "3 480 €", "384 €", "1 022 €", "9 126 €", "760 €"],
+                ["60 000 €", "5 318 €", "5 220 €", "464 €", "1 022 €", "12 024 €", "1 002 €"],
+              ],
+            },
           },
           {
             heading: "Provisionnel, régularisation, revenu estimé",
             paragraphs: [
-              "L'appel de cotisations de l'année se calcule sur des revenus passés, puis la caisse régularise quand le revenu de l'année est connu par les impôts. Pour la base, le calcul du provisionnel 2026 et la régularisation de 2025 se font à partir de mai 2026, selon la date de votre déclaration de revenus sur impots.gouv.fr, qui est transmise automatiquement à la CARPIMKO.",
-              "Si la caisse n'a pas votre revenu de l'année précédente, elle calcule sur un revenu plafonné à 5 PASS, soit 240 300 € en 2026 : l'appel est alors très élevé, jusqu'à ce que le revenu réel arrive.",
-              "Si votre revenu change beaucoup en cours d'année, déclarez un revenu estimé dans votre espace personnel (onglet « Cotisations et paiements »). Pour que l'échéance du mois suivant change, faites-le avant le 10 du mois. Ne le sous-estimez pas : au-delà d'un tiers d'écart avec le revenu réel, des majorations s'appliquent.",
+              "L'appel de l'année part d'un revenu passé. La caisse corrige ensuite, une fois le vrai revenu connu par votre déclaration sur impots.gouv.fr. En 2026, ce calcul a commencé en mai pour le régime de base.",
+              "Sans revenu déclaré, la caisse retient le plafond de 240 300 €, soit cinq fois le plafond de la Sécurité sociale. L'appel devient très élevé jusqu'à l'arrivée du revenu réel.",
+              "Votre revenu change beaucoup en cours d'année ? Déclarez un revenu estimé.",
+            ],
+            bullets: [
+              "Ouvrez l'onglet « Cotisations et paiements » de votre espace personnel.",
+              "Faites-le avant le 10 du mois pour modifier l'échéance du mois suivant.",
+              "Ne le sous-estimez pas : au-delà d'un tiers d'écart avec le revenu réel, des majorations s'appliquent.",
             ],
           },
           {
             heading: "Payer, et en cas de retard",
             paragraphs: [
-              "Le paiement se fait par prélèvement mensuel ou semestriel, ou en ligne depuis l'espace personnel. Un retard entraîne une majoration de 5 %, puis 0,2 % par mois ou fraction de mois.",
-              "Depuis le 1er janvier 2025, la cotisation invalidité-décès est due par tous les affiliés, y compris ceux qui touchent des prestations de ce régime, comme l'ASV pour les conventionnés.",
+              "Le prélèvement peut être mensuel ou semestriel. Le paiement en ligne se fait depuis l'espace personnel.",
+              "Un retard coûte 5 % du montant dû, puis 0,2 % par mois. Sur une échéance de 760 €, cela fait 38 € tout de suite, puis environ 1,50 € par mois.",
             ],
+            table: {
+              columns: ["Moyen de payer", "Rythme"],
+              rows: [
+                ["Prélèvement mensuel", "Tous les mois"],
+                ["Prélèvement semestriel", "Deux fois par an"],
+                ["Paiement en ligne", "À chaque échéance, depuis l'espace personnel"],
+              ],
+            },
           },
           {
             heading: "Ce que la CARPIMKO ne couvre pas",
             paragraphs: [
-              "L'Urssaf appelle à part les cotisations maladie, la CSG-CRDS, les allocations familiales et la contribution aux URPS. Pour avoir le coût complet de votre activité, ajoutez aussi la [cotisation à l'Ordre](/guides/cotisation-ordre-kine) (280 € en libéral en 2026) et votre [logiciel de facturation](/guides/logiciel-facturation-kine-prix). Côté recettes, le [forfait FAMI](/guides/forfait-fami-kine) rapporte jusqu'à 1 115 € par an.",
-              "Le calculateur ci-dessus donne une estimation pour un revenu stable. Votre appel de cotisations, dans votre espace personnel CARPIMKO, reste la référence ; la caisse propose aussi son propre simulateur.",
+              "La CARPIMKO gère la retraite, l'invalidité et le décès. Le reste se paie ailleurs.",
             ],
+            table: {
+              columns: ["Ce que vous payez", "À qui"],
+              rows: [
+                ["Maladie, allocations familiales, CSG-CRDS, URPS", "Urssaf"],
+                ["[Cotisation à l'Ordre](/guides/cotisation-ordre-kine)", "Ordre des masseurs-kinésithérapeutes"],
+                ["[Logiciel de facturation](/guides/logiciel-facturation-kine-prix)", "L'éditeur, avec une aide possible par le [forfait FAMI](/guides/forfait-fami-kine)"],
+              ],
+            },
           },
         ],
         sources: [
-          { label: "CARPIMKO : mes cotisations s'adaptent à mes revenus (taux 2026, lue le 16/12/2026)", url: "https://www.carpimko.com/je-suis-en-activite/cotisations/selon-mes-revenus" },
-          { label: "CARPIMKO : ma cotisation invalidité-décès (1 022 € en 2026)", url: "https://www.carpimko.com/je-suis-en-activite/ma-prevoyance/cotisation-invalidite-deces" },
-          { label: "CARPIMKO : régler mes cotisations (modes de paiement, majorations)", url: "https://www.carpimko.com/je-suis-en-activite/cotisations/regler-mes-cotisations" },
-          { label: "CARPIMKO : appel 2026 calculé sur des revenus plafonnés (actualité du 12/11/2026)", url: "https://www.carpimko.com/actualites/votre-appel-de-cotisations-2026-a-ete-calcule-sur-des-revenus-plafonnes" },
+          {
+            label: "CARPIMKO : mes cotisations s'adaptent à mes revenus (taux 2026, consultée le 27/12/2026)",
+            url: "https://www.carpimko.com/je-suis-en-activite/cotisations/selon-mes-revenus",
+          },
+          {
+            label: "CARPIMKO : ma cotisation invalidité-décès (1 022 € en 2026)",
+            url: "https://www.carpimko.com/je-suis-en-activite/ma-prevoyance/cotisation-invalidite-deces",
+          },
+          {
+            label: "CARPIMKO : régler mes cotisations (modes de paiement, majorations)",
+            url: "https://www.carpimko.com/je-suis-en-activite/cotisations/regler-mes-cotisations",
+          },
+          {
+            label: "CARPIMKO : appel 2026 calculé sur des revenus plafonnés (actualité du 12/11/2026)",
+            url: "https://www.carpimko.com/actualites/votre-appel-de-cotisations-2026-a-ete-calcule-sur-des-revenus-plafonnes",
+          },
         ],
       },
       en: {
@@ -7638,63 +8385,121 @@ export const GUIDES: Guide[] = [
         seoTitle: "CARPIMKO 2026 for physios: rates and calculator",
         summary: "In 2026, a contracted self-employed physio in France earning €40,000 pays about €9,126 to CARPIMKO: €4,240 basic pension, €3,480 supplementary pension, €384 ASV (their share) and €1,022 disability and death cover. Rates: 8.73% up to €48,060 and 1.87% up to €240,300 for the basic scheme, 8.70% for the supplementary scheme.",
         faq: [
-          { q: "How much does a physio pay CARPIMKO?", a: "For €40,000 of income in 2026: about €9,126 a year, or €760 a month (basic €4,240, supplementary €3,480, ASV €384, disability and death €1,022). For €30,000: about €7,156. For €60,000: about €12,024." },
-          { q: "What are the 2026 CARPIMKO rates?", a: "Basic scheme: 8.73% of income up to €48,060 (1 PASS) and 1.87% up to €240,300 (5 PASS). Supplementary: 8.70% of a base kept between €24,030 and €144,180. ASV: a €671 flat fee of which €224 is paid by the physio, plus 0.40%. Disability and death: €1,022." },
-          { q: "Is CARPIMKO all a self-employed physio pays?", a: "No. CARPIMKO covers pensions and disability. Urssaf separately collects health contributions, CSG-CRDS, family allowances and the URPS contribution." },
-          { q: "How do I lower CARPIMKO payments if my income drops?", a: "Declare an estimated income in your personal space, before the 10th of the month to change the following month's payment. If your real income ends up more than a third above the estimate, CARPIMKO applies surcharges." },
+          {
+            q: "How much does a physio pay CARPIMKO in 2026?",
+            a: "About €7,156 on €30,000 of income, €9,126 on €40,000 and €12,024 on €60,000, for a contracted physio with a stable income.",
+          },
+          {
+            q: "Why is my CARPIMKO notice so high?",
+            a: "Often because the fund has not received your income. It then uses €240,300. Check your return on impots.gouv.fr and your personal space.",
+          },
+          {
+            q: "Can I pay CARPIMKO monthly?",
+            a: "Yes, by monthly direct debit. Half-yearly debit and online payment are also available.",
+          },
+          {
+            q: "Does everyone owe the disability and death contribution?",
+            a: "Yes. Since 1 January 2025 every member pays it, including those receiving a benefit from that scheme.",
+          },
+          {
+            q: "Are the 2027 rates known?",
+            a: "No. On 27 December 2026, CARPIMKO only showed the 2026 rates.",
+          },
         ],
         description:
-          "CARPIMKO 2026 contribution: basic 8.73% and 1.87%, supplementary 8.70%, ASV €224, disability €1,022. Examples at €30k, €40k and €60k, plus a calculator.",
+          "CARPIMKO contribution 2026: the four schemes, their rates, three examples at €30,000, €40,000 and €60,000, late payment penalties and a free calculator.",
         sections: [
           {
             heading: "The four contributions in 2026",
-            paragraphs: ["A self-employed physio in France pays into four mandatory CARPIMKO schemes. The 2026 amounts published by the fund:"],
-            bullets: [
-              "basic scheme (pension): 8.73% of income up to €48,060, plus 1.87% of income up to €240,300;",
-              "supplementary scheme (pension): 8.70% of income, on a base kept between €24,030 and €144,180, so the contribution ranges from €2,091 to €12,544;",
-              "ASV, the pension top-up for contracted physios: a €671 flat fee, of which €447 is paid by health insurance and €224 by the physio, plus 0.40% of the 2025 contracted income base;",
-              "disability and death cover: €1,022, whatever the income.",
+            paragraphs: [
+              "CARPIMKO is the pension fund for self-employed physios in France. It collects four contributions. Two follow your income, one is a flat amount, and the ASV mixes both.",
+              "The basic scheme adds two rates: 8.73% on income up to €48,060, and 1.87% on all income up to €240,300.",
             ],
+            table: {
+              columns: ["Contribution", "How it is worked out in 2026", "Amount"],
+              rows: [
+                ["Basic pension", "8.73% up to €48,060 + 1.87% up to €240,300", "€4,240 on €40,000"],
+                ["Supplementary pension", "8.70% between €24,030 and €144,180", "€2,091 to €12,544"],
+                ["ASV, contracted physios", "Flat €671, of which the health insurance pays €447, + 0.40% of 2025 contracted income", "€224 + 0.40%"],
+                ["Disability and death", "Flat amount", "€1,022"],
+              ],
+            },
           },
           {
             heading: "Three examples",
             paragraphs: [
-              "For a contracted physio, counting the 0.40% ASV part in full (CARPIMKO's page doesn't say whether health insurance pays part of it):",
+              "These figures assume a stable income from one year to the next and a contracted practice. The calculator above does the same sum with your own income.",
+              "The 0.40% part of the ASV is counted in full. CARPIMKO's page does not say whether the health insurance pays some of it.",
             ],
-            bullets: [
-              "€30,000 income: basic €3,180, supplementary €2,610, ASV €344, disability €1,022, total €7,156 a year (€596 a month);",
-              "€40,000: basic €4,240, supplementary €3,480, ASV €384, disability €1,022, total €9,126 (€760 a month);",
-              "€60,000: basic €5,318, supplementary €5,220, ASV €464, disability €1,022, total €12,024 (€1,002 a month).",
-            ],
+            table: {
+              columns: ["Yearly income", "Basic", "Supplementary", "ASV", "Disability and death", "Total a year", "A month"],
+              rows: [
+                ["€30,000", "€3,180", "€2,610", "€344", "€1,022", "€7,156", "€596"],
+                ["€40,000", "€4,240", "€3,480", "€384", "€1,022", "€9,126", "€760"],
+                ["€60,000", "€5,318", "€5,220", "€464", "€1,022", "€12,024", "€1,002"],
+              ],
+            },
           },
           {
             heading: "Provisional, adjustment, estimated income",
             paragraphs: [
-              "The year's contribution notice is based on past income, then the fund adjusts once the year's income is known from the tax return. For the basic scheme, the 2026 provisional amount and the 2025 adjustment are calculated from May 2026, depending on when you file your income return on impots.gouv.fr, which is passed to CARPIMKO automatically.",
-              "If the fund doesn't have your previous year's income, it calculates on income capped at 5 PASS, €240,300 in 2026: the notice is then very high until your real income comes in.",
-              "If your income changes a lot during the year, declare an estimated income in your personal space (« Cotisations et paiements » tab). To change the next month's payment, do it before the 10th. Don't underestimate it: beyond a one-third gap with real income, surcharges apply.",
+              "The year's notice starts from past income. The fund then corrects it once your tax return on impots.gouv.fr gives the real figure. In 2026, this began in May for the basic scheme.",
+              "With no declared income, the fund uses the €240,300 ceiling, five times the social security ceiling. The notice is then very high until the real income arrives.",
+              "Has your income changed a lot this year? Declare an estimated income.",
+            ],
+            bullets: [
+              "Open the \"Cotisations et paiements\" tab in your personal space.",
+              "Do it before the 10th of the month to change the next month's payment.",
+              "Do not guess too low: if the gap with your real income is over a third, surcharges apply.",
             ],
           },
           {
             heading: "Paying, and late payment",
             paragraphs: [
-              "Payment is by monthly or half-yearly direct debit, or online from your personal space. Late payment adds a 5% surcharge, then 0.2% per month or part of a month.",
-              "Since 1 January 2025, the disability and death contribution is due from all members, including those receiving benefits from that scheme, like the ASV for contracted physios.",
+              "You can pay by monthly or half-yearly direct debit. Online payment is available from your personal space.",
+              "Paying late costs 5% of the amount due, then 0.2% a month. On a €760 payment, that is €38 straight away, then about €1.50 a month.",
             ],
+            table: {
+              columns: ["Way to pay", "How often"],
+              rows: [
+                ["Monthly direct debit", "Every month"],
+                ["Half-yearly direct debit", "Twice a year"],
+                ["Online payment", "At each due date, from your personal space"],
+              ],
+            },
           },
           {
             heading: "What CARPIMKO doesn't cover",
             paragraphs: [
-              "Urssaf separately collects health contributions, CSG-CRDS, family allowances and the URPS contribution. For the full cost of your practice, also add the [physio council fee](/guides/cotisation-ordre-kine) (€280 for self-employed physios in 2026) and your [billing software](/guides/logiciel-facturation-kine-prix). On the income side, the [FAMI allowance](/guides/forfait-fami-kine) brings up to €1,115 a year.",
-              "The calculator above gives an estimate for a stable income. Your contribution notice, in your CARPIMKO personal space, has the final word; the fund also offers its own simulator.",
+              "CARPIMKO handles pensions, disability and death. The rest is paid elsewhere.",
             ],
+            table: {
+              columns: ["What you pay", "To whom"],
+              rows: [
+                ["Health, family allowances, CSG-CRDS, URPS", "Urssaf"],
+                ["[Physio council fee](/guides/cotisation-ordre-kine)", "Ordre des masseurs-kinésithérapeutes"],
+                ["[Billing software](/guides/logiciel-facturation-kine-prix)", "The publisher, with possible help from the [FAMI allowance](/guides/forfait-fami-kine)"],
+              ],
+            },
           },
         ],
         sources: [
-          { label: "CARPIMKO: contributions by income (2026 rates, read 16/12/2026)", url: "https://www.carpimko.com/je-suis-en-activite/cotisations/selon-mes-revenus" },
-          { label: "CARPIMKO: disability and death contribution (€1,022 in 2026)", url: "https://www.carpimko.com/je-suis-en-activite/ma-prevoyance/cotisation-invalidite-deces" },
-          { label: "CARPIMKO: paying contributions (methods, surcharges)", url: "https://www.carpimko.com/je-suis-en-activite/cotisations/regler-mes-cotisations" },
-          { label: "CARPIMKO: 2026 notice calculated on capped income (news, 12/11/2026)", url: "https://www.carpimko.com/actualites/votre-appel-de-cotisations-2026-a-ete-calcule-sur-des-revenus-plafonnes" },
+          {
+            label: "CARPIMKO: contributions by income (2026 rates, checked 27/12/2026)",
+            url: "https://www.carpimko.com/je-suis-en-activite/cotisations/selon-mes-revenus",
+          },
+          {
+            label: "CARPIMKO: disability and death contribution (€1,022 in 2026)",
+            url: "https://www.carpimko.com/je-suis-en-activite/ma-prevoyance/cotisation-invalidite-deces",
+          },
+          {
+            label: "CARPIMKO: paying contributions (methods, surcharges)",
+            url: "https://www.carpimko.com/je-suis-en-activite/cotisations/regler-mes-cotisations",
+          },
+          {
+            label: "CARPIMKO: 2026 notice calculated on capped income (news, 12/11/2026)",
+            url: "https://www.carpimko.com/actualites/votre-appel-de-cotisations-2026-a-ete-calcule-sur-des-revenus-plafonnes",
+          },
         ],
       },
     },
@@ -7707,180 +8512,300 @@ export const GUIDES: Guide[] = [
     slug: "lexique-kine-abreviations",
     audience: "kine",
     published: "2026-12-16",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
     text: {
       fr: {
         title: "Lexique kiné : AMK, NGAP, IFD, FSE, SCOR, ADRi… les sigles expliqués",
         seoTitle: "Lexique kiné : AMK, NGAP, IFD, FSE… sigles expliqués",
-        summary: "Les sigles que croise un kiné libéral, avec leur sens et le chiffre utile : AMK (lettre clé, 2,21 € en métropole), IFD (2,50 € par déplacement), FSE (feuille de soins électronique, payée en 7 jours ouvrés en tiers payant), FAMI (jusqu'à 1 115 € par an), CARPIMKO (la caisse de retraite des kinés), et une trentaine d'autres.",
+        summary:
+          "Ce lexique explique les sigles qu'un kiné croise chaque semaine en France. La NGAP fixe les coefficients, l'AMK est une lettre-clé à 2,21 €, la FSE est la feuille de soins électronique. SCOR transmet l'ordonnance et ADRi vérifie les droits. Les sigles sont classés par thème, avec leur effet concret.",
         faq: [
-          { q: "Que veut dire AMK en kiné ?", a: "AMK est la lettre clé des actes de masso-kinésithérapie : la séance se cote « AMK » suivi d'un coefficient. Depuis le 22 février 2024, une lettre clé vaut 2,21 € en métropole et 2,43 € dans les DOM." },
-          { q: "Que veut dire IFD pour un kiné ?", a: "L'indemnité forfaitaire de déplacement, facturée pour une séance à domicile : 2,50 €. Certaines rééducations (TER, NMI, RPE, ARL 8,5 et ARL 10) prennent l'IFS à 4 € à la place, jamais les deux." },
-          { q: "C'est quoi ADRi ?", a: "Un service intégré au logiciel SESAM-Vitale qui vérifie les droits à jour du patient (ALD, maternité, C2S, AME) avant la facture. Il évite la plupart des rejets en tiers payant." },
-          { q: "Que signifie hors nomenclature ?", a: "Un acte qui n'est pas dans la NGAP : il n'est pas remboursé, ne figure pas sur la feuille de soins, et le patient doit en être informé avant." },
+          {
+            q: "Que veut dire AMK sur une feuille de soins ?",
+            a: "AMK est une lettre-clé des actes de kinésithérapie. Suivie d'un coefficient, elle donne le prix : AMK 10,7 vaut 10,7 × 2,21 €, soit 23,65 € en métropole.",
+          },
+          {
+            q: "Que veut dire BRSS sur un devis ou un tableau de mutuelle ?",
+            a: "BRSS signifie base de remboursement de la Sécurité sociale. Une mutuelle à 100 % BRSS complète jusqu'à ce tarif, mais ne paie pas les dépassements d'honoraires.",
+          },
+          {
+            q: "Quelle différence entre IFD et IFS ?",
+            a: "L'IFD vaut 2,50 € et concerne les visites à domicile courantes. L'IFS vaut 4 € et la remplace pour les actes TER, NMI, RPE et certains ARL.",
+          },
+          {
+            q: "SCOR et ADRi, est-ce la même chose ?",
+            a: "Non. SCOR envoie l'ordonnance scannée à la caisse. ADRi interroge les droits du patient avant la facture, ce qui évite des rejets.",
+          },
         ],
         description:
-          "Lexique des sigles du kiné : AMK, NGAP, IFD, IFS, IK, FSE, SCOR, ADRi, NOEMIE, FAMI, ASV, CARPIMKO, RPPS, hors nomenclature… Définitions courtes et chiffres 2026.",
-        seoDescription: "Lexique des sigles du kiné : AMK, NGAP, IFD, IFS, IK, FSE, SCOR, ADRi, NOEMIE, FAMI, ASV, CARPIMKO, RPPS… Définitions courtes et chiffres 2026.",
+          "Lexique kiné : AMK, NGAP, IFD, FSE, SCOR, ADRi, BRSS, FAMI expliqués en clair. Chaque sigle avec sa définition et ce qu'il change au cabinet, tarifs 2026.",
+        seoDescription: "Lexique kiné : AMK, NGAP, IFD, FSE, SCOR, ADRi, BRSS, FAMI expliqués en clair. Chaque sigle avec sa définition et ce qu'il change au cabinet, tarifs 2026.",
         sections: [
           {
             heading: "Cotation et tarifs",
-            paragraphs: [],
-            bullets: [
-              "NGAP : la nomenclature générale des actes professionnels, la liste des actes remboursables et de leur coefficient (voir [la cotation kiné NGAP 2026](/guides/cotation-kine-ngap-2026)) ;",
-              "AMK : la lettre clé des actes de masso-kinésithérapie ; une séance se cote AMK suivi d'un coefficient. Toutes les lettres clés du kiné valent 2,21 € en métropole et 2,43 € dans les DOM depuis le 22/02/2024 ;",
-              "RAM, RIC, NMI, TER, RPE, ARL : d'autres lettres clés ou libellés d'actes de la NGAP (rééducation, neurologie, respiratoire…), à la même valeur que l'AMK ;",
-              "IFD : l'indemnité forfaitaire de déplacement à domicile, 2,50 € ;",
-              "IFS : l'indemnité de déplacement spécifique, 4 €, pour TER, NMI, RPE, ARL 8,5 et ARL 10, à la place de l'IFD ;",
-              "IK : les indemnités kilométriques, hors agglomération, après un abattement de 4 km en plaine ou 2 km en montagne : 0,38 € et 0,61 € par km en métropole ;",
-              "majorations : 9,15 € la nuit, 7,62 € le dimanche et les jours fériés, pour un acte médicalement justifié, non cumulables ;",
-              "hors nomenclature : un acte absent de la NGAP, non remboursé, absent de la feuille de soins, annoncé au patient avant (voir [l'acte hors nomenclature](/guides/acte-hors-nomenclature-kine)).",
+            paragraphs: [
+              "Un acte se note par une lettre-clé et un coefficient. Le prix est le coefficient multiplié par 2,21 € en métropole, ou 2,43 € en outre-mer. Les coefficients par soin sont dans le [tableau de la cotation kiné 2026](/guides/cotation-kine-ngap-2026).",
             ],
+            table: {
+              columns: ["Sigle", "Signification", "En pratique"],
+              rows: [
+                ["NGAP", "Nomenclature générale des actes professionnels", "La liste officielle des actes remboursables et de leurs coefficients"],
+                ["AMK", "Lettre-clé des actes de kinésithérapie", "Sert surtout aux bilans et à la balnéothérapie"],
+                ["RAM", "Lettre-clé des soins du rachis", "Lombalgie, cervicalgie"],
+                ["RIC et RSC", "Membre inférieur et membre supérieur opérés", "Ligament croisé, prothèse de genou"],
+                ["NMI", "Rééducation neurologique et rhumatismes inflammatoires", "Hémiplégie, paraplégie"],
+                ["TER", "Rééducation de plusieurs territoires", "Un seul acte pour plusieurs zones du corps"],
+                ["ARL", "Rééducation respiratoire et vestibulaire", "Bronchiolite, vertiges"],
+                ["BDK", "Bilan-diagnostic kinésithérapique", "Le bilan fait par le kiné, à partir de 23,65 €"],
+                ["DE", "Dépassement pour exigence particulière du patient", "Non remboursé, limité à une demande de lieu ou d'horaire"],
+              ],
+            },
+          },
+          {
+            heading: "Les sigles des soins à domicile",
+            paragraphs: [
+              "Une visite à domicile ajoute une indemnité au prix de l'acte. L'IFD et l'IFS ne se cumulent jamais.",
+            ],
+            table: {
+              columns: ["Sigle", "Signification", "Montant en métropole"],
+              rows: [
+                ["IFD", "Indemnité forfaitaire de déplacement", "2,50 €"],
+                ["IFS", "Indemnité forfaitaire spécifique, pour les actes TER, NMI, RPE et certains ARL", "4 €"],
+                ["IK", "Indemnité kilométrique, après 4 km en plaine ou 2 km en montagne", "0,38 € ou 0,61 € par km"],
+                ["Majoration de nuit", "Acte de nuit justifié médicalement", "9,15 €"],
+                ["Majoration de dimanche", "Dimanche et jour férié", "7,62 €"],
+              ],
+            },
           },
           {
             heading: "Facturation et télétransmission",
-            paragraphs: [],
-            bullets: [
-              "SESAM-Vitale : le système de facturation électronique avec la carte Vitale ; pour le FAMI 2026, il faut la version 1.40 addendum 8 du cahier des charges ;",
-              "FSE : la feuille de soins électronique. En tiers payant, l'Assurance Maladie doit la payer en 7 jours ouvrés, sinon elle doit une pénalité (voir [la gestion du tiers payant](/guides/gestion-tiers-payant-kine)) ;",
-              "SCOR : l'envoi numérisé des pièces justificatives, comme l'ordonnance ;",
-              "ADRi : le service du logiciel SESAM-Vitale qui vérifie les droits à jour du patient avant la facture ;",
-              "ARL : l'accusé de réception logique, qui confirme qu'un lot est arrivé, sans garantir le paiement ;",
-              "NOEMIE (ou RSP) : le retour de l'Assurance Maladie, sous 48 heures, qui dit facture par facture ce qui est payé ou rejeté ;",
-              "forçage : une saisie qui passe outre les droits lus dans la carte Vitale ; une FSE faite avec forçage perd la garantie de paiement.",
+            paragraphs: [
+              "Ces sigles décrivent le trajet d'une facture, de la carte Vitale au paiement. Le guide du [tiers payant au cabinet](/guides/gestion-tiers-payant-kine) montre comment les suivre chaque semaine.",
             ],
+            table: {
+              columns: ["Sigle", "Signification", "En pratique"],
+              rows: [
+                ["FSE", "Feuille de soins électronique", "Signée avec la carte Vitale et la carte du kiné"],
+                ["SESAM-Vitale", "Système de télétransmission des feuilles de soins", "La version 1.40 addendum 8 est demandée pour le FAMI 2026"],
+                ["SCOR", "Scannérisation des ordonnances", "L'ordonnance part à la caisse sans papier"],
+                ["ADRi", "Acquisition des droits intégrée", "Le logiciel vérifie les droits du patient en ligne"],
+                ["ARL", "Accusé de réception logique", "La caisse confirme que le lot est arrivé. À ne pas confondre avec la lettre-clé"],
+                ["NOEMIE ou RSP", "Retour de la caisse vers le logiciel", "Indique les factures payées et les rejets"],
+              ],
+            },
           },
           {
             heading: "Remboursement côté patient",
-            paragraphs: [],
+            paragraphs: [
+              "Ces termes reviennent dans les questions des patients. Le guide du [remboursement d'une séance](/guides/remboursement-seance-kine) donne le calcul complet. Pour la profession en nombres, voir les [chiffres des kinés en 2026](/chiffres-kinesitherapeutes).",
+            ],
+            table: {
+              columns: ["Sigle ou terme", "Signification", "En pratique"],
+              rows: [
+                ["BRSS", "Base de remboursement de la Sécurité sociale", "Le tarif sur lequel la caisse calcule sa part"],
+                ["Ticket modérateur", "Part laissée après l'Assurance maladie", "40 % pour la kiné, souvent payés par la mutuelle"],
+                ["Franchise médicale", "Somme retenue sur chaque acte", "1 € par acte, 4 € par jour, 70 € par an"],
+                ["ALD", "Affection de longue durée", "Soins liés pris en charge à 100 %"],
+                ["AT/MP", "Accident du travail, maladie professionnelle", "Le patient n'avance pas les frais"],
+                ["C2S ou CSS", "Complémentaire santé solidaire", "Tiers payant complet et aucune franchise"],
+                ["AME", "Aide médicale de l'État", "Tiers payant, sans franchise"],
+              ],
+            },
+          },
+          {
+            heading: "Le cabinet et ses obligations",
+            paragraphs: [
+            ],
             bullets: [
-              "tiers payant : l'Assurance Maladie paie directement le kiné, le patient n'avance pas sa part (voir [kiné et tiers payant](/guides/kine-tiers-payant)) ;",
-              "ticket modérateur : la part du tarif que l'Assurance Maladie ne rembourse pas, souvent prise par la mutuelle ; chez le kiné, l'Assurance Maladie rembourse 60 % ;",
-              "franchise médicale : 1 € par acte retenu sur le remboursement, au plus 4 € par jour et 70 € par an depuis le 01/10/2026 ;",
-              "ALD : affection de longue durée ; les soins qui y sont liés sont remboursés à 100 % et ouvrent le tiers payant ;",
-              "AT/MP : accident du travail et maladie professionnelle, pris en charge à 100 % avec tiers payant ;",
-              "C2S : la complémentaire santé solidaire (ex-CMU-C et ACS), avec tiers payant intégral ;",
-              "AME : l'aide médicale de l'État, avec tiers payant (voir [le remboursement d'une séance](/guides/remboursement-seance-kine)).",
+              "RPPS : le numéro national qui identifie chaque professionnel de santé.",
+              "DMP : le dossier médical partagé du patient.",
+              "MSSanté : l'espace des messageries sécurisées de santé.",
+              "HDS : la certification demandée à l'hébergeur de données de santé.",
+              "FAMI : le [forfait d'aide à la modernisation](/guides/forfait-fami-kine), de 490 € à 1 115 € pour 2026.",
+              "MSP, ESP, CPTS : maison de santé, équipe de soins primaires et communauté territoriale. Elles comptent pour l'exercice coordonné.",
+              "URPS : l'union régionale qui représente les professionnels libéraux.",
+              "amelipro : le compte en ligne du professionnel auprès de l'Assurance maladie.",
             ],
           },
           {
-            heading: "Le cabinet",
-            paragraphs: [],
-            bullets: [
-              "FAMI : le forfait d'aide à la modernisation et à l'informatisation du cabinet : 490 € pour 5 indicateurs, jusqu'à 1 115 € par an (voir [le FAMI kiné](/guides/forfait-fami-kine)) ;",
-              "DMP : le dossier médical partagé ; un logiciel métier compatible DMP est l'un des indicateurs du FAMI ;",
-              "MSSanté : la messagerie sécurisée de santé, autre indicateur du FAMI ;",
-              "amelipro : l'espace en ligne de l'Assurance Maladie pour les professionnels (droits des patients, paiements, déclaration du FAMI) ;",
-              "MSP, ESP, CPTS : maison de santé pluriprofessionnelle, équipe de soins primaires, communauté professionnelle territoriale de santé ; y participer compte pour l'exercice coordonné du FAMI et ouvre, dans certains cas, l'accès direct ;",
-              "accès direct : consulter un kiné sans ordonnance, dans certaines structures, jusqu'à 8 séances sans diagnostic médical (voir [kiné sans ordonnance](/guides/kine-sans-ordonnance-acces-direct)) ;",
-              "HDS : hébergeur de données de santé certifié, obligatoire pour une application qui stocke les données de santé des patients en France (voir [appli kiné et HDS](/guides/appli-kine-hebergement-hds)) ;",
-              "RPPS : le répertoire partagé des professionnels de santé, d'où viennent les [chiffres des kinés par département](/chiffres-kinesitherapeutes).",
+            heading: "Les cotisations",
+            paragraphs: [
             ],
-          },
-          {
-            heading: "Cotisations",
-            paragraphs: [],
-            bullets: [
-              "CARPIMKO : la caisse de retraite et de prévoyance des kinés libéraux (voir [la cotisation CARPIMKO 2026](/guides/cotisation-carpimko-kine)) ;",
-              "PASS : le plafond annuel de la sécurité sociale, 48 060 € en 2026, qui sert de borne aux taux de cotisation ;",
-              "ASV : l'avantage social vieillesse des kinés conventionnés ; forfait de 671 € en 2026, dont 447 € payés par l'Assurance Maladie ;",
-              "RID : le régime invalidité-décès de la CARPIMKO, 1 022 € en 2026 ;",
-              "Ordre (CNOMK) : l'Ordre des masseurs-kinésithérapeutes ; cotisation de 280 € en libéral en 2026 (voir [la cotisation à l'Ordre](/guides/cotisation-ordre-kine)) ;",
-              "URPS : l'union régionale des professionnels de santé ; sa contribution est appelée par l'Urssaf, à part de la CARPIMKO.",
-            ],
+            table: {
+              columns: ["Sigle", "Signification", "Repère 2026"],
+              rows: [
+                ["CARPIMKO", "Caisse de retraite et de prévoyance des kinés libéraux", "Voir le [calculateur CARPIMKO](/guides/cotisation-carpimko-kine)"],
+                ["PASS", "Plafond annuel de la Sécurité sociale", "48 060 €"],
+                ["ASV", "Avantage social vieillesse, retraite des conventionnés", "671 €, dont 447 € payés par l'Assurance maladie, plus une part proportionnelle"],
+                ["CNOMK", "Conseil national de l'Ordre des kinés", "[Cotisation](/guides/cotisation-ordre-kine) de 280 € en libéral"],
+              ],
+            },
           },
         ],
         sources: [
-          { label: "ameli.fr : NGAP et tarifs conventionnels des masseurs-kinésithérapeutes", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs" },
-          { label: "ameli.fr : tiers payant, mode d'emploi (masseurs-kinésithérapeutes)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/tiers-payant-mode-emploi" },
-          { label: "CARPIMKO : cotisations selon les revenus (2026)", url: "https://www.carpimko.com/je-suis-en-activite/cotisations/selon-mes-revenus" },
+          {
+            label: "Tarifs conventionnels des masseurs-kinésithérapeutes, ameli.fr (relu le 27 décembre 2026)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs",
+          },
+          {
+            label: "Tiers payant : mode d'emploi, ameli.fr",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/tiers-payant-mode-emploi",
+          },
+          {
+            label: "Base de remboursement et tarif de responsabilité, service-public.gouv.fr (vérifié le 1er octobre 2026)",
+            url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F165",
+          },
+          {
+            label: "Cotisations selon les revenus, CARPIMKO",
+            url: "https://www.carpimko.com/je-suis-en-activite/cotisations/selon-mes-revenus",
+          },
         ],
       },
       en: {
         title: "French physio glossary: AMK, NGAP, IFD, FSE, SCOR, ADRi… acronyms explained",
         seoTitle: "French physio glossary: AMK, NGAP, IFD, FSE explained",
-        summary: "The acronyms a self-employed physio meets in France, with their meaning and the useful figure: AMK (the key letter, €2.21 in mainland France), IFD (€2.50 per home visit), FSE (electronic claim, paid within 7 working days under tiers payant), FAMI (up to €1,115 a year), CARPIMKO (the physios' pension fund), and about thirty more.",
+        summary:
+          "This French physio glossary explains the acronyms you meet every week in a practice in France. NGAP sets the coefficients, AMK is a key letter worth €2.21, and FSE is the electronic claim. SCOR sends the prescription and ADRi checks cover. Terms are grouped by theme, with their practical effect.",
         faq: [
-          { q: "What does AMK mean for a French physio?", a: "AMK is the key letter for physiotherapy acts: a session is coded « AMK » followed by a coefficient. Since 22 February 2024, a key letter is worth €2.21 in mainland France and €2.43 in the overseas departments." },
-          { q: "What is the IFD for a physio?", a: "The flat travel allowance billed for a home session: €2.50. Some rehabilitation acts (TER, NMI, RPE, ARL 8.5 and ARL 10) take the €4 IFS instead, never both." },
-          { q: "What is ADRi?", a: "A service built into SESAM-Vitale software that checks the patient's current rights (ALD, maternity, C2S, AME) before billing. It prevents most tiers payant rejections." },
-          { q: "What does hors nomenclature mean?", a: "An act that isn't in the NGAP: it isn't reimbursed, doesn't appear on the claim form, and the patient must be told beforehand." },
+          {
+            q: "What does AMK mean on a French claim form?",
+            a: "AMK is a key letter for physiotherapy. Followed by a coefficient, it gives the price: AMK 10.7 is 10.7 × €2.21, or €23.65 in mainland France.",
+          },
+          {
+            q: "What does BRSS mean on a French insurance table?",
+            a: "BRSS is the reference rate of the French health insurance. A top-up plan at 100% BRSS pays up to that rate, but does not cover extra fees.",
+          },
+          {
+            q: "What is the difference between IFD and IFS?",
+            a: "IFD is €2.50 and applies to ordinary home visits. IFS is €4 and replaces it for TER, NMI, RPE and some ARL codes.",
+          },
+          {
+            q: "Are SCOR and ADRi the same thing?",
+            a: "No. SCOR sends the scanned prescription to the insurer. ADRi checks the patient's cover before billing, which prevents some rejections.",
+          },
         ],
         description:
-          "Glossary of French physio acronyms: AMK, NGAP, IFD, IFS, IK, FSE, SCOR, ADRi, NOEMIE, FAMI, ASV, CARPIMKO, RPPS, hors nomenclature… Short definitions, 2026 figures.",
-        seoDescription: "Glossary of French physio acronyms: AMK, NGAP, IFD, IFS, IK, FSE, SCOR, ADRi, NOEMIE, FAMI, ASV, CARPIMKO, RPPS… Short definitions, 2026 figures.",
+          "French physio glossary: AMK, NGAP, IFD, FSE, SCOR, ADRi, BRSS and FAMI in plain English. Each acronym with its meaning, its use in practice and 2026 rates.",
+        seoDescription: "French physio glossary: AMK, NGAP, IFD, FSE, SCOR, ADRi, BRSS and FAMI in plain English. Each acronym with its meaning, its use in practice and 2026 rates.",
         sections: [
           {
-            heading: "Coding and rates",
-            paragraphs: [],
-            bullets: [
-              "NGAP: the general nomenclature of professional acts, the list of reimbursable acts and their coefficients (see [physio billing codes 2026](/guides/cotation-kine-ngap-2026));",
-              "AMK: the key letter for physiotherapy acts; a session is coded AMK followed by a coefficient. All physio key letters are worth €2.21 in mainland France and €2.43 overseas since 22/02/2024;",
-              "RAM, RIC, NMI, TER, RPE, ARL: other key letters or act labels in the NGAP (rehabilitation, neurology, respiratory…), at the same value as AMK;",
-              "IFD: the flat home-visit travel allowance, €2.50;",
-              "IFS: the specific travel allowance, €4, for TER, NMI, RPE, ARL 8.5 and ARL 10, instead of the IFD;",
-              "IK: mileage allowances outside town, after deducting 4 km on flat land or 2 km in mountains: €0.38 and €0.61 per km in mainland France;",
-              "surcharges: €9.15 at night, €7.62 on Sundays and public holidays, for a medically justified act, not combinable;",
-              "hors nomenclature: an act outside the NGAP, not reimbursed, not on the claim form, announced to the patient beforehand (see [off-schedule services](/guides/acte-hors-nomenclature-kine)).",
+            heading: "Billing codes and rates",
+            paragraphs: [
+              "A treatment is written as a key letter and a coefficient. The price is the coefficient times €2.21 in mainland France, or €2.43 overseas. The [French physio billing table for 2026](/guides/cotation-kine-ngap-2026) lists each coefficient.",
             ],
+            table: {
+              columns: ["Acronym", "Meaning", "In practice"],
+              rows: [
+                ["NGAP", "General nomenclature of professional acts", "The official list of refundable treatments and their coefficients"],
+                ["AMK", "Key letter for physiotherapy", "Mostly used for assessments and pool therapy"],
+                ["RAM", "Key letter for the spine", "Low back pain, neck pain"],
+                ["RIC and RSC", "Lower and upper limb after surgery", "Cruciate ligament, knee replacement"],
+                ["NMI", "Neurological rehab and inflammatory rheumatology", "Hemiplegia, paraplegia"],
+                ["TER", "Rehab of several body areas", "One code for several areas"],
+                ["ARL", "Respiratory and vestibular rehab", "Bronchiolitis, vertigo"],
+                ["BDK", "The physio's diagnostic assessment", "From €23.65"],
+                ["DE", "Extra fee for a patient's special request", "Not refunded, limited to a request about place or time"],
+              ],
+            },
           },
           {
-            heading: "Billing and electronic claims",
-            paragraphs: [],
-            bullets: [
-              "SESAM-Vitale: the electronic billing system using the carte Vitale; FAMI 2026 requires version 1.40 addendum 8 of its specification;",
-              "FSE: the electronic claim form. Under tiers payant, health insurance must pay it within 7 working days or owe a penalty (see [managing tiers payant](/guides/gestion-tiers-payant-kine));",
-              "SCOR: digitised sending of supporting documents, such as the prescription;",
-              "ADRi: the SESAM-Vitale software service that checks the patient's current rights before billing;",
-              "ARL: the logical acknowledgement confirming a batch arrived, without guaranteeing payment;",
-              "NOEMIE (or RSP): health insurance's return, within 48 hours, saying claim by claim what is paid or rejected;",
-              "forcing (forçage): entering data that overrides the rights read from the carte Vitale; a forced FSE loses the payment guarantee.",
+            heading: "Acronyms for home visits",
+            paragraphs: [
+              "A home visit adds an allowance to the price of the treatment. IFD and IFS are never billed together.",
             ],
+            table: {
+              columns: ["Acronym", "Meaning", "Amount in mainland France"],
+              rows: [
+                ["IFD", "Flat travel allowance", "€2.50"],
+                ["IFS", "Specific travel allowance for TER, NMI, RPE and some ARL codes", "€4"],
+                ["IK", "Mileage, after 4 km on flat land or 2 km in the mountains", "€0.38 or €0.61 per km"],
+                ["Night surcharge", "Night visit with a medical reason", "€9.15"],
+                ["Sunday surcharge", "Sundays and public holidays", "€7.62"],
+              ],
+            },
           },
           {
-            heading: "Reimbursement for patients",
-            paragraphs: [],
-            bullets: [
-              "tiers payant: health insurance pays the physio directly, the patient doesn't advance its share (see [physio and tiers payant](/guides/kine-tiers-payant));",
-              "ticket modérateur: the share of the rate health insurance doesn't reimburse, often covered by the mutuelle; for physio, health insurance reimburses 60%;",
-              "medical deductible (franchise): €1 per act deducted from the reimbursement, at most €4 a day and €70 a year since 01/10/2026;",
-              "ALD: long-term condition; related care is reimbursed at 100% with tiers payant;",
-              "AT/MP: work accident and occupational disease, covered at 100% with tiers payant;",
-              "C2S: the complémentaire santé solidaire (formerly CMU-C and ACS), with full tiers payant;",
-              "AME: state medical aid, with tiers payant (see [physio session reimbursement](/guides/remboursement-seance-kine)).",
+            heading: "Claims and electronic billing",
+            paragraphs: [
+              "These acronyms follow a claim from the patient's health card to the payment. The guide to [direct billing in a French practice](/guides/gestion-tiers-payant-kine) shows how to track them each week.",
             ],
+            table: {
+              columns: ["Acronym", "Meaning", "In practice"],
+              rows: [
+                ["FSE", "Electronic claim form", "Signed with the Vitale card and the physio's card"],
+                ["SESAM-Vitale", "National system for sending claims", "Version 1.40 addendum 8 is required for the 2026 FAMI grant"],
+                ["SCOR", "Scanned prescriptions", "The prescription goes to the insurer without paper"],
+                ["ADRi", "Built-in rights check", "The software checks the patient's cover online"],
+                ["ARL", "Receipt from the insurer", "Confirms that the batch arrived. Not the same as the key letter"],
+                ["NOEMIE or RSP", "The insurer's reply to the software", "Shows paid claims and rejections"],
+              ],
+            },
           },
           {
-            heading: "The practice",
-            paragraphs: [],
+            heading: "Refunds on the patient side",
+            paragraphs: [
+              "Patients often ask about these terms. The guide to [physio refunds in France](/guides/remboursement-seance-kine) gives the full calculation. For the profession in numbers, see [French physio statistics](/chiffres-kinesitherapeutes).",
+            ],
+            table: {
+              columns: ["Term", "Meaning", "In practice"],
+              rows: [
+                ["BRSS", "Reference rate of the French health insurance", "The rate used to calculate the refund"],
+                ["Ticket modérateur", "Share left after the state refund", "40% for physio, often paid by top-up insurance"],
+                ["Franchise médicale", "Deductible kept on each treatment", "€1 per treatment, €4 per day, €70 per year"],
+                ["ALD", "Long-term illness", "Related care covered at 100%"],
+                ["AT/MP", "Work accident or occupational disease", "The patient pays nothing upfront"],
+                ["C2S or CSS", "Free or low-cost top-up cover", "Full direct billing and no deductible"],
+                ["AME", "State medical aid", "Direct billing, no deductible"],
+              ],
+            },
+          },
+          {
+            heading: "The practice and its duties",
+            paragraphs: [
+            ],
             bullets: [
-              "FAMI: the practice modernisation and computerisation allowance: €490 for 5 indicators, up to €1,115 a year (see [the FAMI allowance](/guides/forfait-fami-kine));",
-              "DMP: the shared medical record; DMP-compatible practice software is one FAMI indicator;",
-              "MSSanté: secure health messaging, another FAMI indicator;",
-              "amelipro: health insurance's online space for professionals (patient rights, payments, FAMI declaration);",
-              "MSP, ESP, CPTS: multi-professional health centre, primary care team, territorial health community; taking part counts as coordinated care for FAMI and, in some cases, allows direct access;",
-              "direct access (accès direct): seeing a physio without a prescription, in some settings, up to 8 sessions without a medical diagnosis (see [physio without a prescription](/guides/kine-sans-ordonnance-acces-direct));",
-              "HDS: certified health-data host, required for an app storing patients' health data in France (see [physio apps and HDS](/guides/appli-kine-hebergement-hds));",
-              "RPPS: the shared register of health professionals, source of the [physio figures by département](/chiffres-kinesitherapeutes).",
+              "RPPS: the national number that identifies each health professional.",
+              "DMP: the patient's shared medical record.",
+              "MSSanté: the network of secure health messaging services.",
+              "HDS: the certification required of a host of health data.",
+              "FAMI: the [grant for equipment and software](/guides/forfait-fami-kine), from €490 to €1,115 for 2026.",
+              "MSP, ESP, CPTS: health centre, primary care team and local health community. They count as coordinated practice.",
+              "URPS: the regional union that represents self-employed professionals.",
+              "amelipro: the professional's online account with the health insurance.",
             ],
           },
           {
             heading: "Contributions",
-            paragraphs: [],
-            bullets: [
-              "CARPIMKO: the pension and disability fund of self-employed physios (see [the 2026 CARPIMKO contribution](/guides/cotisation-carpimko-kine));",
-              "PASS: the annual social security ceiling, €48,060 in 2026, used as a band limit for contribution rates;",
-              "ASV: the pension top-up for contracted physios; €671 flat fee in 2026, of which €447 paid by health insurance;",
-              "RID: CARPIMKO's disability and death scheme, €1,022 in 2026;",
-              "Ordre (CNOMK): the physiotherapists' council; €280 fee for self-employed physios in 2026 (see [the council fee](/guides/cotisation-ordre-kine));",
-              "URPS: the regional union of health professionals; its contribution is collected by Urssaf, separately from CARPIMKO.",
+            paragraphs: [
             ],
+            table: {
+              columns: ["Acronym", "Meaning", "2026 figure"],
+              rows: [
+                ["CARPIMKO", "Pension and disability fund for self-employed physios", "See the [CARPIMKO calculator](/guides/cotisation-carpimko-kine)"],
+                ["PASS", "Annual social security ceiling", "€48,060"],
+                ["ASV", "Extra pension for state-contracted physios", "€671, of which the insurance pays €447, plus a proportional share"],
+                ["CNOMK", "National council of physiotherapists", "[Fee](/guides/cotisation-ordre-kine) of €280 when self-employed"],
+              ],
+            },
           },
         ],
         sources: [
-          { label: "ameli.fr: NGAP and contracted rates for physiotherapists", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs" },
-          { label: "ameli.fr: tiers payant, how it works (physiotherapists)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/tiers-payant-mode-emploi" },
-          { label: "CARPIMKO: contributions by income (2026)", url: "https://www.carpimko.com/je-suis-en-activite/cotisations/selon-mes-revenus" },
+          {
+            label: "Contract rates for physiotherapists, ameli.fr, in French (read again on 27 December 2026)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs",
+          },
+          {
+            label: "How direct billing works, ameli.fr, in French",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/tiers-payant-mode-emploi",
+          },
+          {
+            label: "Reference rate, service-public.gouv.fr, in French (checked on 1 October 2026)",
+            url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F165",
+          },
+          {
+            label: "Contributions by income, CARPIMKO, in French",
+            url: "https://www.carpimko.com/je-suis-en-activite/cotisations/selon-mes-revenus",
+          },
         ],
       },
     },

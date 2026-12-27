@@ -103,8 +103,16 @@ export const GUIDE_FIGURES: Record<string, { fr: KeyFigure[]; en: KeyFigure[] }>
     en: [["€17.66 to €17.97", "the rate for most sessions"], ["60%", "reimbursed by the state scheme"], ["€1", "usually left for you to pay"]],
   },
   "logiciel-facturation-kine-prix": {
-    fr: [["45 €", "par mois, à partir de, pour Vega"], ["35 €", "TTC par mois pour Topaze Air Kiné"], ["64 €", "avec la facturation mobile"]],
-    en: [["€45", "a month and up for Vega"], ["€35", "a month incl. VAT for Topaze Air Kiné"], ["€64", "with mobile billing"]],
+    fr: [["45 €", "par mois, à partir de, pour Vega"], ["35 €", "TTC par mois pour Topaze Air Kiné"], ["490 €", "par an, l'aide de base du FAMI"]],
+    en: [["€45", "a month and up for Vega"], ["€35", "a month incl. VAT for Topaze Air Kiné"], ["€490", "a year, the basic FAMI payment"]],
+  },
+  "kine-tiers-payant": {
+    fr: [["60 %", "du tarif payés par la caisse"], ["1 €", "de franchise par séance"], ["70 €", "de franchise au plus par an"]],
+    en: [["60%", "of the rate paid by the state scheme"], ["€1", "deducted per session"], ["€70", "deducted at most per year"]],
+  },
+  "ordonnance-kine-validite-nombre-seances": {
+    fr: [["1 an", "au plus avant de commencer, conseil de l'Assurance maladie"], ["10 séances", "le seuil de la fiche de synthèse au médecin"], ["16e séance", "accord préalable pour une lombalgie"]],
+    en: [["1 year", "at most before starting, as the state scheme advises"], ["10 sessions", "from which the doctor gets a summary"], ["Session 16", "prior approval for low back pain"]],
   },
   "cotisation-ordre-kine": {
     fr: [["280 €", "kiné libéral ou mixte"], ["75 €", "kiné salarié"], ["50 €", "kiné retraité"], ["90 €", "société d'exercice"]],
