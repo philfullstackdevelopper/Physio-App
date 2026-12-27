@@ -4563,8 +4563,8 @@ export const GUIDES: Guide[] = [
             a: "En règle générale, il faut une ordonnance pour que la séance soit remboursée. Demandez à votre médecin avant le premier rendez-vous, ou à votre kiné s'il reçoit en accès direct.",
           },
           {
-            q: "Que devient mon ordonnance si je change de kiné ?",
-            a: "Votre ancien kiné vous rend l'original en indiquant les séances déjà faites. Le nouveau kiné réalise celles qui restent.",
+            q: "Peut-on changer de kiné avec la même ordonnance ?",
+            a: "Oui. Votre ancien kiné vous rend l'original en indiquant les séances déjà faites. Le nouveau kiné réalise celles qui restent.",
           },
         ],
         sections: [
@@ -4662,8 +4662,8 @@ export const GUIDES: Guide[] = [
             a: "As a rule, you need a prescription for the session to be refunded. Ask your doctor before the first appointment, or ask your physio whether they offer direct access.",
           },
           {
-            q: "What happens to my prescription if I change physio?",
-            a: "Your former physio returns the original with the sessions already done. The new physio carries out the ones that remain.",
+            q: "Can I change physio with the same prescription?",
+            a: "Yes. Your former physio returns the original with the sessions already done. The new physio carries out the ones that remain.",
           },
         ],
         sections: [
@@ -5023,7 +5023,7 @@ export const GUIDES: Guide[] = [
     text: {
       fr: {
         title: "FAMI kiné 2026 : montants, indicateurs et dates de déclaration",
-        seoTitle: "FAMI kiné 2026 : montants, indicateurs, déclaration",
+        seoTitle: "FAMI kiné 2026 : jusqu'à 1 115 €, indicateurs et dates",
         summary: "Le FAMI du kiné verse 490 € par an si les 5 indicateurs obligatoires sont remplis, plus 100 € pour l'exercice coordonné, 175 € pour des appareils connectés et 350 € pour la vidéotransmission, soit jusqu'à 1 115 €. Pour l'année 2026, la déclaration sur amelipro est ouverte du 11 janvier au 1er mars 2027, et le paiement arrive au deuxième trimestre 2027.",
         faq: [
           {
@@ -5041,6 +5041,10 @@ export const GUIDES: Guide[] = [
           {
             q: "Zoom ou WhatsApp comptent-ils pour l'aide à la vidéotransmission ?",
             a: "Non. L'Assurance maladie écarte Skype, WhatsApp, Zoom et FaceTime. Il faut un équipement prévu pour les soins à distance.",
+          },
+          {
+            q: "L'aide à la télétransmission des kinés existe-t-elle encore ?",
+            a: "Plus sous ce nom. L'avenant 5, publié en novembre 2017, l'a remplacée par le FAMI. Télétransmettre au moins 70 % de vos feuilles de soins est l'un des 5 indicateurs obligatoires pour toucher les 490 €.",
           },
         ],
         description:
@@ -5167,6 +5171,10 @@ export const GUIDES: Guide[] = [
           {
             q: "Do Zoom or WhatsApp count for the video payment?",
             a: "No. The health insurance excludes Skype, WhatsApp, Zoom and FaceTime. You need equipment designed for remote care.",
+          },
+          {
+            q: "Does the old payment for electronic claims still exist?",
+            a: "Not under that name. Amendment 5, published in November 2017, replaced it with the FAMI. Sending at least 70% of your claims electronically is one of the 5 mandatory indicators for the €490.",
           },
         ],
         description:
@@ -6876,7 +6884,7 @@ export const GUIDES: Guide[] = [
           },
         ],
         description:
-          "Cotation kiné 2026 : tableau NGAP des actes courants avec coefficient et prix, frais de déplacement, majorations de nuit et calculateur pour chaque séance.",
+          "Cotation kiné 2026 : AMK à 2,21 €, tableau NGAP des actes courants avec coefficient et prix, frais de déplacement, majorations et calculateur par séance.",
         sections: [
           {
             heading: "Comment se calcule une séance de kiné",
@@ -7254,6 +7262,7 @@ export const GUIDES: Guide[] = [
             paragraphs: [
               "Le kiné fixe le nombre de séances après son bilan, sauf si l'ordonnance le précise. Demandez-lui une estimation dès ce premier rendez-vous. Vous saurez alors combien de franchises prévoir, et si votre kiné pratique le [tiers payant](/guides/kine-tiers-payant).",
               "Entre deux rendez-vous, votre kiné peut vous donner des exercices à refaire chez vous. Notre guide sur les [exercices de kiné à la maison](/guides/exercices-kine-a-la-maison) explique comment s'organiser.",
+              "Vous cherchez le prix d'une séance de physiothérapie ailleurs ? Au Canada, la [prise en charge de la physiothérapie](/guides/remboursement-kine-canada) dépend de la province. En Suisse, une [ordonnance couvre 9 séances](/suisse) au plus et le patient paie souvent une partie.",
             ],
           },
         ],
@@ -7386,6 +7395,7 @@ export const GUIDES: Guide[] = [
             paragraphs: [
               "The physio sets the number of sessions after the assessment, unless the prescription states it. Ask for an estimate at that first appointment. You will then know how many deductibles to expect, and whether the practice offers [direct billing](/guides/kine-tiers-payant).",
               "Between appointments, your physio may give you exercises to repeat at home. Our guide to [physio exercises at home](/guides/exercices-kine-a-la-maison) explains how to fit them in.",
+              "Looking for prices elsewhere? The rules change: read [who pays for physio in Canada](/guides/remboursement-kine-canada).",
             ],
           },
         ],
@@ -7701,6 +7711,7 @@ export const GUIDES: Guide[] = [
     text: {
       fr: {
         title: "Cotisation à l'Ordre des kinés 2026 : montant et paiement",
+        seoTitle: "Cotisation à l'Ordre des kinés 2026 : 280 €, qui paie moins",
         summary:
           "La cotisation à l'Ordre des kinés est de 280 € en 2026 pour un libéral ou un exercice mixte, et de 75 € pour un salarié. Un diplômé de 2026 ne paie rien. L'année suivant le diplôme, le montant est réduit de moitié. Le paiement est attendu avant la fin du premier trimestre.",
         faq: [
@@ -8032,7 +8043,7 @@ export const GUIDES: Guide[] = [
             ],
           },
           {
-            heading: "Les rejets les plus fréquents et leur solution",
+            heading: "Gestion des rejets kiné : les codes fréquents et leur solution",
             paragraphs: [
               "La CPAM de Gironde a publié un mémo des rejets chez les kinés. Il date de novembre 2019 : les codes servent toujours de repère, mais vérifiez le libellé affiché par votre logiciel.",
               "Après correction, renvoyez la facture. Ne la doublez pas par une feuille papier : la caisse verrait deux demandes pour le même soin.",
@@ -8181,7 +8192,7 @@ export const GUIDES: Guide[] = [
             ],
           },
           {
-            heading: "The most common rejections and how to fix them",
+            heading: "Rejected physio claims: common codes and how to fix them",
             paragraphs: [
               "The Gironde health insurance office published a memo on physio rejections. It dates from November 2019: the codes are still a useful guide, but check the wording shown in your software.",
               "Once corrected, send the invoice again. Don't add a paper claim on top: the insurer would see two requests for the same care.",
