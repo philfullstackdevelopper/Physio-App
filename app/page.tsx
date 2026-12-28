@@ -84,20 +84,6 @@ export default async function Home() {
       {/* Ouverture façon Aurascan (2026-10-07) : à chaque chargement de la page. */}
       <IntroSplash />
       <HashAnchor />
-      {/* Ambient background: a soft blue glow behind the hero (echoes the
-          dashboard's own corner glow, in the site's accent instead of its
-          warm amber, so the marketing site and the product read as one
-          family) plus a faint paper grain for tactility instead of flat
-          color — no busy pattern, unlike the dot canvas this replaced. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-20"
-        style={{
-          background:
-            "radial-gradient(1200px 800px at 85% -8%, rgba(37, 99, 235, 0.12) 0%, transparent 55%), radial-gradient(900px 650px at 4% 18%, rgba(37, 99, 235, 0.07) 0%, transparent 60%)",
-        }}
-      />
-      <div aria-hidden className="grain pointer-events-none absolute inset-0 -z-10" />
       <div className="relative z-10">
       <SiteHeader />
 
@@ -126,7 +112,11 @@ export default async function Home() {
                 première phrase que lisent Google et les assistants IA (pack SEO
                 d'Esteban, 2026-12-06 : les IA reprennent la première phrase
                 visible). Petite ligne, pour ne pas changer la mise en page. */}
-            <p className="mb-2 text-sm font-semibold text-blue-600 animate-[fadeInUp_0.6s_ease-out_both] lg:short:mb-1 phone-land:mb-1 phone-land:text-xs">
+            {/* Affichée SOUS le titre (flex-col-reverse), première dans le code
+                (2026-12-28) : le petit libellé bleu au-dessus d'un titre fait
+                « page générée ». */}
+            <div className="flex flex-col-reverse">
+            <p className="mt-3 text-base font-medium text-slate-900 animate-[fadeInUp_0.6s_ease-out_both] max-sm:mt-2 max-sm:text-[15px] sm:mt-4 lg:short:mt-3 phone-land:mt-1.5 phone-land:text-xs">
               {t("heroEyebrow")}
             </p>
             <h1 className="font-display animate-[fadeInUp_0.6s_ease-out_both] text-3xl font-semibold leading-[1.1] tracking-tight text-slate-900 sm:text-[2.6rem] lg:text-[2.75rem] lg:short:text-[2.3rem] phone-land:text-[1.6rem]">
@@ -134,6 +124,7 @@ export default async function Home() {
               {t("heroTitle")}
               <br className="hidden sm:block" />{" "}{t("heroTitleNow")}{" "}<Underlined>{t("heroTitleSee")}</Underlined>
             </h1>
+            </div>
             {/* Téléphone (2026-10-26) : une phrase courte, la version longue
                 plus bas est masquée sur petit écran. */}
             <p className="mt-2 text-[15px] leading-snug text-slate-600 sm:hidden phone-land:hidden">
@@ -159,7 +150,7 @@ export default async function Home() {
               </Link>
             </div>
             {SIGNUPS_OPEN && <p className="mt-2 text-xs leading-snug text-slate-600 sm:hidden">{offer}</p>}
-            <p className="animate-[fadeInUp_0.6s_ease-out_both] [animation-delay:160ms] mt-3 max-w-lg text-base leading-relaxed text-slate-600 max-sm:hidden sm:mt-5 sm:text-lg lg:short:mt-3 lg:short:text-base phone-land:mt-2 phone-land:text-sm">
+            <p className="animate-[fadeInUp_0.6s_ease-out_both] [animation-delay:160ms] mt-2 max-w-lg text-base leading-relaxed text-slate-600 max-sm:hidden sm:mt-2 sm:text-lg lg:short:mt-1.5 lg:short:text-base phone-land:mt-2 phone-land:text-sm">
               {t("heroLong")}
             </p>
 
@@ -366,7 +357,7 @@ export default async function Home() {
         {/* ── Final CTA ────────────────────────────────────────── */}
         <Reveal>
         <section id="liste-attente" className="my-24 scroll-mt-24 sm:my-32 phone-land:my-12">
-          <div className="rounded-[2rem] bg-slate-900 px-8 py-14 text-center shadow-xl max-sm:px-5 max-sm:py-10 sm:px-14 sm:short:py-6 phone-land:py-6">
+          <div className="rounded-2xl bg-slate-900 px-8 py-14 text-center max-sm:px-5 max-sm:py-10 sm:px-14 sm:short:py-6 phone-land:py-6">
             {/* Avant le lancement (lib/launchFlags.ts) : ce bloc ne propose que la
                 liste d'attente. Après : le texte et les boutons d'inscription. */}
             <h2 className="font-display mx-auto max-w-xl text-3xl font-semibold leading-tight text-white sm:text-4xl phone-land:text-2xl">
@@ -375,7 +366,7 @@ export default async function Home() {
             <p className="mx-auto mt-4 max-w-md leading-relaxed text-slate-300 sm:short:mt-2 sm:short:text-sm">
               {SIGNUPS_OPEN ? t("finalBodyOpen") : t("finalBodyWaitlist")}
             </p>
-            <p className="mt-6 text-sm font-medium text-blue-300 sm:short:hidden phone-land:mt-3">
+            <p className="mt-6 text-sm text-slate-300 sm:short:hidden phone-land:mt-3">
               {t("finalNote")}
             </p>
             {SIGNUPS_OPEN && (

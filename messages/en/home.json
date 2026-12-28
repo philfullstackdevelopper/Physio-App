@@ -151,8 +151,7 @@
     "rowDemos": "Clear demonstrations and instructions",
     "rowTracking": "Progress tracked by the physio",
     "rowPain": "Real-time pain reporting",
-    "rowRemote": "Remote programme adjustment",
-    "total": "Total score"
+    "rowRemote": "Remote programme adjustment"
   },
   "waitlist": {
     "thanks": "Thanks, you're on the list. We'll write to you at launch.",

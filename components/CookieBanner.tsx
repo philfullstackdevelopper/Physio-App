@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 // Standard, low-key cookie notice — typical pattern on French/EU sites.
@@ -18,6 +19,9 @@ export const COOKIE_NOTICE_CLOSED = "easyphysio:cookie-notice-closed";
 export default function CookieBanner() {
   const t = useTranslations("home.cookies");
   const [visible, setVisible] = useState(false);
+  // Écrans de la démo : le bas de page porte déjà le guide et « Créer mon
+  // compte », l'avis les recouvrait (2026-12-28). Il s'affiche sur les autres pages.
+  const inDemo = /\/demo(\/|$)/.test(usePathname() ?? "");
 
   useEffect(() => {
     // Démo intégrée dans le téléphone de l'accueil (KinePhonePreview, iframe) :
@@ -29,11 +33,11 @@ export default function CookieBanner() {
     return () => cancelAnimationFrame(id);
   }, []);
 
-  if (!visible) return null;
+  if (!visible || inDemo) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white/95 p-4 max-sm:p-3 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] backdrop-blur">
-      <div className="mx-auto flex max-w-3xl flex-col items-center gap-3 text-sm text-slate-600 max-sm:flex-row max-sm:text-xs max-sm:leading-snug sm:flex-row sm:justify-between">
+    <div className="fixed bottom-4 right-4 z-50 max-w-[22rem] rounded-xl border border-slate-200 bg-white p-3.5 shadow-[0_6px_20px_-8px_rgba(15,42,92,0.25)] max-sm:inset-x-3 max-sm:bottom-3 max-sm:max-w-none max-sm:p-3">
+      <div className="flex items-center gap-3 text-xs leading-snug text-slate-600">
         <p>
           {t.rich("text", {
             link: (c) => (
@@ -49,7 +53,7 @@ export default function CookieBanner() {
             setVisible(false);
             window.dispatchEvent(new Event(COOKIE_NOTICE_CLOSED));
           }}
-          className="shrink-0 rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 max-sm:px-3"
+          className="shrink-0 rounded-full border border-slate-300 px-3.5 py-2 text-sm font-medium text-slate-800 hover:border-slate-500"
         >
           {t("gotIt")}
         </button>

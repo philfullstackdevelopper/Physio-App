@@ -50,7 +50,7 @@ export default function LanguageSwitcher({
       value={current}
       disabled={pending}
       onChange={(e) => pick(e.target.value as Locale)}
-      className={`rounded-full px-2.5 py-1.5 text-xs font-semibold ${tone === "light" ? "bg-white/10 text-white" : "bg-surface text-ink ring-1 ring-line"} ${variant === "compact" ? className : ""}`}
+      className={`rounded-full px-3 py-2 text-sm font-medium ${tone === "light" ? "bg-white/10 text-white" : "bg-surface text-ink ring-1 ring-line"} ${variant === "compact" ? className : ""}`}
     >
       {VISIBLE_LOCALES.map((l) => (
         <option key={l} value={l} lang={l} className="text-ink">

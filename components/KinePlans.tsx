@@ -82,13 +82,13 @@ export default function KinePlans() {
 
   return (
     <div className="mx-auto max-w-4xl text-left">
-      <div className="grid gap-3 rounded-3xl border border-slate-200/70 bg-white/60 p-3 shadow-sm sm:grid-cols-[1.1fr_1fr]">
+      <div className="grid rounded-2xl border border-slate-200 bg-white sm:grid-cols-[1.1fr_1fr]">
         {/* Le choix et le partage des 9,99 € */}
-        <div className="flex flex-col justify-center gap-5 rounded-2xl bg-blue-50/60 p-6 max-sm:gap-4 max-sm:p-4 sm:short:gap-4 sm:short:p-5">
+        <div className="flex flex-col justify-center gap-5 p-6 sm:p-8 max-sm:gap-4 max-sm:p-4 sm:short:gap-4 sm:short:p-6">
           <Choice label={t("patientsFollowed")} options={PATIENT_CHOICES} value={patients} onChange={setPatients} render={(n) => String(n)} />
           <div className="text-sm leading-snug text-slate-600">
             {pilot && (
-              <p className="mb-2 rounded-xl bg-white px-3 py-2 font-medium text-slate-900 shadow-sm">{t("pilot", { date: pilotEndLabel(locale) })}</p>
+              <p className="mb-2 text-base font-semibold text-slate-900">{t("pilot", { date: pilotEndLabel(locale) })}</p>
             )}
             <p>
               {t(pilot ? "patientPaysAfterPilot" : "patientPays", {
@@ -112,11 +112,11 @@ export default function KinePlans() {
         </div>
 
         {/* Ce que le kiné touche */}
-        <div className="relative flex flex-col justify-center rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm max-sm:p-4 sm:short:p-5">
+        <div className="relative flex flex-col justify-center border-slate-200 p-6 max-sm:border-t max-sm:p-4 sm:border-l sm:p-8 sm:short:p-6">
           <HandNote direction="down" className="absolute -right-3 -top-7 rotate-3 max-lg:hidden">
             {t("handNote")}
           </HandNote>
-          <p className="text-sm font-medium text-slate-500">{t("forYou")}</p>
+          <p className="text-sm font-medium text-slate-600">{t("forYou")}</p>
           <p className="flex items-baseline gap-2">
             <span className="font-display text-5xl font-semibold tracking-tight tabular-nums text-slate-900 max-sm:text-4xl" aria-live="polite">
               {t("amount", { value: euros(KINE_NET_CENTS * patients) })}
@@ -127,7 +127,7 @@ export default function KinePlans() {
           </p>
           <Link
             href={href}
-            className="mt-5 inline-flex w-fit items-center gap-1.5 rounded-full bg-blue-600 px-6 py-3 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700 active:scale-[0.97] sm:short:mt-4"
+            className="mt-5 inline-flex w-fit items-center gap-1.5 rounded-full bg-blue-600 px-6 py-3 text-sm font-medium text-white transition hover:bg-blue-700 active:scale-[0.97] sm:short:mt-4"
           >
             {SIGNUPS_OPEN ? t("createFreeAccount") : t("joinWaitlist")}
             <ArrowRight className="h-4 w-4" strokeWidth={2} />

@@ -67,14 +67,14 @@ export default function SiteFooter() {
           {/* Une ligne datée, tirée de l'historique réel du projet : montre un
               produit vivant, tenu par des gens (2026-10-10). À mettre à jour
               à chaque évolution visible. */}
-          <p className="mt-3 max-w-xs text-xs leading-relaxed text-slate-400">
-            {t.rich("changelog", { b: (c) => <span className="font-semibold text-slate-500">{c}</span> })}
+          <p className="mt-3 max-w-xs text-xs leading-relaxed text-slate-500">
+            {t.rich("changelog", { b: (c) => <span className="font-semibold text-slate-600">{c}</span> })}
           </p>
         </div>
 
         {COLUMNS.map((col) => (
           <div key={col.title}>
-            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-slate-400">
+            <p className="text-sm font-semibold text-slate-900">
               {t(`columns.${col.title}`)}
             </p>
             <ul className="mt-4 space-y-2.5">
@@ -98,7 +98,7 @@ export default function SiteFooter() {
 
       {articles.length > 0 && (
         <nav aria-label={t("links.guides")} className="mx-auto max-w-6xl px-6 pb-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.15em] text-slate-400">{t("links.guides")}</p>
+          <p className="text-sm font-semibold text-slate-900">{t("links.guides")}</p>
           <ul className="mt-4 grid gap-x-10 gap-y-2.5 sm:grid-cols-2">
             {articles.map(({ path, page }) => (
               <li key={path}>
@@ -116,19 +116,19 @@ export default function SiteFooter() {
           {/* Sélecteur de langue sur téléphone seulement : l'en-tête n'a pas
               la place à cette largeur (PC et tablette : dans l'en-tête). */}
           <LanguageSwitcher className="mx-auto mb-2 sm:hidden" />
-          <p className="text-center text-xs text-slate-400 sm:text-left">
+          <p className="text-center text-xs text-slate-500 sm:text-left">
             {t("copyright")}
             {/* Pages officielles d'EasyPhysio (aussi dans SAME_AS, lib/seo/structuredData.ts) :
                 relie la marque à ses profils pour Google. Nom propre, non traduit. */}
             {SAME_AS.map((url) => (
-              <a key={url} href={url} target="_blank" rel="me noopener noreferrer" className="ml-3 underline hover:text-slate-600">
+              <a key={url} href={url} target="_blank" rel="me noopener noreferrer" className="ml-3 underline hover:text-slate-700">
                 {new URL(url).hostname.replace(/^www\./, "").replace(/\.com$/, "").replace(/^linkedin$/, "LinkedIn").replace(/^instagram$/, "Instagram")}
               </a>
             ))}
           </p>
-          <p className="text-center text-[11px] italic text-slate-300 sm:text-right">
+          <p className="text-center text-xs text-slate-500 sm:text-right">
             {t("illustrations")}{" "}
-            <a href="https://injurymap.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-400">
+            <a href="https://injurymap.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-700">
               Injurymap
             </a>{" "}
             (CC BY 4.0)
