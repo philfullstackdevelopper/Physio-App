@@ -42,7 +42,7 @@ if (!process.stdin.isTTY) {
   console.log("Run this in a terminal window.");
   process.exit(1);
 }
-console.log("\nMailbox: contact@easyphysio.fr (OVH / Zimbra)");
+console.log("\nMailbox: philippe@easy-physio.fr (OVH / Zimbra)");
 const password = await readHidden("Type the mailbox password, then press Enter (it stays hidden): ");
 if (!password) {
   console.log("Nothing typed. Nothing was changed.");
@@ -50,7 +50,7 @@ if (!password) {
 }
 // Every character is written as %XX, so any symbol in the password works.
 const code = [...Buffer.from(password, "utf8")].map((b) => `%${b.toString(16).padStart(2, "0").toUpperCase()}`).join("");
-const url = `smtps://contact%40easyphysio.fr:${code}@ssl0.ovh.net:465`;
+const url = `smtps://philippe%40easy-physio.fr:${code}@smtp.mail.ovh.net:465`;
 
 console.log("Testing the mailbox...");
 const env = { ...process.env, SMTP_URL: url, MAIL_TEST_TO: process.argv[2] ?? "" };
