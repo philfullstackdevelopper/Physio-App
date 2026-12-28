@@ -12,19 +12,29 @@
 // passe ne passe jamais par le code ni par Claude. Expéditeur affiché :
 // EMAIL_FROM (par défaut « EasyPhysio <contact@easyphysio.fr> »).
 //
-// Sans SMTP_URL : emailSendingConfigured() est faux et l'appelant garde
+// Plus simple : SMTP_PASSWORD seul (le mot de passe tel quel, sans codage) ; la
+// boîte est alors contact@easyphysio.fr chez OVH. SMTP_URL passe avant.
+//
+// Sans SMTP_URL ni SMTP_PASSWORD : emailSendingConfigured() est faux et l'appelant garde
 // l'ancien comportement (e-mail de Clerk). SERVEUR UNIQUEMENT.
 // =============================================================================
 import "server-only";
 import nodemailer from "nodemailer";
 
 export function emailSendingConfigured(): boolean {
-  return !!process.env.SMTP_URL;
+  return !!(process.env.SMTP_URL || process.env.SMTP_PASSWORD);
 }
 
 let transport: nodemailer.Transporter | null = null;
 function getTransport(): nodemailer.Transporter {
-  transport ??= nodemailer.createTransport(process.env.SMTP_URL as string);
+  transport ??= process.env.SMTP_URL
+    ? nodemailer.createTransport(process.env.SMTP_URL)
+    : nodemailer.createTransport({
+        host: "ssl0.ovh.net",
+        port: 465,
+        secure: true,
+        auth: { user: "contact@easyphysio.fr", pass: process.env.SMTP_PASSWORD },
+      });
   return transport;
 }
 
