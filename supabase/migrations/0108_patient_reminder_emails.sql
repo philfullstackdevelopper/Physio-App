@@ -1,7 +1,8 @@
 -- =============================================================================
 -- EasyPhysio — Migration 0108 : rappels par e-mail aux patients
 --
--- À appliquer avec :
+-- APPLIQUÉE sur Scalingo le 2026-12-28 (accord de Philippe, essai à blanc avant).
+-- Commande utilisée :
 --   node scripts/migrate.mjs --only 0108_patient_reminder_emails.sql
 -- Rejouable sans risque (if not exists / create or replace / drop policy if exists).
 --
