@@ -30,7 +30,7 @@
     "s6": "These terms are governed by French law.",
     "s7Title": "7. Contact",
     "s7": "If you have any questions, contact us from your account.",
-    "s3Pilot": "<b>Pilot phase:</b> until {date} inclusive, access to the platform is free for all patients, with no bank card; neither of the two payments above is charged during this period. When it ends, access continues only if the patient chooses one of the offers; nothing is charged without that choice."
+    "s3Pilot": "<b>Launch offer:</b> for every patient who subscribes up to and including {date}, the first month (30 days) is free; neither of the two payments above is charged during that month. The patient can cancel at any time during this period without paying anything, including when they chose an offer with a commitment. A patient who was granted free access without a card before 28 December 2026 keeps it until the date shown in their account."
   },
   "privacy": {
     "_review": "Draft translation — needs review by a lawyer before launch",

@@ -33,7 +33,7 @@ export const ASIA_ENGLISH_PAGES: readonly CountryPage[] = [
       },
       {
         heading: "What does it cost?",
-        paragraphs: ["The physiotherapist pays nothing: no subscription and no patient limit. Until {pilot} patients pay nothing either. After that each patient pays for access, in euros: see [pricing](/tarifs)."],
+        paragraphs: ["The physiotherapist pays nothing: no subscription and no patient limit. Patients who join by {pilot} get their first month free ({trial} days free after that date) and can cancel anytime. Then each patient pays for access, in euros: see [pricing](/tarifs)."],
       },
       {
         heading: "When is it the wrong choice?",
@@ -77,7 +77,7 @@ export const ASIA_ENGLISH_PAGES: readonly CountryPage[] = [
       },
       {
         heading: "What does it cost?",
-        paragraphs: ["The physiotherapist pays nothing: no subscription and no patient limit. Until {pilot} patients pay nothing either. After that each patient pays for access, €{low} to €{high} a month depending on commitment, plus the price you set for your own programme (€{kine} suggested, and it can be €0). Compare that total with your own session fee before you offer it."],
+        paragraphs: ["The physiotherapist pays nothing: no subscription and no patient limit. Patients who join by {pilot} get their first month free ({trial} days free after that date) and can cancel anytime. Then each patient pays for access, €{low} to €{high} a month depending on commitment, plus the price you set for your own programme (€{kine} suggested, and it can be €0). Compare that total with your own session fee before you offer it."],
       },
       {
         heading: "When is it the wrong choice?",

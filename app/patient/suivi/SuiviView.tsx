@@ -9,18 +9,18 @@ import SubmitButton from "@/components/SubmitButton";
 import {
   EARLY_ACCESS_PLAN_KEY,
   FRANCE_PRICING,
-  TRIAL_DAYS,
+  trialDays,
   isPlatformOfferKey,
   moneyLabel,
   monthlyTotalIn,
-  pilotEndLabel,
+  parisDateLabel,
   platformOfferIn,
   platformOffersIn,
   type CountryPricing,
   type PlatformOffer,
 } from "@/lib/billing/patientPlans";
 import { cancelPlan, changeCard, openInvoices, resumePlan } from "./actions";
-import { PATIENT_FREE_ACCESS_UNTIL } from "@/lib/launchFlags";
+import { FIRST_MONTH_FREE_UNTIL } from "@/lib/launchFlags";
 
 // « Mon suivi » (patient) — modèle définitif (Philippe, 2026-11-04 ;
 // lib/billing/patientPlans.ts). Trois offres côte à côte (empilées sur
@@ -62,8 +62,8 @@ export type SuiviViewProps = {
   canManageCard?: boolean;
   /** Monnaie et montants du pays du kiné (2026-11-18) ; défaut : France. */
   pricing?: CountryPricing;
-  /** Phase pilote en cours (fin ISO, lib/launchFlags.ts) : accès gratuit, pas d'écran de paiement. */
-  pilotUntil?: string | null;
+  /** Offre « 1 mois gratuit » en cours : accès gratuit, pas d'écran de paiement. */
+  freeUntil?: string | null;
 };
 
 const card = "rounded-2xl border border-line bg-surface p-5 shadow-sm max-sm:border-0 max-sm:p-4 max-sm:shadow-soft short:p-4";
@@ -111,7 +111,7 @@ export default function SuiviView({
   paymentNotice = null,
   canManageCard = false,
   pricing = FRANCE_PRICING,
-  pilotUntil = null,
+  freeUntil = null,
 }: SuiviViewProps) {
   const t = useTranslations("billing.suivi");
   const tf = useTranslations("billing.format");
@@ -154,12 +154,11 @@ export default function SuiviView({
     );
   }
 
-  // Phase pilote (Philippe, 2026-12-07) : accès gratuit pour tous jusqu'au
-  // 31 mars 2027. Pas de carte ni de bouton de paiement : on dit que c'est
-  // gratuit, puis on montre les offres normales, pour information. Le
-  // 1er avril 2027, l'écran des offres ci-dessous revient seul.
-  if (pilotUntil && !live) {
-    return <PilotFreeView pilotUntil={pilotUntil} pricing={pricing} />;
+  // Accès offert à ce patient (inscrit avant le 28 décembre 2026, ou compte de
+  // test) : ni carte ni bouton de paiement avant la fin ; on montre les offres
+  // normales, pour information. Ensuite, l'écran des offres revient seul.
+  if (freeUntil && !live) {
+    return <FreeAccessView freeUntil={freeUntil} pricing={pricing} />;
   }
 
   if (!live && kineReady) {
@@ -169,8 +168,8 @@ export default function SuiviView({
         trial={!subscription}
         refused={refused}
         error={sp.error}
-        reminderLabel={shortDay(daysFromNow(TRIAL_DAYS - 2), locale)}
-        firstChargeLabel={shortDay(daysFromNow(TRIAL_DAYS), locale)}
+        reminderLabel={shortDay(daysFromNow(trialDays() - 2), locale)}
+        firstChargeLabel={shortDay(daysFromNow(trialDays()), locale)}
         programmeReady={programmeReady}
         pricing={pricing}
         demo={demo}
@@ -325,17 +324,17 @@ export default function SuiviView({
   );
 }
 
-/** « Mon suivi » pendant la phase pilote : gratuit, puis les offres, pour information. Tient sur un écran. */
-function PilotFreeView({ pilotUntil, pricing }: { pilotUntil: string; pricing: CountryPricing }) {
+/** « Mon suivi » pendant un accès offert : gratuit, puis les offres, pour information. Tient sur un écran. */
+function FreeAccessView({ freeUntil, pricing }: { freeUntil: string; pricing: CountryPricing }) {
   const t = useTranslations("billing.suivi");
   const tp = useTranslations("billing.pilot");
   const tf = useTranslations("billing.format");
   const tOffer = useTranslations("billing.offers");
   const tPay = useTranslations("billing.paywall");
   const locale = useLocale() as Locale;
-  const date = pilotEndLabel(locale, true, pilotUntil);
-  // Accès offert au-delà du pilote (compte de test) : pas d'offres « ensuite ».
-  const showOffers = new Date(pilotUntil).getTime() <= new Date(PATIENT_FREE_ACCESS_UNTIL).getTime();
+  const date = parisDateLabel(freeUntil, locale);
+  // Accès offert plus long (compte de test) : pas d'offres « ensuite ».
+  const showOffers = new Date(freeUntil).getTime() <= new Date(FIRST_MONTH_FREE_UNTIL).getTime();
   const money = (cents: number) => moneyLabel(cents, pricing.currency, locale, (amount) => tf("eur", { amount }));
   return (
     <main className="bg-app-bg p-4 pt-5 max-sm:bg-transparent max-sm:pt-2 sm:min-h-dvh sm:p-8 short:sm:py-5">

@@ -35,7 +35,7 @@ export const NL_NORDICS_PAGES: readonly CountryPage[] = [
       {
         heading: "What does the patient pay?",
         paragraphs: [
-          "Until {pilot}, nothing. After that, €{low} to €{high} a month for access. The app also lets a physio set their own price for the programme (€{kine} by default). In the Netherlands, set it to €0 for now: no Dutch lawyer has confirmed to us that a physio may charge it. Payment is by bank card. After the pilot, a first subscription starts with {trial} free days.",
+          "The first month is free for patients who join by {pilot} ({trial} days free after that date), and they can cancel anytime. Then it is €{low} to €{high} a month for access. The app also lets a physio set their own price for the programme (€{kine} by default). In the Netherlands, set it to €0 for now: no Dutch lawyer has confirmed to us that a physio may charge it. Payment is by bank card.",
           "Treat this as a separate, out-of-pocket cost. EasyPhysio has no agreement with any Dutch health insurer and is not a way to declare treatments.",
           "Be careful with insured treatment. In April 2023 the Dutch Healthcare Authority (NZa) stated that care providers may not ask patients for an extra contribution for insured care, even a voluntary one. It did not rule on apps. Check with the NZa or your professional body whether the app's access fee is acceptable alongside their treatment.",
           "For the treatment itself, the basic health insurance covers physiotherapy only in some cases. Under 18, the first 9 treatments are covered, sometimes with an extension. From 18, only conditions on the chronic list are covered, and the patient pays the first 20 sessions. Supplementary insurance may cover more. Tariffs in physiotherapy are not fixed by the regulator, and you must tell patients clearly beforehand what care costs.",
@@ -66,7 +66,7 @@ export const NL_NORDICS_PAGES: readonly CountryPage[] = [
       },
     ],
     faq: [
-      { q: "Is there free exercise software for physiotherapists in the Netherlands?", a: "Yes. EasyPhysio costs the physio nothing. Until {pilot}, patients don't pay either. After that, the patient pays €{low} to €{high} a month for access. A physio can also set a price for the programme, and we advise €0 in the Netherlands for now." },
+      { q: "Is there free exercise software for physiotherapists in the Netherlands?", a: "Yes. EasyPhysio costs the physio nothing. Patients who join by {pilot} get their first month free. Then the patient pays €{low} to €{high} a month for access. A physio can also set a price for the programme, and we advise €0 in the Netherlands for now." },
       { q: "Is EasyPhysio available in Dutch?", a: "Yes. It is available in Dutch, English, French and German." },
       { q: "Do patients need to install anything?", a: "No. They open your link or QR code in their phone's browser." },
     ],

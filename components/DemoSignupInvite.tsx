@@ -5,7 +5,7 @@
 // presque aucun visiteur de la démo n'ouvrait l'inscription).
 //
 // L'offre est la vraie, rien d'inventé : gratuit pour le kiné, et gratuit pour
-// ses patients jusqu'à la fin de la phase pilote. Après cette date, la phrase
+// ses patients jusqu'à la fin de l'offre de lancement. Après cette date, la phrase
 // sur les patients disparaît toute seule. Deux moments :
 //  - DemoSignupDialog : le visiteur vient de faire quelque chose d'utile
 //    (enregistrer une séance, écrire à un patient…) et la démo ne garde rien ;
@@ -18,7 +18,7 @@ import { useEffect, useId, useRef } from "react";
 import Link from "next/link";
 import { X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { pilotEndLabel, pilotFreeAccessActive } from "@/lib/billing/patientPlans";
+import { firstMonthFreeLabel, firstMonthFreeActive } from "@/lib/billing/patientPlans";
 import type { Locale } from "@/i18n/locales";
 
 /** Inscription kiné : la démo s'adresse aux kinés, même côté patient. */
@@ -31,7 +31,7 @@ export type InviteTopic = "seance" | "patient" | "exercice" | "message" | "reven
 export function useDemoOffer(): string {
   const t = useTranslations("demo.invite");
   const locale = useLocale() as Locale;
-  return pilotFreeAccessActive() ? t("offerPilot", { date: pilotEndLabel(locale) }) : t("offer");
+  return firstMonthFreeActive() ? t("offerPilot", { date: firstMonthFreeLabel(locale) }) : t("offer");
 }
 
 function SignupLink({ embedded, onClick, className }: { embedded: boolean; onClick: () => void; className: string }) {

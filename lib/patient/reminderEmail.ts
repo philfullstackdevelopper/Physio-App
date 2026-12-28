@@ -1,6 +1,6 @@
 import "server-only";
 import { getTranslations } from "next-intl/server";
-import { patientFreeAccessUntil, patientMustSubscribe, type SubscriptionRow } from "@/lib/billing/patientPlans";
+import { patientMustSubscribe, type SubscriptionRow } from "@/lib/billing/patientPlans";
 import { getLocaleByAppId } from "@/lib/db/locale";
 import { getPool } from "@/lib/db/pool";
 import { emailSendingConfigured, sendPlainEmail } from "@/lib/email/send";
@@ -41,7 +41,7 @@ export async function sendReminderEmails(now: Date = new Date()): Promise<Remind
     const trialEndsAt = c.out_trial_ends_at ? new Date(c.out_trial_ends_at).toISOString() : null;
     const locked = patientMustSubscribe({
       kineSuspended: false,
-      freeAccessUntil: patientFreeAccessUntil(trialEndsAt),
+      freeAccessUntil: trialEndsAt,
       subscription: c.out_subscription,
       now,
     });

@@ -2,16 +2,15 @@ import { createClient } from "@/lib/supabase/server";
 import { requireUser } from "@/lib/supabase/require-user";
 import {
   FRANCE_PRICING,
-  TRIAL_DAYS,
+  trialDays,
   eurosFR,
   isLegacySubscription,
   isPlatformOfferKey,
   isPlatformSubscription,
   moneyLabel,
   monthlyTotalIn,
-  pilotEndLabel,
-  pilotFreeAccessActive,
-  patientFreeAccessUntil,
+  parisDateLabel,
+  ownFreeAccessActive,
   platformOffer,
   platformOffersIn,
   pricingForCountry,
@@ -58,14 +57,13 @@ export default async function CompteePage({
     ? new Date(sub.current_period_end as string).toLocaleDateString(intlTag(locale), { day: "numeric", month: "long" })
     : "";
 
-  // Phase pilote (2026-12-07) : accès gratuit jusqu'au 31 mars 2027, sans carte.
-  const pilot = !live && !refused && pilotFreeAccessActive();
-  // Date propre au patient : un compte de test peut être gratuit plus longtemps.
-  const freeUntil = patientFreeAccessUntil((patient?.trial_ends_at as string | null) ?? null) ?? undefined;
+  // Accès offert à ce patient (inscrit pendant le pilote, ou compte de test).
+  const freeUntil = (patient?.trial_ends_at as string | null) ?? null;
+  const free = !live && !refused && ownFreeAccessActive(freeUntil);
   const summary: FollowUpSummary = {
-    status: live ? "active" : refused ? "pending_card" : pilot ? "free" : "none",
-    line: pilot
-      ? t("lineFree", { date: pilotEndLabel(locale, true, freeUntil) })
+    status: live ? "active" : refused ? "pending_card" : free ? "free" : "none",
+    line: free
+      ? t("lineFree", { date: parisDateLabel(freeUntil!, locale) })
       : live
         ? sub!.cancel_at_period_end || legacy
           ? t("lineAccessUntil", { date })
@@ -75,8 +73,8 @@ export default async function CompteePage({
         : refused
           ? t("lineRefused")
           : pricing.currency === "eur"
-            ? t("lineNone", { days: TRIAL_DAYS, price: eurosFR(lowestTotal, locale) })
-            : t("lineNoneAmount", { days: TRIAL_DAYS, price: moneyLabel(lowestTotal, pricing.currency, locale, (a) => a) }),
+            ? t("lineNone", { days: trialDays(), price: eurosFR(lowestTotal, locale) })
+            : t("lineNoneAmount", { days: trialDays(), price: moneyLabel(lowestTotal, pricing.currency, locale, (a) => a) }),
   };
 
   // Appli mobile : pas de carte « Mon suivi » avec ses prix (règles d'Apple / Google).

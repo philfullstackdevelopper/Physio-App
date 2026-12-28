@@ -90,7 +90,7 @@
     "createFreeAccount": "Maak mijn gratis account",
     "joinWaitlist": "Op de wachtlijst",
     "footnote": "Gratis registreren, zonder verplichtingen, onbeperkt aantal patiënten. Je betaalt nooit aan EasyPhysio.",
-    "pilot": "Pilotfase: gratis toegang voor je patiënten tot {date}, zonder bankkaart. Je honorarium start daarna.",
+    "pilot": "1 maand gratis voor elke patiënt die start tot en met {date}, altijd opzegbaar.",
     "patientPaysAfterPilot": "Daarna betaalt elke patiënt €{low} tot €{high} per maand, afhankelijk van de looptijd, in twee delen:"
   },
   "faq": {
@@ -114,7 +114,7 @@
     "q7": "Ik ben behandelaar: hoe probeer ik het met mijn patiënten?",
     "a7Open": "Maak je fysio-account, stel een eerste programma samen uit de oefenbibliotheek, koppel je Stripe-account om rechtstreeks door je patiënten te worden betaald, en nodig ze daarna uit. Ze krijgen toegang zonder iets anders te installeren dan de app op hun telefoon.",
     "a7Waitlist": "EasyPhysio wordt getest: schrijf je onder aan deze pagina in op de wachtlijst, dan schrijven we je als we opengaan. Daarna maak je je fysio-account, stel je een eerste programma samen uit de oefenbibliotheek, koppel je je Stripe-account om rechtstreeks door je patiënten te worden betaald, en nodig je ze uit. Ze krijgen toegang zonder iets anders te installeren dan de app op hun telefoon.",
-    "a6Pilot": "Gratis toegang voor patiënten tot {date}: niets te betalen, geen bankkaart nodig. Daarna:"
+    "a6Pilot": "De eerste maand is gratis voor elke patiënt die start tot en met {date}, en altijd opzegbaar. Bij het aanmelden wordt een kaart gevraagd; voor het einde van de gratis maand wordt niets afgeschreven. In detail:"
   },
   "testimonials": {
     "julien": {
@@ -570,7 +570,7 @@
     "questions": {
       "pay": {
         "q": "Wie betaalt?",
-        "aPilot": "Tot {date} niemand. Daarna betaalt de patiënt voor toegang tot EasyPhysio, van {low} tot {high} per maand, afhankelijk van de looptijd. Jij bepaalt vrij de prijs van je programma, ook €0, en wij houden daar niets van in. In Nederland en België: zet je prijs voorlopig op €0 (nog niet door een lokale jurist bevestigd).",
+        "aPilot": "De eerste maand is gratis voor elke patiënt die start tot en met {date}. De patiënt betaalt voor toegang tot EasyPhysio, van {low} tot {high} per maand, afhankelijk van de looptijd. Jij bepaalt vrij de prijs van je programma, ook €0, en wij houden daar niets van in. In Nederland en België: zet je prijs voorlopig op €0 (nog niet door een lokale jurist bevestigd).",
         "a": "De patiënt betaalt voor toegang tot EasyPhysio, van {low} tot {high} per maand, afhankelijk van de looptijd. Jij bepaalt vrij de prijs van je programma, ook €0, en wij houden daar niets van in. In Nederland en België: zet je prijs voorlopig op €0 (nog niet door een lokale jurist bevestigd)."
       },
       "legal": {
@@ -689,7 +689,7 @@
     "metaDescription": "€0 voor de fysio, geen abonnement, onbeperkt aantal patiënten. Wat de patiënt betaalt per abonnement en wat de fysio ontvangt. Actuele prijzen in euro.",
     "title": "Wat kost EasyPhysio?",
     "answer": "EasyPhysio is gratis voor fysiotherapeuten: €0, geen abonnement, onbeperkt aantal patiënten. De patiënt betaalt voor toegang, €{low} tot €{high} per maand, afhankelijk van de looptijd, plus het programma van de fysio, voor de prijs die de fysio bepaalt (standaard €{kine}).",
-    "pilot": "Pilotfase: tot {date} is de toegang gratis voor elke patiënt, zonder bankkaart. De prijzen hieronder gelden daarna.",
+    "pilot": "Huidige aanbieding: eerste maand gratis voor elke patiënt die start tot en met {date}, altijd opzegbaar. De prijzen hieronder gelden daarna.",
     "demo": "Probeer de demo",
     "account": "Account maken",
     "updated": "Prijzen gecontroleerd op {date}",
@@ -798,7 +798,7 @@
     "metaDescription": "EasyPhysio is een app voor huiswerkoefeningen voor fysio’s, open sinds november 2026. Prijzen, gegevensopslag in Frankrijk, reviews, uitgever en beperkingen.",
     "title": "Wat is EasyPhysio?",
     "answer": "EasyPhysio is een Franse webapp waarmee fysiotherapeuten oefeningen met video voorschrijven en zien wat patiënten tussen de sessies doen. De app is gratis voor de fysio, met onbeperkt aantal patiënten, en gezondheidsgegevens staan in Frankrijk bij een aanbieder die gecertificeerd is voor gezondheidsgegevens (HDS).",
-    "pilot": "Pilotfase: tot {date} is de toegang gratis voor elke patiënt, zonder bankkaart.",
+    "pilot": "Huidige aanbieding: eerste maand gratis voor elke patiënt die start tot en met {date}, altijd opzegbaar.",
     "updated": "Informatie gecontroleerd op {date}",
     "demo": "Probeer de demo",
     "account": "Account maken",

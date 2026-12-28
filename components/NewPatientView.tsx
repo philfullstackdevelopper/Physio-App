@@ -16,10 +16,10 @@ export default function NewPatientView({
   seanceGroups = [],
   connectMissing = false,
   pricing = FRANCE_PRICING,
-  pilotEnd = null,
+  offerEnd = null,
 }: {
-  /** Phase pilote en cours : « 31 mars 2027 » (patients gratuits, rien à encaisser d'ici là). */
-  pilotEnd?: string | null;
+  /** Offre « 1 mois gratuit » en cours : « 31 mars 2027 » (patients gratuits, rien à encaisser d'ici là). */
+  offerEnd?: string | null;
   /** Monnaie et montant du pays du kiné (2026-11-18) ; défaut : France. */
   pricing?: CountryPricing;
   /** Paiements Stripe du kiné pas encore actifs : petit rappel, non bloquant. */
@@ -65,13 +65,13 @@ export default function NewPatientView({
           {/* Rappel sobre (audit du 2026-11-08) : vaut pour l'invitation par
               e-mail comme pour le QR code plus bas. N'empêche rien. */}
           {/* Programme offert (tarif 0) : rien à encaisser, pas de rappel Stripe. */}
-          {/* Phase pilote (2026-12-07) : le patient invité ne paie rien jusqu'au
+          {/* Offre de lancement (2026-12-07) : le patient invité ne paie rien jusqu'au
               31 mars 2027 ; remplace le rappel Stripe, sans urgence d'ici là. */}
-          {open && pilotEnd && (
+          {open && offerEnd && (
             <p className="-mt-3 mb-3 flex items-start gap-2 rounded-lg bg-ok-soft px-3 py-2 text-xs text-ink">
               <Gift className="mt-px h-3.5 w-3.5 shrink-0 text-ok" strokeWidth={1.75} />
               <span>
-                {t("pilotNotice", { date: pilotEnd })}
+                {t("pilotNotice", { date: offerEnd })}
                 {connectMissing && pricing.kineFollowUp > 0 && (
                   <>
                     {" "}
@@ -83,7 +83,7 @@ export default function NewPatientView({
               </span>
             </p>
           )}
-          {open && !pilotEnd && connectMissing && pricing.kineFollowUp > 0 && (
+          {open && !offerEnd && connectMissing && pricing.kineFollowUp > 0 && (
             <p className="mb-4 flex items-start gap-2 rounded-lg bg-warn-soft p-3 text-sm text-ink">
               <CreditCard className="mt-0.5 h-4 w-4 shrink-0 text-warn" strokeWidth={1.75} />
               <span>

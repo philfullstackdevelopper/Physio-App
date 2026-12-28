@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CalendarClock, Info } from "lucide-react";
 import { headers } from "next/headers";
 import { getLocale, getTranslations } from "next-intl/server";
-import { pilotEndLabel } from "@/lib/billing/patientPlans";
+import { parisDateLabel } from "@/lib/billing/patientPlans";
 import type { Locale } from "@/i18n/locales";
 import PatientNav from "@/components/PatientNav";
 import PatientAppOpening from "@/components/PatientAppOpening";
@@ -137,10 +137,10 @@ async function PatientLayoutInner({ children }: { children: React.ReactNode }) {
         )}
         {/* Dernier mois du pilote gratuit (Philippe, 2026-12-07) : une ligne
             sobre, à partir du 1er mars 2027, avec un lien vers les offres. */}
-        {gate.pilotEndingNotice && !inGuidedSession && !onSuiviPath && (
+        {gate.freeAccessEndsAt && !inGuidedSession && !onSuiviPath && (
           <p className="mx-4 mt-2 flex items-center gap-2 rounded-xl bg-brand-soft px-3 py-1.5 text-xs text-ink sm:mx-8 sm:mt-3">
             <CalendarClock className="h-3.5 w-3.5 shrink-0 text-brand" strokeWidth={2} />
-            <span className="min-w-0 flex-1">{tPilot("bannerText", { date: pilotEndLabel(locale, false) })}</span>
+            <span className="min-w-0 flex-1">{tPilot("bannerText", { date: parisDateLabel(gate.freeAccessEndsAt, locale, false) })}</span>
             {!inApp && (
               <Link href={SUIVI_PATH} className="shrink-0 font-semibold text-brand underline-offset-2 hover:underline">
                 {tPilot("bannerLink")}

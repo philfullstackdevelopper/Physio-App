@@ -91,7 +91,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
       },
     ],
     faq: [
-      { q: "Is there free exercise software for physios in the UK?", a: "Yes. MoveHealth by VALD is free, Rehab Guru has a free plan for up to 6 clients, and EasyPhysio (ours) costs the physio nothing with no client limit. With EasyPhysio, patients don't pay until {pilot}. After that, a patient pays €{low} to €{high} a month for access, plus the price you set for your programme." },
+      { q: "Is there free exercise software for physios in the UK?", a: "Yes. MoveHealth by VALD is free, Rehab Guru has a free plan for up to 6 clients, and EasyPhysio (ours) costs the physio nothing with no client limit. With EasyPhysio, patients who join by {pilot} get their first month free. Then a patient pays €{low} to €{high} a month for access, plus the price you set for your programme." },
       { q: "Will my patients pay in pounds?", a: "Prices are set in euros. At checkout, Stripe can show the patient the amount in pounds." },
       { q: "Do patients need to install anything?", a: "No. They open your link or QR code in their phone's browser." },
     ],
@@ -152,8 +152,8 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
       },
     ],
     faq: [
-      { q: "Is there other free exercise software I could use in Ireland?", a: "Yes. When we checked on 24/12/2026, VALD offered MoveHealth free, and Rehab Guru had a free plan for up to 6 clients. EasyPhysio has no client limit, but the patient pays for access after {pilot}." },
-      { q: "Do patients pay to use it?", a: "Not until {pilot}. After that, €{low} to €{high} a month depending on commitment, plus the price you set for your programme (€{kine} by default). There is a {trial}-day free trial." },
+      { q: "Is there other free exercise software I could use in Ireland?", a: "Yes. When we checked on 24/12/2026, VALD offered MoveHealth free, and Rehab Guru had a free plan for up to 6 clients. EasyPhysio has no client limit, but the patient pays for access after a free first month (offer for patients who join by {pilot}, {trial} days free after that)." },
+      { q: "Do patients pay to use it?", a: "The first month is free for patients who join by {pilot} ({trial} days free after that date), and they can cancel anytime. Then it is €{low} to €{high} a month depending on commitment, plus the price you set for your programme (€{kine} by default)." },
       { q: "Is it in English?", a: "Yes. The whole app is in English, French, German and Dutch, and each person picks their language." },
       { q: "Do patients need to install anything?", a: "No. They open your link or QR code in their phone's browser." },
     ],
@@ -210,7 +210,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
       },
     ],
     faq: [
-      { q: "Do patients pay to use it?", a: "Not until {pilot}. After that, €{low} to €{high} a month depending on commitment, plus the price you set for your programme (€{kine} by default, and it can be €0). There is a {trial}-day free trial." },
+      { q: "Do patients pay to use it?", a: "The first month is free for patients who join by {pilot} ({trial} days free after that date), and they can cancel anytime. Then it is €{low} to €{high} a month depending on commitment, plus the price you set for your programme (€{kine} by default, and it can be €0)." },
       { q: "How many physiotherapists work in Malta?", a: "World Physiotherapy lists 724 practising physiotherapists, or 12.73 per 10,000 people. It also marks direct access as permitted, so a patient can see a physio without a referral." },
       { q: "Do patients need to install anything?", a: "No. They open your link or QR code in their phone's browser." },
     ],
@@ -248,7 +248,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
       },
       {
         heading: "Can you charge a GeSY patient for it?",
-        paragraphs: ["We have not found an official text that settles it. Before you ask a GeSY beneficiary for any extra payment, check your contract with the Health Insurance Organisation. Until then, leave your programme price at €0. After {pilot} the patient still pays EasyPhysio for access, which is a separate service."],
+        paragraphs: ["We have not found an official text that settles it. Before you ask a GeSY beneficiary for any extra payment, check your contract with the Health Insurance Organisation. Until then, leave your programme price at €0. After the free trial the patient still pays EasyPhysio for access, which is a separate service."],
       },
       {
         heading: "Where does patient data go?",
@@ -264,7 +264,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
       },
     ],
     faq: [
-      { q: "Do patients pay to use it?", a: "Not until {pilot}. After that, €{low} to €{high} a month depending on commitment, plus the price you set for your programme (€{kine} by default, and it can be €0). There is a {trial}-day free trial." },
+      { q: "Do patients pay to use it?", a: "The first month is free for patients who join by {pilot} ({trial} days free after that date), and they can cancel anytime. Then it is €{low} to €{high} a month depending on commitment, plus the price you set for your programme (€{kine} by default, and it can be €0)." },
       { q: "Can a patient see a physio in Cyprus without a referral?", a: "In private practice, yes: World Physiotherapy marks direct access as permitted there only. For GeSY, Cyprus Profile wrote in 2021 that a personal doctor or a specialist must refer the patient." },
       { q: "Do patients need to install anything?", a: "No. They open your link or QR code in their phone's browser." },
     ],

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { SignIn } from "@clerk/nextjs";
 import LoginForm from "@/components/LoginForm";
+import AfterHydration from "@/components/AfterHydration";
+import Spinner from "@/components/Spinner";
 import AuthFrame from "@/components/AuthFrame";
 import { nativeAppClerkElements, plainClerkElements } from "@/lib/clerk/compact";
 import { nativeAppPlatform } from "@/lib/app/nativeAppServer";
@@ -27,18 +29,23 @@ export default async function LoginPage({ params, searchParams }: Props) {
   const tLogin = await getTranslations("auth.login");
   // Doit tenir sur un seul écran, sans scroll, y compris sur le PC de Philippe
   // (zoom 150 % → ~1262×549).
+  // Retour de Google : dire que la connexion se fait, pas seulement un rond qui tourne.
+  const googleReturn = rest?.[0] === "sso-callback";
+  const tRedirect = await getTranslations("auth.redirect");
   return (
-    <AuthFrame>
+    <AuthFrame title={googleReturn ? tRedirect("signingIn") : undefined}>
       {clerkStep ? (
+        <AfterHydration fallback={<Spinner label={tRedirect("signingIn")} />}>
         <SignIn
           fallbackRedirectUrl="/apres-connexion"
           signUpUrl="/signup/kine"
           appearance={{
             // Sous-titre masqué : « pour continuer vers My Application » (nom
             // d'appli Clerk par défaut).
-            elements: { ...plainClerkElements, headerSubtitle: "hidden", ...(inApp ? nativeAppClerkElements : {}) },
+            elements: { ...plainClerkElements, headerSubtitle: "hidden", ...(googleReturn ? { footer: { display: "none" } } : {}), ...(inApp ? nativeAppClerkElements : {}) },
           }}
         />
+        </AfterHydration>
       ) : (
         <LoginForm showGoogle={!inApp} />
       )}

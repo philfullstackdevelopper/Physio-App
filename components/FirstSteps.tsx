@@ -19,14 +19,14 @@ export default function FirstSteps({
   steps,
   maxPrice,
   trialDays,
-  pilotEnd = null,
+  offerEnd = null,
 }: {
   steps: FirstStep[];
   /** « 500 € » dans la monnaie du kiné. */
   maxPrice: string;
   trialDays: number;
-  /** Phase pilote en cours : « 31 mars 2027 » (accès gratuit pour les patients jusque-là). */
-  pilotEnd?: string | null;
+  /** Offre « 1 mois gratuit » en cours : « 31 mars 2027 » (accès gratuit pour les patients jusque-là). */
+  offerEnd?: string | null;
 }) {
   const t = useTranslations("dashboard.home.firstSteps");
   const [hidden, setHidden] = useState(false);
@@ -57,11 +57,11 @@ export default function FirstSteps({
           <ChevronDown className="h-3.5 w-3.5 shrink-0 text-brand transition-transform group-open:rotate-180" strokeWidth={1.75} />
         </summary>
         <ul className="mt-1.5 grid gap-x-6 gap-y-1 text-xs leading-snug text-muted sm:grid-cols-2">
-          {/* Phase pilote (2026-12-07) : le 3e point dit que rien n'est prélevé avant la fin. */}
-          {(["pay1", "pay2", pilotEnd ? "payPilot" : "pay3", "pay4"] as const).map((k) => (
+          {/* Offre de lancement (2026-12-07) : le 3e point dit que rien n'est prélevé avant la fin. */}
+          {(["pay1", "pay2", offerEnd ? "payPilot" : "pay3", "pay4"] as const).map((k) => (
             <li key={k} className="flex gap-1.5">
               <span aria-hidden className="mt-[0.4rem] h-1 w-1 shrink-0 rounded-full bg-muted/60" />
-              <span>{t(k, { max: maxPrice, days: trialDays, date: pilotEnd ?? "" })}</span>
+              <span>{t(k, { max: maxPrice, days: trialDays, date: offerEnd ?? "" })}</span>
             </li>
           ))}
         </ul>

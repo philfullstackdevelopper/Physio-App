@@ -89,7 +89,7 @@
     "createFreeAccount": "Créer mon compte gratuit",
     "joinWaitlist": "Rejoindre la liste d'attente",
     "footnote": "Inscription gratuite, sans engagement, patients illimités. Vous ne payez jamais EasyPhysio.",
-    "pilot": "Phase pilote : accès gratuit pour vos patients jusqu'au {date}, sans carte bancaire. Vos honoraires démarrent ensuite.",
+    "pilot": "1 mois gratuit pour chaque patient inscrit jusqu'au {date}, annulable à tout moment.",
     "patientPaysAfterPilot": "Ensuite, chaque patient paie de {low} à {high} € par mois selon son engagement, en deux parts :"
   },
   "faq": {
@@ -112,7 +112,7 @@
     "q7": "Je suis praticien : comment essayer avec mes patients ?",
     "a7Open": "Créez votre compte praticien, composez un premier programme depuis la bibliothèque d'exercices, connectez votre compte Stripe pour être payé directement par vos patients, puis invitez-les. Ils recevront leur accès sans rien installer d'autre que l'app sur leur téléphone.",
     "a7Waitlist": "EasyPhysio est en phase de test : inscrivez-vous sur la liste d'attente en bas de cette page, nous vous écrivons à l'ouverture. Ensuite, créez votre compte praticien, composez un premier programme depuis la bibliothèque d'exercices, connectez votre compte Stripe pour être payé directement par vos patients, puis invitez-les. Ils recevront leur accès sans rien installer d'autre que l'app sur leur téléphone.",
-    "a6Pilot": "Accès gratuit pour les patients jusqu'au {date} : rien à payer, aucune carte bancaire demandée. Ensuite :"
+    "a6Pilot": "Le premier mois est gratuit pour tout patient inscrit jusqu'au {date}, annulable à tout moment. La carte est demandée à l'inscription et rien n'est prélevé avant la fin du mois gratuit. En détail :"
   },
   "testimonials": {
     "julien": {
@@ -566,7 +566,7 @@
     "questions": {
       "pay": {
         "q": "Qui paie ?",
-        "aPilot": "Personne jusqu'au {date}. Ensuite, le patient paie son accès à EasyPhysio, de {low} à {high} par mois selon son engagement. Vous fixez librement le prix de votre programme, 0 € compris, et nous ne prenons rien dessus.",
+        "aPilot": "Le premier mois est gratuit pour chaque patient inscrit jusqu'au {date}. Ensuite, le patient paie son accès à EasyPhysio, de {low} à {high} par mois selon son engagement. Vous fixez librement le prix de votre programme, 0 € compris, et nous ne prenons rien dessus.",
         "a": "Le patient paie son accès à EasyPhysio, de {low} à {high} par mois selon son engagement. Vous fixez librement le prix de votre programme, 0 € compris, et nous ne prenons rien dessus."
       },
       "legal": {
@@ -683,7 +683,7 @@
     "metaDescription": "0 € pour le kiné, sans abonnement ni limite de patients. Ce que paie le patient, offre par offre, et ce que touche le kiné. Prix en euros, tenus à jour.",
     "title": "Combien coûte EasyPhysio ?",
     "answer": "EasyPhysio est gratuit pour le kiné : 0 €, sans abonnement ni limite de patients. Le patient paie son accès, {low} € à {high} € par mois selon l'engagement, plus le programme de son kiné, au prix que celui-ci fixe ({kine} € par défaut).",
-    "pilot": "Phase pilote : jusqu'au {date}, l'accès est gratuit pour tous les patients, sans carte bancaire. Les prix ci-dessous s'appliquent ensuite.",
+    "pilot": "Offre en cours : premier mois gratuit pour chaque patient inscrit jusqu'au {date}, annulable à tout moment. Les prix ci-dessous s'appliquent ensuite.",
     "demo": "Essayer la démo",
     "account": "Créer un compte",
     "updated": "Prix vérifiés le {date}",
@@ -791,7 +791,7 @@
     "metaDescription": "Application de suivi à domicile pour kinés, ouverte depuis novembre 2026. Prix, hébergement HDS en France, avis, éditeur et limites, le tout en une page.",
     "title": "EasyPhysio, c'est quoi ?",
     "answer": "EasyPhysio est une application web française qui permet au kiné de prescrire des exercices en vidéo et de suivre ce que son patient fait entre les séances. Elle est gratuite pour le kiné, sans limite de patients, et ses données de santé sont hébergées en France chez un hébergeur certifié HDS.",
-    "pilot": "Phase pilote : jusqu'au {date}, l'accès est gratuit pour tous les patients, sans carte bancaire.",
+    "pilot": "Offre en cours : premier mois gratuit pour chaque patient inscrit jusqu'au {date}, annulable à tout moment.",
     "updated": "Informations vérifiées le {date}",
     "demo": "Essayer la démo",
     "account": "Créer un compte",

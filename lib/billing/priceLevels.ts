@@ -6,7 +6,7 @@
 // Le modèle ne change pas : gratuit pour le kiné partout, le patient paie
 // l'accès, le kiné fixe son propre tarif s'il le souhaite. Seul le montant suit
 // le revenu du pays du KINÉ. Toujours en euros (Stripe affiche la monnaie du
-// patient). Rien n'est facturé pendant la phase pilote.
+// patient). Rien n'est facturé pendant l'offre de lancement.
 //
 // Règle : revenu par habitant (Banque mondiale, RNB par habitant, 2025 ou
 // dernière année publiée, lu le 2026-12-25) comparé à la France.

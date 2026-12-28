@@ -30,7 +30,7 @@
     "s6": "Diese Bedingungen unterliegen französischem Recht.",
     "s7Title": "7. Kontakt",
     "s7": "Bei Fragen kontaktieren Sie uns über Ihr Konto.",
-    "s3Pilot": "<b>Pilotphase:</b> Bis einschließlich {date} ist der Zugang zur Plattform für alle Patienten kostenlos und ohne Bankkarte; in diesem Zeitraum wird keine der beiden oben genannten Zahlungen abgebucht. Nach ihrem Ende läuft der Zugang nur weiter, wenn der Patient einen der Tarife wählt; ohne diese Wahl wird nichts abgebucht."
+    "s3Pilot": "<b>Startangebot:</b> Für jeden Patienten, der bis einschließlich {date} abschließt, ist der erste Monat (30 Tage) kostenlos; in diesem Monat wird keine der beiden oben genannten Zahlungen abgebucht. Der Patient kann in diesem Zeitraum jederzeit kündigen, ohne etwas zu zahlen, auch bei einem Tarif mit Bindung. Ein Patient, dem vor dem 28. Dezember 2026 ein kostenloser Zugang ohne Karte gewährt wurde, behält ihn bis zu dem in seinem Konto angezeigten Datum."
   },
   "privacy": {
     "_review": "Draft translation: needs review by a lawyer before launch",

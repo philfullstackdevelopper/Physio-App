@@ -90,7 +90,7 @@
     "createFreeAccount": "Create my free account",
     "joinWaitlist": "Join the waiting list",
     "footnote": "Free sign-up, no commitment, unlimited patients. You never pay EasyPhysio.",
-    "pilot": "Pilot phase: free access for your patients until {date}, no bank card. Your fees start afterwards.",
+    "pilot": "1 month free for every patient who joins by {date}, cancel anytime.",
     "patientPaysAfterPilot": "After that, each patient pays €{low} to €{high} a month depending on commitment, in two parts:"
   },
   "faq": {
@@ -114,7 +114,7 @@
     "q7": "I'm a practitioner: how can I try it with my patients?",
     "a7Open": "Create your practitioner account, build a first programme from the exercise library, connect your Stripe account to be paid directly by your patients, then invite them. They'll get access without installing anything other than the app on their phone.",
     "a7Waitlist": "EasyPhysio is in testing: join the waiting list at the bottom of this page and we'll write to you when we open. Then create your practitioner account, build a first programme from the exercise library, connect your Stripe account to be paid directly by your patients, then invite them. They'll get access without installing anything other than the app on their phone.",
-    "a6Pilot": "Free access for patients until {date}: nothing to pay, no bank card asked. After that:"
+    "a6Pilot": "The first month is free for every patient who joins by {date}, and can be cancelled at any time. A card is asked at sign-up and nothing is charged before the free month ends. In detail:"
   },
   "testimonials": {
     "julien": {
@@ -570,7 +570,7 @@
     "questions": {
       "pay": {
         "q": "Who pays?",
-        "aPilot": "Nobody until {date}. After that, the patient pays for access to EasyPhysio, from {low} to {high} a month depending on their commitment. You set the price of your programme freely, €0 included, and we take nothing from it.",
+        "aPilot": "The first month is free for every patient who joins by {date}. After that, the patient pays for access to EasyPhysio, from {low} to {high} a month depending on their commitment. You set the price of your programme freely, €0 included, and we take nothing from it.",
         "a": "The patient pays for access to EasyPhysio, from {low} to {high} a month depending on their commitment. You set the price of your programme freely, €0 included, and we take nothing from it."
       },
       "legal": {
@@ -689,7 +689,7 @@
     "metaDescription": "€0 for the physio, no subscription, unlimited patients. What the patient pays under each plan, and what the physio receives. Up-to-date prices in euros.",
     "title": "How much does EasyPhysio cost?",
     "answer": "EasyPhysio is free for physiotherapists: €0, no subscription, unlimited patients. The patient pays for access, €{low} to €{high} a month depending on commitment, plus their physio's programme, at the price the physio sets (€{kine} by default).",
-    "pilot": "Pilot phase: until {date}, access is free for every patient, with no bank card. The prices below apply afterwards.",
+    "pilot": "Current offer: first month free for every patient who joins by {date}, cancel anytime. The prices below apply afterwards.",
     "demo": "Try the demo",
     "account": "Create an account",
     "updated": "Prices checked on {date}",
@@ -798,7 +798,7 @@
     "metaDescription": "Home exercise app for physios, open since November 2026. Pricing, health-data hosting in France, reviews, publisher and known limits, all on one page.",
     "title": "What is EasyPhysio?",
     "answer": "EasyPhysio is a French web app that lets physiotherapists prescribe video exercises and see what patients do between sessions. It is free for the physio, with unlimited patients, and health data is hosted in France by a provider certified for health data (HDS).",
-    "pilot": "Pilot phase: until {date}, access is free for every patient, with no bank card.",
+    "pilot": "Current offer: first month free for every patient who joins by {date}, cancel anytime.",
     "updated": "Information checked on {date}",
     "demo": "Try the demo",
     "account": "Create an account",

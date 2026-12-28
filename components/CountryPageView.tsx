@@ -3,7 +3,7 @@ import { CompareTable, RichText } from "@/components/GuideText";
 import JsonLd from "@/components/JsonLd";
 import ProductPage, { PRODUCT_PAGES_CHECKED, ProductSection } from "@/components/ProductPage";
 import { INTL_TAGS, type Locale } from "@/i18n/locales";
-import { eurosFR, FRANCE_PRICING, pilotEndLabel, TRIAL_DAYS } from "@/lib/billing/patientPlans";
+import { eurosFR, FRANCE_PRICING, firstMonthFreeLabel, STANDARD_TRIAL_DAYS } from "@/lib/billing/patientPlans";
 import { LEVEL_PRICES, priceLevel } from "@/lib/billing/priceLevels";
 import type { CountryPage } from "@/lib/content/countryPages";
 import { bilingualAlternates } from "@/lib/i18n/localizedPaths";
@@ -21,8 +21,8 @@ const fillWith = (code: string | undefined, locale: Locale) => {
     .replaceAll("{low}", eurosFR(Math.min(...access), locale))
     .replaceAll("{high}", eurosFR(Math.max(...access), locale))
     .replaceAll("{kine}", eurosFR(prices.kineFollowUp, locale))
-    .replaceAll("{trial}", String(TRIAL_DAYS))
-    .replaceAll("{pilot}", pilotEndLabel(locale));
+    .replaceAll("{trial}", String(STANDARD_TRIAL_DAYS))
+    .replaceAll("{pilot}", firstMonthFreeLabel(locale));
 };
 
 const plain = (text: string) => text.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1");

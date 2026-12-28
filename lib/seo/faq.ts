@@ -3,10 +3,10 @@ import {
   LOWEST_PLATFORM_CENTS,
   KINE_FOLLOW_UP_CENTS,
   PLATFORM_OFFERS,
-  TRIAL_DAYS,
+  trialDays,
   monthlyTotalCents,
-  pilotEndLabel,
-  pilotFreeAccessActive,
+  firstMonthFreeLabel,
+  firstMonthFreeActive,
 } from "@/lib/billing/patientPlans";
 import { SIGNUPS_OPEN } from "@/lib/launchFlags";
 import type { Locale } from "@/i18n/locales";
@@ -28,10 +28,10 @@ export function buildFaq(t: Translate, intlTag: string): { question: string; ans
       ? t("offerCommitmentFirst", { total, months: o.commitmentMonths })
       : t("offerCommitment", { total, months: o.commitmentMonths });
   });
-  // Phase pilote (2026-12-07) : « Accès gratuit … Ensuite : après 10 jours offerts… ».
+  // Offre de lancement (2026-12-07) : « Accès gratuit … Ensuite : après 7 jours offerts… ».
   const withPilot = (answer: string) =>
-    pilotFreeAccessActive()
-      ? `${t("a6Pilot", { date: pilotEndLabel(intlTag.slice(0, 2) as Locale) })} ${answer.charAt(0).toLowerCase()}${answer.slice(1)}`
+    firstMonthFreeActive()
+      ? `${t("a6Pilot", { date: firstMonthFreeLabel(intlTag.slice(0, 2) as Locale) })} ${answer.charAt(0).toLowerCase()}${answer.slice(1)}`
       : answer;
   const offers = t("offersJoin", { head: parts.slice(0, -1).join(", "), last: parts[parts.length - 1] });
   return [
@@ -42,9 +42,9 @@ export function buildFaq(t: Translate, intlTag: string): { question: string; ans
     { question: t("q5"), answer: t("a5") },
     {
       question: t("q6"),
-      // Phase pilote (2026-12-07) : la réponse commence par la gratuité.
+      // Offre de lancement (2026-12-07) : la réponse commence par la gratuité.
       answer: withPilot(t("a6", {
-        trialDays: TRIAL_DAYS,
+        trialDays: trialDays(),
         offers,
         low: euros(LOWEST_PLATFORM_CENTS),
         high: euros(HIGHEST_PLATFORM_CENTS),

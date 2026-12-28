@@ -90,7 +90,7 @@
     "createFreeAccount": "Kostenloses Konto erstellen",
     "joinWaitlist": "Auf die Warteliste",
     "footnote": "Kostenlose Registrierung, keine Bindung, unbegrenzt viele Patienten. Sie zahlen nie etwas an EasyPhysio.",
-    "pilot": "Pilotphase: kostenloser Zugang für Ihre Patienten bis {date}, ohne Bankkarte. Ihr Honorar beginnt danach.",
+    "pilot": "1 Monat gratis für jeden Patienten, der bis {date} startet, jederzeit kündbar.",
     "patientPaysAfterPilot": "Danach zahlt jeder Patient je nach Bindung {low} bis {high} € pro Monat, in zwei Teilen:"
   },
   "faq": {
@@ -114,7 +114,7 @@
     "q7": "Ich bin Physio: Wie kann ich es mit meinen Patienten testen?",
     "a7Open": "Erstellen Sie Ihr Physio-Konto, bauen Sie aus der Übungsbibliothek ein erstes Programm, verbinden Sie Ihr Stripe-Konto, um direkt von Ihren Patienten bezahlt zu werden, und laden Sie sie dann ein. Sie erhalten Zugang und müssen auf dem Handy nichts außer der App installieren.",
     "a7Waitlist": "EasyPhysio wird gerade getestet: Tragen Sie sich unten auf dieser Seite in die Warteliste ein, wir schreiben Ihnen zum Start. Dann erstellen Sie Ihr Physio-Konto, bauen aus der Übungsbibliothek ein erstes Programm, verbinden Ihr Stripe-Konto, um direkt von Ihren Patienten bezahlt zu werden, und laden sie ein. Sie erhalten Zugang und müssen auf dem Handy nichts außer der App installieren.",
-    "a6Pilot": "Kostenloser Zugang für Patienten bis {date}: nichts zu zahlen, keine Bankkarte nötig. Danach:"
+    "a6Pilot": "Der erste Monat ist gratis für jeden Patienten, der bis {date} startet, und jederzeit kündbar. Die Karte wird bei der Anmeldung hinterlegt; vor Ende des Gratismonats wird nichts abgebucht. Im Einzelnen:"
   },
   "testimonials": {
     "julien": {
@@ -570,7 +570,7 @@
     "questions": {
       "pay": {
         "q": "Wer bezahlt?",
-        "aPilot": "Bis {date} niemand. Danach zahlt der Patient den Zugang zu EasyPhysio, je nach Bindung {low} bis {high} pro Monat. Den Preis Ihres Programms legen Sie frei fest, auch 0 €, und wir nehmen nichts davon.",
+        "aPilot": "Der erste Monat ist gratis für jeden Patienten, der bis {date} startet. Der Patient zahlt den Zugang zu EasyPhysio, je nach Bindung {low} bis {high} pro Monat. Den Preis Ihres Programms legen Sie frei fest, auch 0 €, und wir nehmen nichts davon.",
         "a": "Der Patient zahlt den Zugang zu EasyPhysio, je nach Bindung {low} bis {high} pro Monat. Den Preis Ihres Programms legen Sie frei fest, auch 0 €, und wir nehmen nichts davon."
       },
       "legal": {
@@ -689,7 +689,7 @@
     "metaDescription": "0 € für Physios, kein Abonnement, unbegrenzt viele Patienten. Was der Patient je Angebot zahlt und was der Physio erhält. Aktuelle Preise 2026 in Euro.",
     "title": "Was kostet EasyPhysio?",
     "answer": "EasyPhysio ist für Physios kostenlos: 0 €, kein Abonnement, unbegrenzt viele Patienten. Der Patient zahlt den Zugang, je nach Bindung {low} bis {high} € pro Monat, plus das Programm seines Physios zu dem Preis, den dieser festlegt (standardmäßig {kine} €).",
-    "pilot": "Pilotphase: Bis {date} ist der Zugang für alle Patienten kostenlos, ohne Bankkarte. Die Preise unten gelten danach.",
+    "pilot": "Aktuelles Angebot: erster Monat gratis für jeden Patienten, der bis {date} startet, jederzeit kündbar. Die Preise unten gelten danach.",
     "demo": "Demo testen",
     "account": "Konto erstellen",
     "updated": "Preise geprüft am {date}",
@@ -798,7 +798,7 @@
     "metaDescription": "Heimübungs-App für Physios, seit November 2026 verfügbar. Preise, Gesundheitsdaten-Hosting in Frankreich, Bewertungen, Anbieter und Grenzen auf einer Seite.",
     "title": "Was ist EasyPhysio?",
     "answer": "EasyPhysio ist eine französische Web-App, mit der Physiotherapeutinnen und Physiotherapeuten Video-Übungen verordnen und sehen, was Patienten zwischen den Einheiten tun. Sie ist für Physios kostenlos, mit unbegrenzt vielen Patienten, und Gesundheitsdaten werden in Frankreich bei einem für Gesundheitsdaten zertifizierten Anbieter (HDS) gehostet.",
-    "pilot": "Pilotphase: Bis {date} ist der Zugang für alle Patienten kostenlos, ohne Bankkarte.",
+    "pilot": "Aktuelles Angebot: erster Monat gratis für jeden Patienten, der bis {date} startet, jederzeit kündbar.",
     "updated": "Angaben geprüft am {date}",
     "demo": "Demo testen",
     "account": "Konto erstellen",

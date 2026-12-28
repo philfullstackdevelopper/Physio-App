@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { localizedHref } from "@/lib/i18n/localizedPaths";
-import { LogOut } from "lucide-react";
+import { LogOut, UserRound } from "lucide-react";
 import { LogoLockup } from "@/components/Logo";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { SIGNUPS_OPEN, WAITLIST_HREF } from "@/lib/launchFlags";
@@ -42,6 +42,11 @@ export default function SiteHeaderClient({ signedIn }: { signedIn: boolean }) {
   const lastY = useRef(0);
   const hideTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const isSignedIn = signedIn;
+  // Téléphone (2026-12-28) : la barre n'offrait que « Se connecter », même dans
+  // les guides où arrivent les kinés venus de Google. « Créer un compte » y est
+  // maintenant partout, sauf en haut de l'accueil, où il est déjà dans
+  // l'accroche juste en dessous. Se connecter devient alors une icône.
+  const accountOnPhone = localizedHref("/", locale) !== pathname || scrolled;
   const [signingOut, setSigningOut] = useState(false);
 
   // Déconnexion depuis la page d'accueil (Philippe, 2026-10-12 : « le bouton
@@ -114,8 +119,8 @@ export default function SiteHeaderClient({ signedIn }: { signedIn: boolean }) {
         }}
         className={`fixed left-1/2 z-50 -translate-x-1/2 ${
           scrolled
-            ? "top-3 rounded-full border border-blue-100/70 bg-white/70 px-6 py-3 shadow-lg shadow-blue-900/5 backdrop-blur-xl"
-            : "top-0 rounded-none border-b border-transparent bg-[#f6f8fd] px-6 py-4"
+            ? "top-3 rounded-full border border-blue-100/70 bg-white/70 px-6 py-3 max-sm:px-3 max-sm:py-2 shadow-lg shadow-blue-900/5 backdrop-blur-xl"
+            : "top-0 rounded-none border-b border-transparent bg-[#f6f8fd] px-6 py-4 max-sm:px-4"
         }`}
       >
         {/* Pastille de 1000 px une fois défilé (au lieu de 1080 : trop de vide,
@@ -147,7 +152,7 @@ export default function SiteHeaderClient({ signedIn }: { signedIn: boolean }) {
             ))}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-3">
+          <div className="flex shrink-0 items-center gap-3 max-sm:gap-2">
             {/* Always visible and always functional: signed out, « Se
                 connecter » opens the Clerk login form; signed in, it becomes
                 « Mon espace » and goes straight to /dashboard (which itself
@@ -166,20 +171,32 @@ export default function SiteHeaderClient({ signedIn }: { signedIn: boolean }) {
               // Connexion : préparée d'avance. L'espace privé (données de santé) :
               // jamais chargé depuis une page publique, seulement au clic.
               prefetch={isSignedIn ? null : true}
+              aria-label={isSignedIn ? undefined : t("signIn")}
               className={`shrink-0 items-center justify-center whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition active:scale-[0.97] ${
+                !isSignedIn && accountOnPhone ? (scrolled ? "max-sm:hidden " : "max-sm:h-10 max-sm:w-10 max-sm:px-0 max-sm:py-0 max-[359px]:hidden ") : ""
+              }${
                 isSignedIn
                   ? "inline-flex bg-blue-600 text-white shadow-sm hover:bg-blue-700"
                   : "inline-flex border border-slate-300 bg-white/60 text-slate-700 hover:border-blue-200 hover:bg-white"
               }`}
             >
-              {isSignedIn ? t("mySpace") : t("signIn")}
+              {isSignedIn ? (
+                t("mySpace")
+              ) : (
+                <>
+                  {accountOnPhone && <UserRound className="h-[18px] w-[18px] sm:hidden" strokeWidth={1.75} aria-hidden />}
+                  <span className={accountOnPhone ? "max-sm:hidden" : undefined}>{t("signIn")}</span>
+                </>
+              )}
             </Link>
 
             {!isSignedIn && (
               <Link
                 href={SIGNUPS_OPEN ? "/signup/kine" : WAITLIST_HREF}
                 prefetch={SIGNUPS_OPEN}
-                className="hidden shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition active:scale-[0.97] hover:bg-blue-700 sm:inline-flex"
+                className={`shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition active:scale-[0.97] hover:bg-blue-700 max-sm:min-h-10 max-sm:px-3 max-sm:text-[13px] sm:inline-flex ${
+                  accountOnPhone ? "inline-flex" : "hidden"
+                }`}
               >
                 {SIGNUPS_OPEN ? t("createAccount") : t("waitlist")}
               </Link>

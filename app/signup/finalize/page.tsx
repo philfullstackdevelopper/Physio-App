@@ -78,7 +78,7 @@ export default async function SignupFinalizePage() {
   const to = await destination();
   // Le cookie du cabinet a servi : on l'efface (sinon une 2e inscription dans
   // le même navigateur, dans les 15 min, le réutiliserait).
-  return <ClientRedirect to={to} clearCookies={[PENDING_CABINET_COOKIE]} />;
+  return <ClientRedirect signup to={to} clearCookies={[PENDING_CABINET_COOKIE]} />;
 }
 
 async function destination(): Promise<string> {

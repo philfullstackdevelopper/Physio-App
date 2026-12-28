@@ -87,7 +87,7 @@
       "pay2": "Die komt rechtstreeks op je Stripe-account, met de honorariumnota op je naam. EasyPhysio neemt geen commissie.",
       "pay3": "De patiënt betaalt alleen in maanden waarin je het programma bijwerkt, nooit tijdens de proefperiode van {days} dagen.",
       "pay4": "De patiënt betaalt de toegang tot de app apart, aan EasyPhysio. Verhoog je je prijs, dan moet elke patiënt die eerst accepteren.",
-      "payPilot": "Pilotfase: gratis toegang voor je patiënten tot {date}, zonder kaart. Je prijs geldt daarna; tot dan wordt niets afgeschreven."
+      "payPilot": "1 maand gratis voor elke patiënt die start tot en met {date}. Daarna betaalt die jouw programma alleen in maanden waarin je het bijwerkt."
     }
   },
   "layout": {
@@ -191,7 +191,7 @@
     "connectLink": "Mijn betalingen activeren",
     "connectNoticeAmount": "Je Stripe-betalingen zijn nog niet geactiveerd: tot die tijd ontvang je de {amount} van je patiënten voor het programma niet (in maanden waarin je het bijwerkt).",
     "sentHint": "Uitnodiging verstuurd. Vindt je patiënt die niet, laat dan bij ‘Reclame’ (Gmail) of in de spammap kijken. Anders kan je patiënt je QR-code scannen.",
-    "pilotNotice": "Pilotfase: je patiënten gebruiken EasyPhysio gratis tot {date}, zonder bankkaart. Je prijs geldt daarna."
+    "pilotNotice": "De eerste maand is gratis voor deze patiënt bij een start tot en met {date}. De patiënt kiest een abonnement en slaat een kaart op; opzeggen kan altijd."
   },
   "patientActions": {
     "fillAll": "Vul alle velden in.",
