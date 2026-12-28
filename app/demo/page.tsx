@@ -25,6 +25,7 @@ export async function generateMetadata() {
 export default async function DemoPage() {
   const t = await getTranslations("demo.entry");
   const tMeta = await getTranslations("demo.meta");
+  const tShell = await getTranslations("demo.shell");
   return (
     <main className="relative min-h-dvh bg-slate-950">
       {/* Titre principal pour les moteurs et les lecteurs d'écran ; rien ne change à l'œil. */}
@@ -54,6 +55,14 @@ export default async function DemoPage() {
       />
       <Link href="/" prefetch aria-label={t("homeAria")} className="absolute left-4 top-4 z-10 flex items-center gap-2.5 lg:left-8 lg:top-8">
         <LogoLockup height={40} tone="light" />
+      </Link>
+      {/* Déjà convaincu : pas besoin de passer par la démo (2026-12-28). */}
+      <Link
+        href="/signup/kine"
+        prefetch
+        className="absolute right-4 top-4 z-10 flex h-10 items-center whitespace-nowrap rounded-full bg-white px-4 text-sm font-semibold text-slate-900 transition-colors hover:bg-blue-50 max-sm:px-3 max-sm:text-xs lg:right-8 lg:top-8"
+      >
+        {tShell("signup")}
       </Link>
 
       <div className="flex min-h-dvh flex-col lg:flex-row phone-land:flex-row">

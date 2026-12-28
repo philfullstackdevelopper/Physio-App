@@ -12,6 +12,7 @@ import { friendlyDbError } from "@/lib/format/dbError";
 import { trackServer } from "@/lib/analytics/serverTrack";
 import { alertKineSignup } from "@/lib/alerts/discord";
 import { instructorCountry, isCountryEnabled } from "@/lib/billing/countries";
+import { isDemoIntent } from "@/lib/signup/demoIntent";
 import { checkProfessionalId } from "@/lib/instructor/professionalId";
 
 // Fin de l'inscription kiné (2026-12-22) : prénom, nom, pays, et le numéro
@@ -78,5 +79,7 @@ export async function saveInstructorOnboarding(formData: FormData) {
   await alertKineSignup("terminee", { name: fullName });
   // Page de passage (chargement complet) plutôt qu'une navigation interne
   // vers /dashboard, qui pouvait laisser un écran blanc (2026-11-04).
-  redirect("/apres-connexion");
+  // Venu de la démo : /apres-connexion ouvre l'écran qu'il y utilisait.
+  const suite = formData.get("suite");
+  redirect(isDemoIntent(suite) ? `/apres-connexion?suite=${suite}` : "/apres-connexion");
 }

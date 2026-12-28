@@ -386,5 +386,23 @@
     "contributorTitle": "Contributeur EasyPhysio",
     "followUpLine": "3 mois · renouvelée le 4 février",
     "backHome": "Accueil"
+  },
+  "invite": {
+    "offerPilot": "Gratuit pour vous. Gratuit aussi pour vos patients jusqu'au {date}, sans carte bancaire.",
+    "offer": "Gratuit pour vous, sans carte bancaire.",
+    "notKept": "La démo ne garde rien. Dans votre compte, tout est enregistré et vos patients suivent leur programme sur leur téléphone.",
+    "steps": "Votre compte, puis votre nom et votre pays.",
+    "continue": "Continuer la démo",
+    "close": "Fermer",
+    "cardAria": "Créer un compte",
+    "title": {
+      "seance": "Préparez cette séance pour un vrai patient",
+      "patient": "Faites-le avec un de vos patients",
+      "exercice": "Composez votre propre liste d'exercices",
+      "message": "Écrivez à vos vrais patients",
+      "revenus": "Fixez le prix de vos programmes",
+      "patientSide": "Kiné ? Proposez cette appli à vos patients",
+      "visite": "Essayez avec un de vos patients"
+    }
   }
 }

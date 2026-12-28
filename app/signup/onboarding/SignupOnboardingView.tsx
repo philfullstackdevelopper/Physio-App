@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { ChevronDown } from "lucide-react";
 import AuthFrame from "@/components/AuthFrame";
+import DemoIntentField from "@/components/DemoIntentField";
 import SubmitButton from "@/components/SubmitButton";
 import { instructorCountry } from "@/lib/billing/countries";
 import { checkProfessionalId, professionalIdRule } from "@/lib/instructor/professionalId";
@@ -65,6 +66,7 @@ export default function SignupOnboardingView({
               }}
               className="mt-6 flex flex-col gap-4 short:mt-4 short:gap-3"
             >
+              <DemoIntentField />
               <div className="grid grid-cols-2 gap-3">
                 <label>
                   <span className="text-sm font-medium text-slate-700">{t("firstNameLabel")}</span>

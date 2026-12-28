@@ -1,13 +1,17 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { SignUp } from "@clerk/nextjs";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { ShieldCheck } from "lucide-react";
 import AuthFrame from "@/components/AuthFrame";
 import { nativeAppClerkElements, plainClerkElements } from "@/lib/clerk/compact";
+import { track } from "@/lib/analytics/track";
 import { CABINET_INVITE_COOKIE, CABINET_INVITE_MAX_AGE } from "@/lib/cabinet/inviteCookie";
+import { pilotEndLabel, pilotFreeAccessActive } from "@/lib/billing/patientPlans";
+import type { Locale } from "@/i18n/locales";
 import type { CabinetInviteInfo } from "@/lib/db/cabinets";
 
 // Inscription courte (Philippe, 2026-12-22, audit des inscriptions) : le compte
@@ -45,13 +49,32 @@ export default function KineSignupFlow({
   // (code reçu par e-mail…), Clerk change l'adresse et son titre, qui dit quoi
   // faire, revient à la place du nôtre.
   const start = usePathname() === "/signup/kine";
+  // L'offre, redite au moment de s'inscrire (Philippe, 2026-12-28) : même
+  // promesse que dans la démo. Disparaît seule à la fin de la phase pilote.
+  const locale = useLocale() as Locale;
+  const offer = pilotFreeAccessActive() ? tKine("offerPilot", { date: pilotEndLabel(locale) }) : tKine("steps");
+
+  // Combien commencent vraiment le formulaire (2026-12-28 : on ne savait pas si
+  // les visiteurs partaient avant ou pendant). Une fois, sans rien de saisi.
+  const started = useRef(false);
+  const begin = (moyen: "email" | "google") => {
+    if (started.current || !start) return;
+    started.current = true;
+    track("inscription_commencee", { moyen });
+  };
 
   return (
     <AuthFrame
       title={start ? (invite ? t("joinTitle", { name: invite.name }) : tKine("title")) : undefined}
-      subtitle={start ? (invite ? t("joinInvitedHelp") : tKine("steps")) : undefined}
+      subtitle={start ? (invite ? t("joinInvitedHelp") : offer) : undefined}
     >
-      <div className="mt-6 short:mt-4">
+      <div
+        className="mt-6 short:mt-4"
+        onInputCapture={() => begin("email")}
+        onClickCapture={(e) => {
+          if ((e.target as Element).closest(".cl-socialButtonsBlockButton, .cl-socialButtonsIconButton")) begin("google");
+        }}
+      >
         <SignUp
           fallbackRedirectUrl="/signup/finalize"
           signInUrl="/login"
@@ -59,6 +82,12 @@ export default function KineSignupFlow({
           fallback={<FormSkeleton label={tKine("loading")} google={!inApp} />}
         />
       </div>
+      {start && (
+        <p className="mt-2 text-balance text-center text-xs leading-snug text-slate-600 short:mt-1">
+          <ShieldCheck aria-hidden className="mr-1.5 inline h-3.5 w-3.5 align-[-2px]" strokeWidth={1.75} />
+          {tKine("hosting")}
+        </p>
+      )}
       {/* Un patient arrivé ici par erreur : même ligne que sur /login. */}
       {start && (
         <p className="mt-2 text-center text-xs leading-snug text-slate-500 lg:short:hidden">
