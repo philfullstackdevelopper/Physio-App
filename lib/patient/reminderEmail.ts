@@ -30,7 +30,9 @@ export type ReminderEmailResult = { candidates: number; sent: number; failed: nu
 
 export async function sendReminderEmails(now: Date = new Date()): Promise<ReminderEmailResult> {
   const result: ReminderEmailResult = { candidates: 0, sent: 0, failed: 0 };
-  if (!emailSendingConfigured()) return result;
+  // Interrupteur : rien ne part aux patients tant que PATIENT_REMINDER_EMAILS
+  // ne vaut pas "on" sur Scalingo, même si la boîte mail (SMTP_URL) est réglée.
+  if (process.env.PATIENT_REMINDER_EMAILS !== "on" || !emailSendingConfigured()) return result;
 
   const pool = getPool();
   const { rows } = await pool.query<Candidate>("select * from internal.reminder_email_candidates()");
