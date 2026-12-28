@@ -119,19 +119,6 @@ body {
 @keyframes skeletonIn { from { opacity: 0; } to { opacity: 1; } }
 .skeleton-late { animation: skeletonIn 0.15s ease-out 0.12s both; }
 
-/* Téléphone de l'accueil qui flotte doucement (components/PhoneMockup.tsx).
-   En CSS plutôt qu'avec motion : le navigateur l'anime seul, sans faire
-   travailler le JavaScript à chaque image (audit vitesse du 2026-11-25). */
-@keyframes ep-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
 @keyframes ringIn {
   from {
     stroke-dashoffset: var(--ring-total, 264);
@@ -244,15 +231,10 @@ body {
   100% { opacity: 1; }
 }
 
-/* Faint paper grain — an ambient background texture (colorless noise, tints
-   with whatever sits under it), kept subtle enough to read as tactile rather
-   than "background pattern." Shared by the dashboard's warm background and
-   the marketing site's cooler one. */
-.grain {
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-  background-size: 140px 140px;
-}
+/* Détails de finition (2026-12-28) : texte sélectionné et repère clavier aux
+   couleurs du site, au lieu des réglages par défaut du navigateur. */
+::selection { background: #cfdcfb; color: #0f2a5c; }
+:where(a, button, select, summary):focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
 
 /* ExerciseIllustration's 3-frame motion cross-fade. Global (not injected per
    component instance) — a workout screen can render this many times over,
