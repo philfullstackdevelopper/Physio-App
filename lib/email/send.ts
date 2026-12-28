@@ -28,8 +28,8 @@ function getTransport(): nodemailer.Transporter {
   return transport;
 }
 
-/** Envoie un e-mail en texte simple (`ics` : rendez-vous joint ; `copy` : copie dans notre boîte). Renvoie false en cas d'échec (détail dans les journaux). */
-export async function sendPlainEmail(p: { to: string; subject: string; text: string; ics?: string; copy?: boolean }): Promise<boolean> {
+/** Envoie un e-mail en texte simple (`ics` : rendez-vous joint ; `copy` : copie dans notre boîte ; `unsubscribeUrl` : bouton « Se désabonner » des messageries). Renvoie false en cas d'échec (détail dans les journaux). */
+export async function sendPlainEmail(p: { to: string; subject: string; text: string; ics?: string; copy?: boolean; unsubscribeUrl?: string }): Promise<boolean> {
   if (!emailSendingConfigured()) return false;
   try {
     const from = process.env.EMAIL_FROM || "EasyPhysio <contact@easyphysio.fr>";
@@ -40,6 +40,9 @@ export async function sendPlainEmail(p: { to: string; subject: string; text: str
       bcc: p.copy ? from : undefined,
       subject: p.subject,
       text: p.text,
+      headers: p.unsubscribeUrl
+        ? { "List-Unsubscribe": `<${p.unsubscribeUrl}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" }
+        : undefined,
       attachments: p.ics
         ? [{ filename: "easyphysio.ics", content: p.ics, contentType: "text/calendar; charset=utf-8" }]
         : undefined,

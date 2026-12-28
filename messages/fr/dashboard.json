@@ -390,6 +390,26 @@
     "body": "{greeting}\n\nIl y a du nouveau sur votre espace EasyPhysio.\n\nPour le voir, connectez-vous ici :\n{url}\n\nVous recevez ce message au plus une fois par jour, seulement quand quelque chose change.\n\nL’équipe EasyPhysio\nhttps://easyphysio.fr",
     "whatsapp": "{greeting}\n\nIl y a du nouveau sur votre espace EasyPhysio. Pour le voir :\n{url}"
   },
+  "sessionReminder": {
+    "subject": "Votre séance vous attend",
+    "hello": "Bonjour,",
+    "helloName": "Bonjour {name},",
+    "body": "{greeting}\n\nIl vous reste une séance à faire cette semaine sur EasyPhysio.\n\nPour l’ouvrir :\n{url}\n\nVous recevez ce rappel au plus deux fois par semaine. Pour ne plus le recevoir :\n{stopUrl}\n\nL’équipe EasyPhysio\nhttps://easyphysio.fr",
+    "pageMetaTitle": "Rappels par e-mail",
+    "askTitle": "Ne plus recevoir de rappels ?",
+    "askText": "Nous ne vous enverrons plus d’e-mail pour vous rappeler vos séances. Votre programme et votre compte ne changent pas.",
+    "stoppedTitle": "Les rappels sont arrêtés",
+    "stoppedText": "Vous ne recevrez plus d’e-mail de rappel. Votre programme reste disponible sur EasyPhysio.",
+    "resumedTitle": "Les rappels sont réactivés",
+    "resumedText": "Vous recevrez à nouveau un rappel, au plus deux fois par semaine, quand il vous reste une séance à faire.",
+    "errorTitle": "Le changement n’a pas été enregistré",
+    "errorText": "Réessayez dans un instant. Si cela ne marche toujours pas, écrivez à contact@easyphysio.fr.",
+    "invalidTitle": "Ce lien n’est pas valable",
+    "invalidText": "Ouvrez le lien complet depuis le dernier e-mail de rappel, ou écrivez à contact@easyphysio.fr.",
+    "stopButton": "Arrêter les rappels",
+    "resumeButton": "Réactiver les rappels",
+    "pending": "Enregistrement…"
+  },
   "push": {
     "messageFromPhysio": "Nouveau message de votre kiné.",
     "messageFromPatient": "Nouveau message d'un patient.",

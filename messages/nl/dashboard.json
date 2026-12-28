@@ -390,6 +390,26 @@
     "body": "{greeting}\n\nEr is iets nieuws in je EasyPhysio-account.\n\nLog hier in om het te bekijken:\n{url}\n\nJe krijgt dit bericht hooguit één keer per dag, alleen als er iets verandert.\n\nHet team van EasyPhysio\nhttps://easyphysio.fr",
     "whatsapp": "{greeting}\n\nEr is iets nieuws in je EasyPhysio-account. Bekijk het hier:\n{url}"
   },
+  "sessionReminder": {
+    "subject": "Je oefensessie staat klaar",
+    "hello": "Hallo,",
+    "helloName": "Hallo {name},",
+    "body": "{greeting}\n\nJe hebt deze week nog een oefensessie te doen op EasyPhysio.\n\nOpen je sessie hier:\n{url}\n\nJe krijgt deze herinnering hooguit twee keer per week. Wil je ze niet meer ontvangen:\n{stopUrl}\n\nHet team van EasyPhysio\nhttps://easyphysio.fr",
+    "pageMetaTitle": "Herinneringen per e-mail",
+    "askTitle": "Geen herinneringen meer ontvangen?",
+    "askText": "We sturen je dan geen e-mail meer om je aan je sessies te herinneren. Je programma en je account blijven hetzelfde.",
+    "stoppedTitle": "De herinneringen staan uit",
+    "stoppedText": "Je krijgt geen herinneringen meer per e-mail. Je programma blijft beschikbaar op EasyPhysio.",
+    "resumedTitle": "De herinneringen staan weer aan",
+    "resumedText": "Je krijgt weer hooguit twee keer per week een herinnering als je nog een sessie te doen hebt.",
+    "errorTitle": "De wijziging is niet opgeslagen",
+    "errorText": "Probeer het zo nog eens. Lukt het nog steeds niet, schrijf dan naar contact@easyphysio.fr.",
+    "invalidTitle": "Deze link is niet geldig",
+    "invalidText": "Open de volledige link uit je laatste herinnering, of schrijf naar contact@easyphysio.fr.",
+    "stopButton": "Herinneringen uitzetten",
+    "resumeButton": "Herinneringen weer aanzetten",
+    "pending": "Opslaan…"
+  },
   "push": {
     "messageFromPhysio": "Nieuw bericht van je fysio.",
     "messageFromPatient": "Nieuw bericht van een patiënt.",

@@ -390,6 +390,26 @@
     "body": "{greeting}\n\nEs gibt Neues in Ihrem EasyPhysio-Konto.\n\nZum Ansehen melden Sie sich hier an:\n{url}\n\nDiese Nachricht erhalten Sie höchstens einmal am Tag, und nur, wenn sich etwas ändert.\n\nDas EasyPhysio-Team\nhttps://easyphysio.fr",
     "whatsapp": "{greeting}\n\nEs gibt Neues in Ihrem EasyPhysio-Konto. Zum Ansehen:\n{url}"
   },
+  "sessionReminder": {
+    "subject": "Ihre Übungseinheit wartet auf Sie",
+    "hello": "Guten Tag,",
+    "helloName": "Guten Tag {name},",
+    "body": "{greeting}\n\nDiese Woche steht auf EasyPhysio noch eine Übungseinheit an.\n\nHier öffnen Sie sie:\n{url}\n\nSie erhalten diese Erinnerung höchstens zweimal pro Woche. So bestellen Sie sie ab:\n{stopUrl}\n\nDas EasyPhysio-Team\nhttps://easyphysio.fr",
+    "pageMetaTitle": "Erinnerungen per E-Mail",
+    "askTitle": "Keine Erinnerungen mehr erhalten?",
+    "askText": "Wir erinnern Sie dann nicht mehr per E-Mail an Ihre Übungseinheiten. Ihr Programm und Ihr Konto bleiben unverändert.",
+    "stoppedTitle": "Die Erinnerungen sind ausgeschaltet",
+    "stoppedText": "Sie erhalten keine Erinnerungen mehr per E-Mail. Ihr Programm bleibt auf EasyPhysio verfügbar.",
+    "resumedTitle": "Die Erinnerungen sind wieder eingeschaltet",
+    "resumedText": "Sie erhalten wieder höchstens zweimal pro Woche eine Erinnerung, wenn noch eine Übungseinheit ansteht.",
+    "errorTitle": "Die Änderung wurde nicht gespeichert",
+    "errorText": "Versuchen Sie es gleich noch einmal. Wenn es weiterhin nicht klappt, schreiben Sie an contact@easyphysio.fr.",
+    "invalidTitle": "Dieser Link ist ungültig",
+    "invalidText": "Öffnen Sie den vollständigen Link aus Ihrer letzten Erinnerung oder schreiben Sie an contact@easyphysio.fr.",
+    "stopButton": "Erinnerungen ausschalten",
+    "resumeButton": "Erinnerungen wieder einschalten",
+    "pending": "Wird gespeichert…"
+  },
   "push": {
     "messageFromPhysio": "Neue Nachricht von Ihrem Physio.",
     "messageFromPatient": "Neue Nachricht von einem Patienten.",

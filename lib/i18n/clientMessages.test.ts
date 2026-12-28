@@ -66,6 +66,7 @@ test("à propos", () => assertCovered(pagesUnder("app/a-propos"), GUIDES_MESSAGE
 test("fiches patients", () => assertCovered(pagesUnder("app/fiches-patients"), GUIDES_MESSAGES));
 test("tarifs", () => assertCovered(pagesUnder("app/tarifs"), PRICING_MESSAGES));
 test("chiffres", () => assertCovered(pagesUnder("app/chiffres-kinesitherapeutes"), STATS_MESSAGES));
+test("arrêt des rappels", () => assertCovered(pagesUnder("app/rappels"), ROOT_MESSAGES));
 test("connexion", () => assertCovered(pagesUnder("app/login"), LOGIN_MESSAGES));
 test("inscription", () => assertCovered(pagesUnder("app/signup"), SIGNUP_MESSAGES));
 
