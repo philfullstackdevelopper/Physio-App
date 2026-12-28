@@ -1,6 +1,6 @@
 // Vérifie la connexion à la boîte mail (SMTP_URL) et envoie un e-mail d'essai à
 // MAIL_TEST_TO s'il est donné. N'affiche jamais le mot de passe.
-// Lancé par scripts/regler-boite-mail.ps1.
+// Lancé par scripts/regler-boite-mail.mjs.
 import nodemailer from "nodemailer";
 
 const transport = nodemailer.createTransport(process.env.SMTP_URL);
