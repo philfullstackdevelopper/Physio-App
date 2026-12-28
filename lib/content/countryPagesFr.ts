@@ -77,7 +77,7 @@ export const COUNTRY_PAGES_FR: readonly CountryPage[] = [
       },
     ],
     faq: [
-      { q: "Existe-t-il un logiciel d'exercices gratuit pour les kinés belges ?", a: "Oui. EasyPhysio ne coûte rien au kiné. Jusqu'au {pilot}, le patient ne paie rien non plus. Ensuite, il paie {low} à {high} € par mois pour son accès, plus le prix que vous fixez pour votre programme." },
+      { q: "Existe-t-il un logiciel d'exercices gratuit pour les kinés belges ?", a: "Oui. EasyPhysio ne coûte rien au kiné. Le premier mois est offert au patient inscrit jusqu'au {pilot}. Ensuite, il paie {low} à {high} € par mois pour son accès, plus le prix que vous fixez pour votre programme." },
       { q: "La mutualité rembourse-t-elle EasyPhysio ?", a: "Non. L'accès à l'application n'est pas une prestation de l'INAMI. Dites-le au patient avant de l'inviter." },
       { q: "Le patient doit-il installer une application ?", a: "Non. Il ouvre votre lien ou votre QR code dans le navigateur de son téléphone." },
       { q: "Un patient peut-il venir sans prescription ?", a: "Pas encore sous le nouveau régime. Le projet d'arrêté royal de septembre 2026 n'était pas publié au 25 décembre, à notre connaissance. Détails : [kiné sans prescription en Belgique](/guides/kine-sans-prescription-belgique)." },
@@ -157,7 +157,7 @@ export const COUNTRY_PAGES_FR: readonly CountryPage[] = [
       },
     ],
     faq: [
-      { q: "Existe-t-il un logiciel d'exercices gratuit pour les physios suisses ?", a: "Oui. EasyPhysio ne coûte rien au physio. Jusqu'au {pilot}, le patient ne paie rien non plus. Ensuite, il paie {low} à {high} € par mois pour son accès, plus le prix que vous fixez pour votre programme." },
+      { q: "Existe-t-il un logiciel d'exercices gratuit pour les physios suisses ?", a: "Oui. EasyPhysio ne coûte rien au physio. Le premier mois est offert au patient inscrit jusqu'au {pilot}. Ensuite, il paie {low} à {high} € par mois pour son accès, plus le prix que vous fixez pour votre programme." },
       { q: "La caisse maladie rembourse-t-elle EasyPhysio ?", a: "Non, ne comptez pas dessus : l'accès à l'application est un achat du patient, pas une séance. Dites-le-lui avant de l'inviter." },
       { q: "Le patient doit-il installer une application ?", a: "Non. Il ouvre votre lien ou votre QR code dans le navigateur de son téléphone." },
     ],
@@ -199,7 +199,7 @@ export const COUNTRY_PAGES_FR: readonly CountryPage[] = [
       },
       {
         heading: "Que paie le patient ?",
-        paragraphs: ["Rien jusqu'au {pilot}. Ensuite, il paie son accès à l'application, {low} à {high} € par mois selon la durée choisie, avec {trial} jours d'essai la première fois. Le paiement se fait en euros : il faut une carte bancaire qui permet de payer à l'étranger.", "Vous ne pouvez pas faire payer votre programme par EasyPhysio : notre prestataire de paiement ne verse pas d'argent au Maroc. Le programme que vous composez est donc gratuit sur l'application."],
+        paragraphs: ["Le premier mois est offert pour toute inscription jusqu'au {pilot} ({trial} jours offerts après cette date), annulable à tout moment. Ensuite, il paie son accès à l'application, {low} à {high} € par mois selon la durée choisie. Le paiement se fait en euros : il faut une carte bancaire qui permet de payer à l'étranger.", "Vous ne pouvez pas faire payer votre programme par EasyPhysio : notre prestataire de paiement ne verse pas d'argent au Maroc. Le programme que vous composez est donc gratuit sur l'application."],
       },
       {
         heading: "Que demande la loi 09-08 pour les données de santé ?",
@@ -227,7 +227,7 @@ export const COUNTRY_PAGES_FR: readonly CountryPage[] = [
       },
     ],
     faq: [
-      { q: "Existe-t-il un logiciel d'exercices gratuit pour les kinés au Maroc ?", a: "Oui. EasyPhysio ne coûte rien au kiné. Jusqu'au {pilot}, le patient ne paie rien non plus. Ensuite, son accès coûte {low} à {high} € par mois." },
+      { q: "Existe-t-il un logiciel d'exercices gratuit pour les kinés au Maroc ?", a: "Oui. EasyPhysio ne coûte rien au kiné. Le premier mois est offert au patient inscrit jusqu'au {pilot}. Ensuite, son accès coûte {low} à {high} € par mois." },
       { q: "Les données de mes patients restent-elles au Maroc ?", a: "Non. Elles sont stockées en France, chez un hébergeur certifié pour les données de santé en droit français. Cette certification française ne remplace pas les formalités CNDP." },
       { q: "Le patient doit-il installer une application ?", a: "Non. Il ouvre votre lien ou votre QR code dans le navigateur de son téléphone." },
     ],

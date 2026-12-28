@@ -6,6 +6,8 @@ import { brandedHeaderTitle } from "@/lib/clerk/brandedTitle";
 import { compactClerkElements, nativeAppClerkElements } from "@/lib/clerk/compact";
 import { nativeAppPlatform } from "@/lib/app/nativeAppServer";
 import { auth, currentUser } from "@clerk/nextjs/server";
+import AfterHydration from "@/components/AfterHydration";
+import Spinner from "@/components/Spinner";
 import InvitationSignedInGate from "@/components/InvitationSignedInGate";
 import LoginExerciseShowcase from "@/components/LoginExerciseShowcase";
 import { getTranslations } from "next-intl/server";
@@ -51,6 +53,7 @@ export default async function PatientInvitationPage({
   const appElements = (await nativeAppPlatform()) ? nativeAppClerkElements : {};
   const t = await getTranslations("auth.invitation");
   const tShared = await getTranslations("auth.shared");
+  const tKine = await getTranslations("auth.signupKine");
   const kineTag = (c: ReactNode) => <span className="font-medium text-slate-700">{c}</span>;
   const kineHeadTag = (c: ReactNode) => <span className="text-blue-700">{c}</span>;
 
@@ -81,6 +84,7 @@ export default async function PatientInvitationPage({
             {userId ? (
               <InvitationSignedInGate email={signedInEmail} invitationUrl={invitationUrl} />
             ) : accountExists ? (
+              <AfterHydration fallback={<Spinner label={tKine("loading")} />}>
               <SignIn
                 fallbackRedirectUrl="/apres-connexion"
                 signUpUrl="/invitation"
@@ -97,7 +101,9 @@ export default async function PatientInvitationPage({
                   },
                 }}
               />
+              </AfterHydration>
             ) : (
+              <AfterHydration fallback={<Spinner label={tKine("loading")} />}>
               <SignUp
                 fallbackRedirectUrl="/apres-connexion"
                 signInUrl="/login"
@@ -105,6 +111,7 @@ export default async function PatientInvitationPage({
                   elements: { ...compactClerkElements, rootBox: "w-full", cardBox: "w-full", headerTitle: brandedHeaderTitle, ...appElements },
                 }}
               />
+              </AfterHydration>
             )}
           </div>
         </div>

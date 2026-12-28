@@ -19,8 +19,8 @@ import {
   eurosFR,
   HIGHEST_PLATFORM_CENTS,
   LOWEST_PLATFORM_CENTS,
-  pilotEndLabel,
-  pilotFreeAccessActive,
+  firstMonthFreeLabel,
+  firstMonthFreeActive,
 } from "@/lib/billing/patientPlans";
 import { listTakenCallSlots } from "@/lib/db/admin";
 import { agendaBusy, agendaConnected } from "@/lib/googleAgenda";
@@ -66,8 +66,8 @@ export default async function KineCallPage({ searchParams }: { searchParams: Pro
   const locale = (await getLocale()) as Locale;
   const source = callSource((await searchParams).s);
   const [days, connected] = await Promise.all([callDays(locale), agendaConnected()]);
-  const pilot = pilotFreeAccessActive();
-  const date = pilotEndLabel(locale);
+  const pilot = firstMonthFreeActive();
+  const date = firstMonthFreeLabel(locale);
   const prices = { low: eurosFR(LOWEST_PLATFORM_CENTS, locale), high: eurosFR(HIGHEST_PLATFORM_CENTS, locale) };
   const legalGuide = localizedHref("/guides/acte-hors-nomenclature-kine", locale);
 

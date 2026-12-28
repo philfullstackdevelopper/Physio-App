@@ -56,7 +56,15 @@ export default clerkMiddleware(async (auth, req) => {
     const { userId } = await auth();
     if (userId) return withHostRules(NextResponse.redirect(new URL("/dashboard", req.url)), host);
   }
-
+  // Même chose pour l'inscription (essai en ligne du 2026-12-28) : déjà
+  // connecté, le formulaire de Clerk reste vide plusieurs secondes sous le
+  // titre. /signup/finalize sait où envoyer chacun (kiné, patient, inscription
+  // à finir). Vrais chargements de page seulement, et pas les invitations de
+  // cabinet, dont le code doit d'abord être gardé (KineSignupFlow).
+  if (isPage && req.nextUrl.pathname === "/signup/kine" && !req.nextUrl.searchParams.has("invitation")) {
+    const { userId } = await auth();
+    if (userId) return withHostRules(NextResponse.redirect(new URL("/signup/finalize", req.url)), host);
+  }
 
   // Must be set on the *request* headers (not just the response) — only
   // request headers are forwarded into the Server Component render, which is

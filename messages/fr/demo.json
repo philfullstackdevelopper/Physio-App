@@ -51,7 +51,7 @@
         "revenus": {
           "title": "Suivi & facturation",
           "hint": "Vos patients abonnés et vos honoraires : 6 € par mois et par patient.",
-          "hintPilot": "Phase pilote : accès gratuit pour vos patients ; votre prix s'applique ensuite."
+          "hintPilot": "Premier mois gratuit pour vos patients, puis votre prix s'applique."
         },
         "seances": {
           "title": "Mes séances",
@@ -85,8 +85,8 @@
         },
         "suivi": {
           "title": "L'abonnement",
-          "hint": "10 jours d'essai, puis l'accès à l'appli et le programme de son kiné.",
-          "hintPilot": "Accès gratuit pendant la phase pilote, puis les offres normales."
+          "hint": "7 jours d'essai, puis l'accès à l'appli et le programme de son kiné.",
+          "hintPilot": "1 mois gratuit, annulable à tout moment, puis l'accès à l'appli et le programme de son kiné."
         }
       }
     },
@@ -388,7 +388,7 @@
     "backHome": "Accueil"
   },
   "invite": {
-    "offerPilot": "Gratuit pour vous. Gratuit aussi pour vos patients jusqu'au {date}, sans carte bancaire.",
+    "offerPilot": "Gratuit pour vous. 1 mois gratuit pour chaque patient inscrit jusqu'au {date}, annulable à tout moment.",
     "offer": "Gratuit pour vous, sans carte bancaire.",
     "notKept": "La démo ne garde rien. Dans votre compte, tout est enregistré et vos patients suivent leur programme sur leur téléphone.",
     "steps": "Votre compte, puis votre nom et votre pays.",

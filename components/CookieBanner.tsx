@@ -21,7 +21,10 @@ export default function CookieBanner() {
   const [visible, setVisible] = useState(false);
   // Écrans de la démo : le bas de page porte déjà le guide et « Créer mon
   // compte », l'avis les recouvrait (2026-12-28). Il s'affiche sur les autres pages.
-  const inDemo = /\/demo(\/|$)/.test(usePathname() ?? "");
+  // Pareil quand on crée un compte ou se connecte : sur téléphone, il cachait
+  // le bas du formulaire et le code reçu par e-mail.
+  const pathname = usePathname() ?? "";
+  const hidden = /\/demo(\/|$)/.test(pathname) || /^\/(signup|login|rejoindre|cabinet|invitation|apres-connexion)(\/|$)/.test(pathname);
 
   useEffect(() => {
     // Démo intégrée dans le téléphone de l'accueil (KinePhonePreview, iframe) :
@@ -33,7 +36,7 @@ export default function CookieBanner() {
     return () => cancelAnimationFrame(id);
   }, []);
 
-  if (!visible || inDemo) return null;
+  if (!visible || hidden) return null;
 
   return (
     <div className="fixed bottom-4 right-4 z-50 max-w-[22rem] rounded-xl border border-slate-200 bg-white p-3.5 shadow-[0_6px_20px_-8px_rgba(15,42,92,0.25)] max-sm:inset-x-3 max-sm:bottom-3 max-sm:max-w-none max-sm:p-3">

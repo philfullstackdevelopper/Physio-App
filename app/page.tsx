@@ -27,7 +27,7 @@ import IntroSplash from "@/components/IntroSplash";
 import HashAnchor from "@/components/HashAnchor";
 import WaitlistForm from "@/components/WaitlistForm";
 import { SIGNUPS_OPEN } from "@/lib/launchFlags";
-import { pilotEndLabel, pilotFreeAccessActive } from "@/lib/billing/patientPlans";
+import { firstMonthFreeLabel, firstMonthFreeActive } from "@/lib/billing/patientPlans";
 import { bilingualAlternates } from "@/lib/i18n/localizedPaths";
 
 // Textes de la landing réécrits le 2026-10-10 (Philippe : le site faisait
@@ -68,7 +68,7 @@ export default async function Home() {
   const locale = (await getLocale()) as Locale;
   // L'offre, à côté des boutons (2026-12-28) : même phrase que dans la démo.
   const tOffer = await getTranslations("demo.invite");
-  const offer = pilotFreeAccessActive() ? tOffer("offerPilot", { date: pilotEndLabel(locale) }) : tOffer("offer");
+  const offer = firstMonthFreeActive() ? tOffer("offerPilot", { date: firstMonthFreeLabel(locale) }) : tOffer("offer");
   const tFaq = await getTranslations("home.faq");
   const tSite = await getTranslations("common.site");
   const seo = graph(
@@ -315,7 +315,7 @@ export default async function Home() {
         )}
 
         {/* ── Tarifs ───────────────────────────────────────────── */}
-        {/* Phase pilote (2026-12-07) : accès gratuit pour les patients jusqu'au
+        {/* Offre de lancement (2026-12-07) : accès gratuit pour les patients jusqu'au
             31 mars 2027 (KinePlans l'annonce, puis le modèle ci-dessous).
             Modèle définitif (Philippe, 2026-11-04) : l'appli est gratuite pour
             le kiné ; chaque patient paie 9,99 € par mois = 3,99 € d'accès à

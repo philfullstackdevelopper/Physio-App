@@ -31,7 +31,7 @@ import { useTranslations } from "next-intl";
 import { prefetchFull } from "@/lib/navigation/prefetchFull";
 import { DEMO_INTENT_KEY, isDemoIntent } from "@/lib/signup/demoIntent";
 import { track } from "@/lib/analytics/track";
-import { pilotFreeAccessActive } from "@/lib/billing/patientPlans";
+import { firstMonthFreeActive } from "@/lib/billing/patientPlans";
 import { DemoHrefContext, DemoModeContext } from "@/components/DemoContext";
 import { DEMO_SIGNUP_HREF, DemoSignupCard, DemoSignupDialog, useDemoOffer, type InviteTopic } from "@/components/DemoSignupInvite";
 
@@ -226,8 +226,8 @@ export default function DemoShell({ side, children }: { side: Side; children: Re
   const steps = TOUR[side].map((ecran) => ({
     ecran,
     title: t(`tour.${side}.${ecran}.title`),
-    // Phase pilote (2026-12-07) : phrase d'aide « accès gratuit » quand elle existe.
-    hint: pilotFreeAccessActive() && t.has(`tour.${side}.${ecran}.hintPilot`) ? t(`tour.${side}.${ecran}.hintPilot`) : t(`tour.${side}.${ecran}.hint`),
+    // Offre de lancement (2026-12-07) : phrase d'aide « accès gratuit » quand elle existe.
+    hint: firstMonthFreeActive() && t.has(`tour.${side}.${ecran}.hintPilot`) ? t(`tour.${side}.${ecran}.hintPilot`) : t(`tour.${side}.${ecran}.hint`),
   }));
   const stepIndex = steps.findIndex((s) => s.ecran === current);
   const timer = useRef<number | null>(null);

@@ -12,9 +12,9 @@ import {
   HIGHEST_PLATFORM_CENTS,
   LOWEST_MONTHLY_TOTAL_CENTS,
   LOWEST_PLATFORM_CENTS,
-  TRIAL_DAYS,
-  pilotEndLabel,
-  pilotFreeAccessActive,
+  trialDays,
+  firstMonthFreeLabel,
+  firstMonthFreeActive,
 } from "@/lib/billing/patientPlans";
 import { SIGNUPS_OPEN } from "@/lib/launchFlags";
 import { intlTag } from "@/lib/i18n/translator";
@@ -26,7 +26,7 @@ import type { Locale } from "@/i18n/locales";
 // d'accès à la plateforme (à EasyPhysio) et 6,00 € de programme (au kiné,
 // directement, seulement les mois où il le met à jour). Le kiné choisit un
 // nombre de patients et voit ce qu'il touche. Même langage visuel qu'avant.
-// Phase pilote (2026-12-07) : tant qu'elle dure, une ligne « accès gratuit pour
+// Offre de lancement (2026-12-07) : tant qu'elle dure, une ligne « accès gratuit pour
 // vos patients jusqu'au 31 mars 2027 » passe en tête, et le partage ci-dessous
 // est présenté comme ce qui s'applique ENSUITE.
 
@@ -72,8 +72,8 @@ export default function KinePlans() {
   const t = useTranslations("home.plans");
   const locale = useLocale() as Locale;
   const tag = intlTag(locale);
-  // Phase pilote (2026-12-07) : accès gratuit pour les patients jusqu'au 31 mars 2027.
-  const pilot = pilotFreeAccessActive();
+  // Offre de lancement (2026-12-07) : accès gratuit pour les patients jusqu'au 31 mars 2027.
+  const pilot = firstMonthFreeActive();
   // fr-FR : identique à eurosFR de patientPlans.
   const euros = (cents: number) =>
     (cents / 100).toLocaleString(tag, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -88,13 +88,13 @@ export default function KinePlans() {
           <Choice label={t("patientsFollowed")} options={PATIENT_CHOICES} value={patients} onChange={setPatients} render={(n) => String(n)} />
           <div className="text-sm leading-snug text-slate-600">
             {pilot && (
-              <p className="mb-2 text-base font-semibold text-slate-900">{t("pilot", { date: pilotEndLabel(locale) })}</p>
+              <p className="mb-2 text-base font-semibold text-slate-900">{t("pilot", { date: firstMonthFreeLabel(locale) })}</p>
             )}
             <p>
               {t(pilot ? "patientPaysAfterPilot" : "patientPays", {
                 low: euros(LOWEST_MONTHLY_TOTAL_CENTS),
                 high: euros(HIGHEST_MONTHLY_TOTAL_CENTS),
-                trialDays: TRIAL_DAYS,
+                trialDays: trialDays(),
               })}
             </p>
             <ul className="mt-2 space-y-1">

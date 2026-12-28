@@ -83,6 +83,7 @@ const de = official(deDE);
 export const easyPhysioOthers = {
   de: {
     ...de,
+    formFieldInputPlaceholder__signUpPassword: "Passwort erstellen",
     signUp: { ...de.signUp, emailCode: { ...de.signUp?.emailCode, formSubtitle: DE_CODE_HINT } },
     signIn: { ...de.signIn, emailCode: { ...de.signIn?.emailCode, subtitle: DE_CODE_HINT } },
   },

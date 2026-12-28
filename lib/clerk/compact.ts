@@ -37,7 +37,9 @@ export const plainClerkElements = {
   headerTitle: { fontSize: "1.625rem", lineHeight: 1.25, fontWeight: 600, letterSpacing: "-0.02em" },
   headerSubtitle: { fontSize: "0.9375rem" },
   main: { gap: "1.125rem", [SHORT]: { gap: "0.75rem" } },
-  form: { gap: "1.125rem", [SHORT]: { gap: "0.75rem" } },
+  // « & > div » : Clerk range les champs dans un bloc à lui, avec un écart plus
+  // grand entre e-mail et mot de passe qu'avant le bouton (2026-12-28).
+  form: { gap: "1.375rem", "& > div": { rowGap: "1.125rem" }, [SHORT]: { gap: "1rem", "& > div": { rowGap: "0.75rem" } } },
   socialButtonsBlockButton: { ...control, background: "#fff" },
   socialButtonsBlockButtonText: { fontSize: "0.9375rem" },
   formFieldLabel: { fontSize: "0.875rem" },

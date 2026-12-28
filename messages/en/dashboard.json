@@ -87,7 +87,7 @@
       "pay2": "It's paid straight into your Stripe account, with the fee note in your name. EasyPhysio takes no commission.",
       "pay3": "The patient is only charged in months when you update their programme, never during their {days}-day trial.",
       "pay4": "The patient pays for app access separately, to EasyPhysio. If you raise your price, each patient has to accept it first.",
-      "payPilot": "Pilot phase: free access for your patients until {date}, no card. Your price applies afterwards; nothing is charged until then."
+      "payPilot": "1 month free for every patient who joins by {date}. After that, they are only charged for your programme in months when you update it."
     }
   },
   "layout": {
@@ -191,7 +191,7 @@
     "connectLink": "Activate my payments",
     "connectNoticeAmount": "Your Stripe payments aren’t activated yet: until then, you won’t receive your patients’ {amount} for their programme (in months when you update it).",
     "sentHint": "Invitation sent. If your patient can’t find it, they should check the “Promotions” tab (Gmail) or their spam folder. Otherwise, let them scan your QR code.",
-    "pilotNotice": "Pilot phase: your patients use EasyPhysio for free until {date}, with no bank card. Your price will apply afterwards."
+    "pilotNotice": "The first month is free for this patient if they join by {date}. They choose a plan and save a card; they can cancel anytime."
   },
   "patientActions": {
     "fillAll": "Please fill in all the fields.",

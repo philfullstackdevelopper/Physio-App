@@ -1,16 +1,18 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { SignUp } from "@clerk/nextjs";
+import { SignUp, useAuth } from "@clerk/nextjs";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { ShieldCheck } from "lucide-react";
+import AfterHydration, { useHydrated } from "@/components/AfterHydration";
 import AuthFrame from "@/components/AuthFrame";
+import Spinner from "@/components/Spinner";
 import { nativeAppClerkElements, plainClerkElements } from "@/lib/clerk/compact";
 import { track } from "@/lib/analytics/track";
 import { CABINET_INVITE_COOKIE, CABINET_INVITE_MAX_AGE } from "@/lib/cabinet/inviteCookie";
-import { pilotEndLabel, pilotFreeAccessActive } from "@/lib/billing/patientPlans";
+import { firstMonthFreeLabel, firstMonthFreeActive } from "@/lib/billing/patientPlans";
 import type { Locale } from "@/i18n/locales";
 import type { CabinetInviteInfo } from "@/lib/db/cabinets";
 
@@ -37,6 +39,7 @@ export default function KineSignupFlow({
   const t = useTranslations("auth.cabinet");
   const tKine = useTranslations("auth.signupKine");
   const tShared = useTranslations("auth.shared");
+  const tRedirect = useTranslations("auth.redirect");
   const token = invite?.token ?? null;
 
   useEffect(() => {
@@ -48,11 +51,20 @@ export default function KineSignupFlow({
   // Premier écran : notre titre remplace celui de Clerk. Aux étapes suivantes
   // (code reçu par e-mail…), Clerk change l'adresse et son titre, qui dit quoi
   // faire, revient à la place du nôtre.
-  const start = usePathname() === "/signup/kine";
+  const pathname = usePathname() ?? "";
+  const start = pathname === "/signup/kine";
+  // Retour de Google : la page se recharge ici le temps que Clerk ouvre le
+  // compte. On le dit, au lieu de remontrer un formulaire vide (2026-12-28).
+  const googleReturn = pathname.endsWith("/sso-callback");
+  // Déjà connecté (arrivé par un lien du site) : Clerk n'affiche plus rien et
+  // renvoie vers l'espace ; on montre l'attente au lieu d'un titre sans formulaire.
+  const hydrated = useHydrated();
+  const isSignedIn = !!useAuth().isSignedIn && hydrated;
+  const leaving = googleReturn || (start && isSignedIn);
   // L'offre, redite au moment de s'inscrire (Philippe, 2026-12-28) : même
-  // promesse que dans la démo. Disparaît seule à la fin de la phase pilote.
+  // promesse que dans la démo. Disparaît seule à la fin de l'offre de lancement.
   const locale = useLocale() as Locale;
-  const offer = pilotFreeAccessActive() ? tKine("offerPilot", { date: pilotEndLabel(locale) }) : tKine("steps");
+  const offer = firstMonthFreeActive() ? tKine("offerPilot", { date: firstMonthFreeLabel(locale) }) : tKine("steps");
 
   // Combien commencent vraiment le formulaire (2026-12-28 : on ne savait pas si
   // les visiteurs partaient avant ou pendant). Une fois, sans rien de saisi.
@@ -63,10 +75,12 @@ export default function KineSignupFlow({
     track("inscription_commencee", { moyen });
   };
 
+  const waiting = start ? <FormSkeleton label={tKine("loading")} google={!inApp} /> : <Spinner label={tKine("loading")} />;
+
   return (
     <AuthFrame
-      title={start ? (invite ? t("joinTitle", { name: invite.name }) : tKine("title")) : undefined}
-      subtitle={start ? (invite ? t("joinInvitedHelp") : offer) : undefined}
+      title={leaving ? tRedirect("preparing") : start ? (invite ? t("joinTitle", { name: invite.name }) : tKine("title")) : undefined}
+      subtitle={start && !leaving ? (invite ? t("joinInvitedHelp") : offer) : undefined}
     >
       <div
         className="mt-6 short:mt-4"
@@ -75,21 +89,24 @@ export default function KineSignupFlow({
           if ((e.target as Element).closest(".cl-socialButtonsBlockButton, .cl-socialButtonsIconButton")) begin("google");
         }}
       >
+        {start && isSignedIn && <Spinner label={tRedirect("preparing")} />}
+        <AfterHydration fallback={waiting}>
         <SignUp
           fallbackRedirectUrl="/signup/finalize"
           signInUrl="/login"
-          appearance={{ elements: { ...plainClerkElements, ...(start ? { header: { display: "none" } } : {}), ...(inApp ? nativeAppClerkElements : {}) } }}
-          fallback={<FormSkeleton label={tKine("loading")} google={!inApp} />}
+          appearance={{ elements: { ...plainClerkElements, ...(start ? { header: { display: "none" } } : {}), ...(googleReturn ? { footer: { display: "none" } } : {}), ...(inApp ? nativeAppClerkElements : {}) } }}
+          fallback={waiting}
         />
+        </AfterHydration>
       </div>
-      {start && (
+      {start && !leaving && (
         <p className="mt-2 text-balance text-center text-xs leading-snug text-slate-600 short:mt-1">
           <ShieldCheck aria-hidden className="mr-1.5 inline h-3.5 w-3.5 align-[-2px]" strokeWidth={1.75} />
           {tKine("hosting")}
         </p>
       )}
       {/* Un patient arrivé ici par erreur : même ligne que sur /login. */}
-      {start && (
+      {start && !leaving && (
         <p className="mt-2 text-center text-xs leading-snug text-slate-500 lg:short:hidden">
           {tShared("patientHere")}{" "}
           <Link href="/signup/patient" className="font-medium text-blue-700 hover:underline">

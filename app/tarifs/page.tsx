@@ -11,10 +11,10 @@ import {
   KINE_FOLLOW_UP_CENTS,
   LOWEST_PLATFORM_CENTS,
   monthlyTotalCents,
-  pilotEndLabel,
-  pilotFreeAccessActive,
+  firstMonthFreeLabel,
+  firstMonthFreeActive,
   PLATFORM_OFFERS,
-  TRIAL_DAYS,
+  trialDays,
 } from "@/lib/billing/patientPlans";
 import { bilingualAlternates, localizedHref } from "@/lib/i18n/localizedPaths";
 import { intlTag } from "@/lib/i18n/translator";
@@ -49,7 +49,7 @@ export default async function PricingPage() {
     <ProductPage
       title={t("title")}
       answer={answer}
-      note={pilotFreeAccessActive() ? t("pilot", { date: pilotEndLabel(locale) }) : undefined}
+      note={firstMonthFreeActive() ? t("pilot", { date: firstMonthFreeLabel(locale) }) : undefined}
       updated={t("updated", { date: new Date(PRODUCT_PAGES_CHECKED).toLocaleDateString(intlTag(locale), { dateStyle: "long" }) })}
       demo={t("demo")}
       account={t("account")}
@@ -89,7 +89,7 @@ export default async function PricingPage() {
             ))}
           </tbody>
         </table>
-        <p className="mt-4 text-sm leading-relaxed text-slate-500">{t("table.note", { kine, trial: TRIAL_DAYS })}</p>
+        <p className="mt-4 text-sm leading-relaxed text-slate-500">{t("table.note", { kine, trial: trialDays() })}</p>
         <p className="mt-2 text-sm leading-relaxed text-slate-500">{t("table.countryNote")}</p>
         <CountryLinks intro={t("abroad")} />
       </ProductSection>

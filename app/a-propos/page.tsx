@@ -4,7 +4,7 @@ import CountryLinks from "@/components/CountryLinks";
 import JsonLd from "@/components/JsonLd";
 import ProductPage, { Bullets, PRODUCT_PAGES_CHECKED, ProductFaq, ProductLink, ProductSection } from "@/components/ProductPage";
 import type { Locale } from "@/i18n/locales";
-import { eurosFR, HIGHEST_PLATFORM_CENTS, KINE_FOLLOW_UP_CENTS, LOWEST_PLATFORM_CENTS, pilotEndLabel, pilotFreeAccessActive } from "@/lib/billing/patientPlans";
+import { eurosFR, HIGHEST_PLATFORM_CENTS, KINE_FOLLOW_UP_CENTS, LOWEST_PLATFORM_CENTS, firstMonthFreeLabel, firstMonthFreeActive } from "@/lib/billing/patientPlans";
 import { FILMED_EXERCISE_NAMES } from "@/lib/exercise/filmedExercises";
 import { bilingualAlternates, localizedHref } from "@/lib/i18n/localizedPaths";
 import { intlTag } from "@/lib/i18n/translator";
@@ -59,7 +59,7 @@ export default async function AboutPage() {
     <ProductPage
       title={t("title")}
       answer={t("answer")}
-      note={pilotFreeAccessActive() ? t("pilot", { date: pilotEndLabel(locale) }) : undefined}
+      note={firstMonthFreeActive() ? t("pilot", { date: firstMonthFreeLabel(locale) }) : undefined}
       updated={t("updated", { date: new Date(PRODUCT_PAGES_CHECKED).toLocaleDateString(intlTag(locale), { dateStyle: "long" }) })}
       demo={t("demo")}
       account={t("account")}

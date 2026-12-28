@@ -9,8 +9,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/locales";
 import SuiviView from "@/app/patient/suivi/SuiviView";
-import { pilotEndLabel, pilotFreeAccessActive } from "@/lib/billing/patientPlans";
-import { PATIENT_FREE_ACCESS_UNTIL } from "@/lib/launchFlags";
 import PatientNav from "@/components/PatientNav";
 import ProgrammeView, { type ProgrammeWorkout } from "@/app/patient/programme/ProgrammeView";
 import WorkoutSession from "@/components/WorkoutSession";
@@ -163,15 +161,12 @@ export default async function PatientEcransPrototype({ searchParams }: { searchP
           />
         ) : ecran === "suivi" ? (
           // Formules patient (2026-11-02) : la démo montre le choix des trois formules.
-          // Phase pilote (2026-12-07) : accès gratuit, puis les offres pour information.
-          <SuiviView sp={{}} kineName="Julien Roux" kineReady subscription={null} programmeReady demo pilotUntil={pilotFreeAccessActive() ? PATIENT_FREE_ACCESS_UNTIL : null} />
+          <SuiviView sp={{}} kineName="Julien Roux" kineReady subscription={null} programmeReady demo />
         ) : ecran === "compte" ? (
           <CompteView
             fullName="Léa Martin"
             followUp={
-              pilotFreeAccessActive()
-                ? { status: "free", line: tCompte("lineFree", { date: pilotEndLabel(locale) }) }
-                : { status: "active", line: t("followUpLine") }
+              { status: "active", line: t("followUpLine") }
             }
           />
         ) : ecran === "informations" ? (

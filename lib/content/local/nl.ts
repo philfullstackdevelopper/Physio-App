@@ -61,7 +61,7 @@ export const nl: LocalPage[] = [
       {
         heading: "Wat betaalt de patiënt?",
         paragraphs: [
-          "Tot {pilot} niets. Daarna € {low} tot € {high} per maand voor de toegang. In de app kun je ook zelf een prijs voor het programma instellen (standaard € {kine}). Zet die in Nederland voorlopig op € 0: geen Nederlandse jurist heeft ons bevestigd dat een fysiotherapeut die mag rekenen. Betalen gaat met een bankpas of creditcard. Na de pilot begint een eerste abonnement met {trial} gratis dagen.",
+          "De eerste maand is gratis voor patiënten die starten tot en met {pilot} (daarna {trial} dagen gratis), altijd opzegbaar. Vervolgens € {low} tot € {high} per maand voor de toegang. In de app kun je ook zelf een prijs voor het programma instellen (standaard € {kine}). Zet die in Nederland voorlopig op € 0: geen Nederlandse jurist heeft ons bevestigd dat een fysiotherapeut die mag rekenen. Betalen gaat met een bankpas of creditcard.",
           "Zie dit als aparte kosten buiten de vergoede zorg. EasyPhysio heeft geen afspraken met Nederlandse zorgverzekeraars en is geen manier om behandelingen te declareren.",
           "In april 2023 stelde de Nederlandse Zorgautoriteit (NZa) dat zorgaanbieders voor verzekerde zorg geen extra bijdrage mogen vragen, ook niet vrijwillig. Over apps heeft de NZa zich niet uitgesproken. Ga bij de NZa of je beroepsvereniging na of de toegangsprijs van de app naast je behandeling kan.",
         ],
@@ -86,7 +86,7 @@ export const nl: LocalPage[] = [
       },
     ],
     faq: [
-      { q: "Is er een gratis app voor huiswerkoefeningen voor fysiotherapeuten?", a: "Ja. EasyPhysio kost de fysiotherapeut niets. Tot {pilot} betalen patiënten ook niet. Daarna betaalt de patiënt € {low} tot € {high} per maand voor de toegang." },
+      { q: "Is er een gratis app voor huiswerkoefeningen voor fysiotherapeuten?", a: "Ja. EasyPhysio kost de fysiotherapeut niets. Voor patiënten die starten tot en met {pilot} is de eerste maand gratis. Daarna betaalt de patiënt € {low} tot € {high} per maand voor de toegang." },
       { q: "Moet de patiënt iets installeren?", a: "Nee. De patiënt opent jouw link of QR-code in de browser van de telefoon." },
       { q: "Koppelt EasyPhysio met mijn EPD?", a: "Nee. Er is geen koppeling met Intramed, SpotOnMedics, Fysiomanager of een ander EPD." },
     ],
@@ -119,7 +119,7 @@ export const nl: LocalPage[] = [
       {
         heading: "Wat betaalt de patiënt voor de app?",
         paragraphs: [
-          "Tot {pilot} niets. Daarna € {low} tot € {high} per maand voor de toegang. In de app kun je zelf een prijs voor het programma instellen (standaard € {kine}). Zet die in België voorlopig op € 0: geen Belgische jurist heeft ons bevestigd dat je die mag aanrekenen, zeker als je geconventioneerd bent. Na de pilot begint een eerste abonnement met {trial} gratis dagen.",
+          "De eerste maand is gratis voor patiënten die starten tot en met {pilot} (daarna {trial} dagen gratis), altijd opzegbaar. Vervolgens € {low} tot € {high} per maand voor de toegang. In de app kun je zelf een prijs voor het programma instellen (standaard € {kine}). Zet die in België voorlopig op € 0: geen Belgische jurist heeft ons bevestigd dat je die mag aanrekenen, zeker als je geconventioneerd bent.",
         ],
       },
       {
@@ -206,7 +206,7 @@ export const nl: LocalPage[] = [
       },
       {
         heading: "Mag je de app aan de patiënt laten betalen?",
-        paragraphs: ["Bij EasyPhysio betaalt de patiënt de toegang aan ons (€ {low} tot € {high} per maand, na {pilot}). Of dat naast een vergoede behandeling mag, is niet bevestigd. In Nederland stelde de NZa in april 2023 dat voor verzekerde zorg geen extra bijdrage gevraagd mag worden. Zeg je patiënt altijd vooraf wat iets kost, en dat het niet verplicht is voor de behandeling."],
+        paragraphs: ["Bij EasyPhysio betaalt de patiënt de toegang aan ons (€ {low} tot € {high} per maand, na een gratis proefperiode). Of dat naast een vergoede behandeling mag, is niet bevestigd. In Nederland stelde de NZa in april 2023 dat voor verzekerde zorg geen extra bijdrage gevraagd mag worden. Zeg je patiënt altijd vooraf wat iets kost, en dat het niet verplicht is voor de behandeling."],
       },
     ],
     faq: [

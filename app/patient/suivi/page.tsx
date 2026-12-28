@@ -10,9 +10,8 @@ import {
   commitmentEndOfSubscription,
   isLegacySubscription,
   isPlatformSubscription,
-  patientFreeAccessUntil,
   patientMustSubscribe,
-  pilotFreeAccessActive,
+  ownFreeAccessActive,
   subscriptionNeedsRefresh,
   type SubscriptionRow,
 } from "@/lib/billing/patientPlans";
@@ -23,7 +22,6 @@ import SuiviView from "./SuiviView";
 import AppAccessNotice from "./AppAccessNotice";
 import ReviewPaymentNotice from "./ReviewPaymentNotice";
 import { nativeAppPlatform } from "@/lib/app/nativeAppServer";
-import { PATIENT_FREE_ACCESS_UNTIL } from "@/lib/launchFlags";
 
 // « Mon suivi » côté patient : choisir, voir ou résilier sa formule
 // (modèle définitif du 2026-11-04 : accès 6,99 / 3,99 / 2,99 € selon l'engagement
@@ -84,10 +82,11 @@ export default async function SuiviPage({
   }
 
   const kineReady = ((kine?.status as string | null) ?? "approved") === "approved";
+  // Accès offert à ce patient (inscrit pendant le pilote, ou compte de test).
+  const freeUntil = (patient?.trial_ends_at as string | null) ?? null;
   const required = patientMustSubscribe({
     kineSuspended: (kine?.status as string | null) === "suspended",
-    // Phase pilote (2026-12-07) : gratuit pour tous jusqu'au 31 mars 2027.
-    freeAccessUntil: patientFreeAccessUntil((patient?.trial_ends_at as string | null) ?? null),
+    freeAccessUntil: freeUntil,
     subscription: (sub as unknown as SubscriptionRow | null) ?? null,
   });
 
@@ -149,13 +148,8 @@ export default async function SuiviPage({
       }
       canManageCard={!!row && isPlatformSubscription(row) && !!sub?.stripe_subscription_id}
       pricing={pricing}
-      // Date de gratuité propre au patient (compte de test : plus longue que le
-      // pilote). Kiné suspendu : pas d'écran pilote, le message habituel reste.
-      pilotUntil={
-        pilotFreeAccessActive() && kineReady
-          ? (patientFreeAccessUntil((patient?.trial_ends_at as string | null) ?? null) ?? PATIENT_FREE_ACCESS_UNTIL)
-          : null
-      }
+      // Kiné suspendu : pas d'écran « accès offert », le message habituel reste.
+      freeUntil={ownFreeAccessActive(freeUntil) && kineReady ? freeUntil : null}
       subscription={
         sub
           ? {

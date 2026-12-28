@@ -112,7 +112,7 @@ export const GUIDES: Guide[] = [
                 [
                   "EasyPhysio",
                   "Programmes en vidéo, suivi des séances et de la douleur, messagerie, patients illimités",
-                  "Le patient paie son accès après la phase pilote"
+                  "Le patient paie son accès après l'essai gratuit"
                 ],
                 [
                   "Weasyo Pro",
@@ -224,7 +224,7 @@ export const GUIDES: Guide[] = [
                 [
                   "EasyPhysio",
                   "Video programmes, session and pain tracking, messaging, unlimited patients",
-                  "The patient pays for access after the pilot phase"
+                  "The patient pays for access after the free trial"
                 ],
                 [
                   "Weasyo Pro",

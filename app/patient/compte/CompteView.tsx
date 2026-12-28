@@ -14,7 +14,7 @@ import { FRANCE_PRICING, eurosFR, moneyLabel, type CountryPricing } from "@/lib/
 // d'écran du 2026-10-10. Les formulaires gardent leurs vraies actions.
 
 export type FollowUpSummary = {
-  /** "free" : phase pilote, accès gratuit sans carte (2026-12-07). */
+  /** "free" : offre de lancement, accès gratuit sans carte (2026-12-07). */
   status: "none" | "pending_card" | "active" | "free";
   /** Texte de la carte, calculé par page.tsx (modèle du 2026-11-04). */
   line: string;
@@ -68,7 +68,7 @@ export default function CompteView({
           kine: moneyLabel(pricing.kineFollowUp, pricing.currency, locale, (a) => a),
         });
   const f = followUpText(followUp, t);
-  // Phase pilote : les deux paiements sont ceux d'APRÈS la gratuité.
+  // Offre de lancement : les deux paiements sont ceux d'APRÈS la gratuité.
   const paymentsText = followUp.status === "free" ? `${t("afterPilot")} ${twoPayments.charAt(0).toLowerCase()}${twoPayments.slice(1)}` : twoPayments;
   return (
     // Téléphone (Philippe, 2026-10-04 : tout sur un écran, plus efficace) :
