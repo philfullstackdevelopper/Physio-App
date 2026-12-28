@@ -1,6 +1,6 @@
 # EasyPhysio — fiches App Store et Google Play (prêtes à copier-coller)
 
-Préparé le 2026-11-08. Tout ce qui est ici se copie tel quel dans App Store Connect et dans la Google Play Console, une fois les comptes créés. Les éléments entre `[crochets]` dépendent de la société (pas encore créée) et sont à remplir par Philippe.
+Préparé le 2026-11-08, notes aux testeurs (§6) mises à jour le 2026-12-28. Tout ce qui est ici se copie tel quel dans App Store Connect et dans la Google Play Console, une fois les comptes créés. Les éléments entre `[crochets]` sont à remplir par Philippe.
 
 Images prêtes dans ce dossier :
 
@@ -33,7 +33,7 @@ Les captures viennent de la démo publique (`/demo`), avec des patients fictifs.
 | Âge (questionnaire Google, IARC) | Catégorie « Référence, actualités ou éducation » / santé ; aucune violence, aucun achat, communication entre utilisateurs **oui** (messagerie kiné ⇄ patient, non publique) |
 | Chiffrement (export) | Seulement le HTTPS standard → « non » (déjà déclaré dans `app.json` : `usesNonExemptEncryption: false`) |
 | URL de confidentialité | `https://easyphysio.fr/confidentialite` |
-| URL d'assistance | `https://easyphysio.fr/mentions-legales` **à condition** qu'elle affiche une vraie adresse de contact (aujourd'hui : `[email de contact]`, voir §7) |
+| URL d'assistance | `https://easyphysio.fr/mentions-legales` |
 | URL marketing | `https://easyphysio.fr` |
 | Droits d'auteur (Apple) | `2026 [Nom de la société]` |
 | Contact de la fiche Google | `[adresse e-mail de la société]` (publique) |
@@ -185,7 +185,7 @@ Cocher : « Gestion des soins / suivi par un professionnel de santé » et « Ac
 Champs « App Review Information » (Apple) et « Accès à l'appli » (Google) :
 
 ```
-EasyPhysio is a companion app for physiotherapists (kinésithérapeutes) in France and their patients.
+EasyPhysio is an app for physiotherapists and their patients, first launched in France.
 
 Demo accounts (both fully active, no payment needed):
 - Physiotherapist: [kiné test e-mail] / [password]
@@ -193,32 +193,29 @@ Demo accounts (both fully active, no payment needed):
 
 How it works:
 - A physiotherapist builds an exercise programme for each patient. The patient opens the app, follows a guided session (animated drawings and demo videos), rates their pain, and can message their physiotherapist.
+- Sign-in inside the app is by e-mail. The app offers no third-party or social login.
 - Patient accounts are created only by invitation from their physiotherapist; there is no public sign-up for patients.
 - Native features: push notifications (new message, daily session reminder), Face ID / fingerprint lock (health data), offline screen, universal links.
 - Account deletion is available in the app: Patient > Settings > Delete my account (immediate). Physiotherapist > My information > Delete my account.
 
-Payments: the app contains no purchase, price, payment button or link to an external purchase. Physiotherapists subscribe to a professional web tool outside the app (guideline 3.1.3(f): free companion app to a paid web-based professional tool). When a physiotherapist charges their patient a fee for their own follow-up, that is a payment from patient to a licensed healthcare professional for their professional service, handled entirely outside the app; EasyPhysio takes no commission on it.
+Payments: nothing can be purchased in the app.
+- Physiotherapists use EasyPhysio for free. They have no subscription.
+- Patients currently have free access: we are in a pilot phase until 31 March 2027, no card is requested and nothing is charged. After that date, patients will pay for access on our website, together with their physiotherapist's own fee, which goes entirely to the physiotherapist (EasyPhysio takes no commission). The patient screens of the app show no offers, no payment button and no link to pay.
+- The physiotherapist's "Follow-up & billing" page shows what their patients pay on the website after the pilot, lets them set their own professional fee, and lets them open a Stripe account (in the phone's browser) to receive it. This is for receiving money; the physiotherapist buys nothing there.
 
 EasyPhysio is not a medical device and does not diagnose. Health data is hosted in France.
 
 Contact: [name, phone, e-mail]
 ```
 
+**À revoir si l'appli est envoyée après le 31 mars 2027** (fin du pilote, `PATIENT_FREE_ACCESS_UNTIL` dans `lib/launchFlags.ts`) : le passage « Payments » ne sera plus exact. L'ancienne version citait la règle 3.1.3(f) d'Apple : retirée, car cette règle ne vise que la téléphonie par internet, le stockage en ligne, l'e-mail et l'hébergement web. Avant de faire payer les patients, vérifier si Apple exige son propre système de paiement pour l'accès utilisé dans l'appli (règles 3.1.1 et 3.1.3(b)).
+
 Les comptes de démonstration : les créer depuis `/admin` → comptes de test (kiné avec accès actif + patient avec un programme). Les mettre en français ou en anglais au choix ; le testeur Apple lit l'anglais, donc choisir **English** dans les réglages des deux comptes.
 
 ---
 
-## 7. Ce qui bloque encore côté textes légaux (à faire avant la soumission)
+## 7. Textes légaux
 
-Apple et Google ouvrent la page de confidentialité. Aujourd'hui `legal/politique-confidentialite.md` et `legal/mentions-legales.md` contiennent encore des trous : `[email de contact]`, `[adresse]`, `[SIREN/SIRET]`, `[montant]`, `[TVA]`. Ils se remplissent dès que la société existe.
+Apple et Google ouvrent la page de confidentialité. Vérifié le 2026-12-28 : `/confidentialite`, `/mentions-legales` et `/cgu` sont en ligne et sans trou.
 
-À ajouter à la politique de confidentialité (brouillon, **à faire relire** — ce n'est pas un texte validé par un juriste) :
-
-> **Appli mobile EasyPhysio.** L'appli iPhone et Android affiche les mêmes écrans que le site et ne stocke aucune donnée de santé sur le téléphone. Elle utilise :
-> – les **notifications** : pour vous prévenir d'un nouveau message et vous rappeler votre séance du jour. Un identifiant technique de notification est enregistré avec votre compte ; les notifications passent par le service Expo (Expo, 650 Castro St, Mountain View, États-Unis), puis Apple ou Google. Elles ne contiennent jamais le contenu d'un message, un nom de patient ni une donnée de santé. Vous pouvez les couper dans les réglages du téléphone ;
-> – **Face ID / l'empreinte** : la vérification se fait uniquement dans le téléphone ; EasyPhysio ne reçoit jamais votre visage ni votre empreinte ;
-> – l'**appareil photo et le micro** (kinés seulement) : uniquement quand vous filmez un exercice pour votre bibliothèque.
->
-> **Mesure d'audience.** Sur le site public et l'espace kiné uniquement (jamais l'espace patient), nous utilisons PostHog (serveurs dans l'Union européenne), sans cookie et sans identifier les visiteurs : nombre de pages vues et clics, avec le texte des écrans masqué, pour améliorer le service.
-
-Et ajouter PostHog et Expo à `legal/sous-traitants.md`.
+La politique en ligne couvre déjà l'appli mobile : notifications (Expo), Face ID / empreinte et mesure d'audience (PostHog).

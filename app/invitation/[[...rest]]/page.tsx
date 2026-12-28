@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { SignIn, SignUp } from "@clerk/nextjs";
 import { brandedHeaderTitle } from "@/lib/clerk/brandedTitle";
-import { compactClerkElements } from "@/lib/clerk/compact";
+import { compactClerkElements, nativeAppClerkElements } from "@/lib/clerk/compact";
+import { nativeAppPlatform } from "@/lib/app/nativeAppServer";
 import { auth, currentUser } from "@clerk/nextjs/server";
 import InvitationSignedInGate from "@/components/InvitationSignedInGate";
 import LoginExerciseShowcase from "@/components/LoginExerciseShowcase";
@@ -47,6 +48,7 @@ export default async function PatientInvitationPage({
   // EXISTE déjà (lien du mail recliqué après avoir créé son mot de passe).
   // Il faut alors le formulaire de connexion, pas celui d'inscription.
   const accountExists = params.__clerk_status === "sign_in";
+  const appElements = (await nativeAppPlatform()) ? nativeAppClerkElements : {};
   const t = await getTranslations("auth.invitation");
   const tShared = await getTranslations("auth.shared");
   const kineTag = (c: ReactNode) => <span className="font-medium text-slate-700">{c}</span>;
@@ -91,6 +93,7 @@ export default async function PatientInvitationPage({
                     // My Application » (nom d'appli Clerk par défaut, en anglais).
                     headerTitle: brandedHeaderTitle,
                     headerSubtitle: "hidden",
+                    ...appElements,
                   },
                 }}
               />
@@ -99,7 +102,7 @@ export default async function PatientInvitationPage({
                 fallbackRedirectUrl="/apres-connexion"
                 signInUrl="/login"
                 appearance={{
-                  elements: { ...compactClerkElements, rootBox: "w-full", cardBox: "w-full", headerTitle: brandedHeaderTitle },
+                  elements: { ...compactClerkElements, rootBox: "w-full", cardBox: "w-full", headerTitle: brandedHeaderTitle, ...appElements },
                 }}
               />
             )}

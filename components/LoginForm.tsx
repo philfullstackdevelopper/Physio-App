@@ -40,7 +40,8 @@ const inputOk =
 const inputBad = "shadow-[0_0_0_1px_rgba(239,68,68,0.5)] focus:shadow-[0_0_0_1px_rgba(239,68,68,0.6),0_0_0_4px_rgba(239,68,68,0.16)]";
 const linkClass = "font-medium text-brand hover:underline";
 
-export default function LoginForm() {
+/** `showGoogle` est faux dans l'appli mobile : Google s'ouvrirait hors de l'appli (lib/clerk/compact.ts). */
+export default function LoginForm({ showGoogle = true }: { showGoogle?: boolean }) {
   const t = useTranslations("auth.login.form");
   const router = useRouter();
   const clerk = useClerk();
@@ -231,28 +232,30 @@ export default function LoginForm() {
             </button>
           </div>
         ) : (
-          <>
-            <button
-              type="button"
-              disabled={!hydrated || busy}
-              onClick={() => {
-                setError(null);
-                setPending({ kind: "google" });
-              }}
-              className="mt-6 flex h-[2.875rem] w-full items-center justify-center gap-3 rounded-xl bg-white text-[15px] font-medium text-slate-700 active:scale-[0.98] short:mt-4 short:h-10 shadow-[0_0_0_1px_rgba(0,0,0,0.07),0_2px_3px_-1px_rgba(0,0,0,0.08),0_1px_0_0_rgba(0,0,0,0.02)] transition hover:bg-slate-50"
-            >
-              {pending?.kind === "google" ? <Spinner /> : <GoogleMark />}
-              {t("google")}
-            </button>
-            <div className="mt-4 flex items-center gap-4 text-[13px] leading-[18px] text-[#212126]/65">
-              <span className="h-px flex-1 bg-black/[0.07]" />
-              {t("or")}
-              <span className="h-px flex-1 bg-black/[0.07]" />
-            </div>
-          </>
+          showGoogle && (
+            <>
+              <button
+                type="button"
+                disabled={!hydrated || busy}
+                onClick={() => {
+                  setError(null);
+                  setPending({ kind: "google" });
+                }}
+                className="mt-6 flex h-[2.875rem] w-full items-center justify-center gap-3 rounded-xl bg-white text-[15px] font-medium text-slate-700 active:scale-[0.98] short:mt-4 short:h-10 shadow-[0_0_0_1px_rgba(0,0,0,0.07),0_2px_3px_-1px_rgba(0,0,0,0.08),0_1px_0_0_rgba(0,0,0,0.02)] transition hover:bg-slate-50"
+              >
+                {pending?.kind === "google" ? <Spinner /> : <GoogleMark />}
+                {t("google")}
+              </button>
+              <div className="mt-4 flex items-center gap-4 text-[13px] leading-[18px] text-[#212126]/65">
+                <span className="h-px flex-1 bg-black/[0.07]" />
+                {t("or")}
+                <span className="h-px flex-1 bg-black/[0.07]" />
+              </div>
+            </>
+          )
         )}
 
-        <form onSubmit={submit} noValidate className={`relative ${onPassword ? "mt-5" : "mt-4"}`}>
+        <form onSubmit={submit} noValidate className={`relative ${onPassword ? "mt-5" : showGoogle ? "mt-4" : "mt-6"}`}>
           {/* Les deux champs restent dans le formulaire : les gestionnaires de
               mots de passe remplissent alors l'adresse et le mot de passe
               ensemble, dès le premier écran. */}

@@ -14,6 +14,16 @@ export const compactClerkElements = {
   footerAction: { [SHORT]: { padding: "0.625rem 1rem" } },
 };
 
+// Dans l'appli mobile (lib/app/nativeApp.ts) : pas de bouton « Google ». Google
+// s'ouvrirait dans le navigateur du téléphone, hors de l'appli, et la connexion
+// n'y reviendrait pas. Reste l'adresse e-mail. À étaler EN DERNIER dans
+// `appearance.elements`.
+export const nativeAppClerkElements = {
+  socialButtonsRoot: { display: "none" },
+  socialButtons: { display: "none" },
+  dividerRow: { display: "none" },
+};
+
 // Connexion et inscription kiné (components/AuthFrame.tsx) : le formulaire de
 // Clerk est posé directement sur le fond de la page — ni carte, ni ombre, ni
 // pied gris — avec des champs et des boutons faciles à toucher du doigt.

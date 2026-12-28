@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import AuthFrame from "@/components/AuthFrame";
-import { plainClerkElements } from "@/lib/clerk/compact";
+import { nativeAppClerkElements, plainClerkElements } from "@/lib/clerk/compact";
 import { CABINET_INVITE_COOKIE, CABINET_INVITE_MAX_AGE } from "@/lib/cabinet/inviteCookie";
 import type { CabinetInviteInfo } from "@/lib/db/cabinets";
 
@@ -22,7 +22,14 @@ import type { CabinetInviteInfo } from "@/lib/db/cabinets";
 // Arrivé par le lien d'invitation d'un collègue (/cabinet/<code>) : le code
 // est gardé dans un cookie le temps de créer le compte, puis confirmé sur
 // l'écran suivant.
-export default function KineSignupFlow({ invite = null }: { invite?: ({ token: string } & CabinetInviteInfo) | null }) {
+export default function KineSignupFlow({
+  invite = null,
+  inApp = false,
+}: {
+  invite?: ({ token: string } & CabinetInviteInfo) | null;
+  /** Dans l'appli mobile : pas de bouton « Google » (lib/clerk/compact.ts). */
+  inApp?: boolean;
+}) {
   const t = useTranslations("auth.cabinet");
   const tKine = useTranslations("auth.signupKine");
   const tShared = useTranslations("auth.shared");
@@ -48,8 +55,8 @@ export default function KineSignupFlow({ invite = null }: { invite?: ({ token: s
         <SignUp
           fallbackRedirectUrl="/signup/finalize"
           signInUrl="/login"
-          appearance={{ elements: { ...plainClerkElements, ...(start ? { header: { display: "none" } } : {}) } }}
-          fallback={<FormSkeleton label={tKine("loading")} />}
+          appearance={{ elements: { ...plainClerkElements, ...(start ? { header: { display: "none" } } : {}), ...(inApp ? nativeAppClerkElements : {}) } }}
+          fallback={<FormSkeleton label={tKine("loading")} google={!inApp} />}
         />
       </div>
       {/* Un patient arrivé ici par erreur : même ligne que sur /login. */}
@@ -66,12 +73,16 @@ export default function KineSignupFlow({ invite = null }: { invite?: ({ token: s
 }
 
 /** Mêmes champs, aux mêmes places que le formulaire de Clerk pendant qu'il se charge : rien ne saute. */
-function FormSkeleton({ label }: { label: string }) {
+function FormSkeleton({ label, google }: { label: string; google: boolean }) {
   const control = "h-[2.875rem] rounded-xl short:h-10";
   return (
     <div role="status" aria-label={label} className="p-0.5 motion-safe:animate-pulse">
-      <div className={`${control} border border-slate-200 bg-white`} />
-      <div className="mt-[1.125rem] h-[18px] short:mt-3" />
+      {google && (
+        <>
+          <div className={`${control} border border-slate-200 bg-white`} />
+          <div className="mt-[1.125rem] h-[18px] short:mt-3" />
+        </>
+      )}
       {[0, 1].map((i) => (
         <div key={i} className="mt-[1.125rem] short:mt-3">
           <div className="h-3.5 w-28 rounded bg-slate-200/70" />
