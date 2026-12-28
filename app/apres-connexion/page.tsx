@@ -5,6 +5,7 @@ import { cookies } from "next/headers";
 import { auth } from "@clerk/nextjs/server";
 import { LOCALE_COOKIE, LOCALE_GUESSED_COOKIE, isLocale, type Locale } from "@/i18n/locales";
 import { getUserLocale, setUserLocale } from "@/lib/db/locale";
+import { destinationAfterSignup } from "@/lib/signup/demoIntent";
 import ClientRedirect from "./ClientRedirect";
 
 // Langue du compte ↔ cookie de l'appareil, juste après la connexion :
@@ -51,7 +52,11 @@ export const metadata = { robots: { index: false, follow: false } };
 // /connection-error fallback below). Catching it and re-issuing it through
 // ClientRedirect keeps requireUser()'s contract for every other caller intact
 // while never letting an actual redirect() escape this one page's render.
-export default async function AfterSignIn() {
+//
+// `suite` : seulement à la fin d'une inscription commencée depuis la démo ; un
+// mot d'une liste fermée (lib/signup/demoIntent.ts), jamais une adresse.
+export default async function AfterSignIn({ searchParams }: { searchParams: Promise<{ suite?: string | string[] }> }) {
+  const { suite } = await searchParams;
   const supabase = await createClient();
   // La cible est calculée dans le try, le JSX rendu en dehors (règle React :
   // pas de JSX construit dans un try/catch) — même comportement qu'avant.
@@ -63,7 +68,7 @@ export default async function AfterSignIn() {
     // sign-in, is exactly where that would otherwise misroute a real
     // instructor to /patient.
     const instructor = await getInstructor(supabase, user.id);
-    to = instructor ? "/dashboard" : "/patient";
+    to = instructor ? destinationAfterSignup(suite) : "/patient";
   } catch (err) {
     const digest = (err as { digest?: unknown })?.digest;
     if (typeof digest === "string" && digest.startsWith("NEXT_REDIRECT")) {

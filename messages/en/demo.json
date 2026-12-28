@@ -387,5 +387,23 @@
     "contributorTitle": "EasyPhysio Contributor",
     "followUpLine": "3 months · renews on 4 February",
     "backHome": "Home"
+  },
+  "invite": {
+    "offerPilot": "Free for you. Free for your patients too until {date}, no bank card.",
+    "offer": "Free for you, no bank card.",
+    "notKept": "The demo keeps nothing. In your account, everything is saved and your patients follow their programme on their phone.",
+    "steps": "Your account, then your name and country.",
+    "continue": "Continue the demo",
+    "close": "Close",
+    "cardAria": "Create an account",
+    "title": {
+      "seance": "Prepare this session for a real patient",
+      "patient": "Do this with one of your patients",
+      "exercice": "Build your own list of exercises",
+      "message": "Write to your real patients",
+      "revenus": "Set the price of your programmes",
+      "patientSide": "A physio? Offer this app to your patients",
+      "visite": "Try it with one of your patients"
+    }
   }
 }

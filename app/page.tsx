@@ -27,6 +27,7 @@ import IntroSplash from "@/components/IntroSplash";
 import HashAnchor from "@/components/HashAnchor";
 import WaitlistForm from "@/components/WaitlistForm";
 import { SIGNUPS_OPEN } from "@/lib/launchFlags";
+import { pilotEndLabel, pilotFreeAccessActive } from "@/lib/billing/patientPlans";
 import { bilingualAlternates } from "@/lib/i18n/localizedPaths";
 
 // Textes de la landing réécrits le 2026-10-10 (Philippe : le site faisait
@@ -65,6 +66,9 @@ export default async function Home() {
   const t = await getTranslations("home.landing");
   // Données lues par Google et les assistants IA (lib/seo/structuredData.ts).
   const locale = (await getLocale()) as Locale;
+  // L'offre, à côté des boutons (2026-12-28) : même phrase que dans la démo.
+  const tOffer = await getTranslations("demo.invite");
+  const offer = pilotFreeAccessActive() ? tOffer("offerPilot", { date: pilotEndLabel(locale) }) : tOffer("offer");
   const tFaq = await getTranslations("home.faq");
   const tSite = await getTranslations("common.site");
   const seo = graph(
@@ -154,6 +158,7 @@ export default async function Home() {
                 {t("tryDemo")}
               </Link>
             </div>
+            {SIGNUPS_OPEN && <p className="mt-2 text-xs leading-snug text-slate-600 sm:hidden">{offer}</p>}
             <p className="animate-[fadeInUp_0.6s_ease-out_both] [animation-delay:160ms] mt-3 max-w-lg text-base leading-relaxed text-slate-600 max-sm:hidden sm:mt-5 sm:text-lg lg:short:mt-3 lg:short:text-base phone-land:mt-2 phone-land:text-sm">
               {t("heroLong")}
             </p>
@@ -180,6 +185,7 @@ export default async function Home() {
                 {t("haveProgramme")}
               </Link>
             </div>
+            {SIGNUPS_OPEN && <p className="mt-3 text-sm text-slate-600 max-sm:hidden phone-land:hidden">{offer}</p>}
 
             {/* Note manuscrite vers le téléphone de démo — grand écran seulement.
                 Dans le flux, sous les boutons (2026-11-01) : placée en absolu,
