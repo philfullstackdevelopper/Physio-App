@@ -13,7 +13,7 @@ Images prêtes dans ce dossier :
 | `screenshots/google-play/*.png` (7 images, 1080 × 2160) | Google Play → Captures d'écran du téléphone |
 | `screenshots/google-play/feature-graphic-1024x500.png` | Google Play → Image de présentation |
 
-Les captures viennent de la démo publique (`/demo`), avec des patients fictifs. La démo n'est pas encore traduite : les captures sont en français, y compris pour la fiche anglaise (acceptable au lancement en France). Pour les refaire après un changement d'écran : demander à Claude « refais les captures des magasins ».
+Captures refaites le 2026-12-29 depuis la démo publique (`/demo`), avec des patients fictifs, sans les boutons propres à la démo. En français dans chaque dossier, en anglais dans son sous-dossier `en/`. Pour les refaire après un changement d'écran : demander à Claude « refais les captures des magasins ».
 
 ---
 
