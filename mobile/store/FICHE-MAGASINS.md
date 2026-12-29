@@ -212,7 +212,7 @@ Payments: nothing can be purchased in the app.
 - Patients subscribe on our website, not in the app. New patients get one month free (a card is requested on the website at sign-up and charged only after that month, unless they cancel). After that they pay a monthly fee for access, plus their physiotherapist's own professional fee in the months when the physiotherapist updates their programme. That fee goes entirely to the physiotherapist (EasyPhysio takes no commission). The patient screens of the app show no offers, no payment button and no link to pay.
 - The physiotherapist's "Follow-up & billing" page shows what their patients pay on the website, lets them set their own professional fee, and lets them open a Stripe account (in the phone's browser) to receive it. This is for receiving money; the physiotherapist buys nothing there.
 
-EasyPhysio is not a medical device and does not diagnose. Health data is hosted in France.
+EasyPhysio does not diagnose: the physiotherapist chooses every exercise. Health data is hosted in France.
 
 Contact: [name, phone, e-mail]
 ```
