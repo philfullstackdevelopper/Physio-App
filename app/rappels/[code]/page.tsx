@@ -3,12 +3,12 @@ import { getTranslations } from "next-intl/server";
 import { ArrowLeft } from "lucide-react";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import SubmitButton from "@/components/SubmitButton";
-import { patientIdFromStopCode } from "@/lib/patient/reminderStop";
+import { reminderStopTarget } from "@/lib/patient/reminderStop";
 import { resumeReminders, stopReminders } from "./actions";
 
 // Page ouverte depuis le lien « ne plus recevoir ces rappels » d'un e-mail de
-// rappel. Sans connexion : le code signé suffit, et la page ne montre rien du
-// patient. Ouvrir la page ne change rien, il faut appuyer sur le bouton.
+// rappel (patient) ou d'un e-mail automatique (kiné). Sans connexion : le code signé suffit, et la page ne montre rien de
+// la personne. Ouvrir la page ne change rien, il faut appuyer sur le bouton.
 export async function generateMetadata() {
   const t = await getTranslations("dashboard.sessionReminder");
   return { title: t("pageMetaTitle"), robots: { index: false } };
@@ -21,8 +21,10 @@ type Props = {
 };
 
 export default async function ReminderStopPage({ params, searchParams }: Props) {
-  const [{ code }, { etat }, t] = await Promise.all([params, searchParams, getTranslations("dashboard.sessionReminder")]);
-  const valid = patientIdFromStopCode(code) !== null;
+  const [{ code }, { etat }] = await Promise.all([params, searchParams]);
+  const target = reminderStopTarget(code);
+  const valid = target !== null;
+  const t = await getTranslations(target?.role === "kine" ? "dashboard.kineReminder" : "dashboard.sessionReminder");
   const view = !valid ? "invalid" : etat === "arret" ? "stopped" : etat === "reprise" ? "resumed" : etat === "erreur" ? "error" : "ask";
 
   const action = view === "stopped" ? resumeReminders : stopReminders;

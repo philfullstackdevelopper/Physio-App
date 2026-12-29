@@ -5,6 +5,7 @@ import { reminderTargets } from "@/lib/push/db";
 import { sendPush } from "@/lib/push/send";
 import { getLocaleByAppId } from "@/lib/db/locale";
 import { sendReminderEmails } from "@/lib/patient/reminderEmail";
+import { sendKineReminderEmails } from "@/lib/instructor/reminderEmail";
 import type { Locale } from "@/i18n/locales";
 
 // Rappel de séance, une fois par jour (cron.json → scripts/cron-rappels.mjs) :
@@ -12,7 +13,8 @@ import type { Locale } from "@/i18n/locales";
 // de séance faite depuis hier, et l'appli installée. Protégé par CRON_SECRET
 // (Authorization: Bearer …). Chaque rappel est écrit dans la langue du patient.
 // Ensuite, un e-mail à ceux qui n'ont pas la notification et à qui il reste une
-// séance cette semaine (lib/patient/reminderEmail.ts, au plus 2 par semaine).
+// séance cette semaine (lib/patient/reminderEmail.ts, au plus 2 par semaine),
+// puis les e-mails aux kinés qui n'ont pas démarré (lib/instructor/reminderEmail.ts).
 /** Comparaison à durée constante : le temps de réponse ne révèle rien du secret. */
 function sameSecret(given: string | null, expected: string): boolean {
   const a = Buffer.from(given ?? "");
@@ -52,5 +54,12 @@ export async function POST(req: Request) {
     console.error("rappels par e-mail impossibles", e instanceof Error ? e.message : e);
     emails = { error: true };
   }
-  return NextResponse.json({ targets: targets.length, ...result, emails });
+  let kineEmails: Awaited<ReturnType<typeof sendKineReminderEmails>> | { error: true };
+  try {
+    kineEmails = await sendKineReminderEmails();
+  } catch (e) {
+    console.error("e-mails aux kinés impossibles", e instanceof Error ? e.message : e);
+    kineEmails = { error: true };
+  }
+  return NextResponse.json({ targets: targets.length, ...result, emails, kineEmails });
 }
