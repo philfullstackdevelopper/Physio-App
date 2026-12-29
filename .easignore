@@ -1,0 +1,16 @@
+# Expo (EAS Build) : n'envoyer que l'appli mobile, jamais le code du site.
+# Ce fichier remplace .gitignore pour l'envoi.
+/*
+!/mobile
+/mobile/node_modules
+/mobile/.expo
+/mobile/dist*
+/mobile/android
+/mobile/ios
+/mobile/store
+.env*
+*.pem
+*.p8
+*.p12
+*.jks
+*.keystore

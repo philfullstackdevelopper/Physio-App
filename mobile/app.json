@@ -2,6 +2,7 @@
   "expo": {
     "name": "EasyPhysio",
     "slug": "easyphysio",
+    "owner": "easyphysio-app",
     "scheme": "easyphysio",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -72,7 +73,9 @@
       ]
     ],
     "extra": {
-      "eas": {}
+      "eas": {
+        "projectId": "2c352085-643a-4075-8153-b731598ab9d0"
+      }
     }
   }
 }
