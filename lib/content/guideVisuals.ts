@@ -30,6 +30,10 @@ export type GuideVisual =
   | { kind: "steps"; steps: { title: L; text: L; kine?: KineScreen; patient?: PatientScreen }[] }
   | { kind: "clips"; clips: Clip[]; caption: L }
   | { kind: "bars"; title: L; bars: { label: L; value: number; display: L; ours?: boolean }[]; note: L }
+  /** Une barre découpée : les parts d'un tout. */
+  | { kind: "split"; title: L; parts: { label: L; value: number; display: L }[]; note: L }
+  /** Dates dans l'ordre ; `next` = pas encore arrivé (point creux). */
+  | { kind: "timeline"; title: L; events: { date: L; text: L; next?: boolean }[]; note?: L }
   | { kind: "copy"; title: L; lines: Record<GuideLocale, string[]> }
   | { kind: "sheet"; sheet?: SheetId; title: L; text: L };
 

@@ -14,6 +14,7 @@ import type { GuideVisual as Visual, KineScreen, PatientScreen } from "@/lib/con
 const HEIGHT: Record<KineScreen, number> = { accueil: 579, fiche: 770, editeur: 806, patients: 953 };
 const DEMO: Record<KineScreen, string> = { accueil: "/demo/kine", fiche: "/demo/kine?ecran=fiche", editeur: "/demo/kine?ecran=editeur", patients: "/demo/kine?ecran=patients" };
 const PATIENT_DEMO: Record<PatientScreen, string> = { seance: "/demo/patient?ecran=seance", douleur: "/demo/patient?ecran=seance", progres: "/demo/patient?ecran=progres", compte: "/demo/patient?ecran=compte" };
+const SHADES = ["bg-brand", "bg-brand/60", "bg-brand/35", "bg-brand/20", "bg-slate-300"];
 
 function Phone({ file, alt, className = "" }: { file: string; alt: string; className?: string }) {
   return (
@@ -109,21 +110,65 @@ export default async function GuideVisual({ visual: v, locale, className = "" }:
   if (v.kind === "bars") {
     const max = Math.max(...v.bars.map((b) => b.value));
     return (
-      <figure className={`rounded-2xl border border-slate-200 bg-white p-5 shadow-sm ${className}`}>
-        <p className="font-semibold text-slate-900">{v.title[locale]}</p>
-        <dl className="mt-4 space-y-2.5">
+      <figure className={`rounded-2xl bg-app-bg p-5 sm:p-8 ${className}`}>
+        <p className="text-pretty text-lg font-semibold leading-snug text-ink">{v.title[locale]}</p>
+        <dl className="mt-5 space-y-3">
           {v.bars.map((b) => (
-            <div key={b.label.fr} className="grid grid-cols-[9.5rem_1fr] items-center gap-3 max-sm:grid-cols-1 max-sm:gap-1">
-              <dt className={`text-sm leading-tight ${b.ours ? "font-semibold text-slate-900" : "text-slate-600"}`}>{b.label[locale]}</dt>
-              <dd className="flex items-center gap-2.5">
-                {/* La barre la plus longue laisse la place au chiffre à sa droite ; sur téléphone, le nom passe au-dessus. */}
-                <span aria-hidden className={`h-5 min-w-[3px] rounded-r ${b.ours ? "bg-blue-600" : "bg-slate-300"}`} style={{ width: `calc((100% - 4.5rem) * ${b.value / max})` }} />
-                <span className={`whitespace-nowrap text-sm font-semibold tabular-nums ${b.ours ? "text-blue-700" : "text-slate-800"}`}>{b.display[locale]}</span>
+            <div key={b.label.fr} className="grid grid-cols-[13rem_1fr] items-center gap-5 max-sm:grid-cols-1 max-sm:gap-1">
+              <dt className={`text-[0.95rem] leading-tight ${b.ours ? "font-semibold text-ink" : "text-slate-600"}`}>{b.label[locale]}</dt>
+              <dd className="flex items-center gap-3">
+                <span aria-hidden className={`h-6 min-w-[3px] rounded-r ${b.ours ? "bg-brand" : "bg-brand/25"}`} style={{ width: `calc((100% - 6.5rem) * ${b.value / max})` }} />
+                <span className="whitespace-nowrap font-semibold tabular-nums text-ink">{b.display[locale]}</span>
               </dd>
             </div>
           ))}
         </dl>
-        <figcaption className={`mt-4 ${caption}`}>{v.note[locale]}</figcaption>
+        <figcaption className={`mt-5 ${caption}`}>{v.note[locale]}</figcaption>
+      </figure>
+    );
+  }
+
+  if (v.kind === "split") {
+    const total = v.parts.reduce((sum, p) => sum + p.value, 0);
+    return (
+      <figure className={`rounded-2xl bg-app-bg p-5 sm:p-8 ${className}`}>
+        <p className="text-pretty text-lg font-semibold leading-snug text-ink">{v.title[locale]}</p>
+        <div aria-hidden className="mt-5 flex h-9 gap-[2px] overflow-hidden rounded">
+          {v.parts.map((p, i) => (
+            <span key={p.label.fr} className={SHADES[i % SHADES.length]} style={{ width: `${(p.value / total) * 100}%` }} />
+          ))}
+        </div>
+        <dl className="mt-5 flex flex-wrap gap-x-9 gap-y-4">
+          {v.parts.map((p, i) => (
+            <div key={p.label.fr} className="flex gap-2.5">
+              <span aria-hidden className={`mt-1.5 h-3 w-3 shrink-0 rounded-[3px] ${SHADES[i % SHADES.length]}`} />
+              <div className="flex flex-col-reverse">
+                <dt className="text-sm leading-snug text-slate-600">{p.label[locale]}</dt>
+                <dd className="text-lg font-semibold tabular-nums leading-tight text-ink">{p.display[locale]}</dd>
+              </div>
+            </div>
+          ))}
+        </dl>
+        <figcaption className={`mt-5 ${caption}`}>{v.note[locale]}</figcaption>
+      </figure>
+    );
+  }
+
+  if (v.kind === "timeline") {
+    return (
+      <figure className={`rounded-2xl bg-app-bg p-5 sm:p-8 ${className}`}>
+        <p className="text-pretty text-lg font-semibold leading-snug text-ink">{v.title[locale]}</p>
+        <ol className="mt-6">
+          {v.events.map((e, i) => (
+            <li key={e.date.fr} className="relative grid pb-6 pl-7 last:pb-0 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-5">
+              {i < v.events.length - 1 && <span aria-hidden className="absolute bottom-0 left-[5px] top-3 w-[2px] bg-brand/20" />}
+              <span aria-hidden className={`absolute left-0 top-[0.4rem] h-3 w-3 rounded-full ${e.next ? "border-2 border-brand bg-app-bg" : "bg-brand"}`} />
+              <span className="font-semibold tabular-nums leading-snug text-ink">{e.date[locale]}</span>
+              <span className="text-pretty leading-snug text-slate-700 max-sm:mt-1">{e.text[locale]}</span>
+            </li>
+          ))}
+        </ol>
+        {v.note && <figcaption className={`mt-6 ${caption}`}>{v.note[locale]}</figcaption>}
       </figure>
     );
   }

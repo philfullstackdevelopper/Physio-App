@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import CountryLinks from "@/components/CountryLinks";
 import JsonLd from "@/components/JsonLd";
+import GuideVisual from "@/components/GuideVisual";
 import KinePlans from "@/components/KinePlans";
 import ProductPage, { Bullets, PRODUCT_PAGES_CHECKED, ProductFaq, ProductLink, ProductSection } from "@/components/ProductPage";
 import type { Locale } from "@/i18n/locales";
@@ -98,12 +99,30 @@ export default async function PricingPage() {
         <Bullets items={[t("who.b1"), t("who.b2"), t("who.b3")]} />
       </ProductSection>
 
+      <ProductSection title={t("screen.title")}>
+        <GuideVisual
+          visual={{ kind: "app", screen: "fiche", caption: { fr: t("screen.caption"), en: t("screen.caption") } }}
+          locale={locale === "fr" ? "fr" : "en"}
+        />
+      </ProductSection>
+
       <ProductSection title={t("calcTitle")}>
         <div className="mt-10">
           <KinePlans />
         </div>
         <p className="mt-6 leading-relaxed text-slate-700">
           {t.rich("compare", { link: (c) => <ProductLink href={localizedHref("/guides/comparatif-logiciel-exercices-kine", locale)}>{c}</ProductLink> })}
+        </p>
+      </ProductSection>
+
+      <ProductSection title={t("limits.title")}>
+        <Bullets items={[t("limits.b1"), t("limits.b2"), t("limits.b3")]} />
+        <p className="mt-6 leading-relaxed text-slate-700">
+          {t.rich("limits.more", {
+            features: (c) => <ProductLink href={localizedHref("/fonctionnalites", locale)}>{c}</ProductLink>,
+            demo: (c) => <ProductLink href="/demo">{c}</ProductLink>,
+            guide: (c) => <ProductLink href={localizedHref("/guides/logiciel-exercices-kine-gratuit", locale)}>{c}</ProductLink>,
+          })}
         </p>
       </ProductSection>
 

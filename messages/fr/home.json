@@ -708,6 +708,14 @@
     "abroad": "Hors de France, les prix sont aussi en euros. L'appli est en français, en anglais, en allemand et en néerlandais. Règles et prix locaux :",
     "calcTitle": "Et moi, combien je touche ?",
     "compare": "Et les autres logiciels ? <link>Les prix comparés, relevés sur leurs sites</link>.",
+    "screen": { "title": "À quoi ressemble le suivi", "caption": "La fiche d'un patient fictif : ses séances et sa douleur." },
+    "limits": {
+      "title": "Ce que le prix ne comprend pas",
+      "b1": "Pas de facturation SESAM-Vitale ni de télétransmission.",
+      "b2": "Pas d'agenda ni de prise de rendez-vous.",
+      "b3": "Pas de téléconsultation ni d'analyse du mouvement par caméra.",
+      "more": "Gardez votre logiciel de cabinet pour le reste. La <features>liste des fonctionnalités</features> détaille ce que fait EasyPhysio, et la <demo>démo</demo> montre les écrans sans créer de compte. À lire aussi : <guide>ce que « gratuit » veut dire dans les autres logiciels d'exercices</guide>."
+    },
     "faqTitle": "Questions fréquentes",
     "faq": {
       "q1": {

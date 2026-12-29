@@ -714,6 +714,14 @@
     "abroad": "Buiten Frankrijk betaal je ook in euro. De app is in het Nederlands, Engels, Frans en Duits. Lokale prijzen en regels:",
     "calcTitle": "En wat ontvang ik?",
     "compare": "En andere software? <link>Vergelijk prijzen, overgenomen van de site van elke aanbieder</link>.",
+    "screen": { "title": "Zo ziet de begeleiding eruit", "caption": "De pagina van een fictieve patiënt: diens sessies en pijn." },
+    "limits": {
+      "title": "Wat niet in de prijs zit",
+      "b1": "Geen declaraties bij verzekeraars.",
+      "b2": "Geen agenda of online afspraken.",
+      "b3": "Geen videoconsulten en geen bewegingsanalyse met camera.",
+      "more": "Houd voor de rest je praktijksoftware. Het <features>overzicht van functies</features> beschrijft wat EasyPhysio doet, en de <demo>demo</demo> toont de schermen zonder account. In het Engels: <guide>wat ‘gratis’ betekent bij andere oefensoftware</guide>."
+    },
     "faqTitle": "Veelgestelde vragen",
     "faq": {
       "q1": {

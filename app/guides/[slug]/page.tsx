@@ -12,8 +12,9 @@ import PatientPriceTable from "@/components/PatientPriceTable";
 import JsonLd from "@/components/JsonLd";
 import { GUIDES, findGuide } from "@/lib/content/guides";
 import { guideText } from "@/lib/content/guideText";
-import { CompareTable, RichText } from "@/components/GuideText";
+import { CompareTable, GuideBullets, RichText } from "@/components/GuideText";
 import GuideVisual from "@/components/GuideVisual";
+import { GUIDE_CHARTS } from "@/lib/content/guideCharts";
 import { GUIDE_VISUALS } from "@/lib/content/guideVisuals";
 import { articleLd, breadcrumbLd, calculatorLd, faqLd, graph } from "@/lib/seo/structuredData";
 import { siteConfig } from "@/lib/site";
@@ -69,7 +70,7 @@ export default async function GuidePage({ params }: Props) {
   const text = guideText(guide, locale);
   const url = bilingualAlternates(`/guides/${slug}`, locale).canonical;
   const guidesHref = localizedHref("/guides", locale);
-  const visuals = GUIDE_VISUALS[slug];
+  const visuals = GUIDE_VISUALS[slug] ?? GUIDE_CHARTS[slug];
   const updated = new Date(guide.updated).toLocaleDateString(intlTag(locale), { day: "numeric", month: "long", year: "numeric" });
   // « À lire aussi » : 3 guides du même public, en commençant juste après
   // celui-ci dans la liste (en boucle) : chaque guide est ainsi cité par ses
@@ -105,7 +106,7 @@ export default async function GuidePage({ params }: Props) {
       />
       <main>
         {/* En-tête clair, comme la page des chiffres : titre, date, puis les chiffres clés. */}
-        <header className="mx-auto max-w-5xl px-6 pt-24 sm:pt-28">
+        <header className="mx-auto max-w-6xl px-6 pt-24 sm:pt-28">
           <div className="grid gap-x-12 md:grid-cols-[minmax(0,1fr)_12rem] md:items-center lg:grid-cols-[minmax(0,1fr)_15.5rem]">
             <div>
               <nav aria-label={t("breadcrumb")} className="flex items-center gap-1 text-sm text-slate-500">
@@ -126,13 +127,13 @@ export default async function GuidePage({ params }: Props) {
           <GuideKeyFigures slug={slug} locale={locale} />
         </header>
 
-        <div className="mx-auto max-w-5xl px-6 pt-10 sm:pt-14">
-        <div className="lg:grid lg:grid-cols-[minmax(0,42rem)_15.5rem] lg:justify-between lg:gap-10">
-        <article className="mx-auto w-full max-w-2xl lg:mx-0">
-          {!text.summary && <p className="text-pretty text-xl leading-normal text-ink">{text.description}</p>}
+        <div className="mx-auto max-w-6xl px-6 pt-10 sm:pt-14">
+        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-14">
+        <article className="mx-auto w-full max-w-[51rem] lg:mx-0">
+          {!text.summary && <p className="max-w-[42rem] text-pretty text-xl leading-normal text-ink">{text.description}</p>}
 
           {text.summary && (
-            <p className="text-pretty text-[1.2rem] font-medium leading-relaxed text-ink sm:text-[1.375rem] sm:leading-[1.5]"><RichText text={text.summary} locale={locale} /></p>
+            <p className="max-w-[44rem] text-pretty text-[1.2rem] font-medium leading-relaxed text-ink sm:text-[1.375rem] sm:leading-[1.5]"><RichText text={text.summary} locale={locale} /></p>
           )}
 
           {visuals?.hero && !(visuals.heroFrOnly && locale !== "fr") && <GuideVisual visual={visuals.hero} locale={locale === "fr" ? "fr" : "en"} className="mt-9" />}
@@ -168,37 +169,31 @@ export default async function GuidePage({ params }: Props) {
 
           <div className="mt-4">
             {text.sections.map((s, i) => (
-              <section key={s.heading} id={anchor(s.heading)} className="mt-14 scroll-mt-28">
-                <h2 className="font-display text-balance text-[1.45rem] font-semibold leading-[1.2] tracking-[-0.02em] text-ink sm:text-[1.75rem]">{s.heading}</h2>
+              <section key={s.heading} id={anchor(s.heading)} className="mt-14 scroll-mt-28 sm:mt-20">
+                <h2 className="font-display text-balance text-[1.45rem] font-semibold leading-[1.2] tracking-[-0.02em] text-ink sm:text-[1.95rem] sm:leading-[1.15]">{s.heading}</h2>
                 {s.paragraphs.map((p) => (
-                  <p key={p} className="mt-4 text-[1.0625rem] leading-relaxed text-slate-700"><RichText text={p} locale={locale} /></p>
+                  <p key={p} className="mt-4 max-w-[42rem] text-pretty text-[1.0625rem] leading-relaxed text-slate-700"><RichText text={p} locale={locale} /></p>
                 ))}
-                {s.bullets && (
-                  <ul className="mt-4 list-disc space-y-2.5 pl-5 marker:text-brand">
-                    {s.bullets.map((b) => (
-                      <li key={b} className="pl-1.5 text-[1.0625rem] leading-relaxed text-slate-700"><RichText text={b} locale={locale} /></li>
-                    ))}
-                  </ul>
-                )}
+                {s.bullets && <GuideBullets items={s.bullets} locale={locale} />}
                 {s.table && <CompareTable table={s.table} locale={locale} />}
                 {visuals?.sections?.[i] && <GuideVisual visual={visuals.sections[i]} locale={locale === "fr" ? "fr" : "en"} className="mt-8" />}
               </section>
             ))}
             {text.faq && text.faq.length > 0 && (
-              <section id="faq" className="mt-14 scroll-mt-28">
-                <h2 className="font-display text-balance text-[1.45rem] font-semibold leading-[1.2] tracking-[-0.02em] text-ink sm:text-[1.75rem]">{t("faq")}</h2>
+              <section id="faq" className="mt-14 scroll-mt-28 sm:mt-20">
+                <h2 className="font-display text-balance text-[1.45rem] font-semibold leading-[1.2] tracking-[-0.02em] text-ink sm:text-[1.95rem] sm:leading-[1.15]">{t("faq")}</h2>
                 <div className="mt-6 divide-y divide-line border-y border-line">
                   {text.faq.map((f) => (
                     <div key={f.q} className="py-5">
                       <h3 className="text-pretty text-lg font-semibold leading-snug tracking-[-0.01em] text-ink">{f.q}</h3>
-                      <p className="mt-2 text-[1.0625rem] leading-relaxed text-slate-700"><RichText text={f.a} locale={locale} /></p>
+                      <p className="mt-2 max-w-[42rem] text-pretty text-[1.0625rem] leading-relaxed text-slate-700"><RichText text={f.a} locale={locale} /></p>
                     </div>
                   ))}
                 </div>
               </section>
             )}
             {text.sources && text.sources.length > 0 && (
-              <section className="mt-14">
+              <section className="mt-14 max-w-[42rem]">
                 <h2 className="font-display text-lg font-semibold text-slate-900">{t("sources")}</h2>
                 <ul className="mt-3 space-y-1.5 text-[0.95rem]">
                   {text.sources.map((s) => (
@@ -225,9 +220,8 @@ export default async function GuidePage({ params }: Props) {
         {/* Ordinateur : bouton et menu restent à l'écran pendant la lecture. */}
         <div className="max-lg:hidden">
           <div className="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto pr-1 [scrollbar-color:var(--color-line)_transparent] [scrollbar-width:thin]">
-            <GuideTopicCta slug={slug} audience={guide.audience} />
             {toc.length >= 4 && (
-              <nav aria-label={t("onThisPage", { count: toc.length })} className="mt-6">
+              <nav aria-label={t("onThisPage", { count: toc.length })} className="mb-8">
                 <p className="text-sm font-semibold text-slate-900">{t("tocTitle")}</p>
                 <ol className="mt-2 space-y-0.5 border-l border-slate-200 pl-3.5">
                   {toc.map((x) => (
@@ -238,6 +232,7 @@ export default async function GuidePage({ params }: Props) {
                 </ol>
               </nav>
             )}
+            <GuideTopicCta slug={slug} audience={guide.audience} />
           </div>
         </div>
         </div>
