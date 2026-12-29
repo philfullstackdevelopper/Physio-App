@@ -390,6 +390,15 @@
     "body": "{greeting}\n\nEr is iets nieuws in je EasyPhysio-account.\n\nLog hier in om het te bekijken:\n{url}\n\nJe krijgt dit bericht hooguit één keer per dag, alleen als er iets verandert.\n\nHet team van EasyPhysio\nhttps://easyphysio.fr",
     "whatsapp": "{greeting}\n\nEr is iets nieuws in je EasyPhysio-account. Bekijk het hier:\n{url}"
   },
+  "firstPaymentReminder": {
+    "subject": "Je eerste betaling aan EasyPhysio: {date}",
+    "hello": "Hallo,",
+    "helloName": "Hallo {name},",
+    "body": "{greeting}\n\nJe gratis proefperiode bij EasyPhysio loopt bijna af. De eerste betaling van {amount} wordt op {date} afgeschreven van de kaart die je hebt opgeslagen.\n\n{after}\n\nWil je doorgaan, dan hoef je niets te doen. Zo niet, zeg dan op vóór {date} en er wordt niets afgeschreven:\n{url}\n\nDit bedrag is voor de toegang tot de app. Een eventueel tarief van je fysiotherapeut staat daar los van.\n\nVragen? Beantwoord gewoon deze e-mail.\n\nHet team van EasyPhysio\nhttps://easyphysio.fr",
+    "converted": "Het bedrag wordt omgerekend naar de valuta van je kaart.",
+    "noCommitment": "Daarna wordt elke maand hetzelfde bedrag afgeschreven. Je kunt altijd stoppen.",
+    "commitment": "Daarna wordt elke maand hetzelfde bedrag afgeschreven. Je contractperiode van {months} maanden begint bij deze eerste betaling."
+  },
   "sessionReminder": {
     "subject": "Je oefensessie staat klaar",
     "hello": "Hallo,",
@@ -408,6 +417,32 @@
     "invalidText": "Open de volledige link uit je laatste herinnering, of schrijf naar contact@easyphysio.fr.",
     "stopButton": "Herinneringen uitzetten",
     "resumeButton": "Herinneringen weer aanzetten",
+    "pending": "Opslaan…"
+  },
+  "kineReminder": {
+    "hello": "Hallo,",
+    "firstPatientSubject": "Uw eerste patiënt toevoegen",
+    "firstPatientBody": "Uw EasyPhysio-account is klaar, maar er staan nog geen patiënten in.\n\nKies om te beginnen één patiënt die u deze week ziet. U kunt per e-mail uitnodigen, of tijdens de afspraak uw QR-code laten scannen:\n{url}\n\nEasyPhysio is gratis voor u, zonder limiet op het aantal patiënten.",
+    "helpSubject": "Wat houdt u tegen?",
+    "helpBody": "U hebt een EasyPhysio-account aangemaakt, maar er is nog geen patiënt aangemeld. Ligt het aan de tijd, aan de prijs voor de patiënt, of werkt er iets niet?\n\nAntwoord in één zin op deze e-mail, ik lees alles. Wilt u het nu proberen, dan kan dat hier:\n{url}",
+    "firstProgrammeSubject": "Uw patiënt wacht op een programma",
+    "firstProgrammeBody": "U hebt een patiënt toegevoegd in EasyPhysio, maar nog geen programma gegeven. Tot die tijd heeft uw patiënt geen sessie om te volgen.\n\nOpen de pagina van uw patiënt en kies een sessie. Daarna kunt u oefeningen weghalen of toevoegen, alleen voor deze patiënt:\n{url}",
+    "checkInSubject": "Zijn uw programma’s nog actueel?",
+    "checkInBody": "U begeleidt al meer dan een maand patiënten met EasyPhysio.\n\nOp uw dashboard ziet u welke sessies uw patiënten hebben gedaan en welke pijn ze hebben gemeld. Daar ziet u wie andere oefeningen nodig heeft:\n{url}\n\nMist u iets om EasyPhysio vaker te gebruiken? Antwoord dan op deze e-mail.",
+    "footer": "U ontvangt dit bericht omdat u een EasyPhysio-account voor fysiotherapeuten hebt. Geen tips meer ontvangen:\n{stopUrl}",
+    "pageMetaTitle": "Tips per e-mail",
+    "askTitle": "Deze e-mails stoppen?",
+    "askText": "U ontvangt geen tips meer over het gebruik van EasyPhysio. Uw account en uw patiënten blijven hetzelfde.",
+    "stoppedTitle": "E-mails gestopt",
+    "stoppedText": "U ontvangt deze e-mails niet meer. Uw account en uw patiënten blijven hetzelfde.",
+    "resumedTitle": "E-mails weer ingeschakeld",
+    "resumedText": "U ontvangt onze tips weer, hooguit enkele e-mails.",
+    "errorTitle": "De wijziging is niet opgeslagen",
+    "errorText": "Probeer het zo nog eens. Blijft het misgaan, schrijf dan naar contact@easyphysio.fr.",
+    "invalidTitle": "Deze link is niet geldig",
+    "invalidText": "Open de link opnieuw vanuit de laatste e-mail, of schrijf naar contact@easyphysio.fr.",
+    "stopButton": "E-mails stoppen",
+    "resumeButton": "E-mails weer ontvangen",
     "pending": "Opslaan…"
   },
   "push": {

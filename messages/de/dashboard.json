@@ -390,6 +390,15 @@
     "body": "{greeting}\n\nEs gibt Neues in Ihrem EasyPhysio-Konto.\n\nZum Ansehen melden Sie sich hier an:\n{url}\n\nDiese Nachricht erhalten Sie höchstens einmal am Tag, und nur, wenn sich etwas ändert.\n\nDas EasyPhysio-Team\nhttps://easyphysio.fr",
     "whatsapp": "{greeting}\n\nEs gibt Neues in Ihrem EasyPhysio-Konto. Zum Ansehen:\n{url}"
   },
+  "firstPaymentReminder": {
+    "subject": "Ihre erste Zahlung bei EasyPhysio: {date}",
+    "hello": "Guten Tag,",
+    "helloName": "Guten Tag {name},",
+    "body": "{greeting}\n\nIhre kostenlose Testphase bei EasyPhysio endet bald. Die erste Zahlung von {amount} wird am {date} von Ihrer hinterlegten Karte abgebucht.\n\n{after}\n\nWenn Sie weitermachen möchten, müssen Sie nichts tun. Wenn nicht, kündigen Sie vor dem {date}, dann wird nichts abgebucht:\n{url}\n\nDieser Betrag gilt für den Zugang zur App. Ein mögliches Honorar Ihrer Physiotherapeutin oder Ihres Physiotherapeuten kommt separat hinzu.\n\nFragen? Antworten Sie einfach auf diese E-Mail.\n\nDas EasyPhysio-Team\nhttps://easyphysio.fr",
+    "converted": "Der Betrag wird in die Währung Ihrer Karte umgerechnet.",
+    "noCommitment": "Danach wird derselbe Betrag jeden Monat abgebucht. Sie können jederzeit kündigen.",
+    "commitment": "Danach wird derselbe Betrag jeden Monat abgebucht. Ihre Bindung von {months} Monaten beginnt mit dieser ersten Zahlung."
+  },
   "sessionReminder": {
     "subject": "Ihre Übungseinheit wartet auf Sie",
     "hello": "Guten Tag,",
@@ -408,6 +417,32 @@
     "invalidText": "Öffnen Sie den vollständigen Link aus Ihrer letzten Erinnerung oder schreiben Sie an contact@easyphysio.fr.",
     "stopButton": "Erinnerungen ausschalten",
     "resumeButton": "Erinnerungen wieder einschalten",
+    "pending": "Wird gespeichert…"
+  },
+  "kineReminder": {
+    "hello": "Guten Tag,",
+    "firstPatientSubject": "Den ersten Patienten hinzufügen",
+    "firstPatientBody": "Ihr EasyPhysio-Konto ist bereit, enthält aber noch keine Patienten.\n\nWählen Sie für den Anfang jemanden, den Sie diese Woche behandeln. Sie können per E-Mail einladen oder während des Termins Ihren QR-Code scannen lassen:\n{url}\n\nEasyPhysio ist für Sie kostenlos, ohne Begrenzung der Patientenzahl.",
+    "helpSubject": "Woran liegt es?",
+    "helpBody": "Sie haben ein EasyPhysio-Konto erstellt, aber noch ist kein Patient angemeldet. Liegt es an der Zeit, am Preis für die Patienten oder funktioniert etwas nicht?\n\nAntworten Sie mit einem Satz auf diese E-Mail, ich lese alles. Wenn Sie es jetzt ausprobieren möchten:\n{url}",
+    "firstProgrammeSubject": "Ein Patient wartet auf sein Programm",
+    "firstProgrammeBody": "Sie haben bei EasyPhysio einen Patienten hinzugefügt, ihm aber noch kein Programm gegeben. Bis dahin hat er keine Einheit, der er folgen kann.\n\nÖffnen Sie seine Seite und wählen Sie eine Einheit. Danach können Sie Übungen nur für ihn entfernen oder hinzufügen:\n{url}",
+    "checkInSubject": "Brauchen Ihre Programme eine Anpassung?",
+    "checkInBody": "Sie betreuen seit über einem Monat Patienten mit EasyPhysio.\n\nIhre Übersicht zeigt, welche Einheiten Ihre Patienten gemacht und welche Schmerzen sie gemeldet haben. Dort sehen Sie, wer andere Übungen braucht:\n{url}\n\nFehlt Ihnen etwas, um EasyPhysio öfter zu nutzen? Antworten Sie einfach auf diese E-Mail.",
+    "footer": "Sie erhalten diese Nachricht, weil Sie ein EasyPhysio-Konto für Physiotherapeuten haben. Keine Tipps mehr erhalten:\n{stopUrl}",
+    "pageMetaTitle": "Tipps per E-Mail",
+    "askTitle": "Diese E-Mails abbestellen?",
+    "askText": "Sie erhalten keine Tipps zur Nutzung von EasyPhysio mehr. Ihr Konto und Ihre Patienten bleiben unverändert.",
+    "stoppedTitle": "E-Mails abbestellt",
+    "stoppedText": "Sie erhalten diese E-Mails nicht mehr. Ihr Konto und Ihre Patienten bleiben unverändert.",
+    "resumedTitle": "E-Mails wieder aktiv",
+    "resumedText": "Sie erhalten unsere Tipps wieder, höchstens einige E-Mails.",
+    "errorTitle": "Die Änderung wurde nicht gespeichert",
+    "errorText": "Versuchen Sie es gleich noch einmal. Falls es weiter nicht klappt, schreiben Sie an contact@easyphysio.fr.",
+    "invalidTitle": "Dieser Link ist ungültig",
+    "invalidText": "Öffnen Sie den Link aus der letzten E-Mail erneut oder schreiben Sie an contact@easyphysio.fr.",
+    "stopButton": "E-Mails abbestellen",
+    "resumeButton": "E-Mails wieder erhalten",
     "pending": "Wird gespeichert…"
   },
   "push": {

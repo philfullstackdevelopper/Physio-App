@@ -18,3 +18,10 @@ test("un code modifié, d'un autre patient ou d'une autre clé est refusé", () 
     assert.equal(verifyReminderStopCode(["cle"], bad), null);
   }
 });
+
+test("un code de kiné ne vaut rien côté patient, et inversement", () => {
+  const kine = signReminderStopCode("cle", ID, "kine");
+  assert.equal(verifyReminderStopCode(["cle"], kine, "kine"), ID);
+  assert.equal(verifyReminderStopCode(["cle"], kine), null);
+  assert.equal(verifyReminderStopCode(["cle"], signReminderStopCode("cle", ID), "kine"), null);
+});

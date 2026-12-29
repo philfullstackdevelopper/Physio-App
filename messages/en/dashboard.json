@@ -390,6 +390,15 @@
     "body": "{greeting}\n\nThere is something new in your EasyPhysio account.\n\nTo see it, log in here:\n{url}\n\nYou receive this message at most once a day, only when something changes.\n\nThe EasyPhysio team\nhttps://easyphysio.fr",
     "whatsapp": "{greeting}\n\nThere is something new in your EasyPhysio account. To see it:\n{url}"
   },
+  "firstPaymentReminder": {
+    "subject": "Your first EasyPhysio payment: {date}",
+    "hello": "Hello,",
+    "helloName": "Hello {name},",
+    "body": "{greeting}\n\nYour EasyPhysio free trial ends soon. Your first payment of {amount} will be taken on {date}, from the card you saved.\n\n{after}\n\nIf you want to continue, there is nothing to do. If not, cancel before {date} and nothing will be charged:\n{url}\n\nThis amount covers access to the app. Any fee from your physio is separate.\n\nAny questions? Just reply to this e-mail.\n\nThe EasyPhysio team\nhttps://easyphysio.fr",
+    "converted": "It will be converted into your card's currency.",
+    "noCommitment": "After that, the same amount is taken every month. You can stop whenever you like.",
+    "commitment": "After that, the same amount is taken every month. Your {months}-month commitment starts with this first payment."
+  },
   "sessionReminder": {
     "subject": "Your session is waiting for you",
     "hello": "Hello,",
@@ -408,6 +417,32 @@
     "invalidText": "Open the full link from your latest reminder e-mail, or write to contact@easyphysio.fr.",
     "stopButton": "Stop reminders",
     "resumeButton": "Turn reminders back on",
+    "pending": "Saving…"
+  },
+  "kineReminder": {
+    "hello": "Hello,",
+    "firstPatientSubject": "Adding your first patient",
+    "firstPatientBody": "Your EasyPhysio account is ready, but it has no patients yet.\n\nTo get started, pick one patient you are seeing this week. You can invite them by email, or have them scan your QR code during the appointment:\n{url}\n\nEasyPhysio is free for you, with no limit on patients.",
+    "helpSubject": "What is holding you back?",
+    "helpBody": "You created an EasyPhysio account, but no patient has joined it yet. Is it time, the price for the patient, or something that doesn’t work?\n\nReply to this email in one sentence, I read them all. And if you want to try now, it’s here:\n{url}",
+    "firstProgrammeSubject": "Your patient is waiting for a programme",
+    "firstProgrammeBody": "You added a patient on EasyPhysio, but haven’t given them a programme yet. Until you do, they have no session to follow.\n\nOpen their page and choose a session. You can then remove or add exercises just for them:\n{url}",
+    "checkInSubject": "Do your programmes need an update?",
+    "checkInBody": "You have been following patients on EasyPhysio for over a month.\n\nYour dashboard shows the sessions your patients have done and the pain they reported. It’s the place to see who needs different exercises:\n{url}\n\nIf something is missing for you to use it more often, reply to this email.",
+    "footer": "You are receiving this because you have an EasyPhysio physio account. To stop these tips:\n{stopUrl}",
+    "pageMetaTitle": "Email tips",
+    "askTitle": "Stop these emails?",
+    "askText": "You will no longer receive our tips for using EasyPhysio. Your account and your patients stay the same.",
+    "stoppedTitle": "Emails stopped",
+    "stoppedText": "You will no longer receive these emails. Your account and your patients stay the same.",
+    "resumedTitle": "Emails back on",
+    "resumedText": "You will receive our tips again, a few emails at most.",
+    "errorTitle": "The change was not saved",
+    "errorText": "Try again in a moment. If it keeps happening, write to contact@easyphysio.fr.",
+    "invalidTitle": "This link is not valid",
+    "invalidText": "Open the link again from the latest email you received, or write to contact@easyphysio.fr.",
+    "stopButton": "Stop these emails",
+    "resumeButton": "Receive these emails again",
     "pending": "Saving…"
   },
   "push": {

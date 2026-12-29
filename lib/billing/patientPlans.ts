@@ -38,6 +38,8 @@ export const KINE_FOLLOW_UP_CENTS = 600;
 export const STANDARD_TRIAL_DAYS = 7;
 /** Offre de lancement : premier mois gratuit (FIRST_MONTH_FREE_UNTIL, lib/launchFlags.ts). */
 export const FIRST_MONTH_FREE_DAYS = 30;
+/** L'e-mail « premier paiement » part ce nombre de jours avant la fin de l'essai (date affichée sur la page de paiement). */
+export const FIRST_PAYMENT_NOTICE_DAYS = 2;
 /** Durée de l'essai pour qui souscrit maintenant : 30 jours pendant l'offre, puis 10. */
 export function trialDays(now: Date = new Date()): number {
   return firstMonthFreeActive(now) ? FIRST_MONTH_FREE_DAYS : STANDARD_TRIAL_DAYS;

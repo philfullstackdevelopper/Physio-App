@@ -25,7 +25,7 @@ Counts for the region; split by market size DE / AT / CH.
 
 | # | Date | Action | Owner | Measure |
 |---|---|---|---|---|
-| 1 | 30 Dec | Read the live German pages again after the next release | Claude | Faults fixed |
+| 1 | done 25 Dec | Live German pages checked and four faults fixed (659c024) | Claude | Verified on easyphysio.fr |
 | 2 | 5–16 Jan | Write down what is encrypted, where and how, from the real setup | Claude | One page, checked |
 | 3 | by 31 Jan | German-speaking lawyer and physio review ([review pack](germany-austria-review-pack.md)) | Philippe | Comments received |
 | 4 | 12 Jan | AlternativeTo listing | Philippe | Listing live, visits from it |
