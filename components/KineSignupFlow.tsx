@@ -99,8 +99,8 @@ export default function KineSignupFlow({
       subtitle={start && !leaving ? (invite ? t("joinInvitedHelp") : offer) : undefined}
     >
       {start && !leaving && (
-        <div className="mt-5 short:mt-3 lg:short:mt-2">
-          <label className="flex cursor-pointer items-center gap-2.5 py-1.5 text-[0.9375rem] leading-snug text-slate-800 short:py-1 lg:short:py-0.5">
+        <div className="mt-5 short:mt-3 lg:short:mt-1">
+          <label className="flex cursor-pointer items-center gap-2.5 py-1.5 text-[0.9375rem] leading-snug text-slate-800 short:py-1 lg:short:py-0">
             <input
               ref={certifyRef}
               type="checkbox"

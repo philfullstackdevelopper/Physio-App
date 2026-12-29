@@ -148,6 +148,11 @@ function GuidePointer({ side, step, aside }: { side: GuideSide; step: number; as
         y = clamp(r.top + r.height / 2 - bh / 2, vh - bh);
         x = r.left - PAD - GAP - w > 10 ? r.left - PAD - GAP - w : clamp(r.right + PAD + GAP, vw - w);
       }
+      // Menu de gauche : à côté, pour ne pas cacher les autres rubriques.
+      if (el.closest("aside,nav") && r.right < vw / 3 && r.right + PAD + GAP + w < vw - 10 && r.height < vh / 3) {
+        x = r.right + PAD + GAP;
+        y = clamp(r.top + r.height / 2 - bh / 2, vh - bh);
+      }
       if (current.low) y = clamp((el.closest('[role="dialog"]')?.getBoundingClientRect().bottom ?? vh) - bh - 12, vh - bh);
       const dialog = current.beside ? el.closest('[role="dialog"]')?.getBoundingClientRect() : null;
       if (dialog && dialog.right + GAP + w < vw - 10) {
@@ -204,7 +209,7 @@ function GuidePointer({ side, step, aside }: { side: GuideSide; step: number; as
       )}
       {pill ? (
         // Une fenêtre est ouverte : il est occupé, la pastille attend.
-        <div className="demo-guide-pill pointer-events-auto absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-surface py-1.5 pl-1.5 pr-3 text-xs text-muted max-sm:bottom-[calc(5.75rem+env(safe-area-inset-bottom))] [body:has([aria-modal=true])_&]:hidden">
+        <div key="pill" className="demo-guide-pill pointer-events-auto absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-surface py-1.5 pl-1.5 pr-3 text-xs text-muted max-sm:bottom-[calc(5.75rem+env(safe-area-inset-bottom))] [body:has([aria-modal=true])_&]:hidden">
           <button type="button" onClick={resume} className="rounded-full bg-amber-400 px-3.5 py-2 font-semibold text-slate-950 hover:bg-amber-300">
             {t("resume")}
           </button>
@@ -212,7 +217,7 @@ function GuidePointer({ side, step, aside }: { side: GuideSide; step: number; as
           {quit}
         </div>
       ) : (
-        <div ref={bubble} className="demo-guide-bubble pointer-events-auto absolute left-0 top-0 w-64 max-w-[calc(100vw-1.25rem)] rounded-xl bg-surface p-3.5 text-ink">
+        <div key="bubble" ref={bubble} className="demo-guide-bubble pointer-events-auto absolute left-0 top-0 w-64 max-w-[calc(100vw-1.25rem)] rounded-xl bg-surface p-3.5 text-ink">
           <span ref={arrow} aria-hidden className="absolute left-0 top-0 h-3 w-3 rounded-[2px] bg-surface" style={{ display: "none" }} />
           <div className="flex items-start justify-between gap-2">
             <p role="status" className="text-[15px] font-medium leading-snug">
