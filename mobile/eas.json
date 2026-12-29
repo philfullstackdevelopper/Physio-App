@@ -16,7 +16,7 @@
   "submit": {
     "production": {
       "ios": {
-        "ascAppId": "À REMPLIR : identifiant de l'appli dans App Store Connect"
+        "language": "fr-FR"
       },
       "android": {
         "track": "internal"

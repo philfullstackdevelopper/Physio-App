@@ -24,9 +24,9 @@ Outil : **Expo** (SDK 58), qui construit l'appli iPhone sur ses propres Mac, dan
 | Captures d'écran App Store et Google Play, image de présentation Google | Claude | ✅ `store/screenshots/` |
 | 1. Créer la société (SIRET) | Philippe | ✅ micro-entreprise, SIREN reçu le 2026-11-09 |
 | 2. Numéro D-U-N-S (gratuit, dnb.com, avec le SIREN) | Philippe | ✅ reçu le 2026-11-24 |
-| 3. Compte **Apple Developer** en tant qu'**organisation** (99 $/an). Apple exige qu'une appli de santé soit publiée par une société, pas par un particulier (règle 5.1.1 ix). | Philippe | ⏳ inscription acceptée par Apple le 2026-12-29 ; reste à accepter le contrat et payer |
+| 3. Compte **Apple Developer** en tant qu'**organisation** (99 $/an). Apple exige qu'une appli de santé soit publiée par une société, pas par un particulier (règle 5.1.1 ix). | Philippe | ✅ payé et activé le 2026-12-29 |
 | 4. Compte **Google Play Console** en tant qu'organisation (25 $ une fois). Un compte d'organisation évite les 14 jours de test obligatoires avec 12 testeurs. | Philippe | ⏳ possible dès maintenant |
-| 5. Compte **Expo** gratuit (expo.dev) | Philippe | ⏳ 5 minutes, possible dès maintenant |
+| 5. Compte **Expo** gratuit (expo.dev) | Philippe | ✅ 2026-12-29 (organisation `easyphysio-app`), première version Android construite |
 | 6. Adresse e-mail de contact + trous des textes légaux (`[SIREN]`, `[email de contact]`…), ajout de l'appli, de PostHog et d'Expo dans la politique de confidentialité | Philippe (+ relecture juriste) | ✅ pages en ligne complètes (vérifié le 2026-12-28) |
 | 7. Deux comptes de démonstration pour les testeurs (kiné + patient avec programme) | Philippe, depuis `/admin` | ⏳ 2 minutes, juste avant la soumission |
 
