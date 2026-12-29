@@ -12,6 +12,7 @@ import {
   isPlatformSubscription,
   patientMustSubscribe,
   ownFreeAccessActive,
+  trialDaysFor,
   subscriptionNeedsRefresh,
   type SubscriptionRow,
 } from "@/lib/billing/patientPlans";
@@ -148,6 +149,7 @@ export default async function SuiviPage({
       }
       canManageCard={!!row && isPlatformSubscription(row) && !!sub?.stripe_subscription_id}
       pricing={pricing}
+      trialLength={trialDaysFor(freeUntil)}
       // Kiné suspendu : pas d'écran « accès offert », le message habituel reste.
       freeUntil={ownFreeAccessActive(freeUntil) && kineReady ? freeUntil : null}
       subscription={

@@ -8,7 +8,7 @@ import { getStripe } from "@/lib/billing/stripe";
 import { requestOrigin } from "@/lib/requestOrigin";
 import {
   billingTermsVersion,
-  trialDays,
+  trialDaysFor,
   cancellationMode,
   trialGranted,
   commitmentEnd,
@@ -42,7 +42,7 @@ import { periodLabel } from "@/lib/billing/reviewModel";
 // Modèle définitif (Philippe, 2026-11-04 ; lib/billing/patientPlans.ts) : le
 // patient choisit une offre d'accès à la plateforme (sans engagement, 3 mois
 // ou 6 mois), payée chaque mois à EasyPhysio, sur le compte d'EasyPhysio
-// (essai gratuit la première fois : trialDays, lib/billing/patientPlans.ts). Sa carte y est enregistrée, puis copiée
+// (essai gratuit la première fois : trialDaysFor, lib/billing/patientPlans.ts). Sa carte y est enregistrée, puis copiée
 // chez son kiné, qui prélève lui-même ses 6 € les mois où il met à jour le
 // programme (lib/billing/autoReview.ts). L'engagement ne porte que sur
 // l'accès : une résiliation pendant l'engagement prend effet à sa fin.
@@ -57,7 +57,7 @@ const tr = () => getTranslations("billing.suiviActions");
 async function context() {
   const supabase = await createClient();
   const user = await requireUser(supabase);
-  const { data: patient } = await supabase.from("patients").select("id, instructor_id, full_name").eq("id", user.id).maybeSingle();
+  const { data: patient } = await supabase.from("patients").select("id, instructor_id, full_name, trial_ends_at").eq("id", user.id).maybeSingle();
   if (!patient) fail((await tr())("patientNotFound"));
   const instructorId = patient!.instructor_id as string;
   const [{ data: kine }, { data: connect }, { data: sub, error: subError }] = await Promise.all([
@@ -163,7 +163,7 @@ export async function startPlan(formData: FormData) {
     });
     // Calculé une seule fois : l'accord enregistré, l'engagement et Stripe
     // portent la même durée, même à minuit le 31 mars 2027.
-    const freeDays = firstTime ? trialDays() : 0;
+    const freeDays = firstTime ? trialDaysFor(patient.trial_ends_at as string | null) : 0;
     // Preuve de l'accord écrit du patient (audit M4) : la case cochée, l'offre,
     // les deux montants, l'essai, la langue et la version des CGU, avec la
     // date ; le kiné nommé est lu sur la fiche du patient par la base. Sans

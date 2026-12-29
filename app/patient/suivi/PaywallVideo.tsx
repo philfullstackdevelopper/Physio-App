@@ -10,7 +10,6 @@ import SubmitButton from "@/components/SubmitButton";
 import {
   DEFAULT_OFFER_KEY,
   FRANCE_PRICING,
-  trialDays,
   moneyLabel,
   monthlyTotalIn,
   platformOffersIn,
@@ -83,6 +82,7 @@ function initials(name: string): string {
 export default function PaywallVideo({
   kineName,
   trial,
+  trialLength,
   refused,
   error,
   reminderLabel,
@@ -93,6 +93,8 @@ export default function PaywallVideo({
 }: {
   kineName: string;
   trial: boolean;
+  /** Durée de l'essai de ce patient, en jours. */
+  trialLength: number;
   refused: boolean;
   error?: string;
   /** « 12 nov. » : rappel avant la fin de l'essai. */
@@ -142,7 +144,7 @@ export default function PaywallVideo({
             {programmeReady ? t("titleReady") : t("titleWith", { kineName })}
           </h1>
           <p className="mt-1 text-sm text-slate-400">
-            {trial ? t("trialSubtitle", { days: trialDays() }) : t("chooseSubtitle")}
+            {trial ? t("trialSubtitle", { days: trialLength }) : t("chooseSubtitle")}
           </p>
 
           {(refused || error) && (
@@ -208,7 +210,7 @@ export default function PaywallVideo({
           {trial && (
             <p className="mt-2 flex items-start gap-2 text-xs text-slate-300">
               <Bell className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-400" strokeWidth={2} />
-              {t("trialLine", { days: trialDays(), reminder: reminderLabel, first: firstChargeLabel })}
+              {t("trialLine", { days: trialLength, reminder: reminderLabel, first: firstChargeLabel })}
             </p>
           )}
 

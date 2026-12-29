@@ -391,6 +391,14 @@
     "body": "{greeting}\n\nEs gibt Neues in Ihrem EasyPhysio-Konto.\n\nZum Ansehen melden Sie sich hier an:\n{url}\n\nDiese Nachricht erhalten Sie höchstens einmal am Tag, und nur, wenn sich etwas ändert.\n\nDas EasyPhysio-Team\nhttps://easyphysio.fr",
     "whatsapp": "{greeting}\n\nEs gibt Neues in Ihrem EasyPhysio-Konto. Zum Ansehen:\n{url}"
   },
+  "freeAccessReminder": {
+    "subject": "Ihr kostenloser Zugang zu EasyPhysio gilt weiter bis zum {date}",
+    "hello": "Guten Tag,",
+    "helloName": "Guten Tag {name},",
+    "body": "{greeting}\n\nIhr Zugang zu EasyPhysio bleibt bis zum {date} kostenlos. Sie müssen heute nichts tun, und wir fragen nicht nach einer Karte.\n\nWenn Sie danach weitermachen möchten, wählen Sie in der App ein Angebot und hinterlegen eine Karte. Sie erhalten dann noch einen kostenlosen Monat vor der ersten Zahlung. Danach kostet der Zugang {low} bis {high} pro Monat. Der niedrigste Preis gilt bei einer Bindung von 6 Monaten. {kineFee}\n\nWenn Sie nicht weitermachen möchten, tun Sie einfach nichts: Es wird nichts abgebucht.\n\nIhre Übungen:\n{url}\n\nFragen? Antworten Sie einfach auf diese E-Mail.\n\nDas EasyPhysio-Team\nhttps://easyphysio.fr",
+    "kineFee": "Ihre Physiotherapeutin oder Ihr Physiotherapeut berechnet zusätzlich {fee} für das Programm, nur in Monaten, in denen daran gearbeitet wird.",
+    "noKineFee": "Das Programm Ihrer Physiotherapeutin oder Ihres Physiotherapeuten ist kostenlos."
+  },
   "firstPaymentReminder": {
     "subject": "Ihre erste Zahlung bei EasyPhysio: {date}",
     "hello": "Guten Tag,",

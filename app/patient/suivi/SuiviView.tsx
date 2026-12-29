@@ -65,6 +65,8 @@ export type SuiviViewProps = {
   pricing?: CountryPricing;
   /** Offre « 1 mois gratuit » en cours : accès gratuit, pas d'écran de paiement. */
   freeUntil?: string | null;
+  /** Durée de l'essai de ce patient, en jours (30 pour qui a eu l'accès offert). */
+  trialLength?: number;
 };
 
 const card = "rounded-2xl border border-line bg-surface p-5 shadow-sm max-sm:border-0 max-sm:p-4 max-sm:shadow-soft short:p-4";
@@ -113,6 +115,7 @@ export default function SuiviView({
   canManageCard = false,
   pricing = FRANCE_PRICING,
   freeUntil = null,
+  trialLength = trialDays(),
 }: SuiviViewProps) {
   const t = useTranslations("billing.suivi");
   const tf = useTranslations("billing.format");
@@ -165,12 +168,13 @@ export default function SuiviView({
   if (!live && kineReady) {
     return (
       <PaywallVideo
+        trialLength={trialLength}
         kineName={kineName}
         trial={!subscription}
         refused={refused}
         error={sp.error}
-        reminderLabel={shortDay(daysFromNow(trialDays() - FIRST_PAYMENT_NOTICE_DAYS), locale)}
-        firstChargeLabel={shortDay(daysFromNow(trialDays()), locale)}
+        reminderLabel={shortDay(daysFromNow(trialLength - FIRST_PAYMENT_NOTICE_DAYS), locale)}
+        firstChargeLabel={shortDay(daysFromNow(trialLength), locale)}
         programmeReady={programmeReady}
         pricing={pricing}
         demo={demo}

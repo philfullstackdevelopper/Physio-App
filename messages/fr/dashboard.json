@@ -391,6 +391,14 @@
     "body": "{greeting}\n\nIl y a du nouveau sur votre espace EasyPhysio.\n\nPour le voir, connectez-vous ici :\n{url}\n\nVous recevez ce message au plus une fois par jour, seulement quand quelque chose change.\n\nL’équipe EasyPhysio\nhttps://easyphysio.fr",
     "whatsapp": "{greeting}\n\nIl y a du nouveau sur votre espace EasyPhysio. Pour le voir :\n{url}"
   },
+  "freeAccessReminder": {
+    "subject": "Votre accès gratuit à EasyPhysio continue jusqu’au {date}",
+    "hello": "Bonjour,",
+    "helloName": "Bonjour {name},",
+    "body": "{greeting}\n\nVotre accès à EasyPhysio reste gratuit jusqu’au {date}. Vous n’avez rien à faire aujourd’hui, et aucune carte bancaire ne vous est demandée.\n\nSi vous souhaitez continuer après cette date, l’application vous proposera de choisir une formule et d’enregistrer une carte. Vous aurez alors encore un mois gratuit avant le premier paiement. L’accès coûte ensuite de {low} à {high} par mois. Le prix le plus bas demande un engagement de 6 mois. {kineFee}\n\nSi vous ne souhaitez pas continuer, ne faites rien : rien ne vous sera prélevé.\n\nVos séances :\n{url}\n\nUne question ? Répondez à cet e-mail.\n\nL’équipe EasyPhysio\nhttps://easyphysio.fr",
+    "kineFee": "Votre kiné facture en plus son programme, {fee}, seulement les mois où il travaille dessus.",
+    "noKineFee": "Le programme de votre kiné est offert."
+  },
   "firstPaymentReminder": {
     "subject": "Votre premier paiement EasyPhysio : le {date}",
     "hello": "Bonjour,",

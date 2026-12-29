@@ -2,7 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { requireUser } from "@/lib/supabase/require-user";
 import {
   FRANCE_PRICING,
-  trialDays,
+  trialDaysFor,
   eurosFR,
   isLegacySubscription,
   isPlatformOfferKey,
@@ -73,8 +73,8 @@ export default async function CompteePage({
         : refused
           ? t("lineRefused")
           : pricing.currency === "eur"
-            ? t("lineNone", { days: trialDays(), price: eurosFR(lowestTotal, locale) })
-            : t("lineNoneAmount", { days: trialDays(), price: moneyLabel(lowestTotal, pricing.currency, locale, (a) => a) }),
+            ? t("lineNone", { days: trialDaysFor(freeUntil), price: eurosFR(lowestTotal, locale) })
+            : t("lineNoneAmount", { days: trialDaysFor(freeUntil), price: moneyLabel(lowestTotal, pricing.currency, locale, (a) => a) }),
   };
 
   // Appli mobile : pas de carte « Mon suivi » avec ses prix (règles d'Apple / Google).
