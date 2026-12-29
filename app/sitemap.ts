@@ -7,6 +7,15 @@ import { COUNTRY_PAGES_FR, COUNTRY_PATH_FR } from "@/lib/content/countryPagesFr"
 import { DEPS, depSlug } from "@/lib/content/kineStats";
 import { bilingualAlternates } from "@/lib/i18n/localizedPaths";
 
+// Départements absents de la liste « détectée, non indexée » (Search Console, vu le
+// 2026-12-30). Les 72 autres pages, presque identiques, attendaient sans être
+// lues : elles restent en ligne et liées depuis la carte, mais ne sont plus
+// annoncées ici, pour que Google passe d'abord sur les guides.
+const INDEXED_DEPS = new Set([
+  "01", "13", "16", "22", "24", "28", "31", "33", "34", "40", "42", "47", "48", "50", "58", "59", "60",
+  "61", "63", "65", "69", "73", "75", "76", "79", "85", "95", "972",
+]);
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url;
   // Date fixe, à avancer quand le contenu de ces pages change vraiment : avec
@@ -48,7 +57,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...bilingual("/chiffres-kinesitherapeutes", new Date("2026-12-14"), "monthly", 0.8),
     // Une page par département (2026-12-16), en français seulement : la version
     // anglaise est en « noindex » (2026-12-20).
-    ...DEPS.map((d) => ({
+    ...DEPS.filter((d) => INDEXED_DEPS.has(d.code)).map((d) => ({
       url: bilingualAlternates(`/chiffres-kinesitherapeutes/${depSlug(d)}`, "fr").canonical,
       lastModified: new Date("2026-12-16"),
       changeFrequency: "monthly" as const,
