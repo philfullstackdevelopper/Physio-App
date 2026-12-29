@@ -3,6 +3,10 @@
     {
       "command": "0 17 * * * node scripts/cron-rappels.mjs",
       "size": "S"
+    },
+    {
+      "command": "30 6 * * * node scripts/cron-seo.mjs",
+      "size": "S"
     }
   ]
 }
