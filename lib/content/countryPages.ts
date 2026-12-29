@@ -9,6 +9,7 @@
 
 import { OVERSEAS_ENGLISH_PAGES } from "./countries/overseas-english.ts";
 import { ASIA_ENGLISH_PAGES } from "./countries/asia-english.ts";
+import { SOUTH_ASIA_ENGLISH_PAGES } from "./countries/south-asia-english.ts";
 import { NL_NORDICS_PAGES } from "./countries/nl-nordics.ts";
 
 export interface CountrySection {
@@ -44,7 +45,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
     slug: "uk",
     country: "United Kingdom",
     metaTitle: "Physio exercise software UK 2026: prices and UK GDPR",
-    description: "Home exercise software for UK physios: what Rehab My Patient, Rehab Guru and Physitrack cost, what UK GDPR asks of you, and a free option.",
+    description: "Home exercise software for UK physios: what Rehab My Patient, Rehab Guru and Physitrack cost in 2026, what UK GDPR asks of you, and an option free for physios.",
     title: "Home exercise software for UK physios: prices and UK GDPR",
     answer: "UK physios can expect to pay about £10 to £20 a month, before any VAT, for home exercise software. EasyPhysio is free for the physio: you build a programme with exercise videos, the patient follows it on their phone, and you see the sessions done and the pain reported. It is made for private practice, not for NHS services.",
     sections: [
@@ -90,7 +91,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
       },
     ],
     faq: [
-      { q: "Is there free exercise software for physios in the UK?", a: "Yes. MoveHealth by VALD is free, Rehab Guru has a free plan for up to 6 clients, and EasyPhysio (ours) costs the physio nothing with no client limit. With EasyPhysio, patients don't pay until {pilot}. After that, a patient pays €{low} to €{high} a month for access, plus the price you set for your programme." },
+      { q: "Is there free exercise software for physios in the UK?", a: "Yes. MoveHealth by VALD is free, Rehab Guru has a free plan for up to 6 clients, and EasyPhysio (ours) costs the physio nothing with no client limit. With EasyPhysio, patients who join by {pilot} get their first month free. Then a patient pays €{low} to €{high} a month for access, plus the price you set for your programme." },
       { q: "Will my patients pay in pounds?", a: "Prices are set in euros. At checkout, Stripe can show the patient the amount in pounds." },
       { q: "Do patients need to install anything?", a: "No. They open your link or QR code in their phone's browser." },
     ],
@@ -111,7 +112,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
     slug: "ireland",
     country: "Ireland",
     metaTitle: "Physio exercise software in Ireland: free, in euros, EU data",
-    description: "Home exercise software for physios in Ireland: free for the physio, prices in euros, data kept in the EU. What it costs and what tax relief covers.",
+    description: "Home exercise software for physios in Ireland: free for the physio, prices in euros, data kept in the EU. What it costs and what tax relief really covers.",
     title: "Home exercise software for physios in Ireland",
     answer: "EasyPhysio is free for physiotherapists in Ireland. You build a programme with exercise videos, your patient follows it on their phone, and you see the sessions done and the pain reported. Prices are in euros and health data stays in the EU, in France.",
     sections: [
@@ -151,8 +152,8 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
       },
     ],
     faq: [
-      { q: "Is there other free exercise software I could use in Ireland?", a: "Yes. When we checked on 24/12/2026, VALD offered MoveHealth free, and Rehab Guru had a free plan for up to 6 clients. EasyPhysio has no client limit, but the patient pays for access after {pilot}." },
-      { q: "Do patients pay to use it?", a: "Not until {pilot}. After that, €{low} to €{high} a month depending on commitment, plus the price you set for your programme (€{kine} by default). There is a {trial}-day free trial." },
+      { q: "Is there other free exercise software I could use in Ireland?", a: "Yes. When we checked on 24/12/2026, VALD offered MoveHealth free, and Rehab Guru had a free plan for up to 6 clients. EasyPhysio has no client limit, but the patient pays for access after a free first month (offer for patients who join by {pilot}, {trial} days free after that)." },
+      { q: "Do patients pay to use it?", a: "The first month is free for patients who join by {pilot} ({trial} days free after that date), and they can cancel anytime. Then it is €{low} to €{high} a month depending on commitment, plus the price you set for your programme (€{kine} by default)." },
       { q: "Is it in English?", a: "Yes. The whole app is in English, French, German and Dutch, and each person picks their language." },
       { q: "Do patients need to install anything?", a: "No. They open your link or QR code in their phone's browser." },
     ],
@@ -209,7 +210,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
       },
     ],
     faq: [
-      { q: "Do patients pay to use it?", a: "Not until {pilot}. After that, €{low} to €{high} a month depending on commitment, plus the price you set for your programme (€{kine} by default, and it can be €0). There is a {trial}-day free trial." },
+      { q: "Do patients pay to use it?", a: "The first month is free for patients who join by {pilot} ({trial} days free after that date), and they can cancel anytime. Then it is €{low} to €{high} a month depending on commitment, plus the price you set for your programme (€{kine} by default, and it can be €0)." },
       { q: "How many physiotherapists work in Malta?", a: "World Physiotherapy lists 724 practising physiotherapists, or 12.73 per 10,000 people. It also marks direct access as permitted, so a patient can see a physio without a referral." },
       { q: "Do patients need to install anything?", a: "No. They open your link or QR code in their phone's browser." },
     ],
@@ -247,7 +248,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
       },
       {
         heading: "Can you charge a GeSY patient for it?",
-        paragraphs: ["We have not found an official text that settles it. Before you ask a GeSY beneficiary for any extra payment, check your contract with the Health Insurance Organisation. Until then, leave your programme price at €0. After {pilot} the patient still pays EasyPhysio for access, which is a separate service."],
+        paragraphs: ["We have not found an official text that settles it. Before you ask a GeSY beneficiary for any extra payment, check your contract with the Health Insurance Organisation. Until then, leave your programme price at €0. After the free trial the patient still pays EasyPhysio for access, which is a separate service."],
       },
       {
         heading: "Where does patient data go?",
@@ -263,7 +264,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
       },
     ],
     faq: [
-      { q: "Do patients pay to use it?", a: "Not until {pilot}. After that, €{low} to €{high} a month depending on commitment, plus the price you set for your programme (€{kine} by default, and it can be €0). There is a {trial}-day free trial." },
+      { q: "Do patients pay to use it?", a: "The first month is free for patients who join by {pilot} ({trial} days free after that date), and they can cancel anytime. Then it is €{low} to €{high} a month depending on commitment, plus the price you set for your programme (€{kine} by default, and it can be €0)." },
       { q: "Can a patient see a physio in Cyprus without a referral?", a: "In private practice, yes: World Physiotherapy marks direct access as permitted there only. For GeSY, Cyprus Profile wrote in 2021 that a personal doctor or a specialist must refer the patient." },
       { q: "Do patients need to install anything?", a: "No. They open your link or QR code in their phone's browser." },
     ],
@@ -279,7 +280,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
     slug: "us",
     country: "United States",
     metaTitle: "HEP software for US physical therapists: prices and HIPAA",
-    description: "Home exercise program (HEP) software for US physical therapists: 2026 prices, when HIPAA requires a BAA, and who EasyPhysio is and isn't for.",
+    description: "Home exercise program (HEP) software for US physical therapists: 2026 prices, when HIPAA requires a BAA, and who EasyPhysio is and isn't a good fit for.",
     title: "HEP software for US physical therapists: prices and HIPAA",
     answer: "If your clinic bills insurance electronically, choose HEP software whose vendor signs a HIPAA business associate agreement (BAA). EasyPhysio, ours, is free for the therapist but does not offer a BAA today, so it is not suitable for those clinics. You can still try the demo, which uses fictional patients.",
     demoOnly: true,
@@ -335,6 +336,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
   ...OVERSEAS_ENGLISH_PAGES,
   ...ASIA_ENGLISH_PAGES,
   ...NL_NORDICS_PAGES,
+  ...SOUTH_ASIA_ENGLISH_PAGES,
 ];
 
 export const COUNTRY_PATH = "/home-exercise-software";

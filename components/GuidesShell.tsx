@@ -8,20 +8,11 @@ import { SIGNUPS_OPEN } from "@/lib/launchFlags";
 import { localizedHref } from "@/lib/i18n/localizedPaths";
 import { guideCta } from "@/lib/content/guideCta";
 
-// Cadre des pages /guides : même fond que l'accueil (halo bleu + grain),
+// Cadre des pages /guides : fond uni (le bandeau bleu vient de chaque page),
 // même en-tête et même pied de page, pour que les guides fassent partie du site.
 export default function GuidesShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="relative min-h-screen bg-[#f6f8fd] text-slate-800">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-20"
-        style={{
-          background:
-            "radial-gradient(1200px 800px at 85% -8%, rgba(37, 99, 235, 0.12) 0%, transparent 55%), radial-gradient(900px 650px at 4% 18%, rgba(37, 99, 235, 0.07) 0%, transparent 60%)",
-        }}
-      />
-      <div aria-hidden className="grain pointer-events-none absolute inset-0 -z-10" />
       <div className="relative z-10">
         <SiteHeader />
         {children}
@@ -48,15 +39,15 @@ export async function GuideCta({ audience, source = "guides" }: { audience: "kin
   const title = patient ? tg("patientCtaTitle") : SIGNUPS_OPEN ? t("finalTitleOpen") : t("finalTitleWaitlist");
   const body = patient ? tg("patientCtaBody") : SIGNUPS_OPEN ? t("finalBodyOpen") : t("finalBodyWaitlist");
   return (
-    <div className="rounded-[2rem] bg-slate-900 px-8 py-12 text-center shadow-xl max-sm:px-5 max-sm:py-10 sm:px-14">
-      <h2 className="font-display mx-auto max-w-xl text-2xl font-semibold leading-tight text-white sm:text-3xl">{title}</h2>
-      <p className="mx-auto mt-4 max-w-md leading-relaxed text-slate-300">{body}</p>
+    <div className="rounded-[1.75rem] bg-brand px-8 py-12 max-sm:px-6 max-sm:py-9 sm:px-14 sm:py-14">
+      <h2 className="font-display max-w-xl text-balance text-[1.7rem] font-semibold leading-[1.12] tracking-[-0.025em] text-white sm:text-4xl">{title}</h2>
+      <p className="mt-4 max-w-lg text-pretty text-lg leading-relaxed text-blue-100">{body}</p>
       {patient || SIGNUPS_OPEN ? (
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
           <Link
             href={patient ? "/login" : "/signup/kine"}
             prefetch
-            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white px-6 py-3 font-medium text-slate-900 shadow-sm transition hover:bg-slate-100 active:scale-95"
+            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white px-6 py-3 font-medium text-slate-900 transition-[background-color,scale] duration-150 ease-out hover:bg-blue-50 active:scale-[0.97]"
           >
             {patient ? t("signIn") : t("createKineAccount")}
             <ArrowRight className="h-4 w-4" strokeWidth={2} />
@@ -73,9 +64,9 @@ export async function GuideCta({ audience, source = "guides" }: { audience: "kin
           )}
         </div>
       ) : (
-        <div className="mx-auto mt-8 max-w-md">
+        <div className="mt-8 max-w-md">
           <WaitlistForm />
-          <p className="mt-5 text-sm text-slate-400">
+          <p className="mt-5 text-sm text-blue-100">
             {t("haveAccount")}{" "}
             <Link href="/login" className="font-medium text-white underline-offset-4 hover:underline">
               {t("signIn")}
@@ -105,12 +96,12 @@ export async function GuideTopicCta({ slug, audience, className = "" }: { slug: 
         { href: await kineCallHref(`guide-${slug}`), label: t("inlineKineCall") },
       ];
   return (
-    <aside className={`rounded-2xl border border-slate-200/70 bg-white p-5 ${className}`}>
+    <aside className={`rounded-xl bg-white p-5 ring-1 ring-line ${className}`}>
       <p className="font-display text-lg font-semibold leading-snug text-slate-900">{t(`cta.${topic}.title`)}</p>
       <p className="mt-1.5 text-[0.95rem] leading-snug text-slate-600">{t(`cta.${topic}.body`)}</p>
       <Link
         href={patient ? "/signup/patient" : `/demo/kine${screen ? `?ecran=${screen}` : ""}`}
-        className="mt-4 flex items-center justify-center gap-1.5 rounded-full bg-blue-600 px-5 py-2.5 text-center text-sm font-medium text-white transition hover:bg-blue-700 active:scale-[0.98]"
+        className="mt-4 flex items-center justify-center gap-1.5 rounded-full bg-blue-600 px-5 py-2.5 text-center text-sm font-medium text-white transition-[background-color,scale] duration-150 ease-out hover:bg-blue-700 active:scale-[0.97]"
       >
         {patient ? t("inlinePatientButton") : t("ctaDemo")}
         <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={2} />

@@ -54,7 +54,7 @@ export const GUIDES: Guide[] = [
     slug: "logiciel-exercices-kine-gratuit",
     audience: "kine",
     published: "2026-11-16",
-    updated: "2026-12-23",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "Logiciel et application kiné gratuits : ce qui l'est vraiment",
@@ -112,7 +112,7 @@ export const GUIDES: Guide[] = [
                 [
                   "EasyPhysio",
                   "Programmes en vidéo, suivi des séances et de la douleur, messagerie, patients illimités",
-                  "Le patient paie son accès après la phase pilote"
+                  "Le patient paie son accès après l'essai gratuit"
                 ],
                 [
                   "Weasyo Pro",
@@ -184,6 +184,8 @@ export const GUIDES: Guide[] = [
         ],
         description:
           "EasyPhysio is free exercise software for physiotherapists, with no subscription and no patient limit: filmed exercises, pain and adherence tracking.",
+        seoDescription:
+          "Free exercise software for physiotherapists: 5 real free plans compared, their limits, and what EasyPhysio gives with no subscription and no patient limit.",
         sections: [
           {
             heading: "What you get without paying",
@@ -222,7 +224,7 @@ export const GUIDES: Guide[] = [
                 [
                   "EasyPhysio",
                   "Video programmes, session and pain tracking, messaging, unlimited patients",
-                  "The patient pays for access after the pilot phase"
+                  "The patient pays for access after the free trial"
                 ],
                 [
                   "Weasyo Pro",
@@ -282,7 +284,7 @@ export const GUIDES: Guide[] = [
     slug: "programme-exercices-domicile-patient",
     audience: "kine",
     published: "2026-11-16",
-    updated: "2026-12-20",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "Programme d'exercices à domicile du kiné : 5 principes pour qu'il soit suivi",
@@ -382,6 +384,8 @@ export const GUIDES: Guide[] = [
           }
         ],
         description: "How many exercises to give, and why up to 70% of patients may drop off: 5 principles for a home programme that gets done, with what the studies say.",
+        seoDescription:
+          "How many exercises should a home programme have, and why may up to 70% of patients drop off? Five principles for a plan that gets done, from the studies.",
         sections: [
           {
             heading: "How many patients don't follow their programme?",
@@ -448,149 +452,229 @@ export const GUIDES: Guide[] = [
     slug: "suivi-entre-seances-kine-remuneration",
     audience: "kine",
     published: "2026-11-16",
-    updated: "2026-12-20",
+    updated: "2026-12-26",
     text: {
       fr: {
-        title: "Suivi entre les séances : être rémunéré comme kiné",
-        summary: "Le suivi d'un programme entre les séances n'est pas dans la nomenclature : le patient peut le payer, sans remboursement, au prix que vous fixez. Avec EasyPhysio, ce prix vous est versé sans commission ({kine} € par mois par défaut), les mois où vous mettez à jour le programme.",
+        title:
+          "Suivi entre les séances : comment le kiné peut être payé",
+        summary:
+          "L'Assurance maladie ne paie pas le temps passé entre les séances à adapter les exercices. Vous pouvez le facturer comme un acte hors nomenclature, à un prix accepté d'avance. À {kine} par mois, 20 patients représentent 120 €.",
         sources: [
           { label: "Ordre des masseurs-kinésithérapeutes : article R.4321-98 commenté (consulté le 21/12/2026)", url: "https://deontologie.ordremk.fr/devoirs-envers-les-patients/r-4321-98-fixation-des-honoraires-avec-tact-et-mesure/" },
           { label: "ameli.fr : guide pratique de la NGAP en masso-kinésithérapie (consulté le 21/12/2026)", url: "https://www.ameli.fr/content/kine-guide-ngap" }
         ],
         faq: [
           {
-            q: "Le suivi à distance entre les séances est-il remboursé ?",
-            a: "Non. Il n'entre pas dans les actes remboursés par l'Assurance Maladie ; le patient choisit d'y souscrire et peut l'arrêter à tout moment."
+            q: "Le suivi entre les séances est-il remboursé ?",
+            a: "Non. L'Assurance maladie rembourse les séances inscrites à la nomenclature. Le travail sur le programme entre deux séances est un acte à part, payé par le patient.",
           },
           {
-            q: "EasyPhysio prend-il une commission sur ce que touche le kiné ?",
-            a: "Non. Les deux paiements sont séparés : l'accès pour EasyPhysio, le programme pour le kiné, versé sur son compte Stripe."
+            q: "Peut-on facturer tous les mois automatiquement ?",
+            a: "Seulement un travail réellement fait. La déontologie n'autorise des honoraires que pour des actes effectués : un mois sans mise à jour ne se facture pas.",
           },
           {
-            q: "Suis-je payé chaque mois ?",
-            a: "Seulement les mois où vous mettez à jour le programme du patient. Un mois sans mise à jour n'est pas facturé au titre du programme."
-          }
+            q: "EasyPhysio prend-il une commission sur mon prix ?",
+            a: "Non. Le paiement arrive sur votre compte Stripe. Stripe garde ses frais de carte habituels.",
+          },
+          {
+            q: "Et si le patient refuse ?",
+            a: "Les soins continuent comme avant. Vous pouvez lui remettre un [tableau de suivi à imprimer](/guides/tableau-suivi-exercices-imprimer-pdf), gratuit.",
+          },
         ],
         description: "Combien facturer le suivi d'un programme entre les séances ? Exemples chiffrés, règles d'honoraires et fonctionnement du paiement avec EasyPhysio.",
+        seoTitle:
+          "Suivi entre les séances de kiné : comment le facturer",
+        seoDescription:
+          "Le suivi entre les séances est un vrai travail, rarement payé. Calculez votre prix à la minute, voyez ce que dit la règle et comment en parler au patient.",
         sections: [
           {
-            heading: "Quel travail, au juste ?",
-            paragraphs: ["Comptez une semaine, montre en main. Pour un seul patient, le suivi à distance comprend :"],
+            heading: "Qu'est-ce que le suivi entre les séances ?",
+            paragraphs: [
+              "C'est le travail fait sur le dossier d'un patient quand il n'est pas dans la salle. Si vous le faites déjà sans le noter, vous ne pouvez pas lui donner de prix.",
+              "Chronométrez-vous pendant une semaine, patient par patient. Ce total est la seule base solide pour un prix.",
+            ],
             bullets: [
-              "composer le programme et choisir les vidéos ;",
-              "relire les séances faites et la douleur notée ;",
-              "retirer, remplacer ou doser un exercice ;",
-              "répondre à ses messages."
-            ]
+              "Choisir les exercices à faire chez soi et fixer le nombre, le rythme et la durée.",
+              "Lire ce que le patient a fait et ce qu'il en dit.",
+              "Modifier le programme quand il ne convient plus.",
+              "Répondre aux questions du patient sur ses exercices.",
+            ],
           },
           {
-            heading: "Combien cela peut-il rapporter ?",
+            heading: "Quel prix couvre le temps passé ?",
             paragraphs: [
-              "De simples multiplications, avant les éventuels frais de paiement et vos cotisations. Un mois sans mise à jour du programme n'est pas facturé."
+              "Divisez le prix par les minutes. Le tableau donne le tarif horaire caché derrière chaque prix, avant charges et impôt.",
+              "À 6 €, le compte n'y est que si la mise à jour est rapide. C'est une bonne raison de choisir un outil où changer un programme prend deux ou trois minutes au lieu de quinze.",
             ],
             table: {
-              columns: ["Votre prix mensuel", "10 patients suivis", "30 patients suivis"],
+              columns: ["Prix par mois", "10 minutes par patient", "15 minutes par patient", "20 minutes par patient"],
               rows: [
-                ["6 €", "60 € par mois", "180 € par mois"],
-                ["15 €", "150 € par mois", "450 € par mois"],
-                ["25 €", "250 € par mois", "750 € par mois"]
-              ]
-            }
+                ["6 €", "36 € de l'heure", "24 € de l'heure", "18 € de l'heure"],
+                ["15 €", "90 € de l'heure", "60 € de l'heure", "45 € de l'heure"],
+                ["25 €", "150 € de l'heure", "100 € de l'heure", "75 € de l'heure"],
+              ],
+            },
           },
           {
-            heading: "Comment fixer son prix ?",
+            heading: "Combien cela représente-t-il par mois ?",
             paragraphs: [
-              "Le code de déontologie demande des honoraires fixés avec tact et mesure, et une réponse à toute question du patient sur le prix. Partez de votre temps : si la relecture et l'ajustement vous prennent dix minutes par mois, quel montant vous paraît juste pour dix minutes ?",
-              "Vous pouvez aussi l'offrir (0 €). Les règles complètes, avec un modèle d'information à recopier, sont dans [acte hors nomenclature : ce que dit la règle](/guides/acte-hors-nomenclature-kine)."
-            ]
+              "Tous les patients n'ont pas besoin d'une mise à jour chaque mois. Comptez seulement ceux dont vous retravaillez vraiment le programme.",
+              "Ce sont des montants bruts, en supposant que chaque patient a accepté et payé.",
+            ],
+            table: {
+              columns: ["Prix par mois", "10 patients", "20 patients", "30 patients"],
+              rows: [
+                ["6 €", "60 €", "120 €", "180 €"],
+                ["15 €", "150 €", "300 €", "450 €"],
+                ["25 €", "250 €", "500 €", "750 €"],
+              ],
+            },
           },
           {
-            heading: "Qui paie quoi, avec EasyPhysio",
-            paragraphs: ["Le patient qui souscrit paie deux choses distinctes, sur deux factures :"],
+            heading: "Que demande la règle ?",
+            paragraphs: [
+              "L'acte est hors nomenclature : vous fixez le prix. La déontologie encadre la manière de faire (article R.4321-98 du code de la santé publique).",
+              "Notre guide sur [l'acte hors nomenclature](/guides/acte-hors-nomenclature-kine) donne les seuils de l'information écrite et une affiche à recopier.",
+            ],
             bullets: [
-              "à EasyPhysio, l'accès à l'application : de {low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai ;",
-              "à son kiné, le programme, au prix que celui-ci a fixé (de 0 à 500 €), versé sur le compte Stripe du kiné."
-            ]
+              "Fixez le prix avec tact et mesure, pour un travail réellement effectué.",
+              "Annoncez-le avant de commencer et obtenez l'accord du patient.",
+              "Remettez une note avec le montant complet.",
+              "Pas de forfait pour un traitement entier, pas d'acompte.",
+              "N'inscrivez pas ce montant sur la feuille de soins.",
+            ],
           },
           {
-            heading: "Comment en parler au patient",
+            heading: "Comment en parler au patient ?",
             paragraphs: [
-              "Dites ce qu'il achète : « Entre nos séances, je regarde ce que vous avez fait et j'adapte vos exercices. C'est facultatif, ce n'est pas remboursé, et vous arrêtez quand vous voulez. » Le patient accepte le prix par écrit avant tout paiement, et vous recevez une note d'honoraires à votre nom.",
-              "Cet article décrit le fonctionnement d'EasyPhysio ; ce n'est pas un conseil juridique ou fiscal."
-            ]
-          }
-        ]
+              "Dites ce qu'il reçoit, ce que cela coûte et qu'il peut refuser. Deux phrases en fin de séance suffisent :",
+              "« Entre nos séances, je peux suivre vos exercices et les adapter si besoin. C'est {kine} les mois où je modifie votre programme, ce n'est pas remboursé, et vos séances ne changent pas si vous refusez. »",
+              "Donnez-lui la même chose par écrit. Cette page informe ; elle ne remplace pas un conseil juridique ou fiscal.",
+            ],
+          },
+          {
+            heading: "Qui paie quoi avec EasyPhysio ?",
+            paragraphs: [
+              "EasyPhysio est notre outil, et il sépare deux paiements. Le kiné ne paie rien.",
+              "Votre prix n'est prélevé que les mois où vous travaillez sur le programme. Vous voyez aussi [si le patient a fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices), ce qui raccourcit la mise à jour. La [démo](/demo) s'essaie sans compte.",
+            ],
+            bullets: [
+              "L'application : le patient paie entre {low} € et {high} € par mois à EasyPhysio, après {trial} jours d'essai.",
+              "Votre suivi : le patient vous paie, directement sur votre compte Stripe, et nous ne prenons aucune part. Vous choisissez le prix, de 0 à 500 €.",
+            ],
+          },
+        ],
       },
       en: {
-        title: "Follow-up between sessions: getting paid as a physio",
-        summary: "In France, following a programme between sessions is outside the fee schedule: the patient can pay for it, with no reimbursement, at the price you set. With EasyPhysio that price is paid to you with no commission (€{kine} a month by default), in months when you update the programme.",
+        title:
+          "Follow-up between sessions: how a physio can charge for it",
+        summary:
+          "In France, health insurance does not pay for the time you spend between sessions adapting home exercises. You can charge for it as a service outside the official fee schedule, with a price agreed in advance. At {kine} a month, 20 patients bring in €120.",
         sources: [
           { label: "French Order of physiotherapists: article R.4321-98 with commentary (read on 21/12/2026)", url: "https://deontologie.ordremk.fr/devoirs-envers-les-patients/r-4321-98-fixation-des-honoraires-avec-tact-et-mesure/" },
           { label: "ameli.fr: practical guide to the physiotherapy fee schedule (NGAP) (read on 21/12/2026)", url: "https://www.ameli.fr/content/kine-guide-ngap" }
         ],
         faq: [
           {
-            q: "Is remote follow-up between sessions reimbursed in France?",
-            a: "No. It is not among the acts reimbursed by the national health insurance; the patient chooses to subscribe and can stop at any time."
+            q: "Does French health insurance pay for follow-up between sessions?",
+            a: "No. It pays for the sessions in the fee schedule. Work on the programme between two sessions is a separate service, paid by the patient.",
           },
           {
-            q: "Does EasyPhysio take a commission on what the physio earns?",
-            a: "No. The two payments are separate: access for EasyPhysio, the programme for the physio, paid into their Stripe account."
+            q: "Can I charge every month automatically?",
+            a: "Only for work you did. The Ordre's rules allow fees for services really provided, so a month without any update should not be charged.",
           },
           {
-            q: "Am I paid every month?",
-            a: "Only in months when you update the patient's programme. A month with no update is not billed for the programme."
-          }
+            q: "Does EasyPhysio take a commission on my fee?",
+            a: "No. The payment goes to your own Stripe account. Stripe keeps its usual card fee.",
+          },
+          {
+            q: "What if the patient refuses?",
+            a: "The treatment goes on as before. You can still hand over a [printed exercise log](/guides/tableau-suivi-exercices-imprimer-pdf), which costs nothing.",
+          },
         ],
         description: "What to charge for following a programme between sessions? Worked examples, fee rules in France and how payment works with EasyPhysio.",
+        seoTitle:
+          "Physio follow-up between sessions: how to charge for it",
+        seoDescription:
+          "Follow-up between physio sessions is real work that rarely gets paid. Work out your own price, see what the French rules allow and how to tell the patient.",
         sections: [
           {
-            heading: "What work, exactly?",
-            paragraphs: ["Time yourself for a week. For one patient, remote follow-up includes:"],
+            heading: "What counts as follow-up between sessions?",
+            paragraphs: [
+              "It is the work you do on a patient's file when the patient is not in the room. If you already do it without writing it down, you cannot price it.",
+              "Time yourself for one week, patient by patient. The total is the only solid base for a price.",
+            ],
             bullets: [
-              "building the programme and choosing the videos;",
-              "reviewing sessions done and pain rated;",
-              "removing, replacing or re-dosing an exercise;",
-              "answering their messages."
-            ]
+              "Choosing the home exercises and setting how many, how often and for how long.",
+              "Reading what the patient did, and what they said about it.",
+              "Changing the programme when it no longer fits.",
+              "Answering the patient's questions about the exercises.",
+            ],
           },
           {
-            heading: "How much could it bring in?",
+            heading: "What price covers the time you spend?",
             paragraphs: [
-              "Simple multiplication, before any payment fees and your own contributions. A month with no programme update is not billed."
+              "Divide the price by the minutes. The table shows the hourly rate behind each price, before social charges and tax.",
+              "At €6 the sum only works if the update is quick. That is a good reason to use a tool where changing a programme takes two or three minutes rather than fifteen.",
             ],
             table: {
-              columns: ["Your monthly price", "10 patients followed", "30 patients followed"],
+              columns: ["Monthly price", "10 minutes per patient", "15 minutes per patient", "20 minutes per patient"],
               rows: [
-                ["€6", "€60 a month", "€180 a month"],
-                ["€15", "€150 a month", "€450 a month"],
-                ["€25", "€250 a month", "€750 a month"]
-              ]
-            }
+                ["€6", "€36 an hour", "€24 an hour", "€18 an hour"],
+                ["€15", "€90 an hour", "€60 an hour", "€45 an hour"],
+                ["€25", "€150 an hour", "€100 an hour", "€75 an hour"],
+              ],
+            },
           },
           {
-            heading: "How do you set your price?",
+            heading: "What would it add up to each month?",
             paragraphs: [
-              "The French code of ethics asks for fees set with tact and moderation, and an answer to any question the patient has about price. Start from your time: if reviewing and adjusting takes ten minutes a month, what feels fair for ten minutes?",
-              "You can also offer it (€0). The full rules, with a notice you can copy, are in [non-reimbursed physio services: the rules](/guides/acte-hors-nomenclature-kine)."
-            ]
+              "Not every patient needs an update every month. Count only those whose programme you really work on.",
+              "These are gross amounts, on the assumption that every patient agreed and paid.",
+            ],
+            table: {
+              columns: ["Monthly price", "10 patients", "20 patients", "30 patients"],
+              rows: [
+                ["€6", "€60", "€120", "€180"],
+                ["€15", "€150", "€300", "€450"],
+                ["€25", "€250", "€500", "€750"],
+              ],
+            },
           },
           {
-            heading: "Who pays what, with EasyPhysio",
-            paragraphs: ["A patient who subscribes pays for two separate things, on two invoices:"],
+            heading: "What do the French rules ask of you?",
+            paragraphs: [
+              "The service is outside the fee schedule, so you set the price. The Ordre's rules still frame how you do it (article R.4321-98 of the public health code).",
+              "Our guide to [services outside the fee schedule](/guides/acte-hors-nomenclature-kine) gives the thresholds for written information and a notice to copy. Outside France, check with your own professional body.",
+            ],
             bullets: [
-              "to EasyPhysio, app access: €{low} to €{high} a month depending on commitment, after a {trial}-day trial;",
-              "to their physio, the programme, at the price the physio set (€0 to €500), paid into the physio's Stripe account."
-            ]
+              "Set the price with \"tact and moderation\", and charge only for work you really did.",
+              "Tell the patient the price before you start, and get their agreement.",
+              "Give an invoice with the full amount.",
+              "Never charge a flat fee for a whole treatment, and never take a deposit.",
+              "Leave the amount off the reimbursement form.",
+            ],
           },
           {
-            heading: "How to bring it up with the patient",
+            heading: "How do you bring it up with a patient?",
             paragraphs: [
-              "Say what they are buying: \"Between our sessions I look at what you did and adapt your exercises. It's optional, it isn't reimbursed, and you stop whenever you like.\" The patient accepts the price in writing before any payment, and you get a fee note in your name.",
-              "This article describes how EasyPhysio works; it is not legal or tax advice."
-            ]
-          }
-        ]
+              "Say what they get, what it costs and that they can refuse. Two sentences at the end of a session are enough:",
+              "\"Between our sessions I can follow your exercises and adapt them when needed. It is {kine} in the months when I change your programme, it is not refunded, and your sessions stay the same if you say no.\"",
+              "Put the same words in writing. This page is information, not legal or tax advice.",
+            ],
+          },
+          {
+            heading: "Who pays what with EasyPhysio?",
+            paragraphs: [
+              "EasyPhysio is our own tool, and it keeps two payments apart. The physio pays nothing.",
+              "Your fee is charged only in a month when you work on the programme. You also see [whether the patient did the exercises](/guides/savoir-si-patient-fait-ses-exercices), which makes the update quicker. Try it in the [demo](/demo), without an account.",
+            ],
+            bullets: [
+              "The app: the patient pays between €{low} and €{high} a month to EasyPhysio, after a {trial}-day trial.",
+              "Your follow-up: the patient pays you, straight into your own Stripe account, and we take no share. You choose the price, from €0 to €500.",
+            ],
+          },
+        ],
       }
     },
   },
@@ -601,7 +685,7 @@ export const GUIDES: Guide[] = [
     slug: "kine-du-sport-suivi-retour-au-sport",
     audience: "kine",
     published: "2026-11-25",
-    updated: "2026-12-20",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "Kiné du sport : suivre le retour au sport à distance",
@@ -621,18 +705,22 @@ export const GUIDES: Guide[] = [
           }
         ],
         description: "Entre deux séances, un sportif en fait trop ou pas assez. Quoi relever chaque semaine pour suivre son retour au sport, et comment le voir à distance.",
+        seoDescription:
+          "Retour au sport : ce que le kiné du sport relève chaque semaine entre deux séances, comment fixer des étapes avec leurs conditions, et le suivre à distance.",
         sections: [
           {
             heading: "Le sportif en fait trop, ou pas assez",
             paragraphs: [
               "Un sportif blessé veut une date. Entre deux rendez-vous, il teste, il ajoute une sortie, il saute la partie ennuyeuse du programme. Vous l'apprenez une ou deux semaines plus tard, souvent parce qu'il a mal.",
-              "Or le souvenir est trompeur. Dans une étude de 2018 sur 54 adultes ayant mal au genou, le carnet annonçait 220 exercices et le capteur 176."
+              "Or le souvenir est trompeur. Dans une étude de 2018 sur 54 adultes ayant mal au genou, le carnet annonçait 220 exercices et le capteur 176.",
+              "Les études mesurent des écarts très larges entre ce qui est prescrit et ce qui est fait : voir [les chiffres de l'observance, étude par étude](/guides/observance-exercices-domicile-chiffres).",
             ]
           },
           {
             heading: "Que relever entre deux rendez-vous ?",
             paragraphs: [
-              "Une ligne par séance suffit, à condition de la remplir le jour même."
+              "Une ligne par séance suffit, à condition de la remplir le jour même.",
+              "Pour noter la douleur sans application, le [carnet de suivi de la douleur à imprimer](/guides/carnet-douleur-imprimer-pdf) couvre 14 jours. Pour les séances faites, prenez [le tableau de suivi des exercices](/guides/tableau-suivi-exercices-imprimer-pdf).",
             ],
             table: {
               columns: ["À relever", "Pourquoi", "Question à poser"],
@@ -696,18 +784,24 @@ export const GUIDES: Guide[] = [
           }
         ],
         description: "Between sessions, an athlete does too much or too little. What to record each week to follow a return to sport, and how to see it remotely.",
+        seoTitle:
+          "Return to sport: how sports physios follow it remotely",
+        seoDescription:
+          "Return to sport between appointments: what a sports physio should record each week, how to set stages with clear conditions, and how to follow it remotely.",
         sections: [
           {
             heading: "Athletes do too much, or too little",
             paragraphs: [
               "An injured athlete wants a date. Between appointments they test things, add a run, skip the boring part of the programme. You hear about it a week or two later, often because it hurts.",
-              "And memory misleads. In a 2018 study of 54 adults with knee pain, diaries showed 220 exercises and the sensor 176."
+              "And memory misleads. In a 2018 study of 54 adults with knee pain, diaries showed 220 exercises and the sensor 176.",
+              "Studies find very wide gaps between what is prescribed and what gets done: see [the adherence figures, study by study](/guides/observance-exercices-domicile-chiffres).",
             ]
           },
           {
             heading: "What should you record between appointments?",
             paragraphs: [
-              "One line per session is enough, provided it is filled in the same day."
+              "One line per session is enough, provided it is filled in the same day.",
+              "To log pain without an app, the [printable pain diary](/guides/carnet-douleur-imprimer-pdf) covers 14 days. For sessions done, use [the printable exercise log](/guides/tableau-suivi-exercices-imprimer-pdf).",
             ],
             table: {
               columns: ["Record", "Why", "Question to ask"],
@@ -761,7 +855,7 @@ export const GUIDES: Guide[] = [
     slug: "observance-exercices-domicile-chiffres",
     audience: "kine",
     published: "2026-12-22",
-    updated: "2026-12-22",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "Combien de patients font leurs exercices de kiné à la maison ? Les chiffres des études",
@@ -773,6 +867,8 @@ export const GUIDES: Guide[] = [
           { q: "Une application améliore-t-elle l'observance ?", a: "Les études ne sont pas d'accord. Une analyse de 2022 (11 essais) trouve un effet à moyen terme, mais pas à court ni à long terme. Une autre, de 2021, ne trouve pas d'effet démontré." },
         ],
         description: "21 %, 35 % ou 71 % : ce que mesurent vraiment les études sur les exercices de kiné à domicile, avec leurs sources et leurs limites.",
+        seoDescription:
+          "Observance des exercices de kiné à domicile : 21 %, 35 % ou 71 % selon l'étude. Ce que chaque chiffre mesure vraiment, avec ses sources et ses limites.",
         sections: [
           {
             heading: "Quels sont les chiffres, étude par étude ?",
@@ -806,7 +902,7 @@ export const GUIDES: Guide[] = [
           },
           {
             heading: "Qu'est-ce qui est lié à une meilleure observance ?",
-            paragraphs: ["Ce sont des liens statistiques, pas des preuves de cause à effet."],
+            paragraphs: ["Ce sont des liens statistiques, pas des preuves de cause à effet.", "Ces résultats sont traduits en consignes concrètes dans [cinq principes pour un programme à domicile suivi](/guides/programme-exercices-domicile-patient). Côté patient, voir [comment tenir ses exercices de kiné à la maison](/guides/exercices-kine-a-la-maison)."],
             bullets: [
               "Des doutes éclaircis par le kiné : fréquence plus souvent respectée (rapport de cotes de 4,1, Medina-Mirapeix, 2009).",
               "Un apprentissage supervisé : durée plus souvent respectée (rapport de cotes de 3,3, même étude).",
@@ -865,6 +961,8 @@ export const GUIDES: Guide[] = [
           { q: "Do apps improve home exercise adherence?", a: "Studies disagree. A 2022 analysis (11 trials) found an effect in the medium term, but not in the short or long term. Another, from 2021, found no proven effect." },
         ],
         description: "21%, 35% or 71%: what studies on home exercise adherence in physiotherapy really measured, with sources and limits.",
+        seoDescription:
+          "Home exercise adherence in physiotherapy: 21%, 35% or 71% depending on the study. What each figure really measured, with its source and its limits, by study.",
         sections: [
           {
             heading: "What are the figures, study by study?",
@@ -898,7 +996,7 @@ export const GUIDES: Guide[] = [
           },
           {
             heading: "What goes with better adherence?",
-            paragraphs: ["These are statistical links, not proof of cause and effect."],
+            paragraphs: ["These are statistical links, not proof of cause and effect.", "We turned these results into practical steps in [five principles for a home programme that gets done](/guides/programme-exercices-domicile-patient). For patients, see [how to keep up with physio exercises at home](/guides/exercices-kine-a-la-maison)."],
             bullets: [
               "Doubts cleared up by the physio: frequency respected more often (odds ratio 4.1, Medina-Mirapeix, 2009).",
               "Supervised learning of the exercises: duration respected more often (odds ratio 3.3, same study).",
@@ -953,155 +1051,249 @@ export const GUIDES: Guide[] = [
     slug: "savoir-si-patient-fait-ses-exercices",
     audience: "kine",
     published: "2026-11-25",
-    updated: "2026-12-21",
+    updated: "2026-12-26",
     text: {
       fr: {
-        title: "Savoir si votre patient fait ses exercices à la maison",
-        summary: "Demander ne suffit pas : dans une étude de 2018, les patients notaient 220 exercices dans leur carnet quand un capteur caché en comptait 176. Le plus simple reste un relevé fait au moment de la séance, sur le téléphone, avec la douleur notée.",
+        title:
+          "Savoir si votre patient fait ses exercices à la maison",
+        summary:
+          "Faites noter chaque séance le jour même, puis comparez les séances faites aux séances prévues. La mémoire ne suffit pas : dans une étude de 2018, les patients notaient 220 exercices dans leur carnet quand un capteur caché en comptait 176.",
         faq: [
           {
-            q: "Une application est-elle plus fiable qu'un carnet ?",
-            a: "Elle enregistre la date au moment de la séance, ce qu'un carnet rempli la veille du rendez-vous ne fait pas. Elle ne prouve pas que le mouvement a été bien fait. Aucune étude n'a encore comparé EasyPhysio à un capteur."
+            q: "Une application est-elle plus fiable qu'un carnet papier ?",
+            a: "Elle horodate la saisie, ce que ne fait pas une fiche remplie la veille du rendez-vous. Elle repose toujours sur ce que le patient déclare. Nous ne connaissons aucune étude comparant EasyPhysio à un capteur.",
           },
           {
             q: "Faut-il une montre connectée ou une caméra ?",
-            a: "Non. Le patient suit sa séance sur son téléphone et indique sa douleur à la fin."
-          }
+            a: "Non. Une déclaration datée montre déjà le rythme semaine après semaine. Un capteur compte des mouvements, avec l'accord du patient et quelqu'un pour lire les données.",
+          },
+          {
+            q: "Faut-il dire au patient que je vois ses séances ?",
+            a: "Oui. Expliquez avant de commencer ce qui est enregistré et pourquoi. Présenté comme une aide pour ajuster le programme, c'est mieux accepté qu'un contrôle.",
+          },
+          {
+            q: "À quelle fréquence regarder les chiffres ?",
+            a: "Réservez un créneau fixe, par exemple une fois par semaine, pour repérer un arrêt en quelques jours. Précisez au patient que vous ne regardez pas l'écran en direct.",
+          },
         ],
-        description: "Les patients surestiment leurs exercices : 220 notés au carnet, 176 mesurés par capteur. Quatre façons de savoir si un patient suit son programme.",
+        description:
+          "Les patients surestiment leurs exercices : 220 notés au carnet, 176 comptés par un capteur. Comment demander, calculer l'observance et réagir.",
+        seoTitle:
+          "Savoir si votre patient fait ses exercices à la maison",
+        seoDescription:
+          "Savoir si votre patient fait ses exercices : ce qu'a montré un capteur caché, les questions à poser, un calcul d'observance et que faire à chaque niveau.",
         sections: [
           {
             heading: "Peut-on croire un patient qui dit avoir fait ses exercices ?",
             paragraphs: [
-              "En 2018, une équipe australienne a caché un capteur de mouvement dans le lest de cheville de 54 adultes souffrant du genou. Pendant 12 semaines, ils ont aussi tenu un carnet papier. Résultat médian : 220 exercices notés dans le carnet, 176 comptés par le capteur.",
-              "L'écart est d'un quart. Les auteurs jugent aussi peu fiable la note sur 10 que le patient donne à sa propre assiduité. Ce n'est pas forcément un mensonge : rempli de mémoire, un carnet se trompe facilement. Les autres études sont réunies ici : [les chiffres de l'observance](/guides/observance-exercices-domicile-chiffres)."
-            ]
+              "En partie seulement. En 2018, Nicolson et ses collègues ont caché un capteur de mouvement dans le lest de cheville de 54 adultes d'au moins 45 ans souffrant d'une douleur chronique du genou. Pendant 12 semaines, les participants ont aussi rempli un carnet papier.",
+              "La médiane était de 220 exercices dans les carnets contre 176 au capteur. Le chiffre du carnet est supérieur d'un quart. Les participants notaient aussi leur assiduité sur 10 toutes les deux semaines, et les auteurs jugent cette note peu valide.",
+              "Cela ne veut pas dire que votre patient ment. Une fiche remplie plusieurs jours après est remplie de mémoire. D'autres études sont réunies dans [les chiffres de l'observance à domicile](/guides/observance-exercices-domicile-chiffres).",
+            ],
           },
           {
-            heading: "Quatre façons de le savoir, comparées",
+            heading: "Que demander pour obtenir une réponse sincère ?",
             paragraphs: [
-              "Aucune n'est parfaite. Elles se distinguent surtout par le moment où l'information est notée."
+              "« Vous avez fait vos exercices ? » appelle un oui. Votre réaction compte autant que la formule : si le premier aveu vaut une leçon, la réponse suivante sera oui.",
+              "Posez trois questions qui rendent normal d'avoir sauté une séance. Terminez par « Montrez-moi le deuxième » : une hésitation sur la position de départ suggère qu'il a été peu fait.",
+            ],
+            bullets: [
+              "« Quel exercice avez-vous le plus laissé de côté cette semaine ? » La question suppose un oubli : l'avouer ne coûte rien.",
+              "« À quelle heure les avez-vous faits la dernière fois ? » Une vraie habitude a une heure et un lieu. Une longue hésitation vous renseigne.",
+              "« Lequel est désagréable ou fait mal ? » Le patient peut donner une raison d'avoir arrêté, sans reproche.",
+            ],
+          },
+          {
+            heading: "Les façons de vérifier, comparées",
+            paragraphs: [
+              "Aucune n'est une preuve. Elles se distinguent par le moment où l'information est notée.",
             ],
             table: {
-              columns: ["Méthode", "Ce que vous apprenez", "Sa limite"],
+              columns: ["Méthode", "Ce que vous apprenez", "Ce qui vous échappe"],
               rows: [
-                ["Demander au rendez-vous", "Ce dont le patient se souvient", "Souvent trop optimiste, aucun détail par jour"],
-                ["Carnet ou fiche à cocher", "Les jours cochés", "Surestime d'environ un quart dans l'étude de 2018"],
-                ["Faire refaire l'exercice au cabinet", "La qualité du mouvement", "Ne dit pas combien de fois il a été fait"],
-                ["Application avec séance guidée", "Date de chaque séance terminée et douleur notée", "Repose sur la bonne foi : un patient peut valider sans avoir bougé"]
-              ]
-            }
+                ["Demander au rendez-vous", "Ce dont le patient se souvient", "Le détail jour par jour"],
+                ["Carnet ou fiche à cocher", "Les jours cochés", "La date réelle : on peut cocher après coup"],
+                ["Faire refaire un exercice", "La qualité du geste", "Le nombre de fois chez lui"],
+                ["Application avec séance guidée", "Date de chaque séance validée, douleur notée", "Si le mouvement a vraiment eu lieu"],
+                ["Capteur caché, comme dans l'étude", "Les mouvements comptés", "Pas un outil courant au cabinet"],
+              ],
+            },
           },
           {
-            heading: "Que demander pour avoir une vraie réponse ?",
-            paragraphs: ["« Vous avez fait vos exercices ? » appelle un oui. Ces questions ouvrent la discussion. Une réponse vague sur l'heure, ou un geste hésitant, en dit long."]
-          },
-          {
-            heading: "Qui risque de décrocher ?",
+            heading: "Comment calculer l'observance d'un programme ?",
             paragraphs: [
-              "Une revue de 20 études (Jack et ses collègues, 2010) relie une faible observance à plusieurs signes : peu d'activité physique avant le traitement, peu de confiance en soi, anxiété ou dépression, entourage peu présent, et douleur qui augmente pendant l'exercice.",
-              "Ce dernier point se repère vite si la douleur est notée à chaque séance, et passe inaperçu si on ne la découvre que deux semaines plus tard."
-            ]
+              "Divisez les séances faites par les séances prévues sur la même période, puis multipliez par 100.",
+              "Exemple : 3 séances par semaine sont prévues pendant 4 semaines, soit 12. Le patient en note 8. L'observance est de 8 ÷ 12 = 67 %.",
+              "Gardez le détail par semaine à côté du total. Ces 8 séances peuvent être 3, 3, 2 puis 0 : le total paraît correct, mais le patient a arrêté. Un autre qui en fait 2 chaque semaine obtient les mêmes 67 % et demande une autre conversation.",
+              "Ne compensez pas une semaine vide par des séances en trop. Plafonnez chaque semaine au nombre prévu. Retirez les jours où vous avez demandé du repos, et notez-le.",
+            ],
           },
           {
-            heading: "Ce que vous voyez dans EasyPhysio",
-            paragraphs: ["Chaque séance terminée est enregistrée le jour même. Votre tableau de bord montre :"],
-            bullets: [
-              "les séances faites, comparées au nombre prévu par semaine ;",
-              "la douleur notée sur 10 et son évolution ;",
-              "les patients en retard ou qui signalent une douleur élevée, en premier ;",
-              "les messages du patient, au même endroit."
-            ]
-          }
+            heading: "Que faire selon le niveau d'observance ?",
+            paragraphs: [
+              "Ces niveaux sont notre proposition pour organiser votre suivi. Ils ne viennent d'aucune étude et ne sont pas des seuils cliniques : la décision reste la vôtre.",
+            ],
+            table: {
+              columns: ["Ce que vous voyez", "Ce que cela peut vouloir dire", "Que faire"],
+              rows: [
+                ["La plupart des séances faites", "La routine tient", "Le dire au patient, faire le point à la date prévue"],
+                ["Entre la moitié et les trois quarts environ", "Le programme s'insère mal dans la semaine", "Demander ce qui a gêné, fixer des jours et une heure"],
+                ["Moins de la moitié", "Le patient ne peut pas ou ne veut pas le suivre ainsi", "Le contacter avant le prochain rendez-vous, revoir le plan ensemble"],
+                ["Une semaine vide après des semaines régulières", "Quelque chose a changé", "Envoyer un message court maintenant, sans attendre"],
+                ["Douleur plus élevée que d'habitude", "Une question clinique, quelle que soit l'observance", "Revoir le patient vous-même"],
+              ],
+            },
+          },
+          {
+            heading: "Quels patients risquent de décrocher ?",
+            paragraphs: [
+              "Une revue de 20 études (Jack et ses collègues, 2010) relie fortement une faible observance à peu d'activité physique avant le traitement, peu de confiance en soi, dépression, anxiété, sentiment d'impuissance, peu de soutien, davantage d'obstacles perçus et plus de douleur pendant l'exercice.",
+              "Une revue de 2017 portant sur 30 études de programmes à domicile trouve que l'intention, la motivation personnelle, la confiance en soi, les habitudes passées et le soutien de l'entourage annoncent une meilleure assiduité. En parler au premier rendez-vous aide à choisir qui recontacter tôt.",
+            ],
+          },
+          {
+            heading: "Ce que vous montre EasyPhysio",
+            paragraphs: [
+              "EasyPhysio est un logiciel de programmes d'exercices que nous éditons. Le patient suit la séance sur son téléphone, la valide et note sa douleur. Vous voyez les séances faites face aux séances prévues, l'évolution de la douleur, les patients à contacter en premier et leurs messages.",
+              "L'application ne mesure pas le mouvement : ni capteur ni caméra. Elle est gratuite pour le kiné, sans limite de patients ; le patient paie l'accès. Essayez la [démo avec des patients fictifs](/demo), ou voyez [comment envoyer des exercices en vidéo](/guides/envoyer-exercices-video-patient).",
+            ],
+          },
         ],
         sources: [
           {
-            label: "Nicolson et al., JOSPT, 2018 : carnets comparés à un capteur (résumé lu le 20/12/2026)",
-            url: "https://pubmed.ncbi.nlm.nih.gov/30053792/"
+            label: "Nicolson et al., JOSPT, 2018 : carnets comparés à un accéléromètre caché (résumé lu le 26/12/2026)",
+            url: "https://europepmc.org/article/MED/30053792",
           },
           {
-            label: "Jack et al., Manual Therapy, 2010 : revue de 20 études (résumé lu le 20/12/2026)",
-            url: "https://pubmed.ncbi.nlm.nih.gov/20163979/"
+            label: "Jack et al., Manual Therapy, 2010 : obstacles à l'observance, 20 études (résumé lu le 26/12/2026)",
+            url: "https://europepmc.org/article/MED/20163979",
           },
           {
-            label: "Essery et al., Disability and Rehabilitation, 2017 : revue de 30 études (résumé lu le 20/12/2026)",
-            url: "https://pubmed.ncbi.nlm.nih.gov/27097761/"
-          }
-        ]
+            label: "Essery et al., Disability and Rehabilitation, 2017 : facteurs d'observance, 30 études (résumé lu le 26/12/2026)",
+            url: "https://europepmc.org/article/MED/27097761",
+          },
+        ],
       },
       en: {
-        title: "How to know if your patient does their home exercises",
-        summary: "Asking is not enough: in a 2018 study, patients wrote down 220 exercises in their diary while a hidden sensor counted 176. The simplest fix is a record made at the time of the session, on the phone, with pain rated.",
+        title:
+          "How to know if your patient does their home exercises",
+        summary:
+          "Have each session recorded on the day it is done, then compare sessions done with sessions planned. Memory is not enough: in a 2018 study, patients wrote 220 exercises in their diary while a hidden sensor counted 176.",
         faq: [
           {
-            q: "Is an app more reliable than a diary?",
-            a: "It records the date at the time of the session, which a diary filled in the night before does not. It doesn't prove the movement was done well. No study has yet compared EasyPhysio with a sensor."
+            q: "Is an app more reliable than a paper diary?",
+            a: "It time-stamps the entry, which a sheet filled in the night before an appointment does not. It still relies on what the patient declares. We know of no study comparing EasyPhysio with a sensor.",
           },
           {
-            q: "Do you need a smartwatch or a camera?",
-            a: "No. The patient follows the session on their phone and rates their pain at the end."
-          }
+            q: "Do I need a smartwatch or a camera?",
+            a: "No. A dated self-report already shows the pattern week by week. A sensor counts movement, which the patient has to agree to and someone has to read.",
+          },
+          {
+            q: "Should the patient know that I can see their sessions?",
+            a: "Yes. Tell them what is recorded and why before they start. Presented as help to adjust the programme, it is easier to accept than as a check.",
+          },
+          {
+            q: "How often should I look at the figures?",
+            a: "Pick a fixed slot, for example once a week, so that a stopped programme is seen within days. Tell the patient you do not watch the screen live.",
+          },
         ],
-        description: "Patients overestimate their home exercise: 220 in the diary, 176 counted by a sensor. Four ways to know whether a patient follows their programme.",
+        description:
+          "Patients overestimate their home exercise: 220 in the diary, 176 counted by a sensor. How to ask, how to calculate adherence and what to do next.",
+        seoTitle:
+          "How to know if your patient does their home exercises",
+        seoDescription:
+          "How to know if your patient does their home exercises: what a sensor study found, questions to ask, an adherence calculation and what to do at each level.",
         sections: [
           {
             heading: "Can you believe a patient who says they did their exercises?",
             paragraphs: [
-              "In 2018, a research team hid a motion sensor in the ankle weight of 54 adults with knee pain. For 12 weeks they also kept a paper diary. Median result: 220 exercises written in the diary, 176 counted by the sensor.",
-              "That is a gap of one quarter. The authors also found that patients' own 0 to 10 rating of their adherence was not very reliable. It isn't necessarily lying: filled in from memory, a diary can easily be wrong. The other studies are gathered here: [home exercise adherence figures](/guides/observance-exercices-domicile-chiffres)."
-            ]
+              "Only partly. In 2018, Nicolson and colleagues hid a motion sensor in the ankle weight of 54 adults aged 45 or over with chronic knee pain. For 12 weeks the participants also filled in a paper diary.",
+              "The median was 220 exercises in the diaries against 176 on the sensor. The diary figure is a quarter higher. Participants also rated their own adherence from 0 to 10 every two weeks, and the authors found that score of limited validity.",
+              "This does not mean your patient is lying. A sheet filled in several days later is filled in from memory. More studies are collected in [home exercise adherence figures](/guides/observance-exercices-domicile-chiffres).",
+            ],
           },
           {
-            heading: "Four ways to find out, compared",
+            heading: "What should you ask to get an honest answer?",
             paragraphs: [
-              "None is perfect. They differ mostly in when the information is written down."
+              "\"Did you do your exercises?\" invites a yes. How you react matters as much as the wording: if the first admission gets a lecture, the next answer will be yes.",
+              "Ask three questions that make a missed session normal to mention. Finish with \"Show me the second one\": hesitation on the starting position suggests it has not been done often.",
+            ],
+            bullets: [
+              "\"Which exercise did you leave out most this week?\" It assumes something was left out, so admitting it costs nothing.",
+              "\"At what time of day did you last do them?\" A real habit has a time and a place. A long search for the answer tells you something.",
+              "\"Which one is unpleasant or hurts?\" This gives the patient a reason to have stopped, without blame.",
+            ],
+          },
+          {
+            heading: "Ways to check, compared",
+            paragraphs: [
+              "None is proof. They differ in when the information gets written down.",
             ],
             table: {
-              columns: ["Method", "What you learn", "Its limit"],
+              columns: ["Method", "What you learn", "What it misses"],
               rows: [
-                ["Asking at the appointment", "What the patient remembers", "Often too optimistic, no day-by-day detail"],
-                ["Diary or tick sheet", "The days ticked", "Overestimated by about a quarter in the 2018 study"],
-                ["Having them repeat the exercise", "Quality of the movement", "Doesn't say how often it was done"],
-                ["App with a guided session", "Date of each completed session and pain rated", "Relies on good faith: a patient can tick it off without moving"]
-              ]
-            }
+                ["Asking at the appointment", "What the patient remembers", "Day-by-day detail"],
+                ["Paper diary or tick sheet", "The days ticked", "Real timing: boxes can be ticked afterwards"],
+                ["Watching them do one exercise", "How well they perform it", "How often they did it at home"],
+                ["App with a guided session", "Date of each session marked done, pain rated", "Whether the movement really happened"],
+                ["Hidden sensor, as in the study", "Movements counted", "Not a routine tool in practice"],
+              ],
+            },
           },
           {
-            heading: "What should you ask to get a real answer?",
-            paragraphs: ["\"Did you do your exercises?\" invites a yes. These questions open the conversation. A vague answer about the time, or a hesitant movement, says a lot."]
+            heading: "How do you calculate exercise adherence?",
+            paragraphs: [
+              "Divide sessions done by sessions planned over the same period, then multiply by 100.",
+              "Example: 3 sessions a week are planned for 4 weeks, so 12 sessions. The patient records 8. Adherence is 8 ÷ 12 = 67%.",
+              "Keep the weekly detail next to the total. Here the 8 sessions might be 3, 3, 2 and 0: the total looks fair, but the patient has stopped. Another patient with 2 every week gets the same 67% and needs a different conversation.",
+              "Do not count extra sessions from a good week against a missed week. Cap each week at the number planned. Leave out days you asked the patient to rest, and write down that you did.",
+            ],
+          },
+          {
+            heading: "What should you do at each level?",
+            paragraphs: [
+              "These levels are our own suggestion for organising your follow-up. They do not come from a study and are not clinical thresholds: the decision stays yours.",
+            ],
+            table: {
+              columns: ["What you see", "What it may mean", "Next step"],
+              rows: [
+                ["Most planned sessions done", "The routine holds", "Say so to the patient, review at the planned date"],
+                ["About half to three quarters", "The programme does not quite fit the week", "Ask what got in the way, agree fixed days and a time"],
+                ["Less than half", "The patient cannot or will not follow it as it is", "Contact them before the next appointment, review the plan together"],
+                ["A week with nothing after regular weeks", "Something changed", "Send a short message now, do not wait"],
+                ["Pain reported higher than usual", "A clinical question, whatever the adherence", "Review the patient yourself"],
+              ],
+            },
           },
           {
             heading: "Who is likely to drop off?",
             paragraphs: [
-              "A review of 20 studies (Jack and colleagues, 2010) links poor adherence to several signs: little physical activity before treatment, low confidence, anxiety or depression, little support from others, and pain that increases during exercise.",
-              "That last one is quick to spot if pain is rated at every session, and goes unnoticed if you only hear about it two weeks later."
-            ]
+              "A 2010 review of 20 studies by Jack and colleagues found strong evidence linking poor adherence to low physical activity before treatment, low confidence, depression, anxiety, helplessness, little social support, more perceived barriers and more pain during exercise.",
+              "A 2017 review of 30 studies on home programmes found that intention, self-motivation, confidence, past exercise habits and support from others predicted better adherence. Asking about these at the first visit helps you decide whom to contact early.",
+            ],
           },
           {
-            heading: "What you see in EasyPhysio",
-            paragraphs: ["Each completed session is recorded the same day. Your dashboard shows:"],
-            bullets: [
-              "sessions done, against the number planned per week;",
-              "pain rated out of 10 and how it changes;",
-              "patients who are behind or report high pain, first;",
-              "the patient's messages, in the same place."
-            ]
-          }
+            heading: "What EasyPhysio shows you",
+            paragraphs: [
+              "EasyPhysio is exercise programme software which we make. The patient follows the session on their phone, marks it done and rates their pain. You see sessions done against sessions planned, how pain changes, the patients to contact first and their messages.",
+              "It does not measure movement and has no sensor or camera. It is free for the physio with unlimited patients; the patient pays for app access. Try the [demo with fictional patients](/demo), or see [how to send exercise videos to a patient](/guides/envoyer-exercices-video-patient).",
+            ],
+          },
         ],
         sources: [
           {
-            label: "Nicolson et al., JOSPT, 2018: diaries compared with a sensor (abstract read 20/12/2026)",
-            url: "https://pubmed.ncbi.nlm.nih.gov/30053792/"
+            label: "Nicolson et al., JOSPT, 2018: diaries compared with a hidden accelerometer (abstract read 26/12/2026)",
+            url: "https://europepmc.org/article/MED/30053792",
           },
           {
-            label: "Jack et al., Manual Therapy, 2010: review of 20 studies (abstract read 20/12/2026)",
-            url: "https://pubmed.ncbi.nlm.nih.gov/20163979/"
+            label: "Jack et al., Manual Therapy, 2010: barriers to adherence, 20 studies (abstract read 26/12/2026)",
+            url: "https://europepmc.org/article/MED/20163979",
           },
           {
-            label: "Essery et al., Disability and Rehabilitation, 2017: review of 30 studies (abstract read 20/12/2026)",
-            url: "https://pubmed.ncbi.nlm.nih.gov/27097761/"
-          }
-        ]
+            label: "Essery et al., Disability and Rehabilitation, 2017: predictors of adherence, 30 studies (abstract read 26/12/2026)",
+            url: "https://europepmc.org/article/MED/27097761",
+          },
+        ],
       }
     },
   },
@@ -1109,169 +1301,263 @@ export const GUIDES: Guide[] = [
     slug: "envoyer-exercices-video-patient",
     audience: "kine",
     published: "2026-11-25",
-    updated: "2026-12-21",
+    updated: "2026-12-26",
     text: {
       fr: {
-        title: "Envoyer des exercices en vidéo à vos patients",
-        summary: "Pour un document isolé, utilisez la messagerie de Mon espace santé. Pour une séance complète, une application montre la vidéo, la dose et l'ordre, puis vous dit si c'est fait. Évitez l'e-mail ordinaire : la CNIL ne le juge pas sûr a priori pour des données de santé.",
+        title:
+          "Envoyer des exercices en vidéo à vos patients",
+        summary:
+          "Pour un programme complet, passez par une application d'exercices : les vidéos restent dans l'ordre avec leurs consignes et vous voyez ce qui a été fait. Pour un document isolé, utilisez la messagerie de Mon espace santé, car la CNIL juge que l'e-mail ordinaire n'est pas a priori sûr pour des données de santé.",
         faq: [
           {
             q: "Puis-je envoyer une vidéo d'exercice par WhatsApp ?",
-            a: "Une vidéo générale sans nom ni pathologie ne dit rien de la santé du patient. Dès que le message parle de son problème, il contient des données de santé, et une messagerie grand public n'est pas un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds)."
+            a: "Un clip général sans nom ni pathologie ne révèle rien sur la santé d'un patient. Dès que la conversation parle de son problème, elle contient des données de santé sur un service que vous n'avez pas choisi pour cela. Passez par un canal sécurisé pour tout ce qui est personnel.",
           },
           {
             q: "Le patient peut-il m'écrire le premier sur Mon espace santé ?",
-            a: "Non. Selon l'Agence du Numérique en Santé, un patient ne peut écrire qu'à un professionnel qui l'a déjà contacté."
+            a: "Non. Vous devez écrire d'abord. Votre message permet ensuite au patient de répondre.",
           },
           {
-            q: "Puis-je utiliser mes propres vidéos dans EasyPhysio ?",
-            a: "Oui, en MP4 ou MOV, en plus des exercices filmés de la bibliothèque."
-          }
+            q: "Puis-je filmer un exercice une fois et le réutiliser ?",
+            a: "Oui, si le clip montre vous-même ou une personne qui a donné son accord, sans nom ni dossier de patient. La vidéo d'un patient reconnaissable doit rester dans sa prise en charge.",
+          },
+          {
+            q: "Vaut-il mieux envoyer un lien que le fichier ?",
+            a: "Un lien évite la limite de taille, mais demandez où la vidéo est stockée, qui d'autre peut ouvrir le lien et comment la retirer à la fin du traitement.",
+          },
         ],
-        description: "WhatsApp, SMS, e-mail, Mon espace santé ou application : comment envoyer des exercices en vidéo à un patient, ce que dit la CNIL et comment bien filmer.",
+        description:
+          "E-mail, WhatsApp, Mon espace santé ou application : comment envoyer des exercices en vidéo à un patient, avec les limites de taille et un message à copier.",
+        seoTitle:
+          "Envoyer des exercices en vidéo à un patient : quel canal ?",
+        seoDescription:
+          "Envoyer des exercices en vidéo à un patient : e-mail, WhatsApp, Mon espace santé ou application, limite de 25 Mo, conseils pour filmer et message à copier.",
         sections: [
           {
-            heading: "Par où envoyer une vidéo d'exercice ?",
+            heading: "Envoyer une séance filmée en trois étapes",
             paragraphs: [
-              "Le fichier vidéo seul n'est pas une donnée de santé. Il le devient quand il est lié à un patient et à son problème : « voici pour votre épaule, M. Durand »."
+              "Dans EasyPhysio, que nous éditons, vous choisissez parmi une centaine d'exercices filmés ou ajoutez vos vidéos (MP4 ou MOV). Le patient ouvre la séance dans son navigateur, la valide et signale sa douleur. Il n'y a pas d'appel vidéo.",
+            ],
+          },
+          {
+            heading: "Comment filmer un exercice avec son téléphone ?",
+            paragraphs: [
+            ],
+            bullets: [
+              "Posez le téléphone à hauteur du mouvement. Ne le tenez pas.",
+              "Gardez le corps entier dans l'image, de profil ou de face selon ce qui montre le geste.",
+              "Placez la lumière devant la personne, pas une fenêtre derrière elle.",
+              "Filmez deux ou trois répétitions à vitesse réelle.",
+              "Vérifiez le fond : aucun autre patient, dossier ou écran visible.",
+              "Si vous filmez le patient, demandez son accord et proposez-lui d'utiliser son propre téléphone.",
+            ],
+          },
+          {
+            heading: "Que faut-il écrire sous chaque vidéo ?",
+            paragraphs: [
+              "Une vidéo montre le geste, pas la dose. Hors application, copiez les cinq lignes présentées ici et remplissez-en une série par exercice. Le patient doit pouvoir commencer sans vous rappeler.",
+            ],
+          },
+          {
+            heading: "Comment envoyer des vidéos d'exercices à un patient ?",
+            paragraphs: [
+              "Une vidéo générique d'un mouvement ne dit rien de personne. Envoyée avec un nom et un problème (« voici pour votre épaule »), elle fait du message une donnée de santé.",
+              "Au-delà de 25 Mo, Gmail remplace la pièce jointe par un lien Google Drive. La vidéo destinée au patient se retrouve alors dans un espace de fichiers grand public, avec des droits de partage à gérer.",
             ],
             table: {
               columns: ["Canal", "Pour des données de santé", "Côté pratique"],
               rows: [
-                ["E-mail ordinaire", "« Pas a priori un moyen de communication sûr », selon la CNIL", "Les vidéos lourdes ne passent pas"],
-                ["SMS, WhatsApp", "Messageries grand public, hors du cadre [HDS](/guides/appli-kine-hebergement-hds)", "La vidéo se perd dans la conversation"],
-                ["Mon espace santé (MSSanté)", "Messagerie sécurisée prévue pour cela", "Vous devez écrire en premier ; le patient peut ensuite répondre"],
-                ["Application d'exercices", "Demandez le nom de l'hébergeur certifié HDS", "Séance dans l'ordre, répétitions, retour du patient"]
-              ]
-            }
+                ["E-mail ordinaire", "Pas a priori un moyen sûr, selon la CNIL", "Un compte Gmail personnel s'arrête à 25 Mo de pièces jointes"],
+                ["SMS ou WhatsApp", "Messagerie grand public, pas un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds)", "La vidéo se perd dans la conversation"],
+                ["Mon espace santé (MSSanté)", "Messagerie sécurisée entre professionnels et patients", "25 Mo par message ; vous écrivez en premier"],
+                ["Application d'exercices", "Vérifiez le nom de l'hébergeur HDS", "Séance dans l'ordre, dose sous chaque vidéo"],
+              ],
+            },
           },
           {
-            heading: "Envoyer une séance filmée en trois étapes",
+            heading: "Un message à copier avec les vidéos",
             paragraphs: [
-              "Avec EasyPhysio, vous partez d'exercices filmés par un kiné ou animés, ou vous ajoutez vos propres vidéos (MP4 ou MOV)."
-            ]
+              "N'écrivez pas le diagnostic si le message n'en a pas besoin. Exemple à adapter :",
+              "« Bonjour [prénom], voici votre programme à la maison : [nombre] vidéos, à faire [jours]. Les consignes sont sous chaque vidéo. Si quelque chose vous paraît anormal ou vous inquiète, arrêtez et appelez-moi au [numéro]. Nous reprendrons tout au rendez-vous du [date]. [Votre nom] »",
+              "Envoyez-le depuis votre messagerie ou votre compte professionnel, pas depuis votre téléphone personnel. Indiquez quand vous lisez les réponses : un message du samedi soir n'attend pas de retour avant lundi.",
+            ],
           },
           {
-            heading: "Filmer un exercice avec son téléphone",
-            paragraphs: ["Pas besoin de matériel. Ce qui change vraiment le résultat :"],
-            bullets: [
-              "le téléphone posé, jamais tenu à la main, à hauteur du mouvement ;",
-              "le corps entier dans l'image, de profil ou de face selon ce qui se voit le mieux ;",
-              "une lumière devant la personne filmée, pas une fenêtre derrière elle ;",
-              "deux ou trois répétitions à vitesse réelle, pas une démonstration de deux minutes ;",
-              "un fond vide, sans affiche ni dossier d'un autre patient ;",
-              "si c'est le patient que vous filmez, son accord, et de préférence avec son propre téléphone."
-            ]
-          },
-          {
-            heading: "Que doit-on lire à côté de la vidéo ?",
+            heading: "Quelle est la taille d'une vidéo d'exercice ?",
             paragraphs: [
-              "Une vidéo montre le geste, pas la dose. Si vous l'envoyez hors d'une application, copiez ces cinq lignes et remplissez-les."
-            ]
+              "Regardez la taille réelle du fichier dans les détails du téléphone avant l'envoi. Des clips courts et séparés passent mieux qu'un long enregistrement.",
+              "La limite porte sur le total du message, pièces jointes comprises. Baisser la résolution d'enregistrement et couper le début et la fin réduisent le fichier.",
+              "Exemple, avec une vidéo supposée peser 1 Mo par seconde (votre téléphone et ses réglages donneront un autre chiffre) :",
+            ],
+            table: {
+              columns: ["Clip", "Taille à ce rythme", "Sous une limite de 25 Mo ?"],
+              rows: [
+                ["Un exercice de 15 secondes", "15 Mo", "Oui, un par message"],
+                ["Un exercice de 30 secondes", "30 Mo", "Non"],
+                ["Cinq exercices de 30 secondes", "150 Mo", "Non, même en plusieurs envois"],
+              ],
+            },
           },
           {
             heading: "Écrire à un patient par Mon espace santé",
             paragraphs: [
-              "Le patient a une messagerie sécurisée dès que son espace existe, sauf s'il s'y est opposé. Selon l'Agence du Numérique en Santé, seul le professionnel peut ouvrir la conversation, depuis sa boîte MSSanté. Le patient ne voit que votre nom, pas votre adresse.",
-              "Pour arrêter les échanges, envoyez-lui un message dont l'objet contient seulement [FIN]. C'est une bonne solution pour un document ponctuel. Elle ne vous dira pas si l'exercice a été fait."
-            ]
-          }
+              "Il vous faut une boîte professionnelle MSSanté. Selon l'Agence du Numérique en Santé, seul le professionnel peut ouvrir la conversation. Un patient qui s'est opposé à la création de Mon espace santé, ou qui l'a fermé, reste injoignable : vous recevez un message de non-distribution.",
+              "La note technique destinée aux éditeurs (avril 2022) indique que le patient peut afficher à l'écran les fichiers PDF, JPG et PNG ; les autres fichiers reçus peuvent être téléchargés sur son appareil. La vidéo n'est pas dans la liste affichable : faites un test avant de compter dessus.",
+              "Le patient voit le nom d'expéditeur réglé sur votre boîte, sinon la partie de votre adresse avant le @. Pour fermer les réponses, envoyez un message dont l'objet est exactement [FIN], en majuscules et sans rien d'autre. Lui réécrire les rouvre.",
+              "Ce canal ne dira pas si l'exercice a été fait. Pour cela, voyez [comment savoir si votre patient fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices). Si le papier suffit, prenez nos [fiches d'exercices à imprimer](/fiches-patients).",
+            ],
+          },
         ],
         sources: [
           {
-            label: "CNIL : sécurité des données de santé (consulté le 20/12/2026)",
-            url: "https://cnil.fr/fr/securite-des-donnees-de-sante"
+            label: "CNIL : sécurité des données de santé (consulté le 26/12/2026)",
+            url: "https://cnil.fr/fr/securite-des-donnees-de-sante",
           },
           {
-            label: "Agence du Numérique en Santé : écrire à ses patients par Mon espace santé (mis à jour le 29/07/2026)",
-            url: "https://esante.gouv.fr/faq/en-tant-que-professionnel-habilite-et-avec-mon-espace-sante-ai-je-la-main-sur-la-communication-avec-les-patients-mssante"
+            label: "MSSanté : messagerie de Mon espace santé, note aux éditeurs V1.1 d'avril 2022 (consultée le 26/12/2026)",
+            url: "https://mssante.fr/documents/16106/0/ENS-Mon+espace+sante+-+Messagerie+-+V1.1.pdf/c49d4f70-e4af-41f2-8e49-ba0980caad23",
+          },
+          {
+            label: "Agence du Numérique en Santé : écrire à ses patients par Mon espace santé (consulté le 20/12/2026)",
+            url: "https://esante.gouv.fr/faq/en-tant-que-professionnel-habilite-et-avec-mon-espace-sante-ai-je-la-main-sur-la-communication-avec-les-patients-mssante",
+          },
+          {
+            label: "Aide Gmail : taille maximale des pièces jointes (consultée le 26/12/2026)",
+            url: "https://support.google.com/mail/answer/6584?hl=fr",
           },
           {
             label: "Agence du Numérique en Santé : liste des hébergeurs certifiés HDS (consultée le 20/12/2026)",
-            url: "https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies"
-          }
-        ]
+            url: "https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies",
+          },
+        ],
       },
       en: {
-        title: "Sending exercise videos to your patients",
-        summary: "In France, use the Mon espace santé secure mailbox for a one-off document. For a full session, an app shows the video, the dose and the order, then tells you if it was done. Avoid ordinary email: the data protection authority (CNIL) does not consider it safe by default for health data.",
+        title:
+          "Sending exercise videos to your patients",
+        summary:
+          "For a full programme, send it through an exercise app, which keeps the videos in order with the instructions and shows what was done. For a single document, use the Mon espace santé secure mailbox; France's data protection authority (CNIL) says ordinary email is not a safe way to send health data by default.",
         faq: [
           {
             q: "Can I send an exercise video on WhatsApp?",
-            a: "A general video with no name or condition says nothing about the patient's health. Once the message mentions their problem it contains health data, and consumer messaging is not a [certified health-data host](/guides/appli-kine-hebergement-hds)."
+            a: "A general clip with no name or condition reveals nothing about a patient's health. Once the chat mentions their problem, it holds health data on a service you did not choose for that. Use a secure channel for anything personal.",
           },
           {
             q: "Can the patient write to me first on Mon espace santé?",
-            a: "No. According to the Agence du Numérique en Santé, a patient can only write to a professional who has already contacted them."
+            a: "No. You have to write first. Your message then lets the patient reply.",
           },
           {
-            q: "Can I use my own videos in EasyPhysio?",
-            a: "Yes, in MP4 or MOV, alongside the filmed exercises in the library."
-          }
+            q: "Can I film an exercise once and reuse it for other patients?",
+            a: "Yes, if the clip shows you or a model who agreed, and contains no patient name or file. A film of an identifiable patient should stay in that patient's care.",
+          },
+          {
+            q: "Should I send a link instead of the file?",
+            a: "A link avoids size limits, but ask where the video is stored, who else can open the link and how you remove it when treatment ends.",
+          },
         ],
-        description: "WhatsApp, text, email, Mon espace santé or an app: how to send exercise videos to a patient in France, what the CNIL says, and how to film them well.",
+        description:
+          "Email, WhatsApp, Mon espace santé or an exercise app: how to send exercise videos to a patient in France, with file limits and a message to copy.",
+        seoTitle:
+          "Sending exercise videos to patients: which channel to use",
+        seoDescription:
+          "Sending exercise videos to patients in France: email, WhatsApp, Mon espace santé or an app, the 25 MB limits, filming tips and a patient message to copy.",
         sections: [
           {
-            heading: "Which channel should you use?",
+            heading: "Sending a filmed session in three steps",
             paragraphs: [
-              "A video file on its own is not health data. It becomes health data once tied to a patient and their problem: \"this is for your shoulder, Mr Durand\"."
+              "In EasyPhysio, which we make, you choose from about 100 filmed exercises or add your own videos (MP4 or MOV). The patient opens the session in their browser, marks it done and reports pain. There are no video calls.",
+            ],
+          },
+          {
+            heading: "How to film an exercise with your phone",
+            paragraphs: [
+            ],
+            bullets: [
+              "Rest the phone on something, level with the movement. Do not hold it.",
+              "Keep the whole body in frame, from the side or the front, whichever shows the movement.",
+              "Put the light in front of the person, not a window behind them.",
+              "Film two or three repetitions at real speed.",
+              "Check the background: no other patient, file or screen in view.",
+              "If you film the patient, get their consent first and ask whether they would rather use their own phone.",
+            ],
+          },
+          {
+            heading: "What to write under each video",
+            paragraphs: [
+              "A video shows the movement, not the dose. Outside an app, copy the five lines shown here and fill one set in for each exercise. Your patient should be able to start without calling you.",
+            ],
+          },
+          {
+            heading: "How can you send exercise videos to a patient?",
+            paragraphs: [
+              "A generic video of a movement says nothing about anyone. Once it travels with a name and a problem (\"this is for your shoulder\"), the message is health data.",
+              "Above 25 MB, Gmail replaces the attachment with a Google Drive link. Your patient's video then sits in a consumer file store, with sharing settings you have to manage.",
             ],
             table: {
               columns: ["Channel", "For health data", "In practice"],
               rows: [
-                ["Ordinary email", "Not a safe means of communication by default, says the CNIL", "Large videos won't go through"],
-                ["Text, WhatsApp", "Consumer messaging, outside the [HDS framework](/guides/appli-kine-hebergement-hds)", "The video gets lost in the chat"],
-                ["Mon espace santé (MSSanté)", "Secure mailbox designed for this in France", "You must write first; the patient can then reply"],
-                ["Exercise app", "Ask for the name of the HDS-certified host", "Ordered session, repetitions, feedback from the patient"]
-              ]
-            }
+                ["Ordinary email", "Not a safe means by default, says the CNIL", "Gmail personal accounts stop attachments at 25 MB"],
+                ["SMS or WhatsApp", "Consumer messaging, not a [certified health-data host (HDS)](/guides/appli-kine-hebergement-hds)", "The video gets buried in the chat"],
+                ["Mon espace santé (MSSanté)", "Secure mailbox built for care professionals and patients", "25 MB per message; you write first"],
+                ["Exercise app", "Check the name of the HDS host", "Session in order, dose next to each video"],
+              ],
+            },
           },
           {
-            heading: "Sending a filmed session in three steps",
+            heading: "A message to copy with the videos",
             paragraphs: [
-              "With EasyPhysio, you start from exercises filmed by a physio or animated, or add your own videos (MP4 or MOV)."
-            ]
+              "Keep the diagnosis out of the message when the channel does not need it. Example to adapt:",
+              "\"Hello [first name], here is your home programme: [number] videos, to do [days]. The instructions are under each video. If something feels wrong or worries you, stop and call me on [number]. We will go through it at your appointment on [date]. [Your name]\"",
+              "Send it from your professional mailbox or account, not your personal phone. State when you read replies, so that a message sent on Saturday night is not expected to be answered before Monday.",
+            ],
           },
           {
-            heading: "Filming an exercise with your phone",
-            paragraphs: ["No special equipment needed. What really changes the result:"],
-            bullets: [
-              "the phone resting on something, never handheld, level with the movement;",
-              "the whole body in the frame, from the side or front depending on what shows best;",
-              "light in front of the person, not a window behind them;",
-              "two or three repetitions at real speed, not a two-minute demonstration;",
-              "an empty background, with no other patient's file in view;",
-              "if you film the patient, their consent, and preferably on their own phone."
-            ]
-          },
-          {
-            heading: "What should be written next to the video?",
+            heading: "How big is an exercise video file?",
             paragraphs: [
-              "A video shows the movement, not the dose. If you send it outside an app, copy these five lines and fill them in."
-            ]
+              "Check the real size of your file in the phone's details before sending. Short, separate clips travel better than one long recording.",
+              "The limit applies to the total of the message, attachments included. Lowering the recording resolution and trimming the start and end both shrink the file.",
+              "Example, with an assumed video weighing 1 MB per second (your phone and settings will give another figure):",
+            ],
+            table: {
+              columns: ["Clip", "Size at that rate", "Under a 25 MB limit?"],
+              rows: [
+                ["One exercise, 15 seconds", "15 MB", "Yes, one per message"],
+                ["One exercise, 30 seconds", "30 MB", "No"],
+                ["Five exercises of 30 seconds", "150 MB", "No, not even split in two"],
+              ],
+            },
           },
           {
             heading: "Writing to a patient through Mon espace santé",
             paragraphs: [
-              "Patients in France have a secure mailbox as soon as their Mon espace santé exists, unless they opted out. According to the Agence du Numérique en Santé, only the professional can start the conversation, from their MSSanté mailbox. The patient sees your name, not your address.",
-              "To end the exchange, send a message whose subject is only [FIN]. It suits a one-off document. It won't tell you whether the exercise was done."
-            ]
-          }
+              "You need an MSSanté professional mailbox. According to the Agence du Numérique en Santé, only the professional can open the conversation. A patient who objected to having a Mon espace santé, or who closed it, cannot be reached: you get a non-delivery message.",
+              "The technical note for software publishers (April 2022) says patients can view PDF, JPG and PNG files on screen; other received files can be downloaded to their device. Video is not in the on-screen list, so send yourself a test before relying on it.",
+              "The patient sees the sender name set on your mailbox, otherwise the part of your address before the @. To stop replies, send a message whose subject is exactly [FIN], in capitals and with nothing else. Writing to the patient again reopens them.",
+              "This channel will not tell you whether the exercise was done. For that, see [how to know if your patient does their exercises](/guides/savoir-si-patient-fait-ses-exercices). If paper is enough, use our [printable exercise sheets](/fiches-patients).",
+            ],
+          },
         ],
         sources: [
           {
-            label: "CNIL (French data protection authority): security of health data (checked 20/12/2026)",
-            url: "https://cnil.fr/fr/securite-des-donnees-de-sante"
+            label: "CNIL, French data protection authority: security of health data, in French (read 26/12/2026)",
+            url: "https://cnil.fr/fr/securite-des-donnees-de-sante",
           },
           {
-            label: "Agence du Numérique en Santé: writing to patients through Mon espace santé (updated 29/07/2026)",
-            url: "https://esante.gouv.fr/faq/en-tant-que-professionnel-habilite-et-avec-mon-espace-sante-ai-je-la-main-sur-la-communication-avec-les-patients-mssante"
+            label: "MSSanté: Mon espace santé messaging, note for software publishers V1.1 of April 2022, in French (read 26/12/2026)",
+            url: "https://mssante.fr/documents/16106/0/ENS-Mon+espace+sante+-+Messagerie+-+V1.1.pdf/c49d4f70-e4af-41f2-8e49-ba0980caad23",
           },
           {
-            label: "Agence du Numérique en Santé: list of HDS-certified hosts (checked 20/12/2026)",
-            url: "https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies"
-          }
-        ]
+            label: "Agence du Numérique en Santé: writing to patients through Mon espace santé, in French (read 20/12/2026)",
+            url: "https://esante.gouv.fr/faq/en-tant-que-professionnel-habilite-et-avec-mon-espace-sante-ai-je-la-main-sur-la-communication-avec-les-patients-mssante",
+          },
+          {
+            label: "Gmail Help: attachment size limit (read 26/12/2026)",
+            url: "https://support.google.com/mail/answer/6584",
+          },
+          {
+            label: "Agence du Numérique en Santé: list of HDS-certified hosts, in French (read 20/12/2026)",
+            url: "https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies",
+          },
+        ],
       }
     },
   },
@@ -1279,7 +1565,7 @@ export const GUIDES: Guide[] = [
     slug: "fiche-exercices-kine-imprimer-pdf",
     audience: "kine",
     published: "2026-12-06",
-    updated: "2026-12-22",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "Fiche d'exercices kiné à imprimer : quoi écrire, papier ou PDF",
@@ -1300,6 +1586,8 @@ export const GUIDES: Guide[] = [
           }
         ],
         description: "Ce qu'une fiche d'exercices de kiné doit contenir, un modèle à recopier, et ce que donne l'essai qui a comparé le papier à une application.",
+        seoDescription:
+          "Fiche d'exercices de kiné à imprimer : les rubriques à remplir, un modèle PDF gratuit à recopier, et ce que dit l'essai qui a comparé papier et application.",
         sections: [
           {
             heading: "Que doit contenir une fiche d'exercices ?",
@@ -1376,6 +1664,8 @@ export const GUIDES: Guide[] = [
           }
         ],
         description: "What a physio exercise sheet should contain, a template to copy, and what the trial comparing paper with an app actually found.",
+        seoDescription:
+          "Printable physio exercise sheet: what to write on it first, a free PDF template to copy, and what the trial that compared paper with an app actually found.",
         sections: [
           {
             heading: "What should an exercise sheet contain?",
@@ -1441,85 +1731,167 @@ export const GUIDES: Guide[] = [
     slug: "tableau-suivi-exercices-imprimer-pdf",
     audience: "kine",
     published: "2026-12-22",
-    updated: "2026-12-23",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "Tableau de suivi d'exercices à imprimer : PDF et Excel gratuits, 4 semaines",
         seoTitle: "Tableau de suivi d'exercices kiné : PDF et Excel gratuits",
-        seoDescription: "Tableau de suivi d'exercices gratuit, en PDF et Excel : 7 exercices, 4 semaines, une case par jour et la douleur de 0 à 10. Et ce que valent les cases cochées.",
+        seoDescription:
+          "Tableau de suivi d'exercices gratuit en PDF et Excel : quatre semaines sur une page A4. Comment le remplir, un exemple commenté et ce que valent les croix.",
         description: "Un tableau d'exercices à cocher sur 4 semaines, gratuit en PDF et en Excel, et ce qu'une étude dit des carnets remplis à la maison.",
         summary: "Le PDF tient sur une page : 7 exercices, 28 jours à cocher et une ligne pour la douleur. La version Excel compte les jours faits et la douleur moyenne. Lisez-le comme un début de conversation : dans une étude de 2018, les carnets indiquaient 220 exercices quand un capteur en comptait 176.",
         sections: [
           {
-            heading: "Comment remplir le tableau ?",
-            paragraphs: ["Remplissez les deux premières colonnes avec le patient, avant qu'il parte."],
-            bullets: [
-              "Un exercice par ligne, avec le nom que vous utilisez en séance.",
-              "La dose en entier : « 3 fois 10 », pas « 3 × 10 ».",
-              "Barrez les jours sans exercice. Une case vide veut alors dire « pas fait », et non « pas prévu ».",
-              "La douleur se note une fois par jour, après la séance, de 0 à 10.",
+            heading: "Comment remplir le tableau de suivi ?",
+            paragraphs: [
+              "Écrivez un exercice par ligne et laissez le patient cocher chaque jour où il l'a fait. La feuille contient 7 exercices sur 28 jours, avec une ligne pour noter la douleur de 0 à 10 chaque jour. Elle se télécharge sans inscription.",
             ],
+            bullets: [
+              "Avant le départ du patient, notez le nom des exercices et l'objectif, par exemple « 3 × 10, un jour sur deux ».",
+              "Demandez-lui de cocher juste après l'exercice, pas le dimanche soir pour toute la semaine.",
+              "Marquez les jours de repos d'un tiret : on distingue ainsi un oubli d'un repos prévu.",
+              "Demandez la feuille au début de chaque séance et lisez-la ensemble une minute.",
+            ],
+          },
+          {
+            heading: "À quoi ressemble une ligne remplie ?",
+            paragraphs: [
+              "Cet exemple est inventé. L'objectif est de trois jours par semaine.",
+              "Le patient a coché 12 cases pour un objectif de 12. Le total semble parfait, et il cache une semaine manquée et une semaine trop chargée. Lisez semaine par semaine.",
+            ],
+            table: {
+              columns: ["Semaine", "Objectif", "Cases cochées", "Question à poser"],
+              rows: [
+                ["1", "3", "3", "Comment ça s'est passé ?"],
+                ["2", "3", "1", "Qu'est-ce qui a gêné ?"],
+                ["3", "3", "5", "L'objectif était-il clair ?"],
+                ["4", "3", "3", "On garde ce rythme ?"],
+              ],
+            },
           },
           {
             heading: "Peut-on se fier aux cases cochées ?",
             paragraphs: [
-              "En partie. Des chercheurs australiens ont caché un capteur dans le poids de cheville de 54 adultes qui avaient mal au genou. Pendant 12 semaines, ils ont comparé le carnet papier et le capteur.",
-              "Au rendez-vous, une question ouverte en dit plus que le tableau : « Lequel avez-vous sauté le plus souvent ? » Elle suppose que des séances ont été sautées, donc le patient n'a rien à avouer. D'autres questions sont dans [comment savoir si un patient fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices).",
+              "En partie seulement : les patients cochent plus qu'ils ne font. Une équipe australienne l'a vérifié en 2018 avec 54 adultes de 45 ans et plus, gênés par un genou, qui faisaient leurs exercices chez eux pendant 12 semaines.",
+              "Un capteur caché dans le poids de cheville comptait les vrais exercices. L'écart ne juge pas les patients : la mémoire est mauvaise pour ce genre de compte.",
+              "Le carnet fait mieux que la note sur 10. Une feuille reste donc utile, à condition de s'en servir pour lancer la discussion et non comme preuve.",
             ],
+            table: {
+              columns: ["Méthode", "Résultat"],
+              rows: [
+                ["Carnet papier (médiane)", "220 exercices"],
+                ["Capteur caché (médiane)", "176 exercices"],
+                ["Écart", "25 % de plus sur le papier"],
+                ["Note du patient sur 10, toutes les deux semaines", "Accord faible à moyen avec le capteur"],
+              ],
+            },
           },
           {
-            heading: "Le même tableau, rempli par le téléphone du patient",
+            heading: "Quand le téléphone vaut-il mieux que le papier ?",
             paragraphs: [
-              "Sur EasyPhysio, la séance s'enregistre quand le patient la termine, avec sa douleur. Vous voyez la semaine sans attendre le prochain rendez-vous, et sans feuille à rapporter. C'est [gratuit pour le kiné](/guides/logiciel-exercices-kine-gratuit).",
-              "Cela reste ce que le patient déclare, pas la mesure d'un capteur. Pour un patient sans smartphone, gardez le papier.",
+              "Le papier gagne pour un programme court et pour les patients qui n'aiment pas le téléphone. Le téléphone aide quand le programme change souvent, ou quand vous voulez savoir avant la visite suivante.",
+              "EasyPhysio, notre outil, coche pendant la séance : le patient suit la vidéo et l'exercice est noté comme fait. Vous voyez la semaine sur votre écran. C'est gratuit pour le kiné, et notre guide présente [d'autres façons de savoir si un patient fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices).",
             ],
           },
         ],
         faq: [
-          { q: "Combien d'exercices mettre dans le tableau ?", a: "Il y a 7 lignes, mais rien n'oblige à les remplir. Voir [les 5 principes d'un programme à domicile](/guides/programme-exercices-domicile-patient)." },
-          { q: "Existe-t-il une fiche avec la place pour dessiner les exercices ?", a: "Oui, la [fiche d'exercices vierge](/guides/fiche-exercices-kine-imprimer-pdf) : trois exercices, deux cadres de dessin chacun. Les autres fiches pour vos patients sont sur [cette page](/fiches-patients)." },
-          { q: "Comment remplir la version Excel ?", a: "Mettez « x » les jours faits et « - » les jours sans exercice. Le total par exercice et la douleur moyenne se calculent seuls. Si le fichier porte le nom du patient, rangez-le comme le reste de son dossier." },
-          { q: "Puis-je photocopier ce PDF pour mes patients ?", a: "Oui, librement, sans inscription et sans limite." },
+          {
+            q: "Combien d'exercices tiennent sur la feuille ?",
+            a: "Sept. Moins, c'est souvent plus facile à tenir. Notre guide aide à [construire un programme à domicile](/guides/programme-exercices-domicile-patient).",
+          },
+          {
+            q: "Existe-t-il une version avec des dessins ?",
+            a: "Oui. Vous pouvez [imprimer des fiches d'exercices avec dessins](/guides/fiche-exercices-kine-imprimer-pdf) ou en composer une avec [l'outil de fiches patients](/fiches-patients).",
+          },
+          {
+            q: "Peut-on remplir la version Excel sur un téléphone ?",
+            a: "Oui. Le patient tape « x » pour fait ou « - » pour un jour de repos.",
+          },
+          {
+            q: "Puis-je le photocopier pour mon cabinet ?",
+            a: "Oui, autant que vous voulez, gratuitement.",
+          },
         ],
         sources: [{ label: "Nicolson et al., JOSPT, 2018 : carnet comparé à un capteur (résumé lu le 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/30053792/" }],
       },
       en: {
         title: "Physical therapy exercise log: free printable PDF and Excel, 4 weeks",
-        seoTitle: "Physical therapy exercise log: free PDF and Excel",
-        seoDescription: "Free printable physio exercise log (PDF, Excel): 7 exercises, 4 weeks, one box per day and a 0 to 10 pain row. Plus how far ticked boxes can be trusted.",
+        seoTitle: "Physical therapy exercise log: free printable PDF, Excel",
+        seoDescription:
+          "Free printable exercise log for physio patients: four weeks on one A4 page, in PDF and Excel. How to fill it in, with an example, and how far to trust it.",
         description: "A home exercise log to tick over 4 weeks, free in PDF and Excel, and what one study found about diaries filled in at home.",
         summary: "The PDF fits on one page: 7 exercises, 28 days to tick and a row for pain. The Excel version counts the days done and the average pain. Read it as the start of a conversation: in a 2018 study, diaries showed 220 exercises where a sensor counted 176.",
         sections: [
           {
-            heading: "How do you fill in the log?",
-            paragraphs: ["Fill in the first two columns with the patient before they leave."],
-            bullets: [
-              "One exercise per line, using the name you use in the clinic.",
-              "The dose in full: \"3 sets of 10\", not \"3 × 10\".",
-              "Cross out the days off. An empty box then means \"not done\", not \"not planned\".",
-              "Pain is scored once a day, after the session, from 0 to 10.",
+            heading: "How do you fill in the exercise log?",
+            paragraphs: [
+              "Write one exercise per line and let the patient tick a box on each day it is done. The sheet holds 7 exercises over 28 days, with a line for a pain score from 0 to 10 each day. It needs no sign-up.",
             ],
+            bullets: [
+              "Before the patient leaves, write the exercise names and the target, for example \"3 × 10, every other day\".",
+              "Ask them to tick right after the exercise, not on Sunday evening for the whole week.",
+              "Put a dash on days off, so that a missed day and a rest day can be told apart at the next visit.",
+              "Ask for the sheet at the start of each session and read it together for one minute.",
+            ],
+          },
+          {
+            heading: "What does a filled-in line look like?",
+            paragraphs: [
+              "This example is invented. It shows a target of three days a week and how to read the result.",
+              "The patient ticked 12 boxes for a target of 12. The total looks perfect, and it hides one week that was missed and one that was overdone. Read week by week.",
+            ],
+            table: {
+              columns: ["Week", "Target", "Boxes ticked", "What to ask"],
+              rows: [
+                ["1", "3", "3", "How did it go?"],
+                ["2", "3", "1", "What got in the way?"],
+                ["3", "3", "5", "Was the target clear?"],
+                ["4", "3", "3", "Do we keep this rhythm?"],
+              ],
+            },
           },
           {
             heading: "Can you trust the ticked boxes?",
             paragraphs: [
-              "Partly. Australian researchers hid a sensor in the ankle weight of 54 adults with knee pain. For 12 weeks they compared the paper diary with the sensor.",
-              "At the appointment, one open question tells you more than the sheet: \"Which one did you skip most often?\" It assumes some were skipped, so the patient has nothing to confess. More questions are in [how to know if a patient does their exercises](/guides/savoir-si-patient-fait-ses-exercices).",
+              "Only up to a point: patients tick more than they do. An Australian team checked this in 2018 with 54 adults aged 45 and over who had knee pain and exercised at home for 12 weeks.",
+              "A sensor hidden in the ankle weight counted the real sessions. Neither figure is a judgment on the patients: memory is simply poor at this.",
+              "The diary did better than the score out of 10. A paper log is still worth having, as long as you use it to start a conversation and not as proof.",
             ],
+            table: {
+              columns: ["How it was measured", "Result"],
+              rows: [
+                ["Paper diary (median)", "220 exercises"],
+                ["Hidden sensor (median)", "176 exercises"],
+                ["Gap", "25% more on paper"],
+                ["Patient's own score out of 10, every two weeks", "Poor to fair match with the sensor"],
+              ],
+            },
           },
           {
-            heading: "The same log, filled in by the patient's phone",
+            heading: "When is a phone better than paper?",
             paragraphs: [
-              "On EasyPhysio, the session is saved when the patient finishes it, along with their pain. You see the week without waiting for the next visit, and there is no sheet to bring back. It is [free for the physio](/guides/logiciel-exercices-kine-gratuit).",
-              "It is still what the patient reports, not a sensor reading. For a patient without a smartphone, keep the paper.",
+              "Paper wins for a short programme and for patients who dislike phones. A phone helps when the programme changes often, or when you want to know before the next visit.",
+              "EasyPhysio, our tool, does the ticking during the session: the patient follows the video and the exercise is marked as done. You see the week on your screen. It is free for the physio, and our guide explains [other ways to know if a patient does the exercises](/guides/savoir-si-patient-fait-ses-exercices).",
             ],
           },
         ],
         faq: [
-          { q: "How many exercises should go on the log?", a: "There are 7 lines, but you don't have to fill them. See [the 5 principles of a home programme](/guides/programme-exercices-domicile-patient)." },
-          { q: "Is there a sheet with space to draw the exercises?", a: "Yes, the [blank exercise sheet](/guides/fiche-exercices-kine-imprimer-pdf): three exercises, two drawing boxes each. The other sheets for your patients are on [this page](/fiches-patients)." },
-          { q: "How do I fill in the Excel version?", a: "Type \"x\" on days done and \"-\" on days off. The total per exercise and the average pain are worked out for you. If the file carries the patient's name, store it like the rest of their record." },
-          { q: "Can I photocopy this PDF for my patients?", a: "Yes, freely, with no sign-up and no limit. It comes in A4 and in US Letter." },
+          {
+            q: "How many exercises fit on the sheet?",
+            a: "Seven. Fewer is often easier to keep up. Our guide helps you [build a home programme](/guides/programme-exercices-domicile-patient).",
+          },
+          {
+            q: "Is there a version with drawings?",
+            a: "Yes. You can [print exercise sheets with drawings](/guides/fiche-exercices-kine-imprimer-pdf) or make one with your own choice in the [patient sheet tool](/fiches-patients).",
+          },
+          {
+            q: "Can I use the Excel file on a phone?",
+            a: "Yes. The patient types \"x\" for done or \"-\" for a day off, and the totals can be read at a glance.",
+          },
+          {
+            q: "May I photocopy it for my practice?",
+            a: "Yes, as many copies as you like, for free.",
+          },
         ],
         sources: [{ label: "Nicolson et al., JOSPT, 2018: diary compared with a sensor (abstract read 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/30053792/" }],
       },
@@ -1529,91 +1901,192 @@ export const GUIDES: Guide[] = [
     slug: "carnet-douleur-imprimer-pdf",
     audience: "patient",
     published: "2026-12-22",
-    updated: "2026-12-22",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "Carnet de douleur à imprimer : PDF gratuit sur 14 jours",
         seoTitle: "Carnet de suivi de la douleur à imprimer (PDF gratuit)",
-        seoDescription: "Carnet de suivi de la douleur en PDF gratuit : une note matin et soir de 0 à 10, pendant 14 jours. Et l'erreur qui rend un carnet inutile.",
+        seoDescription:
+          "Carnet de suivi de la douleur à imprimer, PDF gratuit : une note de 0 à 10 matin et soir pendant 14 jours, quoi montrer à votre kiné et l'erreur à éviter.",
         description: "Un carnet de douleur à imprimer, gratuit, pour noter 14 jours et les montrer à votre kiné ou à votre médecin.",
         summary: "Imprimez la page, notez votre douleur de 0 à 10 matin et soir, et apportez-la à votre rendez-vous. Écrivez sur le moment : dans une étude de 2003, seules 11 % des notes sur papier avaient été écrites à l'heure.",
         sections: [
           {
             heading: "Que noter dans un carnet de douleur ?",
-            paragraphs: ["Peu de choses, mais tous les jours."],
+            paragraphs: [
+              "Peu de choses, mais tous les jours. Une ligne prend moins d'une minute.",
+            ],
             bullets: [
-              "Une note de 0 (aucune douleur) à 10 (la pire que vous puissiez imaginer).",
+              "Une note de 0 (aucune douleur) à 10 (la pire que vous puissiez imaginer), matin et soir.",
               "Ce que vous faisiez quand vous avez eu mal : « monter l'escalier », « une heure en voiture ».",
               "Ce qui vous a soulagé : du repos, une position, un médicament.",
               "Si vous avez fait vos exercices ce jour-là.",
             ],
           },
           {
+            heading: "À quoi ressemble une page bien remplie ?",
+            paragraphs: [
+              "Voici quatre jours inventés, pour vous montrer le niveau de détail utile. Des mots courts suffisent. La ligne du jeudi est restée vide, et c'est la bonne façon de faire quand on a oublié.",
+            ],
+            table: {
+              columns: ["Exemple", "Matin et soir", "Ce qui s'est passé", "Exercices"],
+              rows: [
+                ["Lundi", "3 et 5", "Une heure de voiture, mal en sortant", "Oui"],
+                ["Mardi", "4 et 3", "Courses faites à pied, rien de spécial", "Oui"],
+                ["Mercredi", "3 et 6", "Porté des cartons, soulagé allongé", "Non"],
+                ["Jeudi", "", "", ""],
+              ],
+            },
+          },
+          {
             heading: "Pourquoi écrire sur le moment ?",
             paragraphs: [
-              "Des chercheurs américains ont équipé des carnets papier d'un détecteur qui enregistrait chaque ouverture. Les patients rendaient des fiches qui semblaient remplies à l'heure 9 fois sur 10. En réalité, un jour sur trois, le carnet n'avait même pas été ouvert.",
+              "Des chercheurs américains ont équipé des carnets papier d'un détecteur qui enregistrait chaque ouverture. Les patients rendaient des fiches qui semblaient remplies à l'heure 9 fois sur 10. Le détecteur, lui, donnait 11 %. Un jour sur trois, le carnet n'avait même pas été ouvert.",
               "Remplir une semaine d'un coup sur le parking, c'est humain. Mais votre kiné verra alors un souvenir, pas votre semaine. Un jour oublié ? Laissez la ligne vide.",
             ],
           },
           {
-            heading: "Où laisser le carnet pour ne pas l'oublier ?",
-            paragraphs: ["Là où vous passez déjà matin et soir : à côté de la brosse à dents, sur la table de nuit, avec un stylo attaché. Prenez-le en photo la veille du rendez-vous, au cas où la feuille resterait à la maison."],
+            heading: "Que montrer au rendez-vous ?",
+            paragraphs: [
+              "Votre kiné n'a pas le temps de lire 28 notes une par une. Relisez la feuille la veille et entourez trois choses.",
+              "Si vous faites vos exercices à partir d'un papier, [la fiche d'exercices à imprimer](/guides/fiche-exercices-kine-imprimer-pdf) laisse aussi de la place pour la consigne de votre kiné sur la douleur.",
+            ],
+            bullets: [
+              "Le jour où vous avez eu le plus mal, et ce que vous aviez fait ce jour-là.",
+              "Une activité qui revient plusieurs fois à côté des notes hautes.",
+              "Les jours sans exercices, avec la vraie raison : pas le temps, trop mal, consigne oubliée.",
+            ],
           },
           {
-            heading: "Et sur téléphone ?",
+            heading: "Où laisser le carnet pour ne pas l'oublier ?",
             paragraphs: [
+              "Là où vous passez déjà matin et soir : à côté de la brosse à dents, sur la table de nuit, avec un stylo attaché. Prenez-le en photo la veille du rendez-vous, au cas où la feuille resterait à la maison.",
+            ],
+          },
+          {
+            heading: "Papier ou téléphone ?",
+            paragraphs: [
+              "Le papier marche sans compte et sans batterie. Pour cocher surtout vos exercices, prenez plutôt [le tableau de suivi des exercices à imprimer](/guides/tableau-suivi-exercices-imprimer-pdf).",
               "Si votre kiné utilise EasyPhysio, l'application vous demande votre douleur à la fin de chaque séance d'exercices. Il voit la courbe avant de vous revoir. Votre accès passe par lui : [voir comment suivre ses exercices à la maison](/guides/exercices-kine-a-la-maison).",
               "Un carnet ne remplace pas un avis. Si une douleur est nouvelle, très forte ou vous inquiète, n'attendez pas le prochain rendez-vous : appelez.",
             ],
           },
         ],
         faq: [
-          { q: "Combien de temps tenir un carnet de douleur ?", a: "Celui-ci couvre 14 jours. Votre kiné ou votre médecin vous dira s'il faut continuer : réimprimez la page." },
-          { q: "Faut-il noter les jours sans douleur ?", a: "Oui, écrivez 0. Une ligne vide veut dire que vous avez oublié, pas que tout allait bien." },
-          { q: "Le carnet est-il vraiment gratuit ?", a: "Oui, sans inscription. Vous pouvez l'imprimer et le photocopier." },
+          {
+            q: "Combien de temps tenir un carnet de douleur ?",
+            a: "Celui-ci couvre 14 jours. Votre kiné ou votre médecin vous dira s'il faut continuer : réimprimez la page.",
+          },
+          {
+            q: "Faut-il noter les jours sans douleur ?",
+            a: "Oui, écrivez 0. Une ligne vide veut dire que vous avez oublié, pas que tout allait bien.",
+          },
+          {
+            q: "Comment choisir entre 4 et 5 ?",
+            a: "Ne cherchez pas la note exacte. Gardez la même façon de noter du premier au dernier jour : c'est l'évolution qui se lit, pas un chiffre isolé.",
+          },
+          {
+            q: "Puis-je remplir le carnet pour un proche ?",
+            a: "Oui, si vous lui demandez sa note au lieu de la deviner. Écrivez en haut de la page que c'est vous qui tenez le stylo.",
+          },
+          {
+            q: "Le carnet est-il vraiment gratuit ?",
+            a: "Oui, sans inscription. Vous pouvez l'imprimer et le photocopier. Il existe en format A4 et en format américain Letter.",
+          },
         ],
         sources: [{ label: "Stone et al., Controlled Clinical Trials, 2003 : carnets papier et électroniques (résumé lu le 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/12689739/" }],
       },
       en: {
         title: "Printable pain diary: free PDF template for 14 days",
-        seoTitle: "Printable pain diary: free PDF template (14 days)",
-        seoDescription: "Free pain diary template (PDF): a 0 to 10 score morning and evening for 14 days, to show your physio or doctor. And the mistake that ruins a diary.",
+        seoTitle:
+          "Printable pain diary: free 14-day PDF template to fill in",
+        seoDescription:
+          "Printable pain diary (free PDF): a 0 to 10 score morning and evening for 14 days, what to show your physio or doctor, and the mistake that ruins a diary.",
         description: "A free pain diary to print, for writing down 14 days and showing them to your physio or doctor.",
         summary: "Print the page, score your pain from 0 to 10 morning and evening, and take it to your appointment. Write at the time: in a 2003 study, only 11% of paper scores had been written when they were meant to be.",
         sections: [
           {
             heading: "What should you write in a pain diary?",
-            paragraphs: ["Not much, but every day."],
+            paragraphs: [
+              "Not much, but every day. One line takes less than a minute.",
+            ],
             bullets: [
-              "A score from 0 (no pain) to 10 (the worst you can imagine).",
-              "What you were doing when it hurt: \"climbing the stairs\", \"an hour in the car\".",
+              "A score from 0 (no pain) to 10 (the worst you can imagine), morning and evening.",
+              "What you were doing when it hurt: “climbing the stairs”, “an hour in the car”.",
               "What eased it: rest, a position, a medicine.",
               "Whether you did your exercises that day.",
             ],
           },
           {
-            heading: "Why write at the time?",
+            heading: "What does a well-filled page look like?",
             paragraphs: [
-              "American researchers fitted paper diaries with a detector that recorded each opening. Patients handed in cards that looked on time 9 times out of 10. In fact, on one day in three, the diary had not been opened at all.",
-              "Filling in a whole week in the car park is human. But your physio then sees a memory, not your week. Missed a day? Leave the line empty.",
+              "Here are four invented days, to show how much detail is useful. Short words are enough. Thursday is blank, which is the right thing to do when you forgot.",
+            ],
+            table: {
+              columns: ["Example", "Morning and evening", "What happened", "Exercises"],
+              rows: [
+                ["Monday", "3 and 5", "An hour in the car, sore getting out", "Yes"],
+                ["Tuesday", "4 and 3", "Walked to the shops, nothing special", "Yes"],
+                ["Wednesday", "3 and 6", "Carried boxes, better lying down", "No"],
+                ["Thursday", "", "", ""],
+              ],
+            },
+          },
+          {
+            heading: "Why write it down at the time?",
+            paragraphs: [
+              "American researchers fitted paper diaries with a sensor that recorded every opening. Patients handed in cards that looked filled in on time 9 times out of 10. The sensor said 11%. On one day in three, the diary had not been opened at all.",
+              "Filling in a whole week in the car park is human. But your physio then sees a memory, not your week. Missed a day? Leave the line blank.",
+            ],
+          },
+          {
+            heading: "What should you show at your appointment?",
+            paragraphs: [
+              "Your physio does not have time to read 28 scores one by one. Go over the page the day before and circle three things.",
+              "If you work from paper, [the printable exercise sheet](/guides/fiche-exercices-kine-imprimer-pdf) shows what your physio should write next to each exercise.",
+            ],
+            bullets: [
+              "The day it hurt most, and what you had done that day.",
+              "An activity that keeps turning up next to the high scores.",
+              "The days without exercises, with the real reason: no time, too sore, forgot how to do it.",
             ],
           },
           {
             heading: "Where should you keep it so you don't forget?",
-            paragraphs: ["Somewhere you already go morning and evening: next to your toothbrush or on the bedside table, with a pen attached. Take a photo of it the day before your appointment, in case the sheet stays at home."],
+            paragraphs: [
+              "Somewhere you already go morning and evening: next to your toothbrush, on the bedside table, with a pen attached. Take a photo of it the day before your appointment, in case the sheet stays at home.",
+            ],
           },
           {
-            heading: "What about on a phone?",
+            heading: "Paper or phone?",
             paragraphs: [
-              "If your physio uses EasyPhysio, the app asks about your pain at the end of each exercise session. They see the curve before they see you. You get access through them: [see how to follow your exercises at home](/guides/exercices-kine-a-la-maison).",
+              "Paper works with no account and no battery. If you mostly want to tick off exercises, use [the printable exercise log](/guides/tableau-suivi-exercices-imprimer-pdf) instead.",
+              "If your physio uses EasyPhysio, the app asks for your pain score at the end of each exercise session. They see the curve before they see you. You get access through them: [how to keep up with your home exercises](/guides/exercices-kine-a-la-maison).",
               "A diary does not replace advice. If a pain is new, very strong or worries you, don't wait for the next appointment: call.",
             ],
           },
         ],
         faq: [
-          { q: "How long should I keep a pain diary?", a: "This one covers 14 days. Your physio or doctor will tell you whether to go on: just print the page again." },
-          { q: "Should I write down days without pain?", a: "Yes, write 0. An empty line means you forgot, not that all was well." },
-          { q: "Is the diary really free?", a: "Yes, with no sign-up. You can print and photocopy it. It comes in A4 and in US Letter." },
+          {
+            q: "How long should you keep a pain diary?",
+            a: "This one covers 14 days. Your physio or doctor will tell you whether to carry on: just print the page again.",
+          },
+          {
+            q: "Should you write down days without pain?",
+            a: "Yes, write 0. A blank line means you forgot, not that everything was fine.",
+          },
+          {
+            q: "How do you choose between a 4 and a 5?",
+            a: "Don't look for the exact score. Keep the same way of scoring from the first day to the last: the trend is what gets read, not a single number.",
+          },
+          {
+            q: "Can I fill it in for a relative?",
+            a: "Yes, if you ask them for their score instead of guessing it. Write at the top of the page that you are the one holding the pen.",
+          },
+          {
+            q: "Is the diary really free?",
+            a: "Yes, with no sign-up. You can print it and photocopy it. It comes in A4 and US Letter.",
+          },
         ],
         sources: [{ label: "Stone et al., Controlled Clinical Trials, 2003: paper and electronic diaries (abstract read 22/12/2026)", url: "https://pubmed.ncbi.nlm.nih.gov/12689739/" }],
       },
@@ -1623,7 +2096,7 @@ export const GUIDES: Guide[] = [
     slug: "fiche-bilan-kine-pdf",
     audience: "kine",
     published: "2026-12-22",
-    updated: "2026-12-23",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "Fiche de bilan kiné vierge : PDF et Word gratuits, rubriques de la NGAP",
@@ -1682,14 +2155,15 @@ export const GUIDES: Guide[] = [
       },
       en: {
         title: "Physiotherapy assessment form: free blank PDF and Word template",
-        seoTitle: "Physiotherapy assessment form: free PDF and Word",
+        seoTitle:
+          "Physiotherapy assessment form: free blank PDF and Word",
         seoDescription: "Free blank physiotherapy assessment form (PDF or Word, 2 pages): history, findings, function, goals, plan, discharge. And what UK bodies expect in a record.",
         description: "A blank two-page physiotherapy assessment form as a free PDF, and what the UK professional bodies expect a record to contain.",
         summary: "This blank physiotherapy assessment form is a free two-page PDF, with no sign-up: the first assessment, then progress and discharge. There is also a Word version you can edit. In the UK, neither the CSP nor the HCPC sets a compulsory layout. The CSP asks that assessment, treatment and judgement are all recorded, and that written notes are signed with the name printed.",
         sections: [
           {
             heading: "What does the form cover?",
-            paragraphs: ["The headings are general on purpose. Add your own tests for the knee, shoulder or neuro patient in front of you."],
+            paragraphs: ["The headings are general on purpose. Add your own tests for the knee, shoulder or neuro patient in front of you.", "The form is for you. For what goes home with the patient, use [the printable exercise sheet](/guides/fiche-exercices-kine-imprimer-pdf) and [the printable pain diary](/guides/carnet-douleur-imprimer-pdf)."],
             table: {
               columns: ["Heading", "What goes there", "Page"],
               rows: [
@@ -1745,7 +2219,7 @@ export const GUIDES: Guide[] = [
     slug: "comparatif-logiciel-exercices-kine",
     audience: "kine",
     published: "2026-11-25",
-    updated: "2026-12-24",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "Meilleur logiciel d'exercices kiné ? 12 logiciels comparés en 2026",
@@ -1759,7 +2233,8 @@ export const GUIDES: Guide[] = [
         ],
         description:
           "Meilleur logiciel d'exercices pour kiné en 2026 ? Prix de 12 logiciels (Andrew, Axomove, FullPhysio, Weasyo, KineHub, Physitrack…) relevés sur leurs sites, sources datées. Qui paie, et combien.",
-        seoDescription: "Prix 2026 de 12 logiciels d'exercices pour kiné, relevés sur leurs sites avec sources datées. Lequel choisir selon votre budget et vos patients.",
+        seoDescription:
+          "Prix 2026 de 12 logiciels d'exercices pour kiné, relevés sur le site de chaque éditeur et datés. Lequel choisir selon votre budget, vos patients et vos vidéos.",
         sections: [
           {
             heading: "Lequel choisir selon votre besoin ?",
@@ -2288,92 +2763,201 @@ export const GUIDES: Guide[] = [
     slug: "alternative-physitrack",
     audience: "kine",
     published: "2026-12-09",
-    updated: "2026-12-23",
+    updated: "2026-12-26",
     text: {
       fr: {
-        title: "Physitrack : prix 2026 et alternative gratuite pour les kinés",
-        seoTitle: "Physitrack : prix 2026 et alternative gratuite pour kinés",
-        summary: "EasyPhysio est une alternative gratuite à Physitrack pour le kiné : pas d'abonnement, pas de limite de patients, exercices filmés et suivi de la douleur, données hébergées en France (HDS).",
+        title:
+          "Physitrack : prix 2026 et alternative gratuite pour les kinés",
+        seoTitle:
+          "Physitrack : prix 2026 et alternative gratuite pour kinés",
+        summary:
+          "Physitrack coûte 22,95 € HT par praticien et par mois pour ses programmes d'exercices, avec 10 % de moins en paiement annuel. EasyPhysio, que nous éditons, est gratuit pour le kiné car le patient paie l'accès, mais Physitrack reste préférable pour une grande bibliothèque ou la vidéoconsultation.",
         faq: [
-          { q: "Combien coûte Physitrack ?", a: "Selon sa page de prix relevée le 23/12/2026, 22,95 € HT par praticien et par mois pour les programmes d'exercices, 10 % de moins en paiement annuel. La téléconsultation est une option à 11,99 € par praticien et par mois. Les prix peuvent changer : vérifiez sur le site de l'éditeur." },
-          { q: "Physitrack est-il gratuit ?", a: "Non : Physitrack propose un essai gratuit de 2 semaines, puis un abonnement par praticien. Seule l'application patient, PhysiApp, est gratuite." },
-          { q: "Où Physitrack héberge-t-il les données des kinés français ?", a: "Selon sa page sécurité (mise à jour en février 2026), l'instance française est hébergée chez AWS à Francfort, en Allemagne. Elle cite les normes ISO 27001 et 27018 ; la certification HDS n'y est pas mentionnée." },
-          { q: "Existe-t-il une alternative gratuite à Physitrack ?", a: "Oui : EasyPhysio est gratuit pour le kiné, sans abonnement ni limite de patients." },
-          { q: "Peut-on passer de Physitrack à EasyPhysio progressivement ?", a: "Oui : commencez avec vos nouveaux patients sur EasyPhysio et gardez Physitrack pour les patients en cours le temps de comparer." },
+          {
+            q: "Physitrack est-il gratuit ?",
+            a: "Non. L'outil de programmes d'exercices s'essaie 2 semaines, puis chaque praticien prend un abonnement.",
+          },
+          {
+            q: "Physitrack coûte-t-il moins cher à plusieurs ?",
+            a: "Pas sous 20 praticiens pour l'outil d'exercices : dix coûtent dix fois le prix d'un. Au-delà, le prix est sur demande.",
+          },
+          {
+            q: "Le secrétariat doit-il avoir un accès payant ?",
+            a: "Non. Physitrack indique que seuls les praticiens sont facturés ; accueil, administratif et responsables de cabinet sont gratuits.",
+          },
+          {
+            q: "Existe-t-il une alternative gratuite à Physitrack ?",
+            a: "HEP2go a une version gratuite pour les fiches à imprimer. EasyPhysio est gratuit pour le kiné ; ses patients paient après l'essai.",
+          },
         ],
         description:
-          "Physitrack coûte 22,95 € HT par praticien et par mois. EasyPhysio est gratuit pour le kiné, en français, hébergé HDS en France. Ce qui change.",
+          "Ce que coûte Physitrack en France pour 1, 4 ou 10 praticiens, les alternatives moins chères, EasyPhysio gratuit pour le kiné, et quand garder Physitrack.",
+        seoDescription:
+          "Physitrack prix 2026 : 22,95 € HT par praticien et par mois, le calcul pour 1, 4 ou 10 kinés, les alternatives, dont une gratuite, et quand le garder.",
         sections: [
           {
             heading: "Combien coûte Physitrack en 2026 ?",
             paragraphs: [
-              "22,95 € HT par praticien et par mois en dessous de 20 praticiens, 10 % de moins en paiement annuel, après 2 semaines d'essai gratuit. La téléconsultation s'ajoute : 11,99 € par praticien et par mois (prix relevés le 23 décembre 2026).",
-              "Pour un kiné français, deux points peuvent peser : l'abonnement est dû chaque mois, même avec peu de patients actifs, et les données sont hébergées hors de France. Selon la page sécurité de Physitrack, l'instance française est chez AWS à Francfort ; la certification HDS n'y est pas mentionnée.",
+              "Voici les prix mensuels pour un praticien, relevés le 26 décembre 2026 sur la page de prix de Physitrack et dans son calculateur. L'essai gratuit dure 2 semaines.",
+              "La vidéoconsultation est une option à 11,99 € par praticien et par mois.",
             ],
-          },
-          {
-            heading: "Physitrack et EasyPhysio, point par point",
-            paragraphs: ["Là où Physitrack facture chaque praticien tous les mois, EasyPhysio ne coûte rien au kiné. Vous y voyez aussi [si votre patient fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices)."],
             table: {
-              columns: ["Critère", "Physitrack", "EasyPhysio"],
+              columns: ["Pays", "Par praticien et par mois", "Taxes"],
               rows: [
-                ["Prix pour le kiné", "22,95 € HT par praticien et par mois", "0 €"],
-                ["Ce que paie le patient", "Rien : l'application est gratuite", "L'accès à l'application et le programme de son kiné (détail plus bas)"],
-                ["Essayer", "2 semaines", "[Démo](/demo) sans inscription, puis compte gratuit sans limite de durée"],
-                ["Téléconsultation", "En option, 11,99 € par praticien et par mois", "Non"],
-                ["Données des patients français", "Chez AWS à Francfort ; certification HDS non mentionnée", "En France, [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds)"],
+                ["Zone euro", "22,95 €", "HT"],
+                ["Royaume-Uni", "19,49 £", "TVA en plus"],
+                ["États-Unis", "23,99 $ US", "Taxe dans l'État de New York seulement"],
+                ["Canada", "29,99 $ CA", "Taxes en plus"],
+                ["Australie", "30,99 $ AU", "Pas de GST facturée"],
+                ["Nouvelle-Zélande", "32,99 $ NZ", "Taxes en plus"],
               ],
             },
           },
           {
-            heading: "Qui paie, avec chaque outil",
+            heading: "Le prix pour 1, 4 ou 10 kinés",
             paragraphs: [
-              "Avec Physitrack, le praticien paie son abonnement et l'application patient est gratuite : à 22,95 € HT par mois, cela fait 275,40 € HT par an et par praticien.",
-              "Avec EasyPhysio, le kiné ne paie rien. Le patient qui souscrit au suivi paie l'accès à l'application ({low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai) et, à son kiné, le prix du programme fixé par celui-ci ({kine} € par mois par défaut), versé sur le compte du kiné sans commission. Le kiné peut donc être [rémunéré pour son suivi entre les séances](/guides/suivi-entre-seances-kine-remuneration).",
+              "En paiement annuel, le tarif passe de 22,95 € à 20,66 € par praticien et par mois. Le calculateur n'affiche aucune remise d'équipe sous 20 praticiens : la facture augmente en ligne droite.",
+              "La dernière colonne vaut douze fois le montant mensuel avec remise, hors taxes. L'accueil et l'administratif ne sont pas facturés. À partir de 20 praticiens, Physitrack demande de le contacter.",
+            ],
+            table: {
+              columns: ["Équipe", "Paiement mensuel, par mois", "Paiement annuel, par mois", "Paiement annuel, par an"],
+              rows: [
+                ["1 praticien", "22,95 €", "20,66 €", "247,92 €"],
+                ["4 praticiens", "91,80 €", "82,64 €", "991,68 €"],
+                ["10 praticiens", "229,50 €", "206,60 €", "2 479,20 €"],
+              ],
+            },
+          },
+          {
+            heading: "Et les alternatives, en dollars américains ?",
+            paragraphs: [
+              "Prix annuels hors taxes, relevés sur la page de chaque éditeur le 26 décembre 2026, sans les remises de première année.",
+              "Au Royaume-Uni, [Rehab My Patient](/guides/alternative-rehab-my-patient) affiche 123,34 £ par an pour un praticien, contre environ 210 £ pour Physitrack.",
+            ],
+            table: {
+              columns: ["Outil", "1 praticien", "4 praticiens", "10 praticiens"],
+              rows: [
+                ["Physitrack", "259 $ US", "1 036 $ US", "2 591 $ US"],
+                ["SimpleSet", "154 $ US", "615 $ US", "1 538 $ US"],
+                ["Exercise Pro Live", "134 $ US", "356 $ US", "790 $ US"],
+                ["EasyPhysio (le nôtre)", "0 €", "0 €", "0 €"],
+              ],
+            },
+          },
+          {
+            heading: "Physitrack ou EasyPhysio : qui paie ?",
+            paragraphs: [
+              "Avec Physitrack, le praticien paie et l'application patient, PhysiApp, est comprise. Avec EasyPhysio, c'est l'inverse : le patient qui choisit le suivi paie l'accès, {low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai.",
+              "Vous pouvez aussi facturer votre programme, {kine} € par mois par défaut, ou le mettre à zéro. L'argent arrive sur votre compte, sans commission pour nous. Si vos patients ne doivent rien payer, prenez un autre outil.",
+              "Le patient suit la séance sur son téléphone, la valide et note sa douleur : vous pouvez [voir s'il fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices). Les données sont hébergées en France chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds). La page sécurité de Physitrack indique Francfort pour sa plateforme française et ne mentionne pas HDS.",
             ],
           },
           {
-            heading: "Ce que Physitrack fait mieux aujourd'hui",
+            heading: "Quelle alternative à Physitrack choisir ?",
             paragraphs: [
-              "Sa bibliothèque d'exercices est beaucoup plus vaste, il est traduit dans de nombreuses langues, et il propose la téléconsultation vidéo. La bibliothèque d'EasyPhysio est plus courte, centrée sur des exercices filmés, et il n'y a pas de téléconsultation. S'il vous faut l'une de ces fonctions, gardez Physitrack.",
+            ],
+            bullets: [
+              "Une facture d'équipe plus basse : Exercise Pro Live, 79 $ US par utilisateur et par an de 6 à 10 utilisateurs.",
+              "Le logiciel de cabinet Jane : SimpleSet dit se synchroniser avec lui. Voir [les alternatives à SimpleSet](/guides/alternative-simpleset).",
+              "Des prix en livres avec la télé-rééducation incluse : Rehab My Patient.",
+              "Des fiches imprimées : HEP2go est gratuit à l'impression, 7 $ US par mois pour les envoyer par e-mail ou SMS. Voir [les alternatives à HEP2go](/guides/alternative-hep2go).",
+              "Aucune facture de logiciel pour le kiné : EasyPhysio, si vos patients peuvent payer.",
             ],
           },
           {
-            heading: "Passer de Physitrack à EasyPhysio",
+            heading: "Quand garder Physitrack ?",
             paragraphs: [
-              "Commencez par un seul nouveau patient et gardez Physitrack pour les autres, le temps de comparer. La [démo](/demo) s'ouvre sans inscription, avec des patients fictifs. Le [comparatif des prix des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine) détaille les autres options (Andrew, Axomove, Hexfit, KineHub, Physiom, Weasyo).",
+            ],
+            bullets: [
+              "Vous utilisez une grande variété d'exercices. Physitrack annonce plus de 18 000 vidéos ; nous en avons une centaine de filmées, plus les vôtres.",
+              "Vous faites des vidéoconsultations dans le même outil.",
+              "Vos patients ont besoin d'une autre langue que le français, l'anglais, l'allemand, le néerlandais ou le japonais.",
+              "Vous voulez l'agenda et le dossier patient chez le même éditeur, avec sa formule DPI.",
+              "Vous facturez le télésuivi thérapeutique aux États-Unis (RTM), ce qu'EasyPhysio ne fait pas.",
+            ],
+          },
+          {
+            heading: "Combien coûte le DPI Physitrack ?",
+            paragraphs: [
+              "Le dossier patient (EMR) est une formule distincte et récente. En France, un praticien seul se voit proposer 20,99 € par mois au tarif fondateur, pour les cabinets inscrits avant le 1er janvier 2027 ; ce tarif vaut jusqu'au 31 décembre 2027, au lieu de 29,99 € en tarif normal. Après la date d'inscription limite, comptez sur le tarif normal et vérifiez la page de l'éditeur.",
+            ],
+          },
+          {
+            heading: "Changer de logiciel sans perdre un patient",
+            paragraphs: [
+              "Laissez les patients en cours où ils sont et commencez un nouveau patient sur l'autre outil. Après deux semaines, vérifiez qu'il l'a ouvert et que la préparation ne vous a pas pris plus de temps. Avant de résilier, demandez comment exporter vos exercices et vos dossiers.",
+              "Notre [démo](/demo) montre les deux côtés avec des patients fictifs. Pour d'autres outils, voyez le [comparatif des prix des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine).",
             ],
           },
         ],
         sources: [
-          { label: "Physitrack : tarifs (page officielle, consultée le 21/12/2026)", url: "https://www.physitrack.com/fr/physitrack-pricing" },
-          { label: "Physitrack : sécurité et hébergement (page officielle, mise à jour en février 2026, consultée le 15/12/2026)", url: "https://www.physitrack.com/security" },
+          {
+            label: "Physitrack : page de prix et calculateur (consultés le 26/12/2026)",
+            url: "https://www.physitrack.com/pricing",
+          },
+          {
+            label: "Physitrack : sécurité, mise à jour de février 2026 (consultée le 26/12/2026)",
+            url: "https://www.physitrack.com/security",
+          },
+          {
+            label: "SimpleSet : tarifs (consultés le 26/12/2026)",
+            url: "https://www.simpleset.net/pricing",
+          },
+          {
+            label: "Exercise Pro Live : tarifs (consultés le 26/12/2026)",
+            url: "https://www.exerciseprolive.com/hep-software-pricing/",
+          },
+          {
+            label: "Rehab My Patient : tarifs (consultés le 26/12/2026)",
+            url: "https://www.rehabmypatient.com/pricing",
+          },
+          {
+            label: "HEP2go : formules et prix (consultés le 26/12/2026)",
+            url: "https://www.hep2go.com/register_options.php",
+          },
         ],
       },
       en: {
-        title: "Physitrack pricing 2026 and a free alternative for physiotherapists",
-        seoTitle: "Physitrack pricing 2026 and a free alternative",
-        summary: "EasyPhysio is a free Physitrack alternative for physios: no subscription, no patient limit, filmed exercises and pain tracking, data hosted in France (HDS).",
-        faq: [
-          { q: "How much does Physitrack cost?", a: "For exercise programmes, per practitioner per month before tax: $23.99 in the US, £19.49 in the UK, A$30.99 in Australia, €22.95 in the euro area. Paying yearly takes 10% off. Prices read on its pricing page on 23/12/2026. Prices may change: check the vendor's site." },
-          { q: "Is Physitrack free?", a: "No: Physitrack offers a 2-week free trial, then a per-practitioner subscription. Only the patient app, PhysiApp, is free." },
-          { q: "Is there a free alternative to Physitrack?", a: "Yes: EasyPhysio is free for the physio, with no subscription and no patient limit." },
-          { q: "Can I switch from Physitrack gradually?", a: "Yes: start new patients on EasyPhysio and keep Physitrack for current patients while you compare." },
-        ],
+        title:
+          "Physitrack pricing in 2026, and what the alternatives cost",
+        seoTitle:
+          "Physitrack pricing 2026 and what alternatives cost",
+        seoDescription:
+          "Physitrack pricing 2026: €22.95, £19.49 or $23.99 per practitioner a month, yearly totals for 1, 4 and 10, cheaper alternatives and when you should keep it.",
+        summary:
+          "Physitrack's exercise programme tool costs €22.95 a month per practitioner in the euro area, £19.49 in the UK and $23.99 in the US, before tax, with 10% off if you pay yearly. SimpleSet and Exercise Pro Live cost less per person, and EasyPhysio, which we make, is free for the physio because the patient pays for access.",
         description:
-          "Physitrack costs $23.99 a month in the US, £19.49 in the UK, A$30.99 in Australia, before tax. EasyPhysio is free for the physio. What changes.",
+          "What Physitrack costs by country, what 1, 4 and 10 practitioners pay in a year, which alternatives cost less, and when to keep Physitrack.",
+        faq: [
+          {
+            q: "Is Physitrack free?",
+            a: "No. There is a 2-week trial of the exercise programme tool, then a subscription for each practitioner.",
+          },
+          {
+            q: "Does Physitrack get cheaper with more practitioners?",
+            a: "Not below 20 for the exercise tool: ten cost ten times one. Above that, the price is on request.",
+          },
+          {
+            q: "Do receptionists need a paid seat?",
+            a: "No. Physitrack says only practitioners are charged; reception, admin and practice managers are free.",
+          },
+          {
+            q: "Is there a free alternative to Physitrack?",
+            a: "HEP2go has a free version for printed handouts. EasyPhysio is free for the physio; its patients pay after the trial. It does not offer the business associate agreement that US practices covered by HIPAA need.",
+          },
+        ],
         sections: [
           {
-            heading: "How much does Physitrack cost in 2026?",
+            heading: "How much does Physitrack cost in your country?",
             paragraphs: [
-              "It depends on your country: the pricing page shows each visitor their local price. These are the prices for one practitioner and exercise programmes only, read on 23 December 2026. Yearly payment takes 10% off, and there is a 2-week free trial.",
-              "Two points can weigh against it: the fee is due every month, even with few active patients, and it grows with each practitioner.",
+              "These are monthly prices for one practitioner, taken from Physitrack's pricing page and its price calculator on 26 December 2026. The free trial lasts 2 weeks.",
+              "Video consultations are an add-on at €11.99, £11.99 or $11.99 per practitioner per month.",
             ],
             table: {
-              columns: ["Country", "Physitrack, per month", "Tax"],
+              columns: ["Country", "Per practitioner, per month", "Tax note"],
               rows: [
+                ["Euro area", "€22.95", "Tax extra"],
                 ["United Kingdom", "£19.49", "VAT extra"],
-                ["Ireland and the euro area", "€22.95", "Tax extra"],
                 ["United States", "$23.99", "Sales tax in New York State only"],
                 ["Canada", "CA$29.99", "Tax extra"],
                 ["Australia", "A$30.99", "No GST charged"],
@@ -2382,42 +2966,107 @@ export const GUIDES: Guide[] = [
             },
           },
           {
-            heading: "Physitrack and EasyPhysio, point by point",
-            paragraphs: ["Where Physitrack bills each practitioner every month, EasyPhysio costs the physio nothing. You also see [whether your patient does their exercises](/guides/savoir-si-patient-fait-ses-exercices)."],
+            heading: "What 1, 4 or 10 practitioners pay in the euro area",
+            paragraphs: [
+              "Paying yearly, the price per practitioner drops from €22.95 to €20.66 a month. The calculator shows no team discount below 20 practitioners, so the bill grows in a straight line.",
+              "The yearly column is €20.66 times twelve, before tax. Reception and admin staff are not charged. From 20 practitioners, Physitrack asks you to get in touch.",
+            ],
             table: {
-              columns: ["Criterion", "Physitrack", "EasyPhysio"],
+              columns: ["Team", "Monthly billing, per month", "Yearly billing, per month", "Yearly billing, per year"],
               rows: [
-                ["Price for the physio", "$23.99, £19.49 or €22.95 per practitioner per month, before tax", "€0"],
-                ["What the patient pays", "Nothing: the app is free", "App access and their physio's programme (details below)"],
-                ["Trying it", "2 weeks", "[Demo](/demo) with no sign-up, then a free account with no time limit"],
-                ["Telehealth", "Add-on, $11.99, £11.99 or €11.99 per practitioner per month", "No"],
-                ["French patients' data", "On AWS in Frankfurt; HDS certification not mentioned", "In France, [certified health-data host (HDS)](/guides/appli-kine-hebergement-hds)"],
+                ["1 practitioner", "€22.95", "€20.66", "€247.92"],
+                ["4 practitioners", "€91.80", "€82.64", "€991.68"],
+                ["10 practitioners", "€229.50", "€206.60", "€2,479.20"],
               ],
             },
           },
           {
-            heading: "Who pays, with each tool",
+            heading: "What do the alternatives cost in US dollars?",
             paragraphs: [
-              "With Physitrack, the practitioner pays the subscription and the patient app is free: at £19.49 a month before VAT, that is £233.88 a year per practitioner, and at $23.99, $287.88.",
-              "With EasyPhysio, the physio pays nothing. A patient who subscribes to follow-up pays for app access (€{low} to €{high} a month depending on commitment, after a {trial}-day trial) and, to their physio, the programme price the physio sets (€{kine} a month by default), paid into the physio's own account with no commission. The physio can therefore be [paid for follow-up between sessions](/guides/suivi-entre-seances-kine-remuneration).",
+              "Yearly price before tax, from each vendor's page on 26 December 2026. Introductory discounts are left out.",
+              "In the UK, [Rehab My Patient](/guides/alternative-rehab-my-patient) lists £123.34 a year for one practitioner, against about £210 for Physitrack.",
+            ],
+            table: {
+              columns: ["Tool", "1 practitioner", "4 practitioners", "10 practitioners"],
+              rows: [
+                ["Physitrack", "US$259", "US$1,036", "US$2,591"],
+                ["SimpleSet", "US$154", "US$615", "US$1,538"],
+                ["Exercise Pro Live", "US$134", "US$356", "US$790"],
+                ["EasyPhysio (ours)", "€0", "€0", "€0"],
+              ],
+            },
+          },
+          {
+            heading: "Physitrack or EasyPhysio: who pays?",
+            paragraphs: [
+              "With Physitrack the practitioner pays and the patient app, PhysiApp, comes with it. With EasyPhysio it is the other way round: a patient who chooses follow-up pays €{low} to €{high} a month for app access, depending on commitment, after a {trial}-day trial.",
+              "You can also charge for your programme, €{kine} a month by default, or set it to zero. It goes to your own account and we take no commission. If your patients must not pay anything, choose another tool.",
+              "The patient follows the session on their phone, marks it done and rates their pain, so you can [see whether they do their exercises](/guides/savoir-si-patient-fait-ses-exercices). Data is hosted in France with a [certified health-data host (HDS)](/guides/appli-kine-hebergement-hds); Physitrack's security page lists Frankfurt for its French platform and does not mention HDS.",
             ],
           },
           {
-            heading: "What Physitrack does better today",
+            heading: "Which alternative fits you?",
             paragraphs: [
-              "Its exercise library is far larger, it is translated into many languages, and it offers video telehealth. EasyPhysio has a shorter library focused on filmed exercises, and no telehealth. If you need one of those, keep Physitrack.",
+            ],
+            bullets: [
+              "A lower bill for a team: Exercise Pro Live, US$79 per user a year for 6 to 10 users.",
+              "Practice software from Jane: SimpleSet says it syncs with it. See [SimpleSet alternatives](/guides/alternative-simpleset).",
+              "Prices in pounds with telerehab included: Rehab My Patient.",
+              "Printed handouts: HEP2go is free to print, US$7 a month to email or text them. See [HEP2go alternatives](/guides/alternative-hep2go).",
+              "No software bill for the physio: EasyPhysio, if your patients can pay.",
             ],
           },
           {
-            heading: "Switching from Physitrack to EasyPhysio",
+            heading: "When should you keep Physitrack?",
             paragraphs: [
-              "Start with one new patient and keep Physitrack for the others while you compare. The [demo](/demo) opens without signing up, with fictional patients. The [exercise software price comparison](/guides/comparatif-logiciel-exercices-kine) covers other options.",
+            ],
+            bullets: [
+              "You use a wide range of exercises. Physitrack announces 18,000+ videos; we have about 100 filmed ones, plus your own.",
+              "You run video consultations from the same tool.",
+              "Your patients need a language other than English, French, German, Dutch or Japanese.",
+              "You want scheduling and charting from the same vendor, through its EMR plan.",
+              "You bill remote therapeutic monitoring in the US, which EasyPhysio does not do.",
+            ],
+          },
+          {
+            heading: "What is the Physitrack EMR price?",
+            paragraphs: [
+              "The EMR is a separate, newer plan. In France and most of the euro area, a single practitioner is shown €20.99 a month as a founder rate for practices joining before 1 January 2027, held until 31 December 2027, against a standard €29.99. After the joining deadline, expect the standard price. Some euro countries have other EMR prices, so check yours.",
+            ],
+          },
+          {
+            heading: "How to switch without losing a patient",
+            paragraphs: [
+              "Leave current patients where they are and start one new patient on the other tool. After two weeks, check that they opened it and that building it took you no longer. Before cancelling, ask how to export your own exercises and patient records.",
+              "Our [demo](/demo) shows both sides with fictional patients. For more tools, see the [exercise software price comparison](/guides/comparatif-logiciel-exercices-kine).",
             ],
           },
         ],
         sources: [
-          { label: "Physitrack: pricing (official page, price per country, checked 23/12/2026)", url: "https://www.physitrack.com/pricing" },
-          { label: "Physitrack: security and hosting (official page, updated February 2026, checked 15/12/2026)", url: "https://www.physitrack.com/security" },
+          {
+            label: "Physitrack: pricing page and price calculator (read 26/12/2026)",
+            url: "https://www.physitrack.com/pricing",
+          },
+          {
+            label: "Physitrack: trust and security, updated February 2026 (read 26/12/2026)",
+            url: "https://www.physitrack.com/security",
+          },
+          {
+            label: "SimpleSet: pricing (read 26/12/2026)",
+            url: "https://www.simpleset.net/pricing",
+          },
+          {
+            label: "Exercise Pro Live: pricing (read 26/12/2026)",
+            url: "https://www.exerciseprolive.com/hep-software-pricing/",
+          },
+          {
+            label: "Rehab My Patient: pricing (read 26/12/2026)",
+            url: "https://www.rehabmypatient.com/pricing",
+          },
+          {
+            label: "HEP2go: plans and prices (read 26/12/2026)",
+            url: "https://www.hep2go.com/register_options.php",
+          },
         ],
       },
     },
@@ -2429,267 +3078,339 @@ export const GUIDES: Guide[] = [
     slug: "alternative-medbridge",
     audience: "kine",
     published: "2026-12-09",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     text: {
       fr: {
-        title: "Alternative gratuite à MedBridge pour les kinés",
-        summary: "EasyPhysio est une alternative gratuite à MedBridge : là où la formule d'exercices de MedBridge coûte à partir de 169 $ par praticien et par an, EasyPhysio ne coûte rien au kiné, sans limite de patients ni de programmes.",
+        title:
+          "Alternative gratuite à MedBridge pour les kinés",
+        summary:
+          "EasyPhysio, que nous éditons, est une alternative gratuite à MedBridge pour le kiné : le patient paie l'accès, pas vous. MedBridge coûte 169 $ par praticien et par an en première formule pour les cabinets. Il reste le meilleur choix si vous utilisez ses formations ou facturez le suivi à distance aux États-Unis.",
         faq: [
-          { q: "Combien coûte MedBridge ?", a: "Selon sa page de prix pour les cabinets relevée le 25/12/2026 : 169 $ par praticien et par an pour Care Essentials (100 programmes inclus, puis 1,50 $ chacun) et 209 $ pour Care Elite (programmes illimités). Avec la formation continue, 329 $ et 369 $." },
-          { q: "MedBridge a-t-il une formule gratuite ?", a: "Aucune formule gratuite n'est affichée sur sa page de prix. EasyPhysio, lui, est gratuit pour le kiné." },
-          { q: "MedBridge est-il adapté à un kiné en France ?", a: "MedBridge est pensé pour les États-Unis. Il dit pouvoir être utilisé partout, mais ses formules pour cabinets n'acceptent que les paiements d'organisations situées aux États-Unis, au Canada ou en Australie (page consultée le 25/12/2026). EasyPhysio est fait en France, en français, en anglais, en allemand et en néerlandais, avec des données hébergées en France." },
-        ],
-        description:
-          "MedBridge : dès 169 $ par praticien et par an, avec 100 programmes inclus. EasyPhysio est gratuit pour le kiné, sans limite de patients. Les différences.",
-        sections: [
           {
-            heading: "MedBridge, en bref",
-            paragraphs: [
-              "MedBridge est une plateforme américaine pour kinésithérapeutes : programmes d'exercices à domicile (plus de 8 000 exercices dans 20 spécialités selon l'éditeur), formation continue et suivi à distance des patients.",
-              "Sur sa page de prix pour les cabinets (2 praticiens ou plus), relevée le 25 décembre 2026, la formule Care Essentials coûte 169 $ par praticien et par an. Elle inclut 100 programmes d'exercices par praticien et par an, mis en commun dans le cabinet, puis 1,50 $ par programme supplémentaire. Care Elite coûte 209 $, avec des programmes illimités. Avec la formation continue, les formules passent à 329 $ et 369 $. Aucune formule gratuite n'est affichée.",
-            ],
+            q: "MedBridge propose-t-il un essai gratuit ?",
+            a: "Pas de la création de programmes. Sa page indique qu'on peut parcourir la bibliothèque et suivre le premier chapitre des cours, mais pas essayer le reste avant l'achat. Une offre Elite ajoute 15 épisodes de suivi à distance par poste, jusqu'au 31 décembre.",
           },
           {
-            heading: "MedBridge et EasyPhysio, point par point",
-            paragraphs: ["MedBridge vise d'abord les cabinets américains ; EasyPhysio est conçu en France, pour les kinés français. Les données de santé d'EasyPhysio sont hébergées en France chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds)."],
+            q: "Un kiné en France peut-il acheter MedBridge ?",
+            a: "MedBridge dit pouvoir être utilisé partout. Sa page des tarifs de groupe n'accepte que les paiements d'organisations situées aux États-Unis, au Canada ou en Australie, et ses formations ne sont pas accréditées hors des États-Unis.",
+          },
+          {
+            q: "Peut-on résilier MedBridge en cours d'année ?",
+            a: "L'abonnement dure 12 mois et se paie en une fois. Les abonnements de groupe ne sont pas remboursés. Un poste peut être réattribué et retiré au renouvellement.",
+          },
+          {
+            q: "Deux kinés peuvent-ils partager un même identifiant MedBridge ?",
+            a: "Non. Chaque compte correspond à une seule personne : prévoyez un poste par praticien.",
+          },
+        ],
+        description:
+          "Alternative à MedBridge : coût annuel pour 1 et 5 kinés, quel outil choisir selon votre besoin et comment transférer vos patients sans perdre de programmes.",
+        seoTitle:
+          "Alternative à MedBridge : gratuite ou payante, les prix",
+        seoDescription:
+          "Alternative à MedBridge en 2026 : coût annuel pour 1 et 5 kinés, outil à choisir selon votre besoin et méthode pour transférer vos patients sans perte.",
+        sections: [
+          {
+            heading: "Quelle alternative à MedBridge choisir ?",
+            paragraphs: [
+              "Partez de la raison qui vous fait chercher. Le prix, le papier, la vidéo et la facturation mènent à des outils différents.",
+            ],
             table: {
-              columns: ["Critère", "MedBridge", "EasyPhysio"],
+              columns: ["Vous voulez", "Regardez", "La limite"],
               rows: [
-                ["Prix pour le kiné", "169 $ par praticien et par an (Care Essentials), 209 $ (Care Elite)", "0 €"],
-                ["Nombre de programmes", "100 par praticien et par an, puis 1,50 $ chacun (Care Essentials) ; illimités avec Care Elite", "Sans limite"],
-                ["Exercices", "Plus de 8 000 selon l'éditeur", "Exercices filmés, bibliothèque plus courte"],
-                ["Formation continue", "Oui", "Non"],
-                ["Suivi à distance facturable aux États-Unis (RTM)", "Oui", "Non"],
-                ["Pensé d'abord pour", "Les cabinets américains", "Les kinés en France"],
+                ["Des fiches papier presque sans frais", "HEP2go", "En anglais ; envoi par e-mail en version Pro"],
+                ["Le suivi à distance (RTM) à petit prix", "Exercise Pro Live", "Tarifs en dollars"],
+                ["Un outil affiché en livres sterling", "Rehab My Patient", "Formule cabinet à partir de deux praticiens"],
+                ["La synchronisation avec Jane ou Cliniko", "[SimpleSet](/guides/alternative-simpleset)", "Carte bancaire demandée pour l'essai"],
+                ["Une très grande bibliothèque", "[Physitrack](/guides/alternative-physitrack) ou [Wibbi](/guides/alternative-wibbi-physiotec)", "Wibbi n'affiche aucun prix"],
+                ["Filmer vos exercices au téléphone", "Phydeo", "Repose sur vos propres vidéos"],
+                ["Aucun abonnement pour le cabinet", "EasyPhysio (le nôtre)", "Le patient paie, bibliothèque courte"],
               ],
             },
           },
           {
-            heading: "Qui paie, avec chaque outil",
+            heading: "Combien coûtent MedBridge et les autres par an ?",
             paragraphs: [
-              "Avec MedBridge, le cabinet paie par praticien : avec Care Essentials à 169 $, un cabinet de 3 kinés paie 507 $ par an. Les 300 programmes inclus sont mis en commun ; à 400 programmes dans l'année, les 100 de plus coûtent 150 $ (1,50 $ chacun), soit 657 $ au total. À ce volume, Care Elite revient moins cher : 627 $.",
-              "Avec EasyPhysio, ces trois kinés ne paient rien et il n'y a pas de quota de programmes. Ce sont les patients qui choisissent le suivi qui paient : l'accès à l'application ({low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai) et, à leur kiné, le prix du programme qu'il fixe ({kine} € par mois par défaut), versé sur son compte sans commission.",
+              "Prix annuels hors taxes, lus sur la page de chaque éditeur le 26/12/2026. Les devises diffèrent : comparez avec prudence.",
+              "Sur cinq ans, aux prix d'aujourd'hui, cinq postes Care Essentials coûtent 4 225 $ et cinq postes Care Elite 5 225 $. Exercise Pro Live revient à 2 225 $ pour la même équipe. Les tarifs changent : retenez l'ordre de grandeur.",
+            ],
+            table: {
+              columns: ["Outil", "1 praticien", "5 praticiens"],
+              rows: [
+                ["MedBridge Care Essentials", "Non vendu à l'unité", "845 $"],
+                ["MedBridge Care Elite", "Non vendu à l'unité", "1 045 $"],
+                ["MedBridge Premium individuel", "389 $ (prix barré 455 $)", "Les cabinets achètent des postes"],
+                ["Exercise Pro Live", "134 $", "445 $"],
+                ["SimpleSet", "environ 154 $ US", "environ 769 $ US"],
+                ["Phydeo", "190 $ CA", "950 $ CA"],
+                ["Rehab My Patient", "123,34 £", "Formule cabinet dès 155,74 £"],
+                ["HEP2go Pro", "70 $ US", "Tarif de groupe non publié"],
+                ["EasyPhysio (le nôtre)", "0 €", "0 €"],
+              ],
+            },
+          },
+          {
+            heading: "À partir de quand Care Elite devient-il moins cher ?",
+            paragraphs: [
+              "La formule Care Essentials à 169 $ inclut 100 programmes par praticien et par an, mis en commun dans le cabinet. Chaque programme supplémentaire coûte 1,50 $, facturé chaque mois. Care Elite coûte 209 $, sans limite de programmes.",
+              "L'écart de 40 $ équivaut à environ 27 programmes en plus. Elite devient donc plus avantageux au-delà d'environ 127 programmes par praticien et par an.",
+              "Comptez les nouveaux programmes, pas les patients. MedBridge en compte un quand vous ajoutez le premier exercice, document ou questionnaire. Les modifications suivantes sont gratuites et les programmes non utilisés ne sont pas reportés.",
+              "Exemple : un cabinet de cinq praticiens.",
+            ],
+            table: {
+              columns: ["Programmes par an", "Care Essentials", "Care Elite"],
+              rows: [
+                ["500 ou moins", "845 $", "1 045 $"],
+                ["600", "995 $", "1 045 $"],
+                ["800", "1 295 $", "1 045 $"],
+              ],
+            },
+          },
+          {
+            heading: "MedBridge ou EasyPhysio ?",
+            paragraphs: [
+              "Le mode de paiement change tout. Avec MedBridge, le cabinet paie par poste. Avec EasyPhysio, le kiné ne paie rien. Le patient qui choisit le suivi paie l'accès à l'application, de {low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai. Le kiné peut aussi fixer le prix de son programme, {kine} € par mois par défaut ou rien, et nous ne prenons aucune commission.",
+              "L'interface existe en français, anglais, allemand, néerlandais et japonais. Le service de connexion est aux États-Unis. Il n'y a pas de consultation vidéo. Voir ce qu'est un [hébergement HDS pour une application de kiné](/guides/appli-kine-hebergement-hds).",
+            ],
+            table: {
+              columns: ["Critère", "MedBridge", "EasyPhysio"],
+              rows: [
+                ["Programmes", "100 par poste, illimités avec Elite", "Patients illimités"],
+                ["Exercices", "Plus de 8 000 selon l'éditeur", "Environ 100 filmés, plus vos vidéos"],
+                ["Côté patient", "Application iOS et Android, portail web", "Dans le navigateur du téléphone"],
+                ["Formation continue", "Dans les formules groupées", "Non"],
+                ["Facturation du suivi à distance aux États-Unis", "Avec Elite", "Non"],
+                ["Données de santé", "Certification HITRUST, accord HIPAA", "Hébergement HDS en France"],
+              ],
+            },
+          },
+          {
+            heading: "Comment quitter MedBridge sans perdre vos patients ?",
+            paragraphs: [
+              "Ne basculez pas tout le monde un lundi. Gardez les deux outils jusqu'à la fin des suivis en cours.",
+              "Vous pouvez essayer la création d'une séance dans notre [démo](/demo), avec des patients fictifs et sans inscription. Un message à copier, donné à titre d'exemple :",
+              "Exemple : « À partir de la semaine prochaine, vos exercices arriveront par un nouvel outil. Votre programme actuel reste le même jusqu'à notre prochaine séance. Je vous dirai d'abord s'il y a un coût pour vous. »",
+            ],
+            bullets: [
+              "Téléchargez vos programmes et vos modèles avant la fin de l'abonnement. MedBridge indique qu'il ne transfère pas les comptes individuels vers des comptes de groupe : n'attendez pas un transfert automatique vers un autre éditeur.",
+              "Notez la date de renouvellement. Les postes sont facturés pour 12 mois et ne se retirent qu'à ce moment.",
+              "Recréez d'abord vos dix programmes les plus utilisés.",
+              "Envoyez-en un au téléphone d'un collègue et chronométrez le tout.",
+              "Ouvrez les nouveaux suivis dans le nouvel outil et terminez les autres dans l'ancien.",
             ],
           },
           {
-            heading: "Ce que MedBridge fait mieux",
+            heading: "Quand garder MedBridge ?",
             paragraphs: [
-              "MedBridge a une bibliothèque d'exercices bien plus vaste, des cours de formation continue, des parcours de soins guidés et le suivi à distance facturable aux États-Unis (RTM). EasyPhysio a une bibliothèque plus courte, centrée sur des exercices filmés, et ne propose ni formation ni téléconsultation. Pour un grand cabinet américain qui facture le suivi à distance, MedBridge reste un choix solide.",
+              "Les autres prix figurent dans le [comparatif des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine).",
+              "Changer d'outil prend des heures. Restez si l'un de ces cas vous concerne :",
             ],
-          },
-          {
-            heading: "Essayer EasyPhysio",
-            paragraphs: [
-              "Pour comparer sur pièces, ouvrez la [démo](/demo) : pas de compte à créer, des patients fictifs, et vous voyez ce que reçoit le patient sur son téléphone. Si vous hésitez aussi avec Physitrack, voir [Physitrack : prix et alternative](/guides/alternative-physitrack) ; les autres prix sont dans le [comparatif des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine).",
+            bullets: [
+              "vous utilisez ses formations ;",
+              "votre équipe facture déjà le suivi à distance aux États-Unis ;",
+              "votre responsable conformité exige sa certification et son accord signé ;",
+              "vous comptez sur ses parcours de soins guidés ou ses liens avec un logiciel de dossiers.",
             ],
           },
         ],
         sources: [
-          { label: "MedBridge : prix pour les cabinets (page officielle, consultée le 25/12/2026)", url: "https://www.medbridge.com/pricing/business" },
+          {
+            label: "MedBridge : tarifs cabinets et questions fréquentes (lu le 26/12/2026)",
+            url: "https://www.medbridge.com/pricing/business",
+          },
+          {
+            label: "MedBridge : tarifs individuels (lu le 26/12/2026)",
+            url: "https://www.medbridge.com/pricing",
+          },
+          {
+            label: "Exercise Pro Live : tarifs (lu le 26/12/2026)",
+            url: "https://www.exerciseprolive.com/hep-software-pricing/",
+          },
+          {
+            label: "SimpleSet : tarifs (lu le 26/12/2026)",
+            url: "https://www.simpleset.net/pricing",
+          },
+          {
+            label: "Phydeo : présentation et prix (lu le 26/12/2026)",
+            url: "https://phydeo.com/",
+          },
+          {
+            label: "Rehab My Patient : tarifs (lu le 26/12/2026)",
+            url: "https://www.rehabmypatient.com/pricing",
+          },
+          {
+            label: "HEP2go : offres et prix (lu le 25/12/2026)",
+            url: "https://www.hep2go.com/register_options.php",
+          },
         ],
       },
       en: {
-        "title": "MedBridge alternatives in 2026: prices and who each one suits",
-        "seoTitle": "MedBridge alternatives in 2026: real prices compared",
-        "seoDescription": "MedBridge starts at $169 per seat a year with 100 programs. Prices of 6 alternatives, read on the vendors' own pages, and when to stay with MedBridge.",
-        "summary": "The cheapest MedBridge alternatives are HEP2go (free to print, $70 a year for Pro) and Exercise Pro Live ($134 a year for one clinician). If you need remote monitoring billing or courses, look at Exercise Pro Live or Physitrack. EasyPhysio, ours, is free for the therapist because patients pay for access, but it does not suit US clinics that need a HIPAA business associate agreement.",
-        "faq": [
+        title:
+          "MedBridge alternatives in 2026: prices and who each one suits",
+        seoTitle:
+          "MedBridge alternatives in 2026: real prices compared",
+        seoDescription:
+          "MedBridge alternative prices for 2026: yearly cost for 1 and 5 clinicians, who should pick which tool, and how to move patients without losing programs.",
+        summary:
+          "The cheapest MedBridge alternatives are HEP2go (free to print, $70 a year for Pro) and Exercise Pro Live ($134 a year for one clinician). MedBridge is still the better buy if you use its courses or its care pathways. EasyPhysio, which we make, costs the physio nothing because patients pay for access, but it is not for US clinics that need a HIPAA business associate agreement.",
+        faq: [
           {
-            "q": "How much does MedBridge cost?",
-            "a": "On 25 December 2026, a practice (2+ seats) paid $169 per seat a year for Care Essentials or $209 for Care Elite. With continuing education, the prices were $329 and $369. The individual Premium plan was listed at $455 a year and shown at $389."
+            q: "Does MedBridge have a free trial?",
+            a: "Not of the program builder. Its page says you can browse the library and take the first chapter of courses, but the other features cannot be tried before buying. Elite buyers get 15 free remote monitoring episodes per seat in an offer ending 31 December.",
           },
           {
-            "q": "Does MedBridge have a free trial?",
-            "a": "We found no free trial of the exercise builder on its pricing pages. It offers the first chapter of its courses for free, and 15 remote monitoring or Pathways episodes per seat when you buy an Elite plan."
+            q: "Can I buy MedBridge outside the United States?",
+            a: "It says it can be used anywhere. Its group pricing page only accepts payment from organizations in the US, Canada or Australia, and its courses are not accredited outside the US.",
           },
           {
-            "q": "What counts as an episode in MedBridge?",
-            "a": "An episode starts when you add the first exercise, education sheet or outcome questionnaire to a patient's program. Later changes to that episode are free, according to MedBridge."
+            q: "Can I cancel MedBridge mid-year?",
+            a: "Subscriptions run 12 months and are paid in full at sign-up. Group subscriptions are not refunded. Seats can be reassigned to another person, and removed at renewal.",
           },
           {
-            "q": "Can I buy MedBridge outside the US?",
-            "a": "MedBridge says it can be used anywhere, but its practice plans only accept payment from organizations in the United States, Canada or Australia. It also says its courses are not accredited outside the US."
+            q: "Which MedBridge alternative supports RTM?",
+            a: "Exercise Pro Live says remote therapeutic monitoring is on every plan, and Physitrack says it supports it for US clinics. EasyPhysio cannot be used for RTM billing.",
           },
           {
-            "q": "Which MedBridge alternative supports RTM?",
-            "a": "Exercise Pro Live says remote therapeutic monitoring is on every plan, and Physitrack says it supports it for US clinics. EasyPhysio cannot be used for RTM billing."
-          }
+            q: "Can two physios share one MedBridge login?",
+            a: "No. Each account is for one user, so plan one seat per clinician.",
+          },
         ],
-        "description": "Six tools to compare with MedBridge, with the price each vendor published in December 2026 and the cases where MedBridge is still the better buy.",
-        "sections": [
+        description:
+          "MedBridge alternatives with the yearly cost for 1 and 5 clinicians, who should pick which, and how to move your patients without losing programs.",
+        sections: [
           {
-            "heading": "Which MedBridge alternative fits your practice?",
-            "paragraphs": [
-              "We make EasyPhysio, so it comes last. Prices are for one clinician, read on each vendor's own page between 22 and 25 December 2026."
+            heading: "Which MedBridge alternative fits your practice?",
+            paragraphs: [
+              "Start from the reason you want to leave. Price, printing, video and billing lead to different tools.",
             ],
-            "table": {
-              "columns": [
-                "Tool",
-                "Price for one clinician",
-                "Look at it if"
+            table: {
+              columns: ["You want", "Look at", "The catch"],
+              rows: [
+                ["Paper handouts at almost no cost", "HEP2go", "Email, text and QR codes need Pro"],
+                ["Remote monitoring (RTM) at a low price", "Exercise Pro Live", "No courses on its pricing page"],
+                ["A UK tool priced in pounds", "Rehab My Patient", "Clinic plan needs two practitioners or more"],
+                ["Sync with Jane or Cliniko", "[SimpleSet](/guides/alternative-simpleset)", "Credit card needed for the trial"],
+                ["A very large library", "[Physitrack](/guides/alternative-physitrack) or [Wibbi](/guides/alternative-wibbi-physiotec)", "Wibbi shows no price"],
+                ["To film exercises on your phone", "Phydeo", "Built around your own videos"],
+                ["No software bill for the clinic", "EasyPhysio (ours)", "The patient pays, and the library is short"],
               ],
-              "rows": [
-                [
-                  "HEP2go",
-                  "Free, or $70 a year for Pro",
-                  "You mostly print handouts. Email, text and QR codes need Pro"
-                ],
-                [
-                  "Exercise Pro Live",
-                  "$134 a year, or $16.99 a month",
-                  "You want remote monitoring (RTM) at a low price"
-                ],
-                [
-                  "Rehab My Patient",
-                  "£123.34 a year",
-                  "You want a 14-day trial with no card"
-                ],
-                [
-                  "SimpleSet",
-                  "US$14.24 a month",
-                  "Your clinic runs on Jane: see [SimpleSet alternatives](/guides/alternative-simpleset)"
-                ],
-                [
-                  "Physitrack",
-                  "$23.99 a month in the US",
-                  "You want a very large library, or video visits as an add-on: see [Physitrack pricing](/guides/alternative-physitrack)"
-                ],
-                [
-                  "Wibbi",
-                  "Not shown, quote or demo",
-                  "You want over 20,000 exercises and can wait for a quote: see [Wibbi](/guides/alternative-wibbi-physiotec)"
-                ],
-                [
-                  "EasyPhysio (ours)",
-                  "€0, the patient pays",
-                  "You are cash-pay and don't need a HIPAA agreement, or you work outside the US"
-                ]
-              ]
-            }
+            },
           },
           {
-            "heading": "What MedBridge really costs for a small practice",
-            "paragraphs": [
-              "The $169 plan includes 100 programs per seat a year, shared across the practice. After that, each new program costs $1.50.",
-              "Do the math on new patients, not on seats. At $40 more per seat, Care Elite becomes the cheaper plan once you pass about 127 programs per clinician a year, or roughly 11 a month. Here is a practice with three clinicians:"
+            heading: "What do MedBridge and the alternatives cost a year?",
+            paragraphs: [
+              "We read these prices on each vendor's own page on 26 December 2026. They are yearly prices before tax. Currencies differ, so compare with care.",
+              "Over five years at today's prices, five seats of Care Essentials cost $4,225 and Care Elite $5,225. Exercise Pro Live comes to $2,225 for the same five people. Vendors change prices, so treat this as an order of size.",
             ],
-            "table": {
-              "columns": [
-                "Programs a year",
-                "Care Essentials",
-                "Care Elite"
+            table: {
+              columns: ["Tool", "1 clinician", "5 clinicians"],
+              rows: [
+                ["MedBridge Care Essentials", "Not sold for one seat", "$845"],
+                ["MedBridge Care Elite", "Not sold for one seat", "$1,045"],
+                ["MedBridge individual Premium", "$389 (list $455)", "Practices buy seats"],
+                ["Exercise Pro Live", "$134", "$445"],
+                ["SimpleSet", "about US$154", "about US$769"],
+                ["Phydeo", "CA$190", "CA$950"],
+                ["Rehab My Patient", "£123.34", "Clinic plan from £155.74"],
+                ["HEP2go Pro", "US$70", "Group rates not published"],
+                ["EasyPhysio (ours)", "€0", "€0"],
               ],
-              "rows": [
-                [
-                  "300 or fewer",
-                  "$507",
-                  "$627"
-                ],
-                [
-                  "380",
-                  "$627",
-                  "$627"
-                ],
-                [
-                  "500",
-                  "$807",
-                  "$627"
-                ],
-                [
-                  "900",
-                  "$1,407",
-                  "$627"
-                ]
-              ]
-            }
+            },
           },
           {
-            "heading": "MedBridge or EasyPhysio?",
-            "paragraphs": [
-              "The two tools are paid for differently. With MedBridge, the practice pays per seat. With EasyPhysio, the therapist pays nothing and the patients who choose follow-up pay for app access: €{low} to €{high} a month depending on commitment, after a {trial}-day trial. The therapist can also charge for the program (€{kine} a month by default, or nothing) and EasyPhysio takes no commission on it."
+            heading: "When is Care Elite cheaper than Care Essentials?",
+            paragraphs: [
+              "The $169 Care Essentials plan includes 100 programs per seat a year, pooled across the practice. Each extra one costs $1.50, billed monthly. Care Elite costs $209 and has no program limit.",
+              "The $40 gap buys about 27 extra programs. So Elite wins once you pass roughly 127 programs per clinician a year.",
+              "Count new programs, not patients. MedBridge counts one when you add the first exercise, education sheet or outcome questionnaire. Later changes to it are free, and unused ones do not carry over.",
+              "Example: a practice with five clinicians.",
             ],
-            "table": {
-              "columns": [
-                "Criterion",
-                "MedBridge",
-                "EasyPhysio"
+            table: {
+              columns: ["Programs a year", "Care Essentials", "Care Elite"],
+              rows: [
+                ["500 or fewer", "$845", "$1,045"],
+                ["600", "$995", "$1,045"],
+                ["800", "$1,295", "$1,045"],
               ],
-              "rows": [
-                [
-                  "Programs",
-                  "100 per seat a year, or unlimited with Care Elite",
-                  "No limit"
-                ],
-                [
-                  "Exercises",
-                  "8,000+ according to the vendor",
-                  "A much shorter library of filmed exercises"
-                ],
-                [
-                  "Continuing education",
-                  "Yes, on the bundled plans",
-                  "No"
-                ],
-                [
-                  "RTM billing in the US",
-                  "Yes, $10 per episode on Elite",
-                  "No"
-                ],
-                [
-                  "HIPAA",
-                  "HITRUST certified",
-                  "No business associate agreement: [who that rules out](/home-exercise-software/us)"
-                ]
-              ]
-            }
+            },
           },
           {
-            "heading": "When you should stay with MedBridge",
-            "paragraphs": [
-              "Changing tools costs you hours. MedBridge is still the sensible choice if one of these is true:"
+            heading: "MedBridge or EasyPhysio?",
+            paragraphs: [
+              "They are paid for differently. With MedBridge, the practice pays per seat. With EasyPhysio, the physio pays nothing. A patient who chooses follow-up pays €{low} to €{high} a month for app access, depending on commitment, after a {trial}-day trial. The physio can also set a price for the program, €{kine} a month by default or nothing, and we take no commission.",
+              "Our interface is in English, French, German, Dutch and Japanese. Health data is hosted in France on certified health hosting, and the sign-in service is in the US. There are no video visits. For US limits, see [exercise software for US therapists](/en/home-exercise-software/us).",
             ],
-            "bullets": [
-              "you use its courses for your license renewal, since most of the alternatives above sell exercise software without courses (Physitrack says it bundles courses for US clinics);",
-              "you bill RTM and your team already works with its episodes;",
-              "your insurer contracts or your compliance officer ask for a certified vendor;",
-              "you rely on its guided care pathways."
-            ]
+            table: {
+              columns: ["Criterion", "MedBridge", "EasyPhysio"],
+              rows: [
+                ["Programs", "100 per seat, or unlimited on Elite", "Unlimited patients"],
+                ["Exercises", "8,000+ according to the vendor", "About 100 filmed, plus your own videos"],
+                ["Patient side", "iOS and Android app, web portal", "Works in the phone's browser"],
+                ["Courses", "On bundled plans", "No"],
+                ["RTM billing", "On Elite", "No"],
+                ["US health data rules", "HITRUST, agreement included", "No business associate agreement"],
+              ],
+            },
           },
           {
-            "heading": "How to test a replacement in one week",
-            "paragraphs": [
-              "Write down the ten exercises you prescribe most and search for them in the new tool. If three are missing, stop there. Then rebuild two real programs, send them to a colleague's phone, and time yourself.",
-              "Keep both tools until your current patients finish: moving someone mid-program confuses them. Before you cancel, ask MedBridge what happens to your saved programs.",
-              "You can run the same test on ours in the [demo](/demo), with fictional patients and no sign-up. For more tools and prices, see the [full comparison](/guides/comparatif-logiciel-exercices-kine)."
-            ]
-          }
+            heading: "How to move your patients from MedBridge",
+            paragraphs: [
+              "Do not switch everyone on a Monday. Run both tools until current episodes end.",
+              "You can try the building step in our [demo](/demo), with fictional patients and no sign-up. A message you could copy, shown as an example:",
+              "Example: \"From next week your exercises will arrive through a new tool. Your current program stays the same until our next session. I will tell you first if the new one costs you anything.\"",
+            ],
+            bullets: [
+              "Download your programs and templates before the subscription ends. MedBridge says individual accounts cannot be transferred into group accounts, so do not expect a move to another vendor to be automatic.",
+              "Note your renewal date. Seats are billed for 12 months and can only be removed at renewal.",
+              "Rebuild your ten most used programs first.",
+              "Send one to a colleague's phone and time the whole job.",
+              "Start new patients on the new tool and finish the others on the old one.",
+            ],
+          },
+          {
+            heading: "When should you stay with MedBridge?",
+            paragraphs: [
+              "For more prices, see the [full comparison of exercise software](/guides/comparatif-logiciel-exercices-kine).",
+              "Moving costs hours, so stay if one of these is true:",
+            ],
+            bullets: [
+              "you renew your licence with its courses;",
+              "your team already bills RTM with its episodes;",
+              "your compliance officer asks for its certification and signed agreement;",
+              "you rely on its guided care pathways or its record system links.",
+            ],
+          },
         ],
-        "sources": [
+        sources: [
           {
-            "label": "MedBridge: practice pricing and FAQ (checked 25/12/2026)",
-            "url": "https://www.medbridge.com/pricing/business"
+            label: "MedBridge: practice pricing and FAQ (read 26/12/2026)",
+            url: "https://www.medbridge.com/pricing/business",
           },
           {
-            "label": "MedBridge: individual pricing (checked 25/12/2026)",
-            "url": "https://www.medbridge.com/pricing"
+            label: "MedBridge: individual pricing (read 26/12/2026)",
+            url: "https://www.medbridge.com/pricing",
           },
           {
-            "label": "Exercise Pro Live: pricing (checked 25/12/2026)",
-            "url": "https://www.exerciseprolive.com/hep-software-pricing/"
+            label: "Exercise Pro Live: pricing (read 26/12/2026)",
+            url: "https://www.exerciseprolive.com/hep-software-pricing/",
           },
           {
-            "label": "SimpleSet: pricing (checked 25/12/2026)",
-            "url": "https://www.simpleset.net/pricing"
+            label: "SimpleSet: pricing (read 26/12/2026)",
+            url: "https://www.simpleset.net/pricing",
           },
           {
-            "label": "Rehab My Patient: pricing (checked 22/12/2026)",
-            "url": "https://www.rehabmypatient.com/pricing"
+            label: "Phydeo: home page and price (read 26/12/2026)",
+            url: "https://phydeo.com/",
           },
           {
-            "label": "Physitrack: comparison of MedBridge alternatives, by the vendor (read 25 December 2026)",
-            "url": "https://www.physitrack.com/insights/best-medbridge-alternatives-physical-therapy"
-          }
-        ]
+            label: "Rehab My Patient: pricing (read 26/12/2026)",
+            url: "https://www.rehabmypatient.com/pricing",
+          },
+          {
+            label: "HEP2go: plans and prices (read 25/12/2026)",
+            url: "https://www.hep2go.com/register_options.php",
+          },
+        ],
       },
     },
   },
@@ -2698,133 +3419,244 @@ export const GUIDES: Guide[] = [
     "slug": "alternative-rehab-my-patient",
     "audience": "kine",
     "published": "2026-12-09",
-    "updated": "2026-12-21",
+    "updated": "2026-12-26",
     "text": {
       "fr": {
-        "title": "Alternative gratuite à Rehab My Patient pour les kinés",
-        summary: "EasyPhysio est une alternative gratuite à Rehab My Patient : Rehab My Patient coûte 11,42 £ par mois pour un praticien, EasyPhysio ne coûte rien au kiné et héberge les données en France.",
+        title:
+          "Alternative gratuite à Rehab My Patient pour les kinés",
+        summary:
+          "EasyPhysio, que nous éditons, est une alternative à Rehab My Patient qui ne coûte rien au kiné, car le patient paie l'accès à l'application. Rehab My Patient affiche 11,42 £ par mois ou 123,34 £ par an pour un praticien, et reste le meilleur choix s'il vous faut une grande bibliothèque, la télé-rééducation ou des liens avec un logiciel de cabinet.",
         faq: [
-          { q: "Combien coûte Rehab My Patient ?", a: "Selon sa page de prix relevée le 22/12/2026 : 11,42 £ par mois ou 123,34 £ par an pour un praticien, à partir de 14,42 £ par mois pour un cabinet." },
-          { q: "Rehab My Patient a-t-il une version gratuite ?", a: "Non, mais un essai de 14 jours sans carte. EasyPhysio est gratuit pour le kiné, sans limite de durée." },
-          { q: "Où sont hébergées les données ?", a: "Rehab My Patient indique héberger ses données à Londres. EasyPhysio les héberge en France chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds)." },
-        ],
-        "description": "Rehab My Patient coûte 11,42 £ par mois pour un praticien (123,34 £ par an). EasyPhysio est gratuit pour le kiné, sans limite de patients. Les différences.",
-        "sections": [
           {
-            "heading": "Rehab My Patient, en bref",
-            "paragraphs": [
-              "Rehab My Patient est un logiciel britannique de programmes d'exercices pour kinés, avec plus de 5 500 exercices et fiches de conseils selon l'éditeur (vidéos HD, photos, dessins), la télé-rééducation incluse et des liens avec des logiciels de cabinet anglo-saxons (Cliniko, Nookal…).",
-              "Sur sa page de prix, relevée le 21 décembre 2026 : formule Individual (1 praticien) à 11,42 £ par mois ou 123,34 £ par an ; formule Clinic (2 praticiens ou plus) à partir de 14,42 £ par mois ; formule Multi-Clinic (4 praticiens ou plus) à partir de 20,42 £ par mois. Essai de 14 jours sans carte, pas de formule gratuite."
-            ]
+            q: "Rehab My Patient a-t-il une version gratuite ?",
+            a: "Pas de façon durable. Il propose 14 jours avec le service complet, sans carte bancaire.",
           },
           {
-            "heading": "Rehab My Patient et EasyPhysio, point par point",
-            "paragraphs": ["Rehab My Patient héberge ses données à Londres ; EasyPhysio les garde en France, et ne coûte rien au kiné."],
+            q: "EasyPhysio est-il gratuit pour un cabinet de plusieurs kinés ?",
+            a: "Oui, chaque kiné ne paie rien et n'a pas de limite de patients. Les patients paient leur propre accès.",
+          },
+          {
+            q: "Puis-je utiliser mes vidéos d'exercices dans EasyPhysio ?",
+            a: "Oui, en MP4 ou MOV, à côté des exercices filmés de la bibliothèque.",
+          },
+          {
+            q: "Des données hébergées à Londres sont-elles acceptables pour mes patients ?",
+            a: "C'est une question de protection des données pour votre cabinet, et cette page n'est pas un conseil juridique. Demandez à l'éditeur son contrat de traitement et vérifiez les règles d'hébergement des données de santé.",
+          },
+        ],
+        description:
+          "Rehab My Patient coûte 11,42 £ par mois pour un praticien (123,34 £ par an). EasyPhysio est gratuit pour le kiné. Les différences, et quand rester.",
+        seoTitle:
+          "Alternative à Rehab My Patient, gratuite pour le kiné",
+        seoDescription:
+          "Alternative à Rehab My Patient : son prix de 11,42 £ par mois, ses fonctions et son hébergement, face à EasyPhysio, gratuit pour le kiné. Qui doit rester ?",
+        sections: [
+          {
+            heading: "Combien coûte Rehab My Patient ?",
+            paragraphs: [
+              "Sa page de prix, lue le 26 décembre 2026, présente trois formules en livres sterling. Il y a un essai de 14 jours sans carte, mais pas de formule gratuite durable.",
+              "Pour un praticien, douze mensualités font 137,04 £ : payer à l'année économise 13,70 £. Sur trois ans, cela donne 411,12 £ au mois ou 370,02 £ à l'année, aux prix actuels. « À partir de » signifie qu'une équipe plus grande paie davantage : demandez le prix pour votre nombre d'accès.",
+            ],
             table: {
-              columns: ["Critère", "Rehab My Patient", "EasyPhysio"],
+              columns: ["Formule", "Pour qui", "Par mois", "Par an"],
               rows: [
-                ["Prix pour un praticien", "11,42 £ par mois ou 123,34 £ par an", "0 €"],
-                ["Prix pour un cabinet (2 praticiens ou plus)", "À partir de 14,42 £ par mois", "0 €"],
-                ["Essayer", "14 jours, sans carte", "[Démo](/demo) sans inscription, puis compte gratuit sans limite de durée"],
-                ["Exercices", "Plus de 5 500 exercices et fiches de conseils selon l'éditeur", "Exercices filmés, bibliothèque plus courte"],
-                ["Télé-rééducation", "Incluse", "Non"],
-                ["Données des patients", "À Londres", "En France, [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds)"],
+                ["Individual", "1 praticien, 1 cabinet", "11,42 £", "123,34 £"],
+                ["Clinic", "2 praticiens ou plus, 1 cabinet", "À partir de 14,42 £", "À partir de 155,74 £"],
+                ["Multi-Clinic", "4 praticiens ou plus, plusieurs cabinets", "À partir de 20,42 £", "À partir de 220,54 £"],
               ],
             },
           },
           {
-            "heading": "Qui paie, avec chaque outil",
-            "paragraphs": [
-              "Avec Rehab My Patient, le kiné ou le cabinet paie l'abonnement, au mois ou à l'année : pour un praticien, 11,42 £ par mois font 137,04 £ sur douze mois, contre 123,34 £ en payant l'année d'avance.",
-              "Avec EasyPhysio, le kiné ne paie ni au mois ni à l'année. Le patient qui choisit le suivi règle deux choses distinctes : l'accès à l'application ({low} € à {high} € par mois selon la durée d'engagement, après {trial} jours d'essai) et le programme de son kiné, au prix fixé par celui-ci ({kine} € par mois par défaut), versé au kiné sans commission pour EasyPhysio."
-            ]
+            heading: "Rehab My Patient et EasyPhysio comparés",
+            paragraphs: [
+            ],
+            table: {
+              columns: ["Critère", "Rehab My Patient", "EasyPhysio (le nôtre)"],
+              rows: [
+                ["Le kiné paie", "11,42 £ par mois ou 123,34 £ par an, un praticien", "0 €, patients illimités"],
+                ["Le patient paie le logiciel", "Rien d'indiqué sur la page de prix", "L'accès, plus le prix de votre programme si vous en fixez un"],
+                ["Exercices", "Plus de 5 500 exercices et fiches, selon l'éditeur", "Une centaine d'exercices filmés, plus vos vidéos"],
+                ["Envoi du programme", "E-mail, SMS, WhatsApp, PDF ou portail patient", "Le compte du patient, dans le navigateur"],
+                ["Langues des patients", "Programmes traduits en 45 langues, selon l'éditeur", "Interface en français, anglais, allemand, néerlandais et japonais"],
+                ["Télé-rééducation", "Incluse", "Pas d'appel vidéo"],
+                ["Données", "À Londres, chez DigitalOcean", "En France, chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds)"],
+                ["Essai", "14 jours, sans carte", "[Démo](/demo) sans inscription, puis compte gratuit"],
+              ],
+            },
           },
           {
-            "heading": "Ce que Rehab My Patient fait mieux",
-            "paragraphs": [
-              "Sa bibliothèque est bien plus vaste, la télé-rééducation est incluse, il propose des modèles partagés par la communauté et se connecte à plusieurs logiciels de cabinet. EasyPhysio a une bibliothèque plus courte, centrée sur des exercices filmés, et ne propose pas de téléconsultation. Rehab My Patient indique héberger ses données à Londres ; EasyPhysio les héberge en France, chez un hébergeur certifié pour les données de santé."
-            ]
+            heading: "Qui paie, avec chaque outil",
+            paragraphs: [
+              "Avec Rehab My Patient, le cabinet porte le coût, quel que soit le nombre de patients suivis ce mois-là.",
+              "Avec EasyPhysio, vous ne payez rien. Le patient qui choisit le suivi paie l'accès à l'application, {low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai. Il paie aussi votre programme si vous le facturez ({kine} € par mois par défaut, modifiable) ; cet argent vous revient sans commission.",
+              "Le coût passe donc au patient. Si vous préférez le prendre à votre charge pour que le suivi lui soit gratuit, un abonnement comme Rehab My Patient convient mieux.",
+            ],
           },
           {
-            "heading": "Essayer EasyPhysio",
-            "paragraphs": [
-              "Si vos patients sont en France, l'hébergement des données compte autant que le prix : voir [ce qu'impose l'hébergement HDS](/guides/appli-kine-hebergement-hds). La [démo](/demo) montre l'application côté kiné et côté patient avec des patients fictifs, sans compte à créer ; le [comparatif des prix](/guides/comparatif-logiciel-exercices-kine) liste les autres logiciels."
-            ]
-          }
+            heading: "Quand EasyPhysio convient mieux",
+            paragraphs: [
+            ],
+            bullets: [
+              "Vous ne voulez pas de facture de logiciel pendant un mois creux.",
+              "Vous voulez voir d'un coup d'œil quels patients décrochent ou ont mal.",
+              "Vos patients sont en France et vous voulez leurs données hébergées ici. L'identité de connexion est gérée par un service aux États-Unis.",
+              "Vous voulez être [rémunéré pour le suivi entre les séances](/guides/suivi-entre-seances-kine-remuneration).",
+            ],
+          },
+          {
+            heading: "Quand Rehab My Patient est le meilleur choix",
+            paragraphs: [
+            ],
+            bullets: [
+              "Vous prescrivez des mouvements peu courants et voulez une très grande bibliothèque. La nôtre est bien plus courte.",
+              "Vous voulez la télé-rééducation dans le même outil.",
+              "Vous travaillez avec Cliniko, Nookal, SIF.health, PhysioDiary ou MyOsteopath, auxquels il dit se connecter.",
+              "Vous voulez des questionnaires de résultats, des notes cliniques avec schémas du corps, des modèles tout faits ou un générateur de programmes par IA.",
+              "Vous remettez surtout des programmes imprimés.",
+            ],
+          },
+          {
+            heading: "Comment passer de Rehab My Patient à EasyPhysio",
+            paragraphs: [
+              "Gardez votre abonnement pendant le test. Choisissez un nouveau patient, composez son programme dans EasyPhysio et notez le temps que cela prend. Après deux semaines, regardez s'il l'a ouvert et si vous avez appris quelque chose d'utile sur son assiduité.",
+              "Avant de résilier, listez ce qui n'existe que dans l'ancien compte : vos exercices, vos modèles et les dossiers que vous devez conserver. Demandez à l'éditeur comment les exporter. Sa FAQ indique qu'on résilie par e-mail à son équipe.",
+              "Pour d'autres options, voyez [le prix de Physitrack et ses alternatives](/guides/alternative-physitrack) et le [comparatif des prix des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine).",
+            ],
+          },
         ],
-        "sources": [
+        sources: [
           {
-            "label": "Rehab My Patient : tarifs (page officielle, consultée le 22/12/2026)",
-            "url": "https://www.rehabmypatient.com/pricing"
+            label: "Rehab My Patient : tarifs (page officielle, consultée le 26/12/2026)",
+            url: "https://www.rehabmypatient.com/pricing",
           },
           {
-            "label": "Rehab My Patient : RGPD (page officielle, consultée le 09/12/2026)",
-            "url": "https://www.rehabmypatient.com/gdpr"
-          }
-        ]
+            label: "Rehab My Patient : fonctions (page d'accueil officielle, consultée le 26/12/2026)",
+            url: "https://www.rehabmypatient.com/",
+          },
+          {
+            label: "Rehab My Patient : RGPD et stockage des données (page officielle, consultée le 26/12/2026)",
+            url: "https://www.rehabmypatient.com/gdpr",
+          },
+        ],
       },
       "en": {
-        "title": "A free Rehab My Patient alternative for physios",
-        summary: "EasyPhysio is a free Rehab My Patient alternative: Rehab My Patient costs £11.42 a month for one practitioner, EasyPhysio costs the physio nothing and hosts data in France.",
+        title:
+          "A free Rehab My Patient alternative for physios",
+        summary:
+          "EasyPhysio, which we make, is an alternative to Rehab My Patient that costs the physio nothing, because the patient pays for app access. Rehab My Patient lists £11.42 a month or £123.34 a year for one practitioner, and is the better choice if you need a large library, telerehab or practice software links.",
         faq: [
-          { q: "How much does Rehab My Patient cost?", a: "According to its pricing page checked on 22/12/2026: £11.42 a month or £123.34 a year for one practitioner, from £14.42 a month for a clinic." },
-          { q: "Does Rehab My Patient have a free version?", a: "No, but a 14-day trial with no card. EasyPhysio is free for the physio, with no time limit." },
-          { q: "Where is the data hosted?", a: "Rehab My Patient says it stores data in London. EasyPhysio stores it in France with a [certified health-data host](/guides/appli-kine-hebergement-hds)." },
-        ],
-        "description": "Rehab My Patient costs £11.42 a month for one practitioner (£123.34 a year). EasyPhysio is free for the physio, with unlimited patients. What's different.",
-        "sections": [
           {
-            "heading": "Rehab My Patient in short",
-            "paragraphs": [
-              "Rehab My Patient is a UK home exercise software for physios, with 5,500+ exercises and advice sheets according to the vendor (HD videos, photos, line drawings), telerehab included and integrations with practice software such as Cliniko and Nookal.",
-              "On its pricing page, checked on 21 December 2026: Individual plan (1 practitioner) at £11.42 a month or £123.34 a year; Clinic (2+ practitioners) from £14.42 a month; Multi-Clinic (4+ practitioners) from £20.42 a month. 14-day trial with no card, no free plan."
-            ]
+            q: "Does Rehab My Patient have a free version?",
+            a: "Not a permanent one. It offers 14 days with the full service and no credit card.",
           },
           {
-            "heading": "Rehab My Patient and EasyPhysio, point by point",
-            "paragraphs": ["Rehab My Patient keeps its data in London; EasyPhysio keeps it in France, and costs the physio nothing."],
+            q: "Is EasyPhysio really free for a clinic with several physios?",
+            a: "Yes, each physio pays nothing and has no patient limit. Patients pay for their own access.",
+          },
+          {
+            q: "Can I use my own exercise videos in EasyPhysio?",
+            a: "Yes, in MP4 or MOV, next to the filmed exercises in the library.",
+          },
+          {
+            q: "Is data stored in London acceptable for EU patients?",
+            a: "That is a data protection question for your practice, and this page is not legal advice. Ask the vendor for its processing agreement, and in France check the health-data hosting rules.",
+          },
+        ],
+        description:
+          "Rehab My Patient costs £11.42 a month for one practitioner (£123.34 a year). EasyPhysio is free for the physio. What differs, and when to stay.",
+        seoTitle:
+          "Rehab My Patient alternative, free for physios: compared",
+        seoDescription:
+          "A Rehab My Patient alternative compared: its £11.42 monthly price, features and data hosting, against EasyPhysio, free for physios. See who should stay.",
+        sections: [
+          {
+            heading: "How much does Rehab My Patient cost?",
+            paragraphs: [
+              "Its pricing page, read on 26 December 2026, shows three plans in pounds. There is a 14-day free trial with no card and no permanent free plan.",
+              "For one practitioner, twelve monthly payments make £137.04, so paying the year saves £13.70. Over three years that is £411.12 monthly or £370.02 yearly, at today's prices. \"From\" means a larger team pays more: ask for your exact number of logins.",
+            ],
             table: {
-              columns: ["Criterion", "Rehab My Patient", "EasyPhysio"],
+              columns: ["Plan", "Who it is for", "Per month", "Per year"],
               rows: [
-                ["Price for one practitioner", "£11.42 a month or £123.34 a year", "€0"],
-                ["Price for a clinic (2+ practitioners)", "From £14.42 a month", "€0"],
-                ["Trying it", "14 days, no card", "[Demo](/demo) with no sign-up, then a free account with no time limit"],
-                ["Exercises", "5,500+ exercises and advice sheets according to the vendor", "Filmed exercises, shorter library"],
-                ["Telehealth", "Included", "No"],
-                ["Patient data", "In London", "In France, [certified health-data host (HDS)](/guides/appli-kine-hebergement-hds)"],
+                ["Individual", "1 practitioner, 1 clinic", "£11.42", "£123.34"],
+                ["Clinic", "2 or more practitioners, 1 clinic", "From £14.42", "From £155.74"],
+                ["Multi-Clinic", "4 or more practitioners, several clinics", "From £20.42", "From £220.54"],
               ],
             },
           },
           {
-            "heading": "Who pays, with each tool",
-            "paragraphs": [
-              "With Rehab My Patient, the physio or the clinic pays the subscription, monthly or yearly: for one practitioner, £11.42 a month adds up to £137.04 over twelve months, against £123.34 paid a year upfront.",
-              "With EasyPhysio, the physio pays neither monthly nor yearly. A patient who opts for follow-up pays two separate things: app access (€{low} to €{high} a month depending on commitment length, after a {trial}-day trial) and their physio's program, at the price the physio sets (€{kine} a month by default), paid to the physio with no commission for EasyPhysio."
-            ]
+            heading: "Rehab My Patient and EasyPhysio compared",
+            paragraphs: [
+            ],
+            table: {
+              columns: ["Criterion", "Rehab My Patient", "EasyPhysio (ours)"],
+              rows: [
+                ["Physio pays", "£11.42 a month or £123.34 a year, one practitioner", "€0, unlimited patients"],
+                ["Patient pays for the software", "Nothing shown on the pricing page", "App access, plus your programme fee if you set one"],
+                ["Exercises", "5,500+ exercises and advice sheets, says the vendor", "About 100 filmed, plus your own videos"],
+                ["Sending a plan", "Email, SMS, WhatsApp, PDF or patient portal", "The patient's account in the browser"],
+                ["Patient languages", "Plans translated into 45, says the vendor", "Interface in English, French, German, Dutch and Japanese"],
+                ["Telerehab", "Included", "No video calls"],
+                ["Data", "London, on DigitalOcean", "France, with a [certified health-data host](/guides/appli-kine-hebergement-hds)"],
+                ["Trying it", "14 days, no card", "[Demo](/demo) without sign-up, then a free account"],
+              ],
+            },
           },
           {
-            "heading": "What Rehab My Patient does better",
-            "paragraphs": [
-              "Its library is far larger, telerehab is included, it offers community-shared templates and connects to several practice-management tools. EasyPhysio has a shorter library focused on filmed exercises, and offers no telehealth. Rehab My Patient says it stores data in London; EasyPhysio stores it in France with a certified health-data host."
-            ]
+            heading: "Who pays, with each tool",
+            paragraphs: [
+              "With Rehab My Patient the practice carries the cost, however many patients you follow that month.",
+              "With EasyPhysio you pay nothing. A patient who chooses follow-up pays €{low} to €{high} a month for app access, depending on commitment, after a {trial}-day trial. They also pay your programme fee, €{kine} a month by default, which you set and which goes to you with no commission to us.",
+              "That moves the cost to your patient. If you would rather absorb it yourself and keep follow-up free for them, a subscription such as Rehab My Patient fits better.",
+            ],
           },
           {
-            "heading": "Try EasyPhysio",
-            "paragraphs": [
-              "If your patients are in France, where the data is hosted matters as much as the price: see [what HDS hosting requires](/guides/appli-kine-hebergement-hds). The [demo](/demo) shows the app from the physio's and the patient's side with fictional patients, no account needed; the [price comparison](/guides/comparatif-logiciel-exercices-kine) lists the other tools."
-            ]
-          }
+            heading: "When EasyPhysio fits better",
+            paragraphs: [
+              "If you practise in the UK, read our page on [home exercise software for UK physios](/en/home-exercise-software/uk) and check that euro pricing suits your patients.",
+            ],
+            bullets: [
+              "You do not want a software bill in a quiet month.",
+              "You want to see at a glance which patients are behind or in pain.",
+              "Your patients are in France and you want their data hosted there. Sign-in identity is handled by a service in the US.",
+              "You want to be paid for follow-up between sessions.",
+            ],
+          },
+          {
+            heading: "When Rehab My Patient is the better choice",
+            paragraphs: [
+            ],
+            bullets: [
+              "You prescribe unusual movements and want a very large library. Ours is much shorter.",
+              "You want telerehab in the same tool.",
+              "You work with Cliniko, Nookal, SIF.health, PhysioDiary or MyOsteopath, which it says it connects to.",
+              "You want outcome surveys, clinical notes with body charts, ready-made templates or an AI plan generator.",
+              "You hand out printed plans as your main format.",
+            ],
+          },
+          {
+            heading: "How to switch from Rehab My Patient",
+            paragraphs: [
+              "Keep your subscription while you test. Pick one new patient, build their programme in EasyPhysio and note how long it takes you. After two weeks, check whether they opened it and whether you learned something useful about their adherence.",
+              "Before cancelling, list what lives only in the old account: your own exercises, templates and patient records you are required to keep. Ask the vendor how to export them. Its FAQ says you cancel by emailing the team.",
+              "For other options, see [Physitrack pricing and alternatives](/guides/alternative-physitrack) and the [exercise software price comparison](/guides/comparatif-logiciel-exercices-kine).",
+            ],
+          },
         ],
-        "sources": [
+        sources: [
           {
-            "label": "Rehab My Patient: pricing (official page, checked 22/12/2026)",
-            "url": "https://www.rehabmypatient.com/pricing"
+            label: "Rehab My Patient: pricing (official page, read 26/12/2026)",
+            url: "https://www.rehabmypatient.com/pricing",
           },
           {
-            "label": "Rehab My Patient: GDPR (official page, checked 09/12/2026)",
-            "url": "https://www.rehabmypatient.com/gdpr"
-          }
-        ]
+            label: "Rehab My Patient: features (official home page, read 26/12/2026)",
+            url: "https://www.rehabmypatient.com/",
+          },
+          {
+            label: "Rehab My Patient: GDPR and data storage (official page, read 26/12/2026)",
+            url: "https://www.rehabmypatient.com/gdpr",
+          },
+        ],
       }
     }
   },
@@ -2834,24 +3666,46 @@ export const GUIDES: Guide[] = [
     slug: "alternative-hep2go",
     audience: "kine",
     published: "2026-12-22",
-    updated: "2026-12-23",
+    updated: "2026-12-26",
     text: {
       fr: {
-        title: "Alternative à HEP2go en français : prix, version gratuite, différences",
-        seoTitle: "Alternative à HEP2go en français : gratuit ou payant ?",
-        summary: "EasyPhysio est une alternative à HEP2go en français, gratuite pour le kiné : la séance arrive en vidéo sur le téléphone du patient, qui paie l'application après {trial} jours d'essai. HEP2go est en anglais. Sa version gratuite sert à imprimer ; l'envoi par e-mail ou SMS demande la version Pro, à 7 $ par mois.",
+        title:
+          "Alternative à HEP2go en français : prix, version gratuite, différences",
+        seoTitle:
+          "Alternative à HEP2go en français : gratuit ou payant ?",
+        summary:
+          "EasyPhysio, que nous éditons, est une alternative à HEP2go en français, gratuite pour le kiné : la séance arrive en vidéo sur le téléphone du patient, qui paie l'accès après {trial} jours d'essai. HEP2go est en anglais. Sa version gratuite sert à imprimer, et l'envoi par e-mail ou SMS demande la version Pro, à 7 $ par mois ou 70 $ par an.",
         faq: [
-          { q: "C'est quoi, HEP2go ?", a: "Un site américain qui sert à composer une fiche d'exercices à domicile. Le kiné choisit les exercices, puis imprime la fiche ou l'enregistre en PDF." },
-          { q: "HEP2go est-il gratuit ?", a: "Oui, en partie. La version gratuite donne accès aux exercices, à l'impression et à 2 modèles enregistrés. Envoyer le programme par e-mail ou SMS est réservé à la version Pro (7 $ par mois)." },
-          { q: "HEP2go existe-t-il en français ?", a: "Le site est en anglais. La version Pro peut traduire un programme avec Google Traduction, dans 95 langues selon l'éditeur. Relisez les consignes avant de les donner." },
-          { q: "HEP2go montre-t-il si le patient a fait ses exercices ?", a: "Sa page d'offres, lue le 22 décembre 2026, n'en parle pas." },
+          {
+            q: "C'est quoi, HEP2go ?",
+            a: "Un site américain qui sert à composer une fiche d'exercices à domicile. Le kiné choisit les exercices, puis imprime la fiche ou l'enregistre en PDF.",
+          },
+          {
+            q: "HEP2go est-il gratuit ?",
+            a: "En partie. La version gratuite donne accès aux exercices, à l'impression et à 2 modèles enregistrés. L'envoi par e-mail, SMS ou QR code est réservé à la version Pro.",
+          },
+          {
+            q: "HEP2go existe-t-il en français ?",
+            a: "Le site est en anglais. La version Pro peut traduire un programme dans 95 langues selon l'éditeur. Relisez les consignes avant de les donner.",
+          },
+          {
+            q: "HEP2go montre-t-il si le patient a fait ses exercices ?",
+            a: "Sa page d'offres, lue le 25 décembre 2026, n'en parle pas.",
+          },
+          {
+            q: "HEP2go a-t-il une offre pour les cabinets ?",
+            a: "Oui. Une offre de groupe permet à un administrateur de payer pour l'équipe et d'ajouter ou retirer des membres. La page n'indique pas les remises.",
+          },
         ],
-        description: "HEP2go gratuit : exercices, impression, 2 modèles. E-mail, SMS et QR code : 7 $ par mois. Ce qui change avec EasyPhysio, et quand garder HEP2go.",
+        description:
+          "Ce que contient HEP2go gratuit, ce qu'ajoute la version Pro à 7 $ par mois, le coût des autres outils pour 1 et 5 kinés, et comment changer.",
+        seoDescription:
+          "Alternative à HEP2go en français : version gratuite et Pro, coût annuel pour 1 et 5 kinés, quel outil choisir selon le besoin et comment déplacer vos patients.",
         sections: [
           {
             heading: "Que contient la version gratuite de HEP2go ?",
             paragraphs: [
-              "HEP2go est un site américain pour composer des fiches d'exercices. Voici ses deux offres individuelles, lues sur la page de l'éditeur le 22 décembre 2026. Il existe aussi des tarifs de groupe.",
+              "HEP2go est un site américain pour composer des fiches d'exercices. Voici ses deux offres individuelles, lues sur la page de l'éditeur le 25 décembre 2026. Il existe aussi des tarifs de groupe.",
             ],
             table: {
               columns: ["Fonction", "Gratuit", "Pro (7 $ par mois ou 70 $ par an)"],
@@ -2863,68 +3717,142 @@ export const GUIDES: Guide[] = [
                 ["Envoi par e-mail ou SMS", "Non", "Oui"],
                 ["Affichage adapté au téléphone du patient", "Non", "Oui"],
                 ["Logo du cabinet", "Non", "Oui"],
-                ["Traduction automatique du programme", "Non", "Oui"],
+                ["Traduction automatique du programme", "Non", "Oui, 95 langues"],
               ],
             },
           },
           {
-            heading: "HEP2go et EasyPhysio, point par point",
-            paragraphs: ["HEP2go sert à fabriquer une fiche. EasyPhysio sert à suivre le patient entre deux rendez-vous."],
+            heading: "Combien coûtent les alternatives pour 1 et 5 kinés ?",
+            paragraphs: [
+              "Prix annuels hors taxes, au tarif annuel quand il existe. HEP2go vient de sa page lue le 25/12/2026, les autres de leurs pages lues le 26/12/2026.",
+              "Pour Physitrack, nous avons pris les 20,66 € par mois affichés en paiement annuel à un visiteur en France. Les prix changent : vérifiez avant de prévoir votre budget.",
+            ],
             table: {
-              columns: ["Critère", "HEP2go", "EasyPhysio"],
+              columns: ["Outil", "1 kiné", "5 kinés", "5 kinés, 5 ans"],
               rows: [
-                ["Prix pour le kiné", "0 $, ou 7 $ par mois en Pro", "0 €"],
-                ["Prix pour le patient", "Aucun prix affiché", "{low} € à {high} € par mois, plus le programme de son kiné, après {trial} jours d'essai"],
-                ["Sur le téléphone du patient", "Version Pro", "Oui, séance guidée en vidéo"],
-                ["Séances faites et douleur", "Non mentionné sur la page d'offres", "Oui"],
-                ["Langues", "Anglais, traduction automatique en Pro", "Français et anglais"],
-                ["Essayer", "Compte gratuit", "[Démo](/demo) sans inscription"],
+                ["HEP2go Pro", "70 $ US", "Tarif de groupe non publié", "À demander"],
+                ["MoveHealth (VALD)", "Annoncé gratuit", "Annoncé gratuit", "Gratuit aux conditions actuelles"],
+                ["Exercise Pro Live", "134 $ US", "445 $ US", "2 225 $ US"],
+                ["SimpleSet", "154 $ US", "769 $ US", "3 846 $ US"],
+                ["Physitrack (prix en euros)", "environ 248 €", "environ 1 240 €", "environ 6 198 €"],
+                ["EasyPhysio (le nôtre)", "0 €", "0 €", "0 €"],
               ],
             },
           },
           {
-            heading: "Quand garder HEP2go ?",
-            paragraphs: ["HEP2go reste le bon choix dans ces cas :"],
+            heading: "Quelle alternative choisir ?",
+            paragraphs: [
+              "Nous éditons EasyPhysio : tenez-en compte en lisant sa ligne.",
+            ],
+            table: {
+              columns: ["Votre besoin", "Choisir", "Pourquoi"],
+              rows: [
+                ["Du papier seulement", "Garder HEP2go", "La version gratuite imprime"],
+                ["Gratuit avec application patient", "[MoveHealth](/guides/alternative-movehealth)", "Plus de 7 000 exercices annoncés"],
+                ["Vidéo et suivi à distance aux États-Unis", "Exercise Pro Live", "RTM dans toutes les formules"],
+                ["Mesures de résultats et logiciel de cabinet", "[SimpleSet](/guides/alternative-simpleset)", "Se connecte à Jane"],
+                ["Une grande bibliothèque", "[Physitrack](/guides/alternative-physitrack)", "Vérifiez les langues"],
+                ["Aucun abonnement, suivi payé au kiné", "EasyPhysio (le nôtre)", "Le patient paie l'accès"],
+              ],
+            },
+          },
+          {
+            heading: "Quand une fiche ne suffit-elle plus ?",
+            paragraphs: [
+              "Souvent quand vous voyez le patient moins souvent. Une feuille ne vous dit pas qu'il s'est arrêté au troisième jour à cause de la douleur : vous l'apprenez deux semaines plus tard. Dans ce cas, cherchez un outil qui enregistre les séances.",
+              "Avec EasyPhysio, le patient suit une séance filmée sur son téléphone, la coche comme faite et note sa douleur. Vous voyez les deux et pouvez changer le programme avant le prochain rendez-vous. Vous pouvez aussi échanger des messages. Il n'y a ni appel vidéo, ni facturation du suivi à distance aux États-Unis.",
+            ],
+          },
+          {
+            heading: "Combien coûte EasyPhysio, et qui paie ?",
+            paragraphs: [
+              "Vous ne payez rien. Le patient qui choisit le suivi paie l'accès à l'application, de {low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai. Vous pouvez aussi faire payer votre programme, {kine} € par mois par défaut, ou le mettre à zéro. Nous ne prenons aucune commission.",
+              "La bibliothèque compte environ 100 exercices filmés, plus vos vidéos : vérifiez que les vôtres y sont dans la [démo](/demo), sans inscription. L'interface existe en français, anglais, allemand, néerlandais et japonais. En France, les données de santé doivent être chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds), ce qui est le cas d'EasyPhysio.",
+            ],
+          },
+          {
+            heading: "Comment transférer vos patients depuis HEP2go ?",
+            paragraphs: [
+              "HEP2go tourne autour des fiches : changer d'outil consiste surtout à recréer, pas à transférer des données.",
+              "Un exemple de message à adapter :",
+              "Exemple : « À notre prochain rendez-vous, je mettrai vos exercices sur votre téléphone. Gardez votre feuille d'ici là. Vous n'avez rien à préparer. »",
+            ],
             bullets: [
-              "vous donnez surtout des fiches papier ;",
-              "vous voulez que le patient n'ait rien à payer ;",
-              "vous cherchez une bibliothèque plus large que la nôtre.",
+              "Imprimez ou enregistrez vos modèles en PDF avant d'arrêter la version Pro, car la version gratuite n'en garde que 2.",
+              "Listez vos exercices les plus utilisés et cherchez-les dans le nouvel outil.",
+              "Recréez d'abord vos cinq programmes principaux.",
+              "Laissez la fiche papier au patient jusqu'au prochain rendez-vous.",
+              "Ouvrez ensuite le nouveau programme sur son téléphone avec lui.",
             ],
           },
           {
-            heading: "Quand choisir EasyPhysio ?",
+            heading: "Et pour rester au papier ?",
             paragraphs: [
-              "Quand une fiche ne suffit plus : vous voulez savoir si la séance a été faite et si elle a fait mal, puis changer le programme à distance. En France, les données de santé doivent aussi être chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds), ce qui est le cas d'EasyPhysio.",
-              "Le kiné ne paie rien. Le patient qui souscrit paie l'application et le programme de son kiné ({kine} € par mois par défaut, prix fixé par le kiné, sans commission). Le détail est sur la page [tarifs](/tarifs).",
-            ],
-          },
-          {
-            heading: "Et les autres logiciels ?",
-            paragraphs: [
-              "Le [comparatif 2026](/guides/comparatif-logiciel-exercices-kine) donne les prix de douze logiciels, dont ceux faits pour la France. Pour rester au papier, notre [fiche vierge à imprimer](/guides/fiche-exercices-kine-imprimer-pdf) est gratuite et sans inscription.",
+              "Notre [fiche vierge à imprimer](/guides/fiche-exercices-kine-imprimer-pdf) est gratuite, sans inscription, et vous trouverez aussi des [fiches pour les patients](/fiches-patients). Le [comparatif des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine) donne d'autres prix.",
             ],
           },
         ],
         sources: [
-          { label: "HEP2go : offres et prix (page officielle, consultée le 22/12/2026)", url: "https://www.hep2go.com/register_options.php" },
+          {
+            label: "HEP2go : offres et prix (lu le 25/12/2026)",
+            url: "https://www.hep2go.com/register_options.php",
+          },
+          {
+            label: "Exercise Pro Live : tarifs (lu le 26/12/2026)",
+            url: "https://www.exerciseprolive.com/hep-software-pricing/",
+          },
+          {
+            label: "SimpleSet : tarifs (lu le 26/12/2026)",
+            url: "https://www.simpleset.net/pricing",
+          },
+          {
+            label: "Physitrack : tarifs (lu le 26/12/2026)",
+            url: "https://www.physitrack.com/pricing",
+          },
+          {
+            label: "VALD : page MoveHealth (lue le 26/12/2026)",
+            url: "https://valdperformance.com/products/movehealth",
+          },
         ],
       },
       en: {
-        title: "Free HEP2go alternative for physios: prices and differences",
-        seoTitle: "Free HEP2go alternative for physios (2026 prices)",
-        summary: "EasyPhysio is a HEP2go alternative that is free for the therapist. The patient follows the session on their phone and pays for the app after a {trial}-day trial. It isn't suitable for US clinics covered by HIPAA. HEP2go is free for printing; sending by email or text needs Pro, at $7 a month.",
+        title:
+          "HEP2go alternatives in 2026: free and paid options compared",
+        seoTitle:
+          "HEP2go alternatives in 2026: free and paid for physios",
+        seoDescription:
+          "HEP2go alternative options for 2026: what free and Pro include, yearly cost for 1 and 5 therapists, who should pick which, and how to move your patients.",
+        summary:
+          "The best HEP2go alternative depends on what you miss. MoveHealth is advertised as free with patient apps, Exercise Pro Live ($134 a year) adds video and monitoring, and EasyPhysio, which we make, is free for the therapist while the patient pays. HEP2go is hard to beat on price: free for printed handouts, $7 a month or $70 a year to send by email or text.",
+        description:
+          "What HEP2go gives you for free, what Pro adds for $7 a month, what the alternatives cost in a year, and how to move your patients.",
         faq: [
-          { q: "What is HEP2go?", a: "A US website for building home exercise programs (HEP stands for home exercise program). The therapist picks exercises, then prints the handout or saves it as a PDF." },
-          { q: "Is HEP2go free?", a: "Partly. The free version gives access to the exercises, printing and 2 saved routines. Sending a program by email or text is a Pro feature ($7 a month)." },
-          { q: "Does HEP2go show whether patients did their exercises?", a: "Its plans page, read on 22 December 2026, doesn't mention it." },
-          { q: "What is a free alternative to HEP2go?", a: "EasyPhysio, ours, is free for the therapist with unlimited patients, and shows sessions done and pain. The patient pays for app access after a free trial. It isn't suitable for US clinics covered by HIPAA, because we don't offer a business associate agreement." },
+          {
+            q: "What is HEP2go?",
+            a: "A US website for building home exercise programs (HEP stands for home exercise program). The therapist picks exercises, then prints the handout or saves it as a PDF.",
+          },
+          {
+            q: "Is HEP2go free?",
+            a: "Partly. The free version gives access to the exercises, printing and 2 saved routines. Sending by email, text or QR code is a Pro feature.",
+          },
+          {
+            q: "Does HEP2go show whether patients did their exercises?",
+            a: "Its plans page, read on 25 December 2026, does not mention it.",
+          },
+          {
+            q: "Does HEP2go have a plan for clinics?",
+            a: "Yes. Group plans let one administrator pay for staff and add or remove them. Discounts apply when several members upgrade, but the page does not give the rates.",
+          },
+          {
+            q: "Is there a free HEP2go alternative with patient apps?",
+            a: "MoveHealth, from VALD, is advertised as free for practitioners and has a patient app. Check its data terms before you invite patients.",
+          },
         ],
-        description: "HEP2go free: exercises, printing, 2 saved routines. Email, text and QR code: $7 a month. How EasyPhysio differs, and when to stay with HEP2go.",
         sections: [
           {
             heading: "What do you get with HEP2go for free?",
             paragraphs: [
-              "HEP2go is a US website for building home exercise handouts. These are its two individual plans, read on the vendor's page on 22 December 2026. Group rates exist too.",
+              "Enough for paper. These are the two individual plans on the vendor's page, read on 25 December 2026.",
             ],
             table: {
               columns: ["Feature", "Free", "Pro ($7 a month or $70 a year)"],
@@ -2941,45 +3869,97 @@ export const GUIDES: Guide[] = [
             },
           },
           {
-            heading: "How do HEP2go and EasyPhysio compare?",
-            paragraphs: ["HEP2go makes a handout. EasyPhysio follows the patient between two appointments."],
+            heading: "What do the alternatives cost for 1 and 5 therapists?",
+            paragraphs: [
+              "Yearly prices before tax, at the annual rate where there is one. HEP2go comes from its page read on 25 December 2026, the others from their own pages on 26 December 2026.",
+              "The Physitrack figures take the US$23.99 monthly price with its 10% annual discount. Prices can change, so check before you budget.",
+            ],
             table: {
-              columns: ["Criterion", "HEP2go", "EasyPhysio"],
+              columns: ["Tool", "1 therapist", "5 therapists", "5 therapists, 5 years"],
               rows: [
-                ["Price for the therapist", "$0, or $7 a month for Pro", "€0"],
-                ["Price for the patient", "No price shown", "€{low} to €{high} a month, plus their physio's program, after a {trial}-day trial"],
-                ["On the patient's phone", "Pro version", "Yes, guided session with video"],
-                ["Sessions done and pain", "Not mentioned on the plans page", "Yes"],
-                ["Languages", "English, automatic translation in Pro", "English, French, German and Dutch"],
-                ["Trying it", "Free account", "[Demo](/demo) with no sign-up"],
+                ["HEP2go Pro", "US$70", "Group rates not published", "Ask HEP2go"],
+                ["MoveHealth (VALD)", "Free, as advertised", "Free, as advertised", "Free at today's terms"],
+                ["Exercise Pro Live", "US$134", "US$445", "US$2,225"],
+                ["SimpleSet", "US$154", "US$769", "US$3,846"],
+                ["Physitrack (US price)", "about US$259", "about US$1,295", "about US$6,477"],
+                ["EasyPhysio (ours)", "€0", "€0", "€0"],
               ],
             },
           },
           {
-            heading: "When should you stay with HEP2go?",
-            paragraphs: ["HEP2go is the better choice if:"],
+            heading: "Who should pick which HEP2go alternative?",
+            paragraphs: [
+              "We make EasyPhysio, so weigh our row with that in mind.",
+            ],
+            table: {
+              columns: ["Your need", "Pick", "Why"],
+              rows: [
+                ["Paper only", "Stay with HEP2go", "The free plan prints"],
+                ["Free with a patient app", "[MoveHealth](/guides/alternative-movehealth)", "Over 7,000 exercises advertised"],
+                ["Video plus monitoring", "Exercise Pro Live", "RTM on every plan"],
+                ["Outcome measures and clinic software", "[SimpleSet](/guides/alternative-simpleset)", "Connects to Jane"],
+                ["Many languages for patients", "[Physitrack](/guides/alternative-physitrack)", "Large library, check the languages"],
+                ["No software cost, paid follow-up", "EasyPhysio (ours)", "Patients pay for access"],
+              ],
+            },
+          },
+          {
+            heading: "When does a handout stop being enough?",
+            paragraphs: [
+              "Usually when you see patients less often. A sheet cannot tell you that someone stopped on day three because it hurt, and you find out two weeks later. If that sounds familiar, look for a tool that records sessions.",
+              "In EasyPhysio, the patient follows a filmed session on their phone, marks it done and rates their pain. You see both and can change the program before the next visit. You can exchange messages too. There is no video call and no US billing for remote monitoring.",
+            ],
+          },
+          {
+            heading: "What does EasyPhysio cost, and who pays?",
+            paragraphs: [
+              "You pay nothing. A patient who chooses follow-up pays €{low} to €{high} a month for app access, depending on commitment, after a {trial}-day trial. You can also charge for your program, €{kine} a month by default, or set it to zero. We take no commission.",
+              "The library is about 100 filmed exercises plus your own videos, so check that yours are there in the [demo](/demo), which needs no sign-up. The interface is in English, French, German, Dutch and Japanese. We offer no HIPAA business associate agreement, so it is not for US clinics covered by that law. Prices and rules differ by country; for example, see [our New Zealand page](/en/home-exercise-software/new-zealand).",
+            ],
+          },
+          {
+            heading: "How to move patients off HEP2go",
+            paragraphs: [
+              "Because HEP2go centres on handouts, moving is mostly rebuilding, not transferring data.",
+              "Example of a message to adapt:",
+              "Example: \"Next time we meet, I will put your exercises on your phone. Keep your paper sheet until then. There is nothing to do before the visit.\"",
+            ],
             bullets: [
-              "you mostly hand out paper sheets;",
-              "you want the patient to pay nothing;",
-              "you need a larger library than ours.",
+              "Print or save your routines as PDFs before cancelling Pro, since the free plan keeps only 2 saved routines.",
+              "List the exercises you use most and look for them in the new tool.",
+              "Rebuild your top five programs first.",
+              "Keep patients on their paper sheet until their next visit.",
+              "Then open the new program on their phone together.",
             ],
           },
           {
-            heading: "When does EasyPhysio make more sense?",
+            heading: "Staying on paper?",
             paragraphs: [
-              "When a handout is no longer enough: you want to know whether the session was done and whether it hurt, then change the program remotely.",
-              "The therapist pays nothing. A patient who subscribes pays for the app and for their physio's program (€{kine} a month by default, price set by the physio, no commission). Details are on the [pricing page](/tarifs). For local rules, see [UK](/home-exercise-software/uk), [Ireland](/home-exercise-software/ireland), [US](/home-exercise-software/us), [Australia](/home-exercise-software/australia), [Canada](/home-exercise-software/canada), [New Zealand](/home-exercise-software/new-zealand) and [Singapore](/home-exercise-software/singapore). In the US, we don't offer a BAA.",
-            ],
-          },
-          {
-            heading: "What about the other tools?",
-            paragraphs: [
-              "The [HEP software comparison](/guides/comparatif-logiciel-exercices-kine) lists ten tools with prices read on each vendor's site. To stay on paper, our [blank printable sheet](/guides/fiche-exercices-kine-imprimer-pdf) is free, with no sign-up.",
+              "You can print our [blank exercise sheet](/guides/fiche-exercices-kine-imprimer-pdf) for free, with no sign-up, or pick one of the [patient handouts](/fiches-patients). For more tools, see the [full price comparison](/guides/comparatif-logiciel-exercices-kine). Local pages: [UK](/en/home-exercise-software/uk), [Ireland](/en/home-exercise-software/ireland), [US](/en/home-exercise-software/us), [Australia](/en/home-exercise-software/australia) and [Canada](/en/home-exercise-software/canada).",
             ],
           },
         ],
         sources: [
-          { label: "HEP2go: plans and prices (official page, checked 22/12/2026)", url: "https://www.hep2go.com/register_options.php" },
+          {
+            label: "HEP2go: plans and prices (read 25/12/2026)",
+            url: "https://www.hep2go.com/register_options.php",
+          },
+          {
+            label: "Exercise Pro Live: pricing (read 26/12/2026)",
+            url: "https://www.exerciseprolive.com/hep-software-pricing/",
+          },
+          {
+            label: "SimpleSet: pricing (read 26/12/2026)",
+            url: "https://www.simpleset.net/pricing",
+          },
+          {
+            label: "Physitrack: pricing (read 26/12/2026)",
+            url: "https://www.physitrack.com/pricing",
+          },
+          {
+            label: "VALD: MoveHealth product page (read 26/12/2026)",
+            url: "https://valdperformance.com/products/movehealth",
+          },
         ],
       },
     },
@@ -2989,226 +3969,273 @@ export const GUIDES: Guide[] = [
     slug: "alternative-simpleset",
     "audience": "kine",
     "published": "2026-12-09",
-    "updated": "2026-12-25",
+    "updated": "2026-12-26",
     "text": {
       "fr": {
-        "title": "Alternative gratuite à SimpleSet pour les kinés",
-        summary: "EasyPhysio est une alternative gratuite à SimpleSet : SimpleSet coûte 14,24 $ US par praticien et par mois, EasyPhysio ne coûte rien au kiné, sans limite de patients.",
+        title:
+          "Alternative gratuite à SimpleSet pour les kinés",
+        summary:
+          "EasyPhysio, que nous éditons, est une alternative gratuite à SimpleSet pour le kiné, car c'est le patient qui paie. SimpleSet coûte 14,24 $ US par praticien et par mois, ou 12,82 $ US en paiement annuel (10 % de remise), soit environ 154 $ US par an. Il reste un bon choix si votre cabinet tourne sur Jane ou veut une très grande bibliothèque.",
         faq: [
-          { q: "Combien coûte SimpleSet ?", a: "Selon sa page de prix relevée le 25/12/2026 : 14,24 $ US par praticien et par mois (formule Standard, 1 à 15 praticiens), 10 % de remise en annuel." },
-          { q: "SimpleSet est-il gratuit ?", a: "Seulement pour les étudiants. Pour les kinés en exercice, il y a un essai de 14 jours avec carte bancaire. EasyPhysio est gratuit pour le kiné." },
-          { q: "SimpleSet est-il en français ?", a: "Oui, SimpleSet est disponible en 12 langues dont le français. EasyPhysio est en français, en anglais, en allemand et en néerlandais." },
-        ],
-        "description": "SimpleSet coûte 14,24 $ US par praticien et par mois. EasyPhysio est gratuit pour le kiné, sans limite de patients. Les différences, honnêtement.",
-        "sections": [
           {
-            "heading": "SimpleSet, en bref",
-            "paragraphs": [
-              "SimpleSet est un logiciel canadien de programmes d'exercices, disponible en 12 langues dont le français. Selon l'éditeur : mesures de résultats, vos propres photos et exercices, partage au sein de l'équipe, bibliothèques spécialisées (pédiatrie, périnatalité, amputés, yoga…) et synchronisation avec le logiciel Jane.",
-              "Sur sa page de prix, relevée le 25 décembre 2026 : formule Standard (1 à 15 praticiens) à 14,24 $ US par praticien et par mois, 10 % de remise en annuel ; au-delà de 15 praticiens, sur devis. Essai de 14 jours avec carte bancaire ; gratuit pour les étudiants, pas de formule gratuite pour les kinés en exercice."
-            ]
+            q: "SimpleSet est-il gratuit ?",
+            a: "Sa page de prix le propose gratuitement aux étudiants. Les kinés en exercice ont un essai de 14 jours qui demande une carte bancaire.",
           },
           {
-            "heading": "SimpleSet et EasyPhysio, point par point",
-            "paragraphs": ["SimpleSet se paie par praticien ; avec EasyPhysio, le kiné ne paie rien. Les données de santé d'EasyPhysio sont hébergées en France chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds)."],
+            q: "Combien de praticiens la formule Standard accepte-t-elle ?",
+            a: "De un à quinze. Au-delà, une offre Enterprise sur devis prévoit un tarif dégressif et un accompagnement.",
+          },
+          {
+            q: "SimpleSet a-t-il une application patient ?",
+            a: "Oui, sur iOS et Android. Il propose aussi un portail patient et l'envoi par e-mail ou en PDF imprimé.",
+          },
+          {
+            q: "SimpleSet est-il en français ?",
+            a: "Oui. Il affiche aussi l'anglais, l'allemand, le japonais et d'autres langues. EasyPhysio existe en français, anglais, allemand, néerlandais et japonais.",
+          },
+          {
+            q: "SimpleSet respecte-t-il les règles de confidentialité ?",
+            a: "Sa page de questions dit qu'il est conçu pour HIPAA, PIPEDA et le RGPD, avec un rapport SOC 2 Type II. Demandez les documents utiles à votre cabinet.",
+          },
+        ],
+        description:
+          "Alternative à SimpleSet : coût pour 1 et 5 kinés sur un an et cinq ans, quel outil choisir selon votre besoin, et comment transférer vos patients.",
+        seoTitle:
+          "Alternative à SimpleSet : prix et version gratuite kiné",
+        seoDescription:
+          "Alternative à SimpleSet en 2026 : coût pour 1 et 5 kinés, outil à choisir selon votre cabinet, et méthode pour transférer vos patients sans les perdre.",
+        sections: [
+          {
+            heading: "Combien paient 1 et 5 kinés sur un an et cinq ans ?",
+            paragraphs: [
+              "Totaux calculés à partir des prix lus sur les pages des éditeurs le 26/12/2026, hors taxes, au tarif annuel quand il existe. Les devises diffèrent. Le total sur cinq ans suppose des prix inchangés.",
+              "Au mois, SimpleSet revient à environ 171 $ US par an pour un praticien et 854 $ US pour cinq. MedBridge ajoute un quota de programmes : voyez nos [alternatives à MedBridge](/guides/alternative-medbridge).",
+            ],
             table: {
-              columns: ["Critère", "SimpleSet", "EasyPhysio"],
+              columns: ["Outil", "1 praticien, 1 an", "5 praticiens, 1 an", "5 praticiens, 5 ans"],
               rows: [
-                ["Prix pour le kiné", "14,24 $ US par praticien et par mois (1 à 15 praticiens)", "0 €"],
-                ["Au-delà de 15 praticiens", "Sur devis", "0 €"],
-                ["Essayer", "14 jours, avec carte bancaire", "[Démo](/demo) sans inscription, puis compte gratuit sans limite de durée"],
-                ["Langues", "12, dont le français", "Français et anglais"],
-                ["Bibliothèques spécialisées", "Pédiatrie, périnatalité, amputés, yoga…", "Non"],
-                ["Connexion à un logiciel de cabinet", "Jane", "Non"],
+                ["SimpleSet", "154 $ US", "769 $ US", "3 846 $ US"],
+                ["Exercise Pro Live", "134 $ US", "445 $ US", "2 225 $ US"],
+                ["Phydeo", "190 $ CA", "950 $ CA", "4 750 $ CA"],
+                ["MedBridge Care Essentials", "Non vendu", "845 $ US", "4 225 $ US"],
+                ["EasyPhysio (le nôtre)", "0 €", "0 €", "0 €"],
               ],
             },
           },
           {
-            "heading": "Qui paie, avec chaque outil",
-            "paragraphs": [
-              "Avec SimpleSet, le coût suit la taille de l'équipe : à 14,24 $ US par praticien et par mois, un cabinet de 4 praticiens paie 683,52 $ US par an, ou 615,17 $ US avec la remise annuelle de 10 %.",
-              "Avec EasyPhysio, ajouter un kiné au cabinet ne coûte rien. Le coût est porté par les patients qui souscrivent au suivi : l'application ({low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai) et le programme facturé par leur kiné ({kine} € par mois par défaut, prix fixé par le kiné), qui revient en entier au kiné."
-            ]
+            heading: "Quelle alternative à SimpleSet pour quel cabinet ?",
+            paragraphs: [
+              "Le prix est rarement la seule raison de changer. Partez de ce qui vous gêne aujourd'hui.",
+              "Le détail est dans nos pages sur les [alternatives à HEP2go](/guides/alternative-hep2go), [Physitrack](/guides/alternative-physitrack) et [Wibbi](/guides/alternative-wibbi-physiotec).",
+            ],
+            table: {
+              columns: ["Votre besoin", "À regarder", "Bon à savoir"],
+              rows: [
+                ["Imprimer une fiche de temps en temps", "HEP2go", "La version gratuite imprime seulement, 2 modèles"],
+                ["Payer moins pour une équipe", "Exercise Pro Live", "79 $ US par utilisateur et par an de 6 à 10"],
+                ["Filmer vos propres exercices", "Phydeo", "Essai de 30 jours sans carte"],
+                ["Une bibliothèque plus grande", "Physitrack ou Wibbi", "Vérifiez les langues et le prix"],
+                ["Un essai sans carte bancaire", "Rehab My Patient", "Dès 123,34 £ par an pour un praticien"],
+                ["Des formations pour kinés aux États-Unis", "MedBridge", "Formules cabinet à partir de deux postes"],
+                ["Aucun coût logiciel pour le cabinet", "EasyPhysio (le nôtre)", "Le patient paie l'accès"],
+              ],
+            },
           },
           {
-            "heading": "Ce que SimpleSet fait mieux",
-            "paragraphs": [
-              "SimpleSet propose des bibliothèques spécialisées que nous n'avons pas, des mesures de résultats intégrées, 12 langues et la synchronisation avec Jane, très utilisé au Canada. EasyPhysio a une bibliothèque plus courte, centrée sur des exercices filmés, en français, en anglais, en allemand et en néerlandais. Pour un cabinet canadien déjà sur Jane, SimpleSet est un choix cohérent."
-            ]
+            heading: "Qui paie quand le kiné ne paie rien ?",
+            paragraphs: [
+              "Avec EasyPhysio, ce sont vos patients. Il faut le savoir avant de vous inscrire. Le patient qui choisit le suivi paie l'accès à l'application : {low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai. Vous pouvez aussi faire payer votre programme, {kine} € par mois par défaut, ou le mettre à zéro. Cet argent arrive sur votre compte, sans commission.",
+              "L'outil ne fait pas de consultation vidéo, ne sert pas à facturer le suivi à distance aux États-Unis et ne propose pas d'accord HIPAA. Si vous préférez que le patient ne paie rien, un outil facturé au praticien comme SimpleSet vous conviendra mieux.",
+            ],
           },
           {
-            "heading": "Essayer EasyPhysio",
-            "paragraphs": [
-              "Pour voir les consignes telles que vos patients les liront, ouvrez la [démo](/demo) : des patients fictifs, aucun compte à créer. Les autres options et leurs prix sont dans le [comparatif des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine), dont [Physitrack](/guides/alternative-physitrack)."
-            ]
-          }
+            heading: "Quand garder SimpleSet ?",
+            paragraphs: [
+              "Nous ne changerions pas dans ces cas :",
+            ],
+            bullets: [
+              "vous prenez vos rendez-vous et vos notes dans Jane, Cliniko, coreplus, Nookal, PracSuite, Juvonno ou Epic, que SimpleSet relie et pas nous ;",
+              "vous voulez une très grande bibliothèque : SimpleSet annonce près de 10 000 exercices en 4K, nous en avons environ 100 filmés, plus vos vidéos ;",
+              "vous voulez des questionnaires de résultats dans le même outil ;",
+              "vos patients ont besoin d'une langue que nous n'avons pas, comme l'espagnol, l'italien, le chinois ou le coréen.",
+            ],
+          },
+          {
+            heading: "Comment transférer vos patients depuis SimpleSet ?",
+            paragraphs: [
+              "Changez à un moment naturel, au prochain rendez-vous, et gardez l'ancien compte jusque-là.",
+              "Notre [démo](/demo) montre les côtés kiné et patient avec des patients fictifs, sans inscription. Un message à copier :",
+              "Exemple : « Je change l'outil qui envoie vos exercices. Continuez votre programme actuel jusqu'à notre rendez-vous. Nous installerons le nouveau ensemble. »",
+              "Pour un patient qui préfère le papier en attendant, utilisez nos [fiches d'exercices vierges](/fiches-patients). Les autres options sont dans le [comparatif des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine).",
+            ],
+            bullets: [
+              "Listez les programmes que vous réutilisez et leurs exercices.",
+              "Vérifiez qu'ils existent dans le nouvel outil. Dix manquants sur trente, c'est une raison de renoncer.",
+              "Demandez à SimpleSet comment exporter vos vidéos et vos dossiers avant de résilier. Nous n'avons trouvé aucune méthode d'export sur ses pages publiques.",
+              "Enregistrez en PDF les programmes en cours, par précaution.",
+              "Ouvrez un programme test sur votre téléphone, comme le ferait un patient.",
+            ],
+          },
         ],
-        "sources": [
+        sources: [
           {
-            "label": "SimpleSet : tarifs (page officielle, consultée le 25/12/2026)",
-            "url": "https://www.simpleset.net/pricing"
-          }
-        ]
+            label: "SimpleSet : tarifs (lu le 26/12/2026)",
+            url: "https://www.simpleset.net/pricing",
+          },
+          {
+            label: "SimpleSet : questions fréquentes (lu le 26/12/2026)",
+            url: "https://simpleset.net/faqs",
+          },
+          {
+            label: "Exercise Pro Live : tarifs (lu le 26/12/2026)",
+            url: "https://www.exerciseprolive.com/hep-software-pricing/",
+          },
+          {
+            label: "MedBridge : tarifs cabinets (lu le 26/12/2026)",
+            url: "https://www.medbridge.com/pricing/business",
+          },
+          {
+            label: "Phydeo : présentation et prix (lu le 26/12/2026)",
+            url: "https://phydeo.com/",
+          },
+          {
+            label: "Rehab My Patient : tarifs (lu le 26/12/2026)",
+            url: "https://www.rehabmypatient.com/pricing",
+          },
+        ],
       },
       en: {
-        "title": "SimpleSet alternatives in 2026 for small physio clinics",
-        "seoTitle": "SimpleSet alternatives in 2026: prices for small clinics",
-        "seoDescription": "SimpleSet costs US$14.24 per clinician a month. What 1, 4 and 10 clinicians pay with SimpleSet and its alternatives, and which trials need no card.",
-        "summary": "SimpleSet costs US$14.24 per clinician a month, or about US$154 a year with the yearly discount. Exercise Pro Live is cheaper for a team (US$89 per clinician a year for 2 to 5 users), and HEP2go is free if you only print. EasyPhysio, ours, is free for the physio because the patient pays for access. If your clinic runs on Jane, SimpleSet is probably still the better fit.",
-        "faq": [
+        title:
+          "SimpleSet alternatives in 2026 for small physio clinics",
+        seoTitle:
+          "SimpleSet alternatives in 2026: prices for small clinics",
+        seoDescription:
+          "SimpleSet alternative prices for 2026: yearly cost for 1 and 5 clinicians, who should pick which tool, and how to move your patients without losing them.",
+        summary:
+          "A SimpleSet alternative is worth a look if you want to pay less for a team or nothing at all. SimpleSet costs US$14.24 per clinician a month, or US$12.82 when billed yearly (10% off), about US$154 a year. Exercise Pro Live is cheaper for five users, and EasyPhysio, which we make, is free for the physio because the patient pays.",
+        faq: [
           {
-            "q": "How much does SimpleSet cost?",
-            "a": "US$14.24 per clinician a month for 1 to 15 clinicians, with 10% off when you pay yearly, according to its pricing page on 25 December 2026. Larger teams get a quote. Some software directories show other prices."
+            q: "Is SimpleSet free?",
+            a: "Its pricing page offers it free to students. Working clinicians get a 14-day trial that asks for a credit card.",
           },
           {
-            "q": "Is SimpleSet free?",
-            "a": "Only for students. Working clinicians get a 14-day trial, and it asks for a credit card."
+            q: "How many clinicians can the Standard plan hold?",
+            a: "One to fifteen. Larger organizations are quoted an Enterprise plan with volume pricing and onboarding.",
           },
           {
-            "q": "Which SimpleSet alternatives have a trial without a card?",
-            "a": "Rehab My Patient (14 days) and Phydeo (30 days) both say no card is needed. EasyPhysio has a demo you can open without an account."
+            q: "Does SimpleSet have a patient app?",
+            a: "Yes, for iOS and Android. It also offers a client portal and lets you share programs by email or printed PDF.",
           },
           {
-            "q": "Does SimpleSet work with Jane?",
-            "a": "Yes. SimpleSet announces a sync with Jane on its website. EasyPhysio does not connect to Jane."
+            q: "Which languages does SimpleSet list?",
+            a: "English, French, Icelandic, Spanish, Portuguese, German, Italian, Greek, Japanese, Chinese and Korean. EasyPhysio is in English, French, German, Dutch and Japanese.",
           },
           {
-            "q": "Which alternatives work in French?",
-            "a": "SimpleSet itself does: it lists 12 languages, including French. EasyPhysio is fully available in English, French, German and Dutch."
-          }
+            q: "Does SimpleSet meet privacy rules?",
+            a: "Its FAQ says it is built to meet HIPAA, PIPEDA and GDPR, with a SOC 2 Type II report. Ask for the documents your clinic needs.",
+          },
         ],
-        "description": "What SimpleSet and its alternatives cost for 1, 4 and 10 clinicians, which ones you can try without a card, and when to keep SimpleSet.",
-        "sections": [
+        description:
+          "SimpleSet alternative prices for 1 and 5 clinicians over one and five years, who should pick which, and how to move your patients to another tool.",
+        sections: [
           {
-            "heading": "What 1, 4 or 10 clinicians pay in a year",
-            "paragraphs": [
-              "We worked out these yearly totals from the prices on each vendor's own page, read between 22 and 25 December 2026. They are before tax and use the yearly price when there is one. We make EasyPhysio, so it comes last."
+            heading: "What do 1 and 5 clinicians pay over one and five years?",
+            paragraphs: [
+              "Totals come from prices read on each vendor's page on 26 December 2026, before tax, at the yearly rate where there is one. Currencies differ. Five years assumes prices do not change.",
+              "Billed monthly, SimpleSet comes to about US$171 a year for one clinician and US$854 for five. MedBridge Care Essentials also includes a program quota: see [MedBridge alternatives](/guides/alternative-medbridge).",
             ],
-            "table": {
-              "columns": [
-                "Tool",
-                "1 clinician",
-                "4 clinicians",
-                "10 clinicians"
+            table: {
+              columns: ["Tool", "1 clinician, 1 year", "5 clinicians, 1 year", "5 clinicians, 5 years"],
+              rows: [
+                ["SimpleSet", "US$154", "US$769", "US$3,846"],
+                ["Exercise Pro Live", "US$134", "US$445", "US$2,225"],
+                ["Phydeo", "CA$190", "CA$950", "CA$4,750"],
+                ["MedBridge Care Essentials", "Not sold", "US$845", "US$4,225"],
+                ["EasyPhysio (ours)", "€0", "€0", "€0"],
               ],
-              "rows": [
-                [
-                  "SimpleSet",
-                  "US$154",
-                  "US$615",
-                  "US$1,538"
-                ],
-                [
-                  "Exercise Pro Live",
-                  "US$134",
-                  "US$356",
-                  "US$790"
-                ],
-                [
-                  "MedBridge Care Essentials",
-                  "Not sold",
-                  "US$676",
-                  "US$1,690"
-                ],
-                [
-                  "EasyPhysio (ours)",
-                  "€0",
-                  "€0",
-                  "€0"
-                ]
-              ]
-            }
+            },
           },
           {
-            "heading": "Who pays when the physio pays nothing?",
-            "paragraphs": [
-              "With EasyPhysio, your patients do, and you should know that before you sign up. A patient who chooses follow-up pays for app access: €{low} to €{high} a month depending on commitment, after a {trial}-day trial.",
-              "You can also charge for the program itself, €{kine} a month by default, or set it to zero. That money goes to your own account and we take no commission. If you would rather not ask patients to pay anything, a per-clinician tool like SimpleSet suits you better."
-            ]
-          },
-          {
-            "heading": "Which alternative for which clinic?",
-            "paragraphs": [
-              "Price is rarely the only reason to switch. Start from what bothers you today:"
+            heading: "Which SimpleSet alternative suits which clinic?",
+            paragraphs: [
+              "Price is rarely the only reason to switch. Start from what bothers you today.",
+              "Details are in our pages on [HEP2go alternatives](/guides/alternative-hep2go), [Physitrack pricing](/guides/alternative-physitrack) and [Wibbi](/guides/alternative-wibbi-physiotec).",
             ],
-            "table": {
-              "columns": [
-                "What you want",
-                "Look at",
-                "Good to know"
+            table: {
+              columns: ["What you want", "Look at", "Good to know"],
+              rows: [
+                ["To print handouts now and then", "HEP2go", "Free version prints only, with 2 saved routines"],
+                ["A lower price for a team", "Exercise Pro Live", "US$79 per user a year for 6 to 10 users"],
+                ["To film your own exercises", "Phydeo", "30-day trial with no card"],
+                ["A larger or specialist library", "Physitrack or Wibbi", "Check languages and price before moving"],
+                ["A UK tool with a no-card trial", "Rehab My Patient", "From £123.34 a year for one practitioner"],
+                ["Courses for US clinicians", "MedBridge", "Practice plans start at two seats"],
+                ["No software cost for the clinic", "EasyPhysio (ours)", "Patients pay for access"],
               ],
-              "rows": [
-                [
-                  "To print handouts now and then",
-                  "HEP2go",
-                  "Free version is print only, with 2 saved routines: see [HEP2go](/guides/alternative-hep2go)"
-                ],
-                [
-                  "A lower price for a team",
-                  "Exercise Pro Live",
-                  "US$79 per clinician a year for 6 to 10 users"
-                ],
-                [
-                  "To film your own exercises",
-                  "Phydeo",
-                  "CA$190 a year, 30-day trial with no card"
-                ],
-                [
-                  "A bigger library",
-                  "Physitrack or Wibbi",
-                  "See [Physitrack pricing](/guides/alternative-physitrack) and [Wibbi](/guides/alternative-wibbi-physiotec)"
-                ],
-                [
-                  "Courses for US clinicians",
-                  "MedBridge",
-                  "See [MedBridge alternatives](/guides/alternative-medbridge)"
-                ],
-                [
-                  "No software cost for the clinic",
-                  "EasyPhysio (ours)",
-                  "Patients pay for access. English, French, German and Dutch"
-                ]
-              ]
-            }
+            },
           },
           {
-            "heading": "When you should keep SimpleSet",
-            "paragraphs": [
-              "We would not switch if your clinic is in one of these cases:"
+            heading: "Who pays when the physio pays nothing?",
+            paragraphs: [
+              "With EasyPhysio, your patients do. Know that before you sign up. A patient who chooses follow-up pays for app access: €{low} to €{high} a month depending on commitment, after a {trial}-day trial. You can also charge for your program, €{kine} a month by default, or set it to zero. That money goes to your own account and we take no commission.",
+              "You cannot use it to bill US remote monitoring, it offers no video visits, and we do not offer a HIPAA business associate agreement. If you would rather not ask patients to pay, a per-clinician tool like SimpleSet suits you better.",
             ],
-            "bullets": [
-              "you book and chart in Jane, because SimpleSet syncs with it and we don't;",
-              "you treat children, perinatal patients or amputees, because it has dedicated libraries for them;",
-              "your patients need a language other than English, French, German and Dutch;",
-              "you want outcome measures in the same tool."
-            ]
           },
           {
-            "heading": "Try before you move your patients",
-            "paragraphs": [
-              "Pick one patient you know well and rebuild their program in the new tool. Then open it on your own phone, the way they would: is the video clear, and can you tell what to do without the clinic's help?",
-              "Our [demo](/demo) shows both sides, physio and patient, with fictional patients and no sign-up. Our library is still short, so check that yours are there. For local rules in Canada, see [exercise software for Canadian physios](/home-exercise-software/canada); for other tools, the [full price comparison](/guides/comparatif-logiciel-exercices-kine)."
-            ]
-          }
+            heading: "When should you keep SimpleSet?",
+            paragraphs: [
+              "We would not switch in these cases:",
+            ],
+            bullets: [
+              "you book and chart in Jane, Cliniko, coreplus, Nookal, PracSuite, Juvonno or Epic, because SimpleSet connects to them and we do not;",
+              "you need a very large library: SimpleSet advertises nearly 10,000 exercises in 4K, we have about 100 filmed ones plus your own videos;",
+              "you want outcome questionnaires in the same tool;",
+              "your patients need a language we do not have, such as Spanish, Italian, Chinese or Korean.",
+            ],
+          },
+          {
+            heading: "How to move your patients from SimpleSet",
+            paragraphs: [
+              "Move people at a natural point, such as their next appointment, and keep the old account until then.",
+              "Our [demo](/demo) shows the physio and patient sides with fictional patients and no sign-up. A message you could copy:",
+              "Example: \"I am changing the tool that sends your exercises. Keep doing your current program until our appointment. We will set up the new one together.\"",
+              "If a patient prefers paper meanwhile, use our [blank exercise sheets](/fiches-patients). For local questions, see [exercise software for Canadian physios](/en/home-exercise-software/canada), and for other options the [full price comparison](/guides/comparatif-logiciel-exercices-kine).",
+            ],
+            bullets: [
+              "List the programs you reuse and the exercises inside them.",
+              "Check each one exists in the new tool. Ten missing out of thirty is a reason to stop.",
+              "Ask SimpleSet how to export your own videos and patient records before you cancel. We found no export method on its public pages.",
+              "Save printed PDFs of the active programs as a backup.",
+              "Open a test program on your own phone, the way a patient would.",
+            ],
+          },
         ],
-        "sources": [
+        sources: [
           {
-            "label": "SimpleSet: pricing (checked 25/12/2026)",
-            "url": "https://www.simpleset.net/pricing"
+            label: "SimpleSet: pricing (read 26/12/2026)",
+            url: "https://www.simpleset.net/pricing",
           },
           {
-            "label": "Exercise Pro Live: pricing (checked 25/12/2026)",
-            "url": "https://www.exerciseprolive.com/hep-software-pricing/"
+            label: "SimpleSet: frequently asked questions (read 26/12/2026)",
+            url: "https://simpleset.net/faqs",
           },
           {
-            "label": "MedBridge: practice pricing (checked 25/12/2026)",
-            "url": "https://www.medbridge.com/pricing/business"
+            label: "Exercise Pro Live: pricing (read 26/12/2026)",
+            url: "https://www.exerciseprolive.com/hep-software-pricing/",
           },
           {
-            "label": "Rehab My Patient: pricing (checked 22/12/2026)",
-            "url": "https://www.rehabmypatient.com/pricing"
-          }
-        ]
+            label: "MedBridge: practice pricing (read 26/12/2026)",
+            url: "https://www.medbridge.com/pricing/business",
+          },
+          {
+            label: "Phydeo: home page and price (read 26/12/2026)",
+            url: "https://phydeo.com/",
+          },
+          {
+            label: "Rehab My Patient: pricing (read 26/12/2026)",
+            url: "https://www.rehabmypatient.com/pricing",
+          },
+        ],
       }
     }
   },
@@ -3218,146 +4245,293 @@ export const GUIDES: Guide[] = [
     "slug": "kine-sans-ordonnance-acces-direct",
     "audience": "patient",
     "published": "2026-12-09",
-    "updated": "2026-12-20",
+    "updated": "2026-12-26",
     text: {
       fr: {
-        title: "Kiné sans ordonnance : l'accès direct en 2026",
-        description: "Depuis 2023, on peut consulter un kiné sans ordonnance dans certaines structures : jusqu'à 8 séances sans diagnostic médical. Où, combien, et le compte-rendu.",
-        summary: "Oui, on peut aller chez le kiné sans ordonnance dans certains cas : en établissement de santé, en maison ou centre de santé, en équipe de soins coordonnés, et dans les CPTS des départements de l'expérimentation. Sans diagnostic médical préalable, c'est 8 séances au plus, avec un compte-rendu au médecin traitant.",
+        title:
+          "Kiné sans ordonnance : l'accès direct en 2026",
+        description:
+          "Depuis 2023, on peut consulter un kiné sans ordonnance dans certaines structures : jusqu'à 8 séances sans diagnostic médical. Où, pour qui et à quel coût.",
+        summary:
+          "Oui, vous pouvez consulter un kiné sans ordonnance, mais seulement dans certains lieux d'exercice. Sans diagnostic médical préalable, c'est 8 séances au plus. En cabinet libéral hors de ces cadres, il faut toujours une prescription médicale.",
         faq: [
           {
-            q: "Peut-on aller chez le kiné sans ordonnance ?",
-            a: "Oui, en accès direct, quand le kiné exerce en établissement de santé ou médico-social, en maison ou centre de santé, en équipe de soins primaires ou spécialisés, ou dans une CPTS participant à l'expérimentation. Ailleurs, le kiné intervient sur prescription médicale."
+            q: "Un kiné en cabinet libéral isolé peut-il me recevoir sans ordonnance ?",
+            a: "Seulement s'il entre dans un des cadres ci-dessus, comme une CPTS d'un département pilote.",
           },
           {
-            q: "Combien de séances sans ordonnance ?",
-            a: "Sans diagnostic médical préalable, 8 séances au plus par patient, selon l'article L.4321-1 du Code de la santé publique."
+            q: "Et si j'ai déjà un diagnostic ?",
+            a: "Le nombre de séances n'est alors pas plafonné, dans le respect des recommandations de la Haute Autorité de santé (HAS).",
           },
           {
-            q: "Le médecin traitant est-il prévenu ?",
-            a: "Oui : le kiné adresse un bilan initial et un compte-rendu des soins au médecin traitant et au patient, et les reporte dans le dossier médical partagé (DMP)."
-          }
+            q: "Mon médecin traitant est-il prévenu ?",
+            a: "Oui, le kiné adresse le bilan et le compte-rendu à vous et à votre médecin traitant s'il est connu.",
+          },
+          {
+            q: "Le kiné peut-il m'envoyer chez un médecin avant la fin ?",
+            a: "Oui, à tout moment s'il le juge nécessaire, y compris aux urgences.",
+          },
+          {
+            q: "La mutuelle paie-t-elle la franchise ?",
+            a: "Ameli indique que la franchise de 1 € reste à votre charge. Le reste peut être pris en charge par votre complémentaire.",
+          },
         ],
+        seoTitle:
+          "Kiné sans ordonnance : l'accès direct en France en 2026",
+        seoDescription:
+          "Kiné sans ordonnance : possible dans certaines structures, 8 séances sans diagnostic médical. Tableau de décision, les 20 départements pilotes et les coûts.",
         sections: [
           {
-            heading: "Ce que dit la loi",
+            heading: "Faut-il une ordonnance dans votre cas ?",
             paragraphs: [
-              "Depuis la loi du 19 mai 2023 (dite loi Rist), un kinésithérapeute peut, dans certains lieux d'exercice, prendre en charge un patient sans prescription médicale. La règle figure à l'article L.4321-1 du Code de la santé publique."
-            ]
+              "Ceci est un résumé des sources officielles citées en bas de page, pas un conseil juridique. Une CPTS est une communauté professionnelle territoriale de santé, un réseau local de soignants.",
+              "Un « diagnostic médical préalable » peut être par exemple un certificat d'affection de longue durée, un compte-rendu d'urgence ou de chirurgie, ou une ordonnance antérieure liée à la même prise en charge.",
+            ],
+            table: {
+              columns: ["Où exerce le kiné", "Sans ordonnance ?", "Séances"],
+              rows: [
+                ["Établissement de santé public ou privé, établissement social ou médico-social", "Oui", "8 sans diagnostic ; pas de plafond avec un diagnostic"],
+                ["Maison de santé, centre de santé, équipe de soins primaires ou spécialisés", "Oui", "8 sans diagnostic ; pas de plafond avec un diagnostic"],
+                ["Membre d'une CPTS dans un des 20 départements pilotes", "Oui", "8 sans diagnostic ; pas de plafond avec un diagnostic"],
+                ["Cabinet libéral hors de ces cadres", "Non, ordonnance nécessaire", "Selon la prescription"],
+                ["Remplaçant dans l'expérimentation CPTS", "Non, pas d'inscription possible", "Selon la prescription"],
+              ],
+            },
           },
           {
-            heading: "Où l'accès direct est possible",
-            paragraphs: ["L'accès direct concerne les kinés qui exercent :"],
+            heading: "Quels départements pour l'accès direct en CPTS ?",
+            paragraphs: [
+              "L'arrêté du 6 juin 2025 en liste 20 : Aude, Côtes-d'Armor, Deux-Sèvres, Gers, Haute-Corse, Haut-Rhin, Isère, Loiret, Martinique, Mayotte, Meurthe-et-Moselle, Nord, La Réunion, Rhône, Seine-Maritime, Tarn, Var, Vendée, Yonne et Yvelines. Le kiné doit adhérer à une CPTS couvrant l'un d'eux, y exercer et s'inscrire auprès de l'agence régionale de santé (ARS). L'expérimentation dure cinq ans, jusqu'au 31 décembre 2029 selon l'ARS PACA.",
+            ],
+          },
+          {
+            heading: "Que se passe-t-il au bout de 8 séances ?",
+            paragraphs: [
+              "Sans diagnostic préalable, le kiné réalise au plus 8 séances par épisode de soins. Sans amélioration, vous êtes orienté vers votre médecin traitant ou un autre médecin, au plus tard à la fin de ces séances. Le kiné établit un bilan initial et un compte-rendu, adressés à vous et à votre médecin traitant et reportés dans le dossier médical partagé (DMP).",
+            ],
+          },
+          {
+            heading: "Est-ce remboursé ?",
+            paragraphs: [
+              "Pour les CPTS, l'ARS PACA indique que les séances sans ordonnance sont prises en charge dans les mêmes conditions que les séances prescrites. Ameli.fr donne le taux général : 60 % pour la kinésithérapie, avec une franchise de 1 € par séance que la mutuelle ne rembourse pas. Son exemple est une séance pour une entorse à 16,58 €.",
+              "Exemple : notre calcul à partir des chiffres d'ameli, avec huit séances identiques et sans bilan. Les taux diffèrent en affection de longue durée, en accident du travail et pour certains régimes, et certaines personnes sont exonérées de franchise, comme les moins de 18 ans.",
+            ],
+            table: {
+              columns: ["Pour 8 séances de ce type", "Montant"],
+              rows: [
+                ["Total facturé", "132,64 €"],
+                ["60 % pris en charge par l'Assurance Maladie", "79,60 €"],
+                ["Franchise retenue, 8 x 1 €", "8,00 €"],
+                ["Versé à vous", "71,60 €"],
+                ["Reste avant mutuelle", "61,04 €"],
+              ],
+            },
+          },
+          {
+            heading: "Comment l'accès direct s'est mis en place",
+            paragraphs: [
+              "La règle figure à l'article L.4321-1 du Code de la santé publique.",
+            ],
+            table: {
+              columns: ["Date", "Étape"],
+              rows: [
+                ["19 mai 2023", "Loi Rist (n° 2023-379), base de l'accès direct"],
+                ["13 juillet 2023", "Signature de l'avenant 7 à la convention des kinés"],
+                ["22 août 2023", "Entrée en vigueur de l'avenant 7"],
+                ["27 juin 2024", "Décret 2024-618 créant l'expérimentation en CPTS"],
+                ["6 juin 2025", "Arrêté listant les 20 départements"],
+                ["15 juillet 2025", "Le ministère de la Santé annonce le lancement"],
+              ],
+            },
+          },
+          {
+            heading: "Que demander à la prise de rendez-vous ?",
+            paragraphs: [
+              "Entre les séances, votre kiné peut vous confier des [exercices à faire à la maison](/guides/exercices-kine-a-la-maison). Voyez aussi [le remboursement d'une séance de kiné](/guides/remboursement-seance-kine) et [la durée de validité d'une ordonnance](/guides/ordonnance-kine-validite-nombre-seances). En Belgique, les règles diffèrent : lisez [notre page sur la Belgique](/guides/kine-sans-prescription-belgique).",
+              "Message à copier :",
+            ],
             bullets: [
-              "dans un établissement de santé, ou un établissement social ou médico-social ;",
-              "dans une maison de santé ou un centre de santé ;",
-              "au sein d'une équipe de soins primaires ou spécialisés (exercice coordonné) ;",
-              "dans une CPTS participant à l'expérimentation lancée en 2024 (décret du 27 juin 2024), dans 20 départements fixés par un arrêté du 6 juin 2025, dont le Nord, le Rhône, l'Isère, le Var, les Yvelines et La Réunion."
-            ]
+              "« Recevez-vous les patients sans ordonnance ? Dans quel cadre exercez-vous ? Combien vais-je payer et serai-je remboursé ? »",
+            ],
           },
-          {
-            heading: "Combien de séances, et avec quel suivi",
-            paragraphs: [
-              "Sans diagnostic médical préalable, le kiné peut réaliser au plus 8 séances par patient. Il établit un bilan initial et un compte-rendu des soins, qu'il adresse au médecin traitant et au patient et reporte dans le dossier médical partagé (DMP). Si votre situation le demande, il vous oriente vers un médecin.",
-              "Selon l'avenant 7 à la convention des kinés, avec un diagnostic médical déjà posé, il n'y a pas de plafond de séances, dans le respect des recommandations de la HAS."
-            ]
-          },
-          {
-            heading: "Et en dehors de ces cas ?",
-            paragraphs: [
-              "En dehors de ces lieux d'exercice, la prise en charge se fait sur prescription médicale. Pour savoir ce qui est remboursé, voir [le remboursement d'une séance de kiné](/guides/remboursement-seance-kine). Entre les séances, votre kiné peut vous confier vos [exercices à faire à la maison](/guides/exercices-kine-a-la-maison). Pour la durée de validité et le nombre de séances, voir [l'ordonnance de kiné](/guides/ordonnance-kine-validite-nombre-seances).",
-              "Ces informations sont générales et datées : la loi a encore été modifiée en 2026. Votre kiné, votre caisse ou ameli.fr restent les références."
-            ]
-          }
         ],
         sources: [
           {
             label: "Légifrance : article L.4321-1 du Code de la santé publique (consulté le 09/12/2026)",
-            url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054527102"
+            url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054527102",
           },
           {
-            label: "ameli.fr : avenants à la convention des kinés (consulté le 09/12/2026)",
-            url: "https://www.ameli.fr/masseur-kinesitherapeute/textes-reference/convention/avenants"
+            label: "ameli.fr : avenants à la convention des kinés (lu le 26/12/2026)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/textes-reference/convention/avenants",
+          },
+          {
+            label: "ARS PACA : l'accès direct aux masseurs-kinésithérapeutes (lu le 26/12/2026)",
+            url: "https://www.paca.ars.sante.fr/lacces-direct-aux-masseurs-kinesitherapeutes-1",
+          },
+          {
+            label: "Ministère de la Santé : lancement de l'expérimentation en CPTS, 15 juillet 2025 (lu le 26/12/2026)",
+            url: "https://www.sante.gouv.fr/lancement-de-lexperimentation-permettant-lacces-direct-aux-masseurs-kinesitherapeutes-adherant-une-communaute-professionnelle-territoriale-de-sante",
+          },
+          {
+            label: "ameli.fr : tableau des taux de remboursement (lu le 26/12/2026)",
+            url: "https://www.ameli.fr/assure/remboursements/rembourse/tableau-recapitulatif-taux-remboursement",
+          },
+          {
+            label: "ameli.fr : la franchise médicale (lu le 26/12/2026)",
+            url: "https://www.ameli.fr/assure/remboursements/reste-charge/franchise-medicale",
           },
           {
             label: "Légifrance : décret n° 2024-618 du 27 juin 2024 (expérimentation en CPTS)",
-            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049797957"
+            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049797957",
           },
           {
             label: "Légifrance : arrêté du 6 juin 2025 (départements de l'expérimentation)",
-            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051700427"
-          }
-        ]
+            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051700427",
+          },
+        ],
       },
       en: {
-        title: "Seeing a physio without a prescription in France (2026)",
-        description: "Since 2023, you can see a physio without a prescription in some settings in France: up to 8 sessions without a medical diagnosis. Where, how many, and the report.",
-        seoDescription: "Since 2023, some settings in France let you see a physio without a prescription: up to 8 sessions without a medical diagnosis. Where and how many.",
-        summary: "Yes, in France you can see a physio without a prescription in some cases: in a health facility, a health centre or multi-professional practice, a coordinated care team, and in CPTS networks of the pilot départements. Without a prior medical diagnosis, it's 8 sessions at most, with a report to your GP.",
+        title:
+          "Seeing a physio without a prescription in France (2026)",
+        description:
+          "In France you can see a physio without a prescription in some settings: up to 8 sessions without a medical diagnosis. Where, who is eligible and what it costs.",
+        seoDescription:
+          "See a physio without a prescription in France: allowed in some settings, 8 sessions without a diagnosis. Decision table, 20 pilot départements and costs.",
+        summary:
+          "Yes, in France you can see a physio without a prescription in some settings, not everywhere. Without a prior medical diagnosis the limit is 8 sessions. In a private practice outside these settings you still need a doctor's prescription.",
         faq: [
           {
-            q: "Can I see a physio without a prescription in France?",
-            a: "Yes, through direct access, when the physio works in a health or medico-social facility, a health centre or multi-professional practice, a primary or specialised care team, or a CPTS in the pilot. Elsewhere, the physio works on medical prescription."
+            q: "Can a physio in private practice alone see me without a prescription?",
+            a: "Not unless they fall in one of the settings above, such as a CPTS in a pilot département.",
           },
           {
-            q: "How many sessions without a prescription?",
-            a: "Without a prior medical diagnosis, 8 sessions at most per patient, under article L.4321-1 of the Public Health Code."
+            q: "What if I already have a diagnosis?",
+            a: "The number of sessions is then not capped, within good-practice guidelines from the French health authority (HAS).",
           },
           {
             q: "Is my GP informed?",
-            a: "Yes: the physio sends an initial assessment and a care report to your GP and to you, and records them in your shared medical record (DMP)."
-          }
+            a: "Yes, the physio sends the assessment and report to you and your GP if known.",
+          },
+          {
+            q: "Can the physio send me to a doctor before the end?",
+            a: "Yes, at any time if they judge it necessary, including to emergency care.",
+          },
+          {
+            q: "Does a private health insurer pay the franchise?",
+            a: "Ameli says the €1 franchise stays with you. The rest may be covered by your complementary insurance.",
+          },
         ],
+        seoTitle:
+          "Physio without a prescription in France: the 2026 rules",
         sections: [
           {
-            heading: "What the law says",
+            heading: "Do you need a prescription in your case?",
             paragraphs: [
-              "Since the law of 19 May 2023 (the \"Rist law\"), a physiotherapist in France can, in some settings, treat a patient without a medical prescription. The rule is in article L.4321-1 of the Public Health Code."
-            ]
+              "This is a summary of the official sources listed below, not legal advice. CPTS means a local network of health professionals (communauté professionnelle territoriale de santé).",
+              "A \"prior medical diagnosis\" can be, for instance, a long-term illness certificate, an emergency or surgery report, or an earlier prescription linked to the same care.",
+            ],
+            table: {
+              columns: ["Where the physio works", "Without a prescription?", "Sessions"],
+              rows: [
+                ["Public or private health establishment, social or medico-social facility", "Yes", "8 without a diagnosis, no set limit with one"],
+                ["Multi-professional practice, health centre, primary or specialised care team", "Yes", "8 without a diagnosis, no set limit with one"],
+                ["CPTS member in one of the 20 pilot départements", "Yes", "8 without a diagnosis, no set limit with one"],
+                ["Private practice outside these settings", "No, prescription needed", "As prescribed"],
+                ["Locum in the CPTS pilot", "No, locums cannot register", "As prescribed"],
+              ],
+            },
           },
           {
-            heading: "Where direct access applies",
-            paragraphs: ["Direct access concerns physios who work:"],
+            heading: "Which départements are in the CPTS pilot?",
+            paragraphs: [
+              "The order of 6 June 2025 lists 20: Aude, Côtes-d'Armor, Deux-Sèvres, Gers, Haute-Corse, Haut-Rhin, Isère, Loiret, Martinique, Mayotte, Meurthe-et-Moselle, Nord, Réunion, Rhône, Seine-Maritime, Tarn, Var, Vendée, Yonne and Yvelines. The physio must belong to a CPTS covering one of them, practise there and register with the regional health agency (ARS). The pilot runs for five years, until 31 December 2029 according to ARS PACA.",
+            ],
+          },
+          {
+            heading: "What happens after 8 sessions?",
+            paragraphs: [
+              "Without a prior diagnosis, the physio gives at most 8 sessions per episode of care. If there is no improvement, you are referred to your GP or another doctor, at the latest at the end of the 8 sessions. The physio writes an initial assessment and a care report, sent to you and your GP and recorded in your shared medical record (DMP).",
+            ],
+          },
+          {
+            heading: "Is it reimbursed?",
+            paragraphs: [
+              "For the CPTS pilot, ARS PACA states that sessions without a prescription are paid on the same terms as prescribed ones. Ameli.fr gives the general rate: 60% for physiotherapy, with a €1 franchise per session that complementary insurance does not repay. Its example is a sprain session at €16.58.",
+              "Example: our calculation from the ameli figures, assuming eight identical sessions and no assessment fee. Rates differ for long-term illness, work accidents and some other schemes, and some people are exempt from the franchise, such as under-18s.",
+            ],
+            table: {
+              columns: ["For 8 such sessions", "Amount"],
+              rows: [
+                ["Total billed", "€132.64"],
+                ["60% covered by the health insurance", "€79.60"],
+                ["Franchise kept back, 8 x €1", "€8.00"],
+                ["Paid to you", "€71.60"],
+                ["Left before complementary insurance", "€61.04"],
+              ],
+            },
+          },
+          {
+            heading: "How did direct access arrive?",
+            paragraphs: [
+              "The rule is in article L.4321-1 of the Public Health Code.",
+            ],
+            table: {
+              columns: ["Date", "Step"],
+              rows: [
+                ["19 May 2023", "\"Rist law\" (no. 2023-379), basis for direct access"],
+                ["13 July 2023", "Amendment 7 to the physios' national agreement concluded"],
+                ["22 August 2023", "Amendment 7 in force"],
+                ["27 June 2024", "Decree 2024-618 sets up the CPTS pilot"],
+                ["6 June 2025", "Order listing the 20 départements"],
+                ["15 July 2025", "Health ministry announces the pilot launch"],
+              ],
+            },
+          },
+          {
+            heading: "What can you ask when booking?",
+            paragraphs: [
+              "Between sessions, your physio can give you [exercises to do at home](/guides/exercices-kine-a-la-maison). Also see [physio session reimbursement](/guides/remboursement-seance-kine) and [how long a physio prescription lasts](/guides/ordonnance-kine-validite-nombre-seances). Across the border, the rules differ: see [Belgium](/guides/kine-sans-prescription-belgique).",
+              "Copy this message:",
+            ],
             bullets: [
-              "in a health facility, or a social or medico-social facility;",
-              "in a multi-professional practice (maison de santé) or a health centre;",
-              "within a primary or specialised care team (coordinated care);",
-              "in a CPTS taking part in the pilot launched in 2024 (decree of 27 June 2024), in 20 départements set by an order of 6 June 2025, including Nord, Rhône, Isère, Var, Yvelines and La Réunion."
-            ]
+              "\"Do you see patients without a prescription? Which setting are you in? What will I pay, and will it be reimbursed?\"",
+            ],
           },
-          {
-            heading: "How many sessions, with what follow-up",
-            paragraphs: [
-              "Without a prior medical diagnosis, the physio can give at most 8 sessions per patient. They write an initial assessment and a care report, sent to your GP and to you, and recorded in your shared medical record (DMP). If needed, they refer you to a doctor.",
-              "According to amendment 7 of the physios' national agreement, when a medical diagnosis already exists there is no cap on sessions, within HAS guidelines."
-            ]
-          },
-          {
-            heading: "And outside these settings?",
-            paragraphs: [
-              "Outside these settings, care is on medical prescription. For what is reimbursed, see [physio session reimbursement](/guides/remboursement-seance-kine). Between sessions, your physio can give you [exercises to do at home](/guides/exercices-kine-a-la-maison). For how long it is valid and how many sessions it covers, see [the physio prescription](/guides/ordonnance-kine-validite-nombre-seances).",
-              "This is general, dated information: the law was amended again in 2026. Check with your physio, your CPAM or ameli.fr."
-            ]
-          }
         ],
         sources: [
           {
             label: "Légifrance: article L.4321-1, Public Health Code (checked 09/12/2026)",
-            url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054527102"
+            url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054527102",
           },
           {
-            label: "ameli.fr: amendments to the physios' agreement (checked 09/12/2026)",
-            url: "https://www.ameli.fr/masseur-kinesitherapeute/textes-reference/convention/avenants"
+            label: "ameli.fr: amendments to the physios' agreement (in French; read 26/12/2026)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/textes-reference/convention/avenants",
+          },
+          {
+            label: "ARS PACA: direct access to physiotherapists (in French; read 26/12/2026)",
+            url: "https://www.paca.ars.sante.fr/lacces-direct-aux-masseurs-kinesitherapeutes-1",
+          },
+          {
+            label: "French health ministry: launch of the CPTS pilot, 15 July 2025 (in French; read 26/12/2026)",
+            url: "https://www.sante.gouv.fr/lancement-de-lexperimentation-permettant-lacces-direct-aux-masseurs-kinesitherapeutes-adherant-une-communaute-professionnelle-territoriale-de-sante",
+          },
+          {
+            label: "ameli.fr: reimbursement rates (in French; read 26/12/2026)",
+            url: "https://www.ameli.fr/assure/remboursements/rembourse/tableau-recapitulatif-taux-remboursement",
+          },
+          {
+            label: "ameli.fr: the medical franchise (in French; read 26/12/2026)",
+            url: "https://www.ameli.fr/assure/remboursements/reste-charge/franchise-medicale",
           },
           {
             label: "Légifrance: decree no. 2024-618 of 27 June 2024 (CPTS pilot)",
-            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049797957"
+            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049797957",
           },
           {
             label: "Légifrance: order of 6 June 2025 (pilot départements)",
-            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051700427"
-          }
-        ]
+            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051700427",
+          },
+        ],
       }
     }
   },
@@ -3366,173 +4540,205 @@ export const GUIDES: Guide[] = [
     "slug": "ordonnance-kine-validite-nombre-seances",
     "audience": "patient",
     "published": "2026-12-09",
-    "updated": "2026-12-20",
+    "updated": "2026-12-27",
     "text": {
       "fr": {
         "title": "Ordonnance de kiné : validité, séances, changer de kiné",
-        "description": "Une ordonnance de kiné n'a pas de durée de validité réglementaire ; c'est le kiné qui fixe le nombre de séances après son bilan, et vous pouvez changer de kiné avec la même ordonnance.",
-        "seoDescription": "Une ordonnance de kiné n’a pas de durée de validité réglementaire ; le kiné fixe le nombre de séances, et vous pouvez changer de kiné en la gardant.",
-        "summary": "Une ordonnance de kiné n'a pas de durée de validité fixée par la réglementation, mais il est conseillé de ne pas commencer les soins sur une ordonnance de plus d'un an. Le nombre de séances remboursables est fixé par le kiné après son bilan, et il peut renouveler une ordonnance de moins d'un an. Vous pouvez aussi changer de kiné en cours de traitement avec la même ordonnance.",
-        "faq": [
+        description:
+          "Ordonnance de kiné : durée de validité, nombre de séances, accord préalable dès la 16e séance pour une lombalgie, renouvellement et changement de kiné.",
+        "seoDescription": "Ordonnance de kiné : durée de validité, nombre de séances, accord préalable dès la 16e séance pour une lombalgie, renouvellement et changement de kiné.",
+        summary:
+          "Une ordonnance de kiné n'a pas de durée de validité fixée par la réglementation. L'Assurance maladie conseille tout de même de ne pas commencer sur une ordonnance de plus d'un an. Si le médecin n'a pas écrit de nombre de séances, votre kiné le fixe après son bilan. Vous pouvez changer de kiné à tout moment.",
+        faq: [
           {
-            "q": "Combien de temps une ordonnance de kiné est-elle valable ?",
-            "a": "Il n'y a pas de limite réglementaire. Le guide de l'Assurance Maladie conseille seulement de ne pas débuter des soins sur une ordonnance de plus d'un an."
+            q: "Une ordonnance de kiné de plus d'un an est-elle encore valable ?",
+            a: "Aucun texte ne l'interdit, mais l'Assurance maladie recommande de ne pas commencer des soins sur une ordonnance de plus d'un an. Le plus simple est de revoir votre médecin.",
           },
           {
-            "q": "Qui décide du nombre de séances de kiné ?",
-            "a": "Le kiné, à partir de son bilan-diagnostic kinésithérapique, sauf si le médecin a précisé sa prescription : elle s'impose alors au kiné."
+            q: "Le médecin doit-il écrire le nombre de séances ?",
+            a: "Non. S'il ne précise rien, le kiné fixe le nombre de séances après son bilan. S'il écrit un nombre, le kiné le respecte.",
           },
           {
-            "q": "Le kiné peut-il renouveler mon ordonnance ?",
-            "a": "Oui : il peut adapter et renouveler une prescription initiale de moins d'un an, sauf si le médecin s'y est opposé, et il en informe le prescripteur."
+            q: "Peut-on voir un kiné sans ordonnance ?",
+            a: "En règle générale, il faut une ordonnance pour que la séance soit remboursée. Demandez à votre médecin avant le premier rendez-vous, ou à votre kiné s'il reçoit en accès direct.",
           },
           {
-            "q": "Peut-on changer de kiné avec la même ordonnance ?",
-            "a": "Oui, même en cours de traitement. L'ancien kiné doit vous rendre l'ordonnance initiale en indiquant le nombre de séances déjà faites ; le nouveau reprend à partir de là."
-          }
+            q: "Peut-on changer de kiné avec la même ordonnance ?",
+            a: "Oui. Votre ancien kiné vous rend l'original en indiquant les séances déjà faites. Le nouveau kiné réalise celles qui restent.",
+          },
         ],
-        "sections": [
+        sections: [
           {
-            "heading": "Une ordonnance sans date limite… mais pas trop ancienne",
-            "paragraphs": [
-              "La réglementation ne fixe pas de durée de validité à une ordonnance de kinésithérapie. Le guide pratique de l'Assurance Maladie sur la nomenclature des kinés (commission paritaire Auvergne-Rhône-Alpes) conseille toutefois de ne pas commencer un traitement sur une ordonnance de plus d'un an."
-            ]
-          },
-          {
-            "heading": "C'est le kiné qui fixe le nombre de séances",
-            "paragraphs": [
-              "Au début de chaque traitement, le kiné réalise un bilan-diagnostic kinésithérapique. Sauf si le médecin a précisé sa prescription, c'est le kiné qui fixe le nombre de séances remboursables. Pour un traitement de 10 séances ou plus, une fiche de synthèse du bilan est envoyée au médecin prescripteur au début et à la fin."
-            ]
-          },
-          {
-            "heading": "Quand faut-il un accord préalable ?",
-            "paragraphs": [
-              "Pour certaines situations, au-delà d'un nombre de séances, la poursuite des soins demande un accord préalable de l'Assurance Maladie. Exemples donnés par le guide de l'Assurance Maladie :"
+            heading: "Combien de temps une ordonnance de kiné est-elle valable ?",
+            paragraphs: [
+              "Aucun texte ne fixe de limite. Le guide de l'Assurance maladie recommande de ne pas démarrer des soins avec une ordonnance de plus d'un an. Votre état a pu changer, et le bilan de départ ne correspondrait plus.",
             ],
-            "bullets": [
-              "lombalgie commune : à partir de la 16e séance ;",
-              "entorse récente de la cheville : à partir de la 11e séance ;",
-              "après une prothèse totale de genou : à partir de la 26e séance ;",
-              "après une ligamentoplastie du croisé antérieur (LCA) : à partir de la 41e séance."
-            ]
+            table: {
+              columns: ["Votre ordonnance", "Ce que vous pouvez faire"],
+              rows: [
+                ["Moins d'un an, soins pas commencés", "Prendre rendez-vous directement"],
+                ["Moins d'un an, séances terminées", "Demander au kiné s'il peut la renouveler"],
+                ["Plus d'un an, soins pas commencés", "Revoir votre médecin avant de commencer"],
+              ],
+            },
           },
           {
-            "heading": "Changer de kiné avec la même ordonnance",
-            "paragraphs": [
-              "C'est possible à tout moment, y compris au milieu des séances. Un expert d'ameli.fr l'a confirmé à un patient qui avait fait 4 séances sur 10 : l'ancien kiné doit lui remettre l'ordonnance initiale et indiquer le nombre de séances réalisées.",
-              "En pratique :"
+            heading: "Qui décide du nombre de séances ?",
+            paragraphs: [
+              "Le kiné, dans la plupart des cas. Il fait un bilan, puis fixe le nombre et le rythme des séances. Si le médecin a écrit un nombre précis, le kiné le suit.",
+              "À partir de 10 séances, le kiné envoie une fiche de synthèse au médecin, au début et à la fin du traitement. Vous n'avez rien à faire pour cela.",
             ],
-            "bullets": [
-              "demandez l'ordonnance à votre kiné actuel, avec le nombre de séances faites écrit dessus ;",
-              "donnez ce nombre au nouveau kiné dès l'appel : avec 10 séances prescrites et 4 déjà faites, il en reste 6 ;",
-              "si vous suivez un programme d'exercices à la maison, gardez-en une copie pour le montrer au nouveau kiné."
-            ]
           },
           {
-            "heading": "Le renouvellement par le kiné",
-            "paragraphs": [
-              "Le kiné peut adapter et renouveler une prescription initiale de moins d'un an, sauf si le médecin s'y est opposé (article L.4321-1 du Code de la santé publique). Il peut modifier le nombre ou le type de séances, pour la même pathologie, et en informe le prescripteur.",
-              "Pour savoir ce qui est remboursé, voir [le remboursement d'une séance de kiné](/guides/remboursement-seance-kine) ; sans ordonnance, voir [l'accès direct au kiné](/guides/kine-sans-ordonnance-acces-direct). Ces informations sont générales : votre kiné et votre caisse restent les références."
-            ]
-          }
+            heading: "Quand faut-il l'accord préalable de la caisse ?",
+            paragraphs: [
+              "Certaines situations ont un nombre de séances de référence. Au-delà, le kiné demande l'accord de l'Assurance maladie avant de continuer.",
+              "Le kiné s'occupe de la demande. Le guide de la [cotation kiné 2026](/guides/cotation-kine-ngap-2026) donne le code et le tarif de chaque situation.",
+            ],
+            table: {
+              columns: ["Situation", "Accord demandé à partir de"],
+              rows: [
+                ["Entorse récente de la cheville", "la 11e séance"],
+                ["Lombalgie", "la 16e séance"],
+                ["Prothèse totale de genou", "la 26e séance"],
+                ["Ligament croisé antérieur opéré", "la 41e séance"],
+              ],
+            },
+          },
+          {
+            heading: "Le kiné peut-il renouveler l'ordonnance ?",
+            paragraphs: [
+              "Oui. L'article L. 4321-1 du code de la santé publique lui permet d'adapter ou de renouveler une prescription médicale initiale de moins d'un an. Le médecin peut s'y opposer en l'écrivant sur l'ordonnance.",
+              "Demandez-le avant la dernière séance. Vous éviterez une interruption, et parfois un rendez-vous médical.",
+            ],
+          },
+          {
+            heading: "Comment changer de kiné en cours de traitement ?",
+            paragraphs: [
+              "Vous êtes libre de changer à tout moment, sans vous justifier. Les séances restantes suivent l'ordonnance.",
+              "Pour savoir ce que vous aurez à avancer dans le nouveau cabinet, lisez [kiné et tiers payant](/guides/kine-tiers-payant). Pour le tarif, voyez le [prix d'une séance](/guides/prix-seance-kine).",
+            ],
+            bullets: [
+              "Demandez à votre premier kiné l'original de l'ordonnance, avec le nombre de séances déjà faites.",
+              "Vérifiez combien il en reste. Sur 10 séances prescrites et 4 faites, il en reste 6.",
+              "Demandez votre bilan, il fera gagner du temps au suivant.",
+              "Remettez le tout au nouveau kiné, qui refait un point avec vous.",
+            ],
+          },
         ],
-        "sources": [
+        sources: [
           {
-            "label": "ameli.fr : guide pratique de la NGAP en masso-kinésithérapie, V8 du 28/05/2026 (consulté le 09/12/2026)",
-            "url": "https://www.ameli.fr/content/kine-guide-ngap"
+            label: "Guide de la NGAP des masseurs-kinésithérapeutes, ameli.fr (version du 28 mai 2026)",
+            url: "https://www.ameli.fr/content/kine-guide-ngap",
           },
           {
-            "label": "Forum ameli.fr : « Changement de kiné en cours de soins », réponse certifiée du 11/04/2022 (consultée le 20/12/2026)",
-            "url": "https://forum-assures.ameli.fr/questions/2920152-changement-kine-cours-soins"
+            label: "Changement de kiné en cours de soins, forum des assurés ameli (11 avril 2022)",
+            url: "https://forum-assures.ameli.fr/questions/2920152-changement-kine-cours-soins",
           },
           {
-            "label": "Légifrance : article L.4321-1 du Code de la santé publique (consulté le 09/12/2026)",
-            "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054527102"
-          }
-        ]
+            label: "Article L. 4321-1 du code de la santé publique, Légifrance",
+            url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054527102",
+          },
+        ],
       },
       "en": {
         "title": "Physio prescription in France: validity, sessions, switching",
-        "description": "In France, a physio prescription has no regulatory expiry date; the physio sets the number of sessions after their assessment, and you can switch physio on the same one.",
-        "seoDescription": "In France a physio prescription has no legal expiry date; the physio sets the number of sessions, and you can switch physio on the same prescription.",
-        "summary": "In France, a physio prescription has no regulatory expiry date, but it's advised not to start care on a prescription over a year old. The number of reimbursable sessions is set by the physio after their assessment, and they can renew a prescription less than a year old. You can also switch physio mid-treatment on the same prescription.",
-        "faq": [
+        description:
+          "Physio prescription in France: how long it lasts, who sets the number of sessions, prior approval from session 16 for low back pain, and changing physio.",
+        "seoDescription": "Physio prescription in France: how long it lasts, who sets the number of sessions, prior approval from session 16 for low back pain, and changing physio.",
+        summary:
+          "A physio prescription in France has no expiry date set by regulation. The health insurance still advises against starting on one that is more than a year old. If the doctor wrote no number of sessions, your physio sets it after an assessment. You can change physio at any time.",
+        faq: [
           {
-            "q": "How long is a physio prescription valid in France?",
-            "a": "There is no regulatory limit. Health insurance guidance only advises not to start care on a prescription over a year old."
+            q: "Is a physio prescription more than a year old still valid in France?",
+            a: "No text forbids it, but the health insurance advises against starting care on a prescription more than a year old. The simplest step is to see your doctor again.",
           },
           {
-            "q": "Who decides the number of physio sessions?",
-            "a": "The physio, based on their physiotherapy assessment, unless the doctor specified the prescription, in which case it binds the physio."
+            q: "Does the doctor have to write the number of sessions?",
+            a: "No. If nothing is written, the physio sets the number after an assessment. If the doctor wrote a number, the physio respects it.",
           },
           {
-            "q": "Can the physio renew my prescription?",
-            "a": "Yes: they can adapt and renew an initial prescription less than a year old, unless the doctor objected, and they inform the prescriber."
+            q: "Can you see a physio in France without a prescription?",
+            a: "As a rule, you need a prescription for the session to be refunded. Ask your doctor before the first appointment, or ask your physio whether they offer direct access.",
           },
           {
-            "q": "Can I change physio with the same prescription in France?",
-            "a": "Yes, even mid-treatment. Your former physio must give you back the original prescription with the number of sessions already done; the new one carries on from there."
-          }
+            q: "Can I change physio with the same prescription?",
+            a: "Yes. Your former physio returns the original with the sessions already done. The new physio carries out the ones that remain.",
+          },
         ],
-        "sections": [
+        sections: [
           {
-            "heading": "No expiry date, but not too old",
-            "paragraphs": [
-              "French regulations set no validity period for a physiotherapy prescription. The health insurance's practical guide to the physio fee schedule (Auvergne-Rhône-Alpes joint committee) still advises not to start treatment on a prescription over a year old."
-            ]
-          },
-          {
-            "heading": "The physio sets the number of sessions",
-            "paragraphs": [
-              "At the start of each treatment, the physio carries out a physiotherapy diagnostic assessment. Unless the doctor specified the prescription, the physio sets the number of reimbursable sessions. For 10 sessions or more, a summary is sent to the prescribing doctor at the start and at the end."
-            ]
-          },
-          {
-            "heading": "When is prior approval needed?",
-            "paragraphs": [
-              "In some situations, beyond a number of sessions, continuing care needs prior approval from health insurance. Examples from the health insurance guide:"
+            heading: "How long is a physio prescription valid in France?",
+            paragraphs: [
+              "No text sets a limit. The health insurance guide advises against starting care with a prescription more than a year old. Your condition may have changed, and the starting point would no longer be right.",
             ],
-            "bullets": [
-              "common low back pain: from the 16th session;",
-              "recent ankle sprain: from the 11th session;",
-              "after total knee replacement: from the 26th session;",
-              "after ACL reconstruction: from the 41st session."
-            ]
+            table: {
+              columns: ["Your prescription", "What you can do"],
+              rows: [
+                ["Under a year old, care not started", "Book directly"],
+                ["Under a year old, sessions finished", "Ask the physio whether they can renew it"],
+                ["Over a year old, care not started", "See your doctor before you start"],
+              ],
+            },
           },
           {
-            "heading": "Switching physio on the same prescription",
-            "paragraphs": [
-              "You can do it at any time, including halfway through. An ameli.fr expert confirmed it to a patient who had done 4 sessions out of 10: the former physio must hand over the original prescription and state how many sessions were done.",
-              "In practice:"
+            heading: "Who decides the number of sessions?",
+            paragraphs: [
+              "The physio, in most cases. They carry out an assessment, then set the number and pace of sessions. If the doctor wrote a precise number, the physio follows it.",
+              "From 10 sessions, the physio sends the doctor a summary at the start and at the end of care. You have nothing to do for this.",
             ],
-            "bullets": [
-              "ask your current physio for the prescription, with the number of sessions done written on it;",
-              "give that number to the new physio when you call: with 10 sessions prescribed and 4 done, 6 are left;",
-              "if you follow a home exercise programme, keep a copy to show the new physio."
-            ]
           },
           {
-            "heading": "Renewal by the physio",
-            "paragraphs": [
-              "The physio can adapt and renew an initial prescription less than a year old, unless the doctor objected (article L.4321-1 of the Public Health Code). They may change the number or type of sessions, for the same condition, and inform the prescriber.",
-              "For reimbursement, see [physio session reimbursement](/guides/remboursement-seance-kine); without a prescription, see [direct access to a physio](/guides/kine-sans-ordonnance-acces-direct). This is general information: for your own case, ask your physio or your CPAM."
-            ]
-          }
+            heading: "When is prior approval needed?",
+            paragraphs: [
+              "Some conditions have a reference number of sessions. Beyond it, the physio asks the health insurance for approval before going on.",
+              "Your physio handles the request. The [French physio billing table for 2026](/guides/cotation-kine-ngap-2026) gives the code and the rate for each condition.",
+            ],
+            table: {
+              columns: ["Condition", "Approval needed from"],
+              rows: [
+                ["Recent ankle sprain", "session 11"],
+                ["Low back pain", "session 16"],
+                ["Total knee replacement", "session 26"],
+                ["Operated cruciate ligament (ACL)", "session 41"],
+              ],
+            },
+          },
+          {
+            heading: "Can the physio renew the prescription?",
+            paragraphs: [
+              "Yes. Article L. 4321-1 of the French public health code lets a physio adapt or renew an initial medical prescription under a year old. The doctor can object by writing it on the prescription.",
+              "Ask before your last session. You avoid a gap in your care, and sometimes a trip to the doctor.",
+            ],
+          },
+          {
+            heading: "How do you change physio during treatment?",
+            paragraphs: [
+              "You are free to change at any time, without giving a reason. The remaining sessions follow the prescription.",
+              "To know what you will pay upfront in the new practice, read [physio and tiers payant](/guides/kine-tiers-payant). For rates, see the [cost of a session](/guides/prix-seance-kine).",
+            ],
+            bullets: [
+              "Ask your first physio for the original prescription, with the number of sessions already done.",
+              "Check how many are left. With 10 sessions prescribed and 4 done, 6 remain.",
+              "Ask for your assessment, as it saves time for the next physio.",
+              "Give everything to the new physio, who will review your situation with you.",
+            ],
+          },
         ],
-        "sources": [
+        sources: [
           {
-            "label": "ameli.fr: practical guide to the physio fee schedule (NGAP), V8 of 28/05/2026 (checked 09/12/2026)",
-            "url": "https://www.ameli.fr/content/kine-guide-ngap"
+            label: "NGAP guide for physiotherapists, ameli.fr, in French (version of 28 May 2026)",
+            url: "https://www.ameli.fr/content/kine-guide-ngap",
           },
           {
-            "label": "ameli.fr forum: “Changement de kiné en cours de soins”, certified answer of 11/04/2022, in French (checked 20/12/2026)",
-            "url": "https://forum-assures.ameli.fr/questions/2920152-changement-kine-cours-soins"
+            label: "Changing physio during care, ameli forum, in French (11 April 2022)",
+            url: "https://forum-assures.ameli.fr/questions/2920152-changement-kine-cours-soins",
           },
           {
-            "label": "Légifrance: article L.4321-1, Public Health Code (checked 09/12/2026)",
-            "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054527102"
-          }
-        ]
+            label: "Article L. 4321-1 of the French public health code, Légifrance, in French",
+            url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054527102",
+          },
+        ],
       }
     }
   },
@@ -3541,147 +4747,267 @@ export const GUIDES: Guide[] = [
     "slug": "acte-hors-nomenclature-kine",
     "audience": "kine",
     "published": "2026-12-09",
-    "updated": "2026-12-20",
+    "updated": "2026-12-26",
     text: {
       fr: {
         title: "Acte hors nomenclature kiné : ce que dit la règle",
         description: "Un acte hors nomenclature n'est pas remboursé et ne figure pas sur la feuille de soins. Information préalable, tact et mesure, note d'honoraires : les règles.",
-        summary: "Un kiné peut réaliser des actes hors nomenclature s'ils relèvent de sa compétence et sont fondés sur les données actuelles de la science. Ils ne sont pas remboursés, ne figurent pas sur la feuille de soins, et le patient doit en être informé avant ; les honoraires sont fixés avec tact et mesure.",
+        summary:
+          "Un kiné peut proposer un acte hors nomenclature s'il relève de sa compétence et s'appuie sur les données actuelles de la science. Le patient est prévenu avant, paie la totalité et n'est pas remboursé par l'Assurance Maladie. Ni forfait pour un traitement, ni acompte.",
         faq: [
           {
             q: "Un kiné peut-il facturer un acte hors nomenclature ?",
-            a: "Oui, si l'acte relève de sa compétence et est fondé sur les données actuelles de la science. Il n'est pas remboursé par l'Assurance Maladie et ne figure pas sur la feuille de soins."
+            a: "Oui, si l'acte relève de sa compétence et s'appuie sur les données actuelles de la science. Le patient doit être prévenu avant. Le montant ne figure pas sur la feuille de soins.",
           },
           {
-            q: "Faut-il prévenir le patient ?",
-            a: "Oui : le kiné informe le patient, avant, qu'une prestation n'est pas remboursée. L'information doit être écrite dès que les dépassements atteignent 70 € (arrêté du 30 mai 2018)."
+            q: "La mutuelle rembourse-t-elle un acte hors nomenclature ?",
+            a: "Cela dépend du contrat. L'Assurance Maladie ne verse rien ; certaines complémentaires ont leur propre forfait. Le patient pose la question à sa mutuelle avant la séance, puis lui envoie la note d'honoraires.",
           },
           {
-            q: "Peut-on demander un forfait ou un acompte ?",
-            a: "Non : le code de déontologie (article R.4321-98) interdit le forfait pour un traitement et la demande d'acompte, et impose de fixer les honoraires avec tact et mesure."
-          }
+            q: "Faut-il un écrit signé par le patient ?",
+            a: "L'information écrite est obligatoire à partir de 70 € de dépassement (arrêté du 30 mai 2018). En dessous, elle reste une bonne habitude : elle prouve que le patient connaissait le prix.",
+          },
+          {
+            q: "Peut-on vendre un forfait de séances ou demander un acompte ?",
+            a: "Non. L'article R.4321-98 interdit le forfait pour un traitement et la demande d'acompte.",
+          },
+          {
+            q: "Peut-on facturer une séance manquée ?",
+            a: "Le guide NGAP de l'Assurance Maladie, qui cite une circulaire de l'Ordre, exclut l'indemnité pour rendez-vous manqué. Seuls les actes réellement effectués donnent lieu à des honoraires.",
+          },
         ],
+        seoTitle:
+          "Acte hors nomenclature kiné : règles, prix et modèle",
+        seoDescription:
+          "Un acte hors nomenclature kiné n'est pas remboursé. Prix, information écrite dès 70 €, note dès 25 €, acompte interdit : les règles et un modèle à recopier.",
         sections: [
           {
-            heading: "Ce qu'est un acte hors nomenclature",
+            heading: "Acte hors nomenclature : la définition",
             paragraphs: [
-              "Un acte hors nomenclature est un acte qui ne figure pas dans la nomenclature générale des actes professionnels (NGAP). Selon le guide de l'Assurance Maladie sur la NGAP des kinés, le kiné peut le réaliser s'il relève de sa compétence et s'il est fondé sur les données actuelles de la science. Il n'est pas remboursé par l'Assurance Maladie, et les honoraires non remboursables ne doivent pas figurer sur la feuille de soins."
-            ]
+              "Un acte hors nomenclature est un acte absent de la nomenclature générale des actes professionnels (NGAP), la liste des actes que l'Assurance Maladie rembourse. Pour le réaliser, le guide NGAP de l'Assurance Maladie (version du 28 mai 2026) pose deux conditions : l'acte relève de la compétence du kiné, et il est fondé sur les données actuelles de la science.",
+              "Un prix libre n'ouvre donc pas de nouvelles compétences. Une pratique étrangère au métier le reste, même si le patient accepte de payer. Pour les actes qui figurent dans la liste, voyez [la cotation NGAP des kinés](/guides/cotation-kine-ngap-2026).",
+            ],
           },
           {
-            heading: "Les règles sur les honoraires",
-            paragraphs: ["L'article R.4321-98 du Code de la santé publique (code de déontologie des kinés) prévoit notamment :"],
+            heading: "Hors nomenclature ou dépassement : la différence",
+            paragraphs: [
+              "On confond souvent les deux. Un dépassement s'ajoute à une séance qui figure dans la NGAP ; un acte hors nomenclature n'y figure pas du tout.",
+              "Pour le montant de la séance ordinaire et ce que le patient récupère, voyez [le prix d'une séance de kiné](/guides/prix-seance-kine).",
+            ],
+            table: {
+              columns: ["Question", "Séance de la NGAP", "Séance avec dépassement", "Acte hors nomenclature"],
+              rows: [
+                ["Figure dans la NGAP ?", "Oui", "Oui", "Non"],
+                ["Qui fixe le prix ?", "La convention", "Tarif de la convention plus un supplément", "Le kiné, avec tact et mesure"],
+                ["Remboursé par l'Assurance Maladie ?", "Oui, selon les droits du patient", "Le tarif de base, pas le supplément", "Non"],
+                ["Sur la feuille de soins ?", "Oui", "Oui", "Non"],
+              ],
+            },
+          },
+          {
+            heading: "Fixer et encaisser ses honoraires",
+            paragraphs: [
+              "L'article R.4321-98 du Code de la santé publique demande des honoraires fixés avec tact et mesure. Aucun plafond en euros n'est écrit : le kiné doit pouvoir expliquer son prix. Le commentaire publié par l'Ordre précise ce que cela change au quotidien.",
+            ],
             bullets: [
-              "des honoraires fixés avec tact et mesure ;",
-              "l'obligation de répondre à toute demande d'information préalable sur les honoraires ;",
-              "pas de refus de délivrer une note d'honoraires, pas de mode de paiement imposé ;",
-              "l'interdiction du forfait pour un traitement et de l'acompte."
-            ]
+              "Seuls les actes réellement effectués se facturent.",
+              "Le kiné répond à toute demande d'information sur ses honoraires, et les indique sur son site professionnel s'il en a un.",
+              "Il ne peut pas refuser une note d'honoraires.",
+              "Il n'impose pas un mode de paiement unique : les espèces, plus au moins le chèque ou la carte.",
+              "Le forfait pour un traitement et l'acompte sont interdits. Un lot de dix séances payé d'avance pose donc problème.",
+            ],
           },
           {
-            heading: "L'information préalable du patient",
+            heading: "Information écrite et note : les deux seuils",
             paragraphs: [
-              "L'arrêté du 30 mai 2018 (article 7) impose au kiné d'informer le patient, avant, qu'une prestation n'est pas remboursée par la Sécurité sociale. L'information doit être donnée par écrit lorsque les dépassements d'honoraires atteignent 70 €. Pour une prestation non remboursable, une note est due à partir de 25 €."
-            ]
+              "L'arrêté du 30 mai 2018 (article 7) impose de prévenir le patient, avant, qu'une prestation n'est pas remboursée. Deux montants sont à retenir.",
+              "Exemple inventé : une prestation à 40 €. Le patient est prévenu avant et reçoit une note. L'écrit n'est pas imposé par le seuil de 70 €, mais il évite le « on ne me l'avait pas dit ».",
+            ],
+            table: {
+              columns: ["Montant", "Ce que doit faire le kiné"],
+              rows: [
+                ["Quel que soit le prix", "Prévenir avant que la prestation n'est pas remboursée"],
+                ["À partir de 25 €", "Remettre une note pour la prestation non remboursable"],
+                ["À partir de 70 € de dépassement", "Donner l'information par écrit"],
+              ],
+            },
           },
           {
             heading: "Un modèle d'information à recopier",
             paragraphs: [
-              "À remettre avant la première séance ou le premier paiement. Par écrit dans tous les cas : la règle l'impose à partir de 70 € de dépassement, mais une trace évite les malentendus. Faites-le relire par votre conseil départemental de l'Ordre."
+              "À remettre avant la première séance et avant tout paiement. Faites-le relire par votre conseil départemental de l'Ordre avant de l'utiliser.",
             ],
-            bullets: ["« Je vous propose : [la prestation, en mots simples]. »", "« Cette prestation ne figure pas dans la nomenclature. Elle n'est pas remboursée par l'Assurance Maladie. »", "« Son prix est de [montant] €, à régler [quand]. Elle est facultative : la refuser ne change rien à vos séances prescrites. »", "« Une note d'honoraires vous sera remise. »", "« Date, nom du patient, signature. »"]
+            bullets: [
+              "« Je vous propose : [la prestation, en mots simples]. »",
+              "« Cette prestation ne figure pas dans la nomenclature. Elle n'est pas remboursée par l'Assurance Maladie. »",
+              "« Son prix est de [montant] €, à régler [quand]. Elle est facultative : la refuser ne change rien à vos séances prescrites. »",
+              "« Une note d'honoraires vous sera remise. »",
+              "« Date, nom du patient, signature. »",
+            ],
+          },
+          {
+            heading: "Au cabinet : séparer les deux activités",
+            paragraphs: [
+              "Le guide de l'Assurance Maladie rappelle que proposer des actes hors nomenclature oblige à s'organiser : le cabinet, la publicité et l'information du patient sont concernés. En pratique, trois habitudes aident.",
+            ],
+            bullets: [
+              "Un créneau à part dans l'agenda, pour qu'une séance prescrite ne se transforme pas en prestation payante.",
+              "Une note séparée, sans aucun montant hors nomenclature sur la feuille de soins.",
+              "Un prix affiché dans la salle d'attente et sur le site, identique à celui annoncé au patient.",
+            ],
           },
           {
             heading: "Le cas du suivi entre les séances",
             paragraphs: [
-              "Le suivi d'un programme d'exercices à distance n'est pas un acte de la nomenclature. Avec EasyPhysio, le patient accepte par écrit le prix du programme fixé par son kiné avant tout paiement, et le kiné reçoit une note d'honoraires à son nom, sans commission (voir [être rémunéré pour le suivi entre les séances](/guides/suivi-entre-seances-kine-remuneration)).",
-              "Cet article résume des textes publics à une date donnée ; ce n'est pas un conseil juridique. En cas de doute, votre conseil départemental de l'Ordre reste l'interlocuteur."
-            ]
-          }
+              "Le suivi à distance d'un programme d'exercices n'est pas un acte de la nomenclature. Dans EasyPhysio, notre application, le programme mensuel du kiné est à {kine}. Le patient en accepte le prix par écrit avant tout paiement, la note d'honoraires est au nom du kiné et nous ne prenons aucune commission dessus.",
+              "Le calcul complet, avec ses limites, est dans [être rémunéré pour le suivi entre les séances](/guides/suivi-entre-seances-kine-remuneration). Cet article résume des textes publics à une date donnée ; ce n'est pas un conseil juridique. En cas de doute, demandez à votre conseil départemental de l'Ordre.",
+            ],
+          },
         ],
         sources: [
           {
-            label: "ameli.fr : guide pratique de la NGAP en masso-kinésithérapie, V8 du 28/05/2026 (consulté le 09/12/2026)",
-            url: "https://www.ameli.fr/content/kine-guide-ngap"
+            label: "ameli.fr : guide pratique de la NGAP en masso-kinésithérapie, V8 du 28/05/2026 (consulté le 26/12/2026)",
+            url: "https://www.ameli.fr/content/kine-guide-ngap",
           },
           {
-            label: "Ordre des masseurs-kinésithérapeutes : article R.4321-98 commenté (consulté le 09/12/2026)",
-            url: "https://deontologie.ordremk.fr/devoirs-envers-les-patients/r-4321-98-fixation-des-honoraires-avec-tact-et-mesure/"
+            label: "Ordre des masseurs-kinésithérapeutes : article R.4321-98 commenté (consulté le 26/12/2026)",
+            url: "https://deontologie.ordremk.fr/devoirs-envers-les-patients/r-4321-98-fixation-des-honoraires-avec-tact-et-mesure/",
           },
           {
             label: "Légifrance : arrêté du 30 mai 2018, article 7 (consulté le 09/12/2026)",
-            url: "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000037033183"
-          }
-        ]
+            url: "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000037033183",
+          },
+        ],
       },
       en: {
         title: "Non-reimbursed physio services in France: the rules",
         description: "In France, an act outside the physio fee schedule isn't reimbursed and isn't on the care form. Prior information, fair fees, receipts: the rules.",
-        summary: "In France, a physio may provide services outside the fee schedule (hors nomenclature) if they fall within their competence and rest on current scientific evidence. They aren't reimbursed, don't go on the care form, and the patient must be told beforehand; fees must be set with moderation.",
+        summary:
+          "A physio in France may offer a service outside the fee schedule (hors nomenclature) if it falls within their competence and rests on current scientific evidence. The patient is told first, pays the full price and gets nothing back from health insurance. No package price for a treatment, and no deposit.",
         faq: [
           {
             q: "Can a French physio bill a service outside the fee schedule?",
-            a: "Yes, if it falls within their competence and rests on current scientific evidence. It isn't reimbursed by health insurance and doesn't go on the care form."
+            a: "Yes, if it falls within their competence and rests on current scientific evidence. The patient must be told first. The amount does not go on the care form.",
           },
           {
-            q: "Must the patient be told?",
-            a: "Yes: the physio tells the patient beforehand that a service isn't reimbursed. It must be in writing once extra fees reach €70 (order of 30 May 2018)."
+            q: "Does top-up insurance (mutuelle) pay for it?",
+            a: "It depends on the policy. Health insurance pays nothing; some top-up insurers have an allowance of their own. The patient should ask before the session, then send in the bill.",
           },
           {
-            q: "Can a physio ask for a package price or deposit?",
-            a: "No: the code of ethics (article R.4321-98) forbids package prices for a treatment and deposits, and requires fees set with moderation."
-          }
+            q: "Does the patient have to sign something?",
+            a: "Written information is mandatory from €70 of extra fees (order of 30 May 2018). Below that it is still a good habit: it shows the patient knew the price.",
+          },
+          {
+            q: "Can a physio sell a package of sessions or ask for a deposit?",
+            a: "No. Article R.4321-98 forbids package prices for a treatment, and deposits.",
+          },
+          {
+            q: "Can a missed appointment be billed?",
+            a: "The health insurance guide, citing a circular from the Ordre, rules out compensation for a missed appointment. Only services actually provided can be charged.",
+          },
         ],
+        seoTitle:
+          "Non-reimbursed physio services in France: the rules",
+        seoDescription:
+          "Non-reimbursed physio services in France: written notice from €70 of extra fees, a bill from €25, no deposit allowed. The rules, plus a notice you can copy.",
         sections: [
           {
             heading: "What \"hors nomenclature\" means",
             paragraphs: [
-              "A hors nomenclature act is one not listed in the French fee schedule (NGAP). According to the health insurance guide to the physio NGAP, the physio may provide it if it falls within their competence and rests on current scientific evidence. It isn't reimbursed by health insurance, and non-reimbursable fees must not appear on the care form."
-            ]
+              "A hors nomenclature service is one missing from the NGAP, the list of procedures French health insurance pays for. The insurer's own guide for physios (28 May 2026 version) sets two conditions: the service falls within a physio's competence, and it rests on current scientific evidence.",
+              "Setting your own price therefore does not widen what you may do. A practice outside the profession stays outside it, even when the patient is happy to pay. For the services that are on the list, see [physio billing codes in France](/guides/cotation-kine-ngap-2026).",
+            ],
           },
           {
-            heading: "Fee rules",
-            paragraphs: ["Article R.4321-98 of the Public Health Code (physios' code of ethics) provides in particular:"],
-            bullets: [
-              "fees set with moderation (tact et mesure);",
-              "a duty to answer any request for prior information about fees;",
-              "no refusal to issue a receipt, no imposed payment method;",
-              "no package price for a treatment and no deposit."
-            ]
-          },
-          {
-            heading: "Informing the patient beforehand",
+            heading: "Outside the schedule, or an extra fee?",
             paragraphs: [
-              "The order of 30 May 2018 (article 7) requires the physio to tell the patient beforehand that a service isn't reimbursed by social security. It must be in writing once extra fees reach €70. For a non-reimbursable service, a receipt is due from €25."
-            ]
+              "The two are often confused. An extra fee (dépassement) is added to a session that is on the schedule. A hors nomenclature service is not on it at all.",
+              "For the price of an ordinary session and what the patient gets back, see [what a physio session costs in France](/guides/prix-seance-kine).",
+            ],
+            table: {
+              columns: ["Question", "Scheduled session", "Session with an extra fee", "Outside the schedule"],
+              rows: [
+                ["Listed in the NGAP?", "Yes", "Yes", "No"],
+                ["Who sets the price?", "The national agreement", "Agreed price plus a supplement", "The physio, with moderation"],
+                ["Paid back by health insurance?", "Yes, depending on the patient's cover", "The base price, not the supplement", "No"],
+                ["On the care form?", "Yes", "Yes", "No"],
+              ],
+            },
           },
           {
-            heading: "A notice you can copy",
-            paragraphs: ["Give it before the first session or payment. Do it in writing every time: the rule requires it from €70 of extra fees, but a written record avoids misunderstandings. Have your local council of the Ordre review it. In French for French patients; translated here:"],
-            bullets: ["\"I am offering you: [the service, in plain words].\"", "\"This service is not in the national fee schedule. It is not reimbursed by the Assurance Maladie.\"", "\"Its price is €[amount], payable [when]. It is optional: refusing it changes nothing about your prescribed sessions.\"", "\"You will receive a fee note.\"", "\"Date, patient's name, signature.\""]
+            heading: "Setting and collecting the fee",
+            paragraphs: [
+              "Article R.4321-98 of the Public Health Code asks for fees set \"with tact and moderation\". No ceiling in euros is written down: the physio has to be able to explain the price. The commentary published by the professional body (the Ordre) spells out what that means day to day.",
+            ],
+            bullets: [
+              "Only services actually provided can be billed.",
+              "The physio answers any question about fees, and shows them on the practice website if there is one.",
+              "The physio cannot refuse to give a bill.",
+              "No single payment method can be imposed: cash, plus at least cheque or card.",
+              "Package prices for a treatment and deposits are banned. Ten sessions paid up front is therefore a problem.",
+            ],
+          },
+          {
+            heading: "Written notice and bill: the two thresholds",
+            paragraphs: [
+              "Article 7 of the order of 30 May 2018 requires the physio to tell the patient beforehand that a service is not reimbursed. Two amounts matter.",
+              "Invented example: a service priced at €40. The patient is told first and receives a bill. The €70 threshold does not force a written notice, but one avoids \"nobody told me\".",
+            ],
+            table: {
+              columns: ["Amount", "What the physio must do"],
+              rows: [
+                ["Any price", "Say beforehand that the service is not reimbursed"],
+                ["From €25", "Give a bill for the non-reimbursed service"],
+                ["From €70 of extra fees", "Give the information in writing"],
+              ],
+            },
+          },
+          {
+            heading: "A patient notice you can copy",
+            paragraphs: [
+              "Hand it over before the first session and before any payment. Have your departmental council of the Ordre read it before you use it. Patients in France need it in French; this is a translation of the French version.",
+            ],
+            bullets: [
+              "\"I am offering you: [the service, in plain words].\"",
+              "\"This service is not on the official fee schedule. Health insurance does not reimburse it.\"",
+              "\"It costs €[amount], payable [when]. It is optional: refusing it changes nothing about your prescribed sessions.\"",
+              "\"You will receive a bill.\"",
+              "\"Date, patient's name, signature.\"",
+            ],
+          },
+          {
+            heading: "Keeping the two activities apart",
+            paragraphs: [
+              "The insurer's guide points out that offering services outside the schedule takes organisation: it affects the practice itself, its advertising and what patients are told. Three habits help.",
+            ],
+            bullets: [
+              "A separate slot in the diary, so that a prescribed session never turns into a paid extra.",
+              "A separate bill, with no hors nomenclature amount on the care form.",
+              "One price, shown in the waiting room and on the website, and the same one the patient is told.",
+            ],
           },
           {
             heading: "Follow-up between sessions",
             paragraphs: [
-              "Remote follow-up of an exercise program isn't a scheduled act. With EasyPhysio, the patient accepts in writing the program price set by their physio before any payment, and the physio receives a fee note in their own name, with no commission (see [getting paid for follow-up between sessions](/guides/suivi-entre-seances-kine-remuneration)).",
-              "This article summarises public texts at a given date; it isn't legal advice. If in doubt, ask your departmental council of the Order (conseil départemental de l'Ordre)."
-            ]
-          }
+              "Following an exercise programme remotely is not on the fee schedule. In EasyPhysio, our own app, the physio's monthly programme costs {kine}. The patient accepts that price in writing before paying anything, the bill is in the physio's name and we take no commission on it.",
+              "The full calculation, limits included, is in [getting paid for follow-up between sessions](/guides/suivi-entre-seances-kine-remuneration). This article sums up public texts as they stood on a given date; it is not legal advice. If in doubt, ask your departmental council of the Ordre.",
+            ],
+          },
         ],
         sources: [
           {
-            label: "ameli.fr: practical guide to the physio fee schedule (NGAP), V8 of 28/05/2026 (checked 09/12/2026)",
-            url: "https://www.ameli.fr/content/kine-guide-ngap"
+            label: "ameli.fr: practical guide to the physio NGAP, V8 of 28/05/2026, in French (read 26/12/2026)",
+            url: "https://www.ameli.fr/content/kine-guide-ngap",
           },
           {
-            label: "Order of physiotherapists: article R.4321-98 with commentary (checked 09/12/2026)",
-            url: "https://deontologie.ordremk.fr/devoirs-envers-les-patients/r-4321-98-fixation-des-honoraires-avec-tact-et-mesure/"
+            label: "Ordre des masseurs-kinésithérapeutes: article R.4321-98 with commentary, in French (read 26/12/2026)",
+            url: "https://deontologie.ordremk.fr/devoirs-envers-les-patients/r-4321-98-fixation-des-honoraires-avec-tact-et-mesure/",
           },
           {
-            label: "Légifrance: order of 30 May 2018, article 7 (checked 09/12/2026)",
-            url: "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000037033183"
-          }
-        ]
+            label: "Légifrance: order of 30 May 2018, article 7, in French (read 09/12/2026)",
+            url: "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000037033183",
+          },
+        ],
       }
     }
   },
@@ -3693,175 +5019,269 @@ export const GUIDES: Guide[] = [
     audience: "kine",
     tool: "fami",
     published: "2026-12-09",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
     text: {
       fr: {
         title: "FAMI kiné 2026 : montants, indicateurs et dates de déclaration",
-        seoTitle: "FAMI kiné 2026 : montants, indicateurs, déclaration",
+        seoTitle: "FAMI kiné 2026 : jusqu'à 1 115 €, indicateurs et dates",
         summary: "Le FAMI du kiné verse 490 € par an si les 5 indicateurs obligatoires sont remplis, plus 100 € pour l'exercice coordonné, 175 € pour des appareils connectés et 350 € pour la vidéotransmission, soit jusqu'à 1 115 €. Pour l'année 2026, la déclaration sur amelipro est ouverte du 11 janvier au 1er mars 2027, et le paiement arrive au deuxième trimestre 2027.",
         faq: [
-          { q: "L'aide à la télétransmission existe-t-elle encore pour les kinés ?", a: "Non, pas séparément : depuis l'avenant 5 à la convention des masseurs-kinésithérapeutes (signé le 6 novembre 2017), le FAMI regroupe et remplace les anciennes aides à la télétransmission, à la maintenance et à SCOR, selon ameli.fr. La télétransmission compte désormais dans ses indicateurs obligatoires : au moins 70 % de l'activité en feuilles de soins électroniques, et des envois SCOR." },
-          { q: "Quel est le montant du FAMI pour un kiné ?", a: "490 € pour les 5 indicateurs obligatoires, et jusqu'à 1 115 € par an avec les indicateurs facultatifs (100 €, 175 € et 350 €), selon ameli.fr." },
-          { q: "Quand le FAMI est-il versé ?", a: "L'année suivant l'année de référence. Pour le FAMI 2026, la saisie sur amelipro est ouverte du 11/01/2027 au 01/03/2027 et le paiement est prévu au deuxième trimestre 2027, selon le guide méthodologique de l'Assurance Maladie (mis à jour en septembre 2026)." },
-          { q: "Quand déclarer le FAMI 2026 sur amelipro ?", a: "Du 11 janvier au 1er mars 2027, dans « Ma convention » (lien « Convention » de la rubrique « Activités » d'amelipro). Seuls le logiciel compatible DMP, la messagerie sécurisée, l'exercice coordonné et la télésanté se déclarent ; le reste est mesuré automatiquement." },
-          { q: "Quelle version SESAM-Vitale pour le FAMI 2026 ?", a: "La version 1.40 addendum 8 du cahier des charges, installée au 31/12/2026, avec au moins une facture conforme émise avant cette date." },
-          { q: "Le FAMI finance-t-il un logiciel d'exercices ?", a: "Pas directement : le seul indicateur lié à un logiciel concerne le logiciel métier compatible DMP. Un logiciel d'exercices gratuit comme EasyPhysio n'en a pas besoin." },
+          {
+            q: "Quel est le montant du FAMI pour un kiné en 2026 ?",
+            a: "490 € si les cinq indicateurs obligatoires sont remplis. Les options ajoutent 100 €, 175 € et 350 €, soit 1 115 € au maximum.",
+          },
+          {
+            q: "Quand déclarer le FAMI 2026 ?",
+            a: "Entre le 11 janvier et le 1er mars 2027, sur amelipro. Le versement arrive au deuxième trimestre 2027.",
+          },
+          {
+            q: "Le FAMI est-il réduit si je me suis installé en cours d'année ?",
+            a: "Non. Il n'y a pas de prorata : la somme est versée entière si les conditions sont remplies.",
+          },
+          {
+            q: "Zoom ou WhatsApp comptent-ils pour l'aide à la vidéotransmission ?",
+            a: "Non. L'Assurance maladie écarte Skype, WhatsApp, Zoom et FaceTime. Il faut un équipement prévu pour les soins à distance.",
+          },
+          {
+            q: "L'aide à la télétransmission des kinés existe-t-elle encore ?",
+            a: "Plus sous ce nom. L'avenant 5, publié en novembre 2017, l'a remplacée par le FAMI. Télétransmettre au moins 70 % de vos feuilles de soins est l'un des 5 indicateurs obligatoires pour toucher les 490 €.",
+          },
         ],
         description:
-          "FAMI kiné 2026 : 490 € pour les 5 indicateurs, jusqu'à 1 115 € au total. Déclaration amelipro du 11/01 au 01/03/2027, paiement au 2e trimestre 2027. Les pièges.",
+          "FAMI kiné 2026 : 490 € pour les 5 indicateurs obligatoires, jusqu'à 1 115 € avec les options. Dates de déclaration sur amelipro et erreurs fréquentes à éviter.",
         sections: [
           {
             heading: "Le FAMI en deux phrases",
             paragraphs: [
-              "Le forfait d'aide à la modernisation et à l'informatisation du cabinet (FAMI) est une aide annuelle de l'Assurance Maladie aux masseurs-kinésithérapeutes libéraux conventionnés. Elle est calculée sur des indicateurs à déclarer chaque année sur amelipro, et versée l'année suivante.",
+              "Le FAMI est le forfait d'aide à la modernisation et à l'informatisation du cabinet, versé par l'Assurance maladie aux kinés conventionnés. Il a remplacé l'ancienne aide à la télétransmission avec l'avenant 5, publié en novembre 2017.",
             ],
+            table: {
+              columns: ["Partie du forfait", "Montant par an", "Condition"],
+              rows: [
+                ["Aide de base", "490 €", "Les 5 indicateurs obligatoires, tous remplis"],
+                ["Exercice coordonné", "100 €", "Aide de base acquise"],
+                ["Appareils connectés", "175 €", "Achat d'un appareil de la liste"],
+                ["Équipement de vidéotransmission", "350 €", "Matériel ou abonnement conforme"],
+                ["Total possible", "1 115 €", "Tout est rempli"],
+              ],
+            },
           },
           {
             heading: "Les 5 indicateurs obligatoires : 490 €",
-            paragraphs: ["Pour toucher l'aide de base de 490 €, il faut remplir les cinq indicateurs « prérequis » :"],
-            bullets: [
-              "disposer d'un logiciel métier compatible DMP (justificatif : facture ou attestation de l'éditeur, la première année ou après un changement) ;",
-              "disposer d'une version à jour du cahier des charges SESAM-Vitale au 31 décembre de l'année précédente ;",
-              "utiliser la solution SCOR (pièces justificatives numérisées) ;",
-              "atteindre au moins 70 % de feuilles de soins électroniques SESAM-Vitale ;",
-              "disposer d'une messagerie sécurisée de santé.",
+            paragraphs: [
+              "Il faut les cinq. S'il en manque un seul, l'aide de base n'est pas versée.",
+              "La caisse relève seule la version SESAM-Vitale, SCOR et le taux de télétransmission. Vous déclarez le logiciel DMP et la messagerie. Un mot vous échappe ? Il est dans le [lexique des sigles du kiné](/guides/lexique-kine-abreviations).",
             ],
+            table: {
+              columns: ["Indicateur", "Ce qui est demandé pour 2026"],
+              rows: [
+                ["Logiciel compatible DMP", "Un logiciel métier homologué, pas le seul accès au DMP par internet"],
+                ["Version SESAM-Vitale", "Version 1.40 addendum 8 au 31 décembre 2026, avec au moins une facture conforme"],
+                ["SCOR", "Au moins un envoi d'ordonnance scannée"],
+                ["Télétransmission", "Au moins 70 % de feuilles de soins électroniques"],
+                ["Messagerie sécurisée", "Une adresse de messagerie sécurisée de santé"],
+              ],
+            },
           },
           {
             heading: "Les indicateurs facultatifs",
-            bullets: [
-              "exercice coordonné (participation à une ESP, une CPTS, une MSP…) : 100 € ;",
-              "équipement en appareils médicaux connectés (par exemple podomètre, dynamomètre, plateforme de stabilométrie, oxymètre de pouls, tensiomètre) : 175 € ;",
-              "équipement en vidéotransmission (télésoin) : 350 €.",
-            ],
             paragraphs: [
-              "En additionnant les montants affichés par l'Assurance Maladie, l'aide peut donc atteindre 1 115 € par an.",
+              "Les deux aides à l'équipement de télésanté sont versées même si l'aide de base ne l'est pas. L'aide de 100 € pour l'exercice coordonné suit la règle inverse.",
+            ],
+            bullets: [
+              "Exercice coordonné : une maison de santé, une équipe de soins primaires, une CPTS, un réseau de soins ou au moins 4 réunions pluriprofessionnelles par an.",
+              "Appareils connectés : spiromètre, impédancemètre, podomètre, dynamomètre, plateforme de stabilométrie, oxymètre, stéthoscope, dermatoscope ou tensiomètre.",
+              "Vidéotransmission : un équipement prévu pour le soin. Skype, WhatsApp, Zoom et FaceTime ne comptent pas.",
             ],
           },
           {
             heading: "Le FAMI rembourse-t-il un logiciel d'exercices ?",
             paragraphs: [
-              "Pas directement. Le FAMI n'est pas le remboursement d'un logiciel précis : c'est une aide forfaitaire versée si le kiné remplit les indicateurs. Le seul indicateur lié à un logiciel concerne le logiciel métier compatible DMP (facturation, dossier), pas les logiciels de programmes d'exercices. Quand un éditeur affiche un prix « après FAMI », il compte sur cette aide pour réduire le coût de son abonnement.",
-              "Avec un logiciel d'exercices gratuit comme EasyPhysio, il n'y a rien à compenser : l'aide reste disponible pour le reste du cabinet. Voir le [comparatif des prix des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine).",
+              "Non, aucune ligne ne finance directement un logiciel d'exercices. Le FAMI aide surtout à payer le logiciel de facturation et ses mises à jour. Notre relevé des [prix des logiciels de facturation](/guides/logiciel-facturation-kine-prix) permet de comparer avec les 490 €.",
+              "Pour les exercices à la maison, il existe des outils sans abonnement pour le kiné. Le [comparatif des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine) donne leurs prix.",
             ],
           },
           {
             heading: "FAMI 2026 : le calendrier",
-            bullets: [
-              "jusqu'au 31/12/2026 : être équipé de la version 1.40 addendum 8 du cahier des charges SESAM-Vitale et avoir émis au moins une facture conforme ; avoir envoyé au moins un flux SCOR dans l'année ;",
-              "du 11/01/2027 au 01/03/2027 : déclarer sur amelipro, dans « Ma convention » (lien « Convention » de la rubrique « Activités ») ;",
-              "deuxième trimestre 2027 : paiement, en une fois. Le détail (indicateur atteint ou non) s'affiche ensuite sur amelipro.",
-            ],
             paragraphs: [
-              "Les indicateurs sont appréciés au 31 décembre, sans proratisation : un logiciel compatible DMP acheté en décembre 2026 valide l'indicateur pour toute l'année.",
+              "Le forfait n'est pas calculé au prorata. Un kiné installé en cours d'année peut toucher la somme entière si les conditions sont remplies.",
             ],
+            table: {
+              columns: ["Date", "Ce qui se passe"],
+              rows: [
+                ["31 décembre 2026", "Fin de la période évaluée, logiciel à jour"],
+                ["11 janvier 2027", "Ouverture de la déclaration sur amelipro"],
+                ["1er mars 2027", "Fermeture de la déclaration"],
+                ["Deuxième trimestre 2027", "Versement par la caisse"],
+              ],
+            },
           },
           {
             heading: "Ce qui fait perdre l'indicateur",
-            bullets: [
-              "utiliser seulement le « Web DMP » : il ne valide pas l'indicateur, il faut un logiciel métier compatible DMP (ou un connecteur) et au moins une action sur un DMP dans l'année, ou déclarer l'équipement avec justificatif ;",
-              "changer d'éditeur de logiciel sans renvoyer de justificatif (facture ou attestation de l'éditeur) à sa caisse ;",
-              "Apicrypt en version 1 : seule la version 2 interopérable, avec la case « Interopérabilité avec l'Espace de Confiance » cochée, compte pour la messagerie sécurisée ;",
-              "pour la vidéotransmission (350 €) : Skype, FaceTime, WhatsApp ou Zoom seuls ne suffisent pas, il faut une solution sécurisée dédiée ;",
-              "pour l'exercice coordonné (100 €) : un groupe qualité, PAERPA, PRADO ou une sollicitation d'un DAC ne comptent pas ; une MSP, une ESP, une CPTS, au moins quatre réunions de concertation pluridisciplinaire par an ou un réseau de soins comptent.",
-            ],
             paragraphs: [
-              "Les deux aides télésanté (175 € et 350 €) sont versées même si les indicateurs obligatoires ne sont pas tous remplis ; les 100 € de l'exercice coordonné, non. Pour 2026, la liste des appareils connectés est : spiromètre, impédancemètre, podomètre, dynamomètre, plateforme de stabilométrie, oxymètre, stéthoscope, dermatoscope et appareil de mesure de la pression artérielle, tous connectés.",
+            ],
+            bullets: [
+              "Consulter le DMP par le site internet, sans logiciel compatible.",
+              "Changer de logiciel en cours d'année sans garder les justificatifs.",
+              "Utiliser Apicrypt version 1 comme messagerie sécurisée.",
+              "Compter un groupe qualité, PAERPA, PRADO ou un DAC comme exercice coordonné.",
+              "Oublier la déclaration : sans elle, rien n'est payé, même avec un cabinet en règle.",
             ],
           },
           {
             heading: "Comment le déclarer",
             paragraphs: [
-              "La déclaration se fait chaque année sur amelipro, pendant la période de saisie indiquée par l'Assurance Maladie. Le guide méthodologique et le formulaire des indicateurs déclaratifs sont en lien ci-dessous. Ces informations sont générales : la page ameli.fr et votre caisse restent les références.",
+              "Contrôlez aussi vos rejets de factures avant la fin de l'année. Le guide de la [gestion du tiers payant](/guides/gestion-tiers-payant-kine) explique comment les traiter.",
+            ],
+            bullets: [
+              "Connectez-vous à amelipro avec votre carte ou votre compte.",
+              "Ouvrez la rubrique du forfait et contrôlez les indicateurs déjà remplis par la caisse.",
+              "Déclarez les autres et joignez vos justificatifs : facture du logiciel, attestation de l'éditeur, preuve d'exercice coordonné.",
+              "Validez avant le 1er mars 2027 et gardez une copie de l'écran final.",
             ],
           },
         ],
         sources: [
-          { label: "ameli.fr : forfait d'aide à la modernisation et à l'informatisation du cabinet (masseur-kinésithérapeute), consulté le 09/12/2026", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/vie-cabinet/forfait-d-aide-la-modernisation-et-l-informatisation-du-cabinet" },
-          { label: "Assurance Maladie : guide méthodologique FAMI exercice 2026, masseurs-kinésithérapeutes (PDF, mis à jour en septembre 2026, lu le 16/12/2026)", url: "https://www.ameli.fr/sites/default/files/Documents/Guide_Methodologique_FAMI_2026%20MK.pdf" },
+          {
+            label: "Forfait d'aide à la modernisation et à l'informatisation du cabinet, ameli.fr (relu le 27 décembre 2026)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/vie-cabinet/forfait-d-aide-la-modernisation-et-l-informatisation-du-cabinet",
+          },
+          {
+            label: "Guide méthodologique FAMI 2026 des masseurs-kinésithérapeutes, Assurance maladie (septembre 2026)",
+            url: "https://www.ameli.fr/sites/default/files/Documents/Guide_Methodologique_FAMI_2026%20MK.pdf",
+          },
         ],
       },
       en: {
         title: "FAMI 2026 for French physios: amounts, indicators, deadlines",
         summary: "France's FAMI pays physios €490 a year if the 5 mandatory indicators are met, plus €100 for coordinated care, €175 for connected devices and €350 for video equipment: up to €1,115. For 2026, the amelipro declaration is open from 11 January to 1 March 2027, and payment comes in the second quarter of 2027.",
         faq: [
-          { q: "Does the remote-transmission aid (aide à la télétransmission) still exist for physios?", a: "Not separately: since amendment 5 to the physiotherapists' agreement (signed on 6 November 2017), the FAMI groups and replaces the former aids for remote transmission, maintenance and SCOR, according to ameli.fr. Remote transmission now counts in its mandatory indicators: at least 70% of activity billed with electronic claims, and SCOR submissions." },
-          { q: "How much is the FAMI for a physio?", a: "€490 for the 5 mandatory indicators, and up to €1,115 a year with the optional ones (€100, €175 and €350), according to ameli.fr." },
-          { q: "When is the FAMI paid?", a: "The year after the reference year. For FAMI 2026, the amelipro entry is open from 11/01/2027 to 01/03/2027 and payment is planned for the second quarter of 2027, according to the Assurance Maladie methodological guide (updated September 2026)." },
-          { q: "When do I declare FAMI 2026 on amelipro?", a: "From 11 January to 1 March 2027, under « Ma convention » (the « Convention » link in amelipro's « Activités » section). Only DMP-compatible software, secure messaging, coordinated care and telehealth are declared; the rest is measured automatically." },
-          { q: "Which SESAM-Vitale version for FAMI 2026?", a: "Version 1.40 addendum 8 of the specification, installed by 31/12/2026, with at least one compliant claim sent before that date." },
-          { q: "Does FAMI pay for exercise software?", a: "Not directly: the only software indicator concerns DMP-compatible practice software. Free exercise software like EasyPhysio doesn't need it." },
+          {
+            q: "How much is FAMI for a physio in 2026?",
+            a: "€490 if all five mandatory indicators are met. The options add €100, €175 and €350, for a maximum of €1,115.",
+          },
+          {
+            q: "When do you declare FAMI 2026?",
+            a: "Between 11 January and 1 March 2027, on amelipro. Payment comes in the second quarter of 2027.",
+          },
+          {
+            q: "Is FAMI reduced if I set up during the year?",
+            a: "No. There is no pro rata: the full amount is paid if the conditions are met.",
+          },
+          {
+            q: "Do Zoom or WhatsApp count for the video payment?",
+            a: "No. The health insurance excludes Skype, WhatsApp, Zoom and FaceTime. You need equipment designed for remote care.",
+          },
+          {
+            q: "Does the old payment for electronic claims still exist?",
+            a: "Not under that name. Amendment 5, published in November 2017, replaced it with the FAMI. Sending at least 70% of your claims electronically is one of the 5 mandatory indicators for the €490.",
+          },
         ],
         description:
-          "FAMI 2026 for French physios: €490 for the 5 indicators, up to €1,115 in total. Declare on amelipro 11/01–01/03/2027, paid in Q2 2027. Common pitfalls.",
+          "FAMI 2026 for French physios: €490 for the 5 mandatory indicators, up to €1,115 with the options. Declaration dates on amelipro and the traps to avoid.",
+        seoTitle:
+          "FAMI 2026 for French physios: amounts and deadlines",
         sections: [
           {
             heading: "What is FAMI?",
             paragraphs: [
-              "The FAMI (forfait d'aide à la modernisation et à l'informatisation du cabinet) is a yearly allowance from French health insurance (Assurance Maladie) to self-employed, contracted physiotherapists. It is based on indicators declared every year on amelipro, and paid the following year.",
+              "FAMI is a yearly grant from the French health insurance that helps contracted physios equip and computerise their practice. It replaced the former electronic claims grant with amendment 5, published in November 2017.",
             ],
+            table: {
+              columns: ["Part of the grant", "Amount per year", "Condition"],
+              rows: [
+                ["Basic payment", "€490", "All 5 mandatory indicators met"],
+                ["Coordinated care", "€100", "Basic payment obtained"],
+                ["Connected devices", "€175", "Purchase of a device on the list"],
+                ["Video equipment", "€350", "Compliant equipment or subscription"],
+                ["Possible total", "€1,115", "Everything is met"],
+              ],
+            },
           },
           {
             heading: "The 5 mandatory indicators: €490",
-            paragraphs: ["To receive the €490 base amount, all five prerequisite indicators must be met:"],
-            bullets: [
-              "practice software compatible with the DMP (shared medical record), with an invoice or vendor certificate the first year or after a change;",
-              "an up-to-date SESAM-Vitale specification version at 31 December of the previous year;",
-              "using SCOR (digitised supporting documents);",
-              "at least 70% electronic SESAM-Vitale claims;",
-              "a secure health messaging service.",
+            paragraphs: [
+              "You need all five. If a single one is missing, the basic payment is not made.",
+              "The insurance collects the SESAM-Vitale version, SCOR and the electronic claims rate itself. You declare the DMP software and the messaging. Lost with a term? See the [glossary of French physio acronyms](/guides/lexique-kine-abreviations).",
             ],
+            table: {
+              columns: ["Indicator", "What is required for 2026"],
+              rows: [
+                ["DMP-compatible software", "Approved practice software, not just web access to the shared record"],
+                ["SESAM-Vitale version", "Version 1.40 addendum 8 by 31 December 2026, with at least one compliant claim"],
+                ["SCOR", "At least one scanned prescription sent"],
+                ["Electronic claims", "At least 70% of claims sent electronically"],
+                ["Secure messaging", "A secure health messaging address"],
+              ],
+            },
           },
           {
             heading: "Optional indicators",
-            bullets: [
-              "coordinated care (taking part in an ESP, CPTS, MSP…): €100;",
-              "connected medical devices (e.g. pedometer, dynamometer, stabilometry platform, pulse oximeter, blood-pressure monitor): €175;",
-              "video-transmission equipment (telehealth): €350.",
+            paragraphs: [
+              "The two telehealth equipment payments are made even if the basic payment is not. The €100 for coordinated care follows the opposite rule.",
             ],
-            paragraphs: ["Adding up the amounts published by Assurance Maladie, the allowance can reach €1,115 a year."],
+            bullets: [
+              "Coordinated care: a health centre, a primary care team, a CPTS, a care network or at least 4 multidisciplinary meetings a year.",
+              "Connected devices: spirometer, impedance meter, pedometer, dynamometer, force platform, oximeter, stethoscope, dermatoscope or blood pressure monitor.",
+              "Video: equipment designed for care. Skype, WhatsApp, Zoom and FaceTime do not count.",
+            ],
           },
           {
             heading: "Does FAMI pay for exercise software?",
             paragraphs: [
-              "Not directly. FAMI does not reimburse a specific piece of software: it is a flat allowance paid when the physio meets the indicators. The only software indicator concerns DMP-compatible practice software (billing, records), not home exercise programme software. When a French vendor shows a price \"after FAMI\", it counts on this allowance to offset its subscription.",
-              "With free exercise software such as EasyPhysio there is nothing to offset: the allowance stays available for the rest of the practice. See the [exercise software price comparison](/guides/comparatif-logiciel-exercices-kine).",
+              "No, no line pays directly for exercise software. FAMI mostly helps with billing software and its updates. Our list of [billing software prices in France](/guides/logiciel-facturation-kine-prix) lets you compare them with the €490.",
+              "For home exercises, some tools have no subscription for the physio. The [comparison of exercise software](/guides/comparatif-logiciel-exercices-kine) gives their prices.",
             ],
           },
           {
             heading: "FAMI 2026: the timeline",
-            bullets: [
-              "by 31/12/2026: have version 1.40 addendum 8 of the SESAM-Vitale specification and have sent at least one compliant claim; have sent at least one SCOR batch during the year;",
-              "from 11/01/2027 to 01/03/2027: declare on amelipro, under « Ma convention » (the « Convention » link in the « Activités » section);",
-              "second quarter of 2027: payment, in one go. The detail (each indicator met or not) then shows on amelipro.",
-            ],
             paragraphs: [
-              "Indicators are assessed at 31 December, with no pro-rating: DMP-compatible software bought in December 2026 counts for the whole year.",
+              "The grant is not reduced pro rata. A physio who set up during the year can receive the full amount if the conditions are met.",
             ],
+            table: {
+              columns: ["Date", "What happens"],
+              rows: [
+                ["31 December 2026", "End of the assessed period, software up to date"],
+                ["11 January 2027", "Declaration opens on amelipro"],
+                ["1 March 2027", "Declaration closes"],
+                ["Second quarter of 2027", "Payment by the insurance"],
+              ],
+            },
           },
           {
             heading: "What makes you lose an indicator",
-            bullets: [
-              "using only the « Web DMP »: it doesn't count; you need DMP-compatible practice software (or a connector) and at least one DMP action in the year, or a declared setup with proof;",
-              "changing software vendor without sending new proof (invoice or vendor certificate) to your fund;",
-              "Apicrypt version 1: only the interoperable version 2, with « Interopérabilité avec l'Espace de Confiance » ticked, counts as secure messaging;",
-              "for video transmission (€350): Skype, FaceTime, WhatsApp or Zoom alone are not enough; a dedicated secure solution is required;",
-              "for coordinated care (€100): a quality group, PAERPA, PRADO or a DAC request don't count; an MSP, ESP, CPTS, at least four multidisciplinary meetings a year or a care network do.",
-            ],
             paragraphs: [
-              "The two telehealth amounts (€175 and €350) are paid even if not all mandatory indicators are met; the €100 for coordinated care is not. For 2026, the connected-device list is: spirometer, impedance meter, pedometer, dynamometer, stabilometry platform, oximeter, stethoscope, dermatoscope and blood-pressure monitor, all connected.",
+            ],
+            bullets: [
+              "Opening the shared record through its website, without compatible software.",
+              "Changing software during the year without keeping the proof.",
+              "Using Apicrypt version 1 as your secure messaging.",
+              "Counting a quality group, PAERPA, PRADO or a DAC as coordinated care.",
+              "Forgetting to declare: without it nothing is paid, even if the practice meets every rule.",
             ],
           },
           {
             heading: "How to declare it",
             paragraphs: [
-              "The declaration is made every year on amelipro, during the entry period set by Assurance Maladie. The methodological guide is linked below. This is general information: for your own amount, check the ameli.fr page or ask your CPAM.",
+              "Check your rejected claims before the end of the year too. The guide to [managing tiers payant](/guides/gestion-tiers-payant-kine) explains how to handle them.",
+            ],
+            bullets: [
+              "Log in to amelipro with your card or your account.",
+              "Open the grant section and check the indicators the insurance has already filled in.",
+              "Declare the others and attach your proof: software invoice, vendor certificate, proof of coordinated care.",
+              "Confirm before 1 March 2027 and keep a copy of the final screen.",
             ],
           },
         ],
         sources: [
-          { label: "ameli.fr: FAMI for physiotherapists (official page, checked 09/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/vie-cabinet/forfait-d-aide-la-modernisation-et-l-informatisation-du-cabinet" },
-          { label: "Assurance Maladie: FAMI 2026 methodological guide for physiotherapists (PDF, updated September 2026, read 16/12/2026)", url: "https://www.ameli.fr/sites/default/files/Documents/Guide_Methodologique_FAMI_2026%20MK.pdf" },
+          {
+            label: "FAMI, the practice modernisation grant, ameli.fr, in French (read again on 27 December 2026)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/vie-cabinet/forfait-d-aide-la-modernisation-et-l-informatisation-du-cabinet",
+          },
+          {
+            label: "FAMI 2026 method guide for physiotherapists, French health insurance, in French (September 2026)",
+            url: "https://www.ameli.fr/sites/default/files/Documents/Guide_Methodologique_FAMI_2026%20MK.pdf",
+          },
         ],
       },
     },
@@ -4200,7 +5620,7 @@ export const GUIDES: Guide[] = [
     slug: "appli-kine-hebergement-hds",
     audience: "kine",
     published: "2026-11-25",
-    updated: "2026-12-24",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "Quelle application kiné est hébergée HDS ? Comment le vérifier",
@@ -4420,6 +5840,8 @@ export const GUIDES: Guide[] = [
           }
         ],
         description: "Since 16 May 2026 only HDS 2.0 certificates are valid in France. How to check a physio app's host in 3 minutes, and the questions to ask.",
+        seoDescription:
+          "HDS hosting for physio apps in France: since 16 May 2026 only HDS 2.0 certificates are valid. How to check a host in 3 minutes, and what to ask the vendor.",
         sections: [
           {
             heading: "Check a vendor in three steps",
@@ -4607,11 +6029,12 @@ export const GUIDES: Guide[] = [
     audience: "patient",
     tool: "refund",
     published: "2026-12-06",
-    updated: "2026-12-20",
+    updated: "2026-12-26",
     text: {
       fr: {
         title: "Remboursement kiné (physiothérapie) : 60 %, mutuelle, tiers payant",
-        seoTitle: "Remboursement kiné : 60 %, mutuelle, tiers payant",
+        seoTitle:
+          "Remboursement kiné 2026 : 60 %, mutuelle, tiers payant",
         summary: "Une séance de kiné est remboursée à 60 % sur le tarif conventionnel (10,74 € sur 17,90 € en 2026), moins 1 € de franchise ; le taux passe à 80 % avec l'Aspa et à 100 % en ALD. Le calculateur ci-dessous estime votre reste à charge.",
         faq: [
           {
@@ -4632,6 +6055,8 @@ export const GUIDES: Guide[] = [
           }
         ],
         description: "Remboursement d'une séance de kiné en 2026 : 60 % en général, 80 % avec l'Aspa, 100 % en ALD. Ce qui reste à payer sur 10 séances, cas par cas.",
+        seoDescription:
+          "Remboursement d'une séance de kiné en 2026 : 60 % en général, 80 % avec l'Aspa, 100 % en ALD. Ce qui reste à votre charge sur 10 séances, cas par cas.",
         sections: [
           {
             heading: "Combien reste-t-il à payer sur 10 séances ?",
@@ -4722,6 +6147,8 @@ export const GUIDES: Guide[] = [
           }
         ],
         description: "Physio reimbursement in France in 2026: 60% in general, 80% with Aspa, 100% for long-term illness. What you pay on 10 sessions, case by case.",
+        seoDescription:
+          "Physiotherapy reimbursement in France in 2026: 60% in general, 80% with Aspa, 100% for a long-term illness. What you pay yourself on 10 sessions, by case.",
         sections: [
           {
             heading: "What do you pay on 10 sessions?",
@@ -4797,124 +6224,228 @@ export const GUIDES: Guide[] = [
     slug: "kine-tiers-payant",
     audience: "patient",
     published: "2026-12-11",
-    updated: "2026-12-11",
+    updated: "2026-12-27",
     text: {
       fr: {
-        title: "Kiné et tiers payant : quand ne rien avancer ?",
-        summary: "Avec le tiers payant, l'Assurance Maladie paie directement le kiné : vous n'avancez pas sa part (60 % du tarif conventionnel). Il est automatique en ALD, accident du travail, maladie professionnelle, grossesse, CSS ou AME ; sinon le kiné peut vous le proposer.",
+        title:
+          "Kiné et tiers payant : quand ne rien avancer ?",
+        summary:
+          "Le tiers payant chez le kiné est automatique si vos soins sont liés à une ALD, une maternité ou un accident du travail, ou si vous avez la complémentaire santé solidaire. Dans les autres cas, le kiné peut le proposer sans y être obligé. L'Assurance maladie rembourse 60 % du tarif. Le reste dépend de votre mutuelle.",
         faq: [
-          { q: "Le kiné fait-il le tiers payant ?", a: "Il l'applique d'office dans certaines situations (ALD, accident du travail ou maladie professionnelle, assurance maternité, complémentaire santé solidaire, AME). Dans les autres cas, il peut vous le proposer sur la part de l'Assurance Maladie, quelle que soit votre situation." },
-          { q: "Que reste-t-il à payer avec le tiers payant ?", a: "En tiers payant partiel, la part non remboursée par l'Assurance Maladie (le ticket modérateur, souvent repris par la mutuelle). Les franchises médicales restent dues, sauf exonération (mineurs, femmes enceintes, CSS, AME…)." },
-          { q: "Faut-il sa carte Vitale ?", a: "Oui : présentez une carte Vitale à jour. Mettez-la à jour au moins une fois par an et à chaque changement de situation (ALD, grossesse…)." },
+          {
+            q: "Le kiné est-il obligé de faire le tiers payant ?",
+            a: "Oui, dans les cas prévus par la loi : ALD, maternité, accident du travail, CSS, AME. En dehors de ces cas, il peut le proposer sur la part de l'Assurance maladie, mais il n'y est pas obligé.",
+          },
+          {
+            q: "Pourquoi ma caisse retient-elle 1 € par séance de kiné ?",
+            a: "C'est la franchise médicale. Elle vaut 1 € par acte paramédical, avec un maximum de 4 € par jour et de 70 € par an. En tiers payant, la caisse la déduit d'un remboursement suivant.",
+          },
+          {
+            q: "Le tiers payant fonctionne-t-il sans carte Vitale ?",
+            a: "C'est plus difficile, car la carte prouve vos droits. Demandez au cabinet s'il accepte une attestation de droits. Sinon, vous réglez la séance et envoyez la feuille de soins à votre caisse.",
+          },
+          {
+            q: "Faut-il payer si j'ai la complémentaire santé solidaire ?",
+            a: "Non, pour les soins au tarif conventionné. La CSS couvre la part de la caisse et la part complémentaire, et vous êtes dispensé de la franchise médicale.",
+          },
         ],
         description:
-          "Tiers payant chez le kiné : quand il est automatique (ALD, accident du travail, grossesse, CSS, AME), ce qui reste à payer, et la carte Vitale.",
+          "Kiné et tiers payant : qui y a droit d'office, ce que le kiné peut proposer aux autres, et ce qui reste à payer malgré tout, franchise de 1 € comprise.",
+        seoTitle:
+          "Kiné et tiers payant : quand ne rien avancer en 2026 ?",
+        seoDescription:
+          "Kiné et tiers payant : qui y a droit d'office, ce que le kiné peut proposer aux autres et ce qui reste à payer. Vérifiez votre situation dans le tableau.",
         sections: [
           {
-            heading: "Le tiers payant, c'est quoi ?",
+            heading: "Qu'est-ce que le tiers payant chez le kiné ?",
             paragraphs: [
-              "Le tiers payant, c'est l'Assurance Maladie qui paie directement le professionnel de santé. Chez le kiné, vous n'avancez donc pas la part de la séance remboursée par l'Assurance Maladie, soit 60 % du tarif conventionnel dans le cas général (voir [le remboursement d'une séance de kiné](/guides/remboursement-seance-kine)).",
-              "Il existe deux formes : le tiers payant total, où vous n'avez rien à régler sur le moment, et le tiers payant partiel, où vous payez seulement la part que l'Assurance Maladie ne prend pas en charge.",
+              "Avec le tiers payant, votre caisse paie directement le kiné. Vous n'avancez pas la part qu'elle rembourse. Il existe deux formes, et la différence compte au moment de payer.",
+            ],
+            table: {
+              columns: ["Forme", "Ce que vous avancez", "Exemple sur une séance à 17,88 €"],
+              rows: [
+                ["Aucun tiers payant", "Tout, puis vous êtes remboursé", "17,88 €"],
+                ["Tiers payant partiel", "La part de la mutuelle, soit 40 %", "7,15 €"],
+                ["Tiers payant complet", "Rien sur le tarif conventionné", "0 €"],
+              ],
+            },
+          },
+          {
+            heading: "Qui a droit au tiers payant automatique ?",
+            paragraphs: [
+              "Dans ces situations, le professionnel ne peut pas vous demander d'avancer la part de l'Assurance maladie.",
+            ],
+            table: {
+              columns: ["Votre situation", "Ce qui est couvert"],
+              rows: [
+                ["Affection de longue durée (ALD)", "Les soins liés à cette maladie"],
+                ["Maternité", "Les soins couverts par l'assurance maternité"],
+                ["Accident du travail ou maladie professionnelle", "Les soins liés à l'accident ou à la maladie"],
+                ["Complémentaire santé solidaire (CSS)", "La part de la caisse et la part complémentaire"],
+                ["Aide médicale de l'État (AME)", "Les soins pris en charge par l'AME"],
+                ["Victime d'un acte de terrorisme", "Les soins liés à l'acte"],
+              ],
+            },
+          },
+          {
+            heading: "Que se passe-t-il si vous n'êtes dans aucun de ces cas ?",
+            paragraphs: [
+              "Le kiné peut proposer le tiers payant sur la part de l'Assurance maladie. Il peut aussi refuser. Beaucoup dépend de son logiciel et de son organisation, donc posez la question au premier appel.",
+              "La part de la mutuelle suit une autre règle. Le cabinet doit pouvoir facturer votre complémentaire directement. Apportez votre carte de mutuelle à jour au premier rendez-vous.",
             ],
           },
           {
-            heading: "Quand il s'applique d'office",
-            paragraphs: ["Selon service-public.gouv.fr, le tiers payant s'applique automatiquement notamment si :"],
+            heading: "Que reste-t-il à payer malgré le tiers payant ?",
+            paragraphs: [
+              "Trois sommes peuvent rester à votre charge. Le guide du [prix d'une séance de kiné](/guides/prix-seance-kine) détaille les tarifs, et celui du [remboursement](/guides/remboursement-seance-kine) fait le calcul complet.",
+              "La franchise n'est pas réglée au cabinet en tiers payant. La caisse la retient sur un remboursement suivant.",
+            ],
+            table: {
+              columns: ["Ce qui reste", "Montant", "Qui n'est pas concerné"],
+              rows: [
+                ["Franchise médicale", "1 € par acte, 4 € par jour, 70 € par an au maximum", "Moins de 18 ans, CSS, AME, femmes enceintes dès le 6e mois"],
+                ["Part non remboursée", "40 % du tarif, sans mutuelle", "ALD pour les soins liés, maternité, accident du travail"],
+                ["Dépassement d'honoraires", "Variable, annoncé avant la séance", "Patients dont le kiné applique le tarif conventionné"],
+              ],
+            },
+          },
+          {
+            heading: "Quels documents apporter pour en profiter ?",
+            paragraphs: [
+              "Une carte Vitale périmée est une cause classique de refus. Le cabinet voit alors d'anciens droits, et la facture peut être rejetée.",
+            ],
             bullets: [
-              "vous êtes en affection de longue durée (ALD) ;",
-              "vos séances font suite à un accident du travail ou à une maladie professionnelle ;",
-              "vous êtes enceinte et relevez de l'assurance maternité ;",
-              "vous avez la complémentaire santé solidaire (CSS) : le tiers payant porte alors aussi sur la part complémentaire ;",
-              "vous bénéficiez de l'aide médicale de l'État (AME).",
-            ],
-          },
-          {
-            heading: "Dans les autres cas : demandez à votre kiné",
-            paragraphs: [
-              "En dehors de ces situations, un professionnel de santé de ville peut vous proposer le tiers payant sur la part obligatoire, quelle que soit votre situation. Posez la question en prenant rendez-vous.",
-              "Pour la part de la mutuelle, cela dépend du cabinet et de votre contrat : renseignez-vous auprès des deux.",
-            ],
-          },
-          {
-            heading: "Ce qui reste à votre charge",
-            bullets: [
-              "la part non remboursée par l'Assurance Maladie en tiers payant partiel, que votre mutuelle peut prendre en charge selon votre contrat ;",
-              "les franchises médicales (1 € par acte paramédical, plafonnées), sauf si vous en êtes exonéré : mineurs, femmes enceintes, bénéficiaires de la CSS ou de l'AME notamment ;",
-              "un éventuel dépassement d'honoraires, que l'Assurance Maladie ne rembourse pas.",
-            ],
-            paragraphs: [],
-          },
-          {
-            heading: "Pensez à votre carte Vitale",
-            paragraphs: [
-              "Pour bénéficier du tiers payant, présentez votre carte Vitale. Mettez-la à jour au moins une fois par an, et à chaque changement de situation (reconnaissance d'une ALD, déclaration de grossesse…), en pharmacie ou sur une borne de l'Assurance Maladie.",
-              "Le suivi de vos exercices à la maison avec une application comme EasyPhysio n'entre pas dans le tiers payant : c'est un service hors nomenclature, facultatif (voir [faire ses exercices de kiné à la maison](/guides/exercices-kine-a-la-maison)).",
-              "Ces informations sont générales et peuvent évoluer : votre caisse d'Assurance Maladie reste la référence pour votre situation.",
+              "Votre carte Vitale, mise à jour une fois par an et après chaque changement de situation. La mise à jour se fait en pharmacie ou sur une borne.",
+              "Votre [ordonnance de kinésithérapie](/guides/ordonnance-kine-validite-nombre-seances).",
+              "Votre carte de mutuelle de l'année en cours.",
+              "Votre attestation si vous avez la CSS ou l'AME.",
+              "La feuille d'accident du travail si vos soins en découlent.",
             ],
           },
         ],
         sources: [
-          { label: "service-public.gouv.fr : tiers payant (vérifié le 30/10/2026, consulté le 11/12/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F167" },
-          { label: "service-public.gouv.fr : ticket modérateur, forfait, franchises (vérifié le 01/10/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F165" },
+          {
+            label: "Tiers payant, service-public.gouv.fr (vérifié le 30 octobre 2026)",
+            url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F167",
+          },
+          {
+            label: "Remboursement des soins par l'Assurance maladie, service-public.gouv.fr (vérifié le 1er octobre 2026)",
+            url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F165",
+          },
+          {
+            label: "Franchise médicale, ameli.fr (22 décembre 2026)",
+            url: "https://www.ameli.fr/assure/remboursements/reste-charge/franchise-medicale",
+          },
         ],
       },
       en: {
-        title: "Physio and tiers payant in France: when you pay nothing",
-        summary: "With tiers payant, French health insurance pays the physio directly: you don't advance its share (60% of the contracted rate). It's automatic for long-term conditions (ALD), work accidents, occupational disease, pregnancy, CSS or AME; otherwise your physio may offer it.",
+        title:
+          "Physio and tiers payant in France: when you pay nothing",
+        summary:
+          "Tiers payant means the French health insurance pays your physio directly. It is automatic for care linked to a long-term illness, maternity or a work accident, and if you have the CSS top-up cover. Otherwise your physio may offer it but does not have to. The state refunds 60% of the rate, and your top-up plan covers the rest.",
         faq: [
-          { q: "Do physios in France offer tiers payant?", a: "They apply it automatically in some situations (ALD, work accident or occupational disease, maternity insurance, CSS, AME). Otherwise they may offer it on the health-insurance share, whatever your situation." },
-          { q: "What do I still pay with tiers payant?", a: "With partial tiers payant, the share health insurance doesn't cover (the ticket modérateur, often covered by your mutuelle). Medical deductibles still apply unless you're exempt (minors, pregnant women, CSS, AME…)." },
-          { q: "Do I need my carte Vitale?", a: "Yes: show an up-to-date carte Vitale. Update it at least once a year and whenever your situation changes (ALD, pregnancy…)." },
+          {
+            q: "Does a French physio have to offer tiers payant?",
+            a: "Yes, in the cases set by law: ALD, maternity, work accident, CSS and AME. Outside these cases, the physio may offer it on the state insurance share but does not have to.",
+          },
+          {
+            q: "Why does the insurance keep €1 per physio session?",
+            a: "It is the medical deductible. It is €1 per treatment, with a maximum of €4 per day and €70 per year. With tiers payant, the insurance takes it from a later refund.",
+          },
+          {
+            q: "Does tiers payant work without a Vitale card?",
+            a: "It is harder, because the card proves your rights. Ask whether the practice accepts a certificate of rights. If not, you pay for the session and send the claim form to your insurance.",
+          },
+          {
+            q: "Do I pay anything with the CSS top-up cover?",
+            a: "Not for care at the standard rate. CSS covers the state share and the top-up share, and you are exempt from the medical deductible.",
+          },
         ],
         description:
-          "Tiers payant at a French physio: when it's automatic (ALD, work accident, pregnancy, CSS, AME), what you still pay, and the carte Vitale.",
+          "Physio and tiers payant in France: who gets it by right, what your physio can offer everyone else, and what you still pay. Check your case in the table.",
+        seoTitle:
+          "Physio and tiers payant in France: when you pay nothing",
         sections: [
           {
-            heading: "What is tiers payant?",
+            heading: "What is tiers payant at the physio?",
             paragraphs: [
-              "Tiers payant means the French health insurance pays the health professional directly. At the physio, you don't advance the share of the session it reimburses, 60% of the contracted rate in the general case (see [physio session reimbursement](/guides/remboursement-seance-kine)).",
-              "There are two forms: full tiers payant, where you pay nothing at the time, and partial tiers payant, where you only pay the share the health insurance doesn't cover.",
+              "With tiers payant, your insurance pays the physio directly. You do not advance the share it refunds. There are two forms, and the difference matters when you pay.",
+            ],
+            table: {
+              columns: ["Form", "What you pay upfront", "Example for a €17.88 session"],
+              rows: [
+                ["No tiers payant", "Everything, then you are refunded", "€17.88"],
+                ["Partial tiers payant", "The top-up share, 40%", "€7.15"],
+                ["Full tiers payant", "Nothing on the standard rate", "€0"],
+              ],
+            },
+          },
+          {
+            heading: "Who gets tiers payant automatically?",
+            paragraphs: [
+              "In these situations, the physio cannot ask you to advance the state insurance share.",
+            ],
+            table: {
+              columns: ["Your situation", "What is covered"],
+              rows: [
+                ["Long-term illness (ALD)", "Care linked to that illness"],
+                ["Maternity", "Care covered by maternity insurance"],
+                ["Work accident or occupational disease", "Care linked to the accident or disease"],
+                ["Complémentaire santé solidaire (CSS)", "The state share and the top-up share"],
+                ["State medical aid (AME)", "Care covered by AME"],
+                ["Victim of an act of terrorism", "Care linked to the act"],
+              ],
+            },
+          },
+          {
+            heading: "What if none of these cases applies to you?",
+            paragraphs: [
+              "Your physio can offer tiers payant on the state insurance share. They can also refuse. Much depends on their software and on how the practice works, so ask when you first call.",
+              "The top-up share follows another rule. The practice must be able to bill your insurer directly. Bring your current top-up insurance card to the first appointment.",
             ],
           },
           {
-            heading: "When it applies automatically",
-            paragraphs: ["According to service-public.gouv.fr, tiers payant applies automatically in particular if:"],
+            heading: "What do you still pay with tiers payant?",
+            paragraphs: [
+              "Three amounts can remain. The guide to the [cost of a physio session in France](/guides/prix-seance-kine) lists the rates, and the [refund guide](/guides/remboursement-seance-kine) shows the full calculation.",
+              "You do not pay the deductible at the practice with tiers payant. The insurance takes it from a later refund.",
+            ],
+            table: {
+              columns: ["What remains", "Amount", "Who is not concerned"],
+              rows: [
+                ["Medical deductible", "€1 per treatment, €4 per day, €70 per year at most", "Under 18s, CSS, AME, pregnant women from the 6th month"],
+                ["Share not refunded", "40% of the rate, without top-up cover", "ALD for linked care, maternity, work accidents"],
+                ["Extra fees", "Varies, announced before the session", "Patients whose physio charges the standard rate"],
+              ],
+            },
+          },
+          {
+            heading: "What should you bring?",
+            paragraphs: [
+              "An outdated Vitale card is a classic reason for refusal. The practice then sees old rights, and the claim can be rejected.",
+            ],
             bullets: [
-              "you have a long-term condition (ALD);",
-              "your sessions follow a work accident or an occupational disease;",
-              "you are pregnant and covered by maternity insurance;",
-              "you have the complémentaire santé solidaire (CSS): tiers payant then also covers the top-up share;",
-              "you receive state medical aid (AME).",
-            ],
-          },
-          {
-            heading: "Otherwise: ask your physio",
-            paragraphs: [
-              "Outside these situations, a community health professional may offer tiers payant on the mandatory share, whatever your situation. Ask when you book.",
-              "For the mutuelle share, it depends on the practice and your contract: check with both.",
-            ],
-          },
-          {
-            heading: "What you still pay",
-            bullets: [
-              "with partial tiers payant, the share not reimbursed by the health insurance, which your mutuelle may cover depending on your contract;",
-              "medical deductibles (€1 per paramedical act, capped), unless you're exempt: minors, pregnant women, CSS or AME beneficiaries in particular;",
-              "any extra fee above the agreed rate, which the health insurance doesn't reimburse.",
-            ],
-            paragraphs: [],
-          },
-          {
-            heading: "Bring your carte Vitale",
-            paragraphs: [
-              "To get tiers payant, show your carte Vitale. Update it at least once a year and whenever your situation changes (ALD recognised, pregnancy declared…), at a pharmacy or a health-insurance terminal.",
-              "Following your home exercises with an app such as EasyPhysio is not covered by tiers payant: it's an optional out-of-schedule service (see [doing your physio exercises at home](/guides/exercices-kine-a-la-maison)).",
-              "This is general information and may change: for your own situation, ask your CPAM.",
+              "Your Vitale card, updated once a year and after any change in your situation. You can update it at a pharmacy or a terminal.",
+              "Your [physio prescription](/guides/ordonnance-kine-validite-nombre-seances).",
+              "Your top-up insurance card for the current year.",
+              "Your certificate if you have CSS or AME.",
+              "The work accident form if your care comes from one.",
             ],
           },
         ],
         sources: [
-          { label: "service-public.gouv.fr: tiers payant (checked 30/10/2026, read 11/12/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F167" },
-          { label: "service-public.gouv.fr: ticket modérateur, flat fees, deductibles (checked 01/10/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F165" },
+          {
+            label: "Tiers payant, service-public.gouv.fr, in French (checked on 30 October 2026)",
+            url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F167",
+          },
+          {
+            label: "How the French health insurance refunds care, service-public.gouv.fr, in French (checked on 1 October 2026)",
+            url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F165",
+          },
+          {
+            label: "Medical deductible, ameli.fr, in French (22 December 2026)",
+            url: "https://www.ameli.fr/assure/remboursements/reste-charge/franchise-medicale",
+          },
         ],
       },
     },
@@ -4923,145 +6454,217 @@ export const GUIDES: Guide[] = [
     slug: "exercices-kine-a-la-maison",
     audience: "patient",
     published: "2026-11-16",
-    updated: "2026-12-21",
+    updated: "2026-12-26",
     text: {
       fr: {
-        title: "Exercices de kiné à la maison : comment s'y tenir",
-        summary: "Pour tenir vos exercices de kiné à la maison, fixez des jours et une heure, gardez la consigne sous les yeux et notez chaque séance aussitôt. Si un exercice fait mal ou si vous avez arrêté, dites-le à votre kiné : il peut adapter le programme.",
+        title:
+          "Exercices de kiné à la maison : comment s'y tenir",
+        summary:
+          "Pour tenir vos exercices de kiné à la maison, fixez des jours, une heure et un lieu, gardez la consigne sous les yeux et notez chaque séance aussitôt. Si un exercice fait mal ou si vous avez arrêté, dites-le à votre kiné : il peut adapter le programme.",
         faq: [
           {
-            q: "Est-ce grave de rater une séance d'exercices ?",
-            a: "Demandez à votre kiné s'il faut la rattraper : cela dépend de votre programme. Dites-lui combien vous en avez vraiment fait, pour qu'il puisse l'adapter."
+            q: "Vaut-il mieux faire ses exercices le matin ou le soir ?",
+            a: "Pour garder l'habitude, l'heure que vous pouvez répéter compte le plus. Si votre kiné a une raison d'en préférer une, suivez-la.",
           },
           {
-            q: "Que faire si un exercice fait mal ?",
-            a: "En cas de douleur vive ou inhabituelle, arrêtez l'exercice et parlez-en à votre kiné, en précisant lequel et à quel moment."
+            q: "Faut-il rattraper une séance manquée ?",
+            a: "Demandez à votre kiné, car cela dépend de votre programme. N'en faites pas le double de vous-même.",
+          },
+          {
+            q: "Un proche peut-il aider ?",
+            a: "Oui. Il peut vous le rappeler, vous tenir compagnie ou noter la séance, sans corriger des mouvements que votre kiné ne lui a pas montrés.",
           },
           {
             q: "Le suivi par application est-il remboursé ?",
-            a: "Non, c'est un service hors nomenclature que vous choisissez et pouvez arrêter à tout moment. Voir [ce qui est remboursé chez le kiné](/guides/remboursement-seance-kine)."
-          }
+            a: "Non, c'est un service hors nomenclature que vous choisissez. Voir [ce qui est remboursé chez le kiné](/guides/remboursement-seance-kine).",
+          },
         ],
-        description: "Vous oubliez vos exercices de kiné ? C'est fréquent. Les 6 questions à poser avant de quitter le cabinet, et quoi faire quand ça coince à la maison.",
+        description:
+          "Oublier ses exercices de kiné est fréquent. Quoi demander avant de quitter le cabinet, quand et où les faire, et quand contacter son kiné.",
+        seoTitle:
+          "Exercices de kiné à la maison : comment vraiment s'y tenir",
+        seoDescription:
+          "Exercices de kiné à la maison : quoi demander au cabinet, quand et où les faire, que faire quand ça coince et à quel moment il faut contacter votre kiné.",
         sections: [
           {
             heading: "Vous n'êtes pas le seul à les oublier",
             paragraphs: [
-              "Selon une revue de 30 études publiée en 2017, jusqu'à 70 % des patients ne suivent pas complètement leurs exercices à domicile. Ce n'est donc pas une question de mauvaise volonté, et votre kiné le sait.",
-              "La même revue montre ce qui aide : se sentir capable de faire les mouvements, avoir décidé de les faire, et avoir quelqu'un qui vous soutient."
-            ]
+              "Des chercheurs qui ont passé en revue 30 études en 2017 partent d'un problème connu : jusqu'à 70 % des patients peuvent ne pas suivre complètement leurs exercices à domicile. L'oubli est fréquent, et votre kiné le sait.",
+              "Leur revue associe un meilleur suivi à quelques éléments : avoir l'intention de faire les exercices, se sentir motivé et capable, l'avoir déjà fait, et avoir des proches qui vous soutiennent.",
+              "Dites donc à quelqu'un de la maison ce que vous faites, et décidez du programme avec votre kiné au lieu de simplement le recevoir.",
+            ],
           },
           {
             heading: "6 questions à poser avant de quitter le cabinet",
-            paragraphs: ["Copiez cette liste sur votre téléphone et remplissez-la devant lui."]
+            paragraphs: [
+              "Recopiez les six lignes ci-dessous dans votre téléphone et remplissez-les avec votre kiné. Demandez-lui de vous regarder refaire chaque mouvement une fois. Le service de santé britannique (NHS) rappelle qu'un kiné peut donner des exercices à faire avant le rendez-vous suivant, et qu'il est important de les faire régulièrement.",
+            ],
           },
           {
             heading: "Quand ça coince à la maison",
-            paragraphs: ["Les situations les plus courantes, et quoi faire :"],
+            paragraphs: [
+              "Les situations les plus courantes, et quoi faire :",
+            ],
             table: {
               columns: ["Ce qui se passe", "Ce que vous pouvez faire", "À dire à votre kiné"],
               rows: [
-                ["J'oublie", "Accrochez la séance à une habitude : après le café, avant la douche", "L'heure qui marche pour vous"],
-                ["Je ne sais plus faire le mouvement", "Ne l'inventez pas, passez au suivant", "« Pouvez-vous me le remontrer ? » et filmez-le avec votre téléphone"],
-                ["Je n'ai pas le temps", "Faites l'exercice que votre kiné a désigné comme prioritaire", "Le temps dont vous disposez vraiment"],
+                ["J'oublie", "Accrochez la séance à une habitude, comme le café du matin", "L'heure qui marche pour vous"],
+                ["Je ne sais plus faire le mouvement", "Ne l'inventez pas : laissez-le de côté tant que vous n'avez pas vérifié", "« Pouvez-vous me le remontrer ? »"],
+                ["Je n'ai pas le temps", "Faites ce que votre kiné a désigné comme prioritaire", "Le temps dont vous disposez vraiment"],
                 ["Ça fait mal", "En cas de douleur vive ou inhabituelle, arrêtez l'exercice", "Lequel, à quel moment, et combien sur 10"],
-                ["J'ai arrêté depuis deux semaines", "Appelez avant de reprendre", "Que vous avez arrêté : il adaptera la reprise"]
-              ]
-            }
+                ["Je pars ou mon rythme change", "Demandez quoi faire avant de partir", "Vos dates et l'endroit où vous serez"],
+                ["J'ai arrêté depuis deux semaines", "Appelez avant de reprendre", "Que vous avez arrêté, pour qu'il adapte la reprise"],
+              ],
+            },
           },
           {
-            heading: "Notez vos séances le jour même",
+            heading: "Choisir un moment et un lieu, puis noter le jour même",
             paragraphs: [
-              "Dans une étude de 2018, des patients avaient noté 220 exercices dans leur carnet alors qu'un capteur en avait compté 176. On se souvient mieux de ce qu'on voulait faire que de ce qu'on a fait. Cochez juste après la séance, même si vous n'en avez fait que la moitié : votre kiné a besoin du vrai chiffre."
-            ]
+              "Prenez un moment qui existe déjà chaque jour : après le petit-déjeuner, en rentrant, avant la douche. Choisissez un coin où vos affaires peuvent rester sorties. Mettez un rappel dans votre téléphone les jours choisis avec votre kiné.",
+              "Cochez ensuite la séance juste après, même si vous n'en avez fait que la moitié. Dans une étude de 2018 sur 54 adultes ayant mal au genou, sur 12 semaines, le carnet médian indiquait 220 exercices et un capteur en comptait 176. La mémoire peut être généreuse : notez tout de suite. Vous pouvez imprimer un [tableau de suivi des exercices](/guides/tableau-suivi-exercices-imprimer-pdf) ou un [carnet de douleur](/guides/carnet-douleur-imprimer-pdf).",
+              "Exemple : « Jours : lundi, mercredi, samedi. Heure : après le petit-déjeuner. Lieu : le salon. Si j'en rate une : je le note et je le dis à mon kiné. »",
+            ],
           },
           {
             heading: "Faire ses exercices avec EasyPhysio",
             paragraphs: [
-              "Si votre kiné utilise EasyPhysio, il prépare votre programme et vous invite. Chaque exercice est montré en vidéo ou en dessin animé, la séance avance pas à pas avec les répétitions et le repos, et vous notez votre douleur à la fin. Votre kiné la voit, et vous pouvez lui écrire. L'application ne remplace pas votre kiné.",
-              "Après {trial} jours offerts, l'accès coûte de {low} € à {high} € par mois selon l'engagement, plus le prix du programme fixé par votre kiné ({kine} € par défaut, parfois offert), versé à votre kiné les mois où il met à jour votre programme. Ce n'est pas remboursé (voir [ce qui est remboursé chez le kiné](/guides/remboursement-seance-kine)) et vous pouvez arrêter à tout moment."
-            ]
-          }
+              "Si votre kiné utilise EasyPhysio, que nous éditons, il prépare votre programme et vous invite. L'application marche dans le navigateur. Les exercices sont montrés en vidéo ou en dessin, vous cochez la séance, vous notez votre douleur et vous pouvez écrire à votre kiné. Elle ne remplace pas vos rendez-vous et ne propose pas d'appel vidéo.",
+              "Après {trial} jours offerts, l'accès coûte de {low} € à {high} € par mois selon l'engagement, plus le prix du programme fixé par votre kiné ({kine} € par défaut, parfois offert), versé à votre kiné les mois où il met à jour votre programme. Ce n'est pas remboursé et vous pouvez arrêter à tout moment.",
+            ],
+          },
+          {
+            heading: "Quand contacter votre kiné",
+            paragraphs: [
+              "N'attendez pas le prochain rendez-vous si un exercice provoque une douleur vive ou inhabituelle, si votre état a changé ou si vous avez arrêté. Si quelque chose vous paraît urgent, appelez un médecin ou le 15.",
+              "Pour des fiches d'exercices sur papier, voyez les [fiches patients](/fiches-patients).",
+              "Un message à recopier :",
+            ],
+            bullets: [
+              "« Bonjour, j'ai une question sur mes exercices à la maison. »",
+              "« Exercice : ___. Ce qui s'est passé : ___. Depuis quand : ___. Douleur sur 10 : ___. »",
+              "« Séances que j'ai vraiment faites depuis notre dernier rendez-vous : ___. »",
+            ],
+          },
         ],
         sources: [
           {
-            label: "Essery et al., Disability and Rehabilitation, 2017 : revue de 30 études (résumé lu le 20/12/2026)",
-            url: "https://pubmed.ncbi.nlm.nih.gov/27097761/"
+            label: "Essery et al., Disability and Rehabilitation, 2017 : revue de 30 études, en anglais (résumé lu le 26/12/2026)",
+            url: "https://pubmed.ncbi.nlm.nih.gov/27097761/",
           },
           {
-            label: "Nicolson et al., JOSPT, 2018 : carnets comparés à un capteur (résumé lu le 20/12/2026)",
-            url: "https://pubmed.ncbi.nlm.nih.gov/30053792/"
-          }
-        ]
+            label: "Nicolson et al., JOSPT, 2018 : carnets comparés à un capteur, en anglais (résumé lu le 26/12/2026)",
+            url: "https://pubmed.ncbi.nlm.nih.gov/30053792/",
+          },
+          {
+            label: "NHS : physiotherapy, page revue le 3 avril 2025, en anglais (lu le 26/12/2026)",
+            url: "https://www.nhs.uk/conditions/physiotherapy/",
+          },
+        ],
       },
       en: {
-        title: "Physio exercises at home: how to keep them up",
-        summary: "To keep up your physio exercises at home, set days and a time, keep the instructions in view and note each session straight away. If an exercise hurts or you have stopped, tell your physio: they can adapt the programme.",
+        title:
+          "Physio exercises at home: how to keep them up",
+        summary:
+          "To keep up your physio exercises at home, choose set days, a time and a place, keep the instructions in view and note each session straight away. If an exercise hurts or you have stopped, tell your physio so they can adapt the programme.",
         faq: [
           {
-            q: "Does it matter if I miss an exercise session?",
-            a: "Ask your physio whether to make it up: it depends on your programme. Tell them how many you really did so they can adapt it."
+            q: "Is it better to exercise in the morning or the evening?",
+            a: "For keeping the habit, the time you can repeat matters most. If your physio has a reason to prefer one, follow that.",
           },
           {
-            q: "What if an exercise hurts?",
-            a: "If the pain is sharp or unusual, stop the exercise and tell your physio which one it was and when it hurt."
+            q: "Should I make up a missed session?",
+            a: "Ask your physio, because it depends on your programme. Do not double up on your own.",
+          },
+          {
+            q: "Can a family member help?",
+            a: "Yes. They can remind you, keep you company or note the session, without correcting movements your physio has not shown them.",
           },
           {
             q: "Is app-based follow-up reimbursed in France?",
-            a: "No, it is an out-of-schedule service that you choose and can stop at any time. See [what is reimbursed at the physio](/guides/remboursement-seance-kine)."
-          }
+            a: "No, it is an out-of-schedule service that you choose. See [what is reimbursed at the physio](/guides/remboursement-seance-kine).",
+          },
         ],
-        description: "Forgetting your physio exercises? It's common. 6 questions to ask before leaving the clinic, and what to do when you get stuck at home.",
+        description:
+          "Forgetting your physio exercises is common. What to ask before leaving the clinic, when and where to do them, and when to contact your physio.",
+        seoTitle:
+          "Physiotherapy exercises at home: how to keep them up",
+        seoDescription:
+          "Physio exercises at home: how to keep them up. What to ask at the clinic, when and where to do them, what to do if stuck and when to contact your physio.",
         sections: [
           {
             heading: "You're not the only one who forgets",
             paragraphs: [
-              "According to a review of 30 studies published in 2017, up to 70% of patients don't fully follow their home exercises. So it isn't about bad will, and your physio knows it.",
-              "The same review shows what helps: feeling able to do the movements, having decided to do them, and having someone who supports you."
-            ]
+              "Researchers who reviewed 30 studies in 2017 start from a known problem: up to 70% of patients may not fully follow their home exercises. Forgetting is common, and your physio knows it.",
+              "Their review links better follow-through with a few things: intending to do the exercises, feeling motivated and able, having done it before, and having people around who support you.",
+              "So tell someone at home what you are doing, and agree the plan with your physio instead of simply receiving it.",
+            ],
           },
           {
             heading: "6 questions to ask before you leave the clinic",
-            paragraphs: ["Copy this list to your phone and fill it in with your physio."]
+            paragraphs: [
+              "Copy the six lines below to your phone and fill them in with your physio. Ask them to show each movement once more while you do it. The NHS notes that a physio may give you exercises to do before the next appointment, and that doing them regularly matters.",
+            ],
           },
           {
             heading: "When you get stuck at home",
-            paragraphs: ["The most common situations, and what to do:"],
+            paragraphs: [
+              "The most common situations, and what to do:",
+            ],
             table: {
               columns: ["What happens", "What you can do", "Tell your physio"],
               rows: [
-                ["I forget", "Tie the session to a habit: after coffee, before your shower", "The time of day that works for you"],
-                ["I can't remember the movement", "Don't invent it, move on to the next one", "\"Can you show me again?\" and film it on your phone"],
-                ["I have no time", "Do the exercise your physio named as the priority", "The time you really have"],
+                ["I forget", "Tie the session to a habit, such as your morning coffee", "The time of day that works for you"],
+                ["I can't remember the movement", "Don't invent it: leave it out until you have checked", "\"Can you show me again?\""],
+                ["I have no time", "Do what your physio named as the priority", "The time you really have"],
                 ["It hurts", "If the pain is sharp or unusual, stop the exercise", "Which one, when, and how much out of 10"],
-                ["I stopped two weeks ago", "Call before starting again", "That you stopped: they will adapt the restart"]
-              ]
-            }
+                ["I'm away or my routine changed", "Ask what to do before you leave", "Your dates and where you will be"],
+                ["I stopped two weeks ago", "Call before starting again", "That you stopped, so they can adapt the restart"],
+              ],
+            },
           },
           {
-            heading: "Note your sessions the same day",
+            heading: "Choose a time and place, then note it the same day",
             paragraphs: [
-              "In a 2018 study, patients had written down 220 exercises in their diary while a sensor had counted 176. We remember what we meant to do better than what we did. Tick it off right after the session, even if you only did half: your physio needs the real number."
-            ]
+              "Pick a moment that already happens every day: after breakfast, when you get home, before your shower. Choose a spot where the things you need can stay out. Put a reminder in your phone for the days your physio chose.",
+              "Then tick the session off right after it, even if you did only half. In a 2018 study of 54 adults with knee pain, over 12 weeks, the median diary showed 220 exercises and a sensor counted 176. Memory and paper can be generous, so write it down at once. You can print an [exercise tracking sheet](/guides/tableau-suivi-exercices-imprimer-pdf) or a [pain diary](/guides/carnet-douleur-imprimer-pdf).",
+              "Example: \"Days: Monday, Wednesday, Saturday. Time: after breakfast. Place: living room. If I miss one: I write it down and tell my physio.\"",
+            ],
           },
           {
             heading: "Doing your exercises with EasyPhysio",
             paragraphs: [
-              "If your physio uses EasyPhysio, they prepare your programme and invite you. Each exercise is shown on video or as an animated drawing, the session moves step by step with repetitions and rest, and you rate your pain at the end. Your physio sees it, and you can write to them. The app does not replace your physio.",
-              "After a {trial}-day free trial, access costs €{low} to €{high} a month depending on commitment, plus the programme price your physio sets (€{kine} by default, sometimes free), paid to your physio in months when they update your programme. It is not reimbursed (see [what is reimbursed at the physio](/guides/remboursement-seance-kine)) and you can stop at any time."
-            ]
-          }
+              "If your physio uses EasyPhysio, which we make, they prepare your programme and invite you. It works in your browser. Exercises are shown on video or as drawings, you mark the session done and rate your pain, and you can write to your physio. It does not replace your appointments and has no video calls.",
+              "After a {trial}-day free trial, access costs €{low} to €{high} a month depending on commitment, plus your physio's programme price (€{kine} by default, sometimes free), paid to your physio in months when they update your programme. It is not reimbursed, and you can stop at any time.",
+            ],
+          },
+          {
+            heading: "When to contact your physio",
+            paragraphs: [
+              "Do not wait for the next appointment if an exercise brings sharp or unusual pain, if something has changed in your condition, or if you have stopped. For anything that feels urgent, call a doctor or the emergency number.",
+              "For paper versions of exercise sheets, see [patient handouts](/fiches-patients).",
+              "A message you can copy:",
+            ],
+            bullets: [
+              "\"Hello, I have a question about my home exercises.\"",
+              "\"Exercise: ___. What happened: ___. Since when: ___. Pain out of 10: ___.\"",
+              "\"Sessions I really did since our last appointment: ___.\"",
+            ],
+          },
         ],
         sources: [
           {
-            label: "Essery et al., Disability and Rehabilitation, 2017: review of 30 studies (abstract read 20/12/2026)",
-            url: "https://pubmed.ncbi.nlm.nih.gov/27097761/"
+            label: "Essery et al., Disability and Rehabilitation, 2017: review of 30 studies (abstract read 26/12/2026)",
+            url: "https://pubmed.ncbi.nlm.nih.gov/27097761/",
           },
           {
-            label: "Nicolson et al., JOSPT, 2018: diaries compared with a sensor (abstract read 20/12/2026)",
-            url: "https://pubmed.ncbi.nlm.nih.gov/30053792/"
-          }
-        ]
+            label: "Nicolson et al., JOSPT, 2018: diaries compared with a sensor (abstract read 26/12/2026)",
+            url: "https://pubmed.ncbi.nlm.nih.gov/30053792/",
+          },
+          {
+            label: "NHS: physiotherapy, page reviewed 3 April 2025 (read 26/12/2026)",
+            url: "https://www.nhs.uk/conditions/physiotherapy/",
+          },
+        ],
       }
     },
   },
@@ -5255,7 +6858,7 @@ export const GUIDES: Guide[] = [
     slug: "cotation-kine-ngap-2026",
     audience: "kine",
     published: "2026-12-15",
-    updated: "2026-12-20",
+    updated: "2026-12-27",
     tool: "cotation",
     text: {
       fr: {
@@ -5263,77 +6866,141 @@ export const GUIDES: Guide[] = [
         seoTitle: "Cotation kiné 2026 : tableau NGAP et calculateur",
         summary: "En 2026, la lettre clé des kinés vaut 2,21 € en métropole et 2,43 € dans les DOM, et une séance vaut coefficient × lettre clé : une lombalgie (RAM 8,09) est à 17,88 €, une rééducation après ligamentoplastie du LCA (RIC 8,08) à 17,86 €. Le [tableau complet](#tableau) donne les 95 cotations ; le calculateur ajoute déplacements, majorations et remboursement.",
         faq: [
-          { q: "Combien vaut l'AMK en 2026 ?", a: "2,21 € en métropole et 2,43 € dans les DOM, comme toutes les lettres clés des kinés (RAM, RIC, NMI, ARL…), une valeur inchangée depuis le 22 février 2024. Les revalorisations passent depuis par les coefficients." },
-          { q: "Quelle est la cotation d'une lombalgie chez le kiné ?", a: "RAM 8,09 pour une lombalgie commune prise en charge selon le référentiel, soit 17,88 € en métropole (NGAP en vigueur au 06/11/2026). L'accord préalable est demandé à partir de la 16e séance." },
-          { q: "Combien est payée une séance de kiné en 2026 ?", a: "La plupart des séances valent entre 17,66 € et 17,97 € en métropole (coefficients 7,99 à 8,13). Les rééducations plus lourdes vont plus haut : TER 9,79 (21,64 €), NMI 12,01 pour une paraplégie (26,54 €)." },
-          { q: "Quand aura lieu la prochaine revalorisation des kinés ?", a: "L'avenant 7 prévoit +0,3 point sur les actes ex-AMS 7,5 au 1er juillet 2027, sous réserve d'un nouveau report par le comité d'alerte de l'Assurance Maladie." },
+          {
+            q: "Combien vaut l'AMK en 2026 ?",
+            a: "L'AMK vaut 2,21 € en métropole et 2,43 € dans les DOM. Toutes les autres lettres clés de la kinésithérapie ont la même valeur.",
+          },
+          {
+            q: "Quelle est la cotation d'une lombalgie chez le kiné ?",
+            a: "Une lombalgie se cote RAM 8,09, soit 17,88 € en métropole et 19,66 € dans les DOM.",
+          },
+          {
+            q: "Combien est payée une séance de kiné en 2026 ?",
+            a: "Entre 17,66 € et 17,97 € pour la plupart des séances en métropole. Les suppléments de déplacement s'ajoutent à domicile. Le guide du [prix d'une séance](/guides/prix-seance-kine) détaille ce que paie le patient.",
+          },
+          {
+            q: "Quand aura lieu la prochaine revalorisation des kinés ?",
+            a: "Elle est prévue le 1er juillet 2027 : +0,3 point sur les anciens actes AMS 7,5, sauf report comme en 2025.",
+          },
         ],
         description:
-          "Les 95 cotations kiné de la NGAP 2026 en un tableau : code, coefficient, tarif métropole et DOM, accord préalable. Avec calculateur gratuit. Source ameli.fr.",
+          "Cotation kiné 2026 : AMK à 2,21 €, tableau NGAP des actes courants avec coefficient et prix, frais de déplacement, majorations et calculateur par séance.",
         sections: [
           {
             heading: "Comment se calcule une séance de kiné",
             paragraphs: [
-              "Le montant d'un acte de kinésithérapie est égal à son coefficient multiplié par la valeur de la lettre clé. Depuis le 22 février 2024, toutes les lettres clés valent 2,21 € en métropole et 2,43 € dans les DOM : l'AMK (bilans, balnéothérapie) et les vingt lettres clés par région du corps ou type de rééducation, comme RAM (rachis), RSM et RSC (membre supérieur), RIM et RIC (membre inférieur), NMI (neurologie, rhumatologie inflammatoire), ARL (respiratoire, vestibulaire), RAB (abdomen, périnée) ou TER (plusieurs territoires). Le résultat est arrondi au centime.",
-              "L'avenant 7 à la convention ne touche plus la lettre clé : il relève les coefficients par étapes.",
+              "Le prix d'une séance est le coefficient de l'acte multiplié par la lettre clé. Celle-ci vaut 2,21 € en métropole et 2,43 € dans les DOM. Le résultat est arrondi au centime.",
+              "Exemple avec une lombalgie, cotée RAM 8,09 : 8,09 × 2,21 = 17,88 €. Dans les DOM, la même séance vaut 19,66 €.",
+              "La lettre indique la zone ou le type de soin. AMK sert aux bilans et à la balnéothérapie. Une vingtaine de lettres couvrent le reste, dont voici les principales.",
             ],
+            table: {
+              columns: ["Lettre", "Soin concerné"],
+              rows: [
+                ["RAM", "Rachis"],
+                ["RSM, RSC", "Membre supérieur"],
+                ["RIM, RIC", "Membre inférieur"],
+                ["TER", "Plusieurs territoires"],
+                ["NMI", "Neurologie et rhumatismes inflammatoires"],
+                ["ARL", "Respiratoire et vestibulaire"],
+                ["RAB", "Abdomen et périnée"],
+              ],
+            },
           },
           {
             heading: "Les revalorisations récentes",
-            paragraphs: ["D'après la NGAP publiée par ameli.fr (version en vigueur au 6 novembre 2026) :"],
-            bullets: [
-              "1er janvier 2026 : +0,6 point sur les actes anciennement cotés AMS 7,5 (reportée du 1er juillet 2025 par le comité d'alerte) ; une lombalgie passe de 16,58 € à 17,88 € ;",
-              "28 mai 2026 (avenant 8) : TER passe à 9,79 et 9,81, APM pour plusieurs membres à 9,80 ;",
-              "automne 2026 : +1 point sur plusieurs actes NMI (par exemple paraplégie 12,01) et création d'un bilan de repérage de la fragilité à 70 ans et plus (AMK 10) ;",
-              "1er juillet 2027 (prévu) : +0,3 point sur les actes ex-AMS 7,5, sous réserve d'un nouveau report.",
+            paragraphs: [
+              "Depuis l'avenant 7, ce sont les coefficients qui augmentent, pas la lettre clé. Une séance de lombalgie est ainsi passée de 16,58 € à 17,88 € le 1er janvier 2026.",
             ],
+            table: {
+              columns: ["Date", "Ce qui change"],
+              rows: [
+                ["1er janvier 2026", "+0,6 point sur les anciens actes AMS 7,5, une hausse d'abord prévue le 1er juillet 2025"],
+                ["28 mai 2026", "Avenant 8 : TER à 9,79 et 9,81, APM de plusieurs membres à 9,80"],
+                ["Automne 2026", "+1 point sur plusieurs actes NMI et nouveau bilan de fragilité dès 70 ans, coté AMK 10"],
+                ["1er juillet 2027", "+0,3 point prévu sur les anciens AMS 7,5, sauf nouveau report"],
+              ],
+            },
           },
           {
             heading: "Les cotations les plus courantes",
-            paragraphs: ["Montants en métropole (DOM entre parenthèses) :"],
-            bullets: [
-              "bilan-diagnostic kinésithérapique (BDK) : AMK 10,7, soit 23,65 € (26,00 €) ;",
-              "lombalgie commune, référentiel : RAM 8,09, soit 17,88 € (19,66 €) ;",
-              "cervicalgie non spécifique, référentiel : RAM 8,07, soit 17,83 € (19,61 €) ;",
-              "tendinopathie de la coiffe non opérée : RSM 8,09, soit 17,88 € (19,66 €) ;",
-              "entorse récente de la cheville : RIM 8,10, soit 17,90 € (19,68 €) ;",
-              "après ligamentoplastie du LCA : RIC 8,08, soit 17,86 € (19,63 €) ;",
-              "après prothèse totale de genou : RIC 8,12, soit 17,95 € (19,73 €) ;",
-              "plusieurs territoires : TER 9,79 sans chirurgie, soit 21,64 € (23,79 €) ;",
-              "hémiplégie : NMI 9, soit 19,89 € (21,87 €) ;",
-              "désencombrement urgent du nourrisson (bronchiolite) : ARL 8,49, soit 18,76 € (20,63 €) ;",
-              "rééducation vestibulaire : ARL 8, soit 17,68 € (19,44 €) ;",
-              "rééducation périnéale : RAB 8,5, soit 18,79 € (20,66 €).",
+            paragraphs: [
+              "La plupart des séances sont payées entre 17,66 € et 17,97 €. Les soins neurologiques et ceux de plusieurs territoires sont cotés plus haut. Le [tableau complet](#tableau) donne les 95 cotations.",
             ],
+            table: {
+              columns: ["Acte", "Cotation", "Métropole", "DOM"],
+              rows: [
+                ["Bilan-diagnostic (BDK)", "AMK 10,7", "23,65 €", "26,00 €"],
+                ["Lombalgie", "RAM 8,09", "17,88 €", "19,66 €"],
+                ["Cervicalgie", "RAM 8,07", "17,83 €", "19,61 €"],
+                ["Coiffe des rotateurs non opérée", "RSM 8,09", "17,88 €", "19,66 €"],
+                ["Entorse de cheville", "RIM 8,10", "17,90 €", "19,68 €"],
+                ["Ligament croisé opéré (LCA)", "RIC 8,08", "17,86 €", "19,63 €"],
+                ["Prothèse de genou (PTG)", "RIC 8,12", "17,95 €", "19,73 €"],
+                ["Plusieurs territoires, sans chirurgie", "TER 9,79", "21,64 €", "23,79 €"],
+                ["Hémiplégie", "NMI 9", "19,89 €", "21,87 €"],
+                ["Paraplégie", "NMI 12,01", "26,54 €", "29,18 €"],
+                ["Bronchiolite", "ARL 8,49", "18,76 €", "20,63 €"],
+                ["Rééducation vestibulaire", "ARL 8", "17,68 €", "19,44 €"],
+                ["Rééducation périnéale", "RAB 8,5", "18,79 €", "20,66 €"],
+              ],
+            },
           },
           {
             heading: "Déplacements et majorations",
-            paragraphs: ["À domicile, la séance garde sa cotation ; s'ajoutent :"],
-            bullets: [
-              "l'indemnité forfaitaire de déplacement IFD (2,50 €), ou l'IFS (4 €) pour TER, NMI, RPE, ARL 8,5 et ARL 10, jamais les deux ;",
-              "hors agglomération, des indemnités kilométriques par kilomètre aller-retour, après un abattement de 4 km en plaine ou 2 km en montagne : 0,38 € en plaine et 0,61 € en montagne (0,43 € et 0,66 € dans les DOM) ;",
-              "la majoration de nuit (9,15 €) ou de dimanche et jour férié (7,62 €), pour un acte médicalement justifié à ces horaires ; elles ne se cumulent pas entre elles.",
+            paragraphs: [
+              "À domicile, une indemnité de déplacement s'ajoute à la séance : l'IFD ou l'IFS, jamais les deux. L'IFS remplace l'IFD pour les actes TER, NMI, RPE, ARL 8,5 et ARL 10.",
+              "Hors agglomération, les kilomètres comptent aller et retour, après un abattement de 4 km en plaine ou 2 km en montagne. Exemple : pour une lombalgie à 10 km en plaine, 17,88 € de séance, 2,50 € d'IFD et 16 km à 0,38 € font 26,46 €.",
+              "La majoration de nuit et celle du dimanche demandent une justification médicale. Elles ne se cumulent pas.",
             ],
+            table: {
+              columns: ["Supplément", "Métropole", "DOM"],
+              rows: [
+                ["IFD, déplacement à domicile", "2,50 €", "2,50 €"],
+                ["IFS, déplacement spécifique", "4,00 €", "4,00 €"],
+                ["Kilomètre en plaine", "0,38 €", "0,43 €"],
+                ["Kilomètre en montagne", "0,61 €", "0,66 €"],
+                ["Majoration de nuit", "9,15 €", "9,15 €"],
+                ["Dimanche ou jour férié", "7,62 €", "7,62 €"],
+              ],
+            },
           },
           {
             heading: "Remboursement et franchise",
             paragraphs: [
-              "L'Assurance Maladie rembourse 60 % du tarif conventionnel, et 100 % pour la rééducation liée à une ALD, un accident du travail ou une maladie professionnelle, ou prise en charge par l'assurance maternité. Une franchise de 1 € par acte est retenue sur le remboursement, dans la limite de 4 € par jour et de 70 € par an depuis le 1er octobre 2026 (décret n° 2026-858) ; les mineurs, les bénéficiaires de la CSS ou de l'AME et les femmes enceintes à partir du 6e mois en sont exonérés. Voir aussi [le remboursement d'une séance de kiné](/guides/remboursement-seance-kine) et [le tiers payant](/guides/kine-tiers-payant).",
+              "L'Assurance Maladie rembourse 60 % du tarif. Elle passe à 100 % en ALD, après un accident du travail, pour une maladie professionnelle ou au titre de la maternité.",
+              "Une franchise de 1 € par acte reste à la charge du patient. Depuis le 1er octobre 2026, elle est plafonnée à 4 € par jour et 70 € par an. Le détail figure dans le guide du [remboursement d'une séance](/guides/remboursement-seance-kine).",
+              "Pour une lombalgie, l'accord préalable de la caisse est nécessaire dès la 16e séance. Notre guide de l'[ordonnance de kiné](/guides/ordonnance-kine-validite-nombre-seances) explique la démarche.",
             ],
           },
           {
             heading: "Dépassements d'honoraires",
             paragraphs: [
-              "Le kiné conventionné applique les tarifs opposables : il n'existe pas de secteur 2. Seul le dépassement exceptionnel (DE) est permis, pour une exigence particulière du patient sur l'heure ou le lieu ; il n'est pas remboursé. Les soins hors nomenclature, eux, ne figurent pas sur la feuille de soins et sont fixés avec tact et mesure (article R.4321-98 du Code de la santé publique) : c'est le cas du [suivi entre les séances](/guides/suivi-entre-seances-kine-remuneration).",
+              "Il n'existe pas de secteur 2 en kinésithérapie. Un kiné conventionné ne facture un dépassement (DE) que si le patient demande un horaire ou un lieu particulier. Ce supplément n'est pas remboursé.",
+              "Un acte absent de la nomenclature ne figure pas sur la feuille de soins. Le kiné en fixe le prix avec tact et mesure (article R.4321-98 du Code de la santé publique). C'est le cas du [suivi entre les séances](/guides/suivi-entre-seances-kine-remuneration).",
             ],
           },
         ],
         sources: [
-          { label: "Ameli : NGAP, version en vigueur au 06/11/2026 (Titre XIV, consultée le 15/12/2026)", url: "https://www.ameli.fr/sites/default/files/Documents/NGAP%2006.11.2026%20VF.pdf" },
-          { label: "Ameli : tarifs conventionnels des masseurs-kinésithérapeutes (consultée le 15/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs" },
-          { label: "Assurance Maladie Auvergne-Rhône-Alpes : guide pratique de la NGAP en masso-kinésithérapie (28/05/2026)", url: "https://local.pastel.cpam-isere.fr/wp-content/uploads/2026/08/GUIDE-PRATIQUE-DE-LA-NGAP-MASSO-KINESITHERAPIE_Assurance-Maladie-AURA_28-mai_2-2026.pdf" },
-          { label: "Ameli : avenants à la convention des masseurs-kinésithérapeutes (consultée le 15/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/textes-reference/convention/avenants" },
-          { label: "Ameli : franchise médicale (consultée le 15/12/2026)", url: "https://www.ameli.fr/assure/remboursements/reste-charge/franchise-medicale" },
+          {
+            label: "Assurance Maladie : NGAP, version du 06/11/2026",
+            url: "https://www.ameli.fr/sites/default/files/Documents/NGAP%2006.11.2026%20VF.pdf",
+          },
+          {
+            label: "Ameli : tarifs conventionnels des masseurs-kinésithérapeutes (consultée le 27/12/2026)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs",
+          },
+          {
+            label: "Assurance Maladie Auvergne-Rhône-Alpes : guide pratique de la NGAP, 28 mai 2026",
+            url: "https://local.pastel.cpam-isere.fr/wp-content/uploads/2026/08/GUIDE-PRATIQUE-DE-LA-NGAP-MASSO-KINESITHERAPIE_Assurance-Maladie-AURA_28-mai_2-2026.pdf",
+          },
+          {
+            label: "Ameli : avenants à la convention nationale",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/textes-reference/convention/avenants",
+          },
+          {
+            label: "Ameli : la franchise médicale (consultée le 27/12/2026)",
+            url: "https://www.ameli.fr/assure/remboursements/reste-charge/franchise-medicale",
+          },
         ],
       },
       en: {
@@ -5341,77 +7008,141 @@ export const GUIDES: Guide[] = [
         seoTitle: "Physio billing codes France 2026: full NGAP table",
         summary: "In 2026 the key letter for French physiotherapists is worth €2.21 in mainland France and €2.43 in the overseas departments, and a session is worth coefficient × key letter: low back pain (RAM 8.09) is €17.88, rehabilitation after ACL reconstruction (RIC 8.08) €17.86. The [full table](#tableau) lists all 95 codes; the calculator adds travel, surcharges and reimbursement.",
         faq: [
-          { q: "What is the AMK worth in 2026?", a: "€2.21 in mainland France and €2.43 in the overseas departments, like every physio key letter (RAM, RIC, NMI, ARL…), unchanged since 22 February 2024. Increases now go through the coefficients." },
-          { q: "What is the billing code for low back pain?", a: "RAM 8.09 for common low back pain treated under the official protocol, i.e. €17.88 in mainland France (NGAP in force on 06/11/2026). Prior approval is required from the 16th session." },
-          { q: "How much is a physio session paid in France in 2026?", a: "Most sessions are worth €17.66 to €17.97 in mainland France (coefficients 7.99 to 8.13). Heavier rehabilitation pays more: TER 9.79 (€21.64), NMI 12.01 for paraplegia (€26.54)." },
-          { q: "When is the next increase for physios?", a: "Amendment 7 plans +0.3 point on the former AMS 7.5 acts on 1 July 2027, unless the health-insurance alert committee postpones it again." },
+          {
+            q: "How much is the AMK worth in 2026?",
+            a: "The AMK is worth €2.21 in mainland France and €2.43 overseas. Every other physiotherapy key letter has the same value.",
+          },
+          {
+            q: "What is the code for low back pain?",
+            a: "Low back pain is coded RAM 8.09, which is €17.88 in mainland France and €19.66 overseas.",
+          },
+          {
+            q: "How much is a physio session paid in 2026?",
+            a: "Between €17.66 and €17.97 for most sessions in mainland France. Travel fees are added for home visits. The guide to the [cost of a session](/guides/prix-seance-kine) shows what the patient pays.",
+          },
+          {
+            q: "When is the next increase for French physios?",
+            a: "It is planned for 1 July 2027: +0.3 point on the former AMS 7.5 acts, unless it is postponed as in 2025.",
+          },
         ],
         description:
-          "All 95 French physio billing codes (NGAP 2026) in one table: code, coefficient, mainland and overseas rates, prior approval. With a free calculator.",
+          "Physio billing codes in France for 2026: NGAP table with coefficients and prices, travel fees, night and Sunday surcharges, and a calculator for any session.",
         sections: [
           {
             heading: "How a physio session is priced",
             paragraphs: [
-              "The amount of a physiotherapy act equals its coefficient multiplied by the value of the key letter. Since 22 February 2024 every key letter is worth €2.21 in mainland France and €2.43 in the overseas departments: the AMK (assessments, balneotherapy) and the twenty key letters by body region or type of rehabilitation, such as RAM (spine), RSM and RSC (upper limb), RIM and RIC (lower limb), NMI (neurology, inflammatory rheumatism), ARL (respiratory, vestibular), RAB (abdomen, pelvic floor) or TER (several areas). The result is rounded to the cent.",
-              "Amendment 7 to the national agreement no longer changes the key letter: it raises the coefficients in steps.",
+              "The price is the coefficient of the act multiplied by the key letter. That letter is worth €2.21 in mainland France and €2.43 in the overseas departments. The result is rounded to the cent.",
+              "Take low back pain, coded RAM 8.09: 8.09 × 2.21 = €17.88. Overseas, the same session is worth €19.66.",
+              "The letters show the body area or the type of care. AMK is for assessments and pool therapy. About twenty letters cover the rest, and these are the main ones.",
             ],
+            table: {
+              columns: ["Letter", "Care covered"],
+              rows: [
+                ["RAM", "Spine"],
+                ["RSM, RSC", "Upper limb"],
+                ["RIM, RIC", "Lower limb"],
+                ["TER", "Several body areas"],
+                ["NMI", "Neurology and inflammatory rheumatology"],
+                ["ARL", "Respiratory and vestibular"],
+                ["RAB", "Abdomen and pelvic floor"],
+              ],
+            },
           },
           {
             heading: "Recent increases",
-            paragraphs: ["According to the NGAP published by ameli.fr (version in force on 6 November 2026):"],
-            bullets: [
-              "1 January 2026: +0.6 point on the acts formerly coded AMS 7.5 (postponed from 1 July 2025 by the alert committee); low back pain went from €16.58 to €17.88;",
-              "28 May 2026 (amendment 8): TER rose to 9.79 and 9.81, APM for several limbs to 9.80;",
-              "autumn 2026: +1 point on several NMI acts (e.g. paraplegia 12.01) and a new frailty screening assessment for people aged 70 and over (AMK 10);",
-              "1 July 2027 (planned): +0.3 point on the former AMS 7.5 acts, unless postponed again.",
+            paragraphs: [
+              "Since amendment 7 to the national agreement, the coefficients go up and the key letter stays put. A low back pain session rose from €16.58 to €17.88 on 1 January 2026.",
             ],
+            table: {
+              columns: ["Date", "What changes"],
+              rows: [
+                ["1 January 2026", "+0.6 point on the former AMS 7.5 acts, first planned for 1 July 2025"],
+                ["28 May 2026", "Amendment 8: TER at 9.79 and 9.81, APM for several limbs at 9.80"],
+                ["Autumn 2026", "+1 point on several NMI acts, and a new frailty assessment from age 70, coded AMK 10"],
+                ["1 July 2027", "+0.3 point planned on the former AMS 7.5 acts, unless postponed again"],
+              ],
+            },
           },
           {
             heading: "The most common codes",
-            paragraphs: ["Amounts in mainland France (overseas departments in brackets). Labels are translated from the official French NGAP:"],
-            bullets: [
-              "physiotherapy diagnostic assessment (BDK): AMK 10.7, i.e. €23.65 (€26.00);",
-              "common low back pain, protocol: RAM 8.09, i.e. €17.88 (€19.66);",
-              "non-specific neck pain, protocol: RAM 8.07, i.e. €17.83 (€19.61);",
-              "non-operated rotator cuff tendinopathy: RSM 8.09, i.e. €17.88 (€19.66);",
-              "recent ankle sprain: RIM 8.10, i.e. €17.90 (€19.68);",
-              "after ACL reconstruction: RIC 8.08, i.e. €17.86 (€19.63);",
-              "after total knee replacement: RIC 8.12, i.e. €17.95 (€19.73);",
-              "several areas: TER 9.79 without surgery, i.e. €21.64 (€23.79);",
-              "hemiplegia: NMI 9, i.e. €19.89 (€21.87);",
-              "urgent airway clearance in infants (bronchiolitis): ARL 8.49, i.e. €18.76 (€20.63);",
-              "vestibular rehabilitation: ARL 8, i.e. €17.68 (€19.44);",
-              "pelvic floor rehabilitation: RAB 8.5, i.e. €18.79 (€20.66).",
+            paragraphs: [
+              "Most sessions are paid between €17.66 and €17.97. Neurological care and care of several body areas are coded higher. The [full table](#tableau) lists all 95 codes.",
             ],
+            table: {
+              columns: ["Act", "Code", "Mainland", "Overseas"],
+              rows: [
+                ["Physio assessment (BDK)", "AMK 10.7", "€23.65", "€26.00"],
+                ["Low back pain", "RAM 8.09", "€17.88", "€19.66"],
+                ["Neck pain", "RAM 8.07", "€17.83", "€19.61"],
+                ["Rotator cuff, not operated", "RSM 8.09", "€17.88", "€19.66"],
+                ["Ankle sprain", "RIM 8.10", "€17.90", "€19.68"],
+                ["Operated cruciate ligament (ACL)", "RIC 8.08", "€17.86", "€19.63"],
+                ["Knee replacement", "RIC 8.12", "€17.95", "€19.73"],
+                ["Several areas, no surgery", "TER 9.79", "€21.64", "€23.79"],
+                ["Hemiplegia", "NMI 9", "€19.89", "€21.87"],
+                ["Paraplegia", "NMI 12.01", "€26.54", "€29.18"],
+                ["Bronchiolitis", "ARL 8.49", "€18.76", "€20.63"],
+                ["Vestibular rehab", "ARL 8", "€17.68", "€19.44"],
+                ["Pelvic floor rehab", "RAB 8.5", "€18.79", "€20.66"],
+              ],
+            },
           },
           {
             heading: "Travel and surcharges",
-            paragraphs: ["At home, the session keeps its code; on top of it come:"],
-            bullets: [
-              "the flat travel allowance IFD (€2.50), or IFS (€4) for TER, NMI, RPE, ARL 8.5 and ARL 10, never both;",
-              "outside the town, mileage per round-trip kilometre after deducting 4 km on flat land or 2 km in mountains: €0.38 flat and €0.61 mountain (€0.43 and €0.66 overseas);",
-              "the night surcharge (€9.15) or Sunday and public holiday surcharge (€7.62), for an act medically justified at those hours; they cannot be combined.",
+            paragraphs: [
+              "For a home visit, one travel fee is added to the session: the IFD or the IFS, never both. The IFS replaces the IFD for TER, NMI, RPE, ARL 8.5 and ARL 10 acts.",
+              "Outside a built-up area, kilometres count both ways, after the first 4 km on flat land or 2 km in the mountains. For low back pain 10 km away on flat land, a €17.88 session, a €2.50 IFD and 16 km at €0.38 make €26.46.",
+              "Night and Sunday surcharges need a medical reason. They cannot be combined.",
             ],
+            table: {
+              columns: ["Extra", "Mainland", "Overseas"],
+              rows: [
+                ["IFD, home visit fee", "€2.50", "€2.50"],
+                ["IFS, specific travel fee", "€4.00", "€4.00"],
+                ["Kilometre on flat land", "€0.38", "€0.43"],
+                ["Kilometre in the mountains", "€0.61", "€0.66"],
+                ["Night surcharge", "€9.15", "€9.15"],
+                ["Sunday or public holiday", "€7.62", "€7.62"],
+              ],
+            },
           },
           {
             heading: "Reimbursement and deductible",
             paragraphs: [
-              "French health insurance reimburses 60% of the agreed rate, and 100% for rehabilitation linked to a long-term condition (ALD), a work accident or occupational disease, or covered by maternity insurance. A €1 deductible per act is withheld from the reimbursement, capped at €4 a day and €70 a year since 1 October 2026 (decree 2026-858); minors, CSS or AME beneficiaries and women from the 6th month of pregnancy are exempt. See also [reimbursement of a physio session](/guides/remboursement-seance-kine) and [third-party payment](/guides/kine-tiers-payant).",
+              "The state health insurance refunds 60% of the rate. It pays 100% for a long-term condition (ALD), a work accident, an occupational disease or maternity care.",
+              "A €1 deductible per act stays with the patient. Since 1 October 2026 it is capped at €4 a day and €70 a year. The guide to [physio reimbursement](/guides/remboursement-seance-kine) gives the details.",
+              "For low back pain, prior approval is needed from the 16th session. Our guide to the [physio prescription](/guides/ordonnance-kine-validite-nombre-seances) explains how it works.",
             ],
           },
           {
             heading: "Extra fees",
             paragraphs: [
-              "A physio under the national agreement must apply the agreed rates: there is no \"sector 2\". Only the exceptional extra fee (DE) is allowed, for a specific patient demand about time or place; it is not reimbursed. Care outside the nomenclature does not appear on the claim form and is priced with moderation (article R.4321-98 of the Public Health Code): this is the case for [follow-up between sessions](/guides/suivi-entre-seances-kine-remuneration).",
+              "French physiotherapy has no \"secteur 2\", the band where doctors set their own fees. A contracted physio may add an extra fee (DE) only when the patient asks for a particular time or place. It is not refunded.",
+              "An act outside the official list does not appear on the care sheet. The physio sets its price \"with tact and moderation\" (article R.4321-98 of the Public Health Code). [Follow-up between sessions](/guides/suivi-entre-seances-kine-remuneration) is one example.",
             ],
           },
         ],
         sources: [
-          { label: "Ameli: NGAP, version in force on 06/11/2026 (Title XIV, checked 15/12/2026)", url: "https://www.ameli.fr/sites/default/files/Documents/NGAP%2006.11.2026%20VF.pdf" },
-          { label: "Ameli: agreed rates for physiotherapists (checked 15/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs" },
-          { label: "Assurance Maladie Auvergne-Rhône-Alpes: practical NGAP guide for physiotherapy (28/05/2026)", url: "https://local.pastel.cpam-isere.fr/wp-content/uploads/2026/08/GUIDE-PRATIQUE-DE-LA-NGAP-MASSO-KINESITHERAPIE_Assurance-Maladie-AURA_28-mai_2-2026.pdf" },
-          { label: "Ameli: amendments to the physiotherapists' agreement (checked 15/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/textes-reference/convention/avenants" },
-          { label: "Ameli: medical deductible (checked 15/12/2026)", url: "https://www.ameli.fr/assure/remboursements/reste-charge/franchise-medicale" },
+          {
+            label: "Assurance Maladie: NGAP, version of 06/11/2026 (in French)",
+            url: "https://www.ameli.fr/sites/default/files/Documents/NGAP%2006.11.2026%20VF.pdf",
+          },
+          {
+            label: "Ameli: agreed rates for physiotherapists (checked 27/12/2026)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs",
+          },
+          {
+            label: "Assurance Maladie Auvergne-Rhône-Alpes: practical NGAP guide, 28 May 2026",
+            url: "https://local.pastel.cpam-isere.fr/wp-content/uploads/2026/08/GUIDE-PRATIQUE-DE-LA-NGAP-MASSO-KINESITHERAPIE_Assurance-Maladie-AURA_28-mai_2-2026.pdf",
+          },
+          {
+            label: "Ameli: amendments to the national agreement",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/textes-reference/convention/avenants",
+          },
+          {
+            label: "Ameli: the medical deductible (checked 27/12/2026)",
+            url: "https://www.ameli.fr/assure/remboursements/reste-charge/franchise-medicale",
+          },
         ],
       },
     },
@@ -5424,180 +7155,271 @@ export const GUIDES: Guide[] = [
     slug: "prix-seance-kine",
     audience: "patient",
     published: "2026-12-15",
-    updated: "2026-12-20",
+    updated: "2026-12-27",
     tool: "refund",
     text: {
       fr: {
-        title: "Prix d'une séance de kiné en 2026 : tarifs, domicile, bilan",
-        summary: "En 2026, une séance de kiné coûte le plus souvent entre 17,66 € et 17,97 € au tarif conventionnel (17,88 € pour une lombalgie, par exemple). L'Assurance Maladie en rembourse 60 %, moins 1 € de franchise, et la mutuelle peut prendre le reste : il vous reste en général 1 € par séance.",
+        title:
+          "Prix d'une séance de kiné en 2026 : tarifs, domicile, bilan",
+        summary:
+          "En 2026, une séance de kiné conventionné coûte le plus souvent entre 17,66 € et 17,97 €. Le bilan coûte 23,65 € pour le dos, le cou ou un membre. À domicile, le déplacement ajoute 2,50 €. L'Assurance maladie rembourse 60 % de la séance, moins 1 € de franchise.",
         faq: [
-          { q: "Quel est le prix d'une séance de kiné en 2026 ?", a: "Au tarif conventionnel, la plupart des séances valent entre 17,66 € et 17,97 € en métropole (par exemple 17,88 € pour une lombalgie, 17,90 € pour une entorse de la cheville), selon la NGAP publiée par ameli.fr. Un bilan-diagnostic vaut 23,65 €." },
-          { q: "Combien coûtent 10 séances de kiné ?", a: "Pour une lombalgie, 10 séances à 17,88 € font 178,80 €. L'Assurance Maladie rembourse 97,28 € (60 % moins 10 € de franchise) et la mutuelle 71,52 € : il vous reste 10 €, ou 81,52 € sans mutuelle." },
-          { q: "Combien coûte une séance de kiné à domicile ?", a: "Le même tarif que la séance, plus une indemnité de déplacement de 2,50 € (4 € pour certaines rééducations), et des indemnités kilométriques hors agglomération. La visite à domicile doit être justifiée médicalement." },
-          { q: "Combien me reste-t-il à payer pour une séance de kiné ?", a: "Pour une séance à 17,88 €, l'Assurance Maladie verse 9,73 € (60 % moins 1 € de franchise) et une mutuelle qui rembourse le ticket modérateur verse 7,15 € : il vous reste 1 €, la franchise, que la mutuelle ne peut pas rembourser." },
-          { q: "Combien vaut la lettre clé AMK en 2026 ?", a: "2,21 € en métropole et 2,43 € dans les DOM, depuis le 22 février 2024 (avenant 7 à la convention des kinés), selon ameli.fr. Toutes les lettres clés des kinés (AMK, RAM, RIM, RIC…) ont la même valeur : le prix d'une séance est son coefficient multiplié par 2,21 €." },
-          { q: "Le kiné peut-il demander plus que le tarif ?", a: "Un kiné conventionné doit appliquer les tarifs de l'Assurance Maladie. Seul un dépassement exceptionnel est permis, à votre demande particulière (horaire ou lieu) ; il n'est pas remboursé et doit vous être annoncé." },
-          { q: "Mon kiné me demande un supplément à chaque séance : est-ce normal ?", a: "Un supplément sur une séance remboursée suppose une demande particulière de votre part (horaire, lieu, jour). Un acte « hors nomenclature » (HN) peut être facturé à part, mais le kiné doit vous en informer avant et vous dire ce qui reste à votre charge. Sans explication claire, un expert ameli conseille de déposer une réclamation auprès de votre CPAM (réponses certifiées de 2024 et 2026)." },
-          { q: "Pourquoi trouve-t-on encore le prix de 16,13 € ?", a: "C'est un ancien tarif : 7,5 × 2,15 €, la valeur de la lettre clé avant le 22 février 2024. En 2026, la lettre clé vaut 2,21 € et la plupart des séances entre 17,66 € et 17,97 €." },
-          { q: "Ces prix valent-ils en Belgique, en Suisse ou au Québec ?", a: "Non : cette page concerne la France. En Belgique, en Suisse et au Québec, les tarifs de physiothérapie et leur remboursement suivent d'autres règles ; renseignez-vous auprès de votre mutualité, de votre assurance ou de votre physiothérapeute." },
+          {
+            q: "Quel est le prix d'une séance de kiné sans mutuelle ?",
+            a: "Pour une séance à 17,88 €, l'Assurance maladie verse 9,73 €. Il reste 8,15 € à votre charge, franchise de 1 € comprise.",
+          },
+          {
+            q: "Combien coûte la première séance chez le kiné ?",
+            a: "Le bilan est tarifé 23,65 € pour le dos, le cou ou un membre. Demandez au cabinet, avant de venir, si des soins sont prévus dès ce premier rendez-vous.",
+          },
+          {
+            q: "Quel est le prix d'une séance de kiné à domicile ?",
+            a: "Le tarif de la séance, plus 2,50 € de déplacement et d'éventuels kilomètres. Une séance de lombalgie à domicile coûte donc 20,38 € hors kilomètres.",
+          },
+          {
+            q: "Pourquoi certains sites affichent-ils 16,13 € ?",
+            a: "C'est l'ancien tarif. La lettre-clé est passée de 2,15 € à 2,21 € en février 2024, et les coefficients ont changé depuis.",
+          },
+          {
+            q: "Ces prix valent-ils en Belgique ou en Suisse ?",
+            a: "Non. Ces tarifs sont ceux des kinésithérapeutes conventionnés en France. La Belgique, la Suisse et le Québec ont chacun leurs propres règles.",
+          },
         ],
         description:
-          "Prix d'une séance de kiné (kinésithérapie ou physiothérapie) en 2026 : 17,66 € à 17,97 € au tarif conventionnel, 23,65 € le bilan, majorations à domicile.",
+          "Prix d'une séance de kiné en 2026 : 17,66 à 17,97 € le plus souvent. Tarifs par type de soin, bilan, domicile, dépassements et ce qui reste à votre charge.",
         sections: [
           {
-            heading: "Le tarif d'une séance de kiné en 2026",
+            heading: "Le prix d'une séance de kiné selon le soin",
             paragraphs: [
-              "En France, le prix d'une séance de kinésithérapie (on dit aussi physiothérapie) chez un kiné conventionné est fixé par l'Assurance Maladie, que ce soit la première consultation ou une séance de suivi : c'est un coefficient, propre à chaque type de rééducation, multiplié par la valeur de la lettre clé, 2,21 € en métropole et 2,43 € dans les DOM. D'après la NGAP publiée par ameli.fr (version en vigueur au 6 novembre 2026) :",
+              "Le tarif dépend de la zone soignée et du type de rééducation, pas de la durée affichée ni de la réputation du cabinet. Voici les séances les plus courantes, selon la nomenclature en vigueur depuis le 6 novembre 2026.",
+              "Outre-mer, comptez environ 10 % de plus : la séance pour une lombalgie y vaut 19,66 €. Le détail par code se trouve dans notre [tableau complet de la cotation](/guides/cotation-kine-ngap-2026#tableau).",
             ],
-            bullets: [
-              "la plupart des séances valent entre 17,66 € et 17,97 € : 17,88 € pour une lombalgie ou une tendinopathie de l'épaule, 17,90 € pour une entorse de la cheville, 17,86 € après une ligamentoplastie du genou (LCA) ;",
-              "le bilan-diagnostic du kiné, en début de traitement puis à intervalles réguliers, vaut 23,65 € ;",
-              "les rééducations plus lourdes valent davantage : 21,64 € quand plusieurs régions du corps sont touchées, 19,89 € après un AVC (hémiplégie), jusqu'à 26,54 € pour une paraplégie ;",
-              "dans les DOM, comptez environ 10 % de plus (19,66 € pour une lombalgie).",
+            table: {
+              columns: ["Type de séance", "Tarif en métropole"],
+              rows: [
+                ["Lombalgie (mal de dos)", "17,88 €"],
+                ["Tendinopathie de l'épaule, sans opération", "17,88 €"],
+                ["Entorse de cheville", "17,90 €"],
+                ["Ligament croisé du genou", "17,86 €"],
+                ["Plusieurs régions du corps, sans opération", "21,64 €"],
+                ["Hémiplégie", "19,89 €"],
+                ["Paraplégie", "26,54 €"],
+                ["Bilan du dos, du cou ou d'un membre", "23,65 €"],
+              ],
+            },
+          },
+          {
+            heading: "Comment ce prix est calculé",
+            paragraphs: [
+              "Chaque soin porte un coefficient. On le multiplie par la valeur d'une lettre-clé : 2,21 € en métropole et 2,43 € outre-mer depuis le 22 février 2024. Une séance de lombalgie a un coefficient de 8,09, soit 8,09 × 2,21 € = 17,88 €.",
+              "Vous lirez encore 16,13 € sur beaucoup de sites. C'est l'ancien tarif, calculé avec un coefficient de 7,5 et une lettre-clé à 2,15 €.",
             ],
           },
           {
-            heading: "Ce que vous payez vraiment",
+            heading: "Ce que vous payez vraiment, sur une séance puis sur dix",
             paragraphs: [
-              "L'Assurance Maladie rembourse 60 % du tarif, moins une franchise de 1 € par séance (au plus 4 € par jour et 70 € par an). La mutuelle rembourse en général le reste du tarif, appelé ticket modérateur (le détail, mutuelle par mutuelle, est dans [le remboursement d'une séance de kiné](/guides/remboursement-seance-kine)). Exemple pour une séance à 17,88 € :",
+              "L'Assurance maladie rembourse 60 % du tarif, puis retire 1 € de franchise par séance. Votre mutuelle prend en général les 40 % restants. La franchise, elle, reste toujours pour vous.",
+              "Certaines situations donnent droit à 100 % : affection de longue durée, accident du travail, maternité à partir du sixième mois. Le guide sur le [remboursement des séances](/guides/remboursement-seance-kine) les passe toutes en revue.",
             ],
-            bullets: [
-              "Assurance Maladie : 10,73 €, moins 1 € de franchise, soit 9,73 € ;",
-              "mutuelle : 7,15 € (le ticket modérateur) ;",
-              "reste pour vous : 1 €, la franchise, qu'aucune mutuelle ne peut rembourser.",
+            table: {
+              columns: ["Qui paie, pour une lombalgie", "1 séance", "10 séances"],
+              rows: [
+                ["Tarif total", "17,88 €", "178,80 €"],
+                ["Assurance maladie, franchise déduite", "9,73 €", "97,28 €"],
+                ["Mutuelle", "7,15 €", "71,52 €"],
+                ["Vous, avec une mutuelle", "1 €", "10 €"],
+                ["Vous, sans mutuelle", "8,15 €", "81,52 €"],
+              ],
+            },
+          },
+          {
+            heading: "Le prix d'une séance de kiné à domicile",
+            paragraphs: [
+              "Quand le médecin prescrit des soins à domicile, le kiné ajoute un forfait de déplacement au prix de la séance. Pour une lombalgie, cela donne 17,88 € + 2,50 € = 20,38 €, hors kilomètres.",
+              "Les majorations de nuit et de dimanche s'appliquent seulement si l'état du patient l'exige.",
+            ],
+            table: {
+              columns: ["Supplément", "Montant en métropole"],
+              rows: [
+                ["Déplacement", "2,50 €"],
+                ["Déplacement, certains soins neurologiques ou respiratoires", "4 €"],
+                ["Kilomètre en plaine", "0,38 €"],
+                ["Kilomètre en montagne", "0,61 €"],
+                ["Nuit", "9,15 €"],
+                ["Dimanche ou jour férié", "7,62 €"],
+              ],
+            },
+          },
+          {
+            heading: "Un kiné peut-il demander plus que le tarif ?",
+            paragraphs: [
+              "Oui, dans deux cas seulement. Le premier est une demande particulière de votre part, par exemple un horaire en dehors des plages habituelles. Le second est un acte que la Sécurité sociale ne rembourse pas, dit « hors nomenclature ». Le kiné doit vous annoncer son prix avant.",
+              "Un supplément systématique sur chaque séance remboursée n'entre dans aucun de ces cas. Demandez d'abord une explication au cabinet. Sur le forum de l'Assurance maladie, un expert conseillait en novembre 2026 de le signaler ensuite à votre CPAM. Le conseil départemental de l'Ordre peut aussi vous répondre.",
             ],
           },
           {
-            heading: "Quand c'est remboursé à 100 %",
+            heading: "Combien de séances prévoir dans son budget",
             paragraphs: [
-              "L'Assurance Maladie prend en charge 100 % du tarif pour la rééducation liée à une affection de longue durée (ALD), à un accident du travail ou à une maladie professionnelle, et pendant la grossesse à partir du 6e mois (assurance maternité). Dans ces cas, le kiné applique le tiers payant : vous n'avancez pas les frais. Les mineurs, les bénéficiaires de la complémentaire santé solidaire ou de l'AME et les femmes enceintes à partir du 6e mois ne paient pas de franchise. Voir [le tiers payant chez le kiné](/guides/kine-tiers-payant).",
-            ],
-          },
-          {
-            heading: "À domicile, la nuit ou le dimanche",
-            paragraphs: ["Le prix de la séance ne change pas, mais s'y ajoutent, quand c'est médicalement justifié :"],
-            bullets: [
-              "une indemnité de déplacement de 2,50 € (4 € pour certaines rééducations, neurologiques ou respiratoires notamment) ;",
-              "hors agglomération, des indemnités kilométriques (0,38 € par kilomètre en plaine, 0,61 € en montagne, après un abattement) ;",
-              "une majoration de 9,15 € la nuit ou de 7,62 € le dimanche et les jours fériés.",
-            ],
-          },
-          {
-            heading: "16,13 € ou 17,88 € : quel est le bon prix ?",
-            paragraphs: [
-              "Beaucoup de sites affichent encore 16,13 € la séance. Ce montant correspond à un coefficient de 7,5 multiplié par 2,15 €, la lettre clé d'avant le 22 février 2024. Depuis, la lettre clé est passée à 2,21 € et les coefficients ont augmenté : une séance pour une lombalgie est à 17,88 €. Pour vérifier le vôtre, regardez la cotation écrite sur votre facture (par exemple RAM 8,09) et cherchez-la dans le [tableau complet des cotations](/guides/cotation-kine-ngap-2026#tableau).",
-            ],
-          },
-          {
-            heading: "Dépassements et soins non remboursés",
-            paragraphs: [
-              "Un kiné conventionné ne peut pas fixer librement le prix d'une séance remboursable. Seul un dépassement exceptionnel est permis, si vous demandez un horaire ou un lieu particulier pour votre confort ; il n'est pas remboursé. Certains services ne figurent pas dans la nomenclature (programme d'exercices suivi entre les séances, par exemple) : ils ne sont pas remboursés et leur prix doit vous être annoncé avant.",
-              "Si un supplément revient à chaque séance sans que vous ayez rien demandé, commencez par demander à votre kiné à quoi il correspond et une facture détaillée. Si la réponse ne vous convient pas, vous pouvez déposer une réclamation auprès de votre CPAM : c'est ce que conseille un expert ameli dans une réponse du 17 novembre 2026. L'Ordre des masseurs-kinésithérapeutes peut aussi être saisi.",
-              "Kinés : le détail des cotations est dans notre [calculateur de cotation kiné](/guides/cotation-kine-ngap-2026).",
-            ],
-          },
-          {
-            heading: "Entre les séances",
-            paragraphs: [
-              "Demandez à votre kiné quels exercices faire chez vous et à quel rythme. Voir [les exercices de kiné à la maison](/guides/exercices-kine-a-la-maison).",
+              "Le kiné fixe le nombre de séances après son bilan, sauf si l'ordonnance le précise. Demandez-lui une estimation dès ce premier rendez-vous. Vous saurez alors combien de franchises prévoir, et si votre kiné pratique le [tiers payant](/guides/kine-tiers-payant).",
+              "Entre deux rendez-vous, votre kiné peut vous donner des exercices à refaire chez vous. Notre guide sur les [exercices de kiné à la maison](/guides/exercices-kine-a-la-maison) explique comment s'organiser.",
+              "Vous cherchez le prix d'une séance de physiothérapie ailleurs ? Au Canada, la [prise en charge de la physiothérapie](/guides/remboursement-kine-canada) dépend de la province. En Suisse, une [ordonnance couvre 9 séances](/logiciel-exercices-kine/suisse) au plus et le patient paie souvent une partie.",
             ],
           },
         ],
         sources: [
-          { label: "Ameli : NGAP, version en vigueur au 06/11/2026 (Titre XIV, consultée le 15/12/2026)", url: "https://www.ameli.fr/sites/default/files/Documents/NGAP%2006.11.2026%20VF.pdf" },
-          { label: "Ameli : tarifs conventionnels des masseurs-kinésithérapeutes (consultée le 15/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs" },
-          { label: "Ameli : tableaux des taux de remboursement (consultée le 15/12/2026)", url: "https://www.ameli.fr/assure/remboursements/rembourse/tableau-recapitulatif-taux-remboursement" },
-          { label: "Ameli : franchise médicale (consultée le 15/12/2026)", url: "https://www.ameli.fr/assure/remboursements/reste-charge/franchise-medicale" },
-          { label: "Forum ameli, réponse certifiée du 07/03/2024 : quand un kiné peut dépasser le tarif (consultée le 20/12/2026)", url: "https://forum-assures.ameli.fr/questions/3311557-kinesitherapeutes-peuvent-facturer-secteur-2" },
-          { label: "Forum ameli, réponses certifiées des 10 et 17/11/2026 : supplément « HN » à chaque séance (consultées le 20/12/2026)", url: "https://forum-assures.ameli.fr/questions/3775075-depassement-systematique-7-hn-seance-kine-autorise" },
-          { label: "Assemblée nationale, question n° 9719 : lettre clé à 2,15 € depuis 2012 (consultée le 20/12/2026)", url: "https://questions.assemblee-nationale.fr/q16/16-9719QE.htm" },
+          {
+            label: "Assurance maladie : nomenclature (NGAP) en vigueur au 6 novembre 2026",
+            url: "https://www.ameli.fr/sites/default/files/Documents/NGAP%2006.11.2026%20VF.pdf",
+          },
+          {
+            label: "Assurance maladie : tarifs conventionnels des kinésithérapeutes (consulté le 27 décembre 2026)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs",
+          },
+          {
+            label: "Assurance maladie : taux de remboursement",
+            url: "https://www.ameli.fr/assure/remboursements/rembourse/tableau-recapitulatif-taux-remboursement",
+          },
+          {
+            label: "Assurance maladie : franchise médicale (consulté le 27 décembre 2026)",
+            url: "https://www.ameli.fr/assure/remboursements/reste-charge/franchise-medicale",
+          },
+          {
+            label: "Forum de l'Assurance maladie : dépassement systématique chez le kiné, novembre 2026",
+            url: "https://forum-assures.ameli.fr/questions/3775075-depassement-systematique-7-hn-seance-kine-autorise",
+          },
         ],
       },
       en: {
-        title: "Cost of a physio session in France in 2026: rates, home visits, assessment",
-        seoTitle: "Cost of a physio session in France: 2026 rates",
-        summary: "In 2026, a physio session in France usually costs €17.66 to €17.97 at the agreed rate (€17.88 for low back pain, for example). French health insurance reimburses 60%, minus a €1 deductible, and a top-up insurer can cover the rest: you usually pay €1 per session.",
+        title:
+          "Cost of a physio session in France in 2026: rates, home visits, assessment",
+        seoTitle:
+          "Cost of a physio session in France: 2026 rates, home visits",
+        summary:
+          "In 2026, a session with a state-contracted physio in France usually costs between €17.66 and €17.97. The assessment costs €23.65 for the back, neck or a limb. A home visit adds €2.50 for travel. The health insurance refunds 60% of the session, minus a €1 deductible.",
         faq: [
-          { q: "How much is a physio session in France in 2026?", a: "At the agreed rate, most sessions cost €17.66 to €17.97 in mainland France (e.g. €17.88 for low back pain, €17.90 for an ankle sprain), according to the NGAP published by ameli.fr. A diagnostic assessment costs €23.65." },
-          { q: "How much do 10 physio sessions cost?", a: "For low back pain, 10 sessions at €17.88 come to €178.80. Health insurance reimburses €97.28 (60% minus €10 of deductibles) and top-up insurance €71.52: you pay €10, or €81.52 without top-up insurance." },
-          { q: "How much does a home physio visit cost?", a: "The same rate as the session, plus a travel allowance of €2.50 (€4 for some types of rehabilitation) and mileage outside the town. The home visit must be medically justified." },
-          { q: "How much do I pay out of pocket?", a: "For a €17.88 session, health insurance pays €9.73 (60% minus the €1 deductible) and a top-up insurer covering the remainder pays €7.15: you pay €1, the deductible, which top-up insurers cannot reimburse." },
-          { q: "What is the AMK key letter worth in 2026?", a: "€2.21 in mainland France and €2.43 in the overseas departments, since 22 February 2024 (amendment 7 of the physios' agreement), according to ameli.fr. All physio key letters (AMK, RAM, RIM, RIC…) have the same value: a session's price is its coefficient multiplied by €2.21." },
-          { q: "Can a physio charge more than the agreed rate?", a: "A physio under the national agreement must apply the health-insurance rates. Only an exceptional extra fee is allowed, at your specific request (time or place); it is not reimbursed and must be announced to you." },
-          { q: "My physio charges a supplement at every session: is that normal?", a: "An extra fee on a reimbursed session requires a particular request from you (time, place, day). Care outside the official fee list (marked HN) can be charged separately, but the physio must tell you beforehand and say what you will pay. Without a clear explanation, an ameli expert advises filing a complaint with your local health-insurance office, the CPAM (certified answers from 2024 and 2026)." },
-          { q: "Why do some sites still quote €16.13?", a: "It is an old rate: 7.5 × €2.15, the key-letter value before 22 February 2024. In 2026 the key letter is worth €2.21 and most sessions cost €17.66 to €17.97." },
-          { q: "Do these prices apply in Belgium, Switzerland or Canada?", a: "No: this page is about France. In Belgium, Switzerland and Quebec, physiotherapy fees and reimbursement follow other rules; ask your health fund, your insurer or your physiotherapist." },
+          {
+            q: "How much is a physio session in France without top-up insurance?",
+            a: "On a €17.88 session, the health insurance pays €9.73. That leaves €8.15 for you, including the €1 deductible.",
+          },
+          {
+            q: "How much does the first physio appointment cost in France?",
+            a: "The assessment costs €23.65 for the back, neck or a limb. Ask the practice beforehand whether treatment will also start at that first appointment.",
+          },
+          {
+            q: "How much does a physio home visit cost in France?",
+            a: "The session rate, plus €2.50 for travel and any mileage. A low back pain session at home therefore costs €20.38 before mileage.",
+          },
+          {
+            q: "Why do some websites say €16.13?",
+            a: "That is the old rate. The key letter went from €2.15 to €2.21 in February 2024, and coefficients have changed since.",
+          },
+          {
+            q: "Do these prices apply in Belgium or Switzerland?",
+            a: "No. They are the rates of state-contracted physios in France. Belgium, Switzerland and Quebec each have their own rules.",
+          },
         ],
         description:
-          "Cost of a physio session in France in 2026: €17.66 to €17.97 at the agreed rate, 60% reimbursed, home visits, assessments, extra fees. What you actually pay.",
+          "Cost of a physio session in France in 2026: usually €17.66 to €17.97. See rates by type of care, the assessment, home visits, extra fees and what you pay.",
         sections: [
           {
-            heading: "The price of a physio session in 2026",
+            heading: "What a physio session costs by type of care",
             paragraphs: [
-              "In France, the price of a session with a physio under the national agreement is set by the health insurance: a coefficient specific to each type of rehabilitation, multiplied by the key-letter value, €2.21 in mainland France and €2.43 in the overseas departments. According to the NGAP published by ameli.fr (version in force on 6 November 2026):",
+              "The rate depends on the area treated and the type of rehab. It doesn't depend on session length or on how well known the practice is. These are the most common sessions, under the official fee schedule in force since 6 November 2026.",
+              "In the French overseas departments, expect about 10% more: a low back pain session costs €19.66 there. Every code is listed in our [full table of billing codes](/guides/cotation-kine-ngap-2026#tableau).",
             ],
-            bullets: [
-              "most sessions cost €17.66 to €17.97: €17.88 for low back pain or shoulder tendinopathy, €17.90 for an ankle sprain, €17.86 after knee ligament (ACL) reconstruction;",
-              "the physio's diagnostic assessment, at the start of treatment and at regular intervals, costs €23.65;",
-              "heavier rehabilitation costs more: €21.64 when several body areas are affected, €19.89 after a stroke (hemiplegia), up to €26.54 for paraplegia;",
-              "in the overseas departments, count about 10% more (€19.66 for low back pain).",
+            table: {
+              columns: ["Type of session", "Rate in mainland France"],
+              rows: [
+                ["Low back pain", "€17.88"],
+                ["Shoulder tendinopathy, no surgery", "€17.88"],
+                ["Ankle sprain", "€17.90"],
+                ["Knee ACL", "€17.86"],
+                ["Several body regions, no surgery", "€21.64"],
+                ["Hemiplegia", "€19.89"],
+                ["Paraplegia", "€26.54"],
+                ["Assessment of the back, neck or a limb", "€23.65"],
+              ],
+            },
+          },
+          {
+            heading: "How that price is worked out",
+            paragraphs: [
+              "Each treatment carries a coefficient. It is multiplied by the value of a \"key letter\": €2.21 in mainland France and €2.43 overseas since 22 February 2024. A low back pain session has a coefficient of 8.09, so 8.09 × €2.21 = €17.88.",
+              "Many websites still quote €16.13. That is the old rate, based on a coefficient of 7.5 and a key letter worth €2.15.",
             ],
           },
           {
-            heading: "What you actually pay",
+            heading: "What you really pay, for one session and for ten",
             paragraphs: [
-              "French health insurance reimburses 60% of the rate, minus a €1 deductible per session (at most €4 a day and €70 a year). Top-up insurance usually covers the rest of the rate, called the ticket modérateur (details in [physio session reimbursement](/guides/remboursement-seance-kine)). Example for a €17.88 session:",
+              "The French health insurance refunds 60% of the rate, then keeps a €1 deductible per session. Top-up insurance (a \"mutuelle\") usually covers the other 40%. The deductible always stays with you.",
+              "Some situations are covered at 100%: a recognised long-term condition, a work accident, or pregnancy from the sixth month. Our guide to [physio reimbursement in France](/guides/remboursement-seance-kine) goes through them all.",
             ],
-            bullets: [
-              "health insurance: €10.73, minus the €1 deductible, i.e. €9.73;",
-              "top-up insurance: €7.15 (the ticket modérateur);",
-              "left for you: €1, the deductible, which no top-up insurer can reimburse.",
+            table: {
+              columns: ["Who pays, for low back pain", "1 session", "10 sessions"],
+              rows: [
+                ["Full rate", "€17.88", "€178.80"],
+                ["Health insurance, after the deductible", "€9.73", "€97.28"],
+                ["Top-up insurance", "€7.15", "€71.52"],
+                ["You, with top-up insurance", "€1", "€10"],
+                ["You, without it", "€8.15", "€81.52"],
+              ],
+            },
+          },
+          {
+            heading: "The cost of a physio home visit",
+            paragraphs: [
+              "When the doctor prescribes care at home, the physio adds a flat travel fee to the session. For low back pain, that makes €17.88 + €2.50 = €20.38, before any mileage.",
+              "Night and Sunday surcharges apply only when the patient's condition requires it.",
+            ],
+            table: {
+              columns: ["Supplement", "Amount in mainland France"],
+              rows: [
+                ["Travel", "€2.50"],
+                ["Travel, some neurological or respiratory care", "€4"],
+                ["Kilometre, flat terrain", "€0.38"],
+                ["Kilometre, mountain", "€0.61"],
+                ["Night", "€9.15"],
+                ["Sunday or public holiday", "€7.62"],
+              ],
+            },
+          },
+          {
+            heading: "Can a physio charge more than the set rate?",
+            paragraphs: [
+              "Yes, in two cases only. The first is a special request from you, such as an appointment outside normal hours. The second is a service the health insurance doesn't cover at all. The physio must tell you the price beforehand.",
+              "A systematic extra on every refunded session fits neither case. Ask the practice to explain it first. On the health insurance forum, an expert advised in November 2026 to report it to your local office (the CPAM) next. The local council of the physio Order can also answer you.",
             ],
           },
           {
-            heading: "When it is covered at 100%",
+            heading: "How many sessions to budget for",
             paragraphs: [
-              "Health insurance covers 100% of the rate for rehabilitation linked to a long-term condition (ALD), a work accident or occupational disease, and during pregnancy from the 6th month (maternity insurance). In those cases the physio applies third-party payment: you pay nothing upfront. Minors, beneficiaries of the CSS or AME schemes and women from the 6th month of pregnancy pay no deductible. See [third-party payment at the physio](/guides/kine-tiers-payant).",
-            ],
-          },
-          {
-            heading: "At home, at night or on Sundays",
-            paragraphs: ["The session price does not change, but these are added when medically justified:"],
-            bullets: [
-              "a travel allowance of €2.50 (€4 for some types of rehabilitation, notably neurological or respiratory);",
-              "outside the town, mileage (€0.38 per km on flat land, €0.61 in mountains, after a deduction);",
-              "a surcharge of €9.15 at night or €7.62 on Sundays and public holidays.",
-            ],
-          },
-          {
-            heading: "€16.13 or €17.88: which price is right?",
-            paragraphs: [
-              "Many sites still quote €16.13 a session. That is a coefficient of 7.5 multiplied by €2.15, the key letter before 22 February 2024. Since then the key letter has risen to €2.21 and the coefficients have gone up: a session for low back pain costs €17.88. To check yours, find the code on your invoice (RAM 8.09, for example) and look it up in the [full table of physio codes](/guides/cotation-kine-ngap-2026#tableau).",
-            ],
-          },
-          {
-            heading: "Extra fees and non-reimbursed care",
-            paragraphs: [
-              "A physio under the national agreement cannot freely set the price of a reimbursable session. Only an exceptional extra fee is allowed, if you ask for a particular time or place for your convenience; it is not reimbursed. Some services are outside the nomenclature (a home exercise programme followed between sessions, for example): they are not reimbursed and their price must be announced beforehand.",
-              "If a supplement comes back at every session and you asked for nothing special, first ask your physio what it is for and request an itemised invoice. If the answer does not satisfy you, you can file a complaint with your CPAM: that is what an ameli expert advises in an answer of 17 November 2026. You can also contact the physiotherapists' professional body, the Ordre.",
-              "Physios will find the code details in our [physio billing code calculator](/guides/cotation-kine-ngap-2026).",
-            ],
-          },
-          {
-            heading: "Between sessions",
-            paragraphs: [
-              "Ask your physio which exercises to do at home and how often. See [physio exercises at home](/guides/exercices-kine-a-la-maison).",
+              "The physio sets the number of sessions after the assessment, unless the prescription states it. Ask for an estimate at that first appointment. You will then know how many deductibles to expect, and whether the practice offers [direct billing](/guides/kine-tiers-payant).",
+              "Between appointments, your physio may give you exercises to repeat at home. Our guide to [physio exercises at home](/guides/exercices-kine-a-la-maison) explains how to fit them in.",
+              "Looking for prices elsewhere? The rules change: read [who pays for physio in Canada](/guides/remboursement-kine-canada).",
             ],
           },
         ],
         sources: [
-          { label: "Ameli: NGAP, version in force on 06/11/2026 (Title XIV, checked 15/12/2026)", url: "https://www.ameli.fr/sites/default/files/Documents/NGAP%2006.11.2026%20VF.pdf" },
-          { label: "Ameli: agreed rates for physiotherapists (checked 15/12/2026)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs" },
-          { label: "Ameli: reimbursement rate tables (checked 15/12/2026)", url: "https://www.ameli.fr/assure/remboursements/rembourse/tableau-recapitulatif-taux-remboursement" },
-          { label: "Ameli: medical deductible (checked 15/12/2026)", url: "https://www.ameli.fr/assure/remboursements/reste-charge/franchise-medicale" },
-          { label: "Ameli forum, certified answer of 07/03/2024: when a physio may exceed the rate (in French, checked 20/12/2026)", url: "https://forum-assures.ameli.fr/questions/3311557-kinesitherapeutes-peuvent-facturer-secteur-2" },
-          { label: "Ameli forum, certified answers of 10 and 17/11/2026: « HN » supplement at every session (in French, checked 20/12/2026)", url: "https://forum-assures.ameli.fr/questions/3775075-depassement-systematique-7-hn-seance-kine-autorise" },
-          { label: "French National Assembly, question no. 9719: key letter at €2.15 since 2012 (in French, checked 20/12/2026)", url: "https://questions.assemblee-nationale.fr/q16/16-9719QE.htm" },
+          {
+            label: "French health insurance: fee schedule (NGAP) in force on 6 November 2026, in French",
+            url: "https://www.ameli.fr/sites/default/files/Documents/NGAP%2006.11.2026%20VF.pdf",
+          },
+          {
+            label: "French health insurance: agreed physio rates, in French (read 27 December 2026)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs",
+          },
+          {
+            label: "French health insurance: refund rates, in French",
+            url: "https://www.ameli.fr/assure/remboursements/rembourse/tableau-recapitulatif-taux-remboursement",
+          },
+          {
+            label: "French health insurance: the deductible, in French (read 27 December 2026)",
+            url: "https://www.ameli.fr/assure/remboursements/reste-charge/franchise-medicale",
+          },
+          {
+            label: "Health insurance forum: systematic extra fees at the physio, November 2026, in French",
+            url: "https://forum-assures.ameli.fr/questions/3775075-depassement-systematique-7-hn-seance-kine-autorise",
+          },
         ],
       },
     },
@@ -5610,185 +7432,271 @@ export const GUIDES: Guide[] = [
     slug: "logiciel-facturation-kine-prix",
     audience: "kine",
     published: "2026-12-15",
-    updated: "2026-12-20",
+    updated: "2026-12-27",
     text: {
       fr: {
         title: "Logiciel de facturation kiné : prix 2026 (Vega, Topaze, Milo, Maiia…)",
-        seoTitle: "Logiciel de facturation kiné : prix 2026",
-        summary: "En décembre 2026, seuls deux logiciels de facturation pour kiné affichent un prix : Vega, à partir de 45 € par mois, et Topaze Air Kiné, à 35 € TTC par mois (64 € avec la facturation mobile). Milo Kiné, Maiia Kiné et Kiné+4000 sont sur devis. Une partie du coût est compensée par le forfait FAMI de l'Assurance Maladie.",
+        seoTitle:
+          "Logiciel de facturation kiné : prix 2026 comparés, 5 outils",
+        summary:
+          "En décembre 2026, deux logiciels de facturation kiné sur cinq affichent un prix : Topaze Air Kiné, à 35 € TTC par mois après l'offre de départ, et Vega, à partir de 45 € par mois. Milo Kiné, Maiia Kiné et Kiné+4000 n'en publient pas. Le forfait FAMI de l'Assurance Maladie rapporte au moins 490 € par an au kiné équipé qui remplit ses conditions.",
         faq: [
           {
-            q: "Combien coûte le logiciel Vega pour un kiné ?",
-            a: "Vega affiche « à partir de 45 € par mois » sur sa page kinésithérapeute, sans préciser HT ou TTC, sans engagement, avec un tarif dégressif à partir du 2e praticien ; le lecteur de cartes et l'agenda sont en plus (page consultée le 15/12/2026)."
+            q: "Quel est le prix de Vega pour un kiné ?",
+            a: "À partir de 45 € par mois, selon la page de Vega lue le 27 décembre 2026. Le tarif baisse dès le deuxième praticien.",
           },
           {
             q: "Quel est le logiciel de facturation kiné le moins cher ?",
-            a: "Parmi les prix publiés, Topaze Air Kiné à 35 € TTC par mois. Les autres éditeurs donnent leurs prix sur devis : comparez des devis écrits, matériel et maintenance compris."
+            a: "Parmi les deux prix publiés, Topaze Air Kiné est le plus bas : 35 € TTC par mois. Milo, Maiia et Kiné+4000 demandent un devis ou une démonstration.",
           },
           {
-            q: "Le FAMI rembourse-t-il le logiciel du kiné ?",
-            a: "Le FAMI n'est pas un remboursement de facture : c'est un forfait annuel de 490 € (jusqu'à 1 115 € avec les options) versé si le cabinet remplit des indicateurs, dont un logiciel compatible DMP et à jour du cahier des charges SESAM-Vitale. Voir notre [guide du FAMI](/guides/forfait-fami-kine)."
+            q: "Le FAMI rembourse-t-il le logiciel ?",
+            a: "Pas directement. C'est une aide annuelle de 490 € à 1 115 €, versée si vous remplissez ses conditions, quel que soit le prix du logiciel.",
           },
           {
-            q: "EasyPhysio fait-il la facturation ?",
-            a: "Non. EasyPhysio sert aux programmes d'exercices à domicile et au suivi des patients entre les séances ; il s'utilise à côté de votre logiciel de facturation, et il est gratuit pour le kiné."
-          }
+            q: "EasyPhysio remplace-t-il un logiciel de facturation ?",
+            a: "Non. EasyPhysio gère les exercices et le suivi à la maison. Gardez votre logiciel pour la carte Vitale et les feuilles de soins.",
+          },
         ],
-        description: "Prix 2026 des logiciels de facturation et télétransmission pour kiné : Vega dès 45 €/mois, Topaze 35 € TTC/mois, Milo, Maiia, Kiné+4000 sur devis. FAMI et critères de choix.",
-        seoDescription: "Prix 2026 des logiciels de facturation kiné : Vega dès 45 €/mois, Topaze 35 € TTC/mois, Milo, Maiia, Kiné+4000 sur devis. FAMI et critères de choix.",
+        description:
+          "Logiciel de facturation kiné : les prix 2026 de Vega, Topaze, Milo, Maiia et Kiné+4000, ce qui est inclus, l'aide FAMI et les questions à poser avant de signer.",
+        seoDescription: "Logiciel de facturation kiné : les prix 2026 de Vega, Topaze, Milo, Maiia et Kiné+4000, ce qui est inclus, l'aide FAMI et les questions à poser avant de signer.",
         sections: [
           {
-            heading: "Les prix affichés par les éditeurs",
+            heading: "Les prix affichés par cinq logiciels",
             paragraphs: [
-              "Relevés le 15 décembre 2026 sur les sites des éditeurs : Les sigles (FSE, SCOR, LGC…) sont expliqués dans [le lexique du kiné](/guides/lexique-kine-abreviations)."
+              "Nous avons relu les pages de Vega, Topaze et Milo le 27 décembre 2026. Celles de Cegedim, qui édite Maiia Kiné et Kiné+4000, datent de notre lecture du 15 décembre.",
             ],
-            bullets: [
-              "Vega (Epsilog, groupe CompuGroup Medical, Castries) : « à partir de 45 € par mois », HT ou TTC non précisé, sans engagement, dégressif à partir du 2e praticien ; lecteur de cartes et agenda en plus. Logiciel installé sur Windows, avec une tablette pour les visites à domicile ; ADRi, SCOR et DMP cités ;",
-              "Topaze Air Kiné (Sofia Dev, Antibes) : 35 € TTC par mois, 64 € TTC avec l'option de facturation mobile ; en ligne sur Mac ou PC, avec une application iOS et Android. Offre jusqu'au 31 décembre 2026 pour les nouveaux clients : un an offert avec un engagement de 12 mois ;",
-              "Milo Kiné (CBA Informatique Libérale) : trois formules sur devis, lecteur inclus ; agréé SESAM-Vitale addendum 8 ; Mac, PC et mobile. Offre jusqu'au 31 décembre 2026 : six mois offerts ;",
-              "Maiia Kiné (Cegedim Santé) : en ligne, deux niveaux, prix sur demande de démonstration ; SCOR et DMP cités ;",
-              "Kiné+4000 (Cegedim Santé) : logiciel installé, prix non publié."
-            ]
+            table: {
+              columns: ["Logiciel", "Prix affiché", "Fonctionne sur"],
+              rows: [
+                ["Topaze Air Kiné", "35 € TTC par mois après l'offre", "En ligne, Mac et PC, application iOS et Android"],
+                ["Vega", "À partir de 45 € par mois, dégressif dès le 2e praticien", "Windows, avec tablette pour le domicile"],
+                ["Milo Kiné", "Aucun prix, trois formules : Start, Boost, Perform", "Mac, PC et mobile"],
+                ["Maiia Kiné", "Donné lors d'une démonstration, deux niveaux", "En ligne"],
+                ["Kiné+4000", "Non publié", "Logiciel installé"],
+              ],
+            },
           },
           {
-            heading: "Ce qu'il faut vérifier avant de signer",
-            paragraphs: ["Au-delà du prix mensuel, demandez par écrit :"],
-            bullets: [
-              "le prix HT ou TTC, la durée d'engagement et le prix après une offre promotionnelle ;",
-              "ce qui est compris : lecteur de cartes Vitale, maintenance, mises à jour, assistance, agenda en ligne ;",
-              "la version du cahier des charges SESAM-Vitale (addendum 8 exigé pour le FAMI 2025), ADRi, SCOR et la compatibilité DMP (ADRi évite la plupart des rejets en tiers payant : voir [la gestion du tiers payant](/guides/gestion-tiers-payant-kine)) ;",
-              "la facturation à domicile (lecteur mobile, application) si vous faites des visites ;",
-              "l'hébergement des données de santé chez un hébergeur certifié HDS, et la récupération de vos données si vous changez de logiciel."
-            ]
-          },
-          {
-            heading: "Le FAMI compense une partie du coût",
+            heading: "Ce que le prix comprend, et ce qui s'ajoute",
             paragraphs: [
-              "Le forfait d'aide à la modernisation et à l'informatisation du cabinet (FAMI) verse 490 € par an au kiné qui remplit cinq indicateurs : logiciel compatible DMP, cahier des charges SESAM-Vitale à jour, utilisation de SCOR, au moins 70 % de feuilles de soins électroniques et une messagerie sécurisée de santé. Il a remplacé l'ancienne aide à la télétransmission. Détail et calculateur : [forfait FAMI kiné](/guides/forfait-fami-kine)."
-            ]
+              "Chez Vega, toutes les fonctions du logiciel sont comprises. Les lecteurs de carte et l'agenda CLICKDOC se paient en plus. La page ne dit rien de la durée d'engagement.",
+              "Chez Topaze, l'offre du moment donne 12 mois gratuits et une carte cadeau de 50 € contre 12 mois d'engagement. La page indique deux dates de fin : le 31 décembre 2026 et le 15 janvier 2027. Faites-vous confirmer la bonne.",
+              "Milo offre 6 mois sans engagement jusqu'au 31 décembre 2026. Le lecteur de carte est inclus dans ses formules.",
+              "Sur un an, hors offre, Topaze revient à 420 € TTC et Vega à 540 € au minimum pour un kiné seul.",
+            ],
           },
           {
-            heading: "Facturation et suivi des patients : deux outils différents",
+            heading: "Les questions à poser avant de signer",
             paragraphs: [
-              "Un logiciel de facturation gère les feuilles de soins, la télétransmission et l'agenda. Il ne suit pas ce que fait le patient entre les séances. C'est ce que fait EasyPhysio, gratuit pour le kiné : programmes d'exercices filmés sur le téléphone du patient, séances faites et douleur notée, messagerie. Les deux s'utilisent côte à côte. Voir le [comparatif des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine) et notre [calculateur de cotation kiné](/guides/cotation-kine-ngap-2026)."
-            ]
-          }
+              "Demandez un devis écrit et comparez le coût sur deux ans, pas le prix du premier mois.",
+            ],
+            table: {
+              columns: ["À vérifier", "La question à poser"],
+              rows: [
+                ["Prix", "Est-il HT ou TTC ? Que devient-il après l'offre ?"],
+                ["Engagement", "Quelle durée, et quel préavis pour partir ?"],
+                ["Matériel", "Le lecteur de carte et sa maintenance sont-ils compris ?"],
+                ["Services", "Les mises à jour, l'assistance et l'agenda sont-ils payants ?"],
+                ["SESAM-Vitale", "La version est-elle à jour de l'addendum 8 ?"],
+                ["Téléservices", "[ADRi, SCOR et DMP](/guides/lexique-kine-abreviations) sont-ils intégrés ?"],
+                ["Domicile", "Peut-on facturer chez le patient ?"],
+                ["Données", "Où sont-elles hébergées (HDS), et comment les récupérer si je pars ?"],
+              ],
+            },
+          },
+          {
+            heading: "Le FAMI paie une partie de la facture",
+            paragraphs: [
+              "Le [forfait FAMI](/guides/forfait-fami-kine) verse 490 € par an au kiné qui remplit cinq conditions. Avec les options, il atteint 1 115 €.",
+              "Le logiciel pèse dans plusieurs conditions : compatibilité avec le DMP, version SESAM-Vitale à jour, envoi des pièces par SCOR et 70 % de feuilles de soins électroniques. Une messagerie sécurisée de santé est aussi demandée.",
+            ],
+            table: {
+              columns: ["Dépense ou aide", "Montant par an"],
+              rows: [
+                ["Topaze Air Kiné, hors offre", "420 € TTC"],
+                ["Vega, un praticien, au minimum", "540 €"],
+                ["FAMI, aide de base", "490 €"],
+                ["FAMI, maximum avec les options", "1 115 €"],
+              ],
+            },
+          },
+          {
+            heading: "Facturer et suivre ses patients : deux outils",
+            paragraphs: [
+              "Un logiciel de facturation lit la carte Vitale, applique la [cotation NGAP](/guides/cotation-kine-ngap-2026) et envoie les feuilles de soins. Il aide aussi à la [gestion du tiers payant](/guides/gestion-tiers-payant-kine).",
+              "Un logiciel d'exercices sert à autre chose : envoyer un programme au patient et voir ce qu'il fait chez lui. EasyPhysio fait ce travail, gratuitement pour le kiné, à côté du logiciel de facturation. Il ne facture aucun acte à l'Assurance Maladie. Le [comparatif des logiciels d'exercices](/guides/comparatif-logiciel-exercices-kine) présente les autres choix.",
+            ],
+            table: {
+              columns: ["Besoin", "Logiciel de facturation", "Logiciel d'exercices"],
+              rows: [
+                ["Lire la carte Vitale", "Oui", "Non"],
+                ["Envoyer les feuilles de soins", "Oui", "Non"],
+                ["Envoyer un programme en vidéo", "Selon l'éditeur", "Oui"],
+                ["Voir les séances faites à la maison", "À demander à l'éditeur", "Oui, avec EasyPhysio"],
+              ],
+            },
+          },
         ],
         sources: [
           {
-            label: "Vega : logiciel kinésithérapeute (page officielle, consultée le 15/12/2026)",
-            url: "https://www.vega-logiciel.fr/kinesitherapeute/"
+            label: "Vega : logiciel kinésithérapeute (page officielle, consultée le 27/12/2026)",
+            url: "https://www.vega-logiciel.fr/kinesitherapeute/",
           },
           {
-            label: "Topaze : conditions des offres (page officielle, consultée le 15/12/2026)",
-            url: "https://www.topaze.com/conditions-des-offres/"
+            label: "Topaze : conditions des offres (page officielle, consultée le 27/12/2026)",
+            url: "https://www.topaze.com/conditions-des-offres/",
           },
           {
-            label: "Milo Kiné : offres (page officielle, consultée le 15/12/2026)",
-            url: "https://www.milo-kine.fr/nos-offres/"
+            label: "Milo Kiné : offres (page officielle, consultée le 27/12/2026)",
+            url: "https://www.milo-kine.fr/nos-offres/",
           },
           {
             label: "Cegedim Santé : Maiia Kiné (page officielle, consultée le 15/12/2026)",
-            url: "https://www.cegedim-sante.com/solutions-sante-cegedim/solutions-web/maiia-kine/"
+            url: "https://www.cegedim-sante.com/solutions-sante-cegedim/solutions-web/maiia-kine/",
           },
           {
-            label: "Ameli : forfait d'aide à la modernisation et à l'informatisation du cabinet (consultée le 15/12/2026)",
-            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/vie-cabinet/forfait-d-aide-la-modernisation-et-l-informatisation-du-cabinet"
+            label: "Ameli : forfait d'aide à la modernisation et à l'informatisation du cabinet (consultée le 27/12/2026)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/vie-cabinet/forfait-d-aide-la-modernisation-et-l-informatisation-du-cabinet",
           },
           {
             label: "GIE SESAM-Vitale : catalogue des produits homologués",
-            url: "https://www.sesam-vitale.fr/web/sesam-vitale/catalogue-produits"
-          }
-        ]
+            url: "https://www.sesam-vitale.fr/web/sesam-vitale/catalogue-produits",
+          },
+        ],
       },
       en: {
         title: "Physio billing software in France: 2026 prices (Vega, Topaze, Milo, Maiia…)",
-        seoTitle: "Physio billing software in France: 2026 prices",
-        summary: "In December 2026, only two French physio billing programs publish a price: Vega, from €45 a month, and Topaze Air Kiné, €35 a month including VAT (€64 with mobile billing). Milo Kiné, Maiia Kiné and Kiné+4000 are priced on request. Part of the cost is offset by the health insurance's FAMI allowance.",
+        seoTitle:
+          "Physio billing software in France: 2026 prices compared",
+        summary:
+          "In December 2026, two out of five French physio billing programs publish a price: Topaze Air Kiné, at €35 a month including VAT once the opening offer ends, and Vega, from €45 a month. Milo Kiné, Maiia Kiné and Kiné+4000 publish none. The health insurance's FAMI allowance pays at least €490 a year to an equipped physio who meets its conditions.",
         faq: [
           {
             q: "How much does Vega cost for a physio?",
-            a: "Vega states \"from €45 a month\" on its physiotherapist page, without saying whether VAT is included, with no commitment and a lower rate from the 2nd practitioner; the card reader and calendar cost extra (page checked 15/12/2026)."
+            a: "From €45 a month, according to the Vega page read on 27 December 2026. The price drops from the second practitioner.",
           },
           {
             q: "What is the cheapest physio billing software in France?",
-            a: "Among published prices, Topaze Air Kiné at €35 a month including VAT. Other vendors quote on request: compare written quotes, including hardware and maintenance."
+            a: "Of the two published prices, Topaze Air Kiné is the lowest: €35 a month including VAT. Milo, Maiia and Kiné+4000 ask for a quote or a demo.",
           },
           {
-            q: "Does the FAMI pay for the physio's software?",
-            a: "The FAMI is not an invoice refund: it is a yearly allowance of €490 (up to €1,115 with options) paid if the practice meets indicators, including DMP-compatible software up to date with the SESAM-Vitale specifications. See our [FAMI guide](/guides/forfait-fami-kine)."
+            q: "Does FAMI refund the software?",
+            a: "Not directly. It is a yearly payment of €490 to €1,115 if you meet its conditions, whatever the software costs.",
           },
           {
-            q: "Does EasyPhysio handle billing?",
-            a: "No. EasyPhysio is for home exercise programmes and patient follow-up between sessions; it is used alongside your billing software, and it is free for the physio."
-          }
+            q: "Does EasyPhysio replace billing software?",
+            a: "No. EasyPhysio handles exercises and follow-up at home. Keep your billing software for the Vitale card and care sheets.",
+          },
         ],
-        description: "2026 prices of French physio billing and remote-transmission software: Vega from €45/month, Topaze €35/month, Milo, Maiia, Kiné+4000 on request. FAMI and how to choose.",
-        seoDescription: "2026 prices of French physio billing software: Vega from €45/month, Topaze €35/month, Milo, Maiia, Kiné+4000 on request. FAMI and how to choose.",
+        description:
+          "Physio billing software in France: 2026 prices for Vega, Topaze, Milo, Maiia and Kiné+4000, what is included, the FAMI allowance and what to ask before signing.",
+        seoDescription: "Physio billing software in France: 2026 prices for Vega, Topaze, Milo, Maiia and Kiné+4000, what is included, the FAMI allowance and what to ask before signing.",
         sections: [
           {
-            heading: "Prices published by the vendors",
+            heading: "Prices published by five programs",
             paragraphs: [
-              "Checked on 15 December 2026 on the vendors' websites: The acronyms (FSE, SCOR, LGC…) are explained in [the French physio glossary](/guides/lexique-kine-abreviations)."
+              "We reread the Vega, Topaze and Milo pages on 27 December 2026. The Cegedim pages, for Maiia Kiné and Kiné+4000, date from our reading of 15 December.",
             ],
-            bullets: [
-              "Vega (Epsilog, CompuGroup Medical group, Castries): \"from €45 a month\", VAT not stated, no commitment, lower rate from the 2nd practitioner; card reader and calendar extra. Installed on Windows, with a tablet for home visits; ADRi, SCOR and DMP mentioned;",
-              "Topaze Air Kiné (Sofia Dev, Antibes): €35 a month including VAT, €64 with the mobile billing option; online on Mac or PC, with an iOS and Android app. Offer until 31 December 2026 for new customers: one year free with a 12-month commitment;",
-              "Milo Kiné (CBA Informatique Libérale): three plans on request, card reader included; SESAM-Vitale addendum 8 approved; Mac, PC and mobile. Offer until 31 December 2026: six months free;",
-              "Maiia Kiné (Cegedim Santé): online, two tiers, price on demo request; SCOR and DMP mentioned;",
-              "Kiné+4000 (Cegedim Santé): installed software, price not published."
-            ]
+            table: {
+              columns: ["Program", "Published price", "Runs on"],
+              rows: [
+                ["Topaze Air Kiné", "€35 a month incl. VAT after the offer", "Online, Mac and PC, iOS and Android app"],
+                ["Vega", "From €45 a month, lower from the 2nd practitioner", "Windows, with a tablet for home visits"],
+                ["Milo Kiné", "No price, three plans: Start, Boost, Perform", "Mac, PC and mobile"],
+                ["Maiia Kiné", "Given during a demo, two levels", "Online"],
+                ["Kiné+4000", "Not published", "Installed software"],
+              ],
+            },
           },
           {
-            heading: "What to check before signing",
-            paragraphs: ["Beyond the monthly price, ask in writing for:"],
-            bullets: [
-              "the price with or without VAT, the commitment period and the price after any promotional offer;",
-              "what is included: Vitale card reader, maintenance, updates, support, online calendar;",
-              "the SESAM-Vitale specification version (addendum 8 required for the 2025 FAMI), ADRi, SCOR and DMP compatibility (ADRi prevents most tiers payant rejections: see [managing tiers payant](/guides/gestion-tiers-payant-kine));",
-              "home-visit billing (mobile reader, app) if you do home visits;",
-              "health data hosting with a certified health-data host (HDS), and how to get your data back if you switch."
-            ]
-          },
-          {
-            heading: "The FAMI offsets part of the cost",
+            heading: "What the price includes, and what is extra",
             paragraphs: [
-              "The practice modernisation and computerisation allowance (FAMI) pays €490 a year to a physio who meets five indicators: DMP-compatible software, up-to-date SESAM-Vitale specifications, use of SCOR, at least 70% electronic claims and a secure health messaging service. It replaced the former remote-transmission aid. Details and calculator: [FAMI for physios](/guides/forfait-fami-kine)."
-            ]
+              "With Vega, every software feature is included. Card readers and the CLICKDOC diary cost extra. The page says nothing about a minimum term.",
+              "Topaze currently gives 12 free months and a €50 gift card in return for a 12-month commitment. The page shows two end dates: 31 December 2026 and 15 January 2027. Ask which one is right.",
+              "Milo offers 6 months with no commitment until 31 December 2026. Its plans include the card reader.",
+              "Over a year, without any offer, Topaze comes to €420 including VAT and Vega to at least €540 for one physio.",
+            ],
           },
           {
-            heading: "Billing and patient follow-up: two different tools",
+            heading: "What to ask before you sign",
             paragraphs: [
-              "Billing software handles claims, remote transmission and the calendar. It does not follow what the patient does between sessions. That is what EasyPhysio does, free for the physio: filmed exercise programmes on the patient's phone, sessions done and pain rated, messaging. The two are used side by side. See the [exercise software comparison](/guides/comparatif-logiciel-exercices-kine) and our [physio billing code calculator](/guides/cotation-kine-ngap-2026)."
-            ]
-          }
+              "Ask for a written quote and compare the cost over two years, not the price of the first month.",
+            ],
+            table: {
+              columns: ["To check", "What to ask"],
+              rows: [
+                ["Price", "Does it include VAT? What happens after the offer?"],
+                ["Commitment", "How long, and how much notice to leave?"],
+                ["Equipment", "Are the card reader and its maintenance included?"],
+                ["Services", "Do updates, support and the diary cost extra?"],
+                ["SESAM-Vitale", "Is the version up to date with addendum 8?"],
+                ["Online services", "Are [ADRi, SCOR and DMP](/guides/lexique-kine-abreviations) built in?"],
+                ["Home visits", "Can you bill at the patient's home?"],
+                ["Data", "Where is it hosted (HDS), and how do I get it back if I leave?"],
+              ],
+            },
+          },
+          {
+            heading: "FAMI pays part of the bill",
+            paragraphs: [
+              "The [FAMI allowance](/guides/forfait-fami-kine) pays €490 a year to a physio who meets five conditions. With the options, it reaches €1,115.",
+              "The software matters for several conditions: DMP compatibility, an up-to-date SESAM-Vitale version, sending documents through SCOR and 70% electronic care sheets. A secure health messaging service is also required.",
+            ],
+            table: {
+              columns: ["Cost or allowance", "Amount a year"],
+              rows: [
+                ["Topaze Air Kiné, without the offer", "€420 incl. VAT"],
+                ["Vega, one practitioner, at least", "€540"],
+                ["FAMI, basic payment", "€490"],
+                ["FAMI, maximum with the options", "€1,115"],
+              ],
+            },
+          },
+          {
+            heading: "Billing and following patients: two tools",
+            paragraphs: [
+              "Billing software reads the Vitale card, applies the [NGAP code](/guides/cotation-kine-ngap-2026) and sends the care sheets. It also helps with [third-party payment](/guides/gestion-tiers-payant-kine).",
+              "Exercise software does another job: it sends a programme to the patient and shows what they do at home. EasyPhysio does this, free for the physio, alongside the billing software. It bills nothing to the health insurance. The [exercise software comparison](/guides/comparatif-logiciel-exercices-kine) covers the other options.",
+            ],
+            table: {
+              columns: ["What you need", "Billing software", "Exercise software"],
+              rows: [
+                ["Read the Vitale card", "Yes", "No"],
+                ["Send care sheets", "Yes", "No"],
+                ["Send a video programme", "Depends on the publisher", "Yes"],
+                ["See sessions done at home", "Ask the publisher", "Yes, with EasyPhysio"],
+              ],
+            },
+          },
         ],
         sources: [
           {
-            label: "Vega: physiotherapist software (official page, checked 15/12/2026)",
-            url: "https://www.vega-logiciel.fr/kinesitherapeute/"
+            label: "Vega: physiotherapist software (official page, checked 27/12/2026)",
+            url: "https://www.vega-logiciel.fr/kinesitherapeute/",
           },
           {
-            label: "Topaze: offer conditions (official page, checked 15/12/2026)",
-            url: "https://www.topaze.com/conditions-des-offres/"
+            label: "Topaze: offer conditions (official page, checked 27/12/2026)",
+            url: "https://www.topaze.com/conditions-des-offres/",
           },
           {
-            label: "Milo Kiné: plans (official page, checked 15/12/2026)",
-            url: "https://www.milo-kine.fr/nos-offres/"
+            label: "Milo Kiné: plans (official page, checked 27/12/2026)",
+            url: "https://www.milo-kine.fr/nos-offres/",
           },
           {
             label: "Cegedim Santé: Maiia Kiné (official page, checked 15/12/2026)",
-            url: "https://www.cegedim-sante.com/solutions-sante-cegedim/solutions-web/maiia-kine/"
+            url: "https://www.cegedim-sante.com/solutions-sante-cegedim/solutions-web/maiia-kine/",
           },
           {
-            label: "Ameli: practice modernisation allowance (FAMI) (checked 15/12/2026)",
-            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/vie-cabinet/forfait-d-aide-la-modernisation-et-l-informatisation-du-cabinet"
+            label: "Ameli: practice modernisation allowance (FAMI) (checked 27/12/2026)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/vie-cabinet/forfait-d-aide-la-modernisation-et-l-informatisation-du-cabinet",
           },
           {
             label: "GIE SESAM-Vitale: catalogue of approved products",
-            url: "https://www.sesam-vitale.fr/web/sesam-vitale/catalogue-produits"
-          }
-        ]
+            url: "https://www.sesam-vitale.fr/web/sesam-vitale/catalogue-produits",
+          },
+        ],
       }
     },
   },
@@ -5799,130 +7707,241 @@ export const GUIDES: Guide[] = [
     slug: "cotisation-ordre-kine",
     audience: "kine",
     published: "2026-12-16",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
     text: {
       fr: {
         title: "Cotisation à l'Ordre des kinés 2026 : montant et paiement",
-        summary: "En 2026, la cotisation à l'Ordre des masseurs-kinésithérapeutes est de 280 € pour un kiné libéral ou mixte, 75 € pour un salarié et 50 € pour un retraité. Elle se paie au plus tard à la fin du premier trimestre, par carte, chèque, prélèvement ou TIP. Les diplômés de l'année et les kinés ayant accouché dans l'année ne paient rien.",
+        seoTitle: "Cotisation à l'Ordre des kinés 2026 : 280 €, qui paie moins",
+        summary:
+          "La cotisation à l'Ordre des kinés est de 280 € en 2026 pour un libéral ou un exercice mixte, et de 75 € pour un salarié. Un diplômé de 2026 ne paie rien. L'année suivant le diplôme, le montant est réduit de moitié. Le paiement est attendu avant la fin du premier trimestre.",
         faq: [
-          { q: "Combien coûte la cotisation à l'Ordre des kinés en 2026 ?", a: "280 € pour un kiné libéral ou à exercice mixte, 75 € pour un salarié, 50 € pour un retraité, 90 € pour une société d'exercice (SEL, SCP, SISA) et 450 € pour une SPFPL, selon la page « Cotisations 2026 » de l'Ordre." },
-          { q: "Comment payer sa cotisation ordinale ?", a: "Par carte bancaire sur la page de paiement en ligne de l'Ordre, par chèque, par prélèvement automatique ou par TIP. L'attestation de paiement se télécharge ensuite dans Mon portail Kiné." },
-          { q: "Quand faut-il payer la cotisation de l'Ordre ?", a: "Au plus tard au cours du premier trimestre de l'année, soit avant le 31 mars. Un kiné inscrit en cours d'année paie dans le mois qui suit l'appel à cotisation." },
-          { q: "Un jeune diplômé paie-t-il la cotisation ?", a: "Non l'année du diplôme : un diplômé 2026 ne paie rien en 2026. L'année suivante, il paie la moitié : 140 € en libéral, 37,50 € en salarié." },
+          {
+            q: "La cotisation à l'Ordre des kinés est-elle obligatoire ?",
+            a: "Oui, pour tout kiné inscrit au tableau au 1er janvier, qu'il soit libéral, salarié ou retraité inscrit. C'est prévu par l'article L. 4321-16 du code de la santé publique.",
+          },
+          {
+            q: "Combien paie un jeune diplômé ?",
+            a: "Rien l'année du diplôme. L'année suivante, il paie la moitié : 140 € en libéral ou 37,50 € en salarié.",
+          },
+          {
+            q: "Un remplaçant doit-il payer la cotisation entière ?",
+            a: "Un remplaçant exerce en libéral, donc il paie 280 €. La réduction de moitié s'applique seulement l'année qui suit le diplôme.",
+          },
+          {
+            q: "Quelle est la date limite pour payer en 2026 ?",
+            a: "Le 31 mars, fin du premier trimestre. Pour une inscription en cours d'année, le délai est d'un mois après l'appel de cotisation.",
+          },
         ],
         description:
-          "Cotisation à l'Ordre des kinés 2026 : 280 € en libéral, 75 € salarié, 50 € retraité. Date limite, moyens de paiement, exonérations et demande de minoration.",
+          "Cotisation à l'Ordre des kinés 2026 : 280 € en libéral, 75 € pour un salarié, 0 € l'année du diplôme. Dates, moyens de paiement, réductions et attestation.",
         sections: [
           {
-            heading: "Les montants 2026",
+            heading: "Combien coûte la cotisation à l'Ordre en 2026 ?",
             paragraphs: [
-              "Tout kiné inscrit au tableau de l'Ordre au 1er janvier doit la cotisation de l'année, de même que les sociétés inscrites. Le Conseil national l'a fixée pour 2026 (article L. 4321-16 du code de la santé publique) :",
+              "Si vous exercez en société, la cotisation de la société s'ajoute à la vôtre. Les montants 2027 n'étaient pas publiés sur la page de l'Ordre le 27 décembre 2026.",
+            ],
+            table: {
+              columns: ["Votre situation", "Cotisation 2026"],
+              rows: [
+                ["Libéral", "280 €"],
+                ["Exercice mixte, libéral et salarié", "280 €"],
+                ["Salarié", "75 €"],
+                ["Retraité inscrit", "50 €"],
+                ["Société SEL, SCP ou SISA", "90 €"],
+                ["SPFPL, holding de profession libérale", "450 €"],
+              ],
+            },
+          },
+          {
+            heading: "Qui paie moins, ou rien ?",
+            paragraphs: [
+            ],
+            table: {
+              columns: ["Cas", "Montant"],
+              rows: [
+                ["Diplômé en 2026", "0 €"],
+                ["Année qui suit le diplôme, libéral", "140 € au lieu de 280 €"],
+                ["Année qui suit le diplôme, salarié", "37,50 € au lieu de 75 €"],
+                ["Kinésithérapeute ayant accouché dans l'année", "0 €, sur justificatif"],
+              ],
+            },
+          },
+          {
+            heading: "Quand et comment payer ?",
+            paragraphs: [
+              "Tout kiné inscrit au tableau au 1er janvier doit la cotisation, selon l'article L. 4321-16 du code de la santé publique. L'échéance est la fin du premier trimestre, soit le 31 mars. Si vous vous inscrivez en cours d'année, vous avez un mois après l'appel de cotisation.",
+              "Un paiement rejeté par la banque peut vous être refacturé. Vérifiez votre compte avant la date du prélèvement.",
             ],
             bullets: [
-              "kiné libéral : 280 € ;",
-              "exercice mixte (libéral et salarié) : 280 € ;",
-              "kiné salarié : 75 € ;",
-              "kiné retraité : 50 € ;",
-              "société d'exercice (SEL, SCP, SISA) : 90 € ;",
-              "SPFPL (holding de kinés) : 450 €.",
+              "La carte bancaire en ligne, depuis votre espace Mon portail Kiné.",
+              "Le prélèvement automatique.",
+              "Le chèque ou le TIP joint à l'appel.",
             ],
           },
           {
-            heading: "Exonérations et réductions",
-            paragraphs: ["Trois cas sont prévus par l'Ordre :"],
+            heading: "Où trouver l'attestation de paiement ?",
+            paragraphs: [
+              "Dans Mon portail Kiné, ouvrez « Consulter mes attestations de paiement de cotisations ». Gardez-la pour votre comptabilité, car un cabinet libéral la classe avec ses charges professionnelles. Vous devez être à jour de cotisation pour obtenir le caducée de l'année.",
+            ],
+          },
+          {
+            heading: "Que faire si vous ne pouvez pas payer ?",
+            paragraphs: [
+              "Écrivez à votre conseil départemental, qui examine les demandes de réduction. Chaque conseil fixe ses pièces. Celui de l'Yonne demande par exemple :",
+              "Faites la demande avant l'échéance. Un impayé sans explication conduit à des relances.",
+            ],
             bullets: [
-              "diplômé de l'année : rien à payer (un diplômé 2026 ne paie pas la cotisation 2026) ;",
-              "l'année suivant le diplôme : 50 % de réduction, soit 140 € en libéral et 37,50 € en salarié ;",
-              "kiné ayant accouché dans l'année : rien à payer, sur envoi des justificatifs.",
+              "une lettre qui explique votre situation,",
+              "la copie de votre dernier avis d'imposition,",
+              "un chèque de 50 €.",
             ],
           },
           {
-            heading: "Payer avant la fin mars",
+            heading: "À quoi sert cet argent ?",
             paragraphs: [
-              "La cotisation se règle au plus tard au cours du premier trimestre de l'année. Quatre moyens sont acceptés : la carte bancaire sur la page de paiement en ligne de l'Ordre (lien sur sa page « Cotisations 2026 »), le chèque, le prélèvement automatique et le TIP. Un chèque ou un prélèvement rejeté peut vous être refacturé.",
-              "Une fois le paiement fait, l'attestation est dans Mon portail Kiné, rubrique « Consulter mes attestations de paiement de cotisations ». Le caducée n'est délivré qu'aux kinés à jour de toutes leurs cotisations.",
+              "Le conseil de l'Yonne publie la répartition de chaque cotisation.",
+              "La cotisation à l'Ordre n'est qu'une des charges d'un libéral. La plus lourde est souvent la [cotisation CARPIMKO](/guides/cotisation-carpimko-kine). Le [prix du logiciel de facturation](/guides/logiciel-facturation-kine-prix) s'y ajoute, en partie compensé par le [FAMI](/guides/forfait-fami-kine).",
             ],
-          },
-          {
-            heading: "Demander une minoration",
-            paragraphs: [
-              "Si la cotisation pèse trop lourd au regard de vos revenus, vous pouvez demander une minoration à votre conseil départemental, qui l'examine en commission. Le conseil de l'Yonne, par exemple, demande un courrier argumenté, la copie de l'avis d'imposition de l'année précédente et un chèque de 50 € ; les délais figurent sur l'appel à cotisation. Les conditions peuvent varier d'un département à l'autre : vérifiez auprès du vôtre.",
-            ],
-          },
-          {
-            heading: "Où va l'argent",
-            paragraphs: [
-              "D'après le conseil départemental de l'Yonne, la cotisation est répartie ainsi : 74 % pour le Conseil national, 6 % pour le conseil régional et 20 % pour le conseil départemental.",
-              "Les autres montants qui reviennent chaque année au cabinet : le [forfait FAMI](/guides/forfait-fami-kine), versé par l'Assurance Maladie, et le prix du [logiciel de facturation](/guides/logiciel-facturation-kine-prix).",
-            ],
+            table: {
+              columns: ["Niveau de l'Ordre", "Part"],
+              rows: [
+                ["Conseil national", "74 %"],
+                ["Conseils départementaux", "20 %"],
+                ["Conseils régionaux", "6 %"],
+              ],
+            },
           },
         ],
         sources: [
-          { label: "Ordre des masseurs-kinésithérapeutes : Cotisations 2026 (page officielle, consultée le 16/12/2026)", url: "https://www.ordremk.fr/actualites/ordre/cotisations-2026/" },
-          { label: "Ordre des masseurs-kinésithérapeutes, conseil départemental de l'Yonne : la cotisation ordinale (consultée le 16/12/2026)", url: "https://yonne.ordremk.fr/la-cotisation-ordinale/" },
-          { label: "Ordre des masseurs-kinésithérapeutes : faire une demande de minoration", url: "https://www.ordremk.fr/je-suis-kinesitherapeute/exercice/cotiser-a-lordre/faire-une-demande-de-minoration/" },
+          {
+            label: "Cotisations 2026, Ordre des masseurs-kinésithérapeutes (mis à jour le 13 mai 2026)",
+            url: "https://www.ordremk.fr/actualites/ordre/cotisations-2026/",
+          },
+          {
+            label: "La cotisation ordinale, conseil départemental de l'Yonne",
+            url: "https://yonne.ordremk.fr/la-cotisation-ordinale/",
+          },
+          {
+            label: "Faire une demande de minoration, Ordre des masseurs-kinésithérapeutes",
+            url: "https://www.ordremk.fr/je-suis-kinesitherapeute/exercice/cotiser-a-lordre/faire-une-demande-de-minoration/",
+          },
         ],
       },
       en: {
         title: "French physio council fee 2026: amount and payment",
-        summary: "In 2026, the annual fee of the French Order of physiotherapists (Ordre des masseurs-kinésithérapeutes) is €280 for a self-employed or mixed-practice physio, €75 for an employee and €50 for a retiree. It is due by the end of the first quarter, by card, cheque, direct debit or TIP. New graduates and physios who gave birth during the year pay nothing.",
+        summary:
+          "The French physio council fee is €280 in 2026 if you are self-employed or in mixed practice, and €75 if you are employed. Physios who graduate in 2026 pay nothing. The year after graduation, the fee is halved. Payment is due by the end of the first quarter.",
         faq: [
-          { q: "How much is the French physio council fee in 2026?", a: "€280 for a self-employed or mixed-practice physio, €75 for an employee, €50 for a retiree, €90 for a practice company (SEL, SCP, SISA) and €450 for an SPFPL holding, according to the Order's « Cotisations 2026 » page." },
-          { q: "How do I pay the fee?", a: "By card on the Order's online payment page, by cheque, by direct debit or by TIP. The payment certificate can then be downloaded from Mon portail Kiné." },
-          { q: "When is the fee due?", a: "By the end of the first quarter of the year, i.e. before 31 March. A physio registered during the year pays within the month after the fee notice." },
-          { q: "Do new graduates pay?", a: "Not in the year they graduate: a 2026 graduate pays nothing in 2026. The following year they pay half: €140 self-employed, €37.50 employed." },
+          {
+            q: "Is the French physio council fee mandatory?",
+            a: "Yes, for every physio registered on 1 January, whether self-employed, employed or retired and still registered. Article L. 4321-16 of the public health code says so.",
+          },
+          {
+            q: "How much does a new graduate pay?",
+            a: "Nothing in the graduation year. The next year, half the fee: €140 if self-employed or €37.50 if employed.",
+          },
+          {
+            q: "Does a locum pay the full fee?",
+            a: "A locum is self-employed, so the fee is €280. The half rate only applies in the year after graduation.",
+          },
+          {
+            q: "What is the deadline to pay in 2026?",
+            a: "31 March, the end of the first quarter. If you register during the year, you have one month after the request for payment.",
+          },
         ],
         description:
-          "French physio council fee 2026: €280 self-employed, €75 employed, €50 retired. Deadline, how to pay, exemptions and how to ask for a reduction.",
+          "French physio council fee 2026: €280 if self-employed, €75 if employed, nothing in your graduation year. Deadline, ways to pay, reductions and certificate.",
         sections: [
           {
-            heading: "The 2026 amounts",
+            heading: "How much is the French physio council fee in 2026?",
             paragraphs: [
-              "Every physio on the Order's register on 1 January owes that year's fee, and so do registered companies. The national council set it for 2026 (article L. 4321-16 of the French Public Health Code):",
+              "If you work through a company, its fee is added to your own. The 2027 amounts were not on the council's page on 27 December 2026.",
+            ],
+            table: {
+              columns: ["Your situation", "2026 fee"],
+              rows: [
+                ["Self-employed", "€280"],
+                ["Mixed practice, self-employed and employed", "€280"],
+                ["Employed", "€75"],
+                ["Retired and still registered", "€50"],
+                ["SEL, SCP or SISA company", "€90"],
+                ["SPFPL holding company", "€450"],
+              ],
+            },
+          },
+          {
+            heading: "Who pays less, or nothing?",
+            paragraphs: [
+            ],
+            table: {
+              columns: ["Case", "Amount"],
+              rows: [
+                ["Graduated in 2026", "€0"],
+                ["Year after graduation, self-employed", "€140 instead of €280"],
+                ["Year after graduation, employed", "€37.50 instead of €75"],
+                ["Physio who gave birth during the year", "€0, with proof"],
+              ],
+            },
+          },
+          {
+            heading: "When and how do you pay?",
+            paragraphs: [
+              "Every physio registered on 1 January owes the fee, under article L. 4321-16 of the public health code. The deadline is the end of the first quarter, 31 March. If you register during the year, you have one month after the request for payment.",
+              "The cost of a rejected payment can be charged back to you. Check your account before the debit date.",
             ],
             bullets: [
-              "self-employed physio: €280;",
-              "mixed practice (self-employed and employed): €280;",
-              "employed physio: €75;",
-              "retired physio: €50;",
-              "practice company (SEL, SCP, SISA): €90;",
-              "SPFPL (physios' holding company): €450.",
+              "By card online, from your Mon portail Kiné account.",
+              "By direct debit.",
+              "By cheque or with the payment slip attached to the request.",
             ],
           },
           {
-            heading: "Exemptions and reductions",
-            paragraphs: ["The Order provides for three cases:"],
+            heading: "Where do you find the payment certificate?",
+            paragraphs: [
+              "In Mon portail Kiné, open « Consulter mes attestations de paiement de cotisations ». Keep it for your accounts, as a self-employed practice files it with its business expenses. You must be up to date to receive the yearly caducée badge.",
+            ],
+          },
+          {
+            heading: "What if you cannot pay?",
+            paragraphs: [
+              "Write to your departmental council, which reviews requests for a reduction. Each council sets its own documents. The one in Yonne, for example, asks for:",
+              "Ask before the deadline. An unpaid fee with no explanation leads to reminders.",
+            ],
             bullets: [
-              "graduate of the year: nothing to pay (a 2026 graduate does not pay the 2026 fee);",
-              "the year after graduating: 50% off, i.e. €140 self-employed and €37.50 employed;",
-              "physio who gave birth during the year: nothing to pay, on sending the supporting documents.",
+              "a letter explaining your situation,",
+              "a copy of your latest tax notice,",
+              "a cheque for €50.",
             ],
           },
           {
-            heading: "Pay before the end of March",
+            heading: "Where does the money go?",
             paragraphs: [
-              "The fee is due by the end of the first quarter of the year. Four methods are accepted: card on the Order's online payment page (linked from its « Cotisations 2026 » page), cheque, direct debit and TIP. A rejected cheque or direct debit may be charged back to you.",
-              "Once paid, the certificate is in Mon portail Kiné, under « Consulter mes attestations de paiement de cotisations ». The caduceus is only issued to physios who are up to date with all their fees.",
+              "The Yonne council publishes how each fee is shared.",
+              "The council fee is only one cost of self-employed practice. The largest is often the [CARPIMKO contribution](/guides/cotisation-carpimko-kine). The [price of billing software](/guides/logiciel-facturation-kine-prix) comes on top, partly offset by the [FAMI grant](/guides/forfait-fami-kine).",
             ],
-          },
-          {
-            heading: "Asking for a reduction",
-            paragraphs: [
-              "If the fee is too heavy for your income, you can ask your departmental council for a reduction (minoration), which a committee reviews. The Yonne council, for example, asks for a reasoned letter, a copy of the previous year's tax notice and a €50 cheque; deadlines are on the fee notice. Conditions may differ between departments: check with yours.",
-            ],
-          },
-          {
-            heading: "Where the money goes",
-            paragraphs: [
-              "According to the Yonne departmental council, the fee is split as follows: 74% to the national council, 6% to the regional council and 20% to the departmental council.",
-              "Other yearly amounts for the practice: the [FAMI allowance](/guides/forfait-fami-kine), paid by health insurance, and the price of [billing software](/guides/logiciel-facturation-kine-prix).",
-            ],
+            table: {
+              columns: ["Level of the council", "Share"],
+              rows: [
+                ["National council", "74%"],
+                ["Departmental councils", "20%"],
+                ["Regional councils", "6%"],
+              ],
+            },
           },
         ],
         sources: [
-          { label: "Ordre des masseurs-kinésithérapeutes: Cotisations 2026 (official page, checked 16/12/2026)", url: "https://www.ordremk.fr/actualites/ordre/cotisations-2026/" },
-          { label: "Ordre des masseurs-kinésithérapeutes, Yonne departmental council: the annual fee (checked 16/12/2026)", url: "https://yonne.ordremk.fr/la-cotisation-ordinale/" },
-          { label: "Ordre des masseurs-kinésithérapeutes: asking for a reduction (minoration)", url: "https://www.ordremk.fr/je-suis-kinesitherapeute/exercice/cotiser-a-lordre/faire-une-demande-de-minoration/" },
+          {
+            label: "2026 fees, French council of physiotherapists, in French (updated 13 May 2026)",
+            url: "https://www.ordremk.fr/actualites/ordre/cotisations-2026/",
+          },
+          {
+            label: "The council fee, Yonne departmental council, in French",
+            url: "https://yonne.ordremk.fr/la-cotisation-ordinale/",
+          },
+          {
+            label: "Asking for a reduced fee, French council of physiotherapists, in French",
+            url: "https://www.ordremk.fr/je-suis-kinesitherapeute/exercice/cotiser-a-lordre/faire-une-demande-de-minoration/",
+          },
         ],
       },
     },
@@ -5936,251 +7955,305 @@ export const GUIDES: Guide[] = [
     slug: "gestion-tiers-payant-kine",
     audience: "kine",
     published: "2026-12-16",
-    updated: "2026-12-20",
+    updated: "2026-12-27",
     text: {
       fr: {
-        title: "Gestion du tiers payant au cabinet de kiné : paiement, suivi, rejets",
-        seoTitle: "Gestion tiers payant kiné : paiement, suivi, rejets",
-        summary: "En tiers payant, l'Assurance Maladie doit payer une feuille de soins électronique dans les 7 jours ouvrés, sinon elle vous doit une pénalité. Avec une FSE sécurisée faite avec la carte Vitale, sans forçage, le paiement est garanti. Les rejets les plus fréquents viennent de droits mal transmis (ALD, maternité, C2S) : vérifiez-les avec ADRi avant de facturer.",
+        title:
+          "Gestion du tiers payant au cabinet de kiné : paiement, suivi, rejets",
+        seoTitle:
+          "Gestion du tiers payant kiné : paiement, suivi et rejets",
+        summary:
+          "L'Assurance maladie doit payer une feuille de soins électronique en 7 jours ouvrés. Au-delà, elle vous doit une pénalité. Un rejet vient presque toujours de droits périmés ou d'une exonération oubliée. Vérifiez les droits avant de facturer, puis lisez les retours chaque semaine : c'est l'essentiel du travail.",
         faq: [
           {
             q: "Quel est le délai de paiement du tiers payant pour un kiné ?",
-            a: "7 jours ouvrés au plus pour une feuille de soins électronique (décret n° 2016-1069 du 3 août 2016). Payée le 8e ou le 9e jour ouvré, chaque facture vous rapporte une pénalité de 1 € ; à partir du 10e, 10 % de la part de l'Assurance Maladie. Les pénalités sont versées le semestre suivant."
+            a: "7 jours ouvrés pour une feuille de soins électronique. À partir du 10e jour, la caisse vous doit 10 % de sa part.",
           },
           {
-            q: "Quand le paiement en tiers payant est-il garanti ?",
-            a: "Quand la FSE est sécurisée, faite avec la carte Vitale du patient et sans forçage. Vous êtes alors payé sur la base des droits inscrits dans la carte, qu'elle soit à jour ou non, et même si le patient n'a pas déclaré de médecin traitant."
+            q: "Un kiné peut-il refuser le tiers payant ?",
+            a: "Oui, sauf pour les patients qui y ont droit par la loi : accident du travail, C2S, AME, ALD et maternité notamment.",
           },
           {
-            q: "Pourquoi mes factures de tiers payant sont-elles rejetées ?",
-            a: "Le plus souvent pour une question de droits : exonération (ALD, maternité) non transmise ou plus valable, contrat C2S différent de celui de la caisse, régime incompatible avec un accident du travail, carte Vitale inconnue. ADRi, intégré au logiciel SESAM-Vitale, vérifie ces droits avant la facturation."
+            q: "Que veut dire le rejet 0450 056 ?",
+            a: "La caisse connaît l'exonération du patient, mais votre facture ne la mentionne pas. Renvoyez la facture avec le code d'exonération.",
           },
           {
-            q: "Un kiné doit-il faire le tiers payant ?",
-            a: "Oui dans certains cas : accident du travail ou maladie professionnelle, complémentaire santé solidaire (C2S), AME, ALD, maternité, soins liés à un acte de terrorisme. Dans les autres cas, il peut le proposer, sur la part obligatoire au moins."
-          }
+            q: "La caisse paie-t-elle si la carte Vitale n'est pas à jour ?",
+            a: "Oui, si la feuille est sécurisée avec la carte et si vous n'avez pas forcé les droits à la main.",
+          },
+          {
+            q: "Qui appeler pour une facture impayée ?",
+            a: "Le 36 08, ligne de l'Assurance maladie pour les professionnels de santé, du lundi au vendredi de 8 h 30 à 17 h 30.",
+          },
         ],
-        description: "Tiers payant chez le kiné, côté cabinet : délai de paiement de 7 jours ouvrés, garantie de paiement, retour NOEMIE, rejets les plus courants et feuille papier.",
+        description:
+          "Gestion du tiers payant kiné : délais de paiement, rapprochement des virements, codes de rejet courants et marche à suivre pour récupérer une facture impayée.",
         sections: [
           {
-            heading: "Les cas où vous devez le faire",
+            heading: "Quand le tiers payant est-il obligatoire pour un kiné ?",
             paragraphs: [
-              "Selon ameli.fr, le kiné pratique le tiers payant pour : Un sigle vous échappe (FSE, SCOR, ADRi) ? Voir [le lexique du kiné](/guides/lexique-kine-abreviations)."
+              "Il est obligatoire pour les patients pris en charge à 100 % ou protégés par la loi. Dans les autres cas, c'est vous qui choisissez.",
+              "Les patients vous demanderont souvent ce qui reste à payer. Vous pouvez leur envoyer notre guide [kiné et tiers payant](/guides/kine-tiers-payant), écrit pour eux.",
+            ],
+            table: {
+              columns: ["Situation du patient", "Tiers payant"],
+              rows: [
+                ["Accident du travail, maladie professionnelle", "Obligatoire"],
+                ["Complémentaire santé solidaire (C2S)", "Obligatoire, part complémentaire comprise"],
+                ["Aide médicale de l'État (AME)", "Obligatoire"],
+                ["Affection de longue durée (ALD)", "Obligatoire pour les soins liés"],
+                ["Maternité", "Obligatoire"],
+                ["Victime d'acte de terrorisme", "Obligatoire"],
+                ["Tous les autres patients", "Au choix du kiné"],
+              ],
+            },
+          },
+          {
+            heading: "En combien de temps la caisse doit-elle vous payer ?",
+            paragraphs: [
+              "Pour une feuille de soins électronique, le délai légal est de 7 jours ouvrés. Si la caisse le dépasse, une pénalité s'ajoute, versée au semestre suivant.",
+              "Il existe une exception depuis fin 2023. La caisse peut prendre jusqu'à 30 jours ouvrés, sur trois mois maximum, si elle a porté plainte contre le professionnel ou l'a déjà sanctionné.",
+            ],
+            table: {
+              columns: ["Paiement reçu", "Pénalité due par la caisse"],
+              rows: [
+                ["Jusqu'au 7e jour ouvré", "Aucune"],
+                ["8e ou 9e jour ouvré", "1 € par facture"],
+                ["À partir du 10e jour ouvré", "10 % de la part Assurance maladie"],
+              ],
+            },
+          },
+          {
+            heading: "La garantie de paiement, et ce qui la fait perdre",
+            paragraphs: [
+              "Une feuille sécurisée avec la carte Vitale du patient est garantie. La caisse paie même si la carte n'était pas à jour. Elle ne peut pas non plus rejeter la facture au motif que le patient est hors du parcours de soins.",
+              "Cette garantie tombe si vous forcez les droits à la main dans le logiciel. Avant de forcer, interrogez plutôt ADRi, le service qui donne les droits à jour. Amelipro et l'attestation du patient sont les deux autres solutions.",
+            ],
+          },
+          {
+            heading: "Rapprocher les virements et les factures",
+            paragraphs: [
+              "Après l'envoi, la caisse renvoie un accusé de réception, puis un retour de paiement sous 48 h. Les logiciels l'appellent NOEMIE ou RSP. Ces sigles sont expliqués dans notre [lexique du kiné](/guides/lexique-kine-abreviations).",
             ],
             bullets: [
-              "les accidents du travail et maladies professionnelles ;",
-              "les bénéficiaires de la complémentaire santé solidaire (C2S) et de l'AME ;",
-              "les soins en rapport avec une ALD, et l'assurance maternité (depuis le 1er janvier 2017) ;",
-              "les soins liés à un acte de terrorisme."
-            ]
+              "Sur votre relevé bancaire, cherchez « Virement CPAM » suivi du nom de la caisse. Les six derniers chiffres donnent la date, dans l'ordre année, mois, jour.",
+              "Additionnez les lots de cette date dans votre logiciel. Le total doit être égal au virement.",
+              "Deux virements le même jour sont normaux quand la part complémentaire passe aussi par l'Assurance maladie.",
+              "Un écart se cherche dans les factures rejetées, puis dans les relevés mensuels d'amelipro, rubrique « Mes Paiements », gardés 18 mois.",
+            ],
           },
           {
-            heading: "Ailleurs, c'est votre choix",
+            heading: "Gestion des rejets kiné : les codes fréquents et leur solution",
             paragraphs: [
-              "Pour les autres patients, le tiers payant est facultatif. Vous pouvez le proposer sur la part de l'Assurance Maladie seule, ou sur la part obligatoire et la part complémentaire, à condition d'avoir signé des conventions avec les complémentaires concernées. Le patient paie alors ce qui n'est pas pris en charge (voir [le remboursement d'une séance](/guides/remboursement-seance-kine)).",
-              "Le refus du tiers payant obligatoire n'est aujourd'hui pas sanctionné, indique ameli.fr. Mais c'est un droit du patient, et un patient en ALD qui doit avancer ses séances risque de changer de cabinet."
-            ]
+              "La CPAM de Gironde a publié un mémo des rejets chez les kinés. Il date de novembre 2019 : les codes servent toujours de repère, mais vérifiez le libellé affiché par votre logiciel.",
+              "Après correction, renvoyez la facture. Ne la doublez pas par une feuille papier : la caisse verrait deux demandes pour le même soin.",
+            ],
+            table: {
+              columns: ["Code", "Ce que la caisse vous dit", "Ce qu'il faut faire"],
+              rows: [
+                ["0450 056", "L'exonération est connue, mais absente de la facture", "Renvoyer avec le bon code d'exonération"],
+                ["0450 054", "L'exonération n'est pas trouvée", "Vérifier les droits avec ADRi ou amelipro"],
+                ["0480 054", "Le type de contrat complémentaire est incompatible", "Contrôler la complémentaire du patient"],
+                ["0317 051", "L'assurance indiquée ne correspond pas au régime", "Corriger la nature d'assurance"],
+                ["9080 036", "La carte Vitale est inconnue", "Demander l'attestation et la mise à jour de la carte"],
+              ],
+            },
           },
           {
-            heading: "Être payé : la garantie et le délai",
+            heading: "Une facture n'est toujours pas payée : que faire ?",
             paragraphs: [
-              "La garantie de paiement joue quand la FSE est sécurisée, faite avec la carte Vitale du patient et sans forçage. Vous êtes payé sur la base de ce que contient la carte, même si elle n'est pas à jour. Les rejets liés au parcours de soins ont été supprimés : un patient sans médecin traitant déclaré ne vous fait pas perdre la séance. Si une FSE faite sans forçage est quand même rejetée, ameli.fr rappelle que la cause est ailleurs : appelez votre caisse au 36 08 (du lundi au vendredi, 8 h 30 – 17 h 30).",
-              "Le délai est fixé par le code de la sécurité sociale (article L. 161-36-3) et le décret n° 2016-1069 du 3 août 2016 : 7 jours ouvrés au plus pour une FSE. Une facture payée le 8e ou le 9e jour ouvré vous donne droit à 1 € de pénalité ; à partir du 10e jour ouvré, à 10 % de la part de l'Assurance Maladie. Ces pénalités sont versées au semestre suivant.",
-              "Exception : depuis le décret n° 2023-1423 du 29 décembre 2023, la caisse peut porter ce délai à 30 jours ouvrés, pour trois mois au plus, quand le professionnel fait l'objet d'une plainte pénale ou d'une sanction antérieure."
-            ]
-          },
-          {
-            heading: "Suivre ses paiements : retour NOEMIE et amelipro",
-            paragraphs: [
-              "Après chaque envoi de lot, votre logiciel reçoit d'abord l'ARL (accusé de réception logique). Un ARL positif dit seulement que le lot est arrivé : la facture peut encore être rejetée au moment du paiement.",
-              "Le retour NOEMIE, appelé « RSP » (rejet, signalement, paiement) dans beaucoup de logiciels, arrive dans les 48 heures. Il dit, facture par facture, ce qui est payé et ce qui est rejeté, avec le motif. Le motif « Traitement Caisse » signifie que la caisse étudie la facture : un second retour donnera le résultat."
+              "Suivez cet ordre, il évite de renvoyer deux fois la même facture.",
             ],
             bullets: [
-              "sur le relevé bancaire, le virement s'appelle « Virement CPAM » suivi du nom de la caisse ; les 6 derniers chiffres de la référence sont la date comptable (AAMMJJ) ;",
-              "la somme des lots d'un même retour NOEMIE égale le montant du virement ;",
-              "quand une complémentaire passe par l'Assurance Maladie, le retour donne le total des deux parts, mais la banque affiche deux crédits à la même date ;",
-              "le module « suivi des factures tiers payant » du logiciel SESAM-Vitale rapproche rejets, régularisations et virements ;",
-              "sur amelipro, « Mes Paiements » donne les relevés mensuels en PDF sur 18 mois."
-            ]
+              "Vérifiez dans le logiciel que le lot a bien reçu son accusé de réception. Sans accusé, renvoyez-le.",
+              "Ouvrez le retour de paiement : la facture est peut-être rejetée, pas en retard.",
+              "Appelez la caisse au 36 08, du lundi au vendredi de 8 h 30 à 17 h 30, avec le numéro de facture et la date.",
+              "Si vous facturez sur papier, cochez les deux cases du tiers payant. Joignez l'attestation C2S ou AME, ou notez le numéro et la date de l'accident du travail.",
+            ],
           },
           {
-            heading: "Les rejets les plus courants",
-            paragraphs: ["La CPAM de la Gironde a publié pour les kinés un mémo des rejets de télétransmission les plus fréquents (mis à jour le 22/11/2019, d'où les anciens noms CMU-C et ACS, aujourd'hui C2S) :"],
-            bullets: [
-              "0450 056 « ETM connue en BDO mais non transmise » : le patient a une exonération (ALD, maternité…) que la facture n'indique pas ; télétransmettez avec le code d'exonération ;",
-              "0450 054 « ETM non trouvée en BDO » : le patient n'est pas ou plus pris en charge à 100 %, ou le code d'exonération est faux ;",
-              "0480 054 « Fact TPC incom. type contrat » : le contrat de complémentaire santé solidaire transmis ne correspond pas à celui de la caisse ;",
-              "0317 051 « Incompatibilité ASU-NAT régime » : le régime du patient et la nature d'assurance (par exemple un accident du travail) ne vont pas ensemble ;",
-              "9080 036 « Carte Vitale inexistante » : le numéro de carte utilisé est inconnu."
-            ]
-          },
-          {
-            heading: "Les éviter avant de facturer",
+            heading: "Un quart d'heure par semaine suffit si l'outil suit",
             paragraphs: [
-              "Presque tous ces rejets viennent de droits mal connus au moment de la facture. Le mémo donne trois moyens de les vérifier : ADRi, le service intégré au logiciel SESAM-Vitale qui interroge les droits à jour du patient (ALD, maternité, C2S, AME) ; la consultation des droits sur amelipro ; l'attestation de droits du patient, qu'il peut aussi vous montrer sur l'application ameli de son téléphone. Avec ADRi, il n'y a plus de rejet lié aux droits du patient, précise ameli.fr.",
-              "Demandez aussi au patient de mettre à jour sa carte Vitale après une reconnaissance d'ALD ou une déclaration de grossesse, et tenez votre logiciel à jour. ADRi et SCOR comptent d'ailleurs dans le [forfait FAMI](/guides/forfait-fami-kine) ; pour comparer les logiciels qui les proposent, voir [le prix des logiciels de facturation kiné](/guides/logiciel-facturation-kine-prix)."
-            ]
+              "Choisissez un jour fixe pour lire les retours. Un rejet vu dans la semaine se corrige avec le patient encore en soins, quand sa carte est à portée de main.",
+              "Votre logiciel compte pour beaucoup ici. Un module de suivi du tiers payant affiche seul les factures payées, en attente et rejetées. Notre comparatif des [logiciels de facturation](/guides/logiciel-facturation-kine-prix) donne les prix, et le [FAMI](/guides/forfait-fami-kine) peut couvrir une partie de la dépense.",
+            ],
           },
-          {
-            heading: "Sans carte Vitale : la feuille papier",
-            paragraphs: [
-              "Sans carte Vitale, le tiers payant reste possible en mode dégradé, avec une feuille de soins papier envoyée à la caisse du patient, qui vous paie directement. Pour être payé, cochez les deux cases « l'assuré n'a pas payé la part obligatoire » et « l'assuré n'a pas payé la part complémentaire ». Ajoutez « C2S » ou « AME » près de la signature pour ces patients, avec leur attestation. Pour un accident du travail, cochez aussi la case AT/MP et indiquez le numéro ou la date de l'accident.",
-              "Le suivi des exercices à la maison (par exemple avec EasyPhysio, gratuit pour le kiné) est un service hors nomenclature : il ne passe ni par la FSE ni par le tiers payant (voir [l'acte hors nomenclature](/guides/acte-hors-nomenclature-kine)). Côté patient, ses questions sur le tiers payant sont dans [kiné et tiers payant](/guides/kine-tiers-payant)."
-            ]
-          }
         ],
         sources: [
           {
-            label: "ameli.fr, masseurs-kinésithérapeutes : tiers payant, mode d'emploi (publié le 09/04/2025, consulté le 16/12/2026)",
-            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/tiers-payant-mode-emploi"
+            label: "Assurance maladie : le tiers payant, mode d'emploi pour les kinésithérapeutes (9 avril 2025)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/tiers-payant-mode-emploi",
           },
           {
-            label: "ameli.fr, masseurs-kinésithérapeutes : tiers payant, réponses à vos questions (10/06/2025, consulté le 16/12/2026)",
-            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/tiers-payant-faq"
+            label: "Assurance maladie : questions fréquentes sur le tiers payant (10 juin 2025)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/tiers-payant-faq",
           },
           {
-            label: "ameli.fr, masseurs-kinésithérapeutes : le retour NOEMIE (22/08/2025, consulté le 16/12/2026)",
-            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/la-teletransmission-des-feuilles-de-soins/retour-noemie"
+            label: "Assurance maladie : le retour NOEMIE (22 août 2025)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/la-teletransmission-des-feuilles-de-soins/retour-noemie",
           },
           {
-            label: "ameli.fr, masseurs-kinésithérapeutes : suivi des factures en tiers payant",
-            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/suivi-factures-tiers-payant"
+            label: "CPAM de Gironde : mémo des rejets pour les kinésithérapeutes (22 novembre 2019)",
+            url: "https://www.ameli.fr/sites/default/files/memo_mk_rejets_ok_0.pdf",
           },
           {
-            label: "CPAM de la Gironde : rejets de télétransmission les plus courants, mémo kinés (PDF, MAJ 22/11/2019)",
-            url: "https://www.ameli.fr/sites/default/files/memo_mk_rejets_ok_0.pdf"
+            label: "Décret n° 2016-1069 du 3 août 2016 : délai de paiement et pénalités",
+            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000032967626",
           },
           {
-            label: "Légifrance : décret n° 2016-1069 du 3 août 2016, garanties et délais de paiement du tiers payant",
-            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000032967626"
+            label: "Décret n° 2023-1423 du 29 décembre 2023 : allongement du délai",
+            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000048737315",
           },
-          {
-            label: "Légifrance : décret n° 2023-1423 du 29 décembre 2023, allongement dérogatoire des délais",
-            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000048737315"
-          }
-        ]
+        ],
       },
       en: {
-        title: "Managing tiers payant in a French physio practice: payment, tracking, rejections",
-        seoTitle: "Tiers payant for French physios: payment and rejections",
-        summary: "Under tiers payant, French health insurance must pay an electronic claim (FSE) within 7 working days, or it owes you a penalty. A secure FSE made with the patient's carte Vitale, without forcing, is guaranteed to be paid. Most rejections come from patient rights sent wrongly (ALD, maternity, C2S): check them with ADRi before billing.",
+        title:
+          "Managing tiers payant in a French physio practice: payment, tracking, rejections",
+        seoTitle:
+          "Tiers payant for French physios: payment and rejections",
+        summary:
+          "French health insurance must pay an electronic claim within 7 working days, or it owes you a penalty. Most rejections come from outdated patient rights or a missing exemption code. Check rights before you bill, then read the payment returns every week: that is most of the job.",
         faq: [
           {
-            q: "How fast does French health insurance pay a physio under tiers payant?",
-            a: "Within 7 working days for an electronic claim (decree no. 2016-1069 of 3 August 2016). Paid on the 8th or 9th working day, each claim earns you a €1 penalty; from the 10th, 10% of the health-insurance share. Penalties are paid the following half-year."
+            q: "How long does tiers payant take to be paid to a physio?",
+            a: "7 working days for an electronic claim. From the 10th day, the insurer owes you 10% of its share.",
           },
           {
-            q: "When is a tiers payant payment guaranteed?",
-            a: "When the FSE is secure, made with the patient's carte Vitale and without forcing. You are then paid on the rights recorded in the card, up to date or not, even if the patient has no declared GP."
+            q: "Can a French physio refuse tiers payant?",
+            a: "Yes, except for patients entitled to it by law, including work accidents, C2S, AME, long-term conditions and maternity.",
           },
           {
-            q: "Why are my tiers payant claims rejected?",
-            a: "Mostly because of patient rights: an exemption (ALD, maternity) not sent or no longer valid, a C2S contract that differs from the fund's, a scheme incompatible with a work accident, an unknown carte Vitale. ADRi, built into SESAM-Vitale software, checks these rights before billing."
+            q: "What does rejection 0450 056 mean?",
+            a: "The insurer knows about the patient's exemption, but your invoice doesn't mention it. Resend the invoice with the exemption code.",
           },
           {
-            q: "Must a physio in France offer tiers payant?",
-            a: "Yes in some cases: work accident or occupational disease, complémentaire santé solidaire (C2S), AME, ALD, maternity, care linked to a terrorist act. Otherwise it is optional, at least on the mandatory share."
-          }
+            q: "Does the insurer pay if the carte Vitale is out of date?",
+            a: "Yes, if the claim is secured with the card and you didn't override the rights by hand.",
+          },
+          {
+            q: "Who do I call about an unpaid invoice?",
+            a: "36 08, the health insurance line for health professionals, Monday to Friday from 8:30 to 17:30.",
+          },
         ],
-        description: "Tiers payant for French physios, practice side: 7-working-day payment deadline, payment guarantee, NOEMIE returns, most common rejections and paper claims.",
+        description:
+          "Tiers payant for physios in France: legal payment times, matching bank transfers, common rejection codes and the steps to recover any unpaid invoice yourself.",
         sections: [
           {
-            heading: "When you must apply it",
+            heading: "When is tiers payant mandatory for a physio?",
             paragraphs: [
-              "According to ameli.fr, the physio applies tiers payant for: Lost in the acronyms (FSE, SCOR, ADRi)? See [the French physio glossary](/guides/lexique-kine-abreviations)."
+              "\"Tiers payant\" means the insurer pays you directly and the patient advances nothing. It is mandatory for patients covered at 100% or protected by law. In every other case, you decide.",
+              "Patients will often ask what is left to pay. You can send them our guide to [physio and tiers payant](/guides/kine-tiers-payant), written for them.",
+            ],
+            table: {
+              columns: ["Patient's situation", "Tiers payant"],
+              rows: [
+                ["Work accident or occupational disease", "Mandatory"],
+                ["State top-up cover (C2S)", "Mandatory, top-up share included"],
+                ["State medical aid (AME)", "Mandatory"],
+                ["Long-term condition (ALD)", "Mandatory for related care"],
+                ["Maternity", "Mandatory"],
+                ["Victim of terrorism", "Mandatory"],
+                ["All other patients", "The physio's choice"],
+              ],
+            },
+          },
+          {
+            heading: "How fast must the insurer pay you?",
+            paragraphs: [
+              "For an electronic claim, the legal limit is 7 working days. If the local office misses it, a penalty is added and paid in the next half-year.",
+              "There has been one exception since late 2023. The office may take up to 30 working days, for three months at most, if it has filed a complaint against the professional or already sanctioned them.",
+            ],
+            table: {
+              columns: ["Payment received", "Penalty owed by the insurer"],
+              rows: [
+                ["By the 7th working day", "None"],
+                ["8th or 9th working day", "€1 per invoice"],
+                ["From the 10th working day", "10% of the health insurance share"],
+              ],
+            },
+          },
+          {
+            heading: "The payment guarantee, and what makes you lose it",
+            paragraphs: [
+              "A claim secured with the patient's carte Vitale is guaranteed. The insurer pays even if the card was out of date. It also can't reject the invoice because the patient is outside the usual care pathway.",
+              "You lose this guarantee if you override the rights by hand in your software. Before doing that, query ADRi, the service that returns up-to-date rights. Amelipro and the patient's certificate are the two other options.",
+            ],
+          },
+          {
+            heading: "Matching bank transfers and invoices",
+            paragraphs: [
+              "After you send a batch, the insurer returns an acknowledgement, then a payment return within 48 hours. Software calls it NOEMIE or RSP. Our [French physio glossary](/guides/lexique-kine-abreviations) explains these acronyms.",
             ],
             bullets: [
-              "work accidents and occupational diseases;",
-              "patients with the complémentaire santé solidaire (C2S) or AME;",
-              "care related to a long-term condition (ALD), and maternity insurance (since 1 January 2017);",
-              "care linked to a terrorist act."
-            ]
+              "On your bank statement, look for \"Virement CPAM\" followed by the name of the office. The last six digits give the date, as year, month, day.",
+              "Add up the batches for that date in your software. The total should equal the transfer.",
+              "Two transfers on the same day are normal when the top-up share also goes through the state insurer.",
+              "If there is a gap, look at rejected invoices first. Then check the monthly statements on amelipro, under \"Mes Paiements\", kept for 18 months.",
+            ],
           },
           {
-            heading: "Elsewhere, it's your choice",
+            heading: "Rejected physio claims: common codes and how to fix them",
             paragraphs: [
-              "For other patients, tiers payant is optional. You can offer it on the health-insurance share only, or on both the mandatory and top-up shares, provided you have signed agreements with the top-up insurers concerned. The patient then pays what isn't covered (see [physio session reimbursement](/guides/remboursement-seance-kine)).",
-              "Refusing mandatory tiers payant is currently not penalised, ameli.fr says. But it is the patient's right, and a patient with an ALD who has to pay upfront may well change practice."
-            ]
+              "The Gironde health insurance office published a memo on physio rejections. It dates from November 2019: the codes are still a useful guide, but check the wording shown in your software.",
+              "Once corrected, send the invoice again. Don't add a paper claim on top: the insurer would see two requests for the same care.",
+            ],
+            table: {
+              columns: ["Code", "What the insurer is saying", "What to do"],
+              rows: [
+                ["0450 056", "The exemption is known but missing from the invoice", "Resend with the right exemption code"],
+                ["0450 054", "The exemption can't be found", "Check rights with ADRi or amelipro"],
+                ["0480 054", "The top-up contract type is incompatible", "Check the patient's top-up cover"],
+                ["0317 051", "The insurance type doesn't match the scheme", "Correct the type of insurance"],
+                ["9080 036", "The carte Vitale is unknown", "Ask for the certificate and a card update"],
+              ],
+            },
           },
           {
-            heading: "Getting paid: the guarantee and the deadline",
+            heading: "An invoice is still unpaid: what to do",
             paragraphs: [
-              "The payment guarantee applies when the FSE is secure, made with the patient's carte Vitale and without forcing. You are paid on what the card contains, even if it isn't up to date. Rejections linked to the care pathway were removed: a patient with no declared GP doesn't cost you the session. If an FSE made without forcing is still rejected, ameli.fr notes the cause lies elsewhere: call your fund on 36 08 (Monday to Friday, 8:30am–5:30pm).",
-              "The deadline is set by the Social Security Code (article L. 161-36-3) and decree no. 2016-1069 of 3 August 2016: at most 7 working days for an FSE. A claim paid on the 8th or 9th working day entitles you to a €1 penalty; from the 10th working day, to 10% of the health-insurance share. These penalties are paid in the following half-year.",
-              "Exception: since decree no. 2023-1423 of 29 December 2023, the fund may extend this deadline to 30 working days, for three months at most, when the professional is subject to a criminal complaint or a previous sanction."
-            ]
-          },
-          {
-            heading: "Tracking payments: NOEMIE returns and amelipro",
-            paragraphs: [
-              "After each batch is sent, your software first receives the ARL (logical acknowledgement). A positive ARL only says the batch arrived: the claim can still be rejected at payment.",
-              "The NOEMIE return, called « RSP » (rejection, notice, payment) in many programs, arrives within 48 hours. It says, claim by claim, what is paid and what is rejected, with the reason. The reason « Traitement Caisse » means the fund is reviewing the claim: a second return will give the outcome."
+              "Follow this order, so that you don't send the same invoice twice.",
             ],
             bullets: [
-              "on your bank statement, the transfer reads « Virement CPAM » followed by the fund's name; the last 6 digits of the reference are the accounting date (YYMMDD);",
-              "the sum of the batches in one NOEMIE return equals the transfer amount;",
-              "when a top-up insurer goes through health insurance, the return shows the total of both shares, but the bank shows two credits on the same date;",
-              "the « suivi des factures tiers payant » module of SESAM-Vitale software matches rejections, adjustments and transfers;",
-              "on amelipro, « Mes Paiements » gives monthly statements as PDFs over 18 months."
-            ]
+              "Check in the software that the batch received its acknowledgement. If not, resend it.",
+              "Open the payment return: the invoice may be rejected rather than late.",
+              "Call the insurer on 36 08, Monday to Friday, 8:30 to 17:30, with the invoice number and date.",
+              "If you bill on paper, tick both tiers payant boxes. Attach the C2S or AME certificate, or write the work accident number and date.",
+            ],
           },
           {
-            heading: "The most common rejections",
-            paragraphs: ["The Gironde health-insurance fund (CPAM) published for physios a memo of the most frequent transmission rejections (updated 22/11/2019, hence the old names CMU-C and ACS, now C2S):"],
-            bullets: [
-              "0450 056 « ETM connue en BDO mais non transmise »: the patient has an exemption (ALD, maternity…) the claim doesn't show; send it with the exemption code;",
-              "0450 054 « ETM non trouvée en BDO »: the patient is not, or no longer, covered at 100%, or the exemption code is wrong;",
-              "0480 054 « Fact TPC incom. type contrat »: the C2S contract sent doesn't match the fund's;",
-              "0317 051 « Incompatibilité ASU-NAT régime »: the patient's scheme and the insurance type (a work accident, for instance) don't match;",
-              "9080 036 « Carte Vitale inexistante »: the card number used is unknown."
-            ]
-          },
-          {
-            heading: "Avoiding them before billing",
+            heading: "Fifteen minutes a week is enough with the right tool",
             paragraphs: [
-              "Nearly all these rejections come from rights not known at billing time. The memo gives three ways to check them: ADRi, the service built into SESAM-Vitale software that queries the patient's current rights (ALD, maternity, C2S, AME); checking rights on amelipro; the patient's rights certificate, which they can also show you in the ameli app on their phone. With ADRi, there are no more rejections linked to patient rights, ameli.fr says.",
-              "Also ask the patient to update their carte Vitale after an ALD is recognised or a pregnancy declared, and keep your software up to date. ADRi and SCOR also count toward the [FAMI allowance](/guides/forfait-fami-kine); to compare programs that offer them, see [physio billing software prices](/guides/logiciel-facturation-kine-prix)."
-            ]
+              "Pick a fixed day to read the returns. A rejection spotted within the week can be fixed while the patient is still coming in, card at hand.",
+              "Your software matters a lot here. A tiers payant tracking module lists paid, pending and rejected invoices by itself. Our comparison of [physio billing software in France](/guides/logiciel-facturation-kine-prix) gives prices, and the [FAMI grant](/guides/forfait-fami-kine) can cover part of the cost.",
+            ],
           },
-          {
-            heading: "No carte Vitale: the paper claim",
-            paragraphs: [
-              "Without a carte Vitale, tiers payant is still possible in degraded mode, with a paper claim (feuille de soins) sent to the patient's fund, which pays you directly. To get paid, tick both boxes « l'assuré n'a pas payé la part obligatoire » and « l'assuré n'a pas payé la part complémentaire ». Write « C2S » or « AME » near the signature for those patients, with their certificate. For a work accident, also tick the AT/MP box and give the accident number or date.",
-              "Home-exercise follow-up (for instance with EasyPhysio, free for the physio) is an off-schedule service (hors nomenclature): it goes through neither the FSE nor tiers payant (see [off-schedule services](/guides/acte-hors-nomenclature-kine)). For the patient's side of tiers payant, see [physio and tiers payant](/guides/kine-tiers-payant)."
-            ]
-          }
         ],
         sources: [
           {
-            label: "ameli.fr, physiotherapists: tiers payant, how it works (published 09/04/2025, checked 16/12/2026)",
-            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/tiers-payant-mode-emploi"
+            label: "French health insurance: how tiers payant works for physios, in French (9 April 2025)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/tiers-payant-mode-emploi",
           },
           {
-            label: "ameli.fr, physiotherapists: tiers payant FAQ (10/06/2025, checked 16/12/2026)",
-            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/tiers-payant-faq"
+            label: "French health insurance: tiers payant FAQ, in French (10 June 2025)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/tiers-payant-faq",
           },
           {
-            label: "ameli.fr, physiotherapists: the NOEMIE return (22/08/2025, checked 16/12/2026)",
-            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/la-teletransmission-des-feuilles-de-soins/retour-noemie"
+            label: "French health insurance: the NOEMIE return, in French (22 August 2025)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/la-teletransmission-des-feuilles-de-soins/retour-noemie",
           },
           {
-            label: "ameli.fr, physiotherapists: tracking tiers payant claims",
-            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/suivi-factures-tiers-payant"
+            label: "Gironde health insurance office: physio rejection memo, in French (22 November 2019)",
+            url: "https://www.ameli.fr/sites/default/files/memo_mk_rejets_ok_0.pdf",
           },
           {
-            label: "CPAM Gironde: most common transmission rejections, physio memo (PDF, updated 22/11/2019)",
-            url: "https://www.ameli.fr/sites/default/files/memo_mk_rejets_ok_0.pdf"
+            label: "Decree 2016-1069 of 3 August 2016: payment time and penalties, in French",
+            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000032967626",
           },
           {
-            label: "Légifrance: decree no. 2016-1069 of 3 August 2016, tiers payant payment guarantees and deadlines",
-            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000032967626"
+            label: "Decree 2023-1423 of 29 December 2023: longer payment time, in French",
+            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000048737315",
           },
-          {
-            label: "Légifrance: decree no. 2023-1423 of 29 December 2023, exceptional deadline extension",
-            url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000048737315"
-          }
-        ]
+        ],
       }
     },
   },
@@ -6193,71 +8266,129 @@ export const GUIDES: Guide[] = [
     audience: "kine",
     tool: "carpimko",
     published: "2026-12-16",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
     text: {
       fr: {
         title: "Cotisation CARPIMKO 2026 du kiné : taux, montants et calculateur",
         seoTitle: "Cotisation CARPIMKO 2026 kiné : taux et calculateur",
         summary: "En 2026, un kiné libéral conventionné qui gagne 40 000 € paie environ 9 126 € à la CARPIMKO : 4 240 € de régime de base, 3 480 € de complémentaire, 384 € d'ASV (sa part) et 1 022 € d'invalidité-décès. Les taux : 8,73 % jusqu'à 48 060 € et 1,87 % jusqu'à 240 300 € pour la base, 8,70 % pour la complémentaire.",
         faq: [
-          { q: "Combien paie un kiné à la CARPIMKO ?", a: "Pour 40 000 € de revenu en 2026 : environ 9 126 € par an, soit 760 € par mois (base 4 240 €, complémentaire 3 480 €, ASV 384 €, invalidité-décès 1 022 €). Pour 30 000 € : environ 7 156 €. Pour 60 000 € : environ 12 024 €." },
-          { q: "Quels sont les taux CARPIMKO 2026 ?", a: "Régime de base : 8,73 % du revenu jusqu'à 48 060 € (1 PASS) et 1,87 % jusqu'à 240 300 € (5 PASS). Complémentaire : 8,70 % d'une assiette comprise entre 24 030 € et 144 180 €. ASV : forfait de 671 € dont 224 € pour le kiné, plus 0,40 %. Invalidité-décès : 1 022 €." },
-          { q: "La CARPIMKO, c'est tout ce que paie un kiné libéral ?", a: "Non. La CARPIMKO couvre la retraite et la prévoyance. L'Urssaf appelle à part la maladie, la CSG-CRDS, les allocations familiales et la contribution aux URPS." },
-          { q: "Comment baisser ses prélèvements CARPIMKO si ses revenus chutent ?", a: "En déclarant un revenu estimé dans l'espace personnel, avant le 10 du mois pour changer l'échéance du mois suivant. Attention : si le revenu réel dépasse de plus d'un tiers l'estimation, la CARPIMKO applique des majorations." },
+          {
+            q: "Combien paie un kiné à la CARPIMKO en 2026 ?",
+            a: "Environ 7 156 € pour 30 000 € de revenu, 9 126 € pour 40 000 € et 12 024 € pour 60 000 €, pour un kiné conventionné au revenu stable.",
+          },
+          {
+            q: "Pourquoi mon appel CARPIMKO est-il si élevé ?",
+            a: "Souvent parce que la caisse n'a pas reçu votre revenu. Elle calcule alors sur 240 300 €. Vérifiez votre déclaration sur impots.gouv.fr et votre espace personnel.",
+          },
+          {
+            q: "Peut-on payer la CARPIMKO tous les mois ?",
+            a: "Oui, par prélèvement mensuel. Le prélèvement semestriel et le paiement en ligne existent aussi.",
+          },
+          {
+            q: "La cotisation invalidité-décès est-elle due par tous ?",
+            a: "Oui. Depuis le 1er janvier 2025, tous les affiliés la paient, y compris ceux qui touchent une prestation de ce régime.",
+          },
+          {
+            q: "Les taux de 2027 sont-ils connus ?",
+            a: "Non. Au 27 décembre 2026, la CARPIMKO n'affichait que ceux de 2026.",
+          },
         ],
         description:
-          "Cotisation CARPIMKO 2026 : base 8,73 % et 1,87 %, complémentaire 8,70 %, ASV 224 €, invalidité-décès 1 022 €. Exemples à 30 000, 40 000 et 60 000 €, et calculateur.",
+          "Cotisation CARPIMKO 2026 : les quatre régimes, leurs taux, trois exemples à 30 000, 40 000 et 60 000 €, les pénalités de retard et un calculateur gratuit.",
         seoDescription: "CARPIMKO 2026 : base 8,73 % et 1,87 %, complémentaire 8,70 %, ASV 224 €, invalidité-décès 1 022 €. Exemples à 30 000, 40 000 et 60 000 €, calculateur.",
         sections: [
           {
             heading: "Les quatre cotisations de 2026",
-            paragraphs: ["Un kiné libéral cotise à quatre régimes obligatoires de la CARPIMKO. Les montants 2026 publiés par la caisse :"],
-            bullets: [
-              "régime de base (retraite) : 8,73 % du revenu jusqu'à 48 060 €, plus 1,87 % du revenu jusqu'à 240 300 € ;",
-              "régime complémentaire (retraite) : 8,70 % du revenu, avec une assiette bornée entre 24 030 € et 144 180 € ; la cotisation va donc de 2 091 € à 12 544 € ;",
-              "ASV, l'avantage social vieillesse des conventionnés : forfait de 671 €, dont 447 € payés par l'Assurance Maladie et 224 € par le kiné, plus 0,40 % de l'assiette conventionnée de 2025 ;",
-              "invalidité-décès (prévoyance) : 1 022 €, quel que soit le revenu.",
+            paragraphs: [
+              "La CARPIMKO appelle quatre cotisations. Deux suivent votre revenu, une est fixe, et l'ASV mélange les deux.",
+              "Le régime de base additionne deux taux : 8,73 % sur la part du revenu jusqu'à 48 060 €, et 1,87 % sur tout le revenu jusqu'à 240 300 €.",
             ],
+            table: {
+              columns: ["Cotisation", "Calcul en 2026", "Montant"],
+              rows: [
+                ["Régime de base", "8,73 % jusqu'à 48 060 € + 1,87 % jusqu'à 240 300 €", "4 240 € pour 40 000 €"],
+                ["Complémentaire", "8,70 % entre 24 030 € et 144 180 €", "De 2 091 € à 12 544 €"],
+                ["ASV, conventionnés", "Forfait de 671 €, dont 447 € payés par l'Assurance Maladie, + 0,40 % du revenu conventionné 2025", "224 € + 0,40 %"],
+                ["Invalidité-décès", "Forfait", "1 022 €"],
+              ],
+            },
           },
           {
             heading: "Trois exemples",
             paragraphs: [
-              "Pour un kiné conventionné, en comptant la part de 0,40 % de l'ASV en entier (la page de la CARPIMKO ne dit pas si l'Assurance Maladie en paie une partie) :",
+              "Ces montants supposent un revenu stable d'une année à l'autre et une activité conventionnée. Le calculateur ci-dessus fait le même calcul avec votre revenu.",
+              "La part de 0,40 % de l'ASV est comptée en entier. La page de la CARPIMKO ne précise pas si l'Assurance Maladie en prend une partie.",
             ],
-            bullets: [
-              "30 000 € de revenu : base 3 180 €, complémentaire 2 610 €, ASV 344 €, invalidité-décès 1 022 €, soit 7 156 € par an (596 € par mois) ;",
-              "40 000 € : base 4 240 €, complémentaire 3 480 €, ASV 384 €, invalidité-décès 1 022 €, soit 9 126 € (760 € par mois) ;",
-              "60 000 € : base 5 318 €, complémentaire 5 220 €, ASV 464 €, invalidité-décès 1 022 €, soit 12 024 € (1 002 € par mois).",
-            ],
+            table: {
+              columns: ["Revenu annuel", "Base", "Complémentaire", "ASV", "Invalidité-décès", "Total par an", "Par mois"],
+              rows: [
+                ["30 000 €", "3 180 €", "2 610 €", "344 €", "1 022 €", "7 156 €", "596 €"],
+                ["40 000 €", "4 240 €", "3 480 €", "384 €", "1 022 €", "9 126 €", "760 €"],
+                ["60 000 €", "5 318 €", "5 220 €", "464 €", "1 022 €", "12 024 €", "1 002 €"],
+              ],
+            },
           },
           {
             heading: "Provisionnel, régularisation, revenu estimé",
             paragraphs: [
-              "L'appel de cotisations de l'année se calcule sur des revenus passés, puis la caisse régularise quand le revenu de l'année est connu par les impôts. Pour la base, le calcul du provisionnel 2026 et la régularisation de 2025 se font à partir de mai 2026, selon la date de votre déclaration de revenus sur impots.gouv.fr, qui est transmise automatiquement à la CARPIMKO.",
-              "Si la caisse n'a pas votre revenu de l'année précédente, elle calcule sur un revenu plafonné à 5 PASS, soit 240 300 € en 2026 : l'appel est alors très élevé, jusqu'à ce que le revenu réel arrive.",
-              "Si votre revenu change beaucoup en cours d'année, déclarez un revenu estimé dans votre espace personnel (onglet « Cotisations et paiements »). Pour que l'échéance du mois suivant change, faites-le avant le 10 du mois. Ne le sous-estimez pas : au-delà d'un tiers d'écart avec le revenu réel, des majorations s'appliquent.",
+              "L'appel de l'année part d'un revenu passé. La caisse corrige ensuite, une fois le vrai revenu connu par votre déclaration sur impots.gouv.fr. En 2026, ce calcul a commencé en mai pour le régime de base.",
+              "Sans revenu déclaré, la caisse retient le plafond de 240 300 €, soit cinq fois le plafond de la Sécurité sociale. L'appel devient très élevé jusqu'à l'arrivée du revenu réel.",
+              "Votre revenu change beaucoup en cours d'année ? Déclarez un revenu estimé.",
+            ],
+            bullets: [
+              "Ouvrez l'onglet « Cotisations et paiements » de votre espace personnel.",
+              "Faites-le avant le 10 du mois pour modifier l'échéance du mois suivant.",
+              "Ne le sous-estimez pas : au-delà d'un tiers d'écart avec le revenu réel, des majorations s'appliquent.",
             ],
           },
           {
             heading: "Payer, et en cas de retard",
             paragraphs: [
-              "Le paiement se fait par prélèvement mensuel ou semestriel, ou en ligne depuis l'espace personnel. Un retard entraîne une majoration de 5 %, puis 0,2 % par mois ou fraction de mois.",
-              "Depuis le 1er janvier 2025, la cotisation invalidité-décès est due par tous les affiliés, y compris ceux qui touchent des prestations de ce régime, comme l'ASV pour les conventionnés.",
+              "Le prélèvement peut être mensuel ou semestriel. Le paiement en ligne se fait depuis l'espace personnel.",
+              "Un retard coûte 5 % du montant dû, puis 0,2 % par mois. Sur une échéance de 760 €, cela fait 38 € tout de suite, puis environ 1,50 € par mois.",
             ],
+            table: {
+              columns: ["Moyen de payer", "Rythme"],
+              rows: [
+                ["Prélèvement mensuel", "Tous les mois"],
+                ["Prélèvement semestriel", "Deux fois par an"],
+                ["Paiement en ligne", "À chaque échéance, depuis l'espace personnel"],
+              ],
+            },
           },
           {
             heading: "Ce que la CARPIMKO ne couvre pas",
             paragraphs: [
-              "L'Urssaf appelle à part les cotisations maladie, la CSG-CRDS, les allocations familiales et la contribution aux URPS. Pour avoir le coût complet de votre activité, ajoutez aussi la [cotisation à l'Ordre](/guides/cotisation-ordre-kine) (280 € en libéral en 2026) et votre [logiciel de facturation](/guides/logiciel-facturation-kine-prix). Côté recettes, le [forfait FAMI](/guides/forfait-fami-kine) rapporte jusqu'à 1 115 € par an.",
-              "Le calculateur ci-dessus donne une estimation pour un revenu stable. Votre appel de cotisations, dans votre espace personnel CARPIMKO, reste la référence ; la caisse propose aussi son propre simulateur.",
+              "La CARPIMKO gère la retraite, l'invalidité et le décès. Le reste se paie ailleurs.",
             ],
+            table: {
+              columns: ["Ce que vous payez", "À qui"],
+              rows: [
+                ["Maladie, allocations familiales, CSG-CRDS, URPS", "Urssaf"],
+                ["[Cotisation à l'Ordre](/guides/cotisation-ordre-kine)", "Ordre des masseurs-kinésithérapeutes"],
+                ["[Logiciel de facturation](/guides/logiciel-facturation-kine-prix)", "L'éditeur, avec une aide possible par le [forfait FAMI](/guides/forfait-fami-kine)"],
+              ],
+            },
           },
         ],
         sources: [
-          { label: "CARPIMKO : mes cotisations s'adaptent à mes revenus (taux 2026, lue le 16/12/2026)", url: "https://www.carpimko.com/je-suis-en-activite/cotisations/selon-mes-revenus" },
-          { label: "CARPIMKO : ma cotisation invalidité-décès (1 022 € en 2026)", url: "https://www.carpimko.com/je-suis-en-activite/ma-prevoyance/cotisation-invalidite-deces" },
-          { label: "CARPIMKO : régler mes cotisations (modes de paiement, majorations)", url: "https://www.carpimko.com/je-suis-en-activite/cotisations/regler-mes-cotisations" },
-          { label: "CARPIMKO : appel 2026 calculé sur des revenus plafonnés (actualité du 12/11/2026)", url: "https://www.carpimko.com/actualites/votre-appel-de-cotisations-2026-a-ete-calcule-sur-des-revenus-plafonnes" },
+          {
+            label: "CARPIMKO : mes cotisations s'adaptent à mes revenus (taux 2026, consultée le 27/12/2026)",
+            url: "https://www.carpimko.com/je-suis-en-activite/cotisations/selon-mes-revenus",
+          },
+          {
+            label: "CARPIMKO : ma cotisation invalidité-décès (1 022 € en 2026)",
+            url: "https://www.carpimko.com/je-suis-en-activite/ma-prevoyance/cotisation-invalidite-deces",
+          },
+          {
+            label: "CARPIMKO : régler mes cotisations (modes de paiement, majorations)",
+            url: "https://www.carpimko.com/je-suis-en-activite/cotisations/regler-mes-cotisations",
+          },
+          {
+            label: "CARPIMKO : appel 2026 calculé sur des revenus plafonnés (actualité du 12/11/2026)",
+            url: "https://www.carpimko.com/actualites/votre-appel-de-cotisations-2026-a-ete-calcule-sur-des-revenus-plafonnes",
+          },
         ],
       },
       en: {
@@ -6265,63 +8396,121 @@ export const GUIDES: Guide[] = [
         seoTitle: "CARPIMKO 2026 for physios: rates and calculator",
         summary: "In 2026, a contracted self-employed physio in France earning €40,000 pays about €9,126 to CARPIMKO: €4,240 basic pension, €3,480 supplementary pension, €384 ASV (their share) and €1,022 disability and death cover. Rates: 8.73% up to €48,060 and 1.87% up to €240,300 for the basic scheme, 8.70% for the supplementary scheme.",
         faq: [
-          { q: "How much does a physio pay CARPIMKO?", a: "For €40,000 of income in 2026: about €9,126 a year, or €760 a month (basic €4,240, supplementary €3,480, ASV €384, disability and death €1,022). For €30,000: about €7,156. For €60,000: about €12,024." },
-          { q: "What are the 2026 CARPIMKO rates?", a: "Basic scheme: 8.73% of income up to €48,060 (1 PASS) and 1.87% up to €240,300 (5 PASS). Supplementary: 8.70% of a base kept between €24,030 and €144,180. ASV: a €671 flat fee of which €224 is paid by the physio, plus 0.40%. Disability and death: €1,022." },
-          { q: "Is CARPIMKO all a self-employed physio pays?", a: "No. CARPIMKO covers pensions and disability. Urssaf separately collects health contributions, CSG-CRDS, family allowances and the URPS contribution." },
-          { q: "How do I lower CARPIMKO payments if my income drops?", a: "Declare an estimated income in your personal space, before the 10th of the month to change the following month's payment. If your real income ends up more than a third above the estimate, CARPIMKO applies surcharges." },
+          {
+            q: "How much does a physio pay CARPIMKO in 2026?",
+            a: "About €7,156 on €30,000 of income, €9,126 on €40,000 and €12,024 on €60,000, for a contracted physio with a stable income.",
+          },
+          {
+            q: "Why is my CARPIMKO notice so high?",
+            a: "Often because the fund has not received your income. It then uses €240,300. Check your return on impots.gouv.fr and your personal space.",
+          },
+          {
+            q: "Can I pay CARPIMKO monthly?",
+            a: "Yes, by monthly direct debit. Half-yearly debit and online payment are also available.",
+          },
+          {
+            q: "Does everyone owe the disability and death contribution?",
+            a: "Yes. Since 1 January 2025 every member pays it, including those receiving a benefit from that scheme.",
+          },
+          {
+            q: "Are the 2027 rates known?",
+            a: "No. On 27 December 2026, CARPIMKO only showed the 2026 rates.",
+          },
         ],
         description:
-          "CARPIMKO 2026 contribution: basic 8.73% and 1.87%, supplementary 8.70%, ASV €224, disability €1,022. Examples at €30k, €40k and €60k, plus a calculator.",
+          "CARPIMKO contribution 2026: the four schemes, their rates, three examples at €30,000, €40,000 and €60,000, late payment penalties and a free calculator.",
         sections: [
           {
             heading: "The four contributions in 2026",
-            paragraphs: ["A self-employed physio in France pays into four mandatory CARPIMKO schemes. The 2026 amounts published by the fund:"],
-            bullets: [
-              "basic scheme (pension): 8.73% of income up to €48,060, plus 1.87% of income up to €240,300;",
-              "supplementary scheme (pension): 8.70% of income, on a base kept between €24,030 and €144,180, so the contribution ranges from €2,091 to €12,544;",
-              "ASV, the pension top-up for contracted physios: a €671 flat fee, of which €447 is paid by health insurance and €224 by the physio, plus 0.40% of the 2025 contracted income base;",
-              "disability and death cover: €1,022, whatever the income.",
+            paragraphs: [
+              "CARPIMKO is the pension fund for self-employed physios in France. It collects four contributions. Two follow your income, one is a flat amount, and the ASV mixes both.",
+              "The basic scheme adds two rates: 8.73% on income up to €48,060, and 1.87% on all income up to €240,300.",
             ],
+            table: {
+              columns: ["Contribution", "How it is worked out in 2026", "Amount"],
+              rows: [
+                ["Basic pension", "8.73% up to €48,060 + 1.87% up to €240,300", "€4,240 on €40,000"],
+                ["Supplementary pension", "8.70% between €24,030 and €144,180", "€2,091 to €12,544"],
+                ["ASV, contracted physios", "Flat €671, of which the health insurance pays €447, + 0.40% of 2025 contracted income", "€224 + 0.40%"],
+                ["Disability and death", "Flat amount", "€1,022"],
+              ],
+            },
           },
           {
             heading: "Three examples",
             paragraphs: [
-              "For a contracted physio, counting the 0.40% ASV part in full (CARPIMKO's page doesn't say whether health insurance pays part of it):",
+              "These figures assume a stable income from one year to the next and a contracted practice. The calculator above does the same sum with your own income.",
+              "The 0.40% part of the ASV is counted in full. CARPIMKO's page does not say whether the health insurance pays some of it.",
             ],
-            bullets: [
-              "€30,000 income: basic €3,180, supplementary €2,610, ASV €344, disability €1,022, total €7,156 a year (€596 a month);",
-              "€40,000: basic €4,240, supplementary €3,480, ASV €384, disability €1,022, total €9,126 (€760 a month);",
-              "€60,000: basic €5,318, supplementary €5,220, ASV €464, disability €1,022, total €12,024 (€1,002 a month).",
-            ],
+            table: {
+              columns: ["Yearly income", "Basic", "Supplementary", "ASV", "Disability and death", "Total a year", "A month"],
+              rows: [
+                ["€30,000", "€3,180", "€2,610", "€344", "€1,022", "€7,156", "€596"],
+                ["€40,000", "€4,240", "€3,480", "€384", "€1,022", "€9,126", "€760"],
+                ["€60,000", "€5,318", "€5,220", "€464", "€1,022", "€12,024", "€1,002"],
+              ],
+            },
           },
           {
             heading: "Provisional, adjustment, estimated income",
             paragraphs: [
-              "The year's contribution notice is based on past income, then the fund adjusts once the year's income is known from the tax return. For the basic scheme, the 2026 provisional amount and the 2025 adjustment are calculated from May 2026, depending on when you file your income return on impots.gouv.fr, which is passed to CARPIMKO automatically.",
-              "If the fund doesn't have your previous year's income, it calculates on income capped at 5 PASS, €240,300 in 2026: the notice is then very high until your real income comes in.",
-              "If your income changes a lot during the year, declare an estimated income in your personal space (« Cotisations et paiements » tab). To change the next month's payment, do it before the 10th. Don't underestimate it: beyond a one-third gap with real income, surcharges apply.",
+              "The year's notice starts from past income. The fund then corrects it once your tax return on impots.gouv.fr gives the real figure. In 2026, this began in May for the basic scheme.",
+              "With no declared income, the fund uses the €240,300 ceiling, five times the social security ceiling. The notice is then very high until the real income arrives.",
+              "Has your income changed a lot this year? Declare an estimated income.",
+            ],
+            bullets: [
+              "Open the \"Cotisations et paiements\" tab in your personal space.",
+              "Do it before the 10th of the month to change the next month's payment.",
+              "Do not guess too low: if the gap with your real income is over a third, surcharges apply.",
             ],
           },
           {
             heading: "Paying, and late payment",
             paragraphs: [
-              "Payment is by monthly or half-yearly direct debit, or online from your personal space. Late payment adds a 5% surcharge, then 0.2% per month or part of a month.",
-              "Since 1 January 2025, the disability and death contribution is due from all members, including those receiving benefits from that scheme, like the ASV for contracted physios.",
+              "You can pay by monthly or half-yearly direct debit. Online payment is available from your personal space.",
+              "Paying late costs 5% of the amount due, then 0.2% a month. On a €760 payment, that is €38 straight away, then about €1.50 a month.",
             ],
+            table: {
+              columns: ["Way to pay", "How often"],
+              rows: [
+                ["Monthly direct debit", "Every month"],
+                ["Half-yearly direct debit", "Twice a year"],
+                ["Online payment", "At each due date, from your personal space"],
+              ],
+            },
           },
           {
             heading: "What CARPIMKO doesn't cover",
             paragraphs: [
-              "Urssaf separately collects health contributions, CSG-CRDS, family allowances and the URPS contribution. For the full cost of your practice, also add the [physio council fee](/guides/cotisation-ordre-kine) (€280 for self-employed physios in 2026) and your [billing software](/guides/logiciel-facturation-kine-prix). On the income side, the [FAMI allowance](/guides/forfait-fami-kine) brings up to €1,115 a year.",
-              "The calculator above gives an estimate for a stable income. Your contribution notice, in your CARPIMKO personal space, has the final word; the fund also offers its own simulator.",
+              "CARPIMKO handles pensions, disability and death. The rest is paid elsewhere.",
             ],
+            table: {
+              columns: ["What you pay", "To whom"],
+              rows: [
+                ["Health, family allowances, CSG-CRDS, URPS", "Urssaf"],
+                ["[Physio council fee](/guides/cotisation-ordre-kine)", "Ordre des masseurs-kinésithérapeutes"],
+                ["[Billing software](/guides/logiciel-facturation-kine-prix)", "The publisher, with possible help from the [FAMI allowance](/guides/forfait-fami-kine)"],
+              ],
+            },
           },
         ],
         sources: [
-          { label: "CARPIMKO: contributions by income (2026 rates, read 16/12/2026)", url: "https://www.carpimko.com/je-suis-en-activite/cotisations/selon-mes-revenus" },
-          { label: "CARPIMKO: disability and death contribution (€1,022 in 2026)", url: "https://www.carpimko.com/je-suis-en-activite/ma-prevoyance/cotisation-invalidite-deces" },
-          { label: "CARPIMKO: paying contributions (methods, surcharges)", url: "https://www.carpimko.com/je-suis-en-activite/cotisations/regler-mes-cotisations" },
-          { label: "CARPIMKO: 2026 notice calculated on capped income (news, 12/11/2026)", url: "https://www.carpimko.com/actualites/votre-appel-de-cotisations-2026-a-ete-calcule-sur-des-revenus-plafonnes" },
+          {
+            label: "CARPIMKO: contributions by income (2026 rates, checked 27/12/2026)",
+            url: "https://www.carpimko.com/je-suis-en-activite/cotisations/selon-mes-revenus",
+          },
+          {
+            label: "CARPIMKO: disability and death contribution (€1,022 in 2026)",
+            url: "https://www.carpimko.com/je-suis-en-activite/ma-prevoyance/cotisation-invalidite-deces",
+          },
+          {
+            label: "CARPIMKO: paying contributions (methods, surcharges)",
+            url: "https://www.carpimko.com/je-suis-en-activite/cotisations/regler-mes-cotisations",
+          },
+          {
+            label: "CARPIMKO: 2026 notice calculated on capped income (news, 12/11/2026)",
+            url: "https://www.carpimko.com/actualites/votre-appel-de-cotisations-2026-a-ete-calcule-sur-des-revenus-plafonnes",
+          },
         ],
       },
     },
@@ -6334,180 +8523,300 @@ export const GUIDES: Guide[] = [
     slug: "lexique-kine-abreviations",
     audience: "kine",
     published: "2026-12-16",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
     text: {
       fr: {
         title: "Lexique kiné : AMK, NGAP, IFD, FSE, SCOR, ADRi… les sigles expliqués",
         seoTitle: "Lexique kiné : AMK, NGAP, IFD, FSE… sigles expliqués",
-        summary: "Les sigles que croise un kiné libéral, avec leur sens et le chiffre utile : AMK (lettre clé, 2,21 € en métropole), IFD (2,50 € par déplacement), FSE (feuille de soins électronique, payée en 7 jours ouvrés en tiers payant), FAMI (jusqu'à 1 115 € par an), CARPIMKO (la caisse de retraite des kinés), et une trentaine d'autres.",
+        summary:
+          "Ce lexique explique les sigles qu'un kiné croise chaque semaine en France. La NGAP fixe les coefficients, l'AMK est une lettre-clé à 2,21 €, la FSE est la feuille de soins électronique. SCOR transmet l'ordonnance et ADRi vérifie les droits. Les sigles sont classés par thème, avec leur effet concret.",
         faq: [
-          { q: "Que veut dire AMK en kiné ?", a: "AMK est la lettre clé des actes de masso-kinésithérapie : la séance se cote « AMK » suivi d'un coefficient. Depuis le 22 février 2024, une lettre clé vaut 2,21 € en métropole et 2,43 € dans les DOM." },
-          { q: "Que veut dire IFD pour un kiné ?", a: "L'indemnité forfaitaire de déplacement, facturée pour une séance à domicile : 2,50 €. Certaines rééducations (TER, NMI, RPE, ARL 8,5 et ARL 10) prennent l'IFS à 4 € à la place, jamais les deux." },
-          { q: "C'est quoi ADRi ?", a: "Un service intégré au logiciel SESAM-Vitale qui vérifie les droits à jour du patient (ALD, maternité, C2S, AME) avant la facture. Il évite la plupart des rejets en tiers payant." },
-          { q: "Que signifie hors nomenclature ?", a: "Un acte qui n'est pas dans la NGAP : il n'est pas remboursé, ne figure pas sur la feuille de soins, et le patient doit en être informé avant." },
+          {
+            q: "Que veut dire AMK sur une feuille de soins ?",
+            a: "AMK est une lettre-clé des actes de kinésithérapie. Suivie d'un coefficient, elle donne le prix : AMK 10,7 vaut 10,7 × 2,21 €, soit 23,65 € en métropole.",
+          },
+          {
+            q: "Que veut dire BRSS sur un devis ou un tableau de mutuelle ?",
+            a: "BRSS signifie base de remboursement de la Sécurité sociale. Une mutuelle à 100 % BRSS complète jusqu'à ce tarif, mais ne paie pas les dépassements d'honoraires.",
+          },
+          {
+            q: "Quelle différence entre IFD et IFS ?",
+            a: "L'IFD vaut 2,50 € et concerne les visites à domicile courantes. L'IFS vaut 4 € et la remplace pour les actes TER, NMI, RPE et certains ARL.",
+          },
+          {
+            q: "SCOR et ADRi, est-ce la même chose ?",
+            a: "Non. SCOR envoie l'ordonnance scannée à la caisse. ADRi interroge les droits du patient avant la facture, ce qui évite des rejets.",
+          },
         ],
         description:
-          "Lexique des sigles du kiné : AMK, NGAP, IFD, IFS, IK, FSE, SCOR, ADRi, NOEMIE, FAMI, ASV, CARPIMKO, RPPS, hors nomenclature… Définitions courtes et chiffres 2026.",
-        seoDescription: "Lexique des sigles du kiné : AMK, NGAP, IFD, IFS, IK, FSE, SCOR, ADRi, NOEMIE, FAMI, ASV, CARPIMKO, RPPS… Définitions courtes et chiffres 2026.",
+          "Lexique kiné : AMK, NGAP, IFD, FSE, SCOR, ADRi, BRSS, FAMI expliqués en clair. Chaque sigle avec sa définition et ce qu'il change au cabinet, tarifs 2026.",
+        seoDescription: "Lexique kiné : AMK, NGAP, IFD, FSE, SCOR, ADRi, BRSS, FAMI expliqués en clair. Chaque sigle avec sa définition et ce qu'il change au cabinet, tarifs 2026.",
         sections: [
           {
             heading: "Cotation et tarifs",
-            paragraphs: [],
-            bullets: [
-              "NGAP : la nomenclature générale des actes professionnels, la liste des actes remboursables et de leur coefficient (voir [la cotation kiné NGAP 2026](/guides/cotation-kine-ngap-2026)) ;",
-              "AMK : la lettre clé des actes de masso-kinésithérapie ; une séance se cote AMK suivi d'un coefficient. Toutes les lettres clés du kiné valent 2,21 € en métropole et 2,43 € dans les DOM depuis le 22/02/2024 ;",
-              "RAM, RIC, NMI, TER, RPE, ARL : d'autres lettres clés ou libellés d'actes de la NGAP (rééducation, neurologie, respiratoire…), à la même valeur que l'AMK ;",
-              "IFD : l'indemnité forfaitaire de déplacement à domicile, 2,50 € ;",
-              "IFS : l'indemnité de déplacement spécifique, 4 €, pour TER, NMI, RPE, ARL 8,5 et ARL 10, à la place de l'IFD ;",
-              "IK : les indemnités kilométriques, hors agglomération, après un abattement de 4 km en plaine ou 2 km en montagne : 0,38 € et 0,61 € par km en métropole ;",
-              "majorations : 9,15 € la nuit, 7,62 € le dimanche et les jours fériés, pour un acte médicalement justifié, non cumulables ;",
-              "hors nomenclature : un acte absent de la NGAP, non remboursé, absent de la feuille de soins, annoncé au patient avant (voir [l'acte hors nomenclature](/guides/acte-hors-nomenclature-kine)).",
+            paragraphs: [
+              "Un acte se note par une lettre-clé et un coefficient. Le prix est le coefficient multiplié par 2,21 € en métropole, ou 2,43 € en outre-mer. Les coefficients par soin sont dans le [tableau de la cotation kiné 2026](/guides/cotation-kine-ngap-2026).",
             ],
+            table: {
+              columns: ["Sigle", "Signification", "En pratique"],
+              rows: [
+                ["NGAP", "Nomenclature générale des actes professionnels", "La liste officielle des actes remboursables et de leurs coefficients"],
+                ["AMK", "Lettre-clé des actes de kinésithérapie", "Sert surtout aux bilans et à la balnéothérapie"],
+                ["RAM", "Lettre-clé des soins du rachis", "Lombalgie, cervicalgie"],
+                ["RIC et RSC", "Membre inférieur et membre supérieur opérés", "Ligament croisé, prothèse de genou"],
+                ["NMI", "Rééducation neurologique et rhumatismes inflammatoires", "Hémiplégie, paraplégie"],
+                ["TER", "Rééducation de plusieurs territoires", "Un seul acte pour plusieurs zones du corps"],
+                ["ARL", "Rééducation respiratoire et vestibulaire", "Bronchiolite, vertiges"],
+                ["BDK", "Bilan-diagnostic kinésithérapique", "Le bilan fait par le kiné, à partir de 23,65 €"],
+                ["DE", "Dépassement pour exigence particulière du patient", "Non remboursé, limité à une demande de lieu ou d'horaire"],
+              ],
+            },
+          },
+          {
+            heading: "Les sigles des soins à domicile",
+            paragraphs: [
+              "Une visite à domicile ajoute une indemnité au prix de l'acte. L'IFD et l'IFS ne se cumulent jamais.",
+            ],
+            table: {
+              columns: ["Sigle", "Signification", "Montant en métropole"],
+              rows: [
+                ["IFD", "Indemnité forfaitaire de déplacement", "2,50 €"],
+                ["IFS", "Indemnité forfaitaire spécifique, pour les actes TER, NMI, RPE et certains ARL", "4 €"],
+                ["IK", "Indemnité kilométrique, après 4 km en plaine ou 2 km en montagne", "0,38 € ou 0,61 € par km"],
+                ["Majoration de nuit", "Acte de nuit justifié médicalement", "9,15 €"],
+                ["Majoration de dimanche", "Dimanche et jour férié", "7,62 €"],
+              ],
+            },
           },
           {
             heading: "Facturation et télétransmission",
-            paragraphs: [],
-            bullets: [
-              "SESAM-Vitale : le système de facturation électronique avec la carte Vitale ; pour le FAMI 2026, il faut la version 1.40 addendum 8 du cahier des charges ;",
-              "FSE : la feuille de soins électronique. En tiers payant, l'Assurance Maladie doit la payer en 7 jours ouvrés, sinon elle doit une pénalité (voir [la gestion du tiers payant](/guides/gestion-tiers-payant-kine)) ;",
-              "SCOR : l'envoi numérisé des pièces justificatives, comme l'ordonnance ;",
-              "ADRi : le service du logiciel SESAM-Vitale qui vérifie les droits à jour du patient avant la facture ;",
-              "ARL : l'accusé de réception logique, qui confirme qu'un lot est arrivé, sans garantir le paiement ;",
-              "NOEMIE (ou RSP) : le retour de l'Assurance Maladie, sous 48 heures, qui dit facture par facture ce qui est payé ou rejeté ;",
-              "forçage : une saisie qui passe outre les droits lus dans la carte Vitale ; une FSE faite avec forçage perd la garantie de paiement.",
+            paragraphs: [
+              "Ces sigles décrivent le trajet d'une facture, de la carte Vitale au paiement. Le guide du [tiers payant au cabinet](/guides/gestion-tiers-payant-kine) montre comment les suivre chaque semaine.",
             ],
+            table: {
+              columns: ["Sigle", "Signification", "En pratique"],
+              rows: [
+                ["FSE", "Feuille de soins électronique", "Signée avec la carte Vitale et la carte du kiné"],
+                ["SESAM-Vitale", "Système de télétransmission des feuilles de soins", "La version 1.40 addendum 8 est demandée pour le FAMI 2026"],
+                ["SCOR", "Scannérisation des ordonnances", "L'ordonnance part à la caisse sans papier"],
+                ["ADRi", "Acquisition des droits intégrée", "Le logiciel vérifie les droits du patient en ligne"],
+                ["ARL", "Accusé de réception logique", "La caisse confirme que le lot est arrivé. À ne pas confondre avec la lettre-clé"],
+                ["NOEMIE ou RSP", "Retour de la caisse vers le logiciel", "Indique les factures payées et les rejets"],
+              ],
+            },
           },
           {
             heading: "Remboursement côté patient",
-            paragraphs: [],
+            paragraphs: [
+              "Ces termes reviennent dans les questions des patients. Le guide du [remboursement d'une séance](/guides/remboursement-seance-kine) donne le calcul complet. Pour la profession en nombres, voir les [chiffres des kinés en 2026](/chiffres-kinesitherapeutes).",
+            ],
+            table: {
+              columns: ["Sigle ou terme", "Signification", "En pratique"],
+              rows: [
+                ["BRSS", "Base de remboursement de la Sécurité sociale", "Le tarif sur lequel la caisse calcule sa part"],
+                ["Ticket modérateur", "Part laissée après l'Assurance maladie", "40 % pour la kiné, souvent payés par la mutuelle"],
+                ["Franchise médicale", "Somme retenue sur chaque acte", "1 € par acte, 4 € par jour, 70 € par an"],
+                ["ALD", "Affection de longue durée", "Soins liés pris en charge à 100 %"],
+                ["AT/MP", "Accident du travail, maladie professionnelle", "Le patient n'avance pas les frais"],
+                ["C2S ou CSS", "Complémentaire santé solidaire", "Tiers payant complet et aucune franchise"],
+                ["AME", "Aide médicale de l'État", "Tiers payant, sans franchise"],
+              ],
+            },
+          },
+          {
+            heading: "Le cabinet et ses obligations",
+            paragraphs: [
+            ],
             bullets: [
-              "tiers payant : l'Assurance Maladie paie directement le kiné, le patient n'avance pas sa part (voir [kiné et tiers payant](/guides/kine-tiers-payant)) ;",
-              "ticket modérateur : la part du tarif que l'Assurance Maladie ne rembourse pas, souvent prise par la mutuelle ; chez le kiné, l'Assurance Maladie rembourse 60 % ;",
-              "franchise médicale : 1 € par acte retenu sur le remboursement, au plus 4 € par jour et 70 € par an depuis le 01/10/2026 ;",
-              "ALD : affection de longue durée ; les soins qui y sont liés sont remboursés à 100 % et ouvrent le tiers payant ;",
-              "AT/MP : accident du travail et maladie professionnelle, pris en charge à 100 % avec tiers payant ;",
-              "C2S : la complémentaire santé solidaire (ex-CMU-C et ACS), avec tiers payant intégral ;",
-              "AME : l'aide médicale de l'État, avec tiers payant (voir [le remboursement d'une séance](/guides/remboursement-seance-kine)).",
+              "RPPS : le numéro national qui identifie chaque professionnel de santé.",
+              "DMP : le dossier médical partagé du patient.",
+              "MSSanté : l'espace des messageries sécurisées de santé.",
+              "HDS : la certification demandée à l'hébergeur de données de santé.",
+              "FAMI : le [forfait d'aide à la modernisation](/guides/forfait-fami-kine), de 490 € à 1 115 € pour 2026.",
+              "MSP, ESP, CPTS : maison de santé, équipe de soins primaires et communauté territoriale. Elles comptent pour l'exercice coordonné.",
+              "URPS : l'union régionale qui représente les professionnels libéraux.",
+              "amelipro : le compte en ligne du professionnel auprès de l'Assurance maladie.",
             ],
           },
           {
-            heading: "Le cabinet",
-            paragraphs: [],
-            bullets: [
-              "FAMI : le forfait d'aide à la modernisation et à l'informatisation du cabinet : 490 € pour 5 indicateurs, jusqu'à 1 115 € par an (voir [le FAMI kiné](/guides/forfait-fami-kine)) ;",
-              "DMP : le dossier médical partagé ; un logiciel métier compatible DMP est l'un des indicateurs du FAMI ;",
-              "MSSanté : la messagerie sécurisée de santé, autre indicateur du FAMI ;",
-              "amelipro : l'espace en ligne de l'Assurance Maladie pour les professionnels (droits des patients, paiements, déclaration du FAMI) ;",
-              "MSP, ESP, CPTS : maison de santé pluriprofessionnelle, équipe de soins primaires, communauté professionnelle territoriale de santé ; y participer compte pour l'exercice coordonné du FAMI et ouvre, dans certains cas, l'accès direct ;",
-              "accès direct : consulter un kiné sans ordonnance, dans certaines structures, jusqu'à 8 séances sans diagnostic médical (voir [kiné sans ordonnance](/guides/kine-sans-ordonnance-acces-direct)) ;",
-              "HDS : hébergeur de données de santé certifié, obligatoire pour une application qui stocke les données de santé des patients en France (voir [appli kiné et HDS](/guides/appli-kine-hebergement-hds)) ;",
-              "RPPS : le répertoire partagé des professionnels de santé, d'où viennent les [chiffres des kinés par département](/chiffres-kinesitherapeutes).",
+            heading: "Les cotisations",
+            paragraphs: [
             ],
-          },
-          {
-            heading: "Cotisations",
-            paragraphs: [],
-            bullets: [
-              "CARPIMKO : la caisse de retraite et de prévoyance des kinés libéraux (voir [la cotisation CARPIMKO 2026](/guides/cotisation-carpimko-kine)) ;",
-              "PASS : le plafond annuel de la sécurité sociale, 48 060 € en 2026, qui sert de borne aux taux de cotisation ;",
-              "ASV : l'avantage social vieillesse des kinés conventionnés ; forfait de 671 € en 2026, dont 447 € payés par l'Assurance Maladie ;",
-              "RID : le régime invalidité-décès de la CARPIMKO, 1 022 € en 2026 ;",
-              "Ordre (CNOMK) : l'Ordre des masseurs-kinésithérapeutes ; cotisation de 280 € en libéral en 2026 (voir [la cotisation à l'Ordre](/guides/cotisation-ordre-kine)) ;",
-              "URPS : l'union régionale des professionnels de santé ; sa contribution est appelée par l'Urssaf, à part de la CARPIMKO.",
-            ],
+            table: {
+              columns: ["Sigle", "Signification", "Repère 2026"],
+              rows: [
+                ["CARPIMKO", "Caisse de retraite et de prévoyance des kinés libéraux", "Voir le [calculateur CARPIMKO](/guides/cotisation-carpimko-kine)"],
+                ["PASS", "Plafond annuel de la Sécurité sociale", "48 060 €"],
+                ["ASV", "Avantage social vieillesse, retraite des conventionnés", "671 €, dont 447 € payés par l'Assurance maladie, plus une part proportionnelle"],
+                ["CNOMK", "Conseil national de l'Ordre des kinés", "[Cotisation](/guides/cotisation-ordre-kine) de 280 € en libéral"],
+              ],
+            },
           },
         ],
         sources: [
-          { label: "ameli.fr : NGAP et tarifs conventionnels des masseurs-kinésithérapeutes", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs" },
-          { label: "ameli.fr : tiers payant, mode d'emploi (masseurs-kinésithérapeutes)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/tiers-payant-mode-emploi" },
-          { label: "CARPIMKO : cotisations selon les revenus (2026)", url: "https://www.carpimko.com/je-suis-en-activite/cotisations/selon-mes-revenus" },
+          {
+            label: "Tarifs conventionnels des masseurs-kinésithérapeutes, ameli.fr (relu le 27 décembre 2026)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs",
+          },
+          {
+            label: "Tiers payant : mode d'emploi, ameli.fr",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/tiers-payant-mode-emploi",
+          },
+          {
+            label: "Base de remboursement et tarif de responsabilité, service-public.gouv.fr (vérifié le 1er octobre 2026)",
+            url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F165",
+          },
+          {
+            label: "Cotisations selon les revenus, CARPIMKO",
+            url: "https://www.carpimko.com/je-suis-en-activite/cotisations/selon-mes-revenus",
+          },
         ],
       },
       en: {
         title: "French physio glossary: AMK, NGAP, IFD, FSE, SCOR, ADRi… acronyms explained",
         seoTitle: "French physio glossary: AMK, NGAP, IFD, FSE explained",
-        summary: "The acronyms a self-employed physio meets in France, with their meaning and the useful figure: AMK (the key letter, €2.21 in mainland France), IFD (€2.50 per home visit), FSE (electronic claim, paid within 7 working days under tiers payant), FAMI (up to €1,115 a year), CARPIMKO (the physios' pension fund), and about thirty more.",
+        summary:
+          "This French physio glossary explains the acronyms you meet every week in a practice in France. NGAP sets the coefficients, AMK is a key letter worth €2.21, and FSE is the electronic claim. SCOR sends the prescription and ADRi checks cover. Terms are grouped by theme, with their practical effect.",
         faq: [
-          { q: "What does AMK mean for a French physio?", a: "AMK is the key letter for physiotherapy acts: a session is coded « AMK » followed by a coefficient. Since 22 February 2024, a key letter is worth €2.21 in mainland France and €2.43 in the overseas departments." },
-          { q: "What is the IFD for a physio?", a: "The flat travel allowance billed for a home session: €2.50. Some rehabilitation acts (TER, NMI, RPE, ARL 8.5 and ARL 10) take the €4 IFS instead, never both." },
-          { q: "What is ADRi?", a: "A service built into SESAM-Vitale software that checks the patient's current rights (ALD, maternity, C2S, AME) before billing. It prevents most tiers payant rejections." },
-          { q: "What does hors nomenclature mean?", a: "An act that isn't in the NGAP: it isn't reimbursed, doesn't appear on the claim form, and the patient must be told beforehand." },
+          {
+            q: "What does AMK mean on a French claim form?",
+            a: "AMK is a key letter for physiotherapy. Followed by a coefficient, it gives the price: AMK 10.7 is 10.7 × €2.21, or €23.65 in mainland France.",
+          },
+          {
+            q: "What does BRSS mean on a French insurance table?",
+            a: "BRSS is the reference rate of the French health insurance. A top-up plan at 100% BRSS pays up to that rate, but does not cover extra fees.",
+          },
+          {
+            q: "What is the difference between IFD and IFS?",
+            a: "IFD is €2.50 and applies to ordinary home visits. IFS is €4 and replaces it for TER, NMI, RPE and some ARL codes.",
+          },
+          {
+            q: "Are SCOR and ADRi the same thing?",
+            a: "No. SCOR sends the scanned prescription to the insurer. ADRi checks the patient's cover before billing, which prevents some rejections.",
+          },
         ],
         description:
-          "Glossary of French physio acronyms: AMK, NGAP, IFD, IFS, IK, FSE, SCOR, ADRi, NOEMIE, FAMI, ASV, CARPIMKO, RPPS, hors nomenclature… Short definitions, 2026 figures.",
-        seoDescription: "Glossary of French physio acronyms: AMK, NGAP, IFD, IFS, IK, FSE, SCOR, ADRi, NOEMIE, FAMI, ASV, CARPIMKO, RPPS… Short definitions, 2026 figures.",
+          "French physio glossary: AMK, NGAP, IFD, FSE, SCOR, ADRi, BRSS and FAMI in plain English. Each acronym with its meaning, its use in practice and 2026 rates.",
+        seoDescription: "French physio glossary: AMK, NGAP, IFD, FSE, SCOR, ADRi, BRSS and FAMI in plain English. Each acronym with its meaning, its use in practice and 2026 rates.",
         sections: [
           {
-            heading: "Coding and rates",
-            paragraphs: [],
-            bullets: [
-              "NGAP: the general nomenclature of professional acts, the list of reimbursable acts and their coefficients (see [physio billing codes 2026](/guides/cotation-kine-ngap-2026));",
-              "AMK: the key letter for physiotherapy acts; a session is coded AMK followed by a coefficient. All physio key letters are worth €2.21 in mainland France and €2.43 overseas since 22/02/2024;",
-              "RAM, RIC, NMI, TER, RPE, ARL: other key letters or act labels in the NGAP (rehabilitation, neurology, respiratory…), at the same value as AMK;",
-              "IFD: the flat home-visit travel allowance, €2.50;",
-              "IFS: the specific travel allowance, €4, for TER, NMI, RPE, ARL 8.5 and ARL 10, instead of the IFD;",
-              "IK: mileage allowances outside town, after deducting 4 km on flat land or 2 km in mountains: €0.38 and €0.61 per km in mainland France;",
-              "surcharges: €9.15 at night, €7.62 on Sundays and public holidays, for a medically justified act, not combinable;",
-              "hors nomenclature: an act outside the NGAP, not reimbursed, not on the claim form, announced to the patient beforehand (see [off-schedule services](/guides/acte-hors-nomenclature-kine)).",
+            heading: "Billing codes and rates",
+            paragraphs: [
+              "A treatment is written as a key letter and a coefficient. The price is the coefficient times €2.21 in mainland France, or €2.43 overseas. The [French physio billing table for 2026](/guides/cotation-kine-ngap-2026) lists each coefficient.",
             ],
+            table: {
+              columns: ["Acronym", "Meaning", "In practice"],
+              rows: [
+                ["NGAP", "General nomenclature of professional acts", "The official list of refundable treatments and their coefficients"],
+                ["AMK", "Key letter for physiotherapy", "Mostly used for assessments and pool therapy"],
+                ["RAM", "Key letter for the spine", "Low back pain, neck pain"],
+                ["RIC and RSC", "Lower and upper limb after surgery", "Cruciate ligament, knee replacement"],
+                ["NMI", "Neurological rehab and inflammatory rheumatology", "Hemiplegia, paraplegia"],
+                ["TER", "Rehab of several body areas", "One code for several areas"],
+                ["ARL", "Respiratory and vestibular rehab", "Bronchiolitis, vertigo"],
+                ["BDK", "The physio's diagnostic assessment", "From €23.65"],
+                ["DE", "Extra fee for a patient's special request", "Not refunded, limited to a request about place or time"],
+              ],
+            },
           },
           {
-            heading: "Billing and electronic claims",
-            paragraphs: [],
-            bullets: [
-              "SESAM-Vitale: the electronic billing system using the carte Vitale; FAMI 2026 requires version 1.40 addendum 8 of its specification;",
-              "FSE: the electronic claim form. Under tiers payant, health insurance must pay it within 7 working days or owe a penalty (see [managing tiers payant](/guides/gestion-tiers-payant-kine));",
-              "SCOR: digitised sending of supporting documents, such as the prescription;",
-              "ADRi: the SESAM-Vitale software service that checks the patient's current rights before billing;",
-              "ARL: the logical acknowledgement confirming a batch arrived, without guaranteeing payment;",
-              "NOEMIE (or RSP): health insurance's return, within 48 hours, saying claim by claim what is paid or rejected;",
-              "forcing (forçage): entering data that overrides the rights read from the carte Vitale; a forced FSE loses the payment guarantee.",
+            heading: "Acronyms for home visits",
+            paragraphs: [
+              "A home visit adds an allowance to the price of the treatment. IFD and IFS are never billed together.",
             ],
+            table: {
+              columns: ["Acronym", "Meaning", "Amount in mainland France"],
+              rows: [
+                ["IFD", "Flat travel allowance", "€2.50"],
+                ["IFS", "Specific travel allowance for TER, NMI, RPE and some ARL codes", "€4"],
+                ["IK", "Mileage, after 4 km on flat land or 2 km in the mountains", "€0.38 or €0.61 per km"],
+                ["Night surcharge", "Night visit with a medical reason", "€9.15"],
+                ["Sunday surcharge", "Sundays and public holidays", "€7.62"],
+              ],
+            },
           },
           {
-            heading: "Reimbursement for patients",
-            paragraphs: [],
-            bullets: [
-              "tiers payant: health insurance pays the physio directly, the patient doesn't advance its share (see [physio and tiers payant](/guides/kine-tiers-payant));",
-              "ticket modérateur: the share of the rate health insurance doesn't reimburse, often covered by the mutuelle; for physio, health insurance reimburses 60%;",
-              "medical deductible (franchise): €1 per act deducted from the reimbursement, at most €4 a day and €70 a year since 01/10/2026;",
-              "ALD: long-term condition; related care is reimbursed at 100% with tiers payant;",
-              "AT/MP: work accident and occupational disease, covered at 100% with tiers payant;",
-              "C2S: the complémentaire santé solidaire (formerly CMU-C and ACS), with full tiers payant;",
-              "AME: state medical aid, with tiers payant (see [physio session reimbursement](/guides/remboursement-seance-kine)).",
+            heading: "Claims and electronic billing",
+            paragraphs: [
+              "These acronyms follow a claim from the patient's health card to the payment. The guide to [direct billing in a French practice](/guides/gestion-tiers-payant-kine) shows how to track them each week.",
             ],
+            table: {
+              columns: ["Acronym", "Meaning", "In practice"],
+              rows: [
+                ["FSE", "Electronic claim form", "Signed with the Vitale card and the physio's card"],
+                ["SESAM-Vitale", "National system for sending claims", "Version 1.40 addendum 8 is required for the 2026 FAMI grant"],
+                ["SCOR", "Scanned prescriptions", "The prescription goes to the insurer without paper"],
+                ["ADRi", "Built-in rights check", "The software checks the patient's cover online"],
+                ["ARL", "Receipt from the insurer", "Confirms that the batch arrived. Not the same as the key letter"],
+                ["NOEMIE or RSP", "The insurer's reply to the software", "Shows paid claims and rejections"],
+              ],
+            },
           },
           {
-            heading: "The practice",
-            paragraphs: [],
+            heading: "Refunds on the patient side",
+            paragraphs: [
+              "Patients often ask about these terms. The guide to [physio refunds in France](/guides/remboursement-seance-kine) gives the full calculation. For the profession in numbers, see [French physio statistics](/chiffres-kinesitherapeutes).",
+            ],
+            table: {
+              columns: ["Term", "Meaning", "In practice"],
+              rows: [
+                ["BRSS", "Reference rate of the French health insurance", "The rate used to calculate the refund"],
+                ["Ticket modérateur", "Share left after the state refund", "40% for physio, often paid by top-up insurance"],
+                ["Franchise médicale", "Deductible kept on each treatment", "€1 per treatment, €4 per day, €70 per year"],
+                ["ALD", "Long-term illness", "Related care covered at 100%"],
+                ["AT/MP", "Work accident or occupational disease", "The patient pays nothing upfront"],
+                ["C2S or CSS", "Free or low-cost top-up cover", "Full direct billing and no deductible"],
+                ["AME", "State medical aid", "Direct billing, no deductible"],
+              ],
+            },
+          },
+          {
+            heading: "The practice and its duties",
+            paragraphs: [
+            ],
             bullets: [
-              "FAMI: the practice modernisation and computerisation allowance: €490 for 5 indicators, up to €1,115 a year (see [the FAMI allowance](/guides/forfait-fami-kine));",
-              "DMP: the shared medical record; DMP-compatible practice software is one FAMI indicator;",
-              "MSSanté: secure health messaging, another FAMI indicator;",
-              "amelipro: health insurance's online space for professionals (patient rights, payments, FAMI declaration);",
-              "MSP, ESP, CPTS: multi-professional health centre, primary care team, territorial health community; taking part counts as coordinated care for FAMI and, in some cases, allows direct access;",
-              "direct access (accès direct): seeing a physio without a prescription, in some settings, up to 8 sessions without a medical diagnosis (see [physio without a prescription](/guides/kine-sans-ordonnance-acces-direct));",
-              "HDS: certified health-data host, required for an app storing patients' health data in France (see [physio apps and HDS](/guides/appli-kine-hebergement-hds));",
-              "RPPS: the shared register of health professionals, source of the [physio figures by département](/chiffres-kinesitherapeutes).",
+              "RPPS: the national number that identifies each health professional.",
+              "DMP: the patient's shared medical record.",
+              "MSSanté: the network of secure health messaging services.",
+              "HDS: the certification required of a host of health data.",
+              "FAMI: the [grant for equipment and software](/guides/forfait-fami-kine), from €490 to €1,115 for 2026.",
+              "MSP, ESP, CPTS: health centre, primary care team and local health community. They count as coordinated practice.",
+              "URPS: the regional union that represents self-employed professionals.",
+              "amelipro: the professional's online account with the health insurance.",
             ],
           },
           {
             heading: "Contributions",
-            paragraphs: [],
-            bullets: [
-              "CARPIMKO: the pension and disability fund of self-employed physios (see [the 2026 CARPIMKO contribution](/guides/cotisation-carpimko-kine));",
-              "PASS: the annual social security ceiling, €48,060 in 2026, used as a band limit for contribution rates;",
-              "ASV: the pension top-up for contracted physios; €671 flat fee in 2026, of which €447 paid by health insurance;",
-              "RID: CARPIMKO's disability and death scheme, €1,022 in 2026;",
-              "Ordre (CNOMK): the physiotherapists' council; €280 fee for self-employed physios in 2026 (see [the council fee](/guides/cotisation-ordre-kine));",
-              "URPS: the regional union of health professionals; its contribution is collected by Urssaf, separately from CARPIMKO.",
+            paragraphs: [
             ],
+            table: {
+              columns: ["Acronym", "Meaning", "2026 figure"],
+              rows: [
+                ["CARPIMKO", "Pension and disability fund for self-employed physios", "See the [CARPIMKO calculator](/guides/cotisation-carpimko-kine)"],
+                ["PASS", "Annual social security ceiling", "€48,060"],
+                ["ASV", "Extra pension for state-contracted physios", "€671, of which the insurance pays €447, plus a proportional share"],
+                ["CNOMK", "National council of physiotherapists", "[Fee](/guides/cotisation-ordre-kine) of €280 when self-employed"],
+              ],
+            },
           },
         ],
         sources: [
-          { label: "ameli.fr: NGAP and contracted rates for physiotherapists", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs" },
-          { label: "ameli.fr: tiers payant, how it works (physiotherapists)", url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/tiers-payant-mode-emploi" },
-          { label: "CARPIMKO: contributions by income (2026)", url: "https://www.carpimko.com/je-suis-en-activite/cotisations/selon-mes-revenus" },
+          {
+            label: "Contract rates for physiotherapists, ameli.fr, in French (read again on 27 December 2026)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs",
+          },
+          {
+            label: "How direct billing works, ameli.fr, in French",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/pratique-tiers-payant/tiers-payant-mode-emploi",
+          },
+          {
+            label: "Reference rate, service-public.gouv.fr, in French (checked on 1 October 2026)",
+            url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F165",
+          },
+          {
+            label: "Contributions by income, CARPIMKO, in French",
+            url: "https://www.carpimko.com/je-suis-en-activite/cotisations/selon-mes-revenus",
+          },
         ],
       },
     },
@@ -6518,114 +8827,258 @@ export const GUIDES: Guide[] = [
     slug: "nouveau-tarif-physiotherapie-2027-suisse",
     audience: "kine",
     published: "2026-12-25",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     text: {
       fr: {
-        title: "Nouveau tarif de la physiothérapie en Suisse en 2027 : où en est-on ?",
-        seoTitle: "Nouveau tarif physiothérapie 2027 en Suisse : le point",
-        summary: "Non, le nouveau tarif ne s'applique pas au 1er janvier 2027. Au 10 décembre 2026, Physioswiss attend la décision du Conseil fédéral au premier trimestre 2027, puis une entrée en vigueur repoussée de plusieurs mois. Aucune nouvelle date n'est fixée : la structure actuelle continue de s'appliquer.",
+        title:
+          "Nouveau tarif de la physiothérapie en Suisse en 2027 : où en est-on ?",
+        seoTitle:
+          "Nouveau tarif physiothérapie 2027 en Suisse : le point",
+        summary:
+          "Non, le nouveau tarif ne s'applique pas au 1er janvier 2027. Le 10 décembre 2026, Physioswiss indiquait attendre la décision du Conseil fédéral au 1er trimestre 2027, puis une entrée en vigueur repoussée de plusieurs mois. Aucune nouvelle date n'est fixée : la structure actuelle continue de s'appliquer.",
         faq: [
-          { q: "Dois-je changer ma facturation en janvier 2027 ?", a: "Pas pour la nouvelle structure : elle n'est pas approuvée. Vérifiez la valeur du point de votre canton auprès de votre association." },
-          { q: "Le nouveau tarif est-il certain ?", a: "Non. Le Conseil fédéral doit encore l'approuver." },
-          { q: "La caisse maladie rembourse-t-elle une application d'exercices ?", a: "Pour la nôtre, ne comptez pas dessus : l'accès à l'application est un achat du patient, pas une séance." },
+          {
+            q: "Dois-je changer ma facturation en janvier 2027 ?",
+            a: "Pas pour la nouvelle structure, qui n'est pas approuvée.",
+          },
+          {
+            q: "Le nouveau tarif est-il certain ?",
+            a: "Non. Le Conseil fédéral doit encore l'approuver, puis les partenaires négocient la valeur du point.",
+          },
+          {
+            q: "Faut-il une prescription médicale ?",
+            a: "Selon le projet, la physiothérapie se fait sur prescription d'un médecin, comme le prévoit l'ordonnance sur les prestations (OPAS).",
+          },
+          {
+            q: "Peut-on faire deux traitements individuels le même jour ?",
+            a: "Pour un même diagnostic, le projet l'admet seulement sur prescription médicale, et jamais d'affilée.",
+          },
+          {
+            q: "La caisse-maladie rembourse-t-elle une application d'exercices ?",
+            a: "Pour la nôtre, ne comptez pas dessus : l'accès à l'application est un achat du patient, pas une séance.",
+          },
         ],
-        description: "Le nouveau tarif LAMal des physiothérapeutes ne s'applique pas au 1er janvier 2027. Calendrier, unités de 5 minutes, téléconsultation et suivi des exercices.",
-        seoDescription: "Le nouveau tarif LAMal des physios ne s'applique pas au 1er janvier 2027. Calendrier, unités de 5 minutes, téléconsultation : le point au 25 décembre.",
+        description:
+          "Le nouveau tarif LAMal des physiothérapeutes ne s'applique pas au 1er janvier 2027. Calendrier, temps facturable selon le projet et exercices à domicile.",
+        seoDescription:
+          "Nouveau tarif de la physiothérapie 2027 : pas au 1er janvier. Calendrier de la décision, ce qui compterait comme temps de traitement et téléconsultation.",
         sections: [
           {
             heading: "Quand le nouveau tarif entrera-t-il en vigueur ?",
-            paragraphs: ["Personne ne peut encore donner de date. L'OFSP examine la demande et ne communique pas sur l'avancement."],
+            paragraphs: [
+              "Personne ne peut encore donner de date. L'Office fédéral de la santé publique (OFSP) examine la demande et ne communique pas avant la fin de la procédure.",
+              "Les propositions de la consultation de 2023 ne sont pas le texte aujourd'hui soumis au Conseil fédéral.",
+            ],
             table: {
               columns: ["Date", "Étape"],
               rows: [
-                ["2 avril 2026", "Physioswiss, H+ et prio.swiss déposent la nouvelle structure auprès du Conseil fédéral"],
-                ["1er trimestre 2027", "Décision attendue par Physioswiss"],
-                ["Date inconnue", "Entrée en vigueur, si la structure est approuvée"],
+                ["1er septembre 1997", "Convention entre Physioswiss et santésuisse, approuvée le 1er juillet 1998"],
+                ["1er octobre 2016 et 1er janvier 2018", "Le Conseil fédéral modifie lui-même la structure"],
+                ["16 août au 17 novembre 2023", "Consultation sur un projet du Département fédéral de l'intérieur"],
+                ["Printemps 2024", "Projet suspendu, délai donné aux partenaires jusqu'en avril 2026"],
+                ["2 avril 2026", "Physioswiss, H+ et prio.swiss déposent la nouvelle structure"],
+                ["10 décembre 2026", "Communiqué : la procédure d'approbation se poursuit"],
+                ["1er trimestre 2027", "Décision du Conseil fédéral attendue par les partenaires"],
+                ["Non fixée", "Entrée en vigueur, si la structure est approuvée"],
               ],
             },
           },
           {
             heading: "Qu'est-ce qui changerait ?",
             paragraphs: [
-              "La facturation passerait à des unités de 5 minutes. Selon les trois partenaires tarifaires (6 juillet 2026), le volume total des prestations reste inchangé, mais sa répartition entre les types de traitement change. L'effet sur le revenu ne sera connu qu'une fois les négociations tarifaires terminées.",
+              "La facturation passerait à des unités de 5 minutes. Selon les trois partenaires tarifaires (6 juillet 2026), le volume total des prestations reste inchangé, mais sa répartition entre les types de traitement change. Ils n'annoncent aucune tâche administrative nouvelle. L'effet sur le revenu ne sera connu qu'après les négociations sur la valeur du point.",
               "La profession est divisée. Une nouvelle association, PROphysio, s'oppose au projet. Elle cite un sondage de l'institut Sotomo auprès de 2800 physiothérapeutes, rapporté par la RTS le 8 juillet 2026 : plus de 70 % jugeaient le nouveau tarif plutôt ou très négatif.",
             ],
           },
           {
+            heading: "Qu'est-ce qui compterait comme temps de traitement ?",
+            paragraphs: [
+              "Ce tableau résume le document explicatif joint au projet de convention. Rien n'est en vigueur et ce n'est pas un conseil de facturation.",
+              "Le même document prévoit une seule position de traitement par séance et au maximum neuf séances par prescription, sauf pour la thérapie médicale d'entraînement (trois mois, 36 séances au plus).",
+              "Exemple : un patient arrive, fait dix minutes d'exercices seul puis travaille trente minutes avec vous. Selon le projet, les dix minutes seules ne compteraient pas.",
+            ],
+            table: {
+              columns: ["Activité", "Selon le projet"],
+              rows: [
+                ["Temps passé avec le patient, sur place ou au téléphone", "Compté"],
+                ["Tenue du dossier", "Fait partie du traitement, si possible en présence du patient"],
+                ["Préparation et remise en ordre de la salle", "Fait partie du traitement, sans double facturation"],
+                ["Exercices faits seul par le patient avant ou après la séance", "Non comptés, non facturables"],
+                ["Usage des appareils avant ou après un accompagnement d'entraînement", "Non facturable comme accompagnement"],
+                ["Temps de changement à domicile", "5 minutes au plus"],
+              ],
+            },
+          },
+          {
             heading: "Vérifier les exercices d'un patient, est-ce une téléconsultation ?",
             paragraphs: [
-              "Non, pas dans le projet. Son document explicatif prévoit une position de téléconsultation en vidéo, pour établir le tableau clinique et conseiller. Il en exclut le contrôle des séquences d'exercice, et la vidéo par une application mobile de type WhatsApp.",
-              "Avant de facturer quoi que ce soit en plus au patient, demandez à votre association cantonale comment la protection tarifaire de la LAMal s'applique à votre cas.",
+              "Non, pas dans le projet. La position de téléconsultation en vidéo sert à établir le tableau clinique et à conseiller. Elle exclut les examens, les soins, l'enseignement ou le contrôle des séquences d'exercice, et la vidéo par une application mobile de type WhatsApp. Elle demande aussi un écran assez grand et un lieu calme et fixe.",
+            ],
+          },
+          {
+            heading: "Que faire maintenant ?",
+            paragraphs: [
+              "Continuez à facturer avec la structure actuelle et la valeur du point de votre canton. Message possible à votre association cantonale :",
+            ],
+            bullets: [
+              "« Tant que la nouvelle structure n'est pas approuvée, dois-je changer quelque chose dans ma facturation ? Comment présenter le suivi des exercices à domicile à un patient qui paie un outil en ligne, au regard de la protection tarifaire ? »",
             ],
           },
           {
             heading: "Comment suivre les exercices à domicile en attendant ?",
             paragraphs: [
-              "Une feuille papier suffit à certains patients. Un outil en ligne ajoute les vidéos et le retour sur les séances faites. EasyPhysio, que nous éditons, est gratuit pour le physiothérapeute ; le patient paie son accès de {low} à {high} € par mois, plus le prix que vous fixez si vous en fixez un.",
-              "Ce n'est ni une position tarifaire, ni un outil de téléconsultation, ni un logiciel de facturation. L'application existe en français, en anglais, en allemand et en néerlandais, et les données de santé sont hébergées en France. Prix des autres logiciels, ordonnances et protection des données : [notre page pour la Suisse](/logiciel-exercices-kine/suisse).",
+              "Une feuille imprimée suffit à certains patients : voyez notre [fiche d'exercices à imprimer](/guides/fiche-exercices-kine-imprimer-pdf). Un outil en ligne ajoute les vidéos et le retour sur les séances faites, comme l'explique [comment savoir si un patient fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices).",
+              "EasyPhysio, que nous éditons, est gratuit pour le physiothérapeute ; le patient paie son accès de {low} à {high} € par mois, plus le prix que vous fixez si vous en fixez un. Ce n'est ni une position tarifaire, ni un outil de téléconsultation, ni un logiciel de facturation. L'application existe en français, en anglais, en allemand, en néerlandais et en japonais, les données de santé sont hébergées en France, et vous pouvez [voir la démo](/demo). Avant de faire payer quoi que ce soit en plus à un patient, demandez comment la protection tarifaire de la LAMal s'applique à votre cas. Les détails pour la Suisse sont sur [notre page Suisse](/logiciel-exercices-kine/suisse).",
             ],
           },
         ],
         sources: [
-          { label: "Physioswiss, 10 décembre 2026 (en allemand)", url: "https://physioswiss.ch/beitraege/neue-tarifstruktur-fuer-physiotherapie-auf-kurs/" },
-          { label: "OFSP : modification de l'ordonnance sur les structures tarifaires, physiothérapie", url: "https://www.bag.admin.ch/fr/modification-de-lordonnance-sur-la-fixation-et-ladaptation-de-structures-tarifaires-dans-lassurance-maladie-prestations-de-physiotherapie" },
-          { label: "Communiqué des partenaires tarifaires, 6 juillet 2026 (PDF)", url: "https://physioswiss.ch/fr/wp-content/uploads/sites/1/260706_mm_tarifstruktur_physio_fakten_fr_final.pdf" },
-          { label: "Document explicatif de la structure tarifaire (PDF)", url: "https://physioswiss.ch/fr/wp-content/uploads/sites/1/260225_fr_a01b_erlaeuterungsdokument_zur_tarifstruktur_v1.pdf" },
-          { label: "RTS, 8 juillet 2026", url: "https://www.rts.ch/info/sante/2026/article/physiotherapie-la-future-tarification-divise-profondement-la-branche-29297730.html" },
+          {
+            label: "Physioswiss, 10 décembre 2026 (en allemand ; lu le 26/12/2026)",
+            url: "https://physioswiss.ch/beitraege/neue-tarifstruktur-fuer-physiotherapie-auf-kurs/",
+          },
+          {
+            label: "OFSP : modification de l'ordonnance sur les structures tarifaires, physiothérapie (lu le 26/12/2026)",
+            url: "https://www.bag.admin.ch/fr/modification-de-lordonnance-sur-la-fixation-et-ladaptation-de-structures-tarifaires-dans-lassurance-maladie-prestations-de-physiotherapie",
+          },
+          {
+            label: "Communiqué des partenaires tarifaires, 6 juillet 2026 (PDF ; lu le 26/12/2026)",
+            url: "https://physioswiss.ch/fr/wp-content/uploads/sites/1/260706_mm_tarifstruktur_physio_fakten_fr_final.pdf",
+          },
+          {
+            label: "Document explicatif de la structure tarifaire (PDF ; lu le 26/12/2026)",
+            url: "https://physioswiss.ch/fr/wp-content/uploads/sites/1/260225_fr_a01b_erlaeuterungsdokument_zur_tarifstruktur_v1.pdf",
+          },
+          {
+            label: "RTS, 8 juillet 2026 (lu le 26/12/2026)",
+            url: "https://www.rts.ch/info/sante/2026/article/physiotherapie-la-future-tarification-divise-profondement-la-branche-29297730.html",
+          },
         ],
       },
       en: {
-        title: "New Swiss physiotherapy tariff in 2027: where does it stand?",
-        seoTitle: "New Swiss physiotherapy tariff 2027: current status",
-        summary: "No, the new tariff does not start on 1 January 2027. As of 10 December 2026, Physioswiss expects the Federal Council to decide in the first quarter of 2027, with the start pushed back by several months. No new date is set, so the current structure still applies.",
+        title:
+          "New Swiss physiotherapy tariff in 2027: where does it stand?",
+        seoTitle:
+          "New Swiss physiotherapy tariff 2027: current status",
+        summary:
+          "No, the new tariff does not start on 1 January 2027. On 10 December 2026, Physioswiss said it expects the Federal Council to decide in the first quarter of 2027, with the start pushed back by several months. No new date is set, so the current structure still applies.",
         faq: [
-          { q: "Do I need to change my billing in January 2027?", a: "Not for the new structure: it has not been approved. Check your canton's point value with your association." },
-          { q: "Is the new tariff certain?", a: "No. The Federal Council still has to approve it." },
-          { q: "Does Swiss health insurance pay for an exercise app?", a: "For ours, don't count on it: app access is bought by the patient and is not a session." },
+          {
+            q: "Do I need to change my billing in January 2027?",
+            a: "Not for the new structure, which has not been approved.",
+          },
+          {
+            q: "Is the new tariff certain?",
+            a: "No. The Federal Council still has to approve it, and the partners then negotiate the point value.",
+          },
+          {
+            q: "Does a session need a doctor's prescription?",
+            a: "Under the draft, physiotherapy is carried out on a doctor's prescription, as the health benefits ordinance (OPAS) provides.",
+          },
+          {
+            q: "Can two individual treatments happen on the same day?",
+            a: "The draft allows it for the same diagnosis only on medical prescription, and not back to back.",
+          },
+          {
+            q: "Does Swiss health insurance pay for an exercise app?",
+            a: "For ours, do not count on it: app access is bought by the patient and is not a session.",
+          },
         ],
-        description: "The new Swiss physiotherapy tariff does not start on 1 January 2027. Timeline, five-minute units, video consultations and home exercise follow-up.",
-        seoDescription: "The new Swiss physiotherapy tariff does not start on 1 January 2027. Timeline, five-minute units and video consultations, as of 25 December 2026.",
+        description:
+          "The new Swiss physiotherapy tariff does not start on 1 January 2027. Timeline, what the draft would let you count, and how home exercises fit in.",
+        seoDescription:
+          "New Swiss physiotherapy tariff 2027: it does not start on 1 January. See the decision timeline, what counts as treatment time and the video consultation rule.",
         sections: [
           {
             heading: "When will the new tariff start?",
-            paragraphs: ["Nobody can give a date yet. The Federal Office of Public Health is examining the request and does not comment on progress."],
+            paragraphs: [
+              "Nobody can give a date yet. The Federal Office of Public Health (FOPH) is examining the request and does not comment before the procedure is over.",
+              "The 2023 proposals in the consultation are not the text now before the Federal Council.",
+            ],
             table: {
               columns: ["Date", "Step"],
               rows: [
-                ["2 April 2026", "Physioswiss, H+ and prio.swiss file the new structure with the Federal Council"],
-                ["First quarter of 2027", "Decision expected by Physioswiss"],
-                ["Unknown", "Start date, if the structure is approved"],
+                ["1 September 1997", "Agreement between Physioswiss and santésuisse, approved on 1 July 1998"],
+                ["1 October 2016 and 1 January 2018", "Federal Council changes the structure itself"],
+                ["16 August to 17 November 2023", "Consultation on a Federal Department of Home Affairs proposal"],
+                ["Spring 2024", "Project put on hold, partners given until April 2026"],
+                ["2 April 2026", "Physioswiss, H+ and prio.swiss file the new structure"],
+                ["10 December 2026", "Release: approval procedure still running"],
+                ["First quarter of 2027", "Federal Council decision expected by the partners"],
+                ["Not set", "Start date, if the structure is approved"],
               ],
             },
           },
           {
             heading: "What would change?",
             paragraphs: [
-              "Billing would move to five-minute units. The three tariff partners said on 6 July 2026 that the total volume stays the same while its split between treatment types changes. The effect on income will only be known once tariff negotiations are over.",
-              "The profession is divided. A new association, PROphysio, opposes the plan. It cites a Sotomo survey of 2,800 physiotherapists, reported by RTS on 8 July 2026: more than 70% rated the new tariff rather or very negative.",
+              "Billing would move to five-minute units. The three tariff partners said on 6 July 2026 that total volume of services stays the same, but its split between treatment types changes. They say there are no new administrative tasks. The effect on income will only be known once the point value negotiations are over.",
+              "The profession is divided. A new association, PROphysio, opposes the plan. It cites a Sotomo survey of 2,800 physiotherapists, reported by RTS on 8 July 2026: more than 70% rated the new tariff fairly or very negatively.",
             ],
+          },
+          {
+            heading: "What would count as treatment time?",
+            paragraphs: [
+              "This table summarises the explanatory document attached to the draft agreement. It is not yet in force and this is not billing advice.",
+              "The same document keeps one treatment position per session and at most nine sessions per prescription, except medical training therapy (three months, 36 sessions at most).",
+              "Example: a patient comes in, does ten minutes of exercises alone, then works with you for thirty minutes. Under the draft, the ten minutes alone would not count.",
+            ],
+            table: {
+              columns: ["Activity", "Under the draft"],
+              rows: [
+                ["Time with the patient, in person or by phone", "Counted"],
+                ["Record keeping", "Part of treatment time, if possible with the patient present"],
+                ["Preparing and tidying the room", "Part of treatment time, never billed twice"],
+                ["Exercises the patient does alone before or after the session", "Not counted, cannot be billed"],
+                ["Using training equipment before or after supervised training", "Not billable as supervision"],
+                ["Home visit changeover", "5 minutes at most"],
+              ],
+            },
           },
           {
             heading: "Does checking a patient's exercises count as a video consultation?",
             paragraphs: [
-              "Not in the proposal. Its explanatory document has a video consultation item for building the clinical picture and giving advice. It excludes checking exercise sequences, and video through a WhatsApp-type mobile app.",
-              "Before charging a patient anything extra, ask your cantonal association how tariff protection under the health insurance act applies to you.",
+              "Not in the draft. The video consultation item is for building the clinical picture and giving advice. It excludes examinations, care, teaching or checking exercise sequences, and video through a WhatsApp-type mobile app. It also requires a large enough screen and a calm, fixed place.",
+            ],
+          },
+          {
+            heading: "What should you do now?",
+            paragraphs: [
+              "Keep billing with the current structure and your canton's point value. A message you can send your cantonal association:",
+            ],
+            bullets: [
+              "\"Until the new structure is approved, is there anything I should change in my billing? How should I describe home exercise follow-up to a patient who pays for an online tool, given tariff protection?\"",
             ],
           },
           {
             heading: "How can you follow home exercises in the meantime?",
             paragraphs: [
-              "Paper is enough for some patients. An online tool adds videos and shows which sessions were done. EasyPhysio, which we make, is free for the physiotherapist; the patient pays €{low} to €{high} a month for access, plus your own price if you set one.",
-              "It is not a tariff item, a video consultation tool or billing software. The app is in French, English, German and Dutch, and health data is hosted in France. Prices and rules are on [our Switzerland page, in French](/logiciel-exercices-kine/suisse).",
+              "A printed sheet is enough for some patients; a [printable exercise sheet](/guides/fiche-exercices-kine-imprimer-pdf) costs nothing. An online tool adds videos and shows which sessions were done, as explained in [how to check whether patients do their exercises](/guides/savoir-si-patient-fait-ses-exercices).",
+              "EasyPhysio, which we make, is free for the physiotherapist; the patient pays €{low} to €{high} a month for access, plus your own price if you set one. It is not a tariff item, a video consultation tool or billing software. The app is in English, French, German, Dutch and Japanese, health data is hosted in France, and you can [try the demo](/demo). Before charging a patient anything extra, ask how tariff protection under the health insurance act applies to you. Details for Switzerland are on [our Switzerland page, in French](/logiciel-exercices-kine/suisse).",
             ],
           },
         ],
         sources: [
-          { label: "Physioswiss, 10 December 2026 (in German)", url: "https://physioswiss.ch/beitraege/neue-tarifstruktur-fuer-physiotherapie-auf-kurs/" },
-          { label: "Federal Office of Public Health: tariff structure ordinance, physiotherapy (in French)", url: "https://www.bag.admin.ch/fr/modification-de-lordonnance-sur-la-fixation-et-ladaptation-de-structures-tarifaires-dans-lassurance-maladie-prestations-de-physiotherapie" },
-          { label: "Tariff partners' release, 6 July 2026 (PDF, in French)", url: "https://physioswiss.ch/fr/wp-content/uploads/sites/1/260706_mm_tarifstruktur_physio_fakten_fr_final.pdf" },
-          { label: "Explanatory document of the tariff structure (PDF, in French)", url: "https://physioswiss.ch/fr/wp-content/uploads/sites/1/260225_fr_a01b_erlaeuterungsdokument_zur_tarifstruktur_v1.pdf" },
-          { label: "RTS, 8 July 2026 (in French)", url: "https://www.rts.ch/info/sante/2026/article/physiotherapie-la-future-tarification-divise-profondement-la-branche-29297730.html" },
+          {
+            label: "Physioswiss, 10 December 2026 (in German; read 26/12/2026)",
+            url: "https://physioswiss.ch/beitraege/neue-tarifstruktur-fuer-physiotherapie-auf-kurs/",
+          },
+          {
+            label: "Federal Office of Public Health: tariff structure ordinance, physiotherapy (in French; read 26/12/2026)",
+            url: "https://www.bag.admin.ch/fr/modification-de-lordonnance-sur-la-fixation-et-ladaptation-de-structures-tarifaires-dans-lassurance-maladie-prestations-de-physiotherapie",
+          },
+          {
+            label: "Tariff partners' release, 6 July 2026 (PDF, in French; read 26/12/2026)",
+            url: "https://physioswiss.ch/fr/wp-content/uploads/sites/1/260706_mm_tarifstruktur_physio_fakten_fr_final.pdf",
+          },
+          {
+            label: "Explanatory document of the tariff structure (PDF, in French; read 26/12/2026)",
+            url: "https://physioswiss.ch/fr/wp-content/uploads/sites/1/260225_fr_a01b_erlaeuterungsdokument_zur_tarifstruktur_v1.pdf",
+          },
+          {
+            label: "RTS, 8 July 2026 (in French; read 26/12/2026)",
+            url: "https://www.rts.ch/info/sante/2026/article/physiotherapie-la-future-tarification-divise-profondement-la-branche-29297730.html",
+          },
         ],
       },
     },
@@ -6636,110 +9089,278 @@ export const GUIDES: Guide[] = [
     slug: "kine-sans-prescription-belgique",
     audience: "kine",
     published: "2026-12-25",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     text: {
       fr: {
-        title: "Kiné sans prescription en Belgique : où en est-on en 2027 ?",
-        seoTitle: "Kiné sans prescription en Belgique : le point pour 2027",
-        summary: "Pas encore possible sous le nouveau régime, à notre connaissance au 25 décembre 2026. Le Conseil des ministres a approuvé un projet d'arrêté royal en septembre 2026, transmis au Conseil d'État pour avis. Nous n'avons trouvé ni publication au Moniteur belge ni date d'application.",
+        title:
+          "Kiné sans prescription en Belgique : où en est-on en 2027 ?",
+        seoTitle:
+          "Kiné sans prescription en Belgique : le point pour 2027",
+        summary:
+          "Non, vous ne pouvez pas encore vous faire rembourser de la kinésithérapie sans prescription en Belgique. Un projet d'arrêté royal sur l'accès direct a été approuvé par le Conseil des ministres et envoyé au Conseil d'État, mais nous n'avons trouvé ni publication ni date d'application au 26 décembre 2026. D'ici là, l'assurance obligatoire exige une prescription médicale.",
         faq: [
-          { q: "Puis-je recevoir un patient sans prescription dès janvier 2027 sous ce nouveau régime ?", a: "Non, tant que l'arrêté n'est pas publié et entré en vigueur." },
-          { q: "Tous les kinés pourront-ils le faire ?", a: "Non. Le projet le réserve aux kinés qui remplissent des conditions de formation et d'expérience." },
-          { q: "Toutes les douleurs sont-elles concernées ?", a: "Non, le projet se limite à certaines affections musculosquelettiques." },
+          {
+            q: "Peut-on déjà se préparer à l'accès direct ?",
+            a: "Vous pouvez comparer votre parcours aux conditions rapportées plus haut, mais attendez l'arrêté publié avant de vous y fier.",
+          },
+          {
+            q: "La règle des deux mois vaut-elle pour toute prescription ?",
+            a: "La nomenclature la prévoit quand la date de début indiquée diffère de la date de la prescription.",
+          },
+          {
+            q: "Que se passe-t-il après les 18 séances ?",
+            a: "Un code moins bien payé, le 560055, existe pour les séances suivantes : 11,65 € en 2027, dont 5,40 € remboursés sans BIM.",
+          },
+          {
+            q: "Les séances en vidéo sont-elles possibles ?",
+            a: "Depuis le 1er juillet 2026, certaines séances individuelles peuvent se faire en vidéo, après au moins une séance en présence et jamais plus de deux à distance de suite.",
+          },
+          {
+            q: "L'accès direct arrive-t-il en janvier 2027 ?",
+            a: "Nous n'avons trouvé aucune date. Le projet doit encore être finalisé et publié.",
+          },
         ],
-        description: "En Belgique, l'accès direct au kiné n'est pas encore en vigueur. Projet d'arrêté royal, conditions annoncées, limite de 7 séances et règles actuelles.",
-        seoDescription: "En Belgique, l'accès direct au kiné n'est pas encore en vigueur. Projet d'arrêté royal, conditions, limite de 7 séances et ce qui vaut aujourd'hui.",
+        description:
+          "En Belgique, l'accès direct au kiné n'est pas en vigueur. Ce que prévoit le projet d'arrêté royal, ce qui est remboursé aujourd'hui et un calcul pour 2027.",
+        seoDescription:
+          "Kiné sans prescription en Belgique en 2027 : pas encore en vigueur. Projet d'arrêté, limite de 7 séances, règles actuelles et ticket modérateur calculé.",
         sections: [
           {
-            heading: "Que prévoit le projet d'arrêté royal ?",
-            paragraphs: ["Voici ce que la presse médicale belge en a rapporté en septembre 2026. Le texte peut encore changer."],
+            heading: "Faut-il une prescription dans votre cas ?",
+            paragraphs: [
+              "Ceci est un résumé des sources citées en bas de page, pas un conseil juridique. L'INAMI est l'Institut national d'assurance maladie-invalidité.",
+            ],
             table: {
-              columns: ["", "Projet"],
+              columns: ["Situation", "Prescription ?", "Remboursé ?"],
               rows: [
-                ["Domaine", "Certaines affections musculosquelettiques"],
-                ["Limite", "7 séances par an pour une même pathologie"],
-                ["Kinés concernés", "Master en deux ans et au moins deux ans d'expérience, sur une liste tenue par le SPF Santé publique"],
-                ["Médecin généraliste", "Informé au début, pendant et à la fin du traitement"],
+                ["Kinésithérapie attestée à l'assurance obligatoire aujourd'hui", "Oui", "Oui, selon les règles de la nomenclature"],
+                ["Intake à la première séance d'un traitement prescrit", "Ne doit pas être prescrit à part", "Oui, une fois par année civile"],
+                ["Accès direct prévu par le projet", "Non, pour certaines affections", "Non vérifié, pas en vigueur"],
               ],
             },
           },
           {
-            heading: "Qu'est-ce qui peut encore bouger ?",
-            paragraphs: ["Le Cartel, un syndicat de médecins, demande un lien formel entre le kiné et une pratique de médecine générale. Quant au remboursement précis des séances en accès direct, nous n'avons pas pu le vérifier."],
-          },
-          {
-            heading: "Qu'est-ce qui vaut déjà en 2027 ?",
-            bullets: [
-              "La séance de 30 minutes au cabinet (code 560011) d'un kiné conventionné passe à 32,27 € au 1er janvier 2027.",
-              "Depuis le 1er juillet 2026, un kiné peut attester des séances individuelles en vidéo, après au moins une séance en présence du patient et sans dépasser deux séances à distance de suite.",
-            ],
-            paragraphs: [],
-          },
-          {
-            heading: "Et les exercices entre les séances ?",
+            heading: "Que doit contenir la prescription du kiné ?",
             paragraphs: [
-              "Avec ou sans prescription, un programme suivi à la maison n'est pas une séance : n'attestez rien pour lui. EasyPhysio, que nous éditons, vous montre les séances faites et la douleur notée. Il est gratuit pour le kiné ; le patient paie son accès de {low} à {high} € par mois, plus le prix que vous fixez si vous en fixez un.",
-              "Vous êtes conventionné ? Demandez à votre union professionnelle ou à l'INAMI avant de fixer un prix, ou laissez-le à 0 €. L'application existe en français, en néerlandais, en anglais et en allemand. Prix des autres logiciels et règles du dossier patient : [notre page pour la Belgique](/logiciel-exercices-kine/belgique).",
+              "La nomenclature (article 7, la liste officielle des prestations de kinésithérapie) demande au moins ces mentions. Le patient peut les vérifier avant le premier rendez-vous.",
+            ],
+            bullets: [
+              "Nom et prénom du patient.",
+              "Nom, prénom et numéro INAMI du prescripteur.",
+              "Date et signature.",
+              "Nombre maximum de séances.",
+              "Diagnostic, ou éléments de diagnostic de l'affection à traiter.",
+              "Localisation anatomique, si le diagnostic ne la précise pas.",
+              "Date de début du traitement, si elle diffère de la date de prescription. Le traitement doit alors commencer dans les deux mois suivant la prescription pour être remboursé.",
+            ],
+          },
+          {
+            heading: "Combien de séances sont remboursées pour une pathologie courante ?",
+            paragraphs: [
+              "Pour les pathologies courantes, les séances de 30 minutes au cabinet sont limitées à 18 par année civile et par situation pathologique. Les 9 premières se portent en compte sous le code 567011, les 9 suivantes sous le code 560011, au même honoraire. Le kiné peut demander au médecin-conseil 18 séances de plus pour une nouvelle situation pathologique, au maximum deux fois dans l'année. Les pathologies lourdes et les listes Fa et Fb suivent d'autres règles.",
+            ],
+          },
+          {
+            heading: "Quel ticket modérateur en 2027 ?",
+            paragraphs: [
+              "La circulaire de l'INAMI du 24 décembre 2026 fixe l'honoraire d'une séance de 30 minutes au cabinet d'un kiné conventionné à partir du 1er janvier 2027 : 32,27 €. « BIM » désigne le bénéficiaire de l'intervention majorée.",
+              "Exemple : une patiente sans BIM fait 18 séances pour une entorse en 2027 chez un kiné conventionné. La mutualité paie 468,36 € et la patiente 112,50 €. C'est notre multiplication des montants officiels. Un kiné non conventionné peut demander davantage.",
+            ],
+            table: {
+              columns: ["Poste", "Honoraire", "Part du patient, sans BIM", "Part du patient, BIM"],
+              rows: [
+                ["Une séance", "32,27 €", "6,25 €", "2,50 €"],
+                ["18 séances", "580,86 €", "112,50 €", "45,00 €"],
+                ["Intake, une fois par an", "8,17 €", "rien", "rien"],
+              ],
+            },
+          },
+          {
+            heading: "Que dit le projet sur l'accès direct ?",
+            paragraphs: [
+              "Voici ce que la presse médicale belge en a rapporté les 11 et 20 septembre 2026. Le texte peut encore changer.",
+              "Le Cartel, un syndicat de médecins, demande un lien formel entre le kiné et une pratique de médecine générale, ou une place dans une équipe pluridisciplinaire. Nous n'avons trouvé aucune règle d'honoraire ou de remboursement pour les séances en accès direct.",
+            ],
+            table: {
+              columns: ["Sujet", "Projet"],
+              rows: [
+                ["Domaine", "Certaines affections musculosquelettiques, par exemple une entorse de la cheville ou un tennis elbow"],
+                ["Limite", "7 séances par an pour une même pathologie"],
+                ["Kinés", "Formation spécifique, rapportée comme un master en deux ans et deux ans d'expérience"],
+                ["Liste", "Tenue par le SPF Santé publique"],
+                ["Médecin généraliste", "S'il est connu, informé au début, pendant et à la fin"],
+              ],
+            },
+          },
+          {
+            heading: "Que faire en tant que kiné aujourd'hui ?",
+            paragraphs: [
+              "Pour les exercices entre les séances, voyez [comment envoyer des vidéos d'exercices au patient](/guides/envoyer-exercices-video-patient) et les [obligations MyCareNet de janvier 2027](/guides/kine-mycarenet-2027-belgique). Vous pouvez aussi comparer avec [l'accès direct en France](/guides/kine-sans-ordonnance-acces-direct).",
+              "Un programme à la maison n'est pas une séance et ne s'atteste pas comme telle. EasyPhysio, que nous éditons, montre les exercices cochés et la douleur notée. Il est gratuit pour le kiné ; le patient paie {low} à {high} € par mois, plus le prix que vous fixez si vous en fixez un. Il ne facture rien aux mutualités. Si vous êtes conventionné, renseignez-vous auprès de votre union professionnelle avant de fixer un prix, ou laissez-le à 0 €. Le détail est sur [notre page Belgique](/logiciel-exercices-kine/belgique).",
+              "Continuez à demander une prescription et surveillez le Moniteur belge. Message à envoyer à un patient qui pose la question :",
+            ],
+            bullets: [
+              "« L'accès direct est annoncé mais pas en vigueur. Pour que vos séances soient remboursées, apportez une prescription de votre médecin, avec le nombre de séances et le diagnostic. »",
             ],
           },
         ],
         sources: [
-          { label: "Le Spécialiste, 11 septembre 2026 : projet approuvé et transmis au Conseil d'État", url: "https://www.lespecialiste.be/fr/actualites/bij-milde-klachten-kan-je-binnenkort-zonder-voorschrift-naar-kinesist.html" },
-          { label: "Le Spécialiste, 20 septembre 2026 : position du Cartel", url: "https://www.lespecialiste.be/fr/actualites/socio-professionnel/acces-direct-a-la-kinesitherapie-le-cartel-veut-preserver-le-role-central-du-generaliste.html" },
-          { label: "INAMI : tarifs des kinésithérapeutes 2027 (PDF)", url: "https://www.inami.fgov.be/SiteCollectionDocuments/tarif_kinesitherapeutes_20270701.pdf" },
-          { label: "INAMI : prestations à distance", url: "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/kinesitherapeutes/kinesitherapeutes-prestations-a-distance" },
+          {
+            label: "INAMI : nomenclature, article 7, version au 1er janvier 2027 (PDF ; lu le 26/12/2026)",
+            url: "https://www.inami.fgov.be/SiteCollectionDocuments/nomenclatureart07_20270101_01.pdf",
+          },
+          {
+            label: "INAMI : circulaire des tarifs des kinésithérapeutes au 1er janvier 2027 (PDF ; lu le 26/12/2026)",
+            url: "https://www.inami.fgov.be/SiteCollectionDocuments/tarif_kinesitherapeutes_20270701.pdf",
+          },
+          {
+            label: "INAMI : prestations à distance (lu le 26/12/2026)",
+            url: "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/kinesitherapeutes/kinesitherapeutes-prestations-a-distance",
+          },
+          {
+            label: "Le Spécialiste, 11 septembre 2026 : projet approuvé et transmis au Conseil d'État (lu le 26/12/2026)",
+            url: "https://www.lespecialiste.be/fr/actualites/bij-milde-klachten-kan-je-binnenkort-zonder-voorschrift-naar-kinesist.html",
+          },
+          {
+            label: "Le Spécialiste, 20 septembre 2026 : position du Cartel (lu le 26/12/2026)",
+            url: "https://www.lespecialiste.be/fr/actualites/socio-professionnel/acces-direct-a-la-kinesitherapie-le-cartel-veut-preserver-le-role-central-du-generaliste.html",
+          },
         ],
       },
       en: {
-        title: "Physiotherapy without a prescription in Belgium: where does it stand in 2027?",
-        seoTitle: "Physio without a prescription in Belgium: 2027 status",
-        summary: "Not yet possible under the new scheme, as far as we know on 25 December 2026. The Council of Ministers approved a draft royal decree in September 2026, now with the Council of State for its opinion. We found no publication in the Belgian official gazette and no start date.",
+        title:
+          "Physiotherapy without a prescription in Belgium: where does it stand in 2027?",
+        seoTitle:
+          "Physio without a prescription in Belgium: 2027 status",
+        summary:
+          "No, you cannot yet have physiotherapy reimbursed without a prescription in Belgium. A draft royal decree for direct access was approved by the Council of Ministers and sent to the Council of State, but we found no publication and no start date on 26 December 2026. Until it is in force, compulsory insurance requires a medical prescription.",
         faq: [
-          { q: "Can I see a patient without a prescription from January 2027 under the new scheme?", a: "No, not until the decree is published and in force." },
-          { q: "Will every physiotherapist be able to?", a: "No. The draft limits it to physiotherapists who meet training and experience conditions." },
-          { q: "Does it cover every kind of pain?", a: "No, only certain musculoskeletal conditions." },
+          {
+            q: "Can a physiotherapist start preparing for direct access now?",
+            a: "You can check the training and experience conditions reported above, but wait for the published decree before relying on them.",
+          },
+          {
+            q: "Does the two-month rule apply to every prescription?",
+            a: "The nomenclature states it for prescriptions whose start date differs from the date they were written.",
+          },
+          {
+            q: "What happens after the 18 sessions?",
+            a: "A lower-fee code, 560055, exists for further sessions: €11.65 in 2027, of which the insurer pays €5.40 at the ordinary rate.",
+          },
+          {
+            q: "Can video sessions replace visits?",
+            a: "Since 1 July 2026, some individual sessions can be given by video, after at least one in-person session and never more than two remote ones in a row.",
+          },
+          {
+            q: "Is direct access coming in January 2027?",
+            a: "We found no date. The draft still has to be finalised and published.",
+          },
         ],
-        description: "Direct access to physiotherapy is not yet in force in Belgium. The draft royal decree, its conditions, the seven-session limit and today's rules.",
-        seoDescription: "Direct access to physiotherapy is not yet in force in Belgium. The draft royal decree, its conditions, the seven-session limit and today's rules.",
+        description:
+          "Direct access to physiotherapy is not yet in force in Belgium. What the draft royal decree says, what is reimbursed today and a worked 2027 patient share.",
+        seoDescription:
+          "Physio without a prescription in Belgium in 2027: not in force yet. The draft decree, the 7-session limit, today's reimbursement rules and a worked example.",
         sections: [
           {
-            heading: "What does the draft royal decree say?",
-            paragraphs: ["This is what the Belgian medical press reported in September 2026. The text may still change."],
+            heading: "Do you need a prescription in your case?",
+            paragraphs: [
+              "This is a summary of the sources at the end, not legal advice. INAMI (RIZIV in Dutch) is the national health and disability insurance institute.",
+            ],
             table: {
-              columns: ["", "Draft"],
+              columns: ["Situation", "Prescription needed?", "Reimbursed?"],
               rows: [
-                ["Scope", "Certain musculoskeletal conditions"],
-                ["Limit", "7 sessions a year for the same condition"],
-                ["Which physiotherapists", "Two-year master's degree and at least two years' experience, on a list kept by the federal health ministry"],
-                ["GP", "Informed at the start, during and at the end of treatment"],
+                ["Physiotherapy billed to compulsory insurance today", "Yes", "Yes, within the nomenclature rules"],
+                ["Intake fee at the first session of a prescribed treatment", "It must not be prescribed separately", "Yes, once per calendar year"],
+                ["Direct access under the draft decree", "No, for listed conditions only", "Not verified, and not in force"],
               ],
             },
           },
           {
-            heading: "What could still change?",
-            paragraphs: ["The Cartel, a doctors' union, wants a formal link between the physiotherapist and a general practice. We could not verify how direct access sessions would be reimbursed."],
-          },
-          {
-            heading: "What already applies in 2027?",
-            bullets: [
-              "A 30-minute session at the practice (code 560011) with a contracted physiotherapist goes to €32.27 on 1 January 2027.",
-              "Since 1 July 2026, physiotherapists can bill individual video sessions, after at least one in-person session and with no more than two remote sessions in a row.",
-            ],
-            paragraphs: [],
-          },
-          {
-            heading: "What about exercises between sessions?",
+            heading: "What must the prescription contain?",
             paragraphs: [
-              "With or without a prescription, a home programme is not a session, so do not bill it as one. EasyPhysio, which we make, shows you which sessions were done and the pain score. It is free for the physiotherapist; the patient pays €{low} to €{high} a month for access, plus your own price if you set one.",
-              "Under contract with the national insurer? Ask your professional body or INAMI before setting a price, or leave it at €0. The app is in French, Dutch, English and German. Prices and patient record rules are on [our Belgium page, in French](/logiciel-exercices-kine/belgique).",
+              "The nomenclature (article 7, the official list of physiotherapy services) asks for at least these points. Patients can check them before the first appointment.",
+            ],
+            bullets: [
+              "Patient's first name and surname.",
+              "Prescriber's name and INAMI number.",
+              "Date and signature.",
+              "Maximum number of sessions.",
+              "Diagnosis, or the diagnostic elements of the condition to treat.",
+              "Where on the body the problem is, if the diagnosis does not say.",
+              "Start date of treatment, if it differs from the prescription date. Treatment must then begin within two months of the prescription date to be reimbursed.",
+            ],
+          },
+          {
+            heading: "How many sessions are reimbursed for a common condition?",
+            paragraphs: [
+              "For common conditions, sessions of 30 minutes at the practice are limited to 18 per calendar year and per condition. The first 9 are billed under code 567011, the next 9 under code 560011, at the same fee. The physiotherapist can ask the insurer's advising doctor for 18 more for a new condition, at most twice in the year. Heavy pathologies and the Fa and Fb lists follow other rules.",
+            ],
+          },
+          {
+            heading: "How much does a patient pay in 2027?",
+            paragraphs: [
+              "INAMI's circular of 24 December 2026 gives the fee for a 30-minute session at a contracted practice from 1 January 2027: €32.27. \"Preferential regime\" means the increased reimbursement for people with low incomes.",
+              "Example: an ordinary insured patient has 18 sessions for one sprain in 2027 with a contracted physiotherapist. The insurer pays €468.36 and the patient €112.50. This is our multiplication of the official figures. A physiotherapist who is not under contract may charge more.",
+            ],
+            table: {
+              columns: ["Item", "Fee", "Patient share, ordinary", "Patient share, preferential"],
+              rows: [
+                ["One session", "€32.27", "€6.25", "€2.50"],
+                ["18 sessions", "€580.86", "€112.50", "€45.00"],
+                ["Intake, once a year", "€8.17", "nothing", "nothing"],
+              ],
+            },
+          },
+          {
+            heading: "What does the draft say about direct access?",
+            paragraphs: [
+              "This is what the Belgian medical press reported on 11 and 20 September 2026. The text may still change.",
+              "The doctors' union Le Cartel wants a formal link between the physiotherapist and a general practice, or a place in a multidisciplinary team. We found no fee or reimbursement rule for direct access sessions.",
+            ],
+            table: {
+              columns: ["Topic", "Draft"],
+              rows: [
+                ["Scope", "Certain musculoskeletal conditions, such as an ankle sprain or tennis elbow"],
+                ["Limit", "7 sessions a year for the same condition"],
+                ["Physiotherapists", "Specific training, reported as a two-year master's degree and two years' experience"],
+                ["List", "Kept by the federal public health department"],
+                ["GP", "If known, informed at the start, during and at the end"],
+              ],
+            },
+          },
+          {
+            heading: "What should physiotherapists do now?",
+            paragraphs: [
+              "For exercises between sessions, see [how to send exercise videos to patients](/guides/envoyer-exercices-video-patient) and the [MyCareNet obligations from January 2027](/guides/kine-mycarenet-2027-belgique). You can also compare with [direct access in France](/guides/kine-sans-ordonnance-acces-direct).",
+              "A home programme is not a session and is not billed as one. EasyPhysio, which we make, shows which exercises were marked done and the pain noted. It is free for the physiotherapist; the patient pays €{low} to €{high} a month, plus any price you set. It does not bill insurers. If you are under contract, check with your professional body before setting a price, or leave it at €0. Details are on [our Belgium page, in French](/logiciel-exercices-kine/belgique).",
+              "Keep asking for a prescription and watch the Belgian official gazette. A message you can send a patient who asks:",
+            ],
+            bullets: [
+              "\"Direct access is announced but not in force. For your sessions to be reimbursed, please bring a prescription from your doctor, with the number of sessions and the diagnosis.\"",
             ],
           },
         ],
         sources: [
-          { label: "Le Spécialiste, 11 September 2026: draft approved and sent to the Council of State (in French)", url: "https://www.lespecialiste.be/fr/actualites/bij-milde-klachten-kan-je-binnenkort-zonder-voorschrift-naar-kinesist.html" },
-          { label: "Le Spécialiste, 20 September 2026: the Cartel's position (in French)", url: "https://www.lespecialiste.be/fr/actualites/socio-professionnel/acces-direct-a-la-kinesitherapie-le-cartel-veut-preserver-le-role-central-du-generaliste.html" },
-          { label: "INAMI: physiotherapy rates 2027 (PDF, in French)", url: "https://www.inami.fgov.be/SiteCollectionDocuments/tarif_kinesitherapeutes_20270701.pdf" },
-          { label: "INAMI: remote sessions (in French)", url: "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/kinesitherapeutes/kinesitherapeutes-prestations-a-distance" },
+          {
+            label: "INAMI: nomenclature article 7, version from 1 January 2027 (PDF, in French; read 26/12/2026)",
+            url: "https://www.inami.fgov.be/SiteCollectionDocuments/nomenclatureart07_20270101_01.pdf",
+          },
+          {
+            label: "INAMI: circular with physiotherapy rates from 1 January 2027 (PDF, in French; read 26/12/2026)",
+            url: "https://www.inami.fgov.be/SiteCollectionDocuments/tarif_kinesitherapeutes_20270701.pdf",
+          },
+          {
+            label: "INAMI: remote sessions (in French; read 26/12/2026)",
+            url: "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/kinesitherapeutes/kinesitherapeutes-prestations-a-distance",
+          },
+          {
+            label: "Le Spécialiste, 11 September 2026: draft approved and sent to the Council of State (in French; read 26/12/2026)",
+            url: "https://www.lespecialiste.be/fr/actualites/bij-milde-klachten-kan-je-binnenkort-zonder-voorschrift-naar-kinesist.html",
+          },
+          {
+            label: "Le Spécialiste, 20 September 2026: Le Cartel's position (in French; read 26/12/2026)",
+            url: "https://www.lespecialiste.be/fr/actualites/socio-professionnel/acces-direct-a-la-kinesitherapie-le-cartel-veut-preserver-le-role-central-du-generaliste.html",
+          },
         ],
       },
     },
@@ -6750,118 +9371,264 @@ export const GUIDES: Guide[] = [
     slug: "kine-mycarenet-2027-belgique",
     audience: "kine",
     published: "2026-12-25",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     text: {
       fr: {
-        title: "Kinés en Belgique : ce qui devient obligatoire au 1er janvier 2027",
-        seoTitle: "eAttest, eFact, eAgreement : kinés au 1er janvier 2027",
-        summary: "À partir du 1er janvier 2027, les kinés doivent utiliser quatre services MyCareNet : eFact, eAttest, eAgreement et Member Data. Ceux qui ont 67 ans ou plus à cette date en sont dispensés.",
-        description: "eFact, eAttest, eAgreement et Member Data deviennent obligatoires pour les kinés belges : à quoi sert chaque service, qui est dispensé, quoi vérifier.",
-        seoDescription: "eFact, eAttest, eAgreement et Member Data deviennent obligatoires le 1er janvier 2027 pour les kinés. Qui est dispensé, ce qu'il faut vérifier.",
+        title:
+          "Kinés en Belgique : ce qui devient obligatoire au 1er janvier 2027",
+        seoTitle:
+          "eAttest, eFact, eAgreement : kinés au 1er janvier 2027",
+        summary:
+          "À partir du 1er janvier 2027, les kinés belges doivent utiliser quatre services MyCareNet pour les patients dont les soins sont remboursés par l'assurance obligatoire : eFact, eAttest, eAgreement et Member Data. Les kinés de 67 ans ou plus à cette date sont dispensés, et aucune dérogation individuelle n'est prévue.",
+        description:
+          "eFact, eAttest, eAgreement et Member Data deviennent obligatoires pour les kinés belges : délais, dispenses, quoi vérifier et la prime télématique.",
+        seoDescription:
+          "MyCareNet obligatoire pour les kinés belges au 1er janvier 2027 : à quoi servent eFact, eAttest, eAgreement et Member Data, délais et qui est dispensé.",
         faq: [
-          { q: "eAttest est-il obligatoire en tiers payant ?", a: "Non. L'INAMI indique qu'eAttest sera obligatoire si vous n'appliquez pas le tiers payant. Le tiers payant passe par eFact." },
-          { q: "Puis-je envoyer l'attestation par eAttest et remettre aussi un papier ?", a: "Non, pas pour la même prestation : l'INAMI l'interdit." },
-          { q: "Que risque-t-on sans ces services ?", a: "Les deux pages de l'INAMI citées plus bas, lues le 25 décembre 2026, n'indiquent pas de sanction." },
+          {
+            q: "eAttest est-il obligatoire en tiers payant ?",
+            a: "Non. L'INAMI indique qu'eAttest est obligatoire quand vous n'appliquez pas le tiers payant. Le tiers payant passe par eFact.",
+          },
+          {
+            q: "Puis-je envoyer une eAttest et remettre aussi une attestation papier ?",
+            a: "Pas pour la même prestation.",
+          },
+          {
+            q: "La date a-t-elle été reportée ?",
+            a: "Nous n'avons trouvé aucun report sur les pages de l'INAMI le 26 décembre 2026.",
+          },
+          {
+            q: "Que faire si le réseau tombe en panne ?",
+            a: "Cela ne vous dispense que si la panne répond à la définition de la force majeure. Demandez à l'assistance de votre logiciel et gardez une trace.",
+          },
+          {
+            q: "Ces obligations valent-elles pour les prestations non remboursées ?",
+            a: "La formulation de l'INAMI vise les patients dont les soins sont remboursés par l'assurance obligatoire.",
+          },
         ],
         sections: [
           {
-            heading: "Quels services, et pour quoi ?",
-            paragraphs: ["D'après l'INAMI, pages lues le 25 décembre 2026. Jusqu'au 31 décembre, eAttest reste volontaire."],
+            heading: "Quels services, et quand les utiliser ?",
+            paragraphs: [
+              "MyCareNet est l'échange électronique sécurisé avec les mutualités. Quatre services sont concernés. Ceci est un résumé des pages de l'INAMI, pas un conseil juridique.",
+            ],
             table: {
-              columns: ["Service", "Quand il vous concerne"],
+              columns: ["Service", "À quoi il sert", "Quand il vous concerne", "Délai ou précision"],
               rows: [
-                ["eFact", "Facturation en tiers payant"],
-                ["eAttest", "Attestation de soins quand vous n'appliquez pas le tiers payant"],
-                ["eAgreement", "Demandes d'accord"],
-                ["Member Data", "Consultation des données d'assurabilité du patient"],
+                ["eFact", "Facturation électronique en tiers payant", "La mutualité vous paie directement", "Envoi dans les deux mois"],
+                ["eAttest", "Attestation de soins électronique", "Le patient vous paie, sans tiers payant", "Créée le jour de la séance, patient présent"],
+                ["eAgreement", "Notifications et demandes d'accord aux médecins-conseils", "Les traitements qui en demandent", "Maisons médicales à l'acte : pas obligatoire tant qu'aucun outil n'existe"],
+                ["Member Data", "Données d'assurabilité du patient", "Avant de facturer", "Obligatoire à la même date"],
               ],
             },
           },
           {
             heading: "Qui est dispensé ?",
+            paragraphs: [
+              "Selon l'INAMI, ce sont les seuls cas.",
+            ],
             bullets: [
               "Les kinés âgés de 67 ans ou plus au 1er janvier 2027.",
-              "Au cas par cas : facturation hors du cabinet quand l'électronique est techniquement impossible, ou force majeure.",
-              "Les kinés hospitaliers qui facturent par le système central de l'hôpital.",
+              "Au cas par cas, la facturation hors du cabinet quand l'électronique est techniquement impossible.",
+              "La force majeure. Une panne de logiciel ou de réseau ne compte que si elle répond à cette définition.",
+              "La facturation centrale des hôpitaux.",
             ],
-            paragraphs: ["En dehors de ces situations, l'INAMI n'accorde aucune dérogation individuelle. Dans ces cas, le papier reste possible."],
+          },
+          {
+            heading: "Que faire en cas d'erreur avec eAttest ?",
+            paragraphs: [
+              "Une fois le numéro de reçu attribué, l'attestation ne peut plus être modifiée. Vous pouvez l'annuler le jour même. Ensuite, la correction passe par une nouvelle eFact ou une attestation papier. Pour eFact, l'INAMI évoque une amende administrative possible en cas d'envoi tardif, sans en donner le montant.",
+            ],
+          },
+          {
+            heading: "Que remettre au patient ?",
+            paragraphs: [
+              "Le patient reçoit un document justificatif qui montre l'honoraire total, la part couverte par la mutualité et le numéro de reçu, sur papier ou via l'eBox avec son accord. Il est gratuit. L'INAMI demande d'en garder une copie 10 ans, à partir de l'exercice 2023. En cas de justificatif manquant, la page mentionne une amende de 50 € par assuré, plafonnée à 5 000 €.",
+            ],
+          },
+          {
+            heading: "La prime télématique : combien et pour qui ?",
+            paragraphs: [
+              "L'INAMI verse une prime télématique de 800 € par an. Il faut être conventionné toute l'année, réaliser au moins 500 prestations dans l'année (condition levée l'année de la première inscription et la suivante) et utiliser un logiciel agréé. Pour 2025, la demande était ouverte du 28 août au 30 novembre 2026 via ProSanté.",
+              "Ces trois profils sont des exemples inventés.",
+            ],
+            table: {
+              columns: ["Exemple", "Prestations de l'année", "Prime"],
+              rows: [
+                ["Cabinet à temps plein, conventionné toute l'année, logiciel agréé", "1 400", "800 €"],
+                ["Temps partiel, troisième année d'inscription", "420", "aucune, sous 500"],
+                ["Première année d'inscription", "120", "800 € si les autres conditions sont remplies"],
+              ],
+            },
           },
           {
             heading: "Que vérifier avant le 1er janvier ?",
-            bullets: [
-              "Demandez à l'éditeur de votre logiciel s'il gère les quatre services, et depuis quelle version.",
-              "Faites un essai avec votre certificat eHealth avant le premier jour de soins de janvier.",
-              "Décidez à l'avance quoi faire en cas de panne.",
+            paragraphs: [
+              "L'INAMI n'a pas de service d'assistance jour et nuit et renvoie d'abord vers l'assistance de votre logiciel. Testez ensuite un cas de chaque type le premier jour ouvrable, et décidez à l'avance quoi faire si ça échoue.",
+              "Pour les tarifs et les prescriptions à la même date, voyez [la kiné sans prescription en Belgique](/guides/kine-sans-prescription-belgique).",
+              "Envoyez à l'éditeur de votre logiciel un message comme celui-ci :",
             ],
-            paragraphs: [],
+            bullets: [
+              "« Gérez-vous eFact, eAttest, eAgreement et Member Data pour les kinés ? Depuis quelle version ? Comment annuler une eAttest le jour même ? Qui appeler en cas de panne ? »",
+            ],
           },
           {
             heading: "Et les programmes d'exercices ?",
             paragraphs: [
-              "Ces obligations concernent la facturation, pas les exercices à domicile. EasyPhysio, que nous éditons, ne facture rien aux mutuelles et ne remplace pas votre logiciel de cabinet : il sert à envoyer un programme d'exercices filmés et à voir si le patient le suit. Il est gratuit pour le kiné ; le patient paie son accès de {low} à {high} € par mois, plus le prix que vous fixez, que vous pouvez laisser à 0 €.",
-              "[Voir la démo](/demo) ou [notre page pour la Belgique](/logiciel-exercices-kine/belgique).",
+              "Ces obligations concernent la facturation. EasyPhysio, que nous éditons, ne facture rien aux mutualités et ne remplace pas votre logiciel de cabinet. Il sert à [envoyer des exercices en vidéo](/guides/envoyer-exercices-video-patient) et à [voir si le patient les fait](/guides/savoir-si-patient-fait-ses-exercices). Il est gratuit pour le kiné ; le patient paie son accès de {low} à {high} € par mois, plus le prix que vous fixez, que vous pouvez laisser à 0 €. L'application existe en français, en anglais, en allemand, en néerlandais et en japonais ; [voir la démo](/demo). Le détail est sur [notre page Belgique](/logiciel-exercices-kine/belgique).",
             ],
           },
         ],
         sources: [
-          { label: "INAMI : MyCareNet pour les kinésithérapeutes (lu le 25 décembre 2026)", url: "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/kinesitherapeutes/mycarenet-pour-les-kinesitherapeutes" },
-          { label: "INAMI : attester les soins avec eAttest (lu le 25 décembre 2026)", url: "https://www.inami.fgov.be/fr/professionnels/info-pour-tous/attester-les-soins-de-maniere-electronique-avec-eattest" },
+          {
+            label: "INAMI : MyCareNet pour les kinésithérapeutes (lu le 26/12/2026)",
+            url: "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/kinesitherapeutes/mycarenet-pour-les-kinesitherapeutes",
+          },
+          {
+            label: "INAMI : questions fréquentes sur les services obligatoires (lu le 26/12/2026)",
+            url: "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/kinesitherapeutes/mycarenet-pour-les-kinesitherapeutes/kinesitherapeutes-utilisation-obligatoire-des-services-electroniques-securises-eagreement-efact-eattest-et-member-data-de-mycarenet-questions-frequemment-posees",
+          },
+          {
+            label: "INAMI : attester les soins avec eAttest (lu le 26/12/2026)",
+            url: "https://www.inami.fgov.be/fr/professionnels/info-pour-tous/attester-les-soins-de-maniere-electronique-avec-eattest",
+          },
+          {
+            label: "INAMI : remettre un document justificatif au patient (lu le 26/12/2026)",
+            url: "https://www.inami.fgov.be/fr/professionnels/info-pour-tous/remettre-un-document-justificatif-au-patient",
+          },
+          {
+            label: "INAMI : prime télématique (lu le 26/12/2026)",
+            url: "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/kinesitherapeutes/prime-telematique",
+          },
         ],
       },
       en: {
-        title: "Physiotherapists in Belgium: what becomes compulsory on 1 January 2027",
-        seoTitle: "MyCareNet: compulsory for Belgian physios from 2027",
-        summary: "From 1 January 2027, physiotherapists must use four MyCareNet services: eFact, eAttest, eAgreement and Member Data. Those aged 67 or over on that date are exempt.",
-        description: "eFact, eAttest, eAgreement and Member Data become compulsory for Belgian physiotherapists: what each does, who is exempt, what to check.",
-        seoDescription: "eFact, eAttest, eAgreement and Member Data are compulsory for Belgian physios from 1 January 2027. Who is exempt and what to check.",
+        title:
+          "Physiotherapists in Belgium: what becomes compulsory on 1 January 2027",
+        seoTitle:
+          "MyCareNet: compulsory for Belgian physios from 2027",
+        summary:
+          "From 1 January 2027, physiotherapists in Belgium must use four MyCareNet services for patients covered by compulsory health insurance: eFact, eAttest, eAgreement and Member Data. Physiotherapists aged 67 or over on that date are exempt, and there is no individual exemption.",
+        description:
+          "eFact, eAttest, eAgreement and Member Data become compulsory for Belgian physiotherapists: deadlines, exemptions, what to check and the telematics bonus.",
+        seoDescription:
+          "MyCareNet becomes compulsory for Belgian physios on 1 January 2027: what eFact, eAttest, eAgreement and Member Data do, deadlines and who is exempted.",
         faq: [
-          { q: "Is eAttest compulsory under third-party payment?", a: "No. The health insurance institute (INAMI) says eAttest is compulsory if you do not apply third-party payment. Third-party billing goes through eFact." },
-          { q: "Can I send the certificate by eAttest and also hand over a paper one?", a: "No, not for the same treatment: INAMI forbids it." },
-          { q: "What happens without these services?", a: "The two INAMI pages cited below, read on 25 December 2026, state no penalty." },
+          {
+            q: "Is eAttest compulsory under third-party payment?",
+            a: "No. INAMI says eAttest is compulsory when you do not apply third-party payment. Third-party billing goes through eFact.",
+          },
+          {
+            q: "Can I send an eAttest and also hand over a paper certificate?",
+            a: "Not for the same treatment.",
+          },
+          {
+            q: "Has the date been postponed?",
+            a: "We found no postponement on the INAMI pages on 26 December 2026.",
+          },
+          {
+            q: "What if my network is down on the day?",
+            a: "It only exempts you if it meets the definition of force majeure. Ask your software helpdesk how to proceed and keep a trace.",
+          },
+          {
+            q: "Do these obligations apply to non-reimbursed services?",
+            a: "INAMI's wording concerns patients whose care is reimbursed by compulsory insurance.",
+          },
         ],
         sections: [
           {
-            heading: "Which services, and for what?",
-            paragraphs: ["According to INAMI, pages read on 25 December 2026. Until 31 December, eAttest is still voluntary."],
+            heading: "Which four services, and when do you need them?",
+            paragraphs: [
+              "MyCareNet is the secure electronic exchange with the mutual insurers. INAMI (RIZIV in Dutch) is the national health and disability insurance institute. Four services are concerned. This is a summary of its pages, not legal advice.",
+            ],
             table: {
-              columns: ["Service", "When it applies to you"],
+              columns: ["Service", "What it does", "When you need it", "Deadline or detail"],
               rows: [
-                ["eFact", "Third-party payment billing"],
-                ["eAttest", "Treatment certificate when you do not apply third-party payment"],
-                ["eAgreement", "Requests for approval"],
-                ["Member Data", "Looking up the patient's insurance status"],
+                ["eFact", "Electronic billing under third-party payment", "The mutual insurer pays you directly", "Send within two months"],
+                ["eAttest", "Electronic certificate of care", "The patient pays you and you do not apply third-party payment", "Created on the day of the session, patient present"],
+                ["eAgreement", "Notifications and approval requests to the insurer's advising doctors", "Treatments that need them", "Fee-for-service medical centres: not required until a tool exists"],
+                ["Member Data", "The patient's insurance status", "Before billing", "Compulsory from the same date"],
               ],
             },
           },
           {
             heading: "Who is exempt?",
-            bullets: [
-              "Physiotherapists aged 67 or over on 1 January 2027.",
-              "Case by case: billing outside your practice when electronic billing is technically impossible, or force majeure.",
-              "Hospital physiotherapists who bill through the hospital's central system.",
+            paragraphs: [
+              "According to INAMI, these are the only cases.",
             ],
-            paragraphs: ["Outside these situations, INAMI grants no individual exemption. In these cases paper is still possible."],
+            bullets: [
+              "Physiotherapists who are 67 or older on 1 January 2027.",
+              "Occasional cases where you bill outside your practice and electronic billing is technically impossible.",
+              "Force majeure. A software or network failure only counts if it meets that legal definition.",
+              "Hospital central billing.",
+            ],
+          },
+          {
+            heading: "What happens if you make a mistake with eAttest?",
+            paragraphs: [
+              "Once a receipt number has been issued, the certificate cannot be changed. You can cancel it on the same day. Later, you correct it with a new eFact or a paper certificate. For eFact, INAMI mentions a possible administrative fine for late sending, without stating the amount.",
+            ],
+          },
+          {
+            heading: "What must you give the patient?",
+            paragraphs: [
+              "The patient receives a supporting document showing the total fee, what the insurer covers and the receipt number, on paper or through eBox if they agree. It is free. INAMI asks you to keep a copy for 10 years, from the 2023 accounting year. For a missing supporting document, the page states a fine of €50 per insured person, up to €5,000.",
+            ],
+          },
+          {
+            heading: "Is there money for going digital?",
+            paragraphs: [
+              "INAMI pays a telematics bonus of €800 a year. The conditions: be a contracted physiotherapist for the whole year, deliver at least 500 services in the year (waived for the year of first registration and the following one) and use approved software. For 2025, claims were open from 28 August to 30 November 2026 through ProSanté.",
+              "These three profiles are invented examples.",
+            ],
+            table: {
+              columns: ["Example", "Sessions in the year", "Bonus"],
+              rows: [
+                ["Full-time practice, contracted all year, approved software", "1,400", "€800"],
+                ["Part-time practice, third year of registration", "420", "none, below 500"],
+                ["First year of registration", "120", "€800 if the other conditions are met"],
+              ],
+            },
           },
           {
             heading: "What should you check before 1 January?",
-            bullets: [
-              "Ask your software publisher whether it handles all four services, and from which version.",
-              "Run a test with your eHealth certificate before your first day of treatment in January.",
-              "Decide in advance what to do if something fails.",
+            paragraphs: [
+              "INAMI has no round-the-clock helpdesk and asks you to contact your software helpdesk first. Then try one session of each type on the first working day, and decide what you will do if something fails.",
+              "For what changes in fees and prescriptions at the same date, see [physiotherapy without a prescription in Belgium](/guides/kine-sans-prescription-belgique).",
+              "Send your software publisher a message like this:",
             ],
-            paragraphs: [],
+            bullets: [
+              "\"Do you handle eFact, eAttest, eAgreement and Member Data for physiotherapists? From which version? How do I cancel an eAttest the same day? Who do I call if it fails?\"",
+            ],
           },
           {
-            heading: "What about exercise programmes?",
+            heading: "Does this cover exercise programmes?",
             paragraphs: [
-              "These rules are about billing, not home exercises. EasyPhysio, which we make, bills nothing to insurers and does not replace your practice software: it sends a programme of filmed exercises and shows whether the patient follows it. It is free for the physiotherapist; the patient pays €{low} to €{high} a month for access, plus your own price, which you can leave at €0.",
-              "[Try the demo](/demo). The app is in French, Dutch, English and German.",
+              "No. These rules are about billing. EasyPhysio, which we make, bills nothing to insurers and does not replace your practice software. It sends [exercise videos to patients](/guides/envoyer-exercices-video-patient) and shows [whether they do them](/guides/savoir-si-patient-fait-ses-exercices). It is free for the physiotherapist; the patient pays €{low} to €{high} a month for access, plus your own price, which you can leave at €0. The app is in English, French, German, Dutch and Japanese; [try the demo](/demo). Details are on [our Belgium page, in French](/logiciel-exercices-kine/belgique).",
             ],
           },
         ],
         sources: [
-          { label: "INAMI: MyCareNet for physiotherapists (in French, read 25 December 2026)", url: "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/kinesitherapeutes/mycarenet-pour-les-kinesitherapeutes" },
-          { label: "INAMI: certifying treatment with eAttest (in French, read 25 December 2026)", url: "https://www.inami.fgov.be/fr/professionnels/info-pour-tous/attester-les-soins-de-maniere-electronique-avec-eattest" },
+          {
+            label: "INAMI: MyCareNet for physiotherapists (in French; read 26/12/2026)",
+            url: "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/kinesitherapeutes/mycarenet-pour-les-kinesitherapeutes",
+          },
+          {
+            label: "INAMI: frequently asked questions on the compulsory services (in French; read 26/12/2026)",
+            url: "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/kinesitherapeutes/mycarenet-pour-les-kinesitherapeutes/kinesitherapeutes-utilisation-obligatoire-des-services-electroniques-securises-eagreement-efact-eattest-et-member-data-de-mycarenet-questions-frequemment-posees",
+          },
+          {
+            label: "INAMI: certifying care with eAttest (in French; read 26/12/2026)",
+            url: "https://www.inami.fgov.be/fr/professionnels/info-pour-tous/attester-les-soins-de-maniere-electronique-avec-eattest",
+          },
+          {
+            label: "INAMI: the supporting document for the patient (in French; read 26/12/2026)",
+            url: "https://www.inami.fgov.be/fr/professionnels/info-pour-tous/remettre-un-document-justificatif-au-patient",
+          },
+          {
+            label: "INAMI: telematics bonus (in French; read 26/12/2026)",
+            url: "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/kinesitherapeutes/prime-telematique",
+          },
         ],
       },
     },

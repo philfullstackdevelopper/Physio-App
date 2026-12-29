@@ -89,7 +89,7 @@
     "createFreeAccount": "Créer mon compte gratuit",
     "joinWaitlist": "Rejoindre la liste d'attente",
     "footnote": "Inscription gratuite, sans engagement, patients illimités. Vous ne payez jamais EasyPhysio.",
-    "pilot": "Phase pilote : accès gratuit pour vos patients jusqu'au {date}, sans carte bancaire. Vos honoraires démarrent ensuite.",
+    "pilot": "1 mois gratuit pour chaque patient inscrit jusqu'au {date}, annulable à tout moment.",
     "patientPaysAfterPilot": "Ensuite, chaque patient paie de {low} à {high} € par mois selon son engagement, en deux parts :"
   },
   "faq": {
@@ -112,7 +112,7 @@
     "q7": "Je suis praticien : comment essayer avec mes patients ?",
     "a7Open": "Créez votre compte praticien, composez un premier programme depuis la bibliothèque d'exercices, connectez votre compte Stripe pour être payé directement par vos patients, puis invitez-les. Ils recevront leur accès sans rien installer d'autre que l'app sur leur téléphone.",
     "a7Waitlist": "EasyPhysio est en phase de test : inscrivez-vous sur la liste d'attente en bas de cette page, nous vous écrivons à l'ouverture. Ensuite, créez votre compte praticien, composez un premier programme depuis la bibliothèque d'exercices, connectez votre compte Stripe pour être payé directement par vos patients, puis invitez-les. Ils recevront leur accès sans rien installer d'autre que l'app sur leur téléphone.",
-    "a6Pilot": "Accès gratuit pour les patients jusqu'au {date} : rien à payer, aucune carte bancaire demandée. Ensuite :"
+    "a6Pilot": "Le premier mois est gratuit pour tout patient inscrit jusqu'au {date}, annulable à tout moment. La carte est demandée à l'inscription et rien n'est prélevé avant la fin du mois gratuit. En détail :"
   },
   "testimonials": {
     "julien": {
@@ -149,8 +149,7 @@
     "rowDemos": "Démonstrations et consignes claires",
     "rowTracking": "Suivi de l'évolution par le kiné",
     "rowPain": "Signalement de douleur en temps réel",
-    "rowRemote": "Ajustement du programme à distance",
-    "total": "Score total"
+    "rowRemote": "Ajustement du programme à distance"
   },
   "waitlist": {
     "thanks": "Merci, c'est noté. Nous vous écrirons dès le lancement.",
@@ -216,8 +215,8 @@
     "homeAria": "EasyPhysio — accueil"
   },
   "guides": {
-    "metaTitle": "Guides pour kinés et patients",
-    "metaDescription": "Guides EasyPhysio : logiciel d'exercices kiné gratuit, comparatif des prix, kiné du sport, suivi à domicile, HDS, exercices à la maison.",
+    "metaTitle": "Guides pour kinés : logiciels, tarifs, patients",
+    "metaDescription": "Guides pour kinés et patients, avec sources et dates : logiciels d'exercices et leurs prix, cotations, remboursement, suivi à domicile, données de santé.",
     "title": "Guides",
     "intro": "Des explications simples sur le suivi des exercices entre deux séances de kiné, pour les praticiens comme pour leurs patients.",
     "forKine": "Pour les kinés",
@@ -477,6 +476,9 @@
     "dep": {
       "metaTitle": "Kinés {name} ({code}) : nombre et densité 2026",
       "metaDescription": "{name} ({code}) : {count} kinés au 1er janvier 2026, {density} pour 100 000 habitants (France : {national}). Évolution depuis 2017, comparaison régionale.",
+      "metaTitleLong": "Kinés {name} ({code}) : nombre, densité et évolution 2026",
+      "metaSource": "Source : DREES et Insee.",
+      "metaSourceShort": "Données DREES.",
       "breadcrumb": "Chiffres des kinés",
       "heading": "Kinés {name} ({code}) : les chiffres 2026",
       "intro": "{name} ({code}, région {region}) : {count} masseurs-kinésithérapeutes au 1er janvier 2026, soit {density} pour 100 000 habitants. La moyenne en France est de {national} pour 100 000.",
@@ -521,7 +523,7 @@
   },
   "kineCall": {
     "metaTitle": "Réserver un premier appel de 10 minutes",
-    "metaDescription": "Choisissez un jour et une heure : en 10 minutes, on monte avec vous le programme d'exercices d'un de vos patients. Gratuit pour le kiné.",
+    "metaDescription": "Choisissez un jour et une heure : en 10 minutes, on monte avec vous le programme d'exercices à domicile d'un de vos patients. C'est gratuit pour le kiné.",
     "title": "Réservez un premier appel.",
     "lead": "Philippe, le fondateur d'EasyPhysio, monte avec vous le programme d'un de vos patients. Vous raccrochez, il est prêt à envoyer. C'est gratuit.",
     "form": {
@@ -564,7 +566,7 @@
     "questions": {
       "pay": {
         "q": "Qui paie ?",
-        "aPilot": "Personne jusqu'au {date}. Ensuite, le patient paie son accès à EasyPhysio, de {low} à {high} par mois selon son engagement. Vous fixez librement le prix de votre programme, 0 € compris, et nous ne prenons rien dessus.",
+        "aPilot": "Le premier mois est gratuit pour chaque patient inscrit jusqu'au {date}. Ensuite, le patient paie son accès à EasyPhysio, de {low} à {high} par mois selon son engagement. Vous fixez librement le prix de votre programme, 0 € compris, et nous ne prenons rien dessus.",
         "a": "Le patient paie son accès à EasyPhysio, de {low} à {high} par mois selon son engagement. Vous fixez librement le prix de votre programme, 0 € compris, et nous ne prenons rien dessus."
       },
       "legal": {
@@ -678,10 +680,10 @@
   },
   "productPricing": {
     "metaTitle": "Tarifs EasyPhysio 2026 : gratuit pour le kiné",
-    "metaDescription": "0 € pour le kiné, sans abonnement ni limite de patients. Ce que paie le patient, offre par offre, et ce que touche le kiné. Prix en euros, à jour.",
+    "metaDescription": "0 € pour le kiné, sans abonnement ni limite de patients. Ce que paie le patient, offre par offre, et ce que touche le kiné. Prix en euros, tenus à jour.",
     "title": "Combien coûte EasyPhysio ?",
     "answer": "EasyPhysio est gratuit pour le kiné : 0 €, sans abonnement ni limite de patients. Le patient paie son accès, {low} € à {high} € par mois selon l'engagement, plus le programme de son kiné, au prix que celui-ci fixe ({kine} € par défaut).",
-    "pilot": "Phase pilote : jusqu'au {date}, l'accès est gratuit pour tous les patients, sans carte bancaire. Les prix ci-dessous s'appliquent ensuite.",
+    "pilot": "Offre en cours : premier mois gratuit pour chaque patient inscrit jusqu'au {date}, annulable à tout moment. Les prix ci-dessous s'appliquent ensuite.",
     "demo": "Essayer la démo",
     "account": "Créer un compte",
     "updated": "Prix vérifiés le {date}",
@@ -727,7 +729,7 @@
     }
   },
   "handouts": {
-    "metaTitle": "Fiches patients kiné à imprimer : 4 PDF gratuits pour votre cabinet",
+    "metaTitle": "Fiches patients kiné à imprimer : 4 PDF gratuits (2026)",
     "metaDescription": "Premier rendez-vous, notes de séance, suivi d'exercices, carnet de douleur : quatre PDF à imprimer ou à mettre sur le site de votre cabinet. Sans inscription.",
     "title": "Quatre fiches patients à imprimer ou à mettre sur le site de votre cabinet",
     "answer": "Vos patients préparent leur premier rendez-vous, notent ce qu'ils doivent faire chez eux et reviennent avec leurs questions. Les quatre PDF sont gratuits, sans inscription, et vous pouvez les proposer sur votre propre site.",
@@ -786,10 +788,10 @@
   },
   "productAbout": {
     "metaTitle": "EasyPhysio, c'est quoi ? Prix, avis et données de santé",
-    "metaDescription": "Application de suivi à domicile pour kinés, ouverte depuis novembre 2026. Prix, hébergement HDS en France, avis, éditeur et limites, en une page.",
+    "metaDescription": "Application de suivi à domicile pour kinés, ouverte depuis novembre 2026. Prix, hébergement HDS en France, avis, éditeur et limites, le tout en une page.",
     "title": "EasyPhysio, c'est quoi ?",
     "answer": "EasyPhysio est une application web française qui permet au kiné de prescrire des exercices en vidéo et de suivre ce que son patient fait entre les séances. Elle est gratuite pour le kiné, sans limite de patients, et ses données de santé sont hébergées en France chez un hébergeur certifié HDS.",
-    "pilot": "Phase pilote : jusqu'au {date}, l'accès est gratuit pour tous les patients, sans carte bancaire.",
+    "pilot": "Offre en cours : premier mois gratuit pour chaque patient inscrit jusqu'au {date}, annulable à tout moment.",
     "updated": "Informations vérifiées le {date}",
     "demo": "Essayer la démo",
     "account": "Créer un compte",

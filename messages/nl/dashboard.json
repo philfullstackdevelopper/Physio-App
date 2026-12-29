@@ -87,7 +87,7 @@
       "pay2": "Die komt rechtstreeks op je Stripe-account, met de honorariumnota op je naam. EasyPhysio neemt geen commissie.",
       "pay3": "De patiënt betaalt alleen in maanden waarin je het programma bijwerkt, nooit tijdens de proefperiode van {days} dagen.",
       "pay4": "De patiënt betaalt de toegang tot de app apart, aan EasyPhysio. Verhoog je je prijs, dan moet elke patiënt die eerst accepteren.",
-      "payPilot": "Pilotfase: gratis toegang voor je patiënten tot {date}, zonder kaart. Je prijs geldt daarna; tot dan wordt niets afgeschreven."
+      "payPilot": "1 maand gratis voor elke patiënt die start tot en met {date}. Daarna betaalt die jouw programma alleen in maanden waarin je het bijwerkt."
     }
   },
   "layout": {
@@ -191,7 +191,7 @@
     "connectLink": "Mijn betalingen activeren",
     "connectNoticeAmount": "Je Stripe-betalingen zijn nog niet geactiveerd: tot die tijd ontvang je de {amount} van je patiënten voor het programma niet (in maanden waarin je het bijwerkt).",
     "sentHint": "Uitnodiging verstuurd. Vindt je patiënt die niet, laat dan bij ‘Reclame’ (Gmail) of in de spammap kijken. Anders kan je patiënt je QR-code scannen.",
-    "pilotNotice": "Pilotfase: je patiënten gebruiken EasyPhysio gratis tot {date}, zonder bankkaart. Je prijs geldt daarna."
+    "pilotNotice": "De eerste maand is gratis voor deze patiënt bij een start tot en met {date}. De patiënt kiest een abonnement en slaat een kaart op; opzeggen kan altijd."
   },
   "patientActions": {
     "fillAll": "Vul alle velden in.",
@@ -389,6 +389,26 @@
     "helloName": "Hallo {name},",
     "body": "{greeting}\n\nEr is iets nieuws in je EasyPhysio-account.\n\nLog hier in om het te bekijken:\n{url}\n\nJe krijgt dit bericht hooguit één keer per dag, alleen als er iets verandert.\n\nHet team van EasyPhysio\nhttps://easyphysio.fr",
     "whatsapp": "{greeting}\n\nEr is iets nieuws in je EasyPhysio-account. Bekijk het hier:\n{url}"
+  },
+  "sessionReminder": {
+    "subject": "Je oefensessie staat klaar",
+    "hello": "Hallo,",
+    "helloName": "Hallo {name},",
+    "body": "{greeting}\n\nJe hebt deze week nog een oefensessie te doen op EasyPhysio.\n\nOpen je sessie hier:\n{url}\n\nJe krijgt deze herinnering hooguit twee keer per week. Wil je ze niet meer ontvangen:\n{stopUrl}\n\nHet team van EasyPhysio\nhttps://easyphysio.fr",
+    "pageMetaTitle": "Herinneringen per e-mail",
+    "askTitle": "Geen herinneringen meer ontvangen?",
+    "askText": "We sturen je dan geen e-mail meer om je aan je sessies te herinneren. Je programma en je account blijven hetzelfde.",
+    "stoppedTitle": "De herinneringen staan uit",
+    "stoppedText": "Je krijgt geen herinneringen meer per e-mail. Je programma blijft beschikbaar op EasyPhysio.",
+    "resumedTitle": "De herinneringen staan weer aan",
+    "resumedText": "Je krijgt weer hooguit twee keer per week een herinnering als je nog een sessie te doen hebt.",
+    "errorTitle": "De wijziging is niet opgeslagen",
+    "errorText": "Probeer het zo nog eens. Lukt het nog steeds niet, schrijf dan naar contact@easyphysio.fr.",
+    "invalidTitle": "Deze link is niet geldig",
+    "invalidText": "Open de volledige link uit je laatste herinnering, of schrijf naar contact@easyphysio.fr.",
+    "stopButton": "Herinneringen uitzetten",
+    "resumeButton": "Herinneringen weer aanzetten",
+    "pending": "Opslaan…"
   },
   "push": {
     "messageFromPhysio": "Nieuw bericht van je fysio.",

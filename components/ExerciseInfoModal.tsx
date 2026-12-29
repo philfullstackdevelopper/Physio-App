@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import ExerciseIllustration from "@/components/ExerciseIllustration";
+import { useIsDemo } from "@/components/DemoContext";
 import { signExerciseVideo, signFilmedVideoByName } from "@/lib/storage/video-actions";
 
 // Fenêtre « démo d'un exercice » ouverte par le petit (i) des listes
@@ -30,6 +31,7 @@ export default function ExerciseInfoModal({
   footer?: ReactNode;
 }) {
   const t = useTranslations("exercise.info");
+  const demo = useIsDemo();
   // undefined = en cours de chargement ; null = lecture impossible.
   const [details, setDetails] = useState<Details | null | undefined>(undefined);
   const [videoFailed, setVideoFailed] = useState(false);
@@ -40,15 +42,21 @@ export default function ExerciseInfoModal({
     // Bibliothèque de base de données chargée à l'ouverture de la fenêtre
     // seulement (audit vitesse du 2026-12-21). Si elle ne se charge pas : même
     // cas que « fiche illisible », la vidéo est retrouvée par le nom.
-    import("@/lib/supabase/client")
-      .then(({ createClient }) =>
-        createClient()
-          .from("exercises")
-          .select("instructions, media_url, media_start_seconds")
-          .eq("id", exercise.id)
-          .maybeSingle(),
-      )
-      .catch(() => ({ data: null, error: true as const }))
+    // Démo publique : aucun compte, exercices fictifs — la base refuserait la
+    // lecture (erreur 401 à chaque ouverture, 2026-12-28). On va droit à la
+    // vidéo, retrouvée par le nom.
+    const sheet = demo
+      ? Promise.resolve({ data: null, error: true as const })
+      : import("@/lib/supabase/client")
+          .then(({ createClient }) =>
+            createClient()
+              .from("exercises")
+              .select("instructions, media_url, media_start_seconds")
+              .eq("id", exercise.id)
+              .maybeSingle(),
+          )
+          .catch(() => ({ data: null, error: true as const }));
+    sheet
       .then(async ({ data, error }) => {
         if (cancelled) return;
         // Vidéo chez Cloudflare R2 (« r2:… ») : le serveur fournit un lien signé.
@@ -61,7 +69,7 @@ export default function ExerciseInfoModal({
         // doit montrer la VRAIE vidéo, pas le dessin).
         if (!mediaUrl) mediaUrl = await signFilmedVideoByName(exercise.name).catch(() => null);
         if (cancelled) return;
-        if ((error || !data) && !mediaUrl) return setDetails(null);
+        if (!demo && (error || !data) && !mediaUrl) return setDetails(null);
         setDetails({
           instructions: (data?.instructions as string | null) ?? null,
           mediaUrl,
@@ -71,7 +79,7 @@ export default function ExerciseInfoModal({
     return () => {
       cancelled = true;
     };
-  }, [exercise.id, exercise.name]);
+  }, [exercise.id, exercise.name, demo]);
 
   // Échap ferme CETTE fenêtre seulement (pas celle de la séance derrière) ;
   // le focus va sur « Fermer » à l'ouverture.

@@ -87,7 +87,7 @@
       "pay2": "Er wird direkt auf Ihr Stripe-Konto gezahlt, mit der Honorarnote in Ihrem Namen. EasyPhysio nimmt keine Provision.",
       "pay3": "Dem Patienten wird nur in Monaten etwas berechnet, in denen Sie sein Programm aktualisieren, nie während der {days}-tägigen Testphase.",
       "pay4": "Den App-Zugang zahlt der Patient separat an EasyPhysio. Wenn Sie Ihren Preis erhöhen, muss jeder Patient zuerst zustimmen.",
-      "payPilot": "Pilotphase: kostenloser Zugang für Ihre Patienten bis {date}, ohne Bankkarte. Ihr Preis gilt danach; bis dahin wird nichts abgebucht."
+      "payPilot": "1 Monat gratis für jeden Patienten, der bis {date} startet. Danach zahlt er Ihr Programm nur in Monaten, in denen Sie es aktualisieren."
     }
   },
   "layout": {
@@ -191,7 +191,7 @@
     "connectLink": "Meine Zahlungen aktivieren",
     "connectNoticeAmount": "Ihre Stripe-Zahlungen sind noch nicht aktiviert: Bis dahin erhalten Sie die {amount} Ihrer Patienten für deren Programm nicht (in Monaten, in denen Sie es aktualisieren).",
     "sentHint": "Einladung gesendet. Findet Ihr Patient sie nicht, sollte er im Tab „Werbung“ (Gmail) oder im Spam-Ordner nachsehen. Sonst lassen Sie ihn Ihren QR-Code scannen.",
-    "pilotNotice": "Pilotphase: Ihre Patienten nutzen EasyPhysio bis {date} kostenlos, ohne Bankkarte. Ihr Preis gilt danach."
+    "pilotNotice": "Der erste Monat ist für diesen Patienten gratis, wenn er bis {date} startet. Er wählt einen Tarif und hinterlegt eine Karte; er kann jederzeit kündigen."
   },
   "patientActions": {
     "fillAll": "Bitte füllen Sie alle Felder aus.",
@@ -389,6 +389,26 @@
     "helloName": "Guten Tag {name},",
     "body": "{greeting}\n\nEs gibt Neues in Ihrem EasyPhysio-Konto.\n\nZum Ansehen melden Sie sich hier an:\n{url}\n\nDiese Nachricht erhalten Sie höchstens einmal am Tag, und nur, wenn sich etwas ändert.\n\nDas EasyPhysio-Team\nhttps://easyphysio.fr",
     "whatsapp": "{greeting}\n\nEs gibt Neues in Ihrem EasyPhysio-Konto. Zum Ansehen:\n{url}"
+  },
+  "sessionReminder": {
+    "subject": "Ihre Übungseinheit wartet auf Sie",
+    "hello": "Guten Tag,",
+    "helloName": "Guten Tag {name},",
+    "body": "{greeting}\n\nDiese Woche steht auf EasyPhysio noch eine Übungseinheit an.\n\nHier öffnen Sie sie:\n{url}\n\nSie erhalten diese Erinnerung höchstens zweimal pro Woche. So bestellen Sie sie ab:\n{stopUrl}\n\nDas EasyPhysio-Team\nhttps://easyphysio.fr",
+    "pageMetaTitle": "Erinnerungen per E-Mail",
+    "askTitle": "Keine Erinnerungen mehr erhalten?",
+    "askText": "Wir erinnern Sie dann nicht mehr per E-Mail an Ihre Übungseinheiten. Ihr Programm und Ihr Konto bleiben unverändert.",
+    "stoppedTitle": "Die Erinnerungen sind ausgeschaltet",
+    "stoppedText": "Sie erhalten keine Erinnerungen mehr per E-Mail. Ihr Programm bleibt auf EasyPhysio verfügbar.",
+    "resumedTitle": "Die Erinnerungen sind wieder eingeschaltet",
+    "resumedText": "Sie erhalten wieder höchstens zweimal pro Woche eine Erinnerung, wenn noch eine Übungseinheit ansteht.",
+    "errorTitle": "Die Änderung wurde nicht gespeichert",
+    "errorText": "Versuchen Sie es gleich noch einmal. Wenn es weiterhin nicht klappt, schreiben Sie an contact@easyphysio.fr.",
+    "invalidTitle": "Dieser Link ist ungültig",
+    "invalidText": "Öffnen Sie den vollständigen Link aus Ihrer letzten Erinnerung oder schreiben Sie an contact@easyphysio.fr.",
+    "stopButton": "Erinnerungen ausschalten",
+    "resumeButton": "Erinnerungen wieder einschalten",
+    "pending": "Wird gespeichert…"
   },
   "push": {
     "messageFromPhysio": "Neue Nachricht von Ihrem Physio.",

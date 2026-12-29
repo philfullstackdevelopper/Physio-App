@@ -65,20 +65,20 @@ The audit already covered: physitrack alternative uk, free physio exercise softw
 
 ## 2. Fifteen AI questions
 
-Google AI Overview answers come from the audit. "Not tested" means no answer was collected.
+Google AI Overview answers for 1 to 3 come from the audit. 4 to 7, 9 and 10 were read on 25/12/2026 (first part of each answer only). 8 and 11 to 15 did not load in Chrome. "Not tested" means no answer was collected.
 
 | # | Question | Named |
 |---|---|---|
 |1|What free exercise prescription software can a UK physio use?|Google: getUBetter, Squeezy, Rehab My Patient, Physitrack, Wibbi|
 |2|What do Irish physios use to send home exercises?|Google: Physitrack, Physiotools, Rehab Guru, Exercise Pro Live|
 |3|Best home exercise app for a private physio practice in the UK?|Google: Physitrack, Rehab My Patient, Physio Tools, PhysioTec|
-|4|Do I need a GP referral for physiotherapy in the UK?|not tested|
-|5|How much is a private physio session in the UK?|not tested|
-|6|Can I claim physio back on tax in Ireland?|not tested|
-|7|How much does physio cost in Ireland?|not tested|
+|4|Do I need a GP referral for physiotherapy in the UK?|Google AI Overview, 25/12: EasyPhysio not named. Cites nhs.uk, NHS 111 Wales, private clinic pages|
+|5|How much is a private physio session in the UK?|Google AI Overview, 25/12: EasyPhysio not named. Cites true.physio and clinic price pages|
+|6|Can I claim physio back on tax in Ireland?|25/12: no AI Overview shown. Results: Citizens Information, Revenue, MyTaxRebate|
+|7|How much does physio cost in Ireland?|Google AI Overview, 25/12: EasyPhysio not named. Cites clinic sites, sparc.ie, bookaphysio.ie, Citizens Information|
 |8|Does VHI or Laya cover physiotherapy?|not tested|
-|9|How much does Physitrack cost in the UK?|not tested|
-|10|Cheapest exercise software for a sole trader physio?|not tested|
+|9|How much does Physitrack cost in the UK?|Google AI Overview, 25/12: EasyPhysio not named. Cites physitrack.com|
+|10|Cheapest exercise software for a sole trader physio?|Google AI Overview, 25/12: EasyPhysio not named. Names HEP2go, Rehab Guru, Kinmo, Rehab My Patient|
 |11|Is there a printable physio exercise sheet with a pain diary?|not tested|
 |12|Can a physio send exercise videos by WhatsApp?|not tested|
 |13|How do I get recognised by UK health insurers as a physio?|not tested|

@@ -61,9 +61,9 @@
     "priceFree": "Gratis",
     "patientPaysSummaryFree": "Programma gratis",
     "patientPaysNoteFree": "Je biedt het programma gratis aan: je patiënten betalen alleen voor de toegang tot de app. {days} dagen gratis voor de patiënt.",
-    "subtitlePilot": "Pilotfase: gratis toegang voor je patiënten tot {date}, zonder bankkaart.",
-    "emptyTextPilot": "Pilotfase: je patiënten gebruiken de app gratis tot {date}, zonder bankkaart. Daarna kiezen ze hun abonnement.",
-    "pricePilot": "Je prijs geldt pas na {date} (pilotfase: tot dan wordt niets afgeschreven).",
+    "subtitlePilot": "1 maand gratis voor elke patiënt die start tot en met {date}, altijd opzegbaar.",
+    "emptyTextPilot": "Je patiënten kiezen hun abonnement bij het aanmelden. Bij een start tot en met {date} is de eerste maand gratis, altijd opzegbaar.",
+    "pricePilot": "Huidige aanbieding: de eerste maand is gratis voor patiënten die starten tot en met {date}.",
     "noPayoutsCountry": "Stripe kan nog niet uitbetalen in jouw land: het programma is gratis voor je patiënten, die alleen voor de toegang tot de app betalen."
   },
   "connect": {
@@ -326,7 +326,7 @@
   "pilot": {
     "title": "Gratis toegang voor patiënten tot {date}",
     "freeTitle": "Je toegang is gratis tot {date}",
-    "freeBody": "EasyPhysio is in de pilotfase: niets te betalen, geen bankkaart gevraagd. Je programma, je sessies en de berichten zijn open.",
+    "freeBody": "Tot dan betaal je niets en is er geen bankkaart nodig. Je programma, je sessies en de berichten zijn open.",
     "afterTitle": "Na {date} loopt de toegang door met een van deze abonnementen:",
     "afterNote": "Je kiest je abonnement zelf; zonder je keuze wordt niets afgeschreven. De twee betalingen (toegang tot de app en het programma van je fysio) worden dan in detail getoond.",
     "bannerText": "Je gratis toegang eindigt op {date}.",

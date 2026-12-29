@@ -314,3 +314,8 @@ Aucun guide n'avait d'image. Modèle suivi : Ahrefs (l'outil montré à chaque �
 - En ligne : pages Hong Kong et Malaisie, cinq guides (données hors Australie, données hors Canada, MoveHealth, orientation à Hong Kong, HIPAA), liens internes, llms.txt. IndexNow : 15 adresses reçues (200).
 - À ajouter à la file « demander une indexation », après les points ci-dessus : `/en/home-exercise-software/hong-kong`, `/en/home-exercise-software/malaysia`, `/en/guides/physio-patient-data-overseas-australia`, `/en/guides/physio-patient-data-outside-canada`, `/en/guides/movehealth-alternative`, `/en/guides/hong-kong-physiotherapy-referral`, `/en/guides/home-exercise-software-hipaa-baa`.
 - Textes juridiques (données, HIPAA) non relus par un juriste.
+
+## 28/12/2026 (routine du lundi) : pas de mesure
+- Claude in Chrome n'était pas connecté (extension absente ou déconnectée) : Search Console, PostHog et les demandes d'indexation n'ont pas pu être lus ni faits.
+- Aucun changement de contenu. Le tableau de bord des reels n'a pas été mis à jour.
+- À refaire jeudi 31/12 : mesure complète, puis la file d'indexation du 25/12.

@@ -7,7 +7,7 @@ import SubmitButton from "@/components/SubmitButton";
 import PhoneFold from "@/components/PhoneFold";
 import {
   FRANCE_PRICING,
-  TRIAL_DAYS,
+  trialDays,
   eurosFR,
   moneyLabel,
   monthlyTotalIn,
@@ -51,10 +51,10 @@ export default function FacturationView({
   focusPrice = false,
   payoutsAvailable = true,
   demo = false,
-  pilotEnd = null,
+  offerEnd = null,
 }: {
-  /** Phase pilote en cours : « 31 mars 2027 » (accès gratuit pour les patients, prix appliqué ensuite). */
-  pilotEnd?: string | null;
+  /** Offre « 1 mois gratuit » en cours : « 31 mars 2027 » (accès gratuit pour les patients, prix appliqué ensuite). */
+  offerEnd?: string | null;
   /** Arrivée depuis « Premiers pas → Fixer votre prix » : carte ouverte, champ actif. */
   focusPrice?: boolean;
   /** Démo (/demo/kine) : le tarif s'affiche, rien n'est enregistré. */
@@ -103,8 +103,8 @@ export default function FacturationView({
       <div className="mx-auto w-full p-3 max-sm:p-4 max-sm:pt-2 sm:p-5 short:sm:py-3">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
           <h1 className="text-xl font-semibold text-ink max-sm:text-2xl">{t("title")}</h1>
-          <p className={`text-sm max-sm:text-xs max-sm:short:hidden ${pilotEnd ? "font-medium text-ink" : "text-muted"}`}>
-            {pilotEnd ? t("subtitlePilot", { date: pilotEnd }) : t("subtitle")}
+          <p className={`text-sm max-sm:text-xs max-sm:short:hidden ${offerEnd ? "font-medium text-ink" : "text-muted"}`}>
+            {offerEnd ? t("subtitlePilot", { date: offerEnd }) : t("subtitle")}
           </p>
         </div>
 
@@ -134,7 +134,7 @@ export default function FacturationView({
             {subscribers.length === 0 ? (
               <div className="mt-3 rounded-xl border border-dashed border-line px-4 py-4 text-center">
                 <p className="text-sm font-medium text-ink">{t("emptyTitle")}</p>
-                <p className="mx-auto mt-1 max-w-md text-xs text-muted">{pilotEnd ? t("emptyTextPilot", { date: pilotEnd }) : t("emptyText", { days: TRIAL_DAYS })}</p>
+                <p className="mx-auto mt-1 max-w-md text-xs text-muted">{offerEnd ? t("emptyTextPilot", { date: offerEnd }) : t("emptyText", { days: trialDays() })}</p>
               </div>
             ) : (
               <ul className="mt-3 min-h-0 divide-y divide-line overflow-y-auto max-sm:max-h-32 sm:max-h-[calc(100dvh-17rem)]">
@@ -247,10 +247,10 @@ export default function FacturationView({
                 {payoutsAvailable ? t("priceHelp", { max: wholeMoney(KINE_PRICE_MAX_CENTS) }) : t("noPayoutsCountry")}
               </p>
               <p className="mt-1 text-[11px] leading-snug text-muted">
-                {pilotEnd && <>{t("pricePilot", { date: pilotEnd })} </>}
+                {offerEnd && <>{t("pricePilot", { date: offerEnd })} </>}
                 {free
-                  ? t("patientPaysNoteFree", { days: TRIAL_DAYS })
-                  : t("patientPaysNote", { amount: eur(KINE_FOLLOW_UP_CENTS), net: eur(Math.max(0, KINE_NET_CENTS)), days: TRIAL_DAYS })}
+                  ? t("patientPaysNoteFree", { days: trialDays() })
+                  : t("patientPaysNote", { amount: eur(KINE_FOLLOW_UP_CENTS), net: eur(Math.max(0, KINE_NET_CENTS)), days: trialDays() })}
               </p>
             </PhoneFold>
           </div>

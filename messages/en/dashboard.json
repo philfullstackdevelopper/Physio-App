@@ -87,7 +87,7 @@
       "pay2": "It's paid straight into your Stripe account, with the fee note in your name. EasyPhysio takes no commission.",
       "pay3": "The patient is only charged in months when you update their programme, never during their {days}-day trial.",
       "pay4": "The patient pays for app access separately, to EasyPhysio. If you raise your price, each patient has to accept it first.",
-      "payPilot": "Pilot phase: free access for your patients until {date}, no card. Your price applies afterwards; nothing is charged until then."
+      "payPilot": "1 month free for every patient who joins by {date}. After that, they are only charged for your programme in months when you update it."
     }
   },
   "layout": {
@@ -191,7 +191,7 @@
     "connectLink": "Activate my payments",
     "connectNoticeAmount": "Your Stripe payments aren’t activated yet: until then, you won’t receive your patients’ {amount} for their programme (in months when you update it).",
     "sentHint": "Invitation sent. If your patient can’t find it, they should check the “Promotions” tab (Gmail) or their spam folder. Otherwise, let them scan your QR code.",
-    "pilotNotice": "Pilot phase: your patients use EasyPhysio for free until {date}, with no bank card. Your price will apply afterwards."
+    "pilotNotice": "The first month is free for this patient if they join by {date}. They choose a plan and save a card; they can cancel anytime."
   },
   "patientActions": {
     "fillAll": "Please fill in all the fields.",
@@ -389,6 +389,26 @@
     "helloName": "Hello {name},",
     "body": "{greeting}\n\nThere is something new in your EasyPhysio account.\n\nTo see it, log in here:\n{url}\n\nYou receive this message at most once a day, only when something changes.\n\nThe EasyPhysio team\nhttps://easyphysio.fr",
     "whatsapp": "{greeting}\n\nThere is something new in your EasyPhysio account. To see it:\n{url}"
+  },
+  "sessionReminder": {
+    "subject": "Your session is waiting for you",
+    "hello": "Hello,",
+    "helloName": "Hello {name},",
+    "body": "{greeting}\n\nYou still have a session to do this week on EasyPhysio.\n\nTo open it:\n{url}\n\nYou get this reminder at most twice a week. To stop receiving it:\n{stopUrl}\n\nThe EasyPhysio team\nhttps://easyphysio.fr",
+    "pageMetaTitle": "E-mail reminders",
+    "askTitle": "Stop receiving reminders?",
+    "askText": "We will no longer e-mail you to remind you of your sessions. Your programme and your account stay the same.",
+    "stoppedTitle": "Reminders are off",
+    "stoppedText": "You will not get any more reminder e-mails. Your programme is still available on EasyPhysio.",
+    "resumedTitle": "Reminders are back on",
+    "resumedText": "You will get a reminder again, at most twice a week, when you still have a session to do.",
+    "errorTitle": "The change was not saved",
+    "errorText": "Try again in a moment. If it still does not work, write to contact@easyphysio.fr.",
+    "invalidTitle": "This link is not valid",
+    "invalidText": "Open the full link from your latest reminder e-mail, or write to contact@easyphysio.fr.",
+    "stopButton": "Stop reminders",
+    "resumeButton": "Turn reminders back on",
+    "pending": "Saving…"
   },
   "push": {
     "messageFromPhysio": "New message from your physio.",

@@ -30,7 +30,7 @@ const PRICE_TABLE = {
   ],
 };
 
-const PATIENT_MONEY = "Für die Praxis kostet EasyPhysio nichts. Bis zum {pilot} zahlen auch Ihre Patienten nichts. Danach kostet der Zugang {low} bis {high} € im Monat, dazu kommt der Preis, den Sie selbst für Ihr Programm festlegen (Vorschlag: {kine} €, auch 0 € möglich). Die erste Testphase dauert {trial} Tage.";
+const PATIENT_MONEY = "Für die Praxis kostet EasyPhysio nichts. Für Patienten, die bis zum {pilot} starten, ist der erste Monat gratis (danach {trial} Tage Testphase), jederzeit kündbar. Anschließend kostet der Zugang {low} bis {high} € im Monat, dazu kommt der Preis, den Sie selbst für Ihr Programm festlegen (Vorschlag: {kine} €, auch 0 € möglich).";
 
 const HOSTING = "Die Gesundheitsdaten liegen in Frankreich bei einem Anbieter, der dort als Host für Gesundheitsdaten zertifiziert ist (HDS). Die Anmeldung läuft über einen Dienst in den USA, der keine Gesundheitsdaten erhält.";
 
@@ -44,7 +44,7 @@ export const de: LocalPage[] = [
     checked: "2026-12-25",
     country: "Deutschland",
     metaTitle: "Heimübungsprogramm-Software in Deutschland: Preise, Regeln",
-    description: "Was Software für Heimübungen kostet, was § 393 SGB V für Cloud-Dienste verlangt und eine Lösung, die für die Praxis kostenlos ist.",
+    description: "Software für das Heimübungsprogramm in Deutschland: was sie kostet, was § 393 SGB V für Cloud-Dienste verlangt und welche Lösung für die Praxis kostenlos ist.",
     title: "Software für Heimübungsprogramme in Deutschland: Preise, Regeln, Grenzen",
     answer: "Für Software, mit der Sie Patienten ein Übungsprogramm für zu Hause geben, zahlen Sie in Deutschland je nach Anbieter rund 18 bis 39 € im Monat zuzüglich Mehrwertsteuer. EasyPhysio ist für die Praxis kostenlos. Vor dem Einsatz bei gesetzlich Versicherten klären Sie bitte die Frage zu § 393 SGB V weiter unten.",
     note: "Keine Rechtsberatung. Die Regeln zu Gesundheitsdaten prüft am besten eine Fachperson für Datenschutzrecht.",
@@ -72,7 +72,7 @@ export const de: LocalPage[] = [
       },
     ],
     faq: [
-      { q: "Gibt es eine kostenlose Heimübungs-Software für Physiotherapeuten?", a: "EasyPhysio kostet die Praxis nichts, ohne Begrenzung der Patientenzahl. Patienten zahlen bis zum {pilot} ebenfalls nichts, danach {low} bis {high} € im Monat für den Zugang." },
+      { q: "Gibt es eine kostenlose Heimübungs-Software für Physiotherapeuten?", a: "EasyPhysio kostet die Praxis nichts, ohne Begrenzung der Patientenzahl. Für Patienten, die bis zum {pilot} starten, ist der erste Monat gratis, danach zahlen sie {low} bis {high} € im Monat für den Zugang." },
       { q: "Müssen Patienten eine App installieren?", a: "Nein. Sie öffnen Ihren Link oder QR-Code im Browser des Handys." },
       { q: "Erfüllt EasyPhysio § 393 SGB V?", a: "Das behaupten wir nicht. Es gibt kein C5-Testat und keine Niederlassung in Deutschland." },
     ],
@@ -92,7 +92,7 @@ export const de: LocalPage[] = [
     checked: "2026-12-25",
     country: "Österreich",
     metaTitle: "Heimübungsprogramm-Software für Physiotherapie in Österreich",
-    description: "Software für Übungsprogramme zu Hause: Preise, Speichern von Gesundheitsdaten in der Cloud (GTelG) und eine Lösung ohne Kosten für die Praxis.",
+    description: "Software für Übungsprogramme zu Hause in Österreich: Preise, Speichern von Gesundheitsdaten in der Cloud (GTelG) und eine Lösung ohne Kosten für die Praxis.",
     title: "Software für Heimübungen in der Physiotherapie: Österreich",
     answer: "Wahltherapeutinnen und Wahltherapeuten können Patienten mit EasyPhysio ein Übungsprogramm mit Videos geben und sehen, welche Einheiten gemacht wurden. Für die Praxis ist es kostenlos. Vorher sollten Sie die Frage zur Verschlüsselung nach dem Gesundheitstelematikgesetz klären.",
     note: "Keine Rechtsberatung. Lassen Sie die Datenschutzfragen für Ihre Praxis prüfen.",
@@ -124,7 +124,7 @@ export const de: LocalPage[] = [
       },
     ],
     faq: [
-      { q: "Was kostet EasyPhysio für Wahltherapeuten?", a: "Nichts. Ihre Patienten zahlen bis zum {pilot} auch nichts, danach {low} bis {high} € im Monat für den Zugang, plus den Preis, den Sie festlegen." },
+      { q: "Was kostet EasyPhysio für Wahltherapeuten?", a: "Nichts. Für Patienten, die bis zum {pilot} starten, ist der erste Monat gratis, danach zahlen sie {low} bis {high} € im Monat für den Zugang, plus den Preis, den Sie festlegen." },
       { q: "Darf ich Werbung per E-Mail an Patienten schicken?", a: "§ 174 Abs. 3 TKG 2021 verlangt für Werbe-E-Mails in der Regel eine vorherige Einwilligung." },
       { q: "Brauchen Patienten eine App?", a: "Nein, der Link oder QR-Code öffnet im Browser." },
     ],
@@ -144,8 +144,8 @@ export const de: LocalPage[] = [
     hreflang: "de-CH",
     checked: "2026-12-25",
     country: "Schweiz",
-    metaTitle: "Heimübungsprogramm-Software für Physiotherapie in der Schweiz",
-    description: "Übungsprogramme für zu Hause in der Deutschschweiz: Datenschutz nach DSG, Berufsgeheimnis, Preise und eine Lösung ohne Kosten für die Praxis.",
+    metaTitle: "Heimübungsprogramm-Software: Physiotherapie in der Schweiz",
+    description: "Übungsprogramme für zu Hause in der Deutschschweiz: Datenschutz nach DSG, Berufsgeheimnis, aktuelle Preise und eine Lösung ohne Kosten für die Praxis.",
     title: "Software für Heimprogramme in der Physiotherapie: Deutschschweiz",
     answer: "Mit EasyPhysio geben Sie Patienten ein Heimprogramm mit Videos und sehen erledigte Einheiten und gemeldete Schmerzen. Für die Praxis ist es kostenlos. Weil die Daten in Frankreich liegen und Gesundheitsdaten besonders schützenswert sind, gehört der Datenschutz vor dem ersten echten Patienten auf Ihre Liste.",
     note: "Keine Rechtsberatung. Angaben zum DSG bitte auf Fedlex nachprüfen.",
@@ -174,7 +174,7 @@ export const de: LocalPage[] = [
       },
     ],
     faq: [
-      { q: "Gibt es ein kostenloses Heimprogramm für Physios in der Schweiz?", a: "EasyPhysio kostet die Praxis nichts. Ihre Patienten zahlen bis zum {pilot} nichts, danach {low} bis {high} € im Monat für den Zugang." },
+      { q: "Gibt es ein kostenloses Heimprogramm für Physios in der Schweiz?", a: "EasyPhysio kostet die Praxis nichts. Für Patienten, die bis zum {pilot} starten, ist der erste Monat gratis, danach zahlen sie {low} bis {high} € im Monat für den Zugang." },
       { q: "Wo liegen die Daten?", a: "In Frankreich, bei einem als HDS zertifizierten Anbieter. Eine Schweizer Zertifizierung haben wir nicht." },
     ],
     sources: [
@@ -190,8 +190,8 @@ export const de: LocalPage[] = [
     slug: "kostenlose-software-heimuebungen-physiotherapie",
     checked: "2026-12-25",
     country: "Deutschland, Österreich, Schweiz",
-    metaTitle: "Kostenlose Software für Heimübungen in der Physiotherapie (2026)",
-    description: "Welche Programme für Heimübungen sind wirklich kostenlos, was kosten die anderen und was ist der Haken bei den kostenlosen Angeboten?",
+    metaTitle: "Kostenlose Software für Heimübungen: Physiotherapie 2026",
+    description: "Welche Software für Heimübungen in der Physiotherapie ist wirklich kostenlos, was kosten die anderen Programme und wo liegt der Haken bei Gratis-Angeboten?",
     title: "Kostenlose Software für Heimübungen: Was es gibt und wo der Haken ist",
     answer: "Kostenlos für die Praxis sind unter anderem EasyPhysio (unser Angebot, die Patienten zahlen ab April 2027 den Zugang), MoveHealth von VALD und, für bis zu 6 Klienten, Rehab Guru. Bezahlte Angebote beginnen bei rund 11 £ oder 18 € im Monat.",
     sections: [
@@ -200,7 +200,7 @@ export const de: LocalPage[] = [
         table: {
           columns: ["Angebot", "Kostenlos für", "Worauf Sie achten sollten"],
           rows: [
-            ["EasyPhysio (von uns)", "die Praxis, beliebig viele Patienten", "Patienten zahlen bis zum {pilot} nichts, danach {low} bis {high} € im Monat. Sprache der Oberfläche und Datenschutz vorher prüfen"],
+            ["EasyPhysio (von uns)", "die Praxis, beliebig viele Patienten", "Patienten: erster Monat gratis bei Start bis {pilot}, danach {low} bis {high} € im Monat. Sprache der Oberfläche und Datenschutz vorher prüfen"],
             ["MoveHealth (VALD)", "die Praxis", "Konto nötig, Angaben zu deutscher Oberfläche nicht geprüft"],
             ["Rehab Guru", "bis zu 6 Klienten", "Darüber kostenpflichtig"],
             ["Papier oder PDF", "alle", "Sie sehen nicht, ob geübt wurde"],
@@ -233,7 +233,7 @@ export const de: LocalPage[] = [
     checked: "2026-12-25",
     country: "Deutschland, Österreich, Schweiz",
     metaTitle: "Übungsplan Physiotherapie: Vorlage zum Abschreiben",
-    description: "Eine einfache Vorlage für den Heimübungsplan: was auf den Zettel gehört, ein Beispiel und eine Tabelle zum Abhaken.",
+    description: "Übungsplan für die Physiotherapie als einfache Vorlage: was auf den Zettel gehört, ein ausgefülltes Beispiel und eine Tabelle zum Abhaken für zu Hause.",
     title: "Übungsplan für zu Hause: eine Vorlage, die Patienten verstehen",
     answer: "Ein guter Übungsplan passt auf eine Seite: wenige Übungen, je Übung Sätze, Wiederholungen, Haltedauer und Häufigkeit, dazu eine Regel bei Schmerzen und ein Datum für die Kontrolle. Die Inhalte legt immer die Therapeutin oder der Therapeut fest.",
     sections: [
@@ -274,7 +274,7 @@ export const de: LocalPage[] = [
     checked: "2026-12-25",
     country: "Deutschland, Österreich, Schweiz",
     metaTitle: "Therapietreue bei Heimübungen: Was Studien wirklich messen",
-    description: "Wie viele Patienten üben zu Hause? Zahlen aus Studien mit 21 bis 71 %, ihre Definitionen, ihre Grenzen und was damit zusammenhängt.",
+    description: "Therapietreue bei Heimübungen: Wie viele Patienten üben wirklich? Studien nennen 21 bis 71 %. Ihre Definitionen, ihre Grenzen und was damit zusammenhängt.",
     title: "Wie viele Patienten machen ihre Heimübungen? Die Zahlen aus den Studien",
     answer: "Zwischen 21 und 71 %, je nach Studie und Definition. Eine einzige gültige Zahl gibt es nicht: 21 % befolgen in 23 Studien zur Sturzvorbeugung das ganze Programm, 35 % von 300 Patienten erreichen 70 %, und 61 % halten bei Nacken- oder Rückenschmerzen die Häufigkeit ein (71 % die Dauer).",
     sections: [
@@ -333,8 +333,8 @@ export const de: LocalPage[] = [
     slug: "cloud-physiotherapie-393-sgb-v",
     checked: "2026-12-25",
     country: "Deutschland",
-    metaTitle: "Cloud in der Physiopraxis: § 393 SGB V und C5 einfach erklärt",
-    description: "Wen § 393 SGB V betrifft, was ein C5-Testat ist, welche Nachweise gleichgestellt sind und welche Fragen Sie einem Anbieter stellen sollten.",
+    metaTitle: "Cloud in der Physiopraxis: § 393 SGB V und C5 erklärt",
+    description: "Cloud in der Physiopraxis: wen § 393 SGB V betrifft, was ein C5-Testat ist, welche Nachweise gleichgestellt sind und was Sie einen Anbieter fragen sollten.",
     title: "Cloud in der Physiopraxis: Was § 393 SGB V verlangt",
     answer: "§ 393 SGB V stellt Bedingungen, wenn Leistungserbringer, Kassen oder ihre Auftragsverarbeiter Sozial- oder Gesundheitsdaten in der Cloud verarbeiten: Ort in Deutschland, EU oder gleichgestellten Staaten, Niederlassung in Deutschland, C5-Testat (seit Juli 2025 Typ 2) und Sicherheitsmaßnahmen.",
     note: "Zusammenfassung zum Verständnis, keine Rechtsberatung.",
@@ -384,7 +384,7 @@ export const de: LocalPage[] = [
     checked: "2026-12-25",
     country: "Deutschland, Österreich, Schweiz",
     metaTitle: "Übungsvideos an Patienten schicken: Wege im Vergleich",
-    description: "Messenger, E-Mail, QR-Code auf Papier oder App: welche Wege es gibt, was sie zurückmelden und worauf Sie beim Datenschutz achten sollten.",
+    description: "Übungsvideos an Patienten schicken per Messenger, E-Mail, QR-Code oder App: was jeder Weg zurückmeldet und worauf Sie beim Datenschutz achten sollten.",
     title: "Wie schicke ich Patienten Übungsvideos? Die Wege im Vergleich",
     answer: "Am einfachsten ist ein Link: per QR-Code auf dem Übungsblatt, per Nachricht oder in einer App. Nur eine App oder Plattform meldet zurück, ob geübt wurde. Bei allen Wegen gilt: Gesundheitsdaten sind besonders geschützt, und ein Video mit einem erkennbaren Patienten ist ebenfalls sensibel.",
     note: "Ob ein Messenger für Ihre Praxis zulässig ist, prüfen Sie mit Ihrer Datenschutzberatung.",

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import PassingScreen from "@/components/PassingScreen";
 import { LOCALE_COOKIE, LOCALE_GUESSED_COOKIE, type Locale } from "@/i18n/locales";
 
 // Page de passage juste après la connexion : envoie le kiné vers /dashboard et
@@ -16,7 +17,7 @@ import { LOCALE_COOKIE, LOCALE_GUESSED_COOKIE, type Locale } from "@/i18n/locale
 //
 // Jamais d'écran vide : un message s'affiche tout de suite, et un lien de
 // secours apparaît si la page ne s'est pas ouverte au bout de 4 secondes.
-export default function ClientRedirect({ to, locale, clearCookies }: { to: string; locale?: Locale | null; clearCookies?: string[] }) {
+export default function ClientRedirect({ to, locale, clearCookies, signup = false }: { to: string; locale?: Locale | null; clearCookies?: string[]; signup?: boolean }) {
   const t = useTranslations("auth.redirect");
   const [slow, setSlow] = useState(false);
   const clearKey = (clearCookies ?? []).join(",");
@@ -39,15 +40,12 @@ export default function ClientRedirect({ to, locale, clearCookies }: { to: strin
   }, [to, locale, clearKey]);
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#f6f8fd] p-6">
-      <div className="text-center">
-        <p className="text-sm font-medium text-slate-600">{t("signingIn")}</p>
-        {slow && (
-          <a href={to} className="mt-3 inline-block text-sm font-medium text-blue-700 underline underline-offset-2">
-            {t("notOpening")}
-          </a>
-        )}
-      </div>
-    </main>
+    <PassingScreen signup={signup}>
+      {slow && (
+        <a href={to} className="mt-3 inline-block text-sm font-medium text-blue-700 underline underline-offset-2">
+          {t("notOpening")}
+        </a>
+      )}
+    </PassingScreen>
   );
 }

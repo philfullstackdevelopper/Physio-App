@@ -4,5 +4,6 @@
 import en from "./en.json" with { type: "json" };
 import de from "./de.json" with { type: "json" };
 import nl from "./nl.json" with { type: "json" };
+import ja from "./ja.json" with { type: "json" };
 
-export const CONTENT: Record<string, Record<string, string>> = { en, de, nl };
+export const CONTENT: Record<string, Record<string, string>> = { en, de, nl, ja };

@@ -49,3 +49,15 @@ EasyPhysio is a web app where a physiotherapist builds a home exercise programme
 **Category:** Physical therapy software; home exercise programme software.
 
 **Pricing line:** Free for physiotherapists. Patients: free until 31 March 2027, then EUR 2.99 to 6.99 per month, plus the physiotherapist's own monthly price if set.
+
+**180 characters (Physical Therapy Web):** EasyPhysio: free-for-physio home exercise software with videos, session and pain tracking. Patients pay after 31 March 2027. easyphysio.fr/en
+
+**Short tagline:** Send home exercises, see what gets done.
+
+**Features to tick:** home exercise programmes; exercise videos; patient web app; session tracking; pain reporting; physio-patient messaging; adjust a programme for one patient; free printable handouts.
+
+**Do not tick:** appointment booking, billing or insurance claims, clinical notes, video consultations.
+
+**Company details, if a form asks:** French micro-business; contact contact@easyphysio.fr. Year and SIREN: copy them from the legal notice page at https://easyphysio.fr, do not retype from memory.
+
+**Order:** AlternativeTo (check only), SaaSHub, SourceForge, G2, Capterra group, GoodFirms, SoftwareSuggest, Go European, European Purpose. Skip Yell and Golden Pages: they expect a local business.

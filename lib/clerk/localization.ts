@@ -64,6 +64,16 @@ export const easyPhysioEN: typeof enGB = {
 // Autres langues (2026-12-25) : pack officiel de Clerk, avec « EasyPhysio ».
 // Le conseil « regardez dans les spams » est à ajouter avec la traduction.
 const official = (pack: unknown): Loc => withAppName(usedScreens(pack as Loc));
+
+// Japonais : le pack officiel, avec le même complément qu'en français et en anglais.
+const JA_CODE_HINT = "メールで届いたコードを入力してください。届かない場合は「プロモーション」タブや迷惑メールをご確認ください。";
+const ja = official(jaJP);
+const easyPhysioJA: Loc = {
+  ...ja,
+  formFieldInputPlaceholder__signUpPassword: "パスワードを作成",
+  signUp: { ...ja.signUp, emailCode: { ...ja.signUp?.emailCode, formSubtitle: JA_CODE_HINT } },
+  signIn: { ...ja.signIn, emailCode: { ...ja.signIn?.emailCode, subtitle: JA_CODE_HINT } },
+};
 // Néerlandais : les mêmes compléments qu'en français et en anglais.
 const nl = official(nlNL);
 const NL_CODE_HINT = "Voer de code uit je e-mail in. Niets ontvangen? Kijk in Reclame of spam.";
@@ -73,6 +83,7 @@ const de = official(deDE);
 export const easyPhysioOthers = {
   de: {
     ...de,
+    formFieldInputPlaceholder__signUpPassword: "Passwort erstellen",
     signUp: { ...de.signUp, emailCode: { ...de.signUp?.emailCode, formSubtitle: DE_CODE_HINT } },
     signIn: { ...de.signIn, emailCode: { ...de.signIn?.emailCode, subtitle: DE_CODE_HINT } },
   },
@@ -85,7 +96,7 @@ export const easyPhysioOthers = {
   es: official(esES),
   it: official(itIT),
   pt: official(ptPT),
-  ja: official(jaJP),
+  ja: easyPhysioJA,
   ko: official(koKR),
   zh: official(zhTW),
   th: official(thTH),

@@ -51,7 +51,7 @@
         "revenus": {
           "title": "Opvolging & facturatie",
           "hint": "Je patiënten met abonnement en je honoraria: €6 per patiënt per maand.",
-          "hintPilot": "Pilotfase: gratis toegang voor je patiënten; je prijs geldt daarna."
+          "hintPilot": "De eerste maand is gratis voor je patiënten, daarna geldt je prijs."
         },
         "seances": {
           "title": "Mijn sessies",
@@ -85,8 +85,8 @@
         },
         "suivi": {
           "title": "Het abonnement",
-          "hint": "10 dagen proberen, daarna toegang tot de app en het programma van je fysio.",
-          "hintPilot": "Gratis toegang tijdens de pilotfase, daarna de gewone abonnementen."
+          "hint": "7 dagen proberen, daarna toegang tot de app en het programma van je fysio.",
+          "hintPilot": "1 maand gratis, altijd opzegbaar, daarna toegang tot de app en het programma van je fysio."
         }
       }
     },
@@ -387,5 +387,23 @@
     "contributorTitle": "EasyPhysio-bijdrager",
     "followUpLine": "3 maanden · verlengt op 4 februari",
     "backHome": "Home"
+  },
+  "invite": {
+    "offerPilot": "Gratis voor jou. 1 maand gratis voor elke patiënt die start tot en met {date}, altijd opzegbaar.",
+    "offer": "Gratis voor jou, zonder bankkaart.",
+    "notKept": "De demo bewaart niets. In je account wordt alles opgeslagen en volgen je patiënten hun programma op hun telefoon.",
+    "steps": "Je account, daarna je naam en je land.",
+    "continue": "Verder met de demo",
+    "close": "Sluiten",
+    "cardAria": "Account maken",
+    "title": {
+      "seance": "Bereid deze sessie voor een echte patiënt voor",
+      "patient": "Doe dit met een van je patiënten",
+      "exercice": "Stel je eigen oefeningenlijst samen",
+      "message": "Schrijf je echte patiënten",
+      "revenus": "Bepaal de prijs van je programma's",
+      "patientSide": "Fysio? Bied deze app aan je patiënten aan",
+      "visite": "Probeer het met een van je patiënten"
+    }
   }
 }

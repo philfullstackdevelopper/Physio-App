@@ -58,7 +58,7 @@ export const OVERSEAS_ENGLISH_PAGES: readonly CountryPage[] = [
       },
     ],
     faq: [
-      { q: "Do patients pay to use it?", a: "Not until {pilot}. After that, €{low} to €{high} a month depending on commitment, plus the price you set for your programme (€{kine} by default, and it can be €0)." },
+      { q: "Do patients pay to use it?", a: "The first month is free for patients who join by {pilot} ({trial} days free after that date), and they can cancel anytime. Then it is €{low} to €{high} a month depending on commitment, plus the price you set for your programme (€{kine} by default, and it can be €0)." },
       { q: "Will my patients pay in Australian dollars?", a: "Prices are set in euros. At checkout, Stripe can show the patient the amount in their own currency." },
       { q: "Do patients need to install anything?", a: "No. They open your link or QR code in their phone's browser." },
     ],
@@ -78,7 +78,7 @@ export const OVERSEAS_ENGLISH_PAGES: readonly CountryPage[] = [
     checked: "2026-12-25",
     country: "Canada",
     metaTitle: "Physio exercise software in Canada: English, French, prices",
-    description: "Home exercise software for physiotherapists in Canada, in English, French, German and Dutch: CAD prices of other tools, what PIPEDA and PHIPA say about data abroad.",
+    description: "Home exercise software for physiotherapists in Canada, in English and French: CAD prices of other tools, and what PIPEDA and PHIPA say about data abroad.",
     title: "Home exercise software for physiotherapists in Canada",
     answer: "EasyPhysio is free for the physiotherapist and works in English, French, German and Dutch: you build a programme with exercise videos, your patient follows it on their phone, and you see the sessions done and the pain reported. Health data is stored in France, and patient prices are in euros.",
     sections: [
@@ -122,7 +122,7 @@ export const OVERSEAS_ENGLISH_PAGES: readonly CountryPage[] = [
       },
     ],
     faq: [
-      { q: "Do patients pay to use it?", a: "Not until {pilot}. After that, €{low} to €{high} a month depending on commitment, plus the price you set for your programme (€{kine} by default, and it can be €0)." },
+      { q: "Do patients pay to use it?", a: "The first month is free for patients who join by {pilot} ({trial} days free after that date), and they can cancel anytime. Then it is €{low} to €{high} a month depending on commitment, plus the price you set for your programme (€{kine} by default, and it can be €0)." },
       { q: "Will my patients pay in Canadian dollars?", a: "Prices are set in euros. At checkout, Stripe can show the patient the amount in their own currency." },
       { q: "Do patients need to install anything?", a: "No. They open your link or QR code in their phone's browser." },
     ],
@@ -179,7 +179,7 @@ export const OVERSEAS_ENGLISH_PAGES: readonly CountryPage[] = [
       },
     ],
     faq: [
-      { q: "Do patients pay to use it?", a: "Not until {pilot}. After that, €{low} to €{high} a month depending on commitment, plus the price you set for your programme (€{kine} by default, and it can be €0)." },
+      { q: "Do patients pay to use it?", a: "The first month is free for patients who join by {pilot} ({trial} days free after that date), and they can cancel anytime. Then it is €{low} to €{high} a month depending on commitment, plus the price you set for your programme (€{kine} by default, and it can be €0)." },
       { q: "Will my patients pay in New Zealand dollars?", a: "Prices are set in euros. At checkout, Stripe can show the patient the amount in their own currency." },
       { q: "Do patients need to install anything?", a: "No. They open your link or QR code in their phone's browser." },
     ],
@@ -214,7 +214,7 @@ export const OVERSEAS_ENGLISH_PAGES: readonly CountryPage[] = [
       },
       {
         heading: "What does it cost?",
-        paragraphs: ["The physio pays nothing: no subscription and no patient limit. Until {pilot} patients pay nothing either. After that each patient pays for access, in euros: see [pricing](/tarifs)."],
+        paragraphs: ["The physio pays nothing: no subscription and no patient limit. Patients who join by {pilot} get their first month free ({trial} days free after that date) and can cancel anytime. Then each patient pays for access, in euros: see [pricing](/tarifs)."],
       },
       {
         heading: "When is it the wrong choice?",

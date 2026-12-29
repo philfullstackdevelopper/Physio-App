@@ -53,12 +53,18 @@ const EN_GUIDE_SLUGS: Record<string, string> = {
   "cotisations-physiotherapeute-royaume-uni": "uk-physiotherapist-fees-hcpc-csp",
   "envoyer-videos-patient-royaume-uni": "sending-exercise-videos-to-patients-uk",
   "frais-coru-physiotherapeute-irlande": "coru-fee-physiotherapists-ireland",
+  "prix-seance-kine-prive-royaume-uni": "private-physio-prices-uk",
+  "reconnaissance-assureurs-physiotherapeute-royaume-uni": "physio-insurer-recognition-uk",
+  "verifier-inscription-physiotherapeute-royaume-uni-irlande": "check-physiotherapist-registration-uk-ireland",
   "donnees-patients-hors-australie": "physio-patient-data-overseas-australia",
   "donnees-patients-hors-canada": "physio-patient-data-outside-canada",
   "alternative-movehealth": "movehealth-alternative",
   "acces-direct-kine-hong-kong": "hong-kong-physiotherapy-referral",
   "logiciel-exercices-hipaa-baa": "home-exercise-software-hipaa-baa",
   "kine-mycarenet-2027-belgique": "mycarenet-belgium-physiotherapists-2027",
+  "logiciel-exercices-kine-inde": "physiotherapy-exercise-software-india",
+  "donnees-patients-physiotherapie-inde": "physiotherapy-patient-data-consent-india",
+  "enregistrement-ncahp-physiotherapeutes": "ncahp-registration-physiotherapists",
 };
 
 const EN_SLUGS: Record<string, string> = {
@@ -105,6 +111,12 @@ const LOCAL_SLUGS: Partial<Record<Locale, Record<string, string>>> = {
   nl: { "/fonctionnalites": "/functies", "/tarifs": "/prijzen", "/a-propos": "/over-ons" },
 };
 
+/** Guide qu'une langue a écrit pour elle-même et qui remplace la version
+ *  anglaise dans les liens (ici : le comparatif des logiciels). */
+const LOCAL_EQUIVALENTS: Partial<Record<Locale, Record<string, string>>> = {
+  ja: { "/guides/comparatif-logiciel-exercices-kine": "/jishutore-app-hikaku" },
+};
+
 const isExtra = (locale: string): locale is Locale =>
   locale !== "fr" && locale !== "en" && (VISIBLE_LOCALES as readonly string[]).includes(locale);
 
@@ -137,6 +149,8 @@ export function localizedHref(href: string, locale: Locale | string): string {
   if (path.startsWith(`${EN_PREFIX}/`) || path === EN_PREFIX) return href;
   if (!isLocalizablePath(path)) return href;
   if (isExtra(locale) && CORE_PAGES.includes(path)) return localCoreHref(path, locale) + hash;
+  const own = isExtra(locale) ? LOCAL_EQUIVALENTS[locale]?.[path] : undefined;
+  if (own) return `/${locale}${own}${hash}`;
   return (path === "/" ? EN_PREFIX : `${EN_PREFIX}${EN_SLUGS[path] ?? path}`) + hash;
 }
 

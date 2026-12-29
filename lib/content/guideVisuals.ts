@@ -131,7 +131,7 @@ export const GUIDE_VISUALS: Record<string, GuideVisuals> = {
   "savoir-si-patient-fait-ses-exercices": {
     hero: BARS_DIARY,
     sections: {
-      2: {
+      1: {
         kind: "copy",
         title: { fr: "Les 4 questions à garder sous la main", en: "The 4 questions to keep at hand" },
         lines: {
@@ -139,7 +139,7 @@ export const GUIDE_VISUALS: Record<string, GuideVisuals> = {
           en: ["Which exercise did you leave out this week?", "What time of day do you do them?", "Show me the second one.", "Does any of them hurt?"],
         },
       },
-      4: { kind: "app", screen: "fiche", caption: { fr: "La fiche de Thomas, patient fictif : 33 % des séances faites, douleur à 7 sur 10.", en: "Thomas, a fictional patient: 33% of sessions done, pain at 7 out of 10." } },
+      6: { kind: "app", screen: "fiche", caption: { fr: "La fiche de Thomas, patient fictif : 33 % des séances faites, douleur à 7 sur 10.", en: "Thomas, a fictional patient: 33% of sessions done, pain at 7 out of 10." } },
     },
   },
   "fiche-exercices-kine-imprimer-pdf": {
@@ -251,7 +251,7 @@ export const GUIDE_VISUALS: Record<string, GuideVisuals> = {
     sections: { 4: { kind: "phones", screens: [SEANCE, DOULEUR] } },
   },
   "alternative-medbridge": {
-    sections: { 4: { kind: "app", screen: "editeur", caption: { fr: "Composer une séance dans la démo, sans inscription.", en: "Building a session in the demo, no sign-up." } } },
+    sections: { 3: { kind: "app", screen: "editeur", caption: { fr: "Composer une séance dans la démo, sans inscription.", en: "Building a session in the demo, no sign-up." } } },
   },
   "alternative-wibbi-physiotec": {
     sections: { 4: { kind: "app", screen: "fiche", caption: { fr: "La fiche patient dans EasyPhysio : douleur, séances faites, programme semaine par semaine.", en: "The patient page in EasyPhysio: pain, sessions done, programme week by week." } } },
@@ -274,10 +274,10 @@ export const GUIDE_VISUALS: Record<string, GuideVisuals> = {
     },
   },
   "alternative-simpleset": {
-    sections: { 4: { kind: "phones", screens: [SEANCE, PROGRES] } },
+    sections: { 2: { kind: "phones", screens: [SEANCE, PROGRES] } },
   },
   "alternative-rehab-my-patient": {
-    sections: { 4: { kind: "app", screen: "accueil", caption: { fr: "Le tableau de bord de la démo : les patients à rappeler en premier.", en: "The demo dashboard: patients to contact first." } } },
+    sections: { 3: { kind: "app", screen: "accueil", caption: { fr: "Le tableau de bord de la démo : les patients à rappeler en premier.", en: "The demo dashboard: patients to contact first." } } },
   },
   "application-kine": {
     sections: { 3: { kind: "phones", screens: [SEANCE, DOULEUR] } },

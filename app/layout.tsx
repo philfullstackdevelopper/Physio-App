@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, Plus_Jakarta_Sans } from "next/font/google";
 import ClientMessages from "@/components/ClientMessages";
 import { ROOT_MESSAGES } from "@/lib/i18n/clientMessages";
-import { pilotEndLabel, pilotFreeAccessActive } from "@/lib/billing/patientPlans";
+import { firstMonthFreeLabel, firstMonthFreeActive } from "@/lib/billing/patientPlans";
 import { getLocale, getTranslations } from "next-intl/server";
 import CookieBanner from "@/components/CookieBanner";
 import InstallPromptCatcher from "@/components/InstallPromptCatcher";
@@ -35,10 +35,10 @@ const brandFont = Plus_Jakarta_Sans({
 export async function generateMetadata(): Promise<Metadata> {
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations("common.site");
-  // Phase pilote : la description Google dit aussi que c'est gratuit pour les
+  // Offre de lancement : la description Google dit aussi que c'est gratuit pour les
   // patients (le résumé IA de Google annonçait des prix patients, 2026-12-09).
-  const description = pilotFreeAccessActive()
-    ? t("descriptionPilot", { date: pilotEndLabel(locale) })
+  const description = firstMonthFreeActive()
+    ? t("descriptionPilot", { date: firstMonthFreeLabel(locale) })
     : t("description");
   return {
     metadataBase: new URL(siteConfig.url),

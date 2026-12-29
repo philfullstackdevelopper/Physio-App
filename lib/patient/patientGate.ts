@@ -1,7 +1,7 @@
 import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { requireUser, type AppUser } from "@/lib/supabase/require-user";
-import { patientFreeAccessUntil, patientMustSubscribe, pilotEndingNoticeFor, subscriptionNeedsRefresh, type SubscriptionRow } from "@/lib/billing/patientPlans";
+import { freeAccessEndingNotice, patientMustSubscribe, subscriptionNeedsRefresh, type SubscriptionRow } from "@/lib/billing/patientPlans";
 import { refreshPatientSubscription } from "@/lib/billing/patientSubscription";
 
 // =============================================================================
@@ -17,9 +17,9 @@ import { refreshPatientSubscription } from "@/lib/billing/patientSubscription";
 // qui démarre l'essai gratuit (lib/billing/patientPlans.ts,
 // `patientMustSubscribe`) → appli. Tant que le kiné n'a attribué aucune séance,
 // on ne demande pas la carte : écran d'attente honnête (statut "waiting").
-// Phase pilote (Philippe, 2026-12-07) : jusqu'au 31 mars 2027, accès gratuit
-// pour tous (PATIENT_FREE_ACCESS_UNTIL, lib/launchFlags.ts) — ni carte ni
-// écran de paiement ; l'ordre ci-dessus revient seul le 1er avril 2027.
+// Offre de lancement (Philippe, 2026-12-28) : premier mois gratuit au lieu de
+// 7 jours pour qui souscrit jusqu'au 31 mars 2027 ; les patients inscrits
+// avant gardent leur accès offert sans carte (patients.trial_ends_at).
 //
 // cache() : un seul jeu de lectures par requête, quel que soit le nombre
 // d'appels (layout + page + composants).
@@ -44,7 +44,7 @@ export type PatientGate = {
   /** Le kiné a attribué au moins une séance (patient_recommended_workouts). */
   programmeReady: boolean;
   /** Dernier mois du pilote gratuit : bandeau « Votre accès gratuit se termine le 31 mars ». */
-  pilotEndingNotice: boolean;
+  freeAccessEndsAt: string | null;
 };
 
 export const loadPatientGate = cache(async (): Promise<PatientGate> => {
@@ -62,7 +62,7 @@ export const loadPatientGate = cache(async (): Promise<PatientGate> => {
     mustSubscribe: false,
     healthConsent: false,
     programmeReady: false,
-    pilotEndingNotice: false,
+    freeAccessEndsAt: null,
   };
 
   const loadSub = () =>
@@ -139,16 +139,16 @@ export const loadPatientGate = cache(async (): Promise<PatientGate> => {
     }
     gate.mustSubscribe = patientMustSubscribe({
       kineSuspended: gate.kineSuspended,
-      // Phase pilote (2026-12-07) : gratuit pour tous jusqu'au 31 mars 2027,
-      // ou plus tard si l'administrateur a offert un accès plus long.
-      freeAccessUntil: patientFreeAccessUntil((patient.trial_ends_at as string | null) ?? null),
+      freeAccessUntil: (patient.trial_ends_at as string | null) ?? null,
       subscription: (sub as unknown as SubscriptionRow | null) ?? null,
     });
-    gate.pilotEndingNotice = pilotEndingNoticeFor({
+    const freeAccessEndsAt = (patient.trial_ends_at as string | null) ?? null;
+    const ending = freeAccessEndingNotice({
       kineSuspended: gate.kineSuspended,
-      trialEndsAt: (patient.trial_ends_at as string | null) ?? null,
+      trialEndsAt: freeAccessEndsAt,
       subscription: (sub as unknown as SubscriptionRow | null) ?? null,
     });
+    gate.freeAccessEndsAt = ending ? freeAccessEndsAt : null;
   }
 
   return gate;

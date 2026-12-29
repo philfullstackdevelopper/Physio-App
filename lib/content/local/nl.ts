@@ -61,7 +61,7 @@ export const nl: LocalPage[] = [
       {
         heading: "Wat betaalt de patiënt?",
         paragraphs: [
-          "Tot {pilot} niets. Daarna € {low} tot € {high} per maand voor de toegang. In de app kun je ook zelf een prijs voor het programma instellen (standaard € {kine}). Zet die in Nederland voorlopig op € 0: geen Nederlandse jurist heeft ons bevestigd dat een fysiotherapeut die mag rekenen. Betalen gaat met een bankpas of creditcard. Na de pilot begint een eerste abonnement met {trial} gratis dagen.",
+          "De eerste maand is gratis voor patiënten die starten tot en met {pilot} (daarna {trial} dagen gratis), altijd opzegbaar. Vervolgens € {low} tot € {high} per maand voor de toegang. In de app kun je ook zelf een prijs voor het programma instellen (standaard € {kine}). Zet die in Nederland voorlopig op € 0: geen Nederlandse jurist heeft ons bevestigd dat een fysiotherapeut die mag rekenen. Betalen gaat met een bankpas of creditcard.",
           "Zie dit als aparte kosten buiten de vergoede zorg. EasyPhysio heeft geen afspraken met Nederlandse zorgverzekeraars en is geen manier om behandelingen te declareren.",
           "In april 2023 stelde de Nederlandse Zorgautoriteit (NZa) dat zorgaanbieders voor verzekerde zorg geen extra bijdrage mogen vragen, ook niet vrijwillig. Over apps heeft de NZa zich niet uitgesproken. Ga bij de NZa of je beroepsvereniging na of de toegangsprijs van de app naast je behandeling kan.",
         ],
@@ -86,7 +86,7 @@ export const nl: LocalPage[] = [
       },
     ],
     faq: [
-      { q: "Is er een gratis app voor huiswerkoefeningen voor fysiotherapeuten?", a: "Ja. EasyPhysio kost de fysiotherapeut niets. Tot {pilot} betalen patiënten ook niet. Daarna betaalt de patiënt € {low} tot € {high} per maand voor de toegang." },
+      { q: "Is er een gratis app voor huiswerkoefeningen voor fysiotherapeuten?", a: "Ja. EasyPhysio kost de fysiotherapeut niets. Voor patiënten die starten tot en met {pilot} is de eerste maand gratis. Daarna betaalt de patiënt € {low} tot € {high} per maand voor de toegang." },
       { q: "Moet de patiënt iets installeren?", a: "Nee. De patiënt opent jouw link of QR-code in de browser van de telefoon." },
       { q: "Koppelt EasyPhysio met mijn EPD?", a: "Nee. Er is geen koppeling met Intramed, SpotOnMedics, Fysiomanager of een ander EPD." },
     ],
@@ -119,7 +119,7 @@ export const nl: LocalPage[] = [
       {
         heading: "Wat betaalt de patiënt voor de app?",
         paragraphs: [
-          "Tot {pilot} niets. Daarna € {low} tot € {high} per maand voor de toegang. In de app kun je zelf een prijs voor het programma instellen (standaard € {kine}). Zet die in België voorlopig op € 0: geen Belgische jurist heeft ons bevestigd dat je die mag aanrekenen, zeker als je geconventioneerd bent. Na de pilot begint een eerste abonnement met {trial} gratis dagen.",
+          "De eerste maand is gratis voor patiënten die starten tot en met {pilot} (daarna {trial} dagen gratis), altijd opzegbaar. Vervolgens € {low} tot € {high} per maand voor de toegang. In de app kun je zelf een prijs voor het programma instellen (standaard € {kine}). Zet die in België voorlopig op € 0: geen Belgische jurist heeft ons bevestigd dat je die mag aanrekenen, zeker als je geconventioneerd bent.",
         ],
       },
       {
@@ -143,7 +143,7 @@ export const nl: LocalPage[] = [
     checked: DATE,
     country: "Nederland en Vlaanderen",
     metaTitle: "Oefenprogramma-software fysiotherapie vergelijken 2026",
-    description: "Prijzen 2026 van ExorLive, Physitrack, Intramed met HealthTrain, Crossuite en EasyPhysio, en de vragen die je stelt voor je kiest.",
+    description: "Oefenprogramma-software voor fysiotherapie vergelijken: prijzen 2026 van ExorLive, Physitrack, Intramed, Crossuite en EasyPhysio, en vragen voor je kiest.",
     title: "Oefenprogramma-software voor fysiotherapie vergelijken (2026)",
     answer: "De bekende losse oefenprogramma's ExorLive en Physitrack kosten in 2026 ongeveer € 23 tot € 25 per maand per therapeut; er bestaan ook goedkopere en gratis hulpmiddelen. Zit het in je EPD-pakket, dan betaal je voor het hele pakket. EasyPhysio kost de therapeut niets; daar betaalt de patiënt de toegang.",
     sections: [
@@ -189,7 +189,7 @@ export const nl: LocalPage[] = [
     checked: DATE,
     country: "Nederland en België",
     metaTitle: "Vergoeding fysiotherapie 2026 en kosten van een oefenapp",
-    description: "Wat de basisverzekering en het RIZIV in 2026 vergoeden, en waarom een oefenapp meestal buiten die vergoeding valt.",
+    description: "Vergoeding van fysiotherapie in 2026: wat de basisverzekering in Nederland en het RIZIV in België betalen, en waarom een oefenapp daar meestal buiten valt.",
     title: "Vergoeding van fysiotherapie in 2026, en waar een oefenapp onder valt",
     answer: "In Nederland vergoedt de basisverzekering fysiotherapie maar in beperkte gevallen. In België is een voorschrift nodig en betaalt de patiënt remgeld. Een oefenapp zoals EasyPhysio is in geen van beide landen een vergoede behandeling.",
     sections: [
@@ -206,7 +206,7 @@ export const nl: LocalPage[] = [
       },
       {
         heading: "Mag je de app aan de patiënt laten betalen?",
-        paragraphs: ["Bij EasyPhysio betaalt de patiënt de toegang aan ons (€ {low} tot € {high} per maand, na {pilot}). Of dat naast een vergoede behandeling mag, is niet bevestigd. In Nederland stelde de NZa in april 2023 dat voor verzekerde zorg geen extra bijdrage gevraagd mag worden. Zeg je patiënt altijd vooraf wat iets kost, en dat het niet verplicht is voor de behandeling."],
+        paragraphs: ["Bij EasyPhysio betaalt de patiënt de toegang aan ons (€ {low} tot € {high} per maand, na een gratis proefperiode). Of dat naast een vergoede behandeling mag, is niet bevestigd. In Nederland stelde de NZa in april 2023 dat voor verzekerde zorg geen extra bijdrage gevraagd mag worden. Zeg je patiënt altijd vooraf wat iets kost, en dat het niet verplicht is voor de behandeling."],
       },
     ],
     faq: [
@@ -220,7 +220,7 @@ export const nl: LocalPage[] = [
     checked: DATE,
     country: "Nederland en België",
     metaTitle: "Wat kost een zitting fysiotherapie in 2026? NL en BE",
-    description: "Voorbeeldtarieven 2026 uit Nederland, het gemiddelde gecontracteerde tarief en het officiële RIZIV-honorarium in België, met bronnen.",
+    description: "Wat kost een zitting fysiotherapie in 2026? Voorbeeldtarieven en het gemiddelde gecontracteerde tarief in Nederland, RIZIV-honorarium in België, met bronnen.",
     title: "Wat kost een zitting fysiotherapie in 2026?",
     answer: "In Nederland bepaalt elke praktijk zelf het tarief voor wie niet verzekerd is; De Zorggroep rekent in 2026 € 46,20 voor 30 minuten. In België is het honorarium voor een gewone zitting bij een geconventioneerde kinesitherapeut € 31,64 vanaf 1 juli 2026.",
     sections: [
@@ -256,7 +256,7 @@ export const nl: LocalPage[] = [
     checked: DATE,
     country: "Nederland en België",
     metaTitle: "Oefenapp en privacy: AVG, NEN 7510, verwerkersovereenkomst",
-    description: "Wat je als fysiotherapeut of kinesitherapeut nakijkt voor je patiëntgegevens in een oefenapp zet, en wat EasyPhysio wel en niet kan aantonen.",
+    description: "Wat je als fysiotherapeut of kinesitherapeut nakijkt voor je patiëntgegevens in een oefenapp zet, en wat EasyPhysio daarvan wel en niet kan aantonen.",
     title: "Oefenapp en privacy: wat kijk je na voor je een patiënt uitnodigt?",
     answer: "Pijnscores en oefengeschiedenis zijn gezondheidsgegevens. Je hebt een verwerkersovereenkomst met de leverancier nodig en je moet weten waar de gegevens staan en hoe ze beveiligd zijn. In Nederland verwacht de Autoriteit Persoonsgegevens daarbij NEN 7510.",
     sections: [
@@ -302,7 +302,7 @@ export const nl: LocalPage[] = [
     checked: DATE,
     country: "Nederland en Vlaanderen",
     metaTitle: "Logboek huiswerkoefeningen om te printen (gratis)",
-    description: "Een leeg oefenlogboek voor patiënten: per dag afvinken, pijn noteren en vragen opschrijven. Print de pagina of neem de tabel over.",
+    description: "Gratis logboek voor huiswerkoefeningen: per dag afvinken, pijn noteren en vragen voor de fysio opschrijven. Print de pagina of neem de tabel over in Word.",
     title: "Logboek voor huiswerkoefeningen om te printen",
     answer: "Gebruik de tabel hieronder als leeg weekblad. De therapeut vult de oefeningen, sets en herhalingen in; de patiënt vinkt elke dag af en noteert de pijn van 0 tot 10. Er staat bewust geen oefenschema in: dat bepaalt je behandelaar.",
     sections: [

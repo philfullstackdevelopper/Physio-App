@@ -51,7 +51,7 @@
         "revenus": {
           "title": "Follow-up & billing",
           "hint": "Your subscribed patients and your fees: €6 per patient per month.",
-          "hintPilot": "Pilot phase: free access for your patients; your price applies afterwards."
+          "hintPilot": "First month free for your patients, then your price applies."
         },
         "seances": {
           "title": "My sessions",
@@ -85,8 +85,8 @@
         },
         "suivi": {
           "title": "The subscription",
-          "hint": "A 10-day trial, then access to the app and the programme from your physio.",
-          "hintPilot": "Free access during the pilot phase, then the normal offers."
+          "hint": "A 7-day trial, then access to the app and the programme from your physio.",
+          "hintPilot": "1 month free, cancel anytime, then access to the app and the programme from your physio."
         }
       }
     },
@@ -387,5 +387,23 @@
     "contributorTitle": "EasyPhysio Contributor",
     "followUpLine": "3 months · renews on 4 February",
     "backHome": "Home"
+  },
+  "invite": {
+    "offerPilot": "Free for you. 1 month free for every patient who joins by {date}, cancel anytime.",
+    "offer": "Free for you, no bank card.",
+    "notKept": "The demo keeps nothing. In your account, everything is saved and your patients follow their programme on their phone.",
+    "steps": "Your account, then your name and country.",
+    "continue": "Continue the demo",
+    "close": "Close",
+    "cardAria": "Create an account",
+    "title": {
+      "seance": "Prepare this session for a real patient",
+      "patient": "Do this with one of your patients",
+      "exercice": "Build your own list of exercises",
+      "message": "Write to your real patients",
+      "revenus": "Set the price of your programmes",
+      "patientSide": "A physio? Offer this app to your patients",
+      "visite": "Try it with one of your patients"
+    }
   }
 }

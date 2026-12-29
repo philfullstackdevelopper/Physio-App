@@ -10,7 +10,7 @@
 export function parseSteps(instructions: string | null | undefined): string[] {
   if (!instructions) return [];
   return instructions
-    .split(/\.\s+/)
-    .map((s) => s.trim().replace(/\.$/, ""))
+    .split(/\.\s+|。\s*/) // « 。 » (japonais, chinois) n'est pas suivi d'un espace
+    .map((s) => s.trim().replace(/[.。]$/, ""))
     .filter(Boolean);
 }

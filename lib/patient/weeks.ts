@@ -100,7 +100,8 @@ export function buildWeeks(patientCreatedAtISO: string, now: Date = new Date(), 
       startISO: cursor.toISOString(),
       endISO: end.toISOString(),
       startDateKey: localDateKey(cursor),
-      label: `${WEEK_WORD[locale]} ${n}`,
+      // Le japonais encadre le numéro : 第3週.
+      label: locale === "ja" ? `第${n}週` : `${WEEK_WORD[locale]} ${n}`,
       rangeLabel: `${fmt(cursor, locale)} – ${fmt(lastDay, locale)}`,
     });
     cursor = end;

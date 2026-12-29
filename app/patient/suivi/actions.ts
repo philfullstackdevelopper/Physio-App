@@ -8,13 +8,12 @@ import { getStripe } from "@/lib/billing/stripe";
 import { requestOrigin } from "@/lib/requestOrigin";
 import {
   billingTermsVersion,
-  TRIAL_DAYS,
+  trialDays,
   cancellationMode,
   trialGranted,
   commitmentEnd,
   commitmentEndOfSubscription,
   isPlatformOfferKey,
-  pilotFreeAccessActive,
   isPlatformSubscription,
   moneyLabel,
   platformInvoiceFooter,
@@ -43,7 +42,7 @@ import { periodLabel } from "@/lib/billing/reviewModel";
 // Modèle définitif (Philippe, 2026-11-04 ; lib/billing/patientPlans.ts) : le
 // patient choisit une offre d'accès à la plateforme (sans engagement, 3 mois
 // ou 6 mois), payée chaque mois à EasyPhysio, sur le compte d'EasyPhysio
-// (10 jours d'essai la première fois). Sa carte y est enregistrée, puis copiée
+// (essai gratuit la première fois : trialDays, lib/billing/patientPlans.ts). Sa carte y est enregistrée, puis copiée
 // chez son kiné, qui prélève lui-même ses 6 € les mois où il met à jour le
 // programme (lib/billing/autoReview.ts). L'engagement ne porte que sur
 // l'accès : une résiliation pendant l'engagement prend effet à sa fin.
@@ -83,10 +82,6 @@ async function context() {
 
 export async function startPlan(formData: FormData) {
   const t = await tr();
-  // Phase pilote (2026-12-07) : l'accès est gratuit jusqu'au 31 mars 2027,
-  // aucun abonnement ne s'ouvre avant (sinon l'essai puis le prélèvement
-  // commenceraient pendant la gratuité). L'écran des offres revient seul.
-  if (pilotFreeAccessActive()) redirect("/patient/suivi");
   const key = formData.get("plan");
   if (!isPlatformOfferKey(key)) fail(t("chooseOffer"));
   if (formData.get("consent") !== "on") fail(t("consentRequired"));
@@ -166,6 +161,9 @@ export async function startPlan(formData: FormData) {
       hasSubscriptionRow: !!sub,
       trialAlreadyUsed: await trialAlreadyUsed(user.id, user.email ?? null),
     });
+    // Calculé une seule fois : l'accord enregistré, l'engagement et Stripe
+    // portent la même durée, même à minuit le 31 mars 2027.
+    const freeDays = firstTime ? trialDays() : 0;
     // Preuve de l'accord écrit du patient (audit M4) : la case cochée, l'offre,
     // les deux montants, l'essai, la langue et la version des CGU, avec la
     // date ; le kiné nommé est lu sur la fiche du patient par la base. Sans
@@ -175,13 +173,13 @@ export async function startPlan(formData: FormData) {
       offerKey: offer.key,
       platformCents: offer.platformCents,
       kineCents: pricing!.kineFollowUp,
-      trialDays: firstTime ? TRIAL_DAYS : 0,
+      trialDays: freeDays,
       locale,
       // Hors euro, la monnaie est notée avec la version (« 2026-11-08/CHF ») :
       // pas de colonne monnaie dans l'accord enregistré (migration 0089).
       termsVersion: pricing!.currency === "eur" ? billingTermsVersion() : `${billingTermsVersion()}/${pricing!.currency.toUpperCase()}`,
     });
-    const paidStart = new Date(Date.now() + (firstTime ? TRIAL_DAYS * 86_400_000 : 0));
+    const paidStart = new Date(Date.now() + freeDays * 86_400_000);
     const commitUntil = commitmentEnd(offer, paidStart);
     const base = await requestOrigin();
     const metadata = {
@@ -220,7 +218,7 @@ export async function startPlan(formData: FormData) {
       ],
       subscription_data: {
         metadata,
-        ...(firstTime ? { trial_period_days: TRIAL_DAYS } : {}),
+        ...(freeDays > 0 ? { trial_period_days: freeDays } : {}),
       },
       // Programme offert par le kiné (0) : aucune mention de ses honoraires.
       ...(pricing!.kineFollowUp > 0

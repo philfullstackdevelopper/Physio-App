@@ -7,12 +7,12 @@ import { usePhoneDemo, PhoneDemoBody, DemoTabBar } from "@/components/PhoneDemoS
 
 // Resting 3D tilt when the cursor isn't over the phone — angled, not flat,
 // per the floating-device-mockup convention.
-const REST_TILT = { x: 8, y: -16 };
+const REST_TILT = { x: 3, y: -9 };
 
 /**
  * Illustrative device-frame mockup of the patient app screen — built in CSS,
- * not a real product screenshot (no live UI to capture yet). Slowly floats,
- * and tilts in 3D toward the cursor on hover.
+ * not a real product screenshot (no live UI to capture yet). Tilts
+ * slightly toward the cursor on hover.
  */
 export default function PhoneMockup() {
   const frameRef = useRef<HTMLDivElement>(null);
@@ -30,22 +30,19 @@ export default function PhoneMockup() {
     const rect = el.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
-    setTilt({ x: (0.5 - py) * 26, y: (px - 0.5) * 34 });
+    setTilt({ x: (0.5 - py) * 10, y: (px - 0.5) * 14 });
   }
 
   return (
     <div className="relative mx-auto w-[260px]" aria-hidden>
-      {/* Ambient glow — reads as the device floating above the page. */}
-      <div className="absolute inset-x-6 top-10 -z-10 h-[480px] rounded-full bg-blue-600/10 blur-[80px]" />
-
-      {/* Flotte doucement : animation CSS ep-float (app/globals.css). */}
-      <div className="animate-[ep-float_7s_ease-in-out_infinite]" style={{ perspective: "900px" }}>
+      {/* Ni halo ni flottement permanent (2026-12-28) : seul l'écran bouge. */}
+      <div style={{ perspective: "900px" }}>
         {/* Device frame */}
         <div
           ref={frameRef}
           onMouseMove={handleMouseMove}
           onMouseLeave={() => setTilt(REST_TILT)}
-          className="relative rounded-[2.75rem] border-[6px] border-slate-900 bg-slate-900 p-1.5 shadow-2xl shadow-blue-900/10 transition-transform duration-300 ease-out will-change-transform"
+          className="relative rounded-[2.75rem] border-[6px] border-slate-900 bg-slate-900 p-1.5 shadow-[0_18px_36px_-18px_rgba(15,42,92,0.35)] transition-transform duration-300 ease-out will-change-transform"
           style={{ transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }}
         >
           <span className="absolute -left-[8px] top-24 h-8 w-1.5 rounded-l-full bg-slate-900" />

@@ -4,12 +4,15 @@ import { getTranslations } from "next-intl/server";
 import { reminderTargets } from "@/lib/push/db";
 import { sendPush } from "@/lib/push/send";
 import { getLocaleByAppId } from "@/lib/db/locale";
+import { sendReminderEmails } from "@/lib/patient/reminderEmail";
 import type { Locale } from "@/i18n/locales";
 
 // Rappel de séance, une fois par jour (cron.json → scripts/cron-rappels.mjs) :
 // « votre séance du jour vous attend » aux patients qui ont un programme, pas
 // de séance faite depuis hier, et l'appli installée. Protégé par CRON_SECRET
 // (Authorization: Bearer …). Chaque rappel est écrit dans la langue du patient.
+// Ensuite, un e-mail à ceux qui n'ont pas la notification et à qui il reste une
+// séance cette semaine (lib/patient/reminderEmail.ts, au plus 2 par semaine).
 /** Comparaison à durée constante : le temps de réponse ne révèle rien du secret. */
 function sameSecret(given: string | null, expected: string): boolean {
   const a = Buffer.from(given ?? "");
@@ -41,5 +44,13 @@ export async function POST(req: Request) {
       url: "/patient",
     })),
   );
-  return NextResponse.json({ targets: targets.length, ...result });
+  // Un problème d'e-mail ne doit pas masquer le résultat des notifications.
+  let emails: Awaited<ReturnType<typeof sendReminderEmails>> | { error: true };
+  try {
+    emails = await sendReminderEmails();
+  } catch (e) {
+    console.error("rappels par e-mail impossibles", e instanceof Error ? e.message : e);
+    emails = { error: true };
+  }
+  return NextResponse.json({ targets: targets.length, ...result, emails });
 }

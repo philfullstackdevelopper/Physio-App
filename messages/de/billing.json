@@ -61,9 +61,9 @@
     "priceFree": "Kostenlos",
     "patientPaysSummaryFree": "Programm kostenlos",
     "patientPaysNoteFree": "Sie bieten das Programm an: Ihre Patienten zahlen nur den App-Zugang. {days} Tage kostenlos für den Patienten.",
-    "subtitlePilot": "Pilotphase: kostenloser Zugang für Ihre Patienten bis {date}, ohne Bankkarte.",
-    "emptyTextPilot": "Pilotphase: Ihre Patienten nutzen die App bis {date} kostenlos, ohne Bankkarte. Ihren Tarif wählen sie danach.",
-    "pricePilot": "Ihr Preis gilt nach dem {date} (Pilotphase: bis dahin wird nichts abgebucht).",
+    "subtitlePilot": "1 Monat gratis für jeden Patienten, der bis {date} startet, jederzeit kündbar.",
+    "emptyTextPilot": "Ihre Patienten wählen ihren Tarif bei der Anmeldung. Bei Start bis {date} ist der erste Monat gratis, jederzeit kündbar.",
+    "pricePilot": "Aktuelles Angebot: Der erste Monat ist gratis für Patienten, die bis {date} starten.",
     "noPayoutsCountry": "Stripe kann in Ihrem Land noch nicht auszahlen: Das Programm ist für Ihre Patienten kostenlos, sie zahlen nur den App-Zugang."
   },
   "connect": {
@@ -326,7 +326,7 @@
   "pilot": {
     "title": "Kostenloser Zugang für Patienten bis {date}",
     "freeTitle": "Ihr Zugang ist bis {date} kostenlos",
-    "freeBody": "EasyPhysio ist in der Pilotphase: nichts zu zahlen, keine Bankkarte nötig. Programm, Einheiten und Nachrichten stehen Ihnen offen.",
+    "freeBody": "Bis dahin ist nichts zu zahlen, keine Bankkarte nötig. Programm, Einheiten und Nachrichten stehen Ihnen offen.",
     "afterTitle": "Nach dem {date} läuft der Zugang mit einem dieser Tarife weiter:",
     "afterNote": "Sie wählen Ihren Tarif selbst; ohne Ihre Wahl wird nichts abgebucht. Die beiden Zahlungen (App-Zugang und Programm Ihres Physios) werden dann im Detail angezeigt.",
     "bannerText": "Ihr kostenloser Zugang endet am {date}.",

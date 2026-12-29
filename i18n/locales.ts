@@ -10,7 +10,7 @@ export const DEFAULT_LOCALE: Locale = "fr";
 // tant qu'elle n'est pas ici : pas de bouton, pas d'adresse, pas de devinette.
 // Pour l'ajouter : messages/<code>/ et i18n/content/<code>.json complets
 // (vérifié par lib/i18n/languages.test.ts), migration 0106 appliquée.
-export const READY_LOCALES: readonly Locale[] = ["fr", "en", "de", "nl"];
+export const READY_LOCALES: readonly Locale[] = ["fr", "en", "de", "nl", "ja"];
 
 // Aperçu d'une langue en cours de traduction, sur un ordinateur de
 // développement seulement : NEXT_PUBLIC_PREVIEW_LOCALES="de,nl".

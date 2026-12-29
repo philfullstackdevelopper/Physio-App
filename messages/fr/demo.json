@@ -2,7 +2,7 @@
   "actionDisabled": "Aperçu : action désactivée.",
   "meta": {
     "entry": "Essayer la démo",
-    "entryDescription": "Essayez EasyPhysio gratuitement, sans inscription : l'espace kiné et l'espace patient avec des patients fictifs. Rien n'est enregistré.",
+    "entryDescription": "Essayez EasyPhysio gratuitement, sans inscription : l'espace kiné et l'appli du patient, avec des patients fictifs. Rien de ce que vous testez n'est gardé.",
     "kine": "Démo · espace kiné",
     "patient": "Démo · espace patient",
     "previewHome": "Aperçu Accueil patient",
@@ -51,7 +51,7 @@
         "revenus": {
           "title": "Suivi & facturation",
           "hint": "Vos patients abonnés et vos honoraires : 6 € par mois et par patient.",
-          "hintPilot": "Phase pilote : accès gratuit pour vos patients ; votre prix s'applique ensuite."
+          "hintPilot": "Premier mois gratuit pour vos patients, puis votre prix s'applique."
         },
         "seances": {
           "title": "Mes séances",
@@ -85,8 +85,8 @@
         },
         "suivi": {
           "title": "L'abonnement",
-          "hint": "10 jours d'essai, puis l'accès à l'appli et le programme de son kiné.",
-          "hintPilot": "Accès gratuit pendant la phase pilote, puis les offres normales."
+          "hint": "7 jours d'essai, puis l'accès à l'appli et le programme de son kiné.",
+          "hintPilot": "1 mois gratuit, annulable à tout moment, puis l'accès à l'appli et le programme de son kiné."
         }
       }
     },
@@ -386,5 +386,23 @@
     "contributorTitle": "Contributeur EasyPhysio",
     "followUpLine": "3 mois · renouvelée le 4 février",
     "backHome": "Accueil"
+  },
+  "invite": {
+    "offerPilot": "Gratuit pour vous. 1 mois gratuit pour chaque patient inscrit jusqu'au {date}, annulable à tout moment.",
+    "offer": "Gratuit pour vous, sans carte bancaire.",
+    "notKept": "La démo ne garde rien. Dans votre compte, tout est enregistré et vos patients suivent leur programme sur leur téléphone.",
+    "steps": "Votre compte, puis votre nom et votre pays.",
+    "continue": "Continuer la démo",
+    "close": "Fermer",
+    "cardAria": "Créer un compte",
+    "title": {
+      "seance": "Préparez cette séance pour un vrai patient",
+      "patient": "Faites-le avec un de vos patients",
+      "exercice": "Composez votre propre liste d'exercices",
+      "message": "Écrivez à vos vrais patients",
+      "revenus": "Fixez le prix de vos programmes",
+      "patientSide": "Kiné ? Proposez cette appli à vos patients",
+      "visite": "Essayez avec un de vos patients"
+    }
   }
 }

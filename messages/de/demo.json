@@ -51,7 +51,7 @@
         "revenus": {
           "title": "Betreuung & Abrechnung",
           "hint": "Ihre abonnierten Patienten und Ihr Honorar: 6 € pro Patient und Monat.",
-          "hintPilot": "Pilotphase: kostenloser Zugang für Ihre Patienten; Ihr Preis gilt danach."
+          "hintPilot": "Der erste Monat ist für Ihre Patienten gratis, danach gilt Ihr Preis."
         },
         "seances": {
           "title": "Meine Einheiten",
@@ -85,8 +85,8 @@
         },
         "suivi": {
           "title": "Das Abonnement",
-          "hint": "10 Tage Testphase, dann Zugang zur App und zum Programm Ihres Physios.",
-          "hintPilot": "Kostenloser Zugang in der Pilotphase, danach die normalen Tarife."
+          "hint": "7 Tage Testphase, dann Zugang zur App und zum Programm Ihres Physios.",
+          "hintPilot": "1 Monat gratis, jederzeit kündbar, dann Zugang zur App und zum Programm Ihres Physios."
         }
       }
     },
@@ -387,5 +387,23 @@
     "contributorTitle": "EasyPhysio-Mitwirkende/r",
     "followUpLine": "3 Monate · verlängert sich am 4. Februar",
     "backHome": "Start"
+  },
+  "invite": {
+    "offerPilot": "Für Sie kostenlos. 1 Monat gratis für jeden Patienten, der bis {date} startet, jederzeit kündbar.",
+    "offer": "Für Sie kostenlos, ohne Bankkarte.",
+    "notKept": "Die Demo speichert nichts. In Ihrem Konto wird alles gespeichert, und Ihre Patienten folgen ihrem Programm auf dem Smartphone.",
+    "steps": "Ihr Konto, dann Ihr Name und Ihr Land.",
+    "continue": "Demo fortsetzen",
+    "close": "Schließen",
+    "cardAria": "Konto erstellen",
+    "title": {
+      "seance": "Bereiten Sie diese Einheit für einen echten Patienten vor",
+      "patient": "Machen Sie das mit einem Ihrer Patienten",
+      "exercice": "Stellen Sie Ihre eigene Übungsliste zusammen",
+      "message": "Schreiben Sie Ihren echten Patienten",
+      "revenus": "Legen Sie den Preis Ihrer Programme fest",
+      "patientSide": "Physio? Bieten Sie diese App Ihren Patienten an",
+      "visite": "Probieren Sie es mit einem Ihrer Patienten aus"
+    }
   }
 }

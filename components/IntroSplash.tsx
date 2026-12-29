@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { LOCALES } from "@/i18n/locales";
 
 /**
  * Ouverture de la landing (Philippe, 2026-10-07 : « comme Aurascan — ça
@@ -39,7 +40,10 @@ function startedOnHome(): boolean {
   const nav = performance.getEntriesByType("navigation")[0];
   if (!nav) return true;
   try {
-    return ["/", "/en"].includes(new URL(nav.name).pathname);
+    // « / » ou « /<langue> », toutes langues comprises : oublier une langue ici
+    // faisait redessiner toute la page (/de, /nl, /ja, 2026-12-28).
+    const path = new URL(nav.name).pathname;
+    return path === "/" || LOCALES.some((l) => path === `/${l}`);
   } catch {
     return true;
   }

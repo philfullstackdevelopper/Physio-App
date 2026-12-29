@@ -13,7 +13,7 @@ export const ASIA_ENGLISH_PAGES: readonly CountryPage[] = [
     checked: "2026-12-25",
     country: "Hong Kong",
     metaTitle: "Physio exercise software in Hong Kong: access and privacy",
-    description: "Home exercise software for Hong Kong physiotherapists: what direct access changed in 2025, where patient data is held, and what it costs.",
+    description: "Home exercise software for Hong Kong physiotherapists: what direct access changed in 2025, where patient data is held, and what the physio and patient pay.",
     title: "Home exercise software for physiotherapists in Hong Kong",
     answer: "EasyPhysio is free for the physiotherapist: you build a programme with exercise videos, your patient follows it on their phone, and you see the sessions done and the pain reported. It runs in English, health data is stored in France, and patient prices are in euros.",
     sections: [
@@ -33,7 +33,7 @@ export const ASIA_ENGLISH_PAGES: readonly CountryPage[] = [
       },
       {
         heading: "What does it cost?",
-        paragraphs: ["The physiotherapist pays nothing: no subscription and no patient limit. Until {pilot} patients pay nothing either. After that each patient pays for access, in euros: see [pricing](/tarifs)."],
+        paragraphs: ["The physiotherapist pays nothing: no subscription and no patient limit. Patients who join by {pilot} get their first month free ({trial} days free after that date) and can cancel anytime. Then each patient pays for access, in euros: see [pricing](/tarifs)."],
       },
       {
         heading: "When is it the wrong choice?",
@@ -63,7 +63,7 @@ export const ASIA_ENGLISH_PAGES: readonly CountryPage[] = [
     country: "Malaysia",
     code: "MY",
     metaTitle: "Physio exercise software in Malaysia: PDPA and price",
-    description: "Home exercise software for physiotherapists in Malaysia: the PDPA conditions for sending patient data abroad, what it costs and its limits.",
+    description: "Home exercise software for physiotherapists in Malaysia: the PDPA conditions for sending patient data abroad, what physio and patient pay, and the limits.",
     title: "Home exercise software for physiotherapists in Malaysia",
     answer: "EasyPhysio is free for the physiotherapist: you build a programme with exercise videos, your patient follows it on their phone, and you see the sessions done and the pain reported. It runs in English, health data is stored in France, and patient prices are in euros.",
     sections: [
@@ -77,7 +77,7 @@ export const ASIA_ENGLISH_PAGES: readonly CountryPage[] = [
       },
       {
         heading: "What does it cost?",
-        paragraphs: ["The physiotherapist pays nothing: no subscription and no patient limit. Until {pilot} patients pay nothing either. After that each patient pays for access, €{low} to €{high} a month depending on commitment, plus the price you set for your own programme (€{kine} suggested, and it can be €0). Compare that total with your own session fee before you offer it."],
+        paragraphs: ["The physiotherapist pays nothing: no subscription and no patient limit. Patients who join by {pilot} get their first month free ({trial} days free after that date) and can cancel anytime. Then each patient pays for access, €{low} to €{high} a month depending on commitment, plus the price you set for your own programme (€{kine} suggested, and it can be €0). Compare that total with your own session fee before you offer it."],
       },
       {
         heading: "When is it the wrong choice?",

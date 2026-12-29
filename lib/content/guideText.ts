@@ -2,9 +2,10 @@ import {
   HIGHEST_PLATFORM_CENTS,
   KINE_FOLLOW_UP_CENTS,
   LOWEST_PLATFORM_CENTS,
-  TRIAL_DAYS,
-  pilotEndLabel,
-  pilotFreeAccessActive,
+  STANDARD_TRIAL_DAYS,
+  trialDays,
+  firstMonthFreeLabel,
+  firstMonthFreeActive,
 } from "@/lib/billing/patientPlans";
 import { intlTag } from "@/lib/i18n/translator";
 import type { Guide, GuideLocale, GuideText } from "@/lib/content/guides";
@@ -18,20 +19,20 @@ export function guideText(guide: Guide, locale: string): GuideText {
     kine: euros(KINE_FOLLOW_UP_CENTS),
     low: euros(LOWEST_PLATFORM_CENTS),
     high: euros(HIGHEST_PLATFORM_CENTS),
-    trial: String(TRIAL_DAYS),
+    trial: String(trialDays()),
   };
   // Français : espace insécable devant € % : ; ! ? » et après «, pour qu'un prix
   // ne soit jamais coupé en fin de ligne (« 199 / € par an », 2026-12-21).
   const nbsp = (s: string) => (lang === "fr" ? s.replace(/ (?=[€%:;!?»])/g, "\u00a0").replace(/« /g, "«\u00a0") : s);
   const fill = (s: string) => nbsp(s.replace(/\{(\w+)\}/g, (m, k: string) => values[k] ?? m));
   const src = guide.text[lang];
-  // Phase pilote (Philippe, 2026-12-07) : toute section qui montre ce que paie
-  // le patient commence par la gratuité jusqu'au 31 mars 2027. Le texte des
+  // Offre de lancement (Philippe, 2026-12-28) : toute section qui montre ce que paie
+  // le patient commence par le mois gratuit. Le texte des
   // guides vit dans lib/content/guides.ts (FR + EN), comme celui-ci.
-  const pilotNote = pilotFreeAccessActive()
+  const pilotNote = firstMonthFreeActive()
     ? lang === "en"
-      ? `Pilot phase: until ${pilotEndLabel("en")}, access is free for patients, with no bank card; the prices below apply afterwards.`
-      : `Phase pilote : jusqu'au ${pilotEndLabel("fr")}, l'accès est gratuit pour les patients, sans carte bancaire ; les tarifs ci-dessous s'appliquent ensuite.`
+      ? `Current offer: patients who join by ${firstMonthFreeLabel("en")} get 1 month free, cancel anytime. After that date the free trial is ${STANDARD_TRIAL_DAYS} days.`
+      : `Offre en cours : 1 mois gratuit pour les patients inscrits jusqu'au ${firstMonthFreeLabel("fr")}, annulable à tout moment. Après cette date, l'essai gratuit est de ${STANDARD_TRIAL_DAYS} jours.`
     : null;
   const showsPatientPrice = (s: { paragraphs: string[]; bullets?: string[]; table?: { rows: string[][] } }) =>
     [...s.paragraphs, ...(s.bullets ?? []), ...(s.table?.rows.flat() ?? [])].some((x) => x.includes("{low}") || x.includes("{trial}"));

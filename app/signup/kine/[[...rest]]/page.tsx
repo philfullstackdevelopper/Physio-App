@@ -2,6 +2,7 @@ import KineSignupFlow from "@/components/KineSignupFlow";
 import SignupClosed from "@/components/SignupClosed";
 import { SIGNUPS_OPEN } from "@/lib/launchFlags";
 import { cabinetByInvite, INVITE_TOKEN } from "@/lib/db/cabinets";
+import { nativeAppPlatform } from "@/lib/app/nativeAppServer";
 import { getTranslations } from "next-intl/server";
 // Titre et description propres à la page (audit du 2026-11-10 : toutes les
 // pages publiques portaient le titre de l'accueil).
@@ -18,5 +19,5 @@ export default async function SignupPage({ searchParams }: { searchParams: Promi
   const token = String((await searchParams).invitation ?? "");
   const cabinet = INVITE_TOKEN.test(token) ? await cabinetByInvite(token).catch(() => null) : null;
   const invite = cabinet ? { token, ...cabinet } : null;
-  return <KineSignupFlow invite={invite} />;
+  return <KineSignupFlow invite={invite} inApp={!!(await nativeAppPlatform())} />;
 }

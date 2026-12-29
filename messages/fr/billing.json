@@ -60,9 +60,9 @@
     "priceFree": "Offert",
     "patientPaysSummaryFree": "Programme offert",
     "patientPaysNoteFree": "Vous offrez le programme : vos patients ne paient que l'accès à l'appli. {days} jours offerts au patient.",
-    "subtitlePilot": "Phase pilote : accès gratuit pour vos patients jusqu'au {date}, sans carte bancaire.",
-    "emptyTextPilot": "Phase pilote : vos patients utilisent l'appli gratuitement jusqu'au {date}, sans carte bancaire. Ils choisiront ensuite leur offre.",
-    "pricePilot": "Votre prix s'appliquera après le {date} (phase pilote : rien n'est prélevé d'ici là).",
+    "subtitlePilot": "1 mois gratuit pour chaque patient inscrit jusqu'au {date}, annulable à tout moment.",
+    "emptyTextPilot": "Vos patients choisissent leur offre en s'inscrivant. Le premier mois est gratuit jusqu'au {date}, annulable à tout moment.",
+    "pricePilot": "Offre en cours : le premier mois est gratuit pour les patients inscrits jusqu'au {date}.",
     "noPayoutsCountry": "Stripe ne peut pas encore verser de paiements dans votre pays : le programme est offert à vos patients, qui ne paient que l'accès à l'appli."
   },
   "connect": {
@@ -320,7 +320,7 @@
   "pilot": {
     "title": "Accès gratuit pour les patients jusqu'au {date}",
     "freeTitle": "Votre accès est gratuit jusqu'au {date}",
-    "freeBody": "EasyPhysio est en phase pilote : rien à payer, aucune carte bancaire demandée. Votre programme, vos séances et la messagerie sont ouverts.",
+    "freeBody": "Rien à payer d'ici là, aucune carte bancaire demandée. Votre programme, vos séances et la messagerie sont ouverts.",
     "afterTitle": "Après le {date}, l'accès se poursuit avec l'une de ces offres :",
     "afterNote": "Vous choisirez vous-même votre offre ; rien ne sera prélevé sans votre choix. Le détail des deux paiements (accès à l'appli et programme de votre kiné) vous sera montré à ce moment-là.",
     "bannerText": "Votre accès gratuit se termine le {date}.",

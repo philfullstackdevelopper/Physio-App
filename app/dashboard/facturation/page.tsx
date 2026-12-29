@@ -3,7 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
 import { isMissingStripeObject, refreshConnectStatus } from "@/lib/billing/connectStatus";
 import { upsertConnectAccount } from "@/lib/db/admin";
-import { FRANCE_PRICING, pricingForCountry, withKinePrice, isLegacySubscription, isPlatformOfferKey, isPlatformSubscription, pilotEndLabel, pilotFreeAccessActive, platformOffer, type SubscriptionRow } from "@/lib/billing/patientPlans";
+import { FRANCE_PRICING, pricingForCountry, withKinePrice, isLegacySubscription, isPlatformOfferKey, isPlatformSubscription, firstMonthFreeLabel, firstMonthFreeActive, platformOffer, type SubscriptionRow } from "@/lib/billing/patientPlans";
 import { kinePayoutsAvailable } from "@/lib/billing/countries";
 import FacturationView, { type ConnectStatus, type SubscriberRow } from "./FacturationView";
 import { requireApprovedInstructor } from "@/lib/dashboard/requireApprovedInstructor";
@@ -110,7 +110,7 @@ export default async function FacturationPage({
       error={error}
       priceSaved={tarif === "ok"}
       focusPrice={prix === "1"}
-      pilotEnd={pilotFreeAccessActive() ? pilotEndLabel(locale as Locale) : null}
+      offerEnd={firstMonthFreeActive() ? firstMonthFreeLabel(locale as Locale) : null}
       payoutsAvailable={kinePayoutsAvailable((me?.country as string | null) ?? null)}
     />
   );

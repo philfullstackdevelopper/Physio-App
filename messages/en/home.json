@@ -90,7 +90,7 @@
     "createFreeAccount": "Create my free account",
     "joinWaitlist": "Join the waiting list",
     "footnote": "Free sign-up, no commitment, unlimited patients. You never pay EasyPhysio.",
-    "pilot": "Pilot phase: free access for your patients until {date}, no bank card. Your fees start afterwards.",
+    "pilot": "1 month free for every patient who joins by {date}, cancel anytime.",
     "patientPaysAfterPilot": "After that, each patient pays €{low} to €{high} a month depending on commitment, in two parts:"
   },
   "faq": {
@@ -114,7 +114,7 @@
     "q7": "I'm a practitioner: how can I try it with my patients?",
     "a7Open": "Create your practitioner account, build a first programme from the exercise library, connect your Stripe account to be paid directly by your patients, then invite them. They'll get access without installing anything other than the app on their phone.",
     "a7Waitlist": "EasyPhysio is in testing: join the waiting list at the bottom of this page and we'll write to you when we open. Then create your practitioner account, build a first programme from the exercise library, connect your Stripe account to be paid directly by your patients, then invite them. They'll get access without installing anything other than the app on their phone.",
-    "a6Pilot": "Free access for patients until {date}: nothing to pay, no bank card asked. After that:"
+    "a6Pilot": "The first month is free for every patient who joins by {date}, and can be cancelled at any time. A card is asked at sign-up and nothing is charged before the free month ends. In detail:"
   },
   "testimonials": {
     "julien": {
@@ -151,8 +151,7 @@
     "rowDemos": "Clear demonstrations and instructions",
     "rowTracking": "Progress tracked by the physio",
     "rowPain": "Real-time pain reporting",
-    "rowRemote": "Remote programme adjustment",
-    "total": "Total score"
+    "rowRemote": "Remote programme adjustment"
   },
   "waitlist": {
     "thanks": "Thanks, you're on the list. We'll write to you at launch.",
@@ -220,8 +219,8 @@
     "homeAria": "EasyPhysio — home"
   },
   "guides": {
-    "metaTitle": "Guides for physios and patients",
-    "metaDescription": "EasyPhysio guides: free exercise software for physios, price comparison, sports physio follow-up, home exercises, HDS hosting, exercises at home.",
+    "metaTitle": "Physio guides: software, fees and patient data",
+    "metaDescription": "Guides for physios and patients, with sources and dates: exercise software and prices, fees, refunds, follow-up between sessions and patient data rules.",
     "title": "Guides",
     "intro": "Plain explanations about following exercises between physio sessions, for practitioners and their patients alike.",
     "forKine": "For physios",
@@ -420,7 +419,7 @@
   },
   "kineStats": {
     "metaTitle": "How many physios in France? 2026 by département",
-    "metaDescription": "111,384 physiotherapists in France on 1 January 2026, or 161 per 100,000 people. Map, table by département and data to download.",
+    "metaDescription": "How many physiotherapists are there in France? 111,384 on 1 January 2026, or 161 per 100,000 people. Map, table by département and free data to download.",
     "heading": "How many physios are there in France? 2026 figures by département",
     "intro": "On 1 January 2026, 111,384 physiotherapists were practising in France, or 161 per 100,000 people. But within mainland France the rate varies fivefold, from Seine-Saint-Denis to Hautes-Alpes.",
     "updated": "DREES data published on 2 July 2026, Insee populations on 1 January 2026. Page updated on 14 December 2026.",
@@ -481,6 +480,9 @@
     "dep": {
       "metaTitle": "Physios in {name} ({code}): 2026 figures",
       "metaDescription": "{name} ({code}): {count} physiotherapists on 1 January 2026, {density} per 100,000 people (France: {national}). Change since 2017, regional comparison.",
+      "metaTitleLong": "Physios in {name} ({code}): numbers and density 2026",
+      "metaSource": "Source: DREES and Insee.",
+      "metaSourceShort": "DREES data.",
       "breadcrumb": "Physio figures",
       "heading": "Physiotherapists in {name} ({code}): 2026 figures",
       "intro": "{name} ({code}, {region} region): {count} physiotherapists on 1 January 2026, or {density} per 100,000 inhabitants. The French average is {national} per 100,000.",
@@ -524,8 +526,8 @@
     }
   },
   "kineCall": {
-    "metaTitle": "Book a first 10-minute call",
-    "metaDescription": "Pick a day and a time: in 10 minutes, we build the exercise programme of one of your patients with you. Free for physios.",
+    "metaTitle": "Book a free 10-minute call for physiotherapists",
+    "metaDescription": "Pick a day and a time: in 10 minutes, we build the home exercise programme of one of your own patients together with you, step by step. Free for physios.",
     "title": "Book a first call.",
     "lead": "Philippe, the founder of EasyPhysio, builds a programme with you for one of your patients. When you hang up, it is ready to send. It's free.",
     "form": {
@@ -568,7 +570,7 @@
     "questions": {
       "pay": {
         "q": "Who pays?",
-        "aPilot": "Nobody until {date}. After that, the patient pays for access to EasyPhysio, from {low} to {high} a month depending on their commitment. You set the price of your programme freely, €0 included, and we take nothing from it.",
+        "aPilot": "The first month is free for every patient who joins by {date}. After that, the patient pays for access to EasyPhysio, from {low} to {high} a month depending on their commitment. You set the price of your programme freely, €0 included, and we take nothing from it.",
         "a": "The patient pays for access to EasyPhysio, from {low} to {high} a month depending on their commitment. You set the price of your programme freely, €0 included, and we take nothing from it."
       },
       "legal": {
@@ -601,7 +603,7 @@
   "productFeatures": {
     "_review": "Draft translation: billing and data wording needs human review",
     "metaTitle": "Home exercise software for physios: EasyPhysio features",
-    "metaDescription": "Build video exercise programmes, guide patients on their phone, see sessions done and pain reported. Free for physical therapists. Limits included.",
+    "metaDescription": "Build video exercise programmes, guide patients on their phone, see sessions done and pain reported. Free for physical therapists. Limits listed too.",
     "title": "What does EasyPhysio do?",
     "answer": "EasyPhysio is a home exercise programme (HEP) web app for physiotherapists and physical therapists. You build a programme with exercise videos, your patient follows it on their phone, and you see the sessions done and the pain reported. It is free for the therapist, and health data is hosted in France with a certified health-data host (HDS).",
     "demo": "Try the demo",
@@ -687,7 +689,7 @@
     "metaDescription": "€0 for the physio, no subscription, unlimited patients. What the patient pays under each plan, and what the physio receives. Up-to-date prices in euros.",
     "title": "How much does EasyPhysio cost?",
     "answer": "EasyPhysio is free for physiotherapists: €0, no subscription, unlimited patients. The patient pays for access, €{low} to €{high} a month depending on commitment, plus their physio's programme, at the price the physio sets (€{kine} by default).",
-    "pilot": "Pilot phase: until {date}, access is free for every patient, with no bank card. The prices below apply afterwards.",
+    "pilot": "Current offer: first month free for every patient who joins by {date}, cancel anytime. The prices below apply afterwards.",
     "demo": "Try the demo",
     "account": "Create an account",
     "updated": "Prices checked on {date}",
@@ -733,8 +735,8 @@
     }
   },
   "handouts": {
-    "metaTitle": "Printable physio patient handouts: 4 free PDFs for your practice",
-    "metaDescription": "First appointment, session notes, exercise log, pain diary: four PDFs to print or put on your practice website. No sign-up.",
+    "metaTitle": "Printable physio patient handouts: 4 free PDFs (2026)",
+    "metaDescription": "Four free physio patient handouts to print or put on your practice website: first appointment, session notes, exercise log and pain diary. No sign-up needed.",
     "title": "Four patient handouts to print or put on your practice website",
     "answer": "Your patients prepare for their first appointment, write down what to do at home and come back with their questions. All four PDFs are free, need no sign-up, and can go on your own website.",
     "previewAlt": "Preview of the “{title}” sheet",
@@ -793,10 +795,10 @@
   "productAbout": {
     "_review": "Draft translation: billing wording needs human review",
     "metaTitle": "What is EasyPhysio? Pricing, reviews and data hosting",
-    "metaDescription": "Home exercise app for physios, open since November 2026. Pricing, health-data hosting in France, reviews, publisher and limits, all on one page.",
+    "metaDescription": "Home exercise app for physios, open since November 2026. Pricing, health-data hosting in France, reviews, publisher and known limits, all on one page.",
     "title": "What is EasyPhysio?",
     "answer": "EasyPhysio is a French web app that lets physiotherapists prescribe video exercises and see what patients do between sessions. It is free for the physio, with unlimited patients, and health data is hosted in France by a provider certified for health data (HDS).",
-    "pilot": "Pilot phase: until {date}, access is free for every patient, with no bank card.",
+    "pilot": "Current offer: first month free for every patient who joins by {date}, cancel anytime.",
     "updated": "Information checked on {date}",
     "demo": "Try the demo",
     "account": "Create an account",
