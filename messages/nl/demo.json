@@ -13,12 +13,10 @@
   "entry": {
     "intro": "EasyPhysio is een app om revalidatie-oefeningen tussen de fysiotherapiesessies op te volgen, gratis voor de fysiotherapeut. Deze demo werkt zonder registratie: de omgeving van de fysiotherapeut (patiëntenlijst, tijdlijn van de opvolging, een sessie aanpassen, berichten) en die van de patiënt (het programma van deze week, een begeleide sessie met video’s, pijn melden na de sessie). De patiënten zijn fictief en niets wordt opgeslagen.",
     "homeAria": "Homepage EasyPhysio",
-    "space": "Voor",
-    "kineTitle": "fysiotherapeuten",
-    "kineText": "Je patiënten, ieders tijdlijn, een sessie aanpassen en berichten.",
-    "patientTitle": "patiënten",
-    "patientText": "Het programma van de week, de begeleide sessie en de voortgang.",
-    "try": "Probeer het",
+    "kineTitle": "Fysiotherapeut",
+    "kineText": "Volg je patiënten en pas hun sessies aan.",
+    "patientTitle": "Patiënt",
+    "patientText": "Doe de geplande sessie, met video-uitleg.",
     "footer": "Demo met fictieve patiënten: geen account nodig, niets wordt opgeslagen.",
     "back": "Terug naar de homepage"
   },
@@ -108,7 +106,7 @@
     "workoutName": "Kracht hele lichaam, niveau 2",
     "workoutSubtitle": "Nog 2 sessies · ongeveer 20 minuten",
     "sessionsCount": "1/3 sessies",
-    "seeProgramme": "Mijn programma bekijken",
+    "seeProgramme": "Programma bekijken",
     "youAreHere": "Je bent hier",
     "weekRange": "(5 okt – 11 okt)",
     "sessionsDone": "Sessies gedaan",
@@ -404,6 +402,47 @@
       "revenus": "Bepaal de prijs van je programma's",
       "patientSide": "Fysio? Bied deze app aan je patiënten aan",
       "visite": "Probeer het met een van je patiënten"
+    }
+  },
+  "guide": {
+    "count": "{n} van {total}",
+    "skip": "Rondleiding overslaan",
+    "resume": "Rondleiding hervatten",
+    "start": "Rondleiding starten",
+    "detour": "Ga hierlangs om verder te gaan.",
+    "explore": "Verder rondkijken",
+    "kine": {
+      "patients": "Hier vind je je patiënten. Open de lijst.",
+      "fresh": "Hugo is nieuw. Voor hem is nog niets gepland. Open zijn dossier.",
+      "week": "Zijn week is leeg. Open die.",
+      "choose": "Kies een sessie voor hem.",
+      "workout": "Deze sessies passen bij hem. Kies deze, of een andere, om de oefeningen te zien.",
+      "video": "De (i) toont de oefenvideo, zoals Hugo die te zien krijgt.",
+      "close": "Bekijk de video en sluit hem daarna.",
+      "assign": "Tevreden? Wijs de sessie toe aan Hugo.",
+      "back": "Hugo heeft zijn eerste sessie. Ga terug naar je patiënten.",
+      "watch": "De pijn van Thomas neemt toe. Open zijn dossier.",
+      "openWeek": "Dit is zijn week. Open die.",
+      "adjust": "Zo staat hij ervoor. Je kunt zijn sessie aanpassen.",
+      "remove": "Tik op een oefening om die te verwijderen.",
+      "add": "Voeg er een andere voor in de plaats toe.",
+      "save": "Sla op: Thomas ziet zijn nieuwe sessie."
+    },
+    "patient": {
+      "start": "Je sessie van vandaag staat klaar. Begin.",
+      "done": "Doe de oefening en vink die af.",
+      "progress": "Hier zie je je vooruitgang.",
+      "messages": "Een vraag? Schrijf je fysio."
+    },
+    "end": {
+      "kine": {
+        "title": "Thomas heeft zijn nieuwe sessie.",
+        "text": "Je kunt nu een sessie toewijzen, toenemende pijn opmerken en het programma aanpassen. Nu je echte patiënten."
+      },
+      "patient": {
+        "title": "Dit ziet je patiënt.",
+        "text": "De sessie op video, de vooruitgang en een direct bericht aan de fysio."
+      }
     }
   }
 }

@@ -322,6 +322,7 @@
     "weekAria": "Woche {n}, {range}, {workout}",
     "ariaPain": ", starke Schmerzen gemeldet",
     "ariaDone": ", Einheiten absolviert",
+    "sessionsPartial": "{done} von {target} Einheiten",
     "ariaCurrentWeek": ", aktuelle Woche",
     "ariaToday": ", heute",
     "weekN": "Woche {n}",
@@ -389,6 +390,15 @@
     "helloName": "Guten Tag {name},",
     "body": "{greeting}\n\nEs gibt Neues in Ihrem EasyPhysio-Konto.\n\nZum Ansehen melden Sie sich hier an:\n{url}\n\nDiese Nachricht erhalten Sie höchstens einmal am Tag, und nur, wenn sich etwas ändert.\n\nDas EasyPhysio-Team\nhttps://easyphysio.fr",
     "whatsapp": "{greeting}\n\nEs gibt Neues in Ihrem EasyPhysio-Konto. Zum Ansehen:\n{url}"
+  },
+  "firstPaymentReminder": {
+    "subject": "Ihre erste Zahlung bei EasyPhysio: {date}",
+    "hello": "Guten Tag,",
+    "helloName": "Guten Tag {name},",
+    "body": "{greeting}\n\nIhre kostenlose Testphase bei EasyPhysio endet bald. Die erste Zahlung von {amount} wird am {date} von Ihrer hinterlegten Karte abgebucht.\n\n{after}\n\nWenn Sie weitermachen möchten, müssen Sie nichts tun. Wenn nicht, kündigen Sie vor dem {date}, dann wird nichts abgebucht:\n{url}\n\nDieser Betrag gilt für den Zugang zur App. Ein mögliches Honorar Ihrer Physiotherapeutin oder Ihres Physiotherapeuten kommt separat hinzu.\n\nFragen? Antworten Sie einfach auf diese E-Mail.\n\nDas EasyPhysio-Team\nhttps://easyphysio.fr",
+    "converted": "Der Betrag wird in die Währung Ihrer Karte umgerechnet.",
+    "noCommitment": "Danach wird derselbe Betrag jeden Monat abgebucht. Sie können jederzeit kündigen.",
+    "commitment": "Danach wird derselbe Betrag jeden Monat abgebucht. Ihre Bindung von {months} Monaten beginnt mit dieser ersten Zahlung."
   },
   "sessionReminder": {
     "subject": "Ihre Übungseinheit wartet auf Sie",

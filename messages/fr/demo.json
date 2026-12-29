@@ -13,12 +13,10 @@
   "entry": {
     "homeAria": "Accueil EasyPhysio",
     "intro": "EasyPhysio est une application de suivi des exercices de rééducation entre deux séances de kinésithérapie, gratuite pour le kiné. Cette démo s'essaie sans inscription : l'espace kinésithérapeute (liste de patients, frise de suivi, ajustement d'une séance, messagerie) et l'espace patient (programme de la semaine, séance guidée avec vidéos, douleur notée après la séance). Les patients sont fictifs et rien n'est enregistré.",
-    "space": "Espace",
-    "kineTitle": "kinésithérapeute",
-    "kineText": "Vos patients, la frise de chacun, l'ajustement d'une séance et les messages.",
-    "patientTitle": "patient·e",
-    "patientText": "Le programme de la semaine, la séance guidée et les progrès.",
-    "try": "Essayer",
+    "kineTitle": "Kinésithérapeute",
+    "kineText": "Suivez vos patients et ajustez leurs séances.",
+    "patientTitle": "Patient",
+    "patientText": "Faites la séance prévue, vidéo à l’appui.",
     "footer": "Démo avec des patients fictifs : pas de compte à créer, rien n'est enregistré.",
     "back": "Retour à l'accueil"
   },
@@ -403,6 +401,47 @@
       "revenus": "Fixez le prix de vos programmes",
       "patientSide": "Kiné ? Proposez cette appli à vos patients",
       "visite": "Essayez avec un de vos patients"
+    }
+  },
+  "guide": {
+    "count": "{n} sur {total}",
+    "skip": "Passer la visite",
+    "resume": "Reprendre la visite",
+    "start": "Lancer la visite guidée",
+    "detour": "Passez par ici pour continuer.",
+    "explore": "Continuer à explorer",
+    "kine": {
+      "patients": "Vos patients sont ici. Ouvrez la liste.",
+      "fresh": "Hugo vient d'arriver : rien n'est prévu pour lui. Ouvrez sa fiche.",
+      "week": "Sa semaine est vide. Ouvrez-la.",
+      "choose": "Choisissez-lui une séance.",
+      "workout": "Voici les séances adaptées. Touchez celle-ci, ou une autre, pour voir ses exercices.",
+      "video": "Le (i) montre la vidéo de l'exercice, comme la verra Hugo.",
+      "close": "Regardez la vidéo, puis fermez-la.",
+      "assign": "La séance vous convient ? Assignez-la à Hugo.",
+      "back": "Hugo a sa première séance. Revenez à vos patients.",
+      "watch": "La douleur de Thomas augmente. Ouvrez sa fiche.",
+      "openWeek": "Voici sa semaine. Ouvrez-la.",
+      "adjust": "Voici où il en est. Vous pouvez modifier sa séance.",
+      "remove": "Touchez un exercice pour le retirer.",
+      "add": "Ajoutez-en un autre à la place.",
+      "save": "Enregistrez : Thomas voit sa nouvelle séance."
+    },
+    "patient": {
+      "start": "Votre séance du jour est prête. Commencez.",
+      "done": "Faites l'exercice, puis validez-le.",
+      "progress": "Vos progrès sont ici.",
+      "messages": "Une question ? Écrivez à votre kiné."
+    },
+    "end": {
+      "kine": {
+        "title": "Thomas a sa nouvelle séance.",
+        "text": "Vous savez assigner une séance, repérer une douleur qui monte et ajuster le programme. À vous, avec vos vrais patients."
+      },
+      "patient": {
+        "title": "Voilà ce que vit votre patient.",
+        "text": "Sa séance en vidéo, ses progrès et un message direct à son kiné."
+      }
     }
   }
 }

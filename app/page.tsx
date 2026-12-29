@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import JsonLd from "@/components/JsonLd";
 import { applicationLd, faqLd, graph, organizationLd, websiteLd } from "@/lib/seo/structuredData";
@@ -130,23 +130,29 @@ export default async function Home() {
             <p className="mt-2 text-[15px] leading-snug text-slate-600 sm:hidden phone-land:hidden">
               {t("heroShort")}
             </p>
-            {/* Téléphone (2026-12-22) : créer un compte est l'action principale,
-                comme sur ordinateur ; c'était un simple lien texte, à côté du
-                bouton de la démo. */}
-            <div className="mt-4 grid grid-cols-2 gap-2.5 sm:hidden">
-              <Link
-                href={SIGNUPS_OPEN ? "/signup/kine" : "#liste-attente"}
-                prefetch={SIGNUPS_OPEN}
-                className="inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full bg-blue-600 px-3 text-[15px] font-medium text-white transition active:scale-[0.97]"
-              >
-                {SIGNUPS_OPEN ? t("createAccount") : t("notifyMe")}
-              </Link>
+            {/* Téléphone : la démo d'abord, en grand ; le compte juste dessous
+                (Philippe, 2026-12-29 : la démo doit donner envie dès l'arrivée). */}
+            <div className="mt-4 flex flex-col gap-3.5 sm:hidden">
               <Link
                 href="/demo"
                 prefetch
-                className="inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full border border-slate-300 bg-white px-3 text-[15px] font-medium text-slate-800 transition active:scale-[0.97]"
+                className="demo-cta flex h-16 items-center gap-3 rounded-full bg-amber-400 pl-2.5 pr-5 text-slate-950 transition active:scale-[0.97]"
               >
-                {t("tryDemo")}
+                <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-950 text-amber-400">
+                  <Play className="ml-0.5 h-4 w-4 fill-current" strokeWidth={0} />
+                </span>
+                <span className="flex flex-col leading-tight">
+                  <span className="text-lg font-semibold">{t("tryDemo")}</span>
+                  <span className="text-[13px] text-slate-950/75">{t("tryDemoHint")}</span>
+                </span>
+                <ArrowRight aria-hidden className="ml-auto h-5 w-5" strokeWidth={2} />
+              </Link>
+              <Link
+                href={SIGNUPS_OPEN ? "/signup/kine" : "#liste-attente"}
+                prefetch={SIGNUPS_OPEN}
+                className="inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full border border-slate-300 bg-white px-3 text-[15px] font-medium text-slate-900 transition active:scale-[0.97]"
+              >
+                {SIGNUPS_OPEN ? t("createAccount") : t("notifyMe")}
               </Link>
             </div>
             {SIGNUPS_OPEN && <p className="mt-2 text-xs leading-snug text-slate-600 sm:hidden">{offer}</p>}
@@ -155,28 +161,40 @@ export default async function Home() {
             </p>
 
             <div className="animate-[fadeInUp_0.6s_ease-out_both] [animation-delay:220ms] mt-5 flex flex-col gap-3 max-sm:hidden sm:mt-8 sm:flex-row sm:items-center lg:short:mt-5 phone-land:mt-3">
-              {SIGNUPS_OPEN ? (
-                <PrimaryCta href="/signup/kine">{t("createKineAccount")}</PrimaryCta>
-              ) : (
-                <PrimaryCta href="#liste-attente">{t("joinWaitlist")}</PrimaryCta>
-              )}
-              {/* Démo dans le navigateur, sans compte (2026-10-16). */}
+              {/* Démo dans le navigateur, sans compte. Bouton principal de l'accueil :
+                  jaune, la seule couleur chaude de la page, reprise sur le téléphone au
+                  survol et par le guide de la démo (Philippe, 2026-12-29). */}
               <Link
                 href="/demo"
                 prefetch
-                className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-3 font-medium text-slate-800 transition hover:border-blue-600 hover:text-blue-700"
+                className="demo-cta group/demo inline-flex items-center gap-3.5 whitespace-nowrap rounded-full bg-amber-400 py-2.5 pl-2.5 pr-8 text-slate-950 transition hover:bg-amber-300 active:scale-[0.97] phone-land:gap-2 phone-land:py-1.5 phone-land:pl-1.5 phone-land:pr-4"
               >
-                {t("tryDemo")}
+                <span aria-hidden className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-slate-950 text-amber-400 transition-transform duration-200 ease-out group-hover/demo:scale-105 phone-land:h-8 phone-land:w-8">
+                  <Play className="ml-0.5 h-5 w-5 fill-current phone-land:h-3.5 phone-land:w-3.5" strokeWidth={0} />
+                </span>
+                <span className="flex flex-col leading-tight">
+                  <span className="text-xl font-semibold phone-land:text-base">{t("tryDemo")}</span>
+                  <span className="text-sm text-slate-950/75 phone-land:hidden">{t("tryDemoHint")}</span>
+                </span>
               </Link>
               <Link
-                href="/login"
-                prefetch
-                className="inline-flex items-center justify-center font-medium text-slate-600 underline-offset-4 transition hover:text-blue-700 hover:underline"
+                href={SIGNUPS_OPEN ? "/signup/kine" : "#liste-attente"}
+                prefetch={SIGNUPS_OPEN}
+                className="inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full border border-slate-300 bg-white px-6 font-medium text-slate-900 transition hover:border-slate-400 active:scale-[0.97] phone-land:h-11 phone-land:px-4 phone-land:text-sm"
               >
-                {t("haveProgramme")}
+                {SIGNUPS_OPEN ? t("createKineAccount") : t("joinWaitlist")}
               </Link>
             </div>
-            {SIGNUPS_OPEN && <p className="mt-3 text-sm text-slate-600 max-sm:hidden phone-land:hidden">{offer}</p>}
+            {SIGNUPS_OPEN && <p className="mt-3 text-pretty text-sm text-slate-600 max-sm:hidden phone-land:hidden">{offer}</p>}
+            {/* Patients déjà suivis : à part des deux boutons, qui s'adressent aux kinés. */}
+            <Link
+              href="/login"
+              prefetch
+              className="group/login mt-3 inline-flex items-center gap-1.5 rounded-full text-[15px] font-medium text-slate-900 transition-colors hover:text-blue-700 max-sm:hidden"
+            >
+              {t("haveProgramme")}
+              <ArrowRight aria-hidden className="h-4 w-4 text-blue-600 transition-transform duration-200 ease-out group-hover/login:translate-x-0.5" strokeWidth={2} />
+            </Link>
 
             {/* Note manuscrite vers le téléphone de démo — grand écran seulement.
                 Dans le flux, sous les boutons (2026-11-01) : placée en absolu,
@@ -198,7 +216,7 @@ export default async function Home() {
             className="min-h-0 flex-1 max-sm:hidden phone-land:block phone-land:h-full phone-land:self-stretch animate-[fadeInUp_0.7s_ease-out_both] [animation-delay:250ms] lg:h-full lg:self-stretch"
           >
             <SkipOnPhone>
-              <PhoneMockup />
+              <PhoneMockup href="/demo/patient" cta={t("tryDemo")} />
             </SkipOnPhone>
           </FitToBox>
 

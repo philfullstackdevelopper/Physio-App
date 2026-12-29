@@ -231,6 +231,7 @@
     "youAreHere": "現在地",
     "weekAria": "第{n}週、{range}{active, select, true {、セッション実施あり} other {}}{current, select, true { — 今週} other {}}",
     "sessionsDone": "実施したセッション",
+    "sessionsPartial": "{target}回中{done}回",
     "currentWeek": "今週",
     "upcoming": "今後の予定",
     "noSession": "セッションなし",

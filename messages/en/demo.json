@@ -13,12 +13,10 @@
   "entry": {
     "intro": "EasyPhysio is an app for following rehab exercises between physiotherapy sessions, free for the physiotherapist. This demo works without signing up: the physiotherapist space (patient list, follow-up timeline, adjusting a session, messaging) and the patient space (this week's programme, a guided session with videos, pain reported after the session). The patients are fictional and nothing is saved.",
     "homeAria": "EasyPhysio home",
-    "space": "For",
-    "kineTitle": "physiotherapists",
-    "kineText": "Your patients, each one's timeline, adjusting a session, and messages.",
-    "patientTitle": "patients",
-    "patientText": "The week's programme, the guided session and progress.",
-    "try": "Try it",
+    "kineTitle": "Physiotherapist",
+    "kineText": "Follow your patients and adjust their sessions.",
+    "patientTitle": "Patient",
+    "patientText": "Do your planned session, guided by video.",
     "footer": "Demo with fictional patients: no account needed, nothing is saved.",
     "back": "Back to home"
   },
@@ -404,6 +402,47 @@
       "revenus": "Set the price of your programmes",
       "patientSide": "A physio? Offer this app to your patients",
       "visite": "Try it with one of your patients"
+    }
+  },
+  "guide": {
+    "count": "{n} of {total}",
+    "skip": "Skip the tour",
+    "resume": "Continue the tour",
+    "start": "Start the guided tour",
+    "detour": "Go this way to continue.",
+    "explore": "Keep exploring",
+    "kine": {
+      "patients": "Your patients are here. Open the list.",
+      "fresh": "Hugo has just joined. Nothing is planned for him yet. Open his file.",
+      "week": "His week is empty. Open it.",
+      "choose": "Choose a session for him.",
+      "workout": "These sessions fit his case. Pick this one, or any other, to see its exercises.",
+      "video": "The (i) plays the exercise video, just as Hugo will see it.",
+      "close": "Watch the video, then close it.",
+      "assign": "Happy with it? Assign it to Hugo.",
+      "back": "Hugo has his first session. Go back to your patients.",
+      "watch": "Thomas's pain is going up. Open his file.",
+      "openWeek": "This is his week. Open it.",
+      "adjust": "This is where he stands. You can change his session.",
+      "remove": "Tap an exercise to remove it.",
+      "add": "Add another one instead.",
+      "save": "Save, and Thomas sees his new session."
+    },
+    "patient": {
+      "start": "Today's session is ready. Start it.",
+      "done": "Do the exercise, then tick it off.",
+      "progress": "Your progress is here.",
+      "messages": "A question? Write to your physio."
+    },
+    "end": {
+      "kine": {
+        "title": "Thomas has his new session.",
+        "text": "You can now assign a session, spot rising pain and change the programme. Next, your real patients."
+      },
+      "patient": {
+        "title": "This is what your patient sees.",
+        "text": "Their session on video, their progress, and a direct message to their physio."
+      }
     }
   }
 }

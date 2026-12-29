@@ -122,7 +122,7 @@ export default async function KineCallPage({ searchParams }: { searchParams: Pro
           </div>
           <FitToBox width={280} height={620} className="min-h-0 max-lg:hidden lg:h-[620px] lg:short:h-full lg:short:self-stretch">
             <SkipOnPhone>
-              <PhoneMockup />
+              <PhoneMockup href="/demo/patient" cta={tHome("tryDemo")} />
             </SkipOnPhone>
           </FitToBox>
         </section>

@@ -17,6 +17,7 @@ import { getYoutubeEmbedId, isVideoFileUrl, isImageFileUrl } from "@/lib/exercis
 import { parseSteps } from "@/lib/exercise/steps";
 import ExerciseIllustration from "@/components/ExerciseIllustration";
 import ExerciseTimer from "@/components/ExerciseTimer";
+import { useEscape } from "@/lib/useEscape";
 import { clearDraft, draftKey, parseDraft, readDraft, writeDraft } from "@/lib/exercise/sessionDraft";
 
 export interface SessionExercise {
@@ -380,6 +381,7 @@ const SKIP_PAIN = [
 /** « Pourquoi passer cet exercice ? » (option C validée) : n'apparaît QUE quand
  *  le patient touche « Passer cet exercice ». Tout est facultatif. */
 function SkipSheet({ onCancel, onConfirm }: { onCancel: () => void; onConfirm: (reason: SkipReason | null, pain: number | null) => void }) {
+  useEscape(true, onCancel);
   const t = useTranslations("exercise.session");
   const [reason, setReason] = useState<SkipReason | null>(null);
   const [pain, setPain] = useState<number | null>(null);
@@ -909,8 +911,9 @@ export default function WorkoutSession({
           <p className="min-w-0 truncate text-sm font-semibold text-slate-700">{workoutName}</p>
           <Link
             href="/patient"
+            data-guide="quit-session"
             aria-label={t("quitAria")}
-            className="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-1 text-sm text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+            className="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-1 text-sm text-slate-500 hover:bg-slate-100 hover:text-slate-600"
           >
             <X className="h-4 w-4" strokeWidth={2} />
             {t("quit")}
@@ -927,7 +930,7 @@ export default function WorkoutSession({
               />
             ))}
           </div>
-          <span className="text-xs font-medium tabular-nums text-slate-400">
+          <span className="text-xs font-medium tabular-nums text-slate-500">
             {idx + 1}/{total}
           </span>
         </div>
@@ -970,7 +973,7 @@ export default function WorkoutSession({
             <div className="mt-5 flex items-center gap-3 rounded-xl bg-slate-50 p-3 text-left">
               <ExerciseIllustration name={upcoming.name} className="h-14 w-14 shrink-0 rounded-lg bg-white text-blue-600" />
               <div className="min-w-0">
-                <p className="text-xs font-medium uppercase tracking-wide text-slate-400">{t("upNext")}</p>
+                <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{t("upNext")}</p>
                 <p className="truncate text-sm font-semibold text-slate-900">{upcoming.name}</p>
                 <p className="text-xs text-slate-500">{goalTextFor(upcoming.instructions, prescription, upcoming.dose, tGoal)}</p>
               </div>
@@ -1029,6 +1032,7 @@ export default function WorkoutSession({
           <HowTo instructions={current.instructions} goalText={goalText} />
 
           <button
+            data-guide="exercise-done"
             onClick={onExerciseDone}
             disabled={completing}
             className={`mt-6 flex w-full items-center justify-center gap-1.5 rounded-xl py-4 text-lg font-semibold text-white max-sm:mt-3 max-sm:py-3 short:mt-3 short:py-3 short:text-base transition-transform duration-150 ease-out motion-reduce:transition-none ${

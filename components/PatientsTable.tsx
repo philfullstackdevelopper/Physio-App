@@ -293,6 +293,7 @@ export default function PatientsTable({
                     // données) : le clic répond tout de suite, comme un <Link>.
                     onMouseEnter={() => router.prefetch(appHref(`/dashboard/patients/${r.id}`))}
                     onClick={() => router.push(appHref(`/dashboard/patients/${r.id}`))}
+                    data-guide={`patient-${r.id}`}
                     className={`group cursor-pointer border-b border-line last:border-b-0 hover:bg-app-bg ${r.onboardingStage ? "bg-app-bg/60" : ""}`}
                   >
                     <td className="px-4 py-3">

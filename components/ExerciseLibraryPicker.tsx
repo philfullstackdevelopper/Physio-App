@@ -215,6 +215,7 @@ export default function ExerciseLibraryPicker({
               >
                 <button
                   type="button"
+                  data-guide="exercise-add"
                   onClick={() => onToggle(ex.id)}
                   title={ex.name}
                   aria-pressed={marked}

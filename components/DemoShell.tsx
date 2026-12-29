@@ -18,18 +18,23 @@
 //  - affiche un guide (Philippe, 2026-10-17 : « faciliter davantage
 //    l'utilisation de la démo ») : les écrans à visiter dans l'ordre, chacun
 //    cliquable, l'écran en cours en évidence, plus « passer côté kiné /
-//    patient » et « quitter ». Ouvert d'office sur ordinateur à l'arrivée,
-//    replié en pastille sur téléphone (il masquerait l'écran).
+//    patient » et « quitter ». Replié en pastille ;
+//  - lance à l'arrivée la visite « un bouton à la fois » (Philippe,
+//    2026-12-29, components/DemoGuide.tsx) ; ce que le visiteur assigne ou
+//    ajuste apparaît alors vraiment sur la fiche (lib/demo/programme.ts).
 // Aucune donnée réelle, aucune requête vers la base.
 // =============================================================================
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeftRight, Check, ListChecks, LogOut, UserPlus, X } from "lucide-react";
+import { ArrowLeftRight, Check, ListChecks, LogOut, Pointer, UserPlus, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { prefetchFull } from "@/lib/navigation/prefetchFull";
 import { DEMO_INTENT_KEY, isDemoIntent } from "@/lib/signup/demoIntent";
+import { applyDemoForm } from "@/lib/demo/programme";
+import { guideClick, guideServerState, guideState, guideSubmit, startGuide, subscribeGuide } from "@/lib/demo/guide";
+import DemoGuide from "@/components/DemoGuide";
 import { track } from "@/lib/analytics/track";
 import { firstMonthFreeActive } from "@/lib/billing/patientPlans";
 import { DemoHrefContext, DemoModeContext } from "@/components/DemoContext";
@@ -148,6 +153,7 @@ const mapHref = (href: string) => {
 
 export default function DemoShell({ side, children }: { side: Side; children: React.ReactNode }) {
   const t = useTranslations("demo.shell");
+  const tGuide = useTranslations("demo.guide");
   const router = useRouter();
   const current = useSearchParams().get("ecran") ?? "accueil";
   useEffect(() => {
@@ -155,40 +161,11 @@ export default function DemoShell({ side, children }: { side: Side; children: Re
     track("demo_ouverte", { espace: side, integre: window.self !== window.top });
   }, [side]);
   const [toast, setToast] = useState<string | null>(() => t("toastIntro"));
-  // Guide ouvert d'office sur ordinateur (≥ 640 px), une fois par espace et
-  // par visite ; replié sur téléphone, où il cacherait l'écran.
-  // « Ouvert d'office ? » est lu une seule fois par espace, dans le navigateur
-  // (jamais côté serveur : false), puis retenu — sans ça, le fait de noter
-  // « guide vu » juste en dessous le refermerait aussitôt. Ensuite, c'est le
-  // choix du visiteur (menuChoice) qui l'emporte.
-  const autoOpenRead = useRef<{ side: Side; open: boolean } | null>(null);
-  const autoOpen = useSyncExternalStore(
-    noSubscribe,
-    () => {
-      if (autoOpenRead.current?.side !== side) {
-        let open = false;
-        try {
-          open = window.matchMedia("(min-width: 640px)").matches && !sessionStorage.getItem(`demo-guide-vu-${side}`);
-        } catch {
-          /* stockage indisponible : guide replié */
-        }
-        autoOpenRead.current = { side, open };
-      }
-      return autoOpenRead.current.open;
-    },
-    () => false,
-  );
-  // Après la lecture ci-dessus (les effets s'exécutent dans l'ordre d'écriture).
-  useEffect(() => {
-    try {
-      sessionStorage.setItem(`demo-guide-vu-${side}`, "1");
-    } catch {
-      /* stockage indisponible */
-    }
-  }, [side]);
-  const [menuChoice, setMenuChoice] = useState<boolean | null>(null);
-  const menuOpen = menuChoice ?? autoOpen;
-  const setMenuOpen = (open: boolean) => setMenuChoice(open);
+  // Liste des écrans : seulement à la demande (pastille Guide). À l'arrivée,
+  // c'est la visite « un bouton à la fois » qui commence (DemoGuide).
+  const [menuOpen, setMenuOpen] = useState(false);
+  const guide = useSyncExternalStore(subscribeGuide, () => guideState(side), guideServerState);
+  const guiding = guide.status === "on" || guide.status === "end";
   // Démo affichée DANS le téléphone de l'accueil (iframe, components/
   // KinePhonePreview.tsx, Philippe 2026-10-26 : « que la démo se fasse DANS
   // l'appli ») : pas de pastille Guide (trop petit), et aucun lien ne sort
@@ -206,14 +183,21 @@ export default function DemoShell({ side, children }: { side: Side; children: Re
     screen.current = current;
   }, [current]);
 
+  // La visite commence d'elle-même à l'accueil de la démo ; un lien direct vers
+  // un autre écran (articles) laisse le visiteur où il voulait aller.
+  useEffect(() => {
+    if (window.self !== window.top || screen.current !== "accueil") return;
+    if (guideState(side).status === "new") startGuide(side);
+  }, [side]);
+
   // Carte d'invitation : au 3e écran différent, un court instant après son
-  // arrivée. Guide ouvert : rien, l'offre y est déjà écrite.
+  // arrivée. Pendant la visite guidée ou liste ouverte : rien.
   useEffect(() => {
     if (window.self !== window.top) return;
     const seen = new Set((visit.get(SCREENS) ?? "").split(",").filter(Boolean));
     seen.add(`${side}-${current}`);
     visit.set(SCREENS, [...seen].join(","));
-    if (menuOpen || seen.size < SCREENS_BEFORE_CARD || visit.get(INVITED)) return;
+    if (menuOpen || guiding || seen.size < SCREENS_BEFORE_CARD || visit.get(INVITED)) return;
     const wait = window.setTimeout(() => {
       if (visit.get(INVITED)) return;
       visit.set(INVITED, "1");
@@ -221,7 +205,7 @@ export default function DemoShell({ side, children }: { side: Side; children: Re
       track("demo_invitation", { espace: side, forme: "carte", suite: "affichee" });
     }, 1500);
     return () => window.clearTimeout(wait);
-  }, [side, current, menuOpen]);
+  }, [side, current, menuOpen, guiding]);
 
   const steps = TOUR[side].map((ecran) => ({
     ecran,
@@ -249,6 +233,7 @@ export default function DemoShell({ side, children }: { side: Side; children: Re
     // Phase de capture sur window : on passe AVANT React et Next.js, qui
     // sinon suivraient le lien ou enverraient le formulaire.
     const onClick = (e: MouseEvent) => {
+      guideClick(side, e.target as Element | null);
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
       if (!a || a.target === "_blank") return;
@@ -271,9 +256,14 @@ export default function DemoShell({ side, children }: { side: Side; children: Re
       if (target) router.push(target);
       else show(t("unavailable"));
     };
-    const onSubmit = (e: Event) => {
+    const onSubmit = (e: SubmitEvent) => {
       e.preventDefault();
       e.stopImmediatePropagation();
+      // Assigner, ajuster ou retirer une séance : le programme fictif change
+      // vraiment à l'écran, et la fenêtre se referme (lib/demo/programme.ts).
+      const change = applyDemoForm(e.target as HTMLFormElement, e.submitter);
+      if (change) window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+      if (guideSubmit(side, change)) return;
       // Entrée dans un champ de recherche : ce n'est pas une action à garder.
       const searching = (document.activeElement as HTMLInputElement | null)?.type === "search";
       if (searching || visit.get(INVITED) === "action") return show(t("nothingSaved"));
@@ -326,7 +316,7 @@ export default function DemoShell({ side, children }: { side: Side; children: Re
       {/* Pastille « Démo » : en bas à droite, au-dessus de la barre d'onglets
           sur téléphone, pour ne rien masquer de l'en-tête. Cachée quand une
           fenêtre est ouverte : elle couvrait « Créer la séance » (2026-12-28). */}
-      <div className={`fixed bottom-4 right-4 z-[70] max-sm:bottom-[calc(5.75rem+env(safe-area-inset-bottom))] max-sm:right-3 [body:has([aria-modal=true])_&]:hidden ${embedded ? "hidden" : ""}`}>
+      <div className={`fixed bottom-4 right-4 z-[70] max-sm:bottom-[calc(5.75rem+env(safe-area-inset-bottom))] max-sm:right-3 [body:has([aria-modal=true])_&]:hidden ${embedded || guide.status === "end" ? "hidden" : ""}`}>
         {menuOpen && (
           <div className="mb-2 max-h-[calc(100dvh-5.5rem)] w-72 [@media(min-width:640px)_and_(max-height:650px)]:w-80 overflow-y-auto rounded-2xl bg-surface text-sm shadow-xl ring-1 ring-line max-sm:w-[calc(100vw-1.5rem)]">
             <div className="flex items-start justify-between gap-2 border-b border-line px-4 py-3">
@@ -338,6 +328,19 @@ export default function DemoShell({ side, children }: { side: Side; children: Re
               </div>
               <button type="button" onClick={() => setMenuOpen(false)} aria-label={t("collapseGuide")} className="rounded-full p-1 text-muted hover:bg-app-bg hover:text-ink">
                 <X className="h-4 w-4" strokeWidth={2} />
+              </button>
+            </div>
+            <div className="px-4 pt-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  startGuide(side);
+                }}
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-amber-400 py-2 text-sm font-semibold text-slate-950 hover:bg-amber-300"
+              >
+                <Pointer className="h-4 w-4" strokeWidth={2} />
+                {tGuide(guide.status === "off" ? "resume" : "start")}
               </button>
             </div>
             <ol className="py-1">
@@ -408,7 +411,7 @@ export default function DemoShell({ side, children }: { side: Side; children: Re
             </div>
           </div>
         )}
-        {card && !menuOpen && current !== "conversation" && (
+        {card && !menuOpen && !guiding && current !== "conversation" && (
           <DemoSignupCard
             side={side}
             onSignup={() => track("demo_inscription", { espace: side, depuis: "carte" })}
@@ -426,17 +429,18 @@ export default function DemoShell({ side, children }: { side: Side; children: Re
             href={DEMO_SIGNUP_HREF}
             prefetch
             onClick={() => track("demo_inscription", { espace: side, depuis: "pastille" })}
-            className={`flex items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-3.5 py-2 text-xs font-semibold text-white shadow-lg hover:bg-brand-dark ${current === "conversation" ? "max-sm:hidden" : card && !menuOpen ? "hidden" : ""}`}
+            className={`flex items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-3.5 py-2 text-xs font-semibold text-white shadow-lg hover:bg-brand-dark ${current === "conversation" || guide.status === "on" ? "max-sm:hidden" : card && !menuOpen ? "hidden" : ""}`}
           >
             <UserPlus className="h-3.5 w-3.5" strokeWidth={2} />
             {t("signup")}
           </Link>
           <button
             type="button"
+            hidden={guide.status === "on"}
             onClick={() => setMenuOpen(!menuOpen)}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? t("closeGuide") : t("guideButton", { side })}
-            className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-ink px-3.5 py-2 text-xs font-semibold text-white shadow-lg"
+            className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-ink [&[hidden]]:hidden px-3.5 py-2 text-xs font-semibold text-white shadow-lg"
           >
             {menuOpen ? <X className="h-3.5 w-3.5" strokeWidth={2} /> : <ListChecks className="h-3.5 w-3.5" strokeWidth={2} />}
             <span className="sm:hidden">{t("guideShort")}</span>
@@ -444,6 +448,8 @@ export default function DemoShell({ side, children }: { side: Side; children: Re
           </button>
         </div>
       </div>
+
+      {!embedded && !dialog && <DemoGuide side={side} state={guide} />}
 
       {dialog && (
         <DemoSignupDialog

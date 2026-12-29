@@ -10,6 +10,7 @@ import {
   EARLY_ACCESS_PLAN_KEY,
   FRANCE_PRICING,
   trialDays,
+  FIRST_PAYMENT_NOTICE_DAYS,
   isPlatformOfferKey,
   moneyLabel,
   monthlyTotalIn,
@@ -168,7 +169,7 @@ export default function SuiviView({
         trial={!subscription}
         refused={refused}
         error={sp.error}
-        reminderLabel={shortDay(daysFromNow(trialDays() - 2), locale)}
+        reminderLabel={shortDay(daysFromNow(trialDays() - FIRST_PAYMENT_NOTICE_DAYS), locale)}
         firstChargeLabel={shortDay(daysFromNow(trialDays()), locale)}
         programmeReady={programmeReady}
         pricing={pricing}

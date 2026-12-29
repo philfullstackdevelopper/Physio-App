@@ -44,6 +44,9 @@ export interface PatientHome {
   weekCount: number;
   /** Active workout completed today. */
   doneToday: boolean;
+  /** Toutes les séances attribuées et leur nombre de fois par semaine : la
+   *  frise en tire ce qui était prévu chaque semaine (weekStatus.ts). */
+  assignments: { workoutId: string; weekStartDate: string; weekCount: number | null; timesPerWeek: number | null }[];
 }
 
 /** Shared load for the patient home surfaces (Accueil + Mon programme):
@@ -175,5 +178,11 @@ export async function loadPatientHome(supabase: SupabaseClient, userId: string):
     weekComplete,
     weekCount,
     doneToday,
+    assignments: recommended.map((r) => ({
+      workoutId: r.workout.id,
+      weekStartDate: r.weekStartDate,
+      weekCount: r.weekCount,
+      timesPerWeek: r.workout.times_per_week,
+    })),
   };
 }

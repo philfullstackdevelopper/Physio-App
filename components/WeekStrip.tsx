@@ -28,6 +28,8 @@ export interface SegmentItem {
   onClick?: () => void;
   viewTransitionName?: string;
   buttonRef?: Ref<HTMLButtonElement>;
+  /** Repère de la visite guidée de la démo (components/DemoGuide.tsx). */
+  guide?: string;
 }
 
 export const TONE_CLASS: Record<SegmentTone, string> = {
@@ -148,6 +150,7 @@ export function SegmentRow({
             <button
               ref={item.buttonRef}
               type="button"
+              data-guide={item.guide}
               disabled={item.disabled}
               aria-label={item.ariaLabel}
               aria-pressed={item.ringSelected}

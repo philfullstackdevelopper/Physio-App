@@ -227,6 +227,7 @@
     "youAreHere": "Vous êtes ici",
     "weekAria": "Semaine {n}, {range}{active, select, true {, séances réalisées} other {}}{current, select, true { — semaine actuelle} other {}}",
     "sessionsDone": "Séances réalisées",
+    "sessionsPartial": "{done, plural, one {# séance} other {# séances}} sur {target}",
     "currentWeek": "Semaine en cours",
     "upcoming": "À venir",
     "noSession": "Aucune séance",

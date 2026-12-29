@@ -38,6 +38,7 @@ import { nextSeance, PHASE_NUMBER, phasePass, isStage } from "@/lib/exercise/pha
 import { type SessionDetail } from "@/components/WeekProgramme";
 import { ADJUST_CURRENT_WEEK_EVENT } from "@/lib/dashboard/adjustEvent";
 import { PHONE_FORMAT_QUERY, isPhoneFormat } from "@/lib/phoneFormat";
+import { weekStatus } from "@/lib/patient/weekStatus";
 
 // Format téléphone ou ordinateur (lib/phoneFormat.ts), suivi en direct.
 function subscribePhoneFormat(onChange: () => void) {
@@ -62,6 +63,8 @@ export interface KineWorkoutSummary {
   id: string;
   name: string;
   exercises: ModalExercise[];
+  /** Nombre de fois prévu par semaine (coche de la frise). */
+  timesPerWeek?: number | null;
   /** Pour « plus facile / plus difficile » (lib/exercise/levelStep.ts). */
   conditionId?: string | null;
   stage?: string | null;
@@ -145,8 +148,12 @@ export default function KineWeekProgramme({
         const painAlert = days.some((d) =>
           (dayDetails[localDateKey(d.date)] ?? []).some((s) => s.painScore != null && s.painScore >= WEEK_PAIN_ALERT),
         );
-        const hasActivity = days.some((d) => d.hasSession);
-        return { week, assignment, workout, painAlert, hasActivity };
+        // Verte et cochée seulement quand toutes les séances prévues sont faites,
+        // comme chez le patient (lib/patient/weekStatus.ts, 2026-12-29).
+        const done = days.reduce((n, d) => n + (dayDetails[localDateKey(d.date)]?.length ?? 0), 0);
+        const target = workout?.timesPerWeek || undefined;
+        const status = weekStatus(done, target);
+        return { week, assignment, workout, painAlert, done, target, status };
       }),
     [weeks, assignments, workoutsById, loggedDateKeys, dayDetails, locale],
   );
@@ -288,11 +295,13 @@ export default function KineWeekProgramme({
 
   // ---- Vue 1 : la frise des semaines -----------------------------------------
   if (view === "strip") {
-    const weekItems: SegmentItem[] = weekMeta.map(({ week, workout, painAlert, hasActivity }) => {
+    const weekItems: SegmentItem[] = weekMeta.map(({ week, workout, painAlert, done, target, status }) => {
+      const weekDone = status === "done";
+      const partialLabel = status === "partial" ? t("sessionsPartial", { done, target: target ?? 1 }) : null;
       const isCurrent = week.weekNumber === currentWeekNumber;
       // Le rouge (douleur) prime sur tout : c'est l'info que le kiné doit voir
       // en premier. Sinon même logique que côté patient.
-      const tone: SegmentTone = painAlert ? "danger" : hasActivity ? "active" : isCurrent ? "current" : "default";
+      const tone: SegmentTone = painAlert ? "danger" : weekDone ? "active" : isCurrent ? "current" : "default";
       const workoutLabel = workout ? workout.name : t("noSession");
       return {
         key: String(week.weekNumber),
@@ -300,9 +309,10 @@ export default function KineWeekProgramme({
         badge: isCurrent ? t("thisWeek") : undefined,
         viewTransitionName: `kine-week-${week.weekNumber}`,
         buttonRef: isCurrent ? currentCardRef : undefined,
+        guide: isCurrent ? "week" : undefined,
         onClick: () => openWeek(week.weekNumber),
         ariaLabel: `${t("weekAria", { n: week.weekNumber, range: week.rangeLabel, workout: workoutLabel })}${painAlert ? t("ariaPain") : ""}${
-          hasActivity ? t("ariaDone") : ""
+          weekDone ? t("ariaDone") : partialLabel ? `, ${partialLabel}` : ""
         }${isCurrent ? t("ariaCurrentWeek") : ""}`,
         content: (
           // Haut de la carte = semaine + dates (compact) ; bas de la carte
@@ -320,10 +330,12 @@ export default function KineWeekProgramme({
                 {painAlert ? (
                   <AlertTriangle className="h-5 w-5" strokeWidth={2} />
                 ) : (
-                  hasActivity && <CheckCircle2 className="h-5 w-5" strokeWidth={2} />
+                  weekDone && <CheckCircle2 className="h-5 w-5" strokeWidth={2} />
                 )}
               </span>
-              <span className="text-xs font-medium opacity-90">({week.rangeLabel})</span>
+              <span className="text-xs font-medium opacity-90">
+                ({week.rangeLabel}){partialLabel && ` · ${partialLabel}`}
+              </span>
               {/* Téléphone : la carte est haute — le nom de la séance et les 7
                   jours en pastilles (même couleur que la vue semaine : rouge
                   douleur, jaune à surveiller, vert fait), comme côté patient. */}

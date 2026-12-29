@@ -322,6 +322,7 @@
     "weekAria": "Semaine {n}, {range}, {workout}",
     "ariaPain": ", douleur élevée signalée",
     "ariaDone": ", séances réalisées",
+    "sessionsPartial": "{done, plural, one {# séance} other {# séances}} sur {target}",
     "ariaCurrentWeek": " — semaine actuelle",
     "ariaToday": " — aujourd'hui",
     "weekN": "Semaine {n}",
@@ -389,6 +390,15 @@
     "helloName": "Bonjour {name},",
     "body": "{greeting}\n\nIl y a du nouveau sur votre espace EasyPhysio.\n\nPour le voir, connectez-vous ici :\n{url}\n\nVous recevez ce message au plus une fois par jour, seulement quand quelque chose change.\n\nL’équipe EasyPhysio\nhttps://easyphysio.fr",
     "whatsapp": "{greeting}\n\nIl y a du nouveau sur votre espace EasyPhysio. Pour le voir :\n{url}"
+  },
+  "firstPaymentReminder": {
+    "subject": "Votre premier paiement EasyPhysio : le {date}",
+    "hello": "Bonjour,",
+    "helloName": "Bonjour {name},",
+    "body": "{greeting}\n\nVotre essai gratuit EasyPhysio se termine bientôt. Le premier paiement de {amount} aura lieu le {date}, sur la carte que vous avez enregistrée.\n\n{after}\n\nSi vous continuez, vous n’avez rien à faire. Sinon, résiliez avant le {date} et rien ne sera prélevé :\n{url}\n\nCe montant couvre l’accès à l’application. Les honoraires éventuels de votre kiné sont à part.\n\nUne question ? Répondez à cet e-mail.\n\nL’équipe EasyPhysio\nhttps://easyphysio.fr",
+    "converted": "Il sera converti dans la monnaie de votre carte.",
+    "noCommitment": "Ensuite, le même montant est prélevé chaque mois. Vous pouvez arrêter quand vous voulez.",
+    "commitment": "Ensuite, le même montant est prélevé chaque mois. Votre engagement de {months} mois commence à ce premier paiement."
   },
   "sessionReminder": {
     "subject": "Votre séance vous attend",

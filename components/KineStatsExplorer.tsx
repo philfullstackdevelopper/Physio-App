@@ -44,7 +44,7 @@ export default function KineStatsExplorer() {
         className="rounded hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-blue-600"
       >
         {label}
-        <span aria-hidden className="ml-1 inline-block w-2">{sort.key === key ? (sort.asc ? "↑" : "↓") : ""}</span>
+        <span aria-hidden className="ml-1 inline-block w-3.5 text-center">{sort.key === key ? (sort.asc ? "↑" : "↓") : ""}</span>
       </button>
     </th>
   );

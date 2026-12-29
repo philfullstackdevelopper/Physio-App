@@ -3,6 +3,7 @@
 import { useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { ChevronRight, EllipsisVertical, Share, Smartphone, SquarePlus, X } from "lucide-react";
+import { useEscape } from "@/lib/useEscape";
 import { getInstallState, promptInstall, subscribeInstall, type InstallState } from "@/lib/pwa/installPrompt";
 
 // Ligne « Installer l'appli » des paramètres du patient (téléphone), toujours
@@ -23,6 +24,7 @@ export default function InstallAppButton({
   const t = useTranslations("patient.appli");
   const state = useSyncExternalStore<InstallState | null>(subscribeInstall, getInstallState, () => null);
   const [help, setHelp] = useState<"ios" | "manual" | null>(null);
+  useEscape(help !== null, () => setHelp(null));
 
   if (state === null || state === "installed") return null;
 

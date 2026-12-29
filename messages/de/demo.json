@@ -13,12 +13,10 @@
   "entry": {
     "intro": "EasyPhysio ist eine App, um Reha-Übungen zwischen den Physiotherapie-Terminen zu begleiten, kostenlos für Physiotherapeuten. Die Demo funktioniert ohne Registrierung: der Physio-Bereich (Patientenliste, Zeitleiste, Einheit anpassen, Nachrichten) und der Patienten-Bereich (Programm der Woche, geführte Einheit mit Videos, Schmerzmeldung danach). Die Patienten sind erfunden, und nichts wird gespeichert.",
     "homeAria": "EasyPhysio Startseite",
-    "space": "Für",
-    "kineTitle": "Physios",
-    "kineText": "Ihre Patienten, die Zeitleiste jedes Einzelnen, Einheiten anpassen und Nachrichten.",
-    "patientTitle": "Patienten",
-    "patientText": "Das Programm der Woche, die geführte Einheit und der Fortschritt.",
-    "try": "Ausprobieren",
+    "kineTitle": "Physiotherapeut",
+    "kineText": "Patienten begleiten und Einheiten anpassen.",
+    "patientTitle": "Patient",
+    "patientText": "Die geplante Einheit machen, mit Videoanleitung.",
     "footer": "Demo mit erfundenen Patienten: kein Konto nötig, nichts wird gespeichert.",
     "back": "Zur Startseite"
   },
@@ -108,7 +106,7 @@
     "workoutName": "Ganzkörperkräftigung, Stufe 2",
     "workoutSubtitle": "Noch 2 Einheiten · etwa 20 Minuten",
     "sessionsCount": "1/3 Einheiten",
-    "seeProgramme": "Mein Programm ansehen",
+    "seeProgramme": "Programm ansehen",
     "youAreHere": "Sie sind hier",
     "weekRange": "(5. Okt. – 11. Okt.)",
     "sessionsDone": "Absolvierte Einheiten",
@@ -404,6 +402,47 @@
       "revenus": "Legen Sie den Preis Ihrer Programme fest",
       "patientSide": "Physio? Bieten Sie diese App Ihren Patienten an",
       "visite": "Probieren Sie es mit einem Ihrer Patienten aus"
+    }
+  },
+  "guide": {
+    "count": "{n} von {total}",
+    "skip": "Tour überspringen",
+    "resume": "Tour fortsetzen",
+    "start": "Geführte Tour starten",
+    "detour": "Hier geht es weiter.",
+    "explore": "Weiter erkunden",
+    "kine": {
+      "patients": "Hier sind Ihre Patienten. Öffnen Sie die Liste.",
+      "fresh": "Hugo ist neu. Für ihn ist noch nichts geplant. Öffnen Sie seine Akte.",
+      "week": "Seine Woche ist leer. Öffnen Sie sie.",
+      "choose": "Wählen Sie eine Einheit für ihn.",
+      "workout": "Diese Einheiten passen zu ihm. Tippen Sie auf diese oder eine andere, um die Übungen zu sehen.",
+      "video": "Das (i) zeigt das Übungsvideo, so wie Hugo es sehen wird.",
+      "close": "Sehen Sie sich das Video an und schließen Sie es dann.",
+      "assign": "Passt die Einheit? Weisen Sie sie Hugo zu.",
+      "back": "Hugo hat seine erste Einheit. Zurück zu Ihren Patienten.",
+      "watch": "Die Schmerzen von Thomas nehmen zu. Öffnen Sie seine Akte.",
+      "openWeek": "Das ist seine Woche. Öffnen Sie sie.",
+      "adjust": "So steht es um ihn. Sie können seine Einheit ändern.",
+      "remove": "Tippen Sie auf eine Übung, um sie zu entfernen.",
+      "add": "Fügen Sie dafür eine andere hinzu.",
+      "save": "Speichern Sie: Thomas sieht seine neue Einheit."
+    },
+    "patient": {
+      "start": "Ihre heutige Einheit ist bereit. Starten Sie.",
+      "done": "Machen Sie die Übung und haken Sie sie ab.",
+      "progress": "Hier sehen Sie Ihre Fortschritte.",
+      "messages": "Eine Frage? Schreiben Sie Ihrem Physio."
+    },
+    "end": {
+      "kine": {
+        "title": "Thomas hat seine neue Einheit.",
+        "text": "Sie können jetzt eine Einheit zuweisen, zunehmende Schmerzen erkennen und das Programm anpassen. Als Nächstes: Ihre echten Patienten."
+      },
+      "patient": {
+        "title": "Das sieht Ihr Patient.",
+        "text": "Die Einheit als Video, die Fortschritte und eine direkte Nachricht an den Physio."
+      }
     }
   }
 }

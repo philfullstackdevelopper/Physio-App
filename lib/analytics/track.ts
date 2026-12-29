@@ -8,8 +8,9 @@ import { withPosthog } from "./posthogClient";
 export type TrackedEvent =
   | "liste_attente_inscription" // { role: "kine" | "patient" }
   | "demo_ouverte" // { espace: "kine" | "patient", integre: boolean } — integre = petit téléphone de l'accueil
-  | "demo_inscription" // « Créer mon compte » dans la démo { espace, depuis: "pastille" | "fin_visite" | "fenetre" | "carte" }
+  | "demo_inscription" // « Créer mon compte » dans la démo { espace, depuis: "pastille" | "fin_visite" | "fenetre" | "carte" | "guide" }
   | "demo_invitation" // invitation à créer un compte { espace, forme: "fenetre" | "carte", suite: "affichee" | "fermee" }
+  | "demo_guide" // visite guidée { espace, etape, numero, action: "vue" | "passee" | "finie" } — étape par étape, pour voir où l'on décroche
   | "inscription_commencee" // /signup/kine : premier geste dans le formulaire { moyen: "email" | "google" }
   | "seance_creee"
   | "seance_modifiee"
