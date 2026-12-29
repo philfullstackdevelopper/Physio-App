@@ -16,7 +16,9 @@
   "submit": {
     "production": {
       "ios": {
-        "language": "fr-FR"
+        "language": "fr-FR",
+        "ascAppId": "6853807461",
+        "appleTeamId": "49V2CR3VDR"
       },
       "android": {
         "track": "internal"

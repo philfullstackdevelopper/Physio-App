@@ -10,10 +10,19 @@ Images prêtes dans ce dossier :
 | `icons/play-store-icon-512.png` | Google Play → Fiche principale → Icône |
 | `icons/easyphysio-icon.svg` | Icône source en vecteur (redessinée à l'identique du logo du site) |
 | `screenshots/app-store-6.9/*.png` (7 images, 1320 × 2868) | App Store → iPhone 6,9 pouces (Apple réduit lui-même pour les autres tailles) |
+| `screenshots/app-store-6.3/*.png` (7 images, 1206 × 2622) | App Store → emplacement principal iPhone, **celles envoyées à Apple le 2026-12-29** |
 | `screenshots/google-play/*.png` (7 images, 1080 × 2160) | Google Play → Captures d'écran du téléphone |
 | `screenshots/google-play/feature-graphic-1024x500.png` | Google Play → Image de présentation |
 
 Captures refaites le 2026-12-29 depuis la démo publique (`/demo`), avec des patients fictifs, sans les boutons propres à la démo. En français dans chaque dossier, en anglais dans son sous-dossier `en/`. Pour les refaire après un changement d'écran : demander à Claude « refais les captures des magasins ».
+
+---
+
+## 0. État de la fiche Apple (2026-12-29)
+
+Fiche créée : identifiant Apple **6853807461**. Enregistré : textes et images FR + EN, catégories, âge (16+), prix 0 €, France seulement, confidentialité publiée (13 types de données, aucun suivi publicitaire ; adresse, téléphone et « autres données » (date de naissance) déclarés en plus du tableau §5).
+
+Reste à faire par Philippe : connexion Apple pour fabriquer l'appli, comptes de démonstration, statut de professionnel (loi sur les services numériques), déclaration « dispositif médical » (question encore ouverte : `docs/rgpd/README.md`).
 
 ---
 
@@ -29,13 +38,13 @@ Captures refaites le 2026-12-29 depuis la démo publique (`/demo`), avec des pat
 | Pays | France pour commencer (Belgique, Suisse, Luxembourg plus tard) |
 | Langues de la fiche | Français (principale), anglais |
 | iPad | Non (l'appli est réservée à l'iPhone) |
-| Âge (questionnaire Apple) | Répondre « oui, peu fréquent » à « informations médicales ou de traitement » ; « non » à tout le reste → classement attendu **12+** (ou 4+ selon la grille du moment) |
+| Âge (questionnaire Apple) | Rempli le 2026-12-29 : « fréquent » à « informations médicales ou de traitement », « oui » à santé/bien-être et à la messagerie, « non » à tout le reste → **16+** |
 | Âge (questionnaire Google, IARC) | Catégorie « Référence, actualités ou éducation » / santé ; aucune violence, aucun achat, communication entre utilisateurs **oui** (messagerie kiné ⇄ patient, non publique) |
 | Chiffrement (export) | Seulement le HTTPS standard → « non » (déjà déclaré dans `app.json` : `usesNonExemptEncryption: false`) |
 | URL de confidentialité | `https://easyphysio.fr/confidentialite` |
 | URL d'assistance | `https://easyphysio.fr/mentions-legales` |
 | URL marketing | `https://easyphysio.fr` |
-| Droits d'auteur (Apple) | `2026 [Nom de la société]` |
+| Droits d'auteur (Apple) | `2026 EasyPhysio` |
 | Contact de la fiche Google | `[adresse e-mail de la société]` (publique) |
 
 ---
