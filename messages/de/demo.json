@@ -237,7 +237,7 @@
     "backToList": "Zurück zur Liste",
     "programmeTitle": "Programm, Woche für Woche",
     "programmeHint": "Klicken Sie auf eine Woche, um jeden Tag zu sehen und die Einheit zu ändern.",
-    "adjustedNotice": "Einheit angepasst, der Patient wurde benachrichtigt.",
+    "adjustedNotice": "Einheit angepasst, der Patient wurde per E-Mail benachrichtigt.",
     "notifyWhatsapp": "Per WhatsApp informieren",
     "allWeeks": "Alle Wochen",
     "sessionThisWeek": "Einheit dieser Woche",

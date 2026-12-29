@@ -237,7 +237,7 @@
     "backToList": "Back to the list",
     "programmeTitle": "Programme, week by week",
     "programmeHint": "Click a week to see it day by day and change the session.",
-    "adjustedNotice": "Session adjusted, the patient has been notified.",
+    "adjustedNotice": "Session adjusted, the patient has been notified by email.",
     "notifyWhatsapp": "Notify on WhatsApp",
     "allWeeks": "All weeks",
     "sessionThisWeek": "Session this week",

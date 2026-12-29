@@ -11,11 +11,11 @@ const READ = "gelesen am 25.12.2026";
 const GDPR = { label: "DSGVO, Art. 9 und Art. 28", url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=de" };
 
 const PRICE_SOURCES = [
-  { label: "Sophyapp: Preise (gelesen am 24.12.2026)", url: "https://www.sophyapp.com/app-preise/" },
-  { label: "Physication: Preise (gelesen am 24.12.2026)", url: "https://physication.de/" },
-  { label: "Physitrack: Preise (gelesen am 24.12.2026)", url: "https://www.physitrack.com/de/pricing" },
-  { label: "Rehab My Patient: Preise (gelesen am 24.12.2026)", url: "https://rehabmypatient.com/pricing" },
-  { label: "Rehab Guru: Preise (gelesen am 24.12.2026)", url: "https://rehabguru.com/pricing" },
+  { label: "Sophyapp: Preise (gelesen am 29.12.2026)", url: "https://www.sophyapp.com/app-preise/" },
+  { label: "Physication: Preise (gelesen am 29.12.2026)", url: "https://physication.de/" },
+  { label: "Physitrack: Preise (gelesen am 29.12.2026)", url: "https://www.physitrack.com/de/pricing" },
+  { label: "Rehab My Patient: Preise (gelesen am 29.12.2026)", url: "https://rehabmypatient.com/pricing" },
+  { label: "Rehab Guru: Preise (gelesen am 29.12.2026)", url: "https://rehabguru.com/pricing" },
 ];
 
 const PRICE_TABLE = {
@@ -23,9 +23,9 @@ const PRICE_TABLE = {
   rows: [
     ["Sophyapp", "18 € im Monat zzgl. MwSt. für 1 Therapeutin oder Therapeuten", "30 Tage"],
     ["Physication", "39 € im Monat zzgl. MwSt. für bis zu 3 Personen, jede weitere 7 €", "14 Tage"],
-    ["Physitrack", "23,99 US-Dollar im Monat zzgl. Steuern", "2 Wochen"],
+    ["Physitrack", "22,95 € im Monat zzgl. MwSt. pro Person (Eurozone)", "2 Wochen"],
     ["Rehab My Patient", "ab 11,42 £ im Monat", "14 Tage, ohne Karte"],
-    ["Rehab Guru", "12 £ im Monat zzgl. MwSt.", "30 Tage, ohne Karte; kostenlos bis zu 6 Klienten"],
+    ["Rehab Guru", "ab 10 £ im Monat zzgl. MwSt.", "30 Tage, ohne Karte; kostenlos bis zu 6 Klienten"],
     ["EasyPhysio (von uns)", "0 €, kein Abo", "Beliebig viele Patienten. Den Zugang zahlt der Patient: siehe [Preise](/de/preise)"],
   ],
 };
@@ -193,7 +193,7 @@ export const de: LocalPage[] = [
     metaTitle: "Kostenlose Software für Heimübungen: Physiotherapie 2026",
     description: "Welche Software für Heimübungen in der Physiotherapie ist wirklich kostenlos, was kosten die anderen Programme und wo liegt der Haken bei Gratis-Angeboten?",
     title: "Kostenlose Software für Heimübungen: Was es gibt und wo der Haken ist",
-    answer: "Kostenlos für die Praxis sind unter anderem EasyPhysio (unser Angebot, die Patienten zahlen ab April 2027 den Zugang), MoveHealth von VALD und, für bis zu 6 Klienten, Rehab Guru. Bezahlte Angebote beginnen bei rund 11 £ oder 18 € im Monat.",
+    answer: "Kostenlos für die Praxis sind unter anderem EasyPhysio (unser Angebot, den Zugang zahlen nach dem Gratismonat die Patienten), MoveHealth von VALD und, für bis zu 6 Klienten, Rehab Guru. Bezahlte Angebote beginnen bei rund 10 £ oder 18 € im Monat.",
     sections: [
       {
         heading: "Was ist kostenlos?",
@@ -219,12 +219,86 @@ export const de: LocalPage[] = [
       },
     ],
     faq: [
-      { q: "Ist EasyPhysio wirklich kostenlos für Physios?", a: "Ja, es gibt kein Abo für die Praxis. Der Zugang wird von den Patienten bezahlt, ab dem 1. April 2027." },
+      { q: "Ist EasyPhysio wirklich kostenlos für Physios?", a: "Ja, es gibt kein Abo für die Praxis. Den Zugang bezahlen die Patienten: Wer bis zum {pilot} startet, hat den ersten Monat gratis, danach kostet er {low} bis {high} € im Monat. Was andere Programme für ein Team kosten, steht unter [Alternativen zu Physitrack](/de/physitrack-alternativen)." },
       { q: "Reicht eine Vorlage auf Papier?", a: "Für ein kurzes Programm ja. Wer sehen will, ob geübt wird, braucht eine Rückmeldung, siehe [Therapietreue messen](/de/therapietreue-heimuebungen-studien)." },
     ],
     sources: [
       { label: "VALD: MoveHealth (gelesen am 24.12.2026)", url: "https://valdperformance.com/products/movehealth" },
       { label: "Rehab Guru: Häufige Fragen (gelesen am 24.12.2026)", url: "https://www.rehabguru.com/faq" },
+      ...PRICE_SOURCES,
+    ],
+  },
+  {
+    slug: "physitrack-alternativen",
+    checked: "2026-12-29",
+    country: "Deutschland, Österreich, Schweiz",
+    metaTitle: "Physitrack: Preise 2026 und Alternativen im Vergleich",
+    description: "Was Physitrack für 1, 5 oder 10 Physios kostet, was Sophyapp, Physication und EasyPhysio dagegen verlangen und wann Sie besser bei Physitrack bleiben.",
+    title: "Alternativen zu Physitrack: Preise für 1, 5 und 10 Physios",
+    answer: "Physitrack kostet für Übungsprogramme 22,95 € pro Person und Monat zuzüglich Steuern. Günstiger sind Sophyapp mit 18 € für eine Person und Physication mit 39 € für bis zu drei Personen. EasyPhysio, unser eigenes Angebot, kostet die Praxis nichts, dafür zahlt der Patient den Zugang.",
+    note: "EasyPhysio ist von uns, wir sind also nicht neutral. Alle Preise haben wir am 29. Dezember 2026 auf den Seiten der Anbieter gelesen.",
+    sections: [
+      {
+        heading: "Was kostet Physitrack?",
+        paragraphs: [
+          "Das Modul für Übungsprogramme kostet in der Eurozone 22,95 € pro Person und Monat, bei jährlicher Zahlung 20,66 €. Zwei Wochen können Sie es gratis testen. Praxen außerhalb der Eurozone zahlen laut Physitrack den US-Preis von 23,99 Dollar, das betrifft auch die Schweiz.",
+          "Videosprechstunden kosten 11,99 € pro Person und Monat extra. Die Praxissoftware mit Terminen und Dokumentation ist ein eigenes Produkt.",
+        ],
+      },
+      {
+        heading: "Was zahlt ein Team im Monat?",
+        paragraphs: ["Monatliche Zahlung, ohne Mehrwertsteuer, aus den Preisen der Anbieter ausgerechnet:"],
+        table: {
+          columns: ["Software", "1 Person", "5 Personen", "10 Personen"],
+          rows: [
+            ["Physitrack", "22,95 €", "114,75 €", "229,50 €"],
+            ["Sophyapp", "18 €", "85 €", "150 €"],
+            ["Physication", "39 €", "53 €", "auf Anfrage (ab 9 Personen)"],
+            ["EasyPhysio (von uns)", "0 €", "0 €", "0 €"],
+          ],
+        },
+      },
+      {
+        heading: "Welche Alternative passt zu wem?",
+        bullets: [
+          "Sie arbeiten allein und möchten eine Rechnung in Euro: Sophyapp aus Österreich, mit unbegrenzt vielen Programmen.",
+          "Sie sind zu zweit bis zu acht und legen Wert auf Server in Deutschland: Physication nennt den Standort und liefert den Vertrag zur Auftragsverarbeitung mit dem Abo. Der Katalog hat rund 150 Übungen, dazu kommen Ihre eigenen.",
+          "Sie brauchen viele Übungen, und eine Rechnung in Pfund stört Sie nicht: Rehab My Patient nennt über 5.500 Übungen und Merkblätter für 11,42 £ im Monat, eine Person.",
+          "Sie möchten gar keine Software bezahlen: EasyPhysio, wenn Ihre Patienten den Zugang selbst zahlen können und wollen.",
+        ],
+      },
+      {
+        heading: "Physitrack oder EasyPhysio: Wer zahlt?",
+        paragraphs: [
+          "Bei Physitrack zahlt die Praxis, bei EasyPhysio der Patient. " + PATIENT_MONEY + " Die Karte wird beim Start hinterlegt.",
+          "Sollen Ihre Patienten nichts bezahlen, nehmen Sie ein anderes Programm. Alle Beträge stehen auf der Seite [Preise](/de/preise).",
+          HOSTING + " " + NO_AVV + " Ein C5-Testat haben wir nicht. Was das in Deutschland bedeutet, lesen Sie unter [Cloud in der Physiopraxis](/de/cloud-physiotherapie-393-sgb-v).",
+        ],
+      },
+      {
+        heading: "Wann sollten Sie bei Physitrack bleiben?",
+        bullets: [
+          "Sie nutzen viele verschiedene Übungen. Physitrack gibt über 18.000 an, unsere Bibliothek mit Videos ist klein.",
+          "Sie machen Videosprechstunden im selben Programm. Das gibt es bei EasyPhysio nicht.",
+          "Sie wollen Termine und Dokumentation vom selben Anbieter.",
+          "Ihr Team kennt das Programm, und der Preis stört Sie nicht.",
+        ],
+      },
+      {
+        heading: "Wie wechseln Sie, ohne Patienten zu verlieren?",
+        paragraphs: [
+          "Lassen Sie laufende Patienten, wo sie sind, und starten Sie nur neue im anderen Programm. Schauen Sie nach zwei Wochen, ob sie die Übungen geöffnet haben und wie lange Sie für ein Programm brauchen. Fragen Sie Physitrack vor der Kündigung, wie Sie eigene Übungen und Daten herausbekommen.",
+          "In unserer [Demo](/demo) sehen Sie beide Seiten mit erfundenen Patienten, ohne Konto. Weitere Gratis-Angebote stehen unter [Kostenlose Software für Heimübungen](/de/kostenlose-software-heimuebungen-physiotherapie).",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Ist Physitrack kostenlos?", a: "Nein. Das Modul für Übungsprogramme lässt sich zwei Wochen gratis testen, danach kostet es 22,95 € pro Person und Monat zuzüglich Steuern." },
+      { q: "Gibt es bei Physitrack einen Rabatt für Teams?", a: "Bei jährlicher Zahlung sind es 10 % weniger. Ab 20 Personen gibt es einen Preis auf Anfrage." },
+      { q: "Gibt es eine kostenlose Alternative zu Physitrack?", a: "EasyPhysio kostet die Praxis nichts, den Zugang zahlt der Patient. Rehab Guru hat einen Gratistarif für bis zu 6 Klienten." },
+    ],
+    sources: [
+      { label: "Physitrack: Preise in Euro (gelesen am 29.12.2026)", url: "https://www.physitrack.com/de/physitrack-pricing" },
       ...PRICE_SOURCES,
     ],
   },
