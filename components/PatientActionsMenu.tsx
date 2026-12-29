@@ -298,6 +298,7 @@ export default function PatientActionsMenu({
               (KineWeekProgramme écoute cet événement). */}
           <button
             type="button"
+            data-guide="adjust-header"
             onClick={() => window.dispatchEvent(new Event(ADJUST_CURRENT_WEEK_EVENT))}
             className="inline-flex items-center gap-1.5 rounded-full bg-brand px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-dark max-sm:hidden"
           >

@@ -1,8 +1,9 @@
 "use client";
 
 import { useRef, useState, type MouseEvent } from "react";
+import Link from "next/link";
 import { useInView } from "motion/react";
-import { Wifi, BatteryFull } from "lucide-react";
+import { Wifi, BatteryFull, Play } from "lucide-react";
 import { usePhoneDemo, PhoneDemoBody, DemoTabBar } from "@/components/PhoneDemoScreens";
 
 // Resting 3D tilt when the cursor isn't over the phone — angled, not flat,
@@ -13,8 +14,11 @@ const REST_TILT = { x: 3, y: -9 };
  * Illustrative device-frame mockup of the patient app screen — built in CSS,
  * not a real product screenshot (no live UI to capture yet). Tilts
  * slightly toward the cursor on hover.
+ *
+ * The whole phone is a link to the demo (Philippe, 2026-12-29): hovering or
+ * tabbing to it shows « Essayer la démo » over the screen; a tap opens it.
  */
-export default function PhoneMockup() {
+export default function PhoneMockup({ href, cta }: { href: string; cta: string }) {
   const frameRef = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState(REST_TILT);
   // Autoplays immediately — the hero phone is above the fold, visible on
@@ -34,9 +38,9 @@ export default function PhoneMockup() {
   }
 
   return (
-    <div className="relative mx-auto w-[260px]" aria-hidden>
+    <Link href={href} aria-label={cta} className="group relative mx-auto block w-[260px] rounded-[2.75rem] focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-blue-600">
       {/* Ni halo ni flottement permanent (2026-12-28) : seul l'écran bouge. */}
-      <div style={{ perspective: "900px" }}>
+      <div aria-hidden style={{ perspective: "900px" }}>
         {/* Device frame */}
         <div
           ref={frameRef}
@@ -69,9 +73,17 @@ export default function PhoneMockup() {
 
             {/* Barre d'onglets du vrai téléphone patient (absente pendant la séance). */}
             <DemoTabBar screen={step.screen} />
+
+            {/* Invitation au survol : l'écran s'assombrit, le bouton monte. */}
+            <div className="absolute inset-0 z-30 flex items-center justify-center bg-slate-900/45 opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 group-focus-visible:opacity-100">
+              <span className="inline-flex translate-y-2 items-center gap-2 whitespace-nowrap rounded-full bg-amber-400 px-5 py-3 text-base font-semibold text-slate-950 transition-transform duration-200 ease-out group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:transition-none">
+                <Play className="h-3.5 w-3.5 fill-current" strokeWidth={0} />
+                {cta}
+              </span>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }

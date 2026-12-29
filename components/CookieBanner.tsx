@@ -38,9 +38,11 @@ export default function CookieBanner() {
 
   if (!visible || hidden) return null;
 
+  // Ordinateur : une fine bande sur toute la largeur ; le cadre du coin cachait
+  // la moitié du téléphone de l'accueil (2026-12-29).
   return (
-    <div className="fixed bottom-4 right-4 z-50 max-w-[22rem] rounded-xl border border-slate-200 bg-white p-3.5 shadow-[0_6px_20px_-8px_rgba(15,42,92,0.25)] max-sm:inset-x-3 max-sm:bottom-3 max-sm:max-w-none max-sm:p-3">
-      <div className="flex items-center gap-3 text-xs leading-snug text-slate-600">
+    <div className="fixed bottom-4 right-4 z-50 max-w-[22rem] rounded-xl border border-slate-200 bg-white p-3.5 shadow-[0_6px_20px_-8px_rgba(15,42,92,0.25)] max-sm:inset-x-3 max-sm:bottom-3 max-sm:max-w-none max-sm:p-3 lg:inset-x-0 lg:bottom-0 lg:max-w-none lg:rounded-none lg:border-x-0 lg:border-b-0 lg:px-8 lg:py-2 lg:shadow-none">
+      <div className="flex items-center gap-3 text-xs leading-snug text-slate-600 lg:justify-center lg:gap-6">
         <p>
           {t.rich("text", {
             link: (c) => (
@@ -56,7 +58,7 @@ export default function CookieBanner() {
             setVisible(false);
             window.dispatchEvent(new Event(COOKIE_NOTICE_CLOSED));
           }}
-          className="shrink-0 rounded-full border border-slate-300 px-3.5 py-2 text-sm font-medium text-slate-800 hover:border-slate-500"
+          className="shrink-0 rounded-full border border-slate-300 px-3.5 py-2 text-sm font-medium text-slate-800 lg:py-1 hover:border-slate-500"
         >
           {t("gotIt")}
         </button>

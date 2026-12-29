@@ -17,7 +17,7 @@ import PatientsPageView from "@/components/PatientsPageView";
 import KineMessagesView from "@/components/KineMessagesView";
 import PatientDetailView from "@/components/PatientDetailView";
 import PatientActionsMenu from "@/components/PatientActionsMenu";
-import KineWeekProgramme from "@/components/KineWeekProgramme";
+import DemoWeekProgramme from "@/components/DemoWeekProgramme";
 import KineInfosView from "@/components/KineInfosView";
 import FacturationView from "@/app/dashboard/facturation/FacturationView";
 import SeancesTabs from "@/components/SeancesTabs";
@@ -331,7 +331,7 @@ export default async function KineTelephonePrototype({
           />
         }
         programme={
-          <KineWeekProgramme
+          <DemoWeekProgramme
             weeks={f.weeks}
             currentWeekNumber={f.currentWeekNumber}
             dayDetails={f.dayDetails}

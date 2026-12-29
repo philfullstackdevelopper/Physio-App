@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import JsonLd from "@/components/JsonLd";
 import { applicationLd, faqLd, graph, organizationLd, websiteLd } from "@/lib/seo/structuredData";
@@ -144,8 +144,9 @@ export default async function Home() {
               <Link
                 href="/demo"
                 prefetch
-                className="inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full border border-slate-300 bg-white px-3 text-[15px] font-medium text-slate-800 transition active:scale-[0.97]"
+                className="demo-cta inline-flex h-12 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-amber-400 px-3 text-[15px] font-semibold text-slate-950 transition active:scale-[0.97]"
               >
+                <Play aria-hidden className="h-3.5 w-3.5 fill-current" strokeWidth={0} />
                 {t("tryDemo")}
               </Link>
             </div>
@@ -160,23 +161,30 @@ export default async function Home() {
               ) : (
                 <PrimaryCta href="#liste-attente">{t("joinWaitlist")}</PrimaryCta>
               )}
-              {/* Démo dans le navigateur, sans compte (2026-10-16). */}
+              {/* Démo dans le navigateur, sans compte (2026-10-16). Jaune : la seule
+                  couleur chaude de la page, reprise sur le téléphone au survol et
+                  par le guide de la démo (Philippe, 2026-12-29). */}
               <Link
                 href="/demo"
                 prefetch
-                className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-3 font-medium text-slate-800 transition hover:border-blue-600 hover:text-blue-700"
+                className="demo-cta group/demo inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-amber-400 py-2 pl-2 pr-6 font-semibold text-slate-950 shadow-sm transition hover:bg-amber-300 active:scale-95"
               >
+                <span aria-hidden className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-950 text-amber-400 transition-transform duration-200 ease-out group-hover/demo:scale-110">
+                  <Play className="ml-0.5 h-3.5 w-3.5 fill-current" strokeWidth={0} />
+                </span>
                 {t("tryDemo")}
-              </Link>
-              <Link
-                href="/login"
-                prefetch
-                className="inline-flex items-center justify-center font-medium text-slate-600 underline-offset-4 transition hover:text-blue-700 hover:underline"
-              >
-                {t("haveProgramme")}
               </Link>
             </div>
             {SIGNUPS_OPEN && <p className="mt-3 text-sm text-slate-600 max-sm:hidden phone-land:hidden">{offer}</p>}
+            {/* Patients déjà suivis : à part des deux boutons, qui s'adressent aux kinés. */}
+            <Link
+              href="/login"
+              prefetch
+              className="group/login mt-3 inline-flex items-center gap-1.5 rounded-full text-[15px] font-medium text-slate-900 transition-colors hover:text-blue-700 max-sm:hidden"
+            >
+              {t("haveProgramme")}
+              <ArrowRight aria-hidden className="h-4 w-4 text-blue-600 transition-transform duration-200 ease-out group-hover/login:translate-x-0.5" strokeWidth={2} />
+            </Link>
 
             {/* Note manuscrite vers le téléphone de démo — grand écran seulement.
                 Dans le flux, sous les boutons (2026-11-01) : placée en absolu,
@@ -198,7 +206,7 @@ export default async function Home() {
             className="min-h-0 flex-1 max-sm:hidden phone-land:block phone-land:h-full phone-land:self-stretch animate-[fadeInUp_0.7s_ease-out_both] [animation-delay:250ms] lg:h-full lg:self-stretch"
           >
             <SkipOnPhone>
-              <PhoneMockup />
+              <PhoneMockup href="/demo/patient" cta={t("tryDemo")} />
             </SkipOnPhone>
           </FitToBox>
 

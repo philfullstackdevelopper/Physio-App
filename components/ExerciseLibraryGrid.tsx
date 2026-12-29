@@ -14,6 +14,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { ignoreRedirect } from "@/lib/ignoreRedirect";
 import { MoreVertical, EyeOff, Eye, Info, Search, Globe } from "lucide-react";
+import { useEscape } from "@/lib/useEscape";
 import ExerciseInfoModal from "@/components/ExerciseInfoModal";
 import ExerciseIllustration from "@/components/ExerciseIllustration";
 import BodyPartIllustration from "@/components/BodyPartIllustration";
@@ -82,6 +83,7 @@ function ExerciseCardMenu({
   onUnhide: () => void;
 }) {
   const [open, setOpen] = useState(false);
+  useEscape(open, () => setOpen(false));
   const t = useTranslations("exercise.library");
   return (
     <div className="relative">

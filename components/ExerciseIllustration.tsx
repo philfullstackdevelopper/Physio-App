@@ -31,12 +31,14 @@ function VendoredIllustration({
   className,
   animate,
   still = "start",
+  eager = false,
 }: {
   slug: string;
   name: string;
   className: string;
   animate: boolean;
   still?: "start" | "middle";
+  eager?: boolean;
 }) {
   const t = useTranslations("exercise.illustration");
   if (!animate) {
@@ -58,8 +60,8 @@ function VendoredIllustration({
         <img
           src={stillSrc}
           alt=""
-          loading="lazy"
-          decoding="async"
+          loading={eager ? "eager" : "lazy"}
+          decoding={eager ? "sync" : "async"}
           className="absolute inset-0 h-full w-full object-contain"
         />
       </div>
@@ -83,8 +85,8 @@ function VendoredIllustration({
                 key={frame}
                 src={`/exercise-illustrations/${slug}/anim-${frame}.svg`}
                 alt=""
-                loading="lazy"
-                decoding="async"
+                loading={eager ? "eager" : "lazy"}
+                decoding={eager ? "sync" : "async"}
                 className="h-full w-full max-w-none shrink-0 object-contain"
               />
             ))}
@@ -101,8 +103,8 @@ function VendoredIllustration({
           key={frame}
           src={`/exercise-illustrations/${slug}/frame-${frame}.svg`}
           alt=""
-          loading="lazy"
-          decoding="async"
+          loading={eager ? "eager" : "lazy"}
+          decoding={eager ? "sync" : "async"}
           className={`ei-frame-${frame} absolute inset-0 h-full w-full object-contain`}
         />
       ))}
@@ -138,6 +140,7 @@ export default function ExerciseIllustration({
   animate = true,
   still,
   drawingOf,
+  eager,
 }: {
   name: string;
   /** Démo : nom de l'exercice de la banque dont on emprunte le dessin (sinon : `name`). */
@@ -147,13 +150,15 @@ export default function ExerciseIllustration({
   animate?: boolean;
   /** Image fixe montrée quand animate=false : début (défaut) ou plein mouvement. */
   still?: "start" | "middle";
+  /** Image fixe déjà chargée d'avance (lib/exercise/preloadDrawings.ts) : affichée aussitôt. */
+  eager?: boolean;
 }) {
   // Nom affiché en français (lib/exercise/exerciseNames.ts) ou nom anglais en base.
   const lookup = drawingOf ?? name;
   const vendoredSlug = EXERCISE_ILLUSTRATION_MAP[lookup] ?? EXERCISE_ILLUSTRATION_MAP[platformExerciseName(lookup)];
   if (vendoredSlug) {
     return (
-      <VendoredIllustration slug={vendoredSlug} name={name} className={className} animate={animate} still={still} />
+      <VendoredIllustration slug={vendoredSlug} name={name} className={className} animate={animate} still={still} eager={eager} />
     );
   }
 

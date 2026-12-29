@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { X } from "lucide-react";
+import { Maximize2, Minimize2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import ExerciseIllustration from "@/components/ExerciseIllustration";
 import { useIsDemo } from "@/components/DemoContext";
@@ -35,6 +35,9 @@ export default function ExerciseInfoModal({
   // undefined = en cours de chargement ; null = lecture impossible.
   const [details, setDetails] = useState<Details | null | undefined>(undefined);
   const [videoFailed, setVideoFailed] = useState(false);
+  // Clic sur la vidéo : elle prend toute la hauteur de l'écran (Philippe,
+  // 2026-12-29). C'est le même lecteur, la lecture continue sans recharger.
+  const [large, setLarge] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -82,24 +85,26 @@ export default function ExerciseInfoModal({
   }, [exercise.id, exercise.name, demo]);
 
   // Échap ferme CETTE fenêtre seulement (pas celle de la séance derrière) ;
-  // le focus va sur « Fermer » à l'ouverture.
+  // le focus va sur « Fermer » à l'ouverture. Vidéo agrandie : Échap la réduit.
+  useEffect(() => closeRef.current?.focus(), []);
   useEffect(() => {
-    closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.stopPropagation();
-        onClose();
+        if (large) setLarge(false);
+        else onClose();
       }
     };
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);
-  }, [onClose]);
+  }, [onClose, large]);
 
   const showVideo = !!details?.mediaUrl && !videoFailed;
+  const big = large && showVideo;
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-ink/50 p-4"
+      className={`fixed inset-0 z-[70] flex items-center justify-center ${big ? "bg-ink/80 p-2" : "bg-ink/50 p-4"}`}
       onClick={(e) => {
         e.stopPropagation();
         onClose();
@@ -110,13 +115,25 @@ export default function ExerciseInfoModal({
         aria-modal="true"
         aria-label={t("dialogAria", { name: exercise.name })}
         onClick={(e) => e.stopPropagation()}
-        className="flex max-h-[min(40rem,calc(100dvh-2rem))] w-full max-w-md flex-col overflow-hidden rounded-2xl bg-surface shadow-xl [animation:popIn_0.25s_ease-out_both]"
+        className={`flex flex-col ${big ? "max-h-[calc(100dvh-1rem)] w-fit max-w-full" : "max-h-[min(40rem,calc(100dvh-2rem))] w-full max-w-md"} overflow-hidden rounded-2xl bg-surface shadow-xl [animation:popIn_0.25s_ease-out_both]`}
       >
-        <div className="flex items-start justify-between gap-3 border-b border-line px-5 py-4">
-          <h2 className="text-base font-semibold leading-snug text-ink">{exercise.name}</h2>
+        <div className={`flex items-start justify-between gap-3 border-b border-line px-5 ${big ? "py-2.5" : "py-4"}`}>
+          <h2 className="min-w-0 flex-1 self-center text-base font-semibold leading-snug text-ink">{exercise.name}</h2>
+          {showVideo && (
+            <button
+              type="button"
+              onClick={() => setLarge(!large)}
+              aria-label={t(large ? "reduce" : "enlarge")}
+              title={t(large ? "reduce" : "enlarge")}
+              className="-mr-2 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted hover:bg-app-bg hover:text-ink"
+            >
+              {large ? <Minimize2 className="h-4 w-4" strokeWidth={2} /> : <Maximize2 className="h-4 w-4" strokeWidth={2} />}
+            </button>
+          )}
           <button
             ref={closeRef}
             type="button"
+            data-guide="info-close"
             onClick={onClose}
             aria-label={t("close")}
             className="-mr-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted hover:bg-app-bg hover:text-ink"
@@ -125,14 +142,16 @@ export default function ExerciseInfoModal({
           </button>
         </div>
 
-        <div className="min-h-0 overflow-y-auto px-5 py-4">
+        <div className={`min-h-0 overflow-y-auto ${big ? "p-2" : "px-5 py-4"}`}>
           {/* La vidéo quand elle existe (et se charge), sinon le dessin animé. */}
           <div className="flex items-center justify-center overflow-hidden rounded-xl bg-app-bg">
             {showVideo ? (
               <video
                 key={details!.mediaUrl!}
                 src={details!.startSeconds > 0 ? `${details!.mediaUrl}#t=${details!.startSeconds}` : details!.mediaUrl!}
-                controls
+                // En petit, un clic agrandit ; en grand, les commandes habituelles.
+                controls={large}
+                onClick={large ? undefined : () => setLarge(true)}
                 autoPlay
                 muted
                 loop
@@ -140,7 +159,7 @@ export default function ExerciseInfoModal({
                 onError={() => setVideoFailed(true)}
                 // Forme d'origine de la vidéo (verticale ou horizontale), sans
                 // bandes noires : largeur et hauteur suivent le fichier.
-                className="h-auto max-h-72 w-auto max-w-full rounded-xl"
+                className={`h-auto w-auto rounded-xl ${large ? "max-h-[calc(100dvh-5.5rem)] max-w-[calc(100vw-2rem)]" : "max-h-72 max-w-full cursor-zoom-in"}`}
               >
                 <track kind="captions" />
               </video>
@@ -154,7 +173,7 @@ export default function ExerciseInfoModal({
             )}
           </div>
 
-          <div className="mt-4 text-sm leading-relaxed text-ink" aria-live="polite">
+          <div hidden={big} className="mt-4 text-sm leading-relaxed text-ink empty:hidden" aria-live="polite">
             {details === undefined ? (
               <p className="text-muted">{t("loadingInstructions")}</p>
             ) : details === null ? (
@@ -164,11 +183,11 @@ export default function ExerciseInfoModal({
                 <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t("instructions")}</p>
                 <p className="mt-1 whitespace-pre-line">{details.instructions}</p>
               </>
-            ) : (
+            ) : demo ? null : (
               <p className="text-muted">{t("noInstructions")}</p>
             )}
           </div>
-          {footer && <div className="mt-4 border-t border-line pt-4">{footer}</div>}
+          {footer && <div hidden={big} className="mt-4 border-t border-line pt-4">{footer}</div>}
         </div>
       </div>
     </div>,

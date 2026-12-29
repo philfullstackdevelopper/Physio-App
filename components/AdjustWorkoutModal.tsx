@@ -8,40 +8,23 @@ import type { Locale } from "@/i18n/locales";
 import { isPhoneFormat } from "@/lib/phoneFormat";
 import Link from "@/components/AppLink";
 import { track } from "@/lib/analytics/track";
-import { CalendarRange, Check, ChevronDown, ChevronLeft, Dumbbell, Info, Plus, Repeat, Search, Trash2, X } from "lucide-react";
+import { CalendarRange, Check, ChevronDown, ChevronLeft, Plus, Repeat, Search, Trash2, X } from "lucide-react";
 import { levelNeighbours, STAGE_ORDER } from "@/lib/exercise/levelStep";
 import { PHASE_NUMBER, phaseDoseFor, type Stage } from "@/lib/exercise/phasePlan";
 import type { Recommendation } from "@/lib/exercise/variants";
 import { type BodyPart } from "@/lib/exercise/category";
 import SubmitButton from "@/components/SubmitButton";
 import ExerciseIllustration from "@/components/ExerciseIllustration";
+import { preloadDrawings } from "@/lib/exercise/preloadDrawings";
 import BodyPartIllustration from "@/components/BodyPartIllustration";
 import ExerciseLibraryPicker from "@/components/ExerciseLibraryPicker";
 import ExerciseInfoModal from "@/components/ExerciseInfoModal";
-import { equipmentListLabel, missingEquipment } from "@/lib/exercise/equipment";
 import { addWeeksToKey } from "@/lib/exercise/activeRecommendation";
 import { thisWeekStartDateKey } from "@/lib/patient/weeks";
+import WorkoutChooser, { InfoButton, MissingEquipmentPill } from "@/components/WorkoutChooser";
 import DoseInputs from "@/components/DoseInputs";
 import type { ExerciseDose } from "@/lib/exercise/prescription";
 import { exerciseNameMatches } from "@/lib/exercise/exerciseNames";
-
-/** Le petit (i) d'une carte d'exercice : ouvre sa vidéo et ses consignes
- *  (Philippe, 2026-11-01). Posé À CÔTÉ du bouton de la carte (un bouton ne
- *  peut pas en contenir un autre), en haut à droite. */
-function InfoButton({ name, onOpen }: { name: string; onOpen: () => void }) {
-  const t = useTranslations("exercise.adjust");
-  return (
-    <button
-      type="button"
-      onClick={onOpen}
-      aria-label={t("seeDemoAria", { name })}
-      title={t("seeDemo")}
-      className="absolute right-1 top-1 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-surface/80 text-muted transition-colors hover:bg-brand-soft hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
-    >
-      <Info className="h-4 w-4" strokeWidth={1.75} />
-    </button>
-  );
-}
 
 /** Choix « jusqu'à quand ? » (null = jusqu'à la prochaine séance). */
 const DURATION_CHOICES: (number | null)[] = [null, 1, 2, 3, 4, 6, 8, 12];
@@ -262,6 +245,7 @@ function SeanceComposer({
                 <InfoButton name={ex.name} onOpen={() => onInfo({ id: ex.id, name: ex.name })} />
                 <button
                   type="button"
+                  data-guide="exercise-remove"
                   onClick={() => setRemoveIds((s) => toggled(s, ex.id))}
                   className={`flex w-full flex-1 flex-col items-center gap-1.5 rounded-xl border p-2.5 text-center text-sm transition-colors ${
                     marked ? "border-danger/30 bg-danger-soft text-danger line-through" : "border-line bg-surface text-ink hover:border-danger/30"
@@ -418,6 +402,8 @@ export default function AdjustWorkoutModal({
   const [weekCount, setWeekCount] = useState("");
   // Séance ouverte pour la voir / la modifier avant de l'appliquer.
   const [pickedId, setPickedId] = useState<string | null>(null);
+  // Séance montrée dans l'aperçu de la liste (null = la première).
+  const [previewId, setPreviewId] = useState<string | null>(null);
   // « Retirer cette séance » demande une confirmation (action destructive).
   const [confirmRemove, setConfirmRemove] = useState(false);
   // Téléphone (Philippe, 2026-10-12) : la fenêtre prend tout l'écran et se
@@ -472,6 +458,21 @@ export default function AdjustWorkoutModal({
     setPhoneTab("current");
   };
 
+  // Dessins prêts avant le clic : les séances de sa pathologie d'abord, puis
+  // les autres, dès que la page est au repos.
+  useEffect(() => {
+    const load = () => {
+      const own = addableWorkouts.filter((w) => w.conditionId === patientConditionId);
+      preloadDrawings([...own, ...addableWorkouts].flatMap((w) => w.exerciseNames));
+    };
+    if (!("requestIdleCallback" in window)) {
+      const id = setTimeout(load, 600);
+      return () => clearTimeout(id);
+    }
+    const id = requestIdleCallback(load, { timeout: 1500 });
+    return () => cancelIdleCallback(id);
+  }, [addableWorkouts, patientConditionId]);
+
   const openModal = () => {
     setView(workout ? "exercises" : "template");
     setTemplateBodyPartId(firstBodyPartId);
@@ -489,6 +490,7 @@ export default function AdjustWorkoutModal({
     setQTemplate("");
     setConfirmRemove(false);
     setPickedId(null);
+    setPreviewId(null);
     setWeekCount("");
     triggerRef.current?.focus();
   };
@@ -515,7 +517,7 @@ export default function AdjustWorkoutModal({
       if (!panel) return;
       const focusable = Array.from(
         panel.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'),
-      ).filter((el) => !el.hasAttribute("disabled"));
+      ).filter((el) => !el.hasAttribute("disabled") && el.getClientRects().length > 0);
       if (focusable.length === 0) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
@@ -572,6 +574,13 @@ export default function AdjustWorkoutModal({
     }
     return templateBodyPartId ? addableWorkouts.filter((w) => w.bodyPartIds.includes(templateBodyPartId)) : addableWorkouts;
   }, [addableWorkouts, templateBodyPartId, templateQuery, filterMode, conditionFilter, stageFilter]);
+
+  // Les mouvements de l'aperçu : ceux de la première séance avant même
+  // l'ouverture, ceux des autres séances de la liste une fois la fenêtre ouverte.
+  useEffect(() => {
+    const id = setTimeout(() => preloadDrawings(filteredWorkouts.slice(0, open ? 12 : 1).flatMap((w) => w.exerciseNames), true), open ? 0 : 400);
+    return () => clearTimeout(id);
+  }, [open, filteredWorkouts]);
 
   const workoutCountByBodyPart = useMemo(() => {
     const counts = new Map<string, number>();
@@ -644,7 +653,7 @@ export default function AdjustWorkoutModal({
   const phoneAddFooter =
     phoneTab === "add" ? (
       <div className="hidden border-t border-line px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-2.5 max-sm:block">
-        <button type="button" onClick={() => setPhoneTab("current")} className="w-full rounded-full bg-brand py-2.5 text-sm font-semibold text-white">
+        <button type="button" data-guide="phone-back" onClick={() => setPhoneTab("current")} className="w-full rounded-full bg-brand py-2.5 text-sm font-semibold text-white">
           {added > 0 ? t("doneAdded", { count: added }) : t("backToSession")}
         </button>
       </div>
@@ -652,6 +661,7 @@ export default function AdjustWorkoutModal({
   const phoneAddButton = (
     <button
       type="button"
+      data-guide="phone-add"
       onClick={() => setPhoneTab("add")}
       className="hidden flex-1 items-center justify-center gap-1 rounded-full border border-brand/40 bg-brand-soft px-2 py-2.5 text-[13px] font-semibold text-brand max-sm:inline-flex"
     >
@@ -666,6 +676,7 @@ export default function AdjustWorkoutModal({
       <button
         ref={triggerRef}
         type="button"
+        data-guide="choose"
         onClick={openModal}
         disabled={triggerDisabled}
         title={triggerDisabled ? t("noneAvailable") : undefined}
@@ -684,7 +695,7 @@ export default function AdjustWorkoutModal({
       {open &&
         typeof document !== "undefined" &&
         createPortal(
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/45 p-4 max-sm:p-0" onClick={close}>
+          <div className="chooser-backdrop fixed inset-0 z-50 flex items-center justify-center bg-ink/45 p-4 max-sm:p-0" onClick={close}>
             <div
               ref={panelRef}
               tabIndex={-1}
@@ -695,7 +706,7 @@ export default function AdjustWorkoutModal({
               // Plein écran (presque) sur desktop : hauteur fixe à 90vh pour que
               // les colonnes se partagent l'espace et scrollent chacune de leur
               // côté (Philippe, 2026-09-09).
-              className="flex h-[90vh] w-full max-w-6xl flex-col rounded-2xl bg-surface shadow-sm outline-none max-sm:h-dvh max-sm:max-w-none max-sm:rounded-none"
+              className="chooser-panel flex h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl bg-surface shadow-2xl outline-none max-sm:h-dvh max-sm:max-w-none max-sm:rounded-none"
             >
               {/* Titre + précision sur UNE ligne (Philippe, 2026-10-02). */}
               <div className="flex items-center justify-between gap-3 border-b border-line px-6 py-3 max-sm:gap-2 max-sm:px-4 max-sm:py-2.5">
@@ -709,7 +720,7 @@ export default function AdjustWorkoutModal({
                     ) : workout ? (
                       t("change")
                     ) : (
-                      t("choose")
+                      t("sessionFor", { name: patientFirstName })
                     )}
                   </h2>
                   <p className="truncate text-sm text-muted max-sm:text-xs">
@@ -941,6 +952,7 @@ export default function AdjustWorkoutModal({
                             {t("cancel")}
                           </button>
                           <SubmitButton
+                            data-guide="save"
                             pendingText={t("saving")}
                             disabled={noChanges || wouldBeEmpty}
                             className="rounded-full bg-brand px-4 py-2 text-sm font-medium text-white hover:bg-brand-dark disabled:opacity-50 max-sm:flex-1 max-sm:py-2.5"
@@ -1017,6 +1029,7 @@ export default function AdjustWorkoutModal({
                         {phoneAddButton}
                         <button
                           type="submit"
+                          data-guide="assign"
                           disabled={wouldBeEmpty}
                           className="rounded-full bg-brand px-5 py-2 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-50 max-sm:flex-1 max-sm:py-2.5"
                         >
@@ -1028,10 +1041,9 @@ export default function AdjustWorkoutModal({
                 </form>
               ) : (
                 // Liste des séances. Proposition 1 : par pathologie + phase,
-                // présélectionnées pour ce patient ; proposition 3 : la durée
-                // en pastilles en bas et « Appliquer » sur chaque carte — plus
-                // d'écran intermédiaire. Toucher la carte l'ouvre pour la
-                // modifier avant de l'appliquer.
+                // présélectionnées pour ce patient. Toucher une séance la montre
+                // en aperçu ; « Modifier » l'ouvre, « Appliquer » l'assigne
+                // (WorkoutChooser, Philippe, 2026-12-29).
                 <form action={assignAction} onSubmit={close} className="flex min-h-0 flex-1 flex-col">
                   <input type="hidden" name="patient_id" value={patientId} />
                   {weekStartDate && <input type="hidden" name="week_start_date" value={weekStartDate} />}
@@ -1045,6 +1057,10 @@ export default function AdjustWorkoutModal({
                         type="search"
                         value={qTemplate}
                         onChange={(e) => setQTemplate(e.target.value)}
+                        // Entrée validerait le formulaire et appliquerait la séance.
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") e.preventDefault();
+                        }}
                         placeholder={t("searchPlaceholder")}
                         className="h-10 w-full rounded-xl border border-line bg-surface pl-9 pr-3 text-base text-ink placeholder:text-muted focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand-soft"
                       />
@@ -1156,81 +1172,24 @@ export default function AdjustWorkoutModal({
                       )}
                     </div>
                   )}
-                  <div className="min-h-0 flex-1 overflow-y-auto px-6 py-4 max-sm:px-4 max-sm:py-3">
-                    {addableWorkouts.length === 0 ? (
-                      <p className="text-sm text-muted">{t("noneAvailable")}</p>
-                    ) : filteredWorkouts.length === 0 ? (
-                      <p className="text-sm text-muted">
-                        {templateQuery ? t("noMatch", { query: qTemplate }) : t("nothingHere")}
-                      </p>
-                    ) : (
-                      // Blocs (dessin au-dessus du nom) — 2 par rangée sur
-                      // téléphone, 3 sur ordinateur (Philippe, 2026-10-12).
-                      <ul className="grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-3">
-                        {filteredWorkouts.map((w, i) => {
-                          // En-tête de groupe : la phase en mode pathologie, la pathologie sinon.
-                          const groupOf = (x: AddableWorkout) =>
-                            filterMode === "pathology" && !templateQuery ? (x.stageLabel ?? t("noPhase")) : (x.conditionName ?? t("noCondition"));
-                          const newGroup = i === 0 || groupOf(filteredWorkouts[i - 1]) !== groupOf(w);
-                          return (
-                            <li key={w.id} className="contents">
-                              {newGroup && (
-                                <p className={`col-span-full text-xs font-semibold uppercase tracking-wide text-muted ${i === 0 ? "" : "mt-2"}`}>{groupOf(w)}</p>
-                              )}
-                              <div className="flex h-full flex-col items-stretch gap-2 rounded-xl border border-line bg-surface p-2.5 transition-colors hover:border-brand/40 md:p-3">
-                                <button
-                                  type="button"
-                                  onClick={() => pick(w.id)}
-                                  title={t("pickTitle")}
-                                  className="flex min-w-0 flex-1 flex-col items-stretch gap-1.5 text-center"
-                                >
-                                  <span className="flex h-16 w-full shrink-0 items-center justify-center overflow-hidden rounded-lg bg-app-bg md:h-24">
-                                    {w.exerciseNames[0] ? (
-                                      <ExerciseIllustration name={w.exerciseNames[0]} animate={false} className="h-14 w-full text-brand md:h-20" />
-                                    ) : (
-                                      <Dumbbell className="h-5 w-5 text-muted" strokeWidth={1.75} />
-                                    )}
-                                  </span>
-                                  <span className="min-w-0 flex-1">
-                                    <span className="line-clamp-2 min-h-[2.5em] text-[13px] font-semibold leading-tight text-ink md:text-sm md:leading-tight">{w.name}</span>
-                                    <span className="mt-0.5 block truncate text-[11px] text-muted md:text-xs">
-                                      {[
-                                        w.stage ? t("phase", { n: PHASE_NUMBER[w.stage as Stage] ?? "?" }) : null,
-                                        w.durationMinutes != null ? `${w.durationMinutes} min` : null,
-                                        w.exerciseNames.length > 0 ? t("exoCount", { count: w.exerciseNames.length }) : null,
-                                      ]
-                                        .filter(Boolean)
-                                        .join(" · ")}
-                                    </span>
-                                  </span>
-                                </button>
-                                <div className="flex shrink-0 items-center gap-1.5">
-                                  <button
-                                    type="button"
-                                    onClick={() => pick(w.id)}
-                                    className="flex-1 rounded-full border border-line px-2 py-1.5 text-xs font-medium text-ink hover:bg-app-bg"
-                                  >
-                                    {t("edit")}
-                                  </button>
-                                  <button
-                                    type="submit"
-                                    name="workout_id"
-                                    value={w.id}
-                                    className="flex-1 rounded-full bg-brand px-2 py-1.5 text-xs font-semibold text-white hover:bg-brand-dark"
-                                  >
-                                    {t("applyShort")}
-                                  </button>
-                                </div>
-                              </div>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    )}
-                  </div>
-                  <div className="border-t border-line px-6 py-2.5 max-sm:px-4 max-sm:pb-[calc(0.6rem+env(safe-area-inset-bottom))]">
-                    <DurationPills value={weekCount} onChange={setWeekCount} summary={periodSummary} />
-                  </div>
+                  {filteredWorkouts.length === 0 ? (
+                    <p className="min-h-0 flex-1 px-6 py-4 text-sm text-muted max-sm:px-4">
+                      {addableWorkouts.length === 0 ? t("noneAvailable") : templateQuery ? t("noMatch", { query: qTemplate }) : t("nothingHere")}
+                    </p>
+                  ) : (
+                    <WorkoutChooser
+                      workouts={filteredWorkouts}
+                      // En-tête de groupe : la phase en mode pathologie, la pathologie sinon.
+                      groupOf={(w) => (filterMode === "pathology" && !templateQuery ? (w.stageLabel ?? t("noPhase")) : (w.conditionName ?? t("noCondition")))}
+                      selectedId={previewId}
+                      onSelect={setPreviewId}
+                      onEdit={pick}
+                      onInfo={setInfo}
+                      patientEquipment={patientEquipment}
+                      patientFirstName={patientFirstName}
+                      durations={<DurationPills value={weekCount} onChange={setWeekCount} summary={periodSummary} />}
+                    />
+                  )}
                 </form>
               )}
             </div>
@@ -1239,23 +1198,5 @@ export default function AdjustWorkoutModal({
         )}
       {info && <ExerciseInfoModal exercise={info} onClose={() => setInfo(null)} />}
     </>
-  );
-}
-
-// Pastille orange « il lui manque : … » — seulement si le patient n'a pas le
-// matériel qu'exige l'exercice (Philippe, 2026-10-12). Un signal, pas un blocage.
-function MissingEquipmentPill({ required, owned, firstName }: { required?: string[] | null; owned: string[] | null; firstName: string }) {
-  const t = useTranslations("exercise.adjust");
-  const tExEquipment = useTranslations("exercise.exerciseEquipment");
-  const missing = missingEquipment(required, owned);
-  if (missing.length === 0) return null;
-  const label = equipmentListLabel(missing, tExEquipment);
-  return (
-    <span
-      title={t("missingTitle", { name: firstName, list: label })}
-      className="max-w-full shrink-0 truncate rounded-full bg-warn-soft px-1.5 py-0.5 text-[10px] font-medium text-warn no-underline"
-    >
-      {label}
-    </span>
   );
 }

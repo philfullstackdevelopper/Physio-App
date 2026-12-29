@@ -198,10 +198,10 @@ export function HomeScreen({ tap }: { tap: boolean }) {
               <span className="text-[7.5px] font-semibold text-white">{t("sessionsCount")}</span>
             </div>
             <span
-              className="relative mt-2 flex items-center justify-center gap-1 overflow-hidden rounded-full bg-white py-1.5 text-[10px] font-semibold text-blue-600 transition-transform duration-150"
+              className="relative mt-2 flex items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-full bg-white py-1.5 text-[10px] font-semibold text-blue-600 transition-transform duration-150"
               style={{ transform: tap ? "scale(0.95)" : "scale(1)" }}
             >
-              {t("seeProgramme")} <ArrowRight className="h-3 w-3" strokeWidth={2.2} />
+              {t("seeProgramme")} <ArrowRight className="h-3 w-3 shrink-0" strokeWidth={2.2} />
               <Tap on={tap} />
             </span>
           </div>

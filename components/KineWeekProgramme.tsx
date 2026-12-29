@@ -300,6 +300,7 @@ export default function KineWeekProgramme({
         badge: isCurrent ? t("thisWeek") : undefined,
         viewTransitionName: `kine-week-${week.weekNumber}`,
         buttonRef: isCurrent ? currentCardRef : undefined,
+        guide: isCurrent ? "week" : undefined,
         onClick: () => openWeek(week.weekNumber),
         ariaLabel: `${t("weekAria", { n: week.weekNumber, range: week.rangeLabel, workout: workoutLabel })}${painAlert ? t("ariaPain") : ""}${
           hasActivity ? t("ariaDone") : ""

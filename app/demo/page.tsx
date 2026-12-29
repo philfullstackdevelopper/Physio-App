@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import ExerciseIllustration from "@/components/ExerciseIllustration";
 import { LogoLockup } from "@/components/Logo";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, graph } from "@/lib/seo/structuredData";
@@ -22,10 +23,32 @@ export async function generateMetadata() {
   return { title: t("entry"), description: t("entryDescription"), robots: { index: true, follow: true } };
 }
 
+const SIDE =
+  "demo-side group relative flex min-h-0 flex-1 basis-0 flex-col items-center justify-center gap-4 overflow-hidden px-6 text-center transition-colors duration-200 focus-visible:outline focus-visible:outline-[3px] focus-visible:-outline-offset-8 focus-visible:outline-white sm:gap-6 lg:gap-7 short:lg:gap-5 phone-land:gap-2";
+
+// Trois semaines d'un programme de genou, du plus doux au plus dur.
+const WEEKS = ["Straight Leg Raise", "Glute Bridge", "Bodyweight Squat"];
+
+function SideTitle({ title, text, tone, arrow }: { title: string; text: string; tone: string; arrow: string }) {
+  return (
+    <div className="flex flex-col items-center">
+      <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl phone-land:text-2xl">{title}</h2>
+      <p className={`mt-2 max-w-[19rem] text-[15px] lg:max-w-[27rem] leading-snug lg:mt-3 lg:text-base phone-land:text-sm ${tone}`}>{text}</p>
+      <span
+        aria-hidden
+        className={`mt-3 flex h-11 w-11 items-center justify-center rounded-full border-2 border-white text-white transition-colors duration-200 group-hover:bg-white group-focus-visible:bg-white lg:mt-5 short:lg:mt-4 lg:h-12 lg:w-12 phone-land:hidden ${arrow}`}
+      >
+        <ArrowRight className="demo-side-arrow h-5 w-5" strokeWidth={2.25} />
+      </span>
+    </div>
+  );
+}
+
 export default async function DemoPage() {
   const t = await getTranslations("demo.entry");
   const tMeta = await getTranslations("demo.meta");
   const tShell = await getTranslations("demo.shell");
+  const tWeeks = await getTranslations("dashboard.weekProgramme");
   return (
     <main className="relative min-h-dvh bg-slate-950">
       {/* Titre principal pour les moteurs et les lecteurs d'écran ; rien ne change à l'œil. */}
@@ -53,7 +76,7 @@ export default async function DemoPage() {
           ]),
         )}
       />
-      <Link href="/" prefetch aria-label={t("homeAria")} className="absolute left-4 top-4 z-10 flex items-center gap-2.5 lg:left-8 lg:top-8">
+      <Link href="/" prefetch aria-label={t("homeAria")} className="absolute left-4 top-4 z-10 flex origin-left items-center gap-2.5 max-sm:scale-[0.8] lg:left-8 lg:top-8">
         <LogoLockup height={40} tone="light" />
       </Link>
       {/* Déjà convaincu : pas besoin de passer par la démo (2026-12-28). */}
@@ -65,41 +88,30 @@ export default async function DemoPage() {
         {tShell("signup")}
       </Link>
 
-      <div className="flex min-h-dvh flex-col lg:flex-row phone-land:flex-row">
-        <Link
-          href="/demo/kine"
-          prefetch
-          className="group relative flex flex-1 flex-col items-start justify-center gap-5 bg-blue-900 px-8 py-24 transition-colors duration-200 hover:bg-blue-800 lg:pl-[10%] max-lg:gap-3 max-lg:pb-4 max-lg:pt-16 phone-land:gap-2 phone-land:py-4"
-        >
-          <h2 className="font-display relative text-4xl font-semibold leading-[1.1] tracking-tight text-white max-sm:text-3xl lg:text-5xl phone-land:text-2xl">
-            {t("space")}
-            <br />
-            {t("kineTitle")}
-          </h2>
-          <p className="relative max-w-xs text-base leading-relaxed lg:min-h-[4.9rem] text-blue-100">
-            {t("kineText")}
-          </p>
-          <span className="relative mt-2 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-blue-900 max-lg:mt-0">
-            {t("try")} <ArrowRight className="h-4 w-4" strokeWidth={2} />
-          </span>
+      {/* Deux métiers, deux dessins (Philippe, 2026-12-29) : un seul mot par
+          côté. Kiné = la frise des semaines ; patient = l'exercice en
+          mouvement. Mêmes dessins que l'application. Le côté survolé
+          s'élargit (.demo-side, app/globals.css). */}
+      <div className="flex h-dvh min-h-[34rem] flex-col lg:min-h-[28rem] lg:flex-row phone-land:min-h-0 phone-land:flex-row">
+        <Link href="/demo/kine" prefetch className={`${SIDE} bg-blue-900 pt-16 hover:bg-blue-800 focus-visible:bg-blue-800 lg:pb-20 lg:pt-20 phone-land:pt-14`}>
+          <div aria-hidden className="demo-side-art flex h-28 items-center sm:h-44 lg:h-[min(15rem,34dvh)] phone-land:h-24">
+            <div className="demo-weeks flex h-[88%]">
+              {WEEKS.map((exercise, i) => (
+                <div key={exercise} className={`demo-week flex h-full flex-col items-center justify-center gap-1 ${i === 1 ? "bg-white" : "bg-blue-200"}`}>
+                  <span className="text-xs font-semibold text-blue-900 lg:text-sm phone-land:text-[11px]">{tWeeks("weekN", { n: i + 1 })}</span>
+                  <ExerciseIllustration name={exercise} animate={i === 1} still="middle" className="h-[62%] w-[70%]" />
+                </div>
+              ))}
+            </div>
+          </div>
+          <SideTitle title={t("kineTitle")} text={t("kineText")} tone="text-blue-100" arrow="group-hover:text-blue-900 group-focus-visible:text-blue-900" />
         </Link>
 
-        <Link
-          href="/demo/patient"
-          prefetch
-          className="group relative flex flex-1 flex-col items-start justify-center gap-5 bg-emerald-900 px-8 py-24 transition-colors duration-200 hover:bg-emerald-800 lg:pl-[10%] max-lg:gap-3 max-lg:pb-16 max-lg:pt-4 phone-land:gap-2 phone-land:py-4"
-        >
-          <h2 className="font-display relative text-4xl font-semibold leading-[1.1] tracking-tight text-white max-sm:text-3xl lg:text-5xl phone-land:text-2xl">
-            {t("space")}
-            <br />
-            {t("patientTitle")}
-          </h2>
-          <p className="relative max-w-xs text-base leading-relaxed lg:min-h-[4.9rem] text-emerald-100">
-            {t("patientText")}
-          </p>
-          <span className="relative mt-2 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-emerald-900 max-lg:mt-0">
-            {t("try")} <ArrowRight className="h-4 w-4" strokeWidth={2} />
-          </span>
+        <Link href="/demo/patient" prefetch className={`${SIDE} bg-emerald-900 pb-10 hover:bg-emerald-800 focus-visible:bg-emerald-800 lg:pb-20 lg:pt-20 phone-land:pt-14`}>
+          <div aria-hidden className="demo-side-art flex h-28 items-end sm:h-44 lg:h-[min(15rem,34dvh)] phone-land:h-24">
+            <ExerciseIllustration name="Bodyweight Squat" className="aspect-square h-full brightness-0 invert lg:origin-bottom lg:scale-125" />
+          </div>
+          <SideTitle title={t("patientTitle")} text={t("patientText")} tone="text-emerald-100" arrow="group-hover:text-emerald-900 group-focus-visible:text-emerald-900" />
         </Link>
       </div>
 

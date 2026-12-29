@@ -198,6 +198,18 @@ body {
   .group:hover .cta-pulse, .group:hover .cta-pulse::before { animation: none; }
 }
 
+/* « Essayer la démo » de l'accueil (Philippe, 2026-12-29 : « pourrait vibrer ») :
+   deux petits signes après l'arrivée, puis plus rien — jamais en boucle. */
+@keyframes demoNudge {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  20%, 60% { transform: translateX(-2px) rotate(-1.2deg); }
+  40%, 80% { transform: translateX(2px) rotate(1.2deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .demo-cta { animation: demoNudge 0.5s ease-in-out 2.5s 1, demoNudge 0.5s ease-in-out 8s 1; }
+  .demo-cta:hover, .demo-cta:focus-visible { animation: none; }
+}
+
 /* A day's séance detail popping open (WeekProgramme) — a quick overshoot +
    wiggle so the popup reads as a direct reaction to the click, not a plain
    fade. */
@@ -363,3 +375,125 @@ body {
   }
 }
 
+/* Choix « Kinésithérapeute / Patient » de /demo (2026-12-29) : les deux dessins
+   arrivent chacun de leur bord, puis le côté survolé s'élargit. */
+.demo-week {
+  width: clamp(5.75rem, 11vw, 10.5rem);
+  margin-left: -0.6rem;
+  clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%, 12% 50%);
+}
+.demo-week:first-child {
+  margin-left: 0;
+}
+@media (hover: hover) and (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .demo-side {
+    transition: flex-grow 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s;
+  }
+  .demo-side:hover,
+  .demo-side:focus-visible {
+    flex-grow: 1.22;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .demo-side-art {
+    animation: demoSideIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .demo-side:first-child .demo-side-art {
+    --from: -2.5rem;
+  }
+  .demo-side:last-child .demo-side-art {
+    --from: 2.5rem;
+  }
+  .demo-side-arrow {
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .demo-side:hover .demo-side-arrow,
+  .demo-side:focus-visible .demo-side-arrow {
+    transform: translateX(3px);
+  }
+}
+@keyframes demoSideIn {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from, 0));
+  }
+}
+
+/* Visite guidée de la démo (components/DemoGuide.tsx) : le bouton à toucher. */
+.demo-guide-dim {
+  box-shadow: 0 0 0 200vmax rgb(15 23 42 / 0.45);
+}
+.demo-guide-ring {
+  border: 3px solid var(--color-amber-400);
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Le bouton s'allume et s'éteint sans arrêt ; le point de contact appuie au moment où il s'allume. */
+  .demo-guide-ring {
+    animation: demoGuideRing 1.6s ease-in-out infinite;
+  }
+  .demo-guide-ring::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--color-amber-400) 12%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-amber-400) 40%, transparent), 0 0 22px 5px color-mix(in srgb, var(--color-amber-400) 55%, transparent);
+    animation: demoGuideGlow 1.6s ease-in-out infinite;
+  }
+  .demo-guide-tap {
+    animation: demoGuideTap 1.6s ease-in-out infinite;
+  }
+  .demo-guide-tap::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    border: 2px solid white;
+    animation: demoGuideRipple 1.6s ease-out infinite;
+  }
+  .demo-guide-end {
+    animation: demoGuideEnd 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@keyframes demoGuideRing {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.01, 1.04); }
+}
+@keyframes demoGuideGlow {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+@keyframes demoGuideTap {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.8); }
+}
+@keyframes demoGuideRipple {
+  0%, 45% { opacity: 0; transform: scale(1); }
+  55% { opacity: 0.8; }
+  100% { opacity: 0; transform: scale(1.9); }
+}
+@keyframes demoGuideEnd {
+  from { opacity: 0; transform: translateY(1rem); }
+}
+
+/* Fenêtre « Choisir une séance » : elle grandit légèrement sur ordinateur, monte
+   du bas sur téléphone ; l'aperçu change sans à-coup. */
+.chooser-backdrop { transition: opacity 200ms ease-out; }
+.chooser-panel { transition: opacity 220ms cubic-bezier(0.23, 1, 0.32, 1), transform 260ms cubic-bezier(0.23, 1, 0.32, 1); }
+.chooser-swap { transition: opacity 160ms ease-out; }
+@starting-style {
+  .chooser-backdrop { opacity: 0; }
+  .chooser-panel { opacity: 0; transform: scale(0.96); }
+  .chooser-swap { opacity: 0.35; }
+}
+@media (width < 30rem), (width < 40rem) and (pointer: coarse) {
+  @starting-style {
+    .chooser-panel { opacity: 1; transform: translateY(100%); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chooser-panel { transition: opacity 200ms ease-out; }
+  @starting-style {
+    .chooser-panel { opacity: 0; transform: none; }
+  }
+}

@@ -14,6 +14,7 @@
 // =============================================================================
 
 import { useMemo, useRef, useState } from "react";
+import { useEscape } from "@/lib/useEscape";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { X, Plus, Trash2, Camera, Upload, Globe, User, BookOpen, Check, Building2 } from "lucide-react";
@@ -91,6 +92,8 @@ export default function NewExerciseWizard({
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // Échap ne ferme que si rien n'est saisi : une touche malheureuse ne doit pas effacer un exercice.
+  useEscape(!busy && (demoDone || (!name.trim() && !video && steps.every((s) => !s.trim()))), onClose);
   const cameraRef = useRef<HTMLInputElement>(null);
   const pickRef = useRef<HTMLInputElement>(null);
 
