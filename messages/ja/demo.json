@@ -237,7 +237,7 @@
     "backToList": "一覧に戻る",
     "programmeTitle": "週ごとのプログラム",
     "programmeHint": "週をクリックすると、日ごとの確認とセッションの変更ができます。",
-    "adjustedNotice": "セッションを調整しました。患者さんに通知しました。",
+    "adjustedNotice": "セッションを調整しました。患者さんにメールで通知しました。",
     "notifyWhatsapp": "WhatsAppで知らせる",
     "allWeeks": "すべての週",
     "sessionThisWeek": "今週のセッション",
