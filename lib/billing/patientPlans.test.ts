@@ -21,6 +21,7 @@ import {
   kineFollowUpChargeable,
   legacySubscriptionAccepted,
   trialDays,
+  trialDaysFor,
   trialGranted,
   monthlyTotalCents,
   offersSummaryFR,
@@ -193,6 +194,11 @@ test("offre : 30 jours gratuits jusqu'au 31 mars 2027 (heure de Paris), puis 7 j
   assert.equal(trialDays(new Date("2026-12-28T12:00:00Z")), 30);
   assert.equal(trialDays(before), 30);
   assert.equal(trialDays(after), 7);
+  // Accès offert : le mois complet reste acquis après l'offre ; les nouveaux ont 7 jours.
+  assert.equal(trialDaysFor("2027-03-31T21:59:59Z", after), 30);
+  assert.equal(trialDaysFor("2027-03-31T21:59:59Z", before), 30);
+  assert.equal(trialDaysFor(null, after), 7);
+  assert.equal(trialDaysFor(undefined, before), 30);
   assert.equal(firstMonthFreeLabel("fr", true), "31 mars 2027");
   assert.equal(firstMonthFreeLabel("en", false), "31 March");
 });

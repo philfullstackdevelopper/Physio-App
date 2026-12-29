@@ -5,6 +5,7 @@ import { reminderTargets } from "@/lib/push/db";
 import { sendPush } from "@/lib/push/send";
 import { getLocaleByAppId } from "@/lib/db/locale";
 import { sendFirstPaymentEmails } from "@/lib/billing/firstPaymentEmail";
+import { sendFreeAccessReminders } from "@/lib/billing/freeAccessReminderEmail";
 import { sendReminderEmails } from "@/lib/patient/reminderEmail";
 import { sendKineReminderEmails } from "@/lib/instructor/reminderEmail";
 import type { Locale } from "@/i18n/locales";
@@ -17,7 +18,8 @@ import type { Locale } from "@/i18n/locales";
 // séance cette semaine (lib/patient/reminderEmail.ts, au plus 2 par semaine),
 // puis les e-mails aux kinés qui n'ont pas démarré (lib/instructor/reminderEmail.ts).
 // Avant tout cela, l'annonce du premier paiement, deux jours avant la fin de
-// l'essai gratuit (lib/billing/firstPaymentEmail.ts).
+// l'essai gratuit (lib/billing/firstPaymentEmail.ts), et une seule fois, à partir du
+// 29 janvier 2027, le rappel d'accès offert (lib/billing/freeAccessReminderEmail.ts).
 
 /** Comparaison à durée constante : le temps de réponse ne révèle rien du secret. */
 function sameSecret(given: string | null, expected: string): boolean {
@@ -73,5 +75,14 @@ export async function POST(req: Request) {
     console.error("e-mails aux kinés impossibles", e instanceof Error ? e.message : e);
     kineEmails = { error: true };
   }
-  return NextResponse.json({ targets: targets.length, ...result, emails, kineEmails, firstPaymentEmails });
+  // Une fois par patient en accès offert : jusqu'à quand, et la suite.
+  let freeAccessEmails: Awaited<ReturnType<typeof sendFreeAccessReminders>> | { error: true };
+  try {
+    freeAccessEmails = await sendFreeAccessReminders();
+  } catch (e) {
+    console.error("[accès offert] envoi interrompu", e instanceof Error ? e.message : e);
+    freeAccessEmails = { error: true };
+  }
+
+  return NextResponse.json({ targets: targets.length, ...result, emails, kineEmails, firstPaymentEmails, freeAccessEmails });
 }
