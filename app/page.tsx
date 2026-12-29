@@ -25,6 +25,7 @@ import { HOME_MESSAGES } from "@/lib/i18n/clientMessages";
 import SkipOnPhone from "@/components/SkipOnPhone";
 import IntroSplash from "@/components/IntroSplash";
 import HashAnchor from "@/components/HashAnchor";
+import PhoneHomePages from "@/components/PhoneHomePages";
 import WaitlistForm from "@/components/WaitlistForm";
 import { SIGNUPS_OPEN } from "@/lib/launchFlags";
 import { firstMonthFreeLabel, firstMonthFreeActive } from "@/lib/billing/patientPlans";
@@ -87,7 +88,12 @@ export default async function Home() {
       <div className="relative z-10">
       <SiteHeader />
 
-      <main className="mx-auto max-w-6xl px-6 max-sm:flex max-sm:flex-col">
+      {/* Téléphone (Philippe, 2026-12-30 : « on ne devrait pas pouvoir défiler »)
+          : l'accueil tient sur un écran (accroche, boutons, vidéos). Les autres
+          parties s'ouvrent une par une depuis le menu (PhoneHomePages,
+          .phone-home dans globals.css). Ordinateur et tablette : inchangés. */}
+      <main className="phone-home mx-auto max-w-6xl px-6">
+        <PhoneHomePages />
         {/* ── Hero ─────────────────────────────────────────────── */}
         {/* Tout le hero — texte, boutons ET le téléphone en entier — doit
             être visible dès l'arrivée, sans défiler, sur tout écran
@@ -106,7 +112,7 @@ export default async function Home() {
         {/* phone-land: téléphone à l'horizontale (globals.css) — texte à gauche,
             téléphone à droite comme sur PC, le tout dans la hauteur de l'écran
             (Philippe, 2026-10-04 : « quand on tourne le téléphone, tout bugge »). */}
-        <section className="flex flex-col gap-4 pb-4 pt-20 max-sm:order-[-4] sm:min-h-dvh lg:grid lg:grid-cols-[minmax(0,41rem)_18rem] lg:items-center lg:justify-center lg:gap-16 lg:pb-6 lg:pt-24 lg:short:pt-20 phone-land:grid phone-land:h-dvh phone-land:min-h-0 phone-land:grid-cols-[minmax(0,1fr)_10rem] phone-land:items-center phone-land:gap-6 phone-land:pb-2 phone-land:pt-16">
+        <section className="phone-home-first flex flex-col gap-4 pb-4 pt-20 max-sm:shrink-0 max-sm:pb-0 sm:min-h-dvh lg:grid lg:grid-cols-[minmax(0,41rem)_18rem] lg:items-center lg:justify-center lg:gap-16 lg:pb-6 lg:pt-24 lg:short:pt-20 phone-land:grid phone-land:h-dvh phone-land:min-h-0 phone-land:grid-cols-[minmax(0,1fr)_10rem] phone-land:items-center phone-land:gap-6 phone-land:pb-2 phone-land:pt-16">
           <div className="relative">
             {/* Ce qu'est EasyPhysio, en une ligne, avant l'accroche : c'est la
                 première phrase que lisent Google et les assistants IA (pack SEO
@@ -225,11 +231,11 @@ export default async function Home() {
         {/* ── Exercices en vidéo ───────────────────────────────── */}
         {/* Juste après l'ouverture, avant « Lundi matin » (Philippe, 2026-12-23) ;
             c'était déjà l'ordre sur téléphone. */}
-        <Reveal className="max-sm:order-[-3]">
+        <Reveal className="phone-home-first phone-home-videos">
         {/* Téléphone (Philippe, 2026-12-22) : pas de titre ni de phrase, les
             vidéos se voient dès l'arrivée, juste sous les boutons. Le titre
             reste lu par les lecteurs d'écran et les moteurs de recherche. */}
-        <section className="mt-16 max-sm:mt-3 sm:mt-24 phone-land:mt-12 phone-land:grid phone-land:grid-cols-[1fr_3fr] phone-land:items-center phone-land:gap-5">
+        <section className="mt-16 max-sm:mt-0 max-sm:h-full sm:mt-24 phone-land:mt-12 phone-land:grid phone-land:grid-cols-[1fr_3fr] phone-land:items-center phone-land:gap-5">
           <div className="max-sm:sr-only">
             <h2 className="font-display max-w-2xl text-2xl font-semibold leading-tight text-slate-900 sm:text-3xl phone-land:text-xl">
               {t("showcaseTitle")}
@@ -240,14 +246,14 @@ export default async function Home() {
           </div>
           {/* Pas de FitToViewport : le bandeau a déjà une hauteur qui tient
               sur un écran, et la réduction le rendait plus étroit que la page. */}
-          <div className="mt-8 max-sm:mt-0 sm:short:mt-4 phone-land:mt-0">
+          <div className="mt-8 max-sm:mt-0 max-sm:h-full sm:short:mt-4 phone-land:mt-0">
             <ExerciseShowcase />
           </div>
         </section>
         </Reveal>
 
         {/* ── Côté kiné : tableau de bord → patient → action ─────── */}
-        <Reveal className="max-sm:order-[-2]">
+        <Reveal>
         <section id="cote-kine" className="mt-24 max-sm:mt-20 scroll-mt-24 sm:mt-32">
           <div className="mx-auto max-w-2xl text-center sm:short:max-w-5xl">
             <h2 className="font-display text-xl font-semibold leading-tight text-slate-900 sm:text-3xl phone-land:text-xl">
@@ -318,7 +324,7 @@ export default async function Home() {
         {/* Ces témoignages sont des exemples (portraits générés, cabinets
             français) : pas montrés aux lecteurs japonais. */}
         {locale !== "ja" && (
-          <Reveal className="max-sm:order-[-1]">
+          <Reveal>
           <section className="mt-24 sm:mt-32 phone-land:mt-12 phone-land:grid phone-land:grid-cols-[1fr_3fr] phone-land:items-center phone-land:gap-5">
             <h2 className="font-display max-w-xl text-2xl font-semibold leading-tight text-slate-900 sm:text-3xl phone-land:text-xl">
               {t("testimonialsTitle1")}
@@ -427,7 +433,7 @@ export default async function Home() {
         </Reveal>
       </main>
 
-      <SiteFooter />
+      <div className="phone-home-footer"><SiteFooter /></div>
       </div>
     </div>
     </ClientMessages>

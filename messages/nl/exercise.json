@@ -271,6 +271,7 @@
     "seeDemo": "Bekijk de demonstratie"
   },
   "adjust": {
+    "whichArea": "Welk lichaamsdeel?",
     "seeDemoAria": "Bekijk de demonstratie: {name}",
     "seeDemo": "Bekijk de demonstratie",
     "recommendedChanges": "Aanbevolen wijzigingen",

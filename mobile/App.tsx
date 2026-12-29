@@ -112,7 +112,10 @@ function Shell() {
   }, []);
 
   return (
-    <View style={[styles.root, Platform.OS === "android" && { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
+    // En haut, l'appli laisse toujours la place de l'heure et de la batterie :
+    // aucune page, même en défilant, ne passe dessous. En bas, sur iPhone, le
+    // site s'en charge (sa barre d'onglets va jusqu'au bord).
+    <View style={[styles.root, { paddingTop: insets.top, paddingBottom: Platform.OS === "android" ? insets.bottom : 0 }]}>
       <StatusBar style="dark" />
       <WebView
         ref={webRef}
@@ -140,7 +143,8 @@ function Shell() {
         allowsInlineMediaPlayback
         mediaPlaybackRequiresUserAction={false}
         allowsFullscreenVideo
-        // Le site gère lui-même les marges des encoches (env(safe-area-inset-*)).
+        // Taille du texte du système : les écrans sont dessinés à 100 %.
+        textZoom={100}
         contentInsetAdjustmentBehavior="never"
         automaticallyAdjustContentInsets={false}
         pullToRefreshEnabled

@@ -102,18 +102,7 @@
     "text": "Installeer de EasyPhysio-app om berichten van je fysio en je sessieherinnering te ontvangen. Log in met hetzelfde e-mailadres en wachtwoord.",
     "appStore": "Download in de App Store",
     "googlePlay": "Ontdek het op Google Play",
-    "continueBrowser": "Doorgaan in de browser",
-    "installText": "Zet EasyPhysio op het beginscherm van je telefoon: het opent dan als een app, op volledig scherm.",
-    "installButton": "EasyPhysio installeren",
-    "iosStep1": "Tik in Safari op de knop Delen",
-    "iosStep2": "Kies ‘Zet op beginscherm’",
-    "iosStep3": "Tik rechtsboven op ‘Voeg toe’",
-    "androidStep1": "Tik in Chrome op het menu",
-    "androidStep2": "Kies ‘App installeren’ of ‘Toevoegen aan startscherm’",
-    "installAfter": "Open EasyPhysio daarna vanaf je beginscherm en log één keer in, met hetzelfde e-mailadres en wachtwoord.",
-    "row": "App installeren",
-    "ok": "Begrepen",
-    "close": "Sluiten"
+    "continueBrowser": "Doorgaan in de browser"
   },
   "layout": {
     "kineSuspended": "{name} is niet meer op EasyPhysio. Er wordt niets meer afgeschreven: je houdt gratis toegang tot je programma en je gegevens."

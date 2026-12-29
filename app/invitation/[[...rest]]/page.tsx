@@ -59,7 +59,7 @@ export default async function PatientInvitationPage({
 
   return (
     <main className="relative min-h-dvh bg-[#f6f8fd]">
-      <div className="absolute left-4 top-4 z-10 flex items-center gap-4 lg:left-6 lg:top-6">
+      <div className="absolute left-4 top-[calc(1rem+env(safe-area-inset-top))] z-10 flex items-center gap-4 lg:left-6 lg:top-6">
         <Link
           href="/"
           className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white/70 px-3 py-1.5 text-sm font-medium text-slate-600 shadow-sm backdrop-blur transition-colors hover:text-slate-900"
@@ -69,7 +69,7 @@ export default async function PatientInvitationPage({
         </Link>
       </div>
 
-      <div className="relative mx-auto flex min-h-dvh max-w-6xl flex-col lg:flex-row lg:items-stretch">
+      <div className="relative mx-auto flex min-h-dvh max-w-6xl flex-col pt-[env(safe-area-inset-top)] lg:flex-row lg:items-stretch">
         {/* Left: invitation acceptance form */}
         <div className="flex flex-1 items-center justify-center p-4 py-16 short:pb-1 short:pt-14 lg:p-16 short:lg:py-3">
           <div className="w-full max-w-sm">

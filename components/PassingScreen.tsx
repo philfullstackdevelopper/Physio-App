@@ -8,7 +8,7 @@ import Spinner from "@/components/Spinner";
 export default function PassingScreen({ signup = false, children }: { signup?: boolean; children?: React.ReactNode }) {
   const t = useTranslations("auth.redirect");
   return (
-    <main className="flex min-h-dvh flex-col bg-[#f6f8fd]">
+    <main className="flex min-h-dvh flex-col bg-[#f6f8fd] pt-[env(safe-area-inset-top)]">
       <header className="flex h-14 shrink-0 items-center px-4 lg:px-8">
         <LogoLockup height={28} />
       </header>

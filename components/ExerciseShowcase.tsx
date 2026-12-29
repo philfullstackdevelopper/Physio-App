@@ -56,11 +56,11 @@ function Tile({ ex, copy }: { ex: ShowcaseExercise; copy: boolean }) {
 
 export default function ExerciseShowcase() {
   return (
-    <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
+    <div className="overflow-hidden max-sm:h-full [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
       <style>{`@keyframes vitrine-defile{from{transform:translateX(-50%)}to{transform:translateX(0)}}`}</style>
       {/* La liste est écrite deux fois : quand la 1re moitié est sortie à
           droite, la 2e est exactement à sa place de départ. */}
-      <ul data-loop-group className="flex h-64 w-max [animation:vitrine-defile_40s_linear_infinite] motion-reduce:[animation:none] sm:h-80 lg:h-[22rem] lg:short:h-[19rem]">
+      <ul data-loop-group className="flex h-64 max-sm:h-full w-max [animation:vitrine-defile_40s_linear_infinite] motion-reduce:[animation:none] sm:h-80 lg:h-[22rem] lg:short:h-[19rem]">
         {[false, true].map((copy) =>
           EXERCISES.map((ex) => <Tile key={`${ex.clip}-${copy}`} ex={ex} copy={copy} />),
         )}

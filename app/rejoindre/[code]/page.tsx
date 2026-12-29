@@ -70,10 +70,10 @@ export default async function JoinPage({
   return (
     <main className="relative min-h-dvh bg-[#f6f8fd]">
       {/* Choix de la langue, discret en haut à droite. */}
-      <div className="absolute right-4 top-4 z-10 lg:right-6 lg:top-6">
+      <div className="absolute right-4 top-[calc(1rem+env(safe-area-inset-top))] z-10 lg:right-6 lg:top-6">
         <LanguageSwitcher />
       </div>
-      <div className="relative mx-auto flex min-h-dvh max-w-6xl flex-col lg:flex-row lg:items-stretch">
+      <div className="relative mx-auto flex min-h-dvh max-w-6xl flex-col pt-[env(safe-area-inset-top)] lg:flex-row lg:items-stretch">
         <div className="flex flex-1 justify-center px-5 pb-10 pt-6 sm:items-center sm:p-16">
           <div className="w-full max-w-sm">
             <Link href="/" className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-800">

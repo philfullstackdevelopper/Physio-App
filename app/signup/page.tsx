@@ -27,17 +27,17 @@ export default async function SignupChooserPage() {
   const tShared = await getTranslations("auth.shared");
   const tMeta = await getTranslations("auth.meta");
   return (
-    <main className="relative min-h-dvh bg-slate-950">
+    <main className="own-safe-top relative min-h-dvh bg-slate-950">
       {/* Titre principal pour les moteurs et les lecteurs d'écran ; rien ne change à l'œil. */}
       <h1 className="sr-only">{tMeta("signupTitle")}</h1>
       <Link
         href="/"
-        className="absolute left-4 top-4 z-10 flex items-center gap-2.5 lg:left-8 lg:top-8"
+        className="absolute left-4 top-[calc(1rem+env(safe-area-inset-top))] z-10 flex items-center gap-2.5 lg:left-8 lg:top-8"
       >
         <LogoLockup height={40} tone="light" />
       </Link>
       {/* Choix de la langue, en face du logo. */}
-      <div className="absolute right-4 top-6 z-10 lg:right-8 lg:top-10">
+      <div className="absolute right-4 top-[calc(1.5rem+env(safe-area-inset-top))] z-10 lg:right-8 lg:top-10">
         <LanguageSwitcher tone="light" />
       </div>
 
@@ -46,7 +46,7 @@ export default async function SignupChooserPage() {
       <div className="flex min-h-dvh flex-col lg:flex-row phone-land:flex-row">
         <Link
           href="/signup/kine"
-          className="group relative flex flex-1 flex-col items-start justify-center gap-5 bg-blue-900 px-8 py-24 transition-colors duration-200 hover:bg-blue-800 lg:pl-[10%] max-lg:gap-3 max-lg:pb-4 max-lg:pt-14 phone-land:gap-2 phone-land:py-4"
+          className="group relative flex flex-1 flex-col items-start justify-center gap-5 bg-blue-900 px-8 py-24 transition-colors duration-200 hover:bg-blue-800 lg:pl-[10%] max-lg:gap-3 max-lg:pb-4 max-lg:pt-[calc(3.5rem+env(safe-area-inset-top))] phone-land:gap-2 phone-land:py-4"
         >
           <h2 className="font-display relative text-4xl font-semibold leading-[1.1] tracking-tight text-white max-sm:text-3xl lg:text-5xl phone-land:text-2xl">
             {t.rich("kineTitle", { br: () => <br /> })}
@@ -75,7 +75,7 @@ export default async function SignupChooserPage() {
         </Link>
       </div>
 
-      <p className="absolute bottom-4 left-1/2 z-10 -translate-x-1/2 text-center text-sm text-white/80 lg:bottom-8">
+      <p className="absolute bottom-[calc(1rem+env(safe-area-inset-bottom))] left-1/2 z-10 max-sm:w-max max-sm:max-w-full -translate-x-1/2 text-center text-sm text-white/80 lg:bottom-8">
         {tShared("haveAccount")}{" "}
         <Link href="/login" className="font-medium text-white underline underline-offset-2 hover:no-underline">
           {tShared("signIn")}

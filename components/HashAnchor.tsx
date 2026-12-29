@@ -15,7 +15,9 @@ export default function HashAnchor() {
     const target = id ? document.getElementById(id) : null;
     if (!target) return;
 
-    const align = () => target.scrollIntoView({ behavior: "instant", block: "start" });
+    // Téléphone : la section est seule à l'écran (PhoneHomePages), on reste en haut.
+    const phone = window.matchMedia("(width < 40rem)").matches;
+    const align = () => (phone ? window.scrollTo({ top: 0, behavior: "instant" }) : target.scrollIntoView({ behavior: "instant", block: "start" }));
     const ro = new ResizeObserver(align);
     const stop = () => {
       ro.disconnect();

@@ -26,13 +26,13 @@ export default function OnboardingView({
     // — dans le navigateur intégré d'une appli de mail, ces barres ne se
     // replient pas, et le bas de la carte (bouton « Suivant ») restait hors
     // d'atteinte. h-screen reste le repli des navigateurs sans dvh.
-    <main className="relative h-screen overflow-hidden bg-[#f6f8fd] supports-[height:100dvh]:h-dvh">
+    <main className="relative h-screen overflow-hidden bg-[#f6f8fd] pt-[env(safe-area-inset-top)] supports-[height:100dvh]:h-dvh">
       {/* Bottom-left, always reachable: the onboarding gate in
           app/patient/layout.tsx has no nav to escape from otherwise, and a
           patient who wants out (wrong account, second thoughts) needs a way
           that isn't "close the tab" (Philippe, 2026-09-09). */}
       <SignOutOrExitDemo
-        className="absolute bottom-4 left-4 z-10 inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 transition-colors hover:text-slate-600 lg:bottom-6 lg:left-6"
+        className="absolute bottom-4 left-4 z-10 max-sm:bottom-[calc(0.5rem+env(safe-area-inset-bottom))] inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 transition-colors hover:text-slate-600 lg:bottom-6 lg:left-6"
         before={<LogOut className="h-4 w-4 shrink-0" strokeWidth={1.75} />}
       />
 
@@ -43,7 +43,7 @@ export default function OnboardingView({
       {!needsConsent && (
         <Link
           href="/patient/compte"
-          className="absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 max-sm:right-3 max-sm:top-1 transition-colors hover:text-slate-700 lg:right-6 lg:top-6"
+          className="absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 max-sm:right-3 max-sm:top-[calc(0.25rem+env(safe-area-inset-top))] transition-colors hover:text-slate-700 lg:right-6 lg:top-6"
         >
           <X className="h-4 w-4 shrink-0" strokeWidth={1.75} />
           {t("cancel")}
@@ -58,7 +58,7 @@ export default function OnboardingView({
             est calée en haut (pas centrée : sinon la barre des étapes bougeait
             d'une étape à l'autre, la carte n'ayant pas la même hauteur) et
             seuls ses champs défilent. */}
-        <div className="flex min-h-0 flex-1 flex-col p-4 py-6 sm:p-6 lg:py-[8vh] short:py-3">
+        <div className="flex min-h-0 flex-1 flex-col p-4 py-6 max-sm:pb-[calc(2.25rem+env(safe-area-inset-bottom))]! sm:p-6 lg:py-[8vh] short:py-3">
           {/* max-w-lg -> max-w-xl -> max-w-2xl (Philippe, 2026-09-09: onboarding
               must fit without scrolling, then flagged as too much empty
               gutter around a small card once it did) — the extra width lets

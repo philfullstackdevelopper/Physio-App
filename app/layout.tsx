@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, Plus_Jakarta_Sans } from "next/font/google";
 import ClientMessages from "@/components/ClientMessages";
@@ -5,7 +6,7 @@ import { ROOT_MESSAGES } from "@/lib/i18n/clientMessages";
 import { firstMonthFreeLabel, firstMonthFreeActive } from "@/lib/billing/patientPlans";
 import { getLocale, getTranslations } from "next-intl/server";
 import CookieBanner from "@/components/CookieBanner";
-import InstallPromptCatcher from "@/components/InstallPromptCatcher";
+import NoInstallPrompt from "@/components/NoInstallPrompt";
 import { INTL_TAGS, type Locale } from "@/i18n/locales";
 import { siteConfig } from "@/lib/site";
 import { appStoreId, storeLinks } from "@/lib/app/storeLinks";
@@ -74,12 +75,20 @@ export async function generateMetadata(): Promise<Metadata> {
 // viewport-fit: cover lets the patient bottom nav (PatientNav) pad itself
 // with env(safe-area-inset-bottom) so it clears the iOS home indicator —
 // without this, that env() value resolves to 0 and does nothing.
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  viewportFit: "cover",
-  themeColor: "#f5f7fb",
-};
+// iPhone : toucher un champ de moins de 16 px agrandit toute la page, qui reste
+// ensuite décalée. maximumScale l'empêche ; posé sur iPhone seulement, où l'on
+// peut toujours agrandir avec deux doigts dans Safari (sur Android, il
+// l'interdirait).
+export async function generateViewport(): Promise<Viewport> {
+  const iphone = /iPhone|iPod/.test((await headers()).get("user-agent") ?? "");
+  return {
+    width: "device-width",
+    initialScale: 1,
+    ...(iphone && { maximumScale: 1 }),
+    viewportFit: "cover",
+    themeColor: "#f5f7fb",
+  };
+}
 
 export default async function RootLayout({
   children,
@@ -114,8 +123,7 @@ export default async function RootLayout({
           {/* Téléphone : « l'appli arrive bientôt » tant que les stores ne sont pas configurés. */}
           <AppComingSoonBanner enabled={!storeLinks().ios && !storeLinks().android} />
           <CookieBanner />
-          {/* Garde l'offre « Installer » d'Android pour le bouton (lib/pwa/installPrompt.ts). */}
-          <InstallPromptCatcher />
+          <NoInstallPrompt />
         </ClientMessages>
       </body>
     </html>

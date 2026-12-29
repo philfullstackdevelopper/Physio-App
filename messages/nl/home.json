@@ -1,5 +1,8 @@
 {
   "header": {
+    "menu": "Menu",
+    "closeMenu": "Menu sluiten",
+    "back": "Terug",
     "nav": {
       "practitioners": "Voor fysio’s",
       "comparison": "Vergelijking",

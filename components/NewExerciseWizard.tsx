@@ -197,7 +197,7 @@ export default function NewExerciseWizard({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/40 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="new-ex-title">
-      <div className="flex max-h-[100dvh] w-full max-w-2xl flex-col overflow-hidden bg-surface shadow-2xl sm:max-h-[92dvh] sm:rounded-2xl max-sm:rounded-t-2xl">
+      <div className="flex max-h-[calc(100dvh-env(safe-area-inset-top))] w-full max-w-2xl flex-col overflow-hidden bg-surface shadow-2xl sm:max-h-[92dvh] sm:rounded-2xl max-sm:rounded-t-2xl">
         <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3">
           <h2 id="new-ex-title" className="text-base font-semibold text-ink">
             {t("title")}

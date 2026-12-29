@@ -3,11 +3,12 @@
 // « Choisir une séance » : la liste à gauche, l'aperçu de la séance à droite
 // (idée 2 retenue par Philippe, 2026-12-29). Toucher une séance montre tout de
 // suite ses exercices en mouvement, sa durée, son rythme et son matériel. Sur
-// téléphone, l'aperçu s'ouvre sous la séance touchée. Une seule barre du bas,
+// téléphone, une chose à la fois (Philippe, 2026-12-30) : la liste, puis la
+// séance touchée seule sur sa page (`phoneSession`). Une seule barre du bas,
 // donc un seul bouton « Appliquer », pour les deux formats.
 import { useCallback, useRef, useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { CalendarDays, Clock, Dumbbell, Info } from "lucide-react";
+import { CalendarDays, ChevronRight, Clock, Dumbbell, Info } from "lucide-react";
 import ExerciseIllustration from "@/components/ExerciseIllustration";
 import type { AddableWorkout } from "@/components/AdjustWorkoutModal";
 import { equipmentListLabel, missingEquipment } from "@/lib/exercise/equipment";
@@ -150,6 +151,7 @@ export default function WorkoutChooser({
   patientEquipment,
   patientFirstName,
   durations,
+  phoneSession,
 }: {
   workouts: AddableWorkout[];
   groupOf: (w: AddableWorkout) => string;
@@ -160,6 +162,8 @@ export default function WorkoutChooser({
   patientEquipment: string[] | null;
   patientFirstName: string;
   durations: ReactNode;
+  /** Téléphone : la séance choisie est ouverte (sinon, la liste seule). */
+  phoneSession: boolean;
 }) {
   const t = useTranslations("exercise.adjust");
   const comma = useLocale() === "ja" ? "、" : ", ";
@@ -170,7 +174,7 @@ export default function WorkoutChooser({
 
   return (
     <div className="grid min-h-0 flex-1 grid-cols-[300px_minmax(0,1fr)] grid-rows-[minmax(0,1fr)_auto] max-lg:grid-cols-[230px_minmax(0,1fr)] max-sm:flex max-sm:flex-col">
-      <ul className="row-span-2 min-h-0 overflow-y-auto border-r border-line p-3 max-sm:flex-1 max-sm:border-0">
+      <ul className={`row-span-2 min-h-0 overflow-y-auto border-r border-line p-3 max-sm:flex-1 max-sm:border-0 max-sm:pb-[calc(0.75rem+env(safe-area-inset-bottom))] ${phoneSession ? "max-sm:hidden" : ""}`}>
         {workouts.map((w, i) => {
           const on = w.id === selected.id;
           const line = [
@@ -187,42 +191,31 @@ export default function WorkoutChooser({
                 type="button"
                 data-guide="workout"
                 aria-pressed={on}
-                onClick={(e) => {
-                  onSelect(w.id);
-                  const row = e.currentTarget;
-                  // Téléphone : l'aperçu ouvert plus haut se referme et décale
-                  // la liste ; la séance touchée revient en haut, son aperçu dessous.
-                  requestAnimationFrame(() => {
-                    if (row.nextElementSibling?.getClientRects().length) row.scrollIntoView({ block: "start" });
-                  });
-                }}
-                className={`w-full scroll-mt-3 rounded-xl px-3 py-2.5 text-left ${press} ${focus} ${on ? "bg-brand text-white" : "text-ink hover:bg-app-bg"}`}
+                onClick={() => onSelect(w.id)}
+                className={`flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left max-sm:py-3 ${press} ${focus} ${on ? "bg-brand text-white max-sm:bg-transparent max-sm:text-ink" : "text-ink hover:bg-app-bg"}`}
               >
-                <span className="block text-[15px] font-semibold leading-snug">{w.name}</span>
-                <span className={`block text-[13px] ${on ? "text-white/85" : "text-muted"}`}>{line.join(comma)}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[15px] font-semibold leading-snug">{w.name}</span>
+                  <span className={`block text-[13px] ${on ? "text-white/85 max-sm:text-muted" : "text-muted"}`}>{line.join(comma)}</span>
+                </span>
+                <ChevronRight className="h-4 w-4 shrink-0 text-muted sm:hidden" strokeWidth={1.75} aria-hidden />
               </button>
-              {on && (
-                <div className="flex flex-col gap-3 px-1 py-3 sm:hidden">
-                  <Facts workout={w} />
-                  <Preview workout={w} {...preview} />
-                </div>
-              )}
             </li>
           );
         })}
       </ul>
 
-      <section aria-live="polite" className="flex min-h-0 flex-col px-6 pt-4 max-sm:hidden">
-        <div key={selected.id} className="chooser-swap flex min-h-0 flex-1 flex-col gap-3">
+      <section aria-live="polite" className={`flex min-h-0 flex-col px-6 pt-4 max-sm:flex-1 max-sm:overflow-y-auto max-sm:px-4 ${phoneSession ? "" : "max-sm:hidden"}`}>
+        <div key={selected.id} className="chooser-swap flex min-h-0 flex-1 flex-col gap-3 max-sm:flex-none max-sm:pb-4">
           <div className="flex shrink-0 flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-            <h3 className="text-xl font-semibold tracking-tight text-ink">{selected.name}</h3>
+            <h3 className="text-xl font-semibold tracking-tight text-ink max-sm:hidden">{selected.name}</h3>
             <Facts workout={selected} />
           </div>
           <Preview workout={selected} {...preview} />
         </div>
       </section>
 
-      <div className="flex items-center gap-3 px-6 py-3 max-lg:flex-wrap max-sm:border-t max-sm:border-line max-sm:px-4 max-sm:pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+      <div className={`flex items-center gap-3 px-6 py-3 max-lg:flex-wrap max-sm:border-t max-sm:border-line max-sm:px-4 max-sm:pb-[calc(0.75rem+env(safe-area-inset-bottom))] ${phoneSession ? "" : "max-sm:hidden"}`}>
         <div className="min-w-0 flex-1 max-lg:basis-full">{durations}</div>
         <button
           type="button"

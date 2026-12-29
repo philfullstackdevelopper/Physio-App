@@ -470,7 +470,7 @@ export default function DemoShell({ side, children }: { side: Side; children: Re
       {toast && (
         <div
           role="status"
-          className="fixed left-1/2 top-4 z-[70] w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-full bg-ink px-4 py-2 text-center text-xs font-medium text-white shadow-lg"
+          className="fixed left-1/2 top-[calc(1rem+env(safe-area-inset-top))] z-[70] w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-full bg-ink px-4 py-2 text-center text-xs font-medium text-white shadow-lg"
         >
           {toast}
         </div>

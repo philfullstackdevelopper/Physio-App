@@ -1,5 +1,8 @@
 {
   "header": {
+    "menu": "Menü",
+    "closeMenu": "Menü schließen",
+    "back": "Zurück",
     "nav": {
       "practitioners": "Für Physios",
       "comparison": "Vergleich",

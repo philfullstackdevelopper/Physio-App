@@ -271,6 +271,7 @@
     "seeDemo": "Demonstration ansehen"
   },
   "adjust": {
+    "whichArea": "Welcher Körperbereich?",
     "seeDemoAria": "Demonstration ansehen: {name}",
     "seeDemo": "Demonstration ansehen",
     "recommendedChanges": "Empfohlene Änderungen",

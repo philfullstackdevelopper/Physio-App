@@ -487,3 +487,41 @@ body {
     .chooser-panel { opacity: 0; transform: none; }
   }
 }
+
+/* Téléphone à encoche : une bande de la couleur du fond sous l'heure et la
+   batterie, pour que le texte qui défile n'y soit jamais mélangé (Philippe,
+   2026-12-30). Hauteur nulle partout ailleurs. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top);
+  background: #f5f7fb;
+  z-index: 20;
+  pointer-events: none;
+}
+/* Page de couleur, sans défilement : sa couleur va jusqu'en haut. */
+body:has(.own-safe-top)::before { display: none; }
+
+/* Accueil sur téléphone : un seul écran, sans défiler (Philippe, 2026-12-30).
+   Même condition que `max-sm:`. Les autres parties s'ouvrent seules depuis le
+   menu (components/PhoneHomePages.tsx). */
+@media (width < 30rem), (width < 40rem) and (hover: none), (width < 40rem) and (pointer: coarse), (width < 40rem) and (pointer: none) {
+  .phone-home { display: flex; flex-direction: column; min-height: calc(100dvh - env(safe-area-inset-top)); }
+  .phone-home > :not(.phone-home-first, [data-phone-open]), .phone-home-footer { display: none; }
+  .phone-home > .phone-home-videos {
+    flex: 1 1 0;
+    min-height: 0;
+    max-height: 22rem;
+    margin-block: auto;
+    padding-block: 1.25rem max(1.25rem, env(safe-area-inset-bottom));
+  }
+  html[data-home-section] .phone-home > .phone-home-first { display: none; }
+  html[data-home-section] .phone-home-footer { display: block; }
+  html[data-home-section] .phone-home > * > section { margin-block: 1.5rem 3rem; }
+  .phone-home > button { align-self: flex-start; }
+}
+/* Trop peu de hauteur pour une vidéo lisible : le texte et les boutons seuls. */
+@media (max-height: 560px) and (width < 40rem) {
+  .phone-home > .phone-home-videos { display: none; }
+}

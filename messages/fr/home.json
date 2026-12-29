@@ -1,5 +1,8 @@
 {
   "header": {
+    "menu": "Menu",
+    "closeMenu": "Fermer le menu",
+    "back": "Retour",
     "nav": {
       "practitioners": "Praticiens",
       "comparison": "Comparaison",

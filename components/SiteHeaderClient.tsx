@@ -8,6 +8,7 @@ import { localizedHref } from "@/lib/i18n/localizedPaths";
 import { LogOut, UserRound } from "lucide-react";
 import { LogoLockup } from "@/components/Logo";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import PhoneHomeMenu, { type MenuLink } from "@/components/PhoneHomeMenu";
 import { SIGNUPS_OPEN, WAITLIST_HREF } from "@/lib/launchFlags";
 
 // Un en-tête plein mais aéré (Philippe, 2026-10-07 : d'abord « too much
@@ -26,7 +27,7 @@ const NAV_LINKS = [
 // L'état « connecté » arrive du serveur (components/SiteHeader.tsx) : le code
 // de Clerk n'est plus chargé sur les pages publiques (audit vitesse du
 // 2026-11-25).
-export default function SiteHeaderClient({ signedIn }: { signedIn: boolean }) {
+export default function SiteHeaderClient({ signedIn, menu }: { signedIn: boolean; menu: MenuLink[] }) {
   const t = useTranslations("home.header");
   // En anglais, l'accueil et les guides ont leur adresse /en (lib/i18n/localizedPaths.ts).
   const locale = useLocale();
@@ -96,6 +97,9 @@ export default function SiteHeaderClient({ signedIn }: { signedIn: boolean }) {
 
   return (
     <>
+      {/* L'en-tête est posé par-dessus la page : elle descend de la même hauteur
+          que lui sous l'heure et la batterie (0 sur ordinateur). */}
+      <div aria-hidden className="h-[env(safe-area-inset-top)]" />
       {/* Apparition / disparition en glissant (0,25 s) : transition CSS, comme
           le reste de l'en-tête, au lieu de la bibliothèque motion — même
           mouvement, sans la charger sur les guides et les pages légales
@@ -119,8 +123,8 @@ export default function SiteHeaderClient({ signedIn }: { signedIn: boolean }) {
         }}
         className={`fixed left-1/2 z-50 -translate-x-1/2 ${
           scrolled
-            ? "top-3 rounded-full border border-blue-100/70 bg-white/70 px-6 py-3 max-sm:px-3 max-sm:py-2 shadow-lg shadow-blue-900/5 backdrop-blur-xl"
-            : "top-0 rounded-none border-b border-transparent bg-[#f6f8fd] px-6 py-4 max-sm:px-4"
+            ? "top-[calc(0.75rem+env(safe-area-inset-top))] rounded-full border border-blue-100/70 bg-white/70 px-6 py-3 max-sm:px-3 max-sm:py-2 shadow-lg shadow-blue-900/5 backdrop-blur-xl"
+            : "top-0 rounded-none border-b border-transparent bg-[#f6f8fd] px-6 pb-4 pt-[calc(1rem+env(safe-area-inset-top))] max-sm:px-4"
         }`}
       >
         {/* Pastille de 1000 px une fois défilé (au lieu de 1080 : trop de vide,
@@ -214,6 +218,7 @@ export default function SiteHeaderClient({ signedIn }: { signedIn: boolean }) {
                 <LogOut className={`h-4 w-4 shrink-0 ${signingOut ? "animate-pulse" : ""}`} strokeWidth={1.75} />
               </button>
             )}
+            {!accountOnPhone && <PhoneHomeMenu links={menu} />}
           </div>
         </div>
       </header>

@@ -57,7 +57,7 @@ export default function ExerciseGridButton({ grid, patientName }: { grid: Exerci
               aria-modal="true"
               aria-label={t("dialogAria", { name: patientName })}
               onClick={(e) => e.stopPropagation()}
-              className="flex max-h-[90vh] w-full max-w-5xl flex-col rounded-2xl bg-surface shadow-xl max-sm:h-dvh max-sm:max-h-none max-sm:rounded-none"
+              className="flex max-h-[90vh] w-full max-w-5xl flex-col rounded-2xl bg-surface shadow-xl max-sm:h-dvh max-sm:max-h-none max-sm:rounded-none max-sm:pt-[env(safe-area-inset-top)]"
             >
               <div className="flex items-center gap-3 border-b border-line px-6 py-4 max-sm:px-4">
                 <div className="min-w-0 flex-1">

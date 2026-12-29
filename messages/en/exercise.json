@@ -271,6 +271,7 @@
     "seeDemo": "See the demonstration"
   },
   "adjust": {
+    "whichArea": "Which body part?",
     "seeDemoAria": "See the demonstration: {name}",
     "seeDemo": "See the demonstration",
     "recommendedChanges": "Recommended changes",

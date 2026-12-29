@@ -271,6 +271,7 @@
     "seeDemo": "お手本を見る"
   },
   "adjust": {
+    "whichArea": "どの部位ですか？",
     "seeDemoAria": "お手本を見る:{name}",
     "seeDemo": "お手本を見る",
     "recommendedChanges": "おすすめの変更",

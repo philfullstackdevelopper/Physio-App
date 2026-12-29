@@ -102,18 +102,7 @@
     "text": "EasyPhysioアプリを入れると、担当の理学療法士からのメッセージやセッションのリマインダーを受け取れます。同じメールアドレスとパスワードでログインしてください。",
     "appStore": "App Storeでダウンロード",
     "googlePlay": "Google Playで手に入れる",
-    "continueBrowser": "ブラウザで続ける",
-    "installText": "スマートフォンのホーム画面にEasyPhysioを追加すると、アプリのように全画面で開けます。",
-    "installButton": "EasyPhysioを追加",
-    "iosStep1": "Safariで共有ボタンをタップします",
-    "iosStep2": "「ホーム画面に追加」を選びます",
-    "iosStep3": "右上の「追加」をタップします",
-    "androidStep1": "Chromeでメニューをタップします",
-    "androidStep2": "「アプリをインストール」または「ホーム画面に追加」を選びます",
-    "installAfter": "その後、ホーム画面からEasyPhysioを開き、同じメールアドレスとパスワードで一度ログインしてください。",
-    "row": "アプリを追加",
-    "ok": "わかりました",
-    "close": "閉じる"
+    "continueBrowser": "ブラウザで続ける"
   },
   "layout": {
     "kineSuspended": "{name}さんはEasyPhysioの利用を終了しました。今後の請求はありません。プログラムとデータは引き続き無料でご覧いただけます。"

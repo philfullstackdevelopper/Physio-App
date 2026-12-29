@@ -48,7 +48,7 @@ export default function PatientWelcomeGate({ instructorName }: { instructorName:
       <SignOutButton redirectUrl="/login">
         <button
           type="button"
-          className="absolute bottom-4 left-4 z-10 inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 transition-colors hover:text-slate-600 lg:bottom-6 lg:left-6"
+          className="absolute bottom-4 left-4 z-10 max-sm:bottom-[calc(0.5rem+env(safe-area-inset-bottom))] inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 transition-colors hover:text-slate-600 lg:bottom-6 lg:left-6"
         >
           <LogOut className="h-4 w-4 shrink-0" strokeWidth={1.75} />
           {tc("signOut")}
@@ -57,7 +57,7 @@ export default function PatientWelcomeGate({ instructorName }: { instructorName:
 
       <div className="relative mx-auto flex min-h-screen max-w-6xl flex-col lg:flex-row lg:items-stretch">
         {/* Left: welcome message + CGU */}
-        <div className="flex flex-1 items-center justify-center p-4 py-16 lg:p-16">
+        <div className="flex flex-1 items-center justify-center p-4 py-16 max-sm:pt-[calc(2rem+env(safe-area-inset-top))] lg:p-16">
           <div className="w-full max-w-sm">
             <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-700">
               <HeartHandshake className="h-6 w-6" strokeWidth={1.75} />

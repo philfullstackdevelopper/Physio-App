@@ -102,18 +102,7 @@
     "text": "Installieren Sie die EasyPhysio-App, um Nachrichten Ihres Physios und Ihre Trainingserinnerung zu erhalten. Melden Sie sich mit derselben E-Mail-Adresse und demselben Passwort an.",
     "appStore": "Laden im App Store",
     "googlePlay": "Jetzt bei Google Play",
-    "continueBrowser": "Im Browser fortfahren",
-    "installText": "Legen Sie EasyPhysio auf den Startbildschirm Ihres Telefons: Es öffnet sich wie eine App im Vollbild.",
-    "installButton": "EasyPhysio installieren",
-    "iosStep1": "Tippen Sie in Safari auf „Teilen“",
-    "iosStep2": "Wählen Sie „Zum Home-Bildschirm“",
-    "iosStep3": "Tippen Sie oben rechts auf „Hinzufügen“",
-    "androidStep1": "Tippen Sie in Chrome auf das Menü",
-    "androidStep2": "Wählen Sie „App installieren“ oder „Zum Startbildschirm hinzufügen“",
-    "installAfter": "Öffnen Sie dann EasyPhysio vom Startbildschirm und melden Sie sich einmal mit derselben E-Mail-Adresse und demselben Passwort an.",
-    "row": "App installieren",
-    "ok": "Verstanden",
-    "close": "Schließen"
+    "continueBrowser": "Im Browser fortfahren"
   },
   "layout": {
     "kineSuspended": "{name} ist nicht mehr bei EasyPhysio. Es werden keine Zahlungen mehr abgebucht: Sie behalten kostenlos Zugang zu Ihrem Programm und Ihren Daten."

@@ -1,5 +1,8 @@
 {
   "header": {
+    "menu": "Menu",
+    "closeMenu": "Close the menu",
+    "back": "Back",
     "nav": {
       "practitioners": "For physios",
       "comparison": "Comparison",

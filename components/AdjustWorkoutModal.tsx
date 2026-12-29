@@ -411,6 +411,11 @@ export default function AdjustWorkoutModal({
   // (toucher un exercice = le retirer), avec « Ajouter un exercice » en bas,
   // qui ouvre la bibliothèque plein écran.
   const [phoneTab, setPhoneTab] = useState<"current" | "add">("current");
+  // « Changer de séance » sur téléphone (Philippe, 2026-12-30 : « trop
+  // d'informations d'un coup ») : une page à la fois, la zone du corps, puis
+  // ses séances, puis la séance. Pathologie du patient connue, ou peu de
+  // séances : la première page est sautée.
+  const [phoneStep, setPhoneStep] = useState<"zone" | "list" | "session">("list");
   const firstBodyPartId = bodyParts[0]?.id ?? null;
   const [templateBodyPartId, setTemplateBodyPartId] = useState<string | null>(firstBodyPartId);
 
@@ -473,13 +478,17 @@ export default function AdjustWorkoutModal({
     return () => cancelIdleCallback(id);
   }, [addableWorkouts, patientConditionId]);
 
+  const firstPhoneStep = (conditionId: string | null) => (conditionId || addableWorkouts.length <= 3 || bodyParts.length === 0 ? "list" : "zone");
+
   const openModal = () => {
     setView(workout ? "exercises" : "template");
     setTemplateBodyPartId(firstBodyPartId);
     const f = initialFilter();
     setFilterMode(f.mode);
     setConditionFilter(f.conditionId ?? conditionOptions[0]?.id ?? null);
-    setStageFilter(f.stage);
+    // Téléphone : pas de filtres à l'écran, donc toutes les phases, groupées.
+    setStageFilter(isPhoneFormat() ? null : f.stage);
+    setPhoneStep(firstPhoneStep(f.conditionId));
     setPhoneTab("current");
     setOpen(true);
   };
@@ -604,6 +613,36 @@ export default function AdjustWorkoutModal({
     composing && composing.exercises.length > 0 && composing.exercises.every((e) => removeIds.has(e.id)) && addIds.size === 0,
   );
 
+  // Page affichée sur téléphone, et ce que fait sa flèche de retour.
+  const choosing = view === "template" && !picked;
+  const previewed = filteredWorkouts.find((w) => w.id === previewId) ?? filteredWorkouts[0] ?? null;
+  const phonePage = phoneStep === "session" && !previewed ? "list" : phoneStep;
+  const phoneTitle =
+    phonePage === "zone"
+      ? t("whichArea")
+      : phonePage === "session"
+        ? previewed?.name
+        : templateQuery || addableWorkouts.length <= 3
+          ? t("choose")
+          : filterMode === "pathology"
+            ? conditionOptions.find((c) => c.id === conditionFilter)?.name
+            : bodyParts.find((b) => b.id === templateBodyPartId)?.label;
+  const phoneBack = !choosing
+    ? null
+    : phonePage === "session"
+      ? () => setPhoneStep("list")
+      : phonePage === "list" && addableWorkouts.length > 3 && bodyParts.length > 0
+        ? () => {
+            setQTemplate("");
+            setPhoneStep("zone");
+          }
+        : workout
+          ? () => {
+              resetEdits();
+              setView("exercises");
+            }
+          : null;
+
   const triggerDisabled = !workout && addableWorkouts.length === 0;
   // Ouverture depuis un autre bouton (en-tête de la fiche patient). Sans
   // tableau de dépendances : l'écouteur appelle toujours l'openModal à jour.
@@ -706,12 +745,19 @@ export default function AdjustWorkoutModal({
               // Plein écran (presque) sur desktop : hauteur fixe à 90vh pour que
               // les colonnes se partagent l'espace et scrollent chacune de leur
               // côté (Philippe, 2026-09-09).
-              className="chooser-panel flex h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl bg-surface shadow-2xl outline-none max-sm:h-dvh max-sm:max-w-none max-sm:rounded-none"
+              className="chooser-panel flex h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl bg-surface shadow-2xl outline-none max-sm:h-dvh max-sm:max-w-none max-sm:rounded-none max-sm:pt-[env(safe-area-inset-top)]"
             >
               {/* Titre + précision sur UNE ligne (Philippe, 2026-10-02). */}
               <div className="flex items-center justify-between gap-3 border-b border-line px-6 py-3 max-sm:gap-2 max-sm:px-4 max-sm:py-2.5">
-                <div className="flex min-w-0 items-baseline gap-3 max-sm:flex-col max-sm:items-stretch max-sm:gap-0">
+                {phoneBack && (
+                  <button type="button" onClick={phoneBack} aria-label={t("back")} className="-ml-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink sm:hidden">
+                    <ChevronLeft className="h-5 w-5" strokeWidth={2} />
+                  </button>
+                )}
+                <div className="flex min-w-0 items-baseline gap-3 max-sm:flex-1 max-sm:flex-col max-sm:items-stretch max-sm:gap-0">
                   <h2 className="shrink-0 text-lg font-semibold text-ink max-sm:text-base">
+                    {choosing && <span className="line-clamp-2 leading-tight sm:hidden">{phoneTitle ?? t("choose")}</span>}
+                    <span className={choosing ? "max-sm:hidden" : undefined}>
                     {composing ? (
                       <>
                         <span className={phoneTab === "add" ? "max-sm:hidden" : ""}>{picked && view === "template" ? t("picked") : t("adjust")}</span>
@@ -722,6 +768,7 @@ export default function AdjustWorkoutModal({
                     ) : (
                       t("sessionFor", { name: patientFirstName })
                     )}
+                    </span>
                   </h2>
                   <p className="truncate text-sm text-muted max-sm:text-xs">
                     {composing
@@ -738,7 +785,7 @@ export default function AdjustWorkoutModal({
                     <Link
                       href={`/dashboard/seances?nouvelle=1&retour=/dashboard/patients/${patientId}`}
                       aria-label={t("create")}
-                      className="mr-1 inline-flex items-center gap-1.5 rounded-full bg-brand-dark px-4 py-1.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand max-sm:h-9 max-sm:w-9 max-sm:justify-center max-sm:p-0"
+                      className={`mr-1 inline-flex items-center gap-1.5 rounded-full bg-brand-dark px-4 py-1.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand max-sm:h-9 max-sm:w-9 max-sm:justify-center max-sm:p-0 ${phonePage === "session" ? "max-sm:hidden" : ""}`}
                     >
                       <Plus className="h-4 w-4" strokeWidth={2} />
                       <span className="max-sm:hidden">{t("create")}</span>
@@ -801,7 +848,7 @@ export default function AdjustWorkoutModal({
                         resetEdits();
                         setView("exercises");
                       }}
-                      className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1.5 text-xs font-medium text-ink hover:bg-app-bg"
+                      className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1.5 text-xs font-medium text-ink hover:bg-app-bg max-sm:hidden"
                     >
                       <ChevronLeft className="h-3.5 w-3.5" strokeWidth={2} />
                       {t("back")}
@@ -1051,7 +1098,7 @@ export default function AdjustWorkoutModal({
 
                   {/* Téléphone : la recherche (dans l'en-tête sur ordinateur) passe ici. */}
                   {addableWorkouts.length > 3 && (
-                    <label className="relative mx-4 mt-3 block shrink-0 md:hidden">
+                    <label className={`relative mx-4 mt-3 block shrink-0 md:hidden ${phonePage === "list" ? "" : "max-sm:hidden"}`}>
                       <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" strokeWidth={1.75} />
                       <input
                         type="search"
@@ -1067,7 +1114,7 @@ export default function AdjustWorkoutModal({
                     </label>
                   )}
                   {addableWorkouts.length > 3 && (
-                    <div className={`flex flex-wrap items-center gap-2 border-b border-line px-6 py-2 max-sm:px-4 ${templateQuery ? "opacity-40" : ""}`}>
+                    <div className={`flex flex-wrap items-center gap-2 border-b border-line px-6 py-2 max-sm:hidden ${templateQuery ? "opacity-40" : ""}`}>
                       <div role="tablist" aria-label={t("sortAria")} className="flex shrink-0 rounded-full border border-line bg-app-bg p-0.5 text-xs font-semibold">
                         {(
                           [
@@ -1172,6 +1219,33 @@ export default function AdjustWorkoutModal({
                       )}
                     </div>
                   )}
+                  {/* Téléphone, première page : la zone du corps, en grandes cases. */}
+                  {phonePage === "zone" && (
+                    <ul className="grid min-h-0 flex-1 auto-rows-min grid-cols-2 gap-3 overflow-y-auto p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:hidden">
+                      {bodyParts
+                        .filter((bp) => workoutCountByBodyPart.get(bp.id))
+                        .map((bp) => (
+                          <li key={bp.id}>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setQTemplate("");
+                                setFilterMode("zone");
+                                setTemplateBodyPartId(bp.id);
+                                setPreviewId(null);
+                                setPhoneStep("list");
+                              }}
+                              className="flex h-full w-full flex-col items-center gap-1 rounded-2xl border border-line bg-surface px-2 py-3 text-center active:bg-brand-soft"
+                            >
+                              <BodyPartIllustration slug={bp.slug} className="h-14 w-14 shrink-0" active={false} />
+                              <span className="text-sm font-semibold leading-tight text-ink">{bp.label}</span>
+                              <span className="text-xs text-muted">{t("sessionCount", { count: workoutCountByBodyPart.get(bp.id) ?? 0 })}</span>
+                            </button>
+                          </li>
+                        ))}
+                    </ul>
+                  )}
+                  <div className={`flex min-h-0 flex-1 flex-col ${phonePage === "zone" ? "max-sm:hidden" : ""}`}>
                   {filteredWorkouts.length === 0 ? (
                     <p className="min-h-0 flex-1 px-6 py-4 text-sm text-muted max-sm:px-4">
                       {addableWorkouts.length === 0 ? t("noneAvailable") : templateQuery ? t("noMatch", { query: qTemplate }) : t("nothingHere")}
@@ -1182,7 +1256,11 @@ export default function AdjustWorkoutModal({
                       // En-tête de groupe : la phase en mode pathologie, la pathologie sinon.
                       groupOf={(w) => (filterMode === "pathology" && !templateQuery ? (w.stageLabel ?? t("noPhase")) : (w.conditionName ?? t("noCondition")))}
                       selectedId={previewId}
-                      onSelect={setPreviewId}
+                      onSelect={(id) => {
+                        setPreviewId(id);
+                        setPhoneStep("session");
+                      }}
+                      phoneSession={phonePage === "session"}
                       onEdit={pick}
                       onInfo={setInfo}
                       patientEquipment={patientEquipment}
@@ -1190,6 +1268,7 @@ export default function AdjustWorkoutModal({
                       durations={<DurationPills value={weekCount} onChange={setWeekCount} summary={periodSummary} />}
                     />
                   )}
+                  </div>
                 </form>
               )}
             </div>

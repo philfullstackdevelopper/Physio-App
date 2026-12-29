@@ -27,7 +27,7 @@ export default async function PatientNoRecordGate({ email }: { email: string }) 
   const t = await getTranslations("patient.noRecord");
   return (
     <main className="relative min-h-screen bg-[#f6f8fd]">
-      <div className="relative mx-auto flex min-h-screen max-w-6xl flex-col lg:flex-row lg:items-stretch">
+      <div className="relative mx-auto flex min-h-screen max-w-6xl flex-col pt-[env(safe-area-inset-top)] lg:flex-row lg:items-stretch">
         <div className="flex flex-1 items-center justify-center p-4 py-16 max-sm:py-8 lg:p-16 short:py-6">
           <div className="w-full max-w-sm">
             <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-700 short:hidden">

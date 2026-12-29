@@ -15,7 +15,7 @@ import { LogoLockup } from "@/components/Logo";
 export default function AuthFrame({ title, subtitle, back = true, children }: { title?: string; subtitle?: string; back?: boolean; children: React.ReactNode }) {
   const t = useTranslations("auth.shared");
   return (
-    <main className="flex min-h-dvh flex-col bg-[#f6f8fd]">
+    <main className="flex min-h-dvh flex-col bg-[#f6f8fd] pt-[env(safe-area-inset-top)]">
       <header className="flex h-14 shrink-0 items-center justify-between px-4 lg:px-8">
         <div className="flex items-center gap-1">
           {back && (

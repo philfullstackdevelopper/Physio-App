@@ -1,5 +1,8 @@
 {
   "header": {
+    "menu": "メニュー",
+    "closeMenu": "メニューを閉じる",
+    "back": "戻る",
     "nav": {
       "practitioners": "理学療法士の方へ",
       "comparison": "比較",
