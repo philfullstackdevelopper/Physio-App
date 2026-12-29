@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, type SyntheticEvent } from "react";
 import { SignUp, useAuth } from "@clerk/nextjs";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -75,6 +75,22 @@ export default function KineSignupFlow({
     track("inscription_commencee", { moyen });
   };
 
+  // « Je certifie être kinésithérapeute » (Philippe, 2026-12-29) : à cocher avant
+  // Google comme avant l'e-mail. Une déclaration, pas une vérification. Sa date
+  // est gardée par Clerk avec le compte (unsafeMetadata), rien dans notre base.
+  const [certifiedAt, setCertifiedAt] = useState<string | null>(null);
+  const [certifyMissing, setCertifyMissing] = useState(false);
+  const certifyRef = useRef<HTMLInputElement>(null);
+  /** Case non cochée : le clic n'atteint pas Clerk, on dit quoi faire. */
+  const blockUntilCertified = (e: SyntheticEvent) => {
+    if (!start || certifiedAt) return false;
+    e.preventDefault();
+    e.stopPropagation();
+    setCertifyMissing(true);
+    certifyRef.current?.focus();
+    return true;
+  };
+
   const waiting = start ? <FormSkeleton label={tKine("loading")} google={!inApp} /> : <Spinner label={tKine("loading")} />;
 
   return (
@@ -82,18 +98,47 @@ export default function KineSignupFlow({
       title={leaving ? tRedirect("preparing") : start ? (invite ? t("joinTitle", { name: invite.name }) : tKine("title")) : undefined}
       subtitle={start && !leaving ? (invite ? t("joinInvitedHelp") : offer) : undefined}
     >
+      {start && !leaving && (
+        <div className="mt-5 short:mt-3 lg:short:mt-2">
+          <label className="flex cursor-pointer items-center gap-2.5 py-1.5 text-[0.9375rem] leading-snug text-slate-800 short:py-1 lg:short:py-0.5">
+            <input
+              ref={certifyRef}
+              type="checkbox"
+              checked={!!certifiedAt}
+              onChange={(e) => {
+                setCertifiedAt(e.target.checked ? new Date().toISOString() : null);
+                setCertifyMissing(false);
+              }}
+              aria-required="true"
+              aria-invalid={certifyMissing}
+              aria-describedby={certifyMissing ? "certify-missing" : undefined}
+              className={`h-5 w-5 shrink-0 cursor-pointer rounded accent-blue-600 ${certifyMissing ? "outline-2 outline-offset-2 outline-red-600" : ""}`}
+            />
+            <span>{tKine("certify")}</span>
+          </label>
+          {certifyMissing && (
+            <p id="certify-missing" role="alert" className="pl-[1.875rem] text-sm text-red-700">
+              {tKine("certifyMissing")}
+            </p>
+          )}
+        </div>
+      )}
       <div
-        className="mt-6 short:mt-4"
+        className={start && !leaving ? "mt-3 short:mt-2 lg:short:mt-1.5" : "mt-6 short:mt-4"}
         onInputCapture={() => begin("email")}
         onClickCapture={(e) => {
-          if ((e.target as Element).closest(".cl-socialButtonsBlockButton, .cl-socialButtonsIconButton")) begin("google");
+          const button = (e.target as Element).closest(".cl-socialButtonsBlockButton, .cl-socialButtonsIconButton, .cl-formButtonPrimary");
+          if (!button || blockUntilCertified(e)) return;
+          if (!button.matches(".cl-formButtonPrimary")) begin("google");
         }}
+        onSubmitCapture={blockUntilCertified}
       >
         {start && isSignedIn && <Spinner label={tRedirect("preparing")} />}
         <AfterHydration fallback={waiting}>
         <SignUp
           fallbackRedirectUrl="/signup/finalize"
           signInUrl="/login"
+          unsafeMetadata={certifiedAt ? { physioCertifiedAt: certifiedAt } : undefined}
           appearance={{ elements: { ...plainClerkElements, ...(start ? { header: { display: "none" } } : {}), ...(googleReturn ? { footer: { display: "none" } } : {}), ...(inApp ? nativeAppClerkElements : {}) } }}
           fallback={waiting}
         />

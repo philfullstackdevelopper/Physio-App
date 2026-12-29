@@ -20,8 +20,6 @@ export interface GuideStep {
   detour?: string;
   /** Un formulaire fait avancer l'étape, pas le clic. */
   submit?: boolean;
-  /** Sans assombrir l'écran : il y a autre chose à regarder que le bouton. */
-  light?: boolean;
   /** Bulle à côté de la fenêtre, pas dessus : elle cacherait la vidéo. */
   beside?: boolean;
   /** Bulle en bas de la fenêtre : la liste sous le bouton reste lisible. */
@@ -52,9 +50,9 @@ export const GUIDE: Record<GuideSide, GuideStep[]> = {
     { id: "fresh", part: 1, target: patient(FRESH_ID), via: [PATIENTS], home: `${K}patients` },
     { id: "week", part: 2, target: g("week"), home: `${K}fiche&patient=${FRESH_ID}` },
     { id: "choose", part: 2, target: g("choose"), via: [g("week")], home: `${K}fiche&patient=${FRESH_ID}` },
-    { id: "workout", part: 2, light: true, low: true, target: g("workout"), via: [g("choose"), g("week")], home: `${K}fiche&patient=${FRESH_ID}` },
+    { id: "workout", part: 2, low: true, target: g("workout"), via: [g("choose"), g("week")], home: `${K}fiche&patient=${FRESH_ID}` },
     { id: "video", part: 2, target: g("info"), via: [g("workout"), g("choose"), g("week")], home: `${K}fiche&patient=${FRESH_ID}` },
-    { id: "close", part: 2, light: true, beside: true, skipIfGone: true, target: g("info-close"), home: `${K}fiche&patient=${FRESH_ID}` },
+    { id: "close", part: 2, beside: true, skipIfGone: true, target: g("info-close"), home: `${K}fiche&patient=${FRESH_ID}` },
     { id: "assign", part: 2, submit: true, target: `${g("assign")}:not([disabled])`, via: [g("info-close"), g("phone-back"), g("workout"), g("choose"), g("week")], home: `${K}fiche&patient=${FRESH_ID}` },
     // Il est sur la fiche de Hugo : « Mes patients » le ramène à la liste.
     { id: "watch", part: 3, detour: "back", target: patient(WATCHED_ID), via: [PATIENTS], home: `${K}patients` },
@@ -75,6 +73,8 @@ export const GUIDE: Record<GuideSide, GuideStep[]> = {
 export interface GuideState {
   status: "new" | "on" | "off" | "end" | "done";
   step: number;
+  /** Le visiteur explore de son côté : la bulle s'efface, sans perdre sa place. */
+  aside?: boolean;
 }
 
 const NEW: GuideState = { status: "new", step: 0 };
@@ -164,9 +164,22 @@ export function guideClick(side: GuideSide, el: Element | null) {
       return goTo(side, i + 1);
     }
   }
-  // Lien qui ramène au bon écran : la liste se charge, ne pas redemander un clic
-  // (chaque clic relancerait le chargement).
-  if (steps[s.step].via?.some((v) => el.closest(v)?.matches("a[href]"))) leaving = { from: window.location.href, at: Date.now() };
+  const back = steps[s.step].via?.map((v) => el.closest(v)).find(Boolean);
+  if (back) {
+    // Lien qui ramène au bon écran : la liste se charge, ne pas redemander un clic
+    // (chaque clic relancerait le chargement).
+    if (back.matches("a[href]")) leaving = { from: window.location.href, at: Date.now() };
+    return setAside(side, false);
+  }
+  // Il a cliqué sur autre chose : on le laisse faire (Philippe, 2026-12-29 :
+  // « moins rigide, pas de frustration »).
+  if (el.closest("a[href],button") && !el.closest("[data-guide-ui]")) setAside(side, true);
+}
+
+/** Met la visite de côté, ou la ramène au premier plan. */
+export function setAside(side: GuideSide, aside: boolean) {
+  const s = guideState(side);
+  if (s.status === "on" && !!s.aside !== aside) setGuide(side, { ...s, aside });
 }
 
 /** Le bouton attendu n'est plus là mais un suivant l'est : on y passe. */

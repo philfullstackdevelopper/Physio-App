@@ -1,16 +1,20 @@
 "use client";
 
-// Visite guidée de la démo : un seul bouton en évidence à la fois (Philippe,
-// 2026-12-29). Le reste de l'écran s'assombrit légèrement mais reste
-// utilisable : on peut toujours cliquer ailleurs, la visite suit.
+// Visite guidée de la démo : un seul bouton en évidence à la fois, par une
+// lumière douce (Philippe, 2026-12-29). Rien n'est assombri ni bloqué : si le
+// visiteur clique ailleurs, la bulle s'efface et il ne reste qu'une pastille
+// « Reprendre la visite ».
 // Étapes et avancement : lib/demo/guide.ts.
+// Présentation reprise de driver.js (licence MIT, © Kamran Ahmed) : lumière qui
+// glisse d'un bouton au suivant, bulle blanche avec une flèche.
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { GUIDE, closeGuideEnd, guideJump, guideLeaving, skipGuide, type GuideSide, type GuideState } from "@/lib/demo/guide";
+import { X } from "lucide-react";
+import { GUIDE, closeGuideEnd, guideJump, guideLeaving, setAside, skipGuide, type GuideSide, type GuideState } from "@/lib/demo/guide";
 import { DEMO_SIGNUP_HREF, useDemoOffer } from "@/components/DemoSignupInvite";
 import { DEMO_INTENT_KEY } from "@/lib/signup/demoIntent";
 import { track } from "@/lib/analytics/track";
@@ -20,6 +24,14 @@ const DETOUR_AFTER = 900;
 const LOST_AFTER = 3000;
 const PAD = 6;
 const GAP = 14;
+/** Glissement de la lumière vers le bouton suivant (ms). */
+const GLIDE = 400;
+
+type Box = { x: number; y: number; w: number; h: number };
+/** Dernière place de la lumière : l'étape suivante en repart. */
+let last: { box: Box; at: number } | null = null;
+
+const easeInOut = (p: number) => (p < 0.5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2);
 
 const center = (r: DOMRect) => [r.left + r.width / 2, r.top + r.height / 2] as const;
 
@@ -31,10 +43,10 @@ function reachable(el: Element) {
   return !!hit && el.contains(hit);
 }
 
-function findTarget(selector: string, scrolled: Set<Element>): Element | null {
+function findTarget(selector: string, scrolled: Set<Element> | null): Element | null {
   const all = [...document.querySelectorAll(selector)];
   const now = all.find(reachable);
-  if (now) return now;
+  if (now || !scrolled) return now ?? null;
   // Présent mais hors de vue : on l'amène au milieu, une seule fois.
   const hidden = all.find((el) => {
     const r = el.getBoundingClientRect();
@@ -50,7 +62,7 @@ function findTarget(selector: string, scrolled: Set<Element>): Element | null {
 
 type Mode = "wait" | "target" | "detour" | "lost";
 
-function GuidePointer({ side, step }: { side: GuideSide; step: number }) {
+function GuidePointer({ side, step, aside }: { side: GuideSide; step: number; aside: boolean }) {
   const t = useTranslations("demo.guide");
   const router = useRouter();
   const patientOpen = useSearchParams().get("patient");
@@ -58,6 +70,7 @@ function GuidePointer({ side, step }: { side: GuideSide; step: number }) {
   const [mode, setMode] = useState<Mode>("wait");
   const hole = useRef<HTMLDivElement>(null);
   const bubble = useRef<HTMLDivElement>(null);
+  const arrow = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const wanted = current.home.match(/patient=(\w+)/)?.[1];
@@ -69,6 +82,10 @@ function GuidePointer({ side, step }: { side: GuideSide; step: number }) {
     let shown: Mode = "wait";
     let lastSearch = 0;
     let frame = 0;
+    let lit: Element | null = null;
+    let from: Box | null = null;
+    let glideStart = 0;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const show = (next: Mode) => {
       if (next !== shown) setMode((shown = next));
     };
@@ -77,7 +94,8 @@ function GuidePointer({ side, step }: { side: GuideSide; step: number }) {
       frame = requestAnimationFrame(tick);
       if (now - lastSearch > 120) {
         lastSearch = now;
-        el = elsewhere ? null : findTarget(current.target, scrolled);
+        // Mise de côté : la page ne bouge plus toute seule, aucun autre chemin proposé.
+        el = elsewhere ? null : findTarget(current.target, aside ? null : scrolled);
         if (el) {
           missingSince = now;
           show("target");
@@ -87,23 +105,35 @@ function GuidePointer({ side, step }: { side: GuideSide; step: number }) {
         } else {
           const missing = now - missingSince;
           if (current.skipIfGone && missing > DETOUR_AFTER) return guideJump(side, step + 1);
-          if (!elsewhere && missing > DETOUR_AFTER) {
+          if (!elsewhere && !aside && missing > DETOUR_AFTER) {
             for (const via of current.via ?? []) if ((el = findTarget(via, scrolled))) break;
           }
           show(el ? "detour" : missing > LOST_AFTER ? "lost" : "wait");
         }
       }
       const h = hole.current;
-      const b = bubble.current;
-      if (!h || !b || !el) return;
+      if (!h || !el) return;
       const r = el.getBoundingClientRect();
-      h.style.transform = `translate(${r.left - PAD}px, ${r.top - PAD}px)`;
-      h.style.width = `${r.width + PAD * 2}px`;
-      // Barre du bas (téléphone) : le cadre et le point de contact restent dans l'écran.
-      const low = r.bottom + 28 > window.innerHeight;
-      h.style.height = `${Math.min(r.height + PAD * 2, window.innerHeight - 8 - r.top + PAD)}px`;
-      h.toggleAttribute("data-low", low);
+      if (el !== lit) {
+        lit = el;
+        from = !calm && last && now - last.at < 1200 ? last.box : null;
+        glideStart = now;
+      }
+      // Barre du bas (téléphone) : le cadre reste dans l'écran.
+      let box: Box = { x: r.left - PAD, y: r.top - PAD, w: r.width + PAD * 2, h: Math.min(r.height + PAD * 2, window.innerHeight - 8 - r.top + PAD) };
+      const p = Math.min(1, (now - glideStart) / GLIDE);
+      if (from && p < 1) {
+        const [a, z, k] = [from, box, easeInOut(p)];
+        const mix = (u: number, v: number) => u + (v - u) * k;
+        box = { x: mix(a.x, z.x), y: mix(a.y, z.y), w: mix(a.w, z.w), h: mix(a.h, z.h) };
+      }
+      last = { box, at: now };
+      h.style.transform = `translate(${box.x}px, ${box.y}px)`;
+      h.style.width = `${box.w}px`;
+      h.style.height = `${box.h}px`;
       h.style.borderRadius = `calc(${getComputedStyle(el).borderTopLeftRadius || "0px"} + ${PAD}px)`;
+      const b = bubble.current;
+      if (!b) return;
       // Bulle : dessous, sinon dessus, sinon à côté ; toujours dans l'écran.
       const vw = document.documentElement.clientWidth;
       const vh = window.innerHeight;
@@ -119,52 +149,80 @@ function GuidePointer({ side, step }: { side: GuideSide; step: number }) {
         x = r.left - PAD - GAP - w > 10 ? r.left - PAD - GAP - w : clamp(r.right + PAD + GAP, vw - w);
       }
       if (current.low) y = clamp((el.closest('[role="dialog"]')?.getBoundingClientRect().bottom ?? vh) - bh - 12, vh - bh);
-      const box = current.beside ? el.closest('[role="dialog"]')?.getBoundingClientRect() : null;
-      if (box && box.right + GAP + w < vw - 10) {
-        x = box.right + GAP;
+      const dialog = current.beside ? el.closest('[role="dialog"]')?.getBoundingClientRect() : null;
+      if (dialog && dialog.right + GAP + w < vw - 10) {
+        x = dialog.right + GAP;
         y = clamp(r.top, vh - bh);
-      } else if (box) {
+      } else if (dialog) {
         // Téléphone : sous la fenêtre, au plus bas de l'écran si elle est haute.
-        x = clamp(box.left + box.width / 2 - w / 2, vw - w);
-        y = clamp(box.bottom + GAP, vh - bh);
+        x = clamp(dialog.left + dialog.width / 2 - w / 2, vw - w);
+        y = clamp(dialog.bottom + GAP, vh - bh);
       }
       b.style.transform = `translate(${x}px, ${y}px)`;
+      // Flèche : sur le bord de la bulle tourné vers le bouton, si elle est juste à côté.
+      const tip = arrow.current;
+      if (!tip) return;
+      const [cx, cy] = center(r);
+      const near = (d: number) => d >= 0 && d <= PAD + GAP + 4;
+      const along = (v: number, size: number) => Math.max(20, Math.min(v, size - 20)) - 6;
+      const inX = cx > x + 10 && cx < x + w - 10;
+      const inY = cy > y + 10 && cy < y + bh - 10;
+      const spot = inX && near(y - r.bottom) ? [along(cx - x, w), -6]
+        : inX && near(r.top - y - bh) ? [along(cx - x, w), bh - 6]
+        : inY && near(r.left - x - w) ? [w - 6, along(cy - y, bh)]
+        : inY && near(x - r.right) ? [-6, along(cy - y, bh)]
+        : null;
+      tip.style.display = spot ? "" : "none";
+      if (spot) tip.style.transform = `translate(${spot[0]}px, ${spot[1]}px) rotate(45deg)`;
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [side, step, current, patientOpen]);
+  }, [side, step, current, patientOpen, aside]);
 
-  if (mode === "wait") return null;
-  const lost = mode === "lost";
+  // La suite est à l'écran : on la montre. Sinon, on ramène au bon endroit.
+  const resume = () => {
+    const near = [current.target, ...(current.via ?? [])].some((s) => findTarget(s, null));
+    setAside(side, false);
+    if (!near || mode === "lost") router.push(current.home);
+  };
+
+  const count = <span className="tabular-nums">{t("count", { n: step + 1, total: GUIDE[side].length })}</span>;
+  const quit = (
+    <button type="button" onClick={() => skipGuide(side)} aria-label={t("skip")} title={t("skip")} className="-m-1.5 shrink-0 rounded-full p-2 text-muted hover:bg-app-bg hover:text-ink">
+      <X className="h-4 w-4" strokeWidth={2} />
+    </button>
+  );
+  const lit = mode === "target" || mode === "detour";
+  const pill = aside || mode === "lost";
+  if (!lit && !pill) return null;
   return (
-    <div className="pointer-events-none fixed inset-0 z-[80] overflow-hidden">
-      {!lost && (
-        <div ref={hole} className={`demo-guide-hole group absolute left-0 top-0 ${current.light ? "" : "demo-guide-dim"}`}>
-          <span className="demo-guide-ring absolute inset-0 rounded-[inherit]" />
-          <span className="demo-guide-tap absolute -bottom-3.5 right-1 h-7 w-7 rounded-full border-2 border-white bg-slate-950/40 shadow-md group-data-low:bottom-1" />
+    <div data-guide-ui className="pointer-events-none fixed inset-0 z-[80] overflow-hidden">
+      {lit && (
+        <div ref={hole} className="demo-guide-hole absolute left-0 top-0">
+          <span className={`demo-guide-ring absolute inset-0 rounded-[inherit] ${aside ? "demo-guide-calm" : ""}`} />
         </div>
       )}
-      <div
-        ref={bubble}
-        className={`pointer-events-auto absolute max-w-[calc(100vw-1.25rem)] rounded-2xl bg-ink p-4 text-white shadow-xl ${lost ? "w-[22rem] bottom-5 left-1/2 -translate-x-1/2 max-sm:bottom-[calc(5.75rem+env(safe-area-inset-bottom))]" : "left-0 top-0 w-72"}`}
-      >
-        <p role="status" className="text-[15px] font-medium leading-snug">
-          {lost ? t("lost") : mode === "detour" ? t(current.detour ? `${side}.${current.detour}` : "detour") : t(`${side}.${current.id}`)}
-        </p>
-        <div className="mt-2.5 flex items-center justify-between gap-3 whitespace-nowrap text-xs text-white/75">
-          <span className="tabular-nums">{t("count", { n: step + 1, total: GUIDE[side].length })}</span>
-          <span className="flex items-center gap-3">
-            <button type="button" onClick={() => skipGuide(side)} className="rounded py-1 underline-offset-2 hover:text-white hover:underline">
-              {t("skip")}
-            </button>
-            {lost && (
-              <button type="button" onClick={() => router.push(current.home)} className="rounded-full bg-amber-400 px-3 py-1.5 font-semibold text-slate-950 hover:bg-amber-300">
-                {t("resume")}
-              </button>
-            )}
-          </span>
+      {pill ? (
+        // Une fenêtre est ouverte : il est occupé, la pastille attend.
+        <div className="demo-guide-pill pointer-events-auto absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-surface py-1.5 pl-1.5 pr-3 text-xs text-muted max-sm:bottom-[calc(5.75rem+env(safe-area-inset-bottom))] [body:has([aria-modal=true])_&]:hidden">
+          <button type="button" onClick={resume} className="rounded-full bg-amber-400 px-3.5 py-2 font-semibold text-slate-950 hover:bg-amber-300">
+            {t("resume")}
+          </button>
+          {count}
+          {quit}
         </div>
-      </div>
+      ) : (
+        <div ref={bubble} className="demo-guide-bubble pointer-events-auto absolute left-0 top-0 w-64 max-w-[calc(100vw-1.25rem)] rounded-xl bg-surface p-3.5 text-ink">
+          <span ref={arrow} aria-hidden className="absolute left-0 top-0 h-3 w-3 rounded-[2px] bg-surface" style={{ display: "none" }} />
+          <div className="flex items-start justify-between gap-2">
+            <p role="status" className="text-[15px] font-medium leading-snug">
+              {mode === "detour" ? t(current.detour ? `${side}.${current.detour}` : "detour") : t(`${side}.${current.id}`)}
+            </p>
+            {quit}
+          </div>
+          <p className="mt-1.5 text-xs text-muted">{count}</p>
+        </div>
+      )}
     </div>
   );
 }
@@ -211,7 +269,7 @@ function GuideEnd({ side }: { side: GuideSide }) {
 }
 
 export default function DemoGuide({ side, state }: { side: GuideSide; state: GuideState }) {
-  if (state.status === "on") return createPortal(<GuidePointer key={`${side}-${state.step}`} side={side} step={state.step} />, document.body);
+  if (state.status === "on") return createPortal(<GuidePointer key={`${side}-${state.step}`} side={side} step={state.step} aside={!!state.aside} />, document.body);
   if (state.status === "end") return createPortal(<GuideEnd side={side} />, document.body);
   return null;
 }
