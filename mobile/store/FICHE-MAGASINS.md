@@ -1,6 +1,6 @@
 # EasyPhysio — fiches App Store et Google Play (prêtes à copier-coller)
 
-Préparé le 2026-11-08, notes aux testeurs (§6) mises à jour le 2026-12-28. Tout ce qui est ici se copie tel quel dans App Store Connect et dans la Google Play Console, une fois les comptes créés. Les éléments entre `[crochets]` sont à remplir par Philippe.
+Préparé le 2026-11-08, notes aux testeurs (§6) mises à jour le 2026-12-29. Tout ce qui est ici se copie tel quel dans App Store Connect et dans la Google Play Console, une fois les comptes créés. Les éléments entre `[crochets]` sont à remplir par Philippe.
 
 Images prêtes dans ce dossier :
 
@@ -200,15 +200,15 @@ How it works:
 
 Payments: nothing can be purchased in the app.
 - Physiotherapists use EasyPhysio for free. They have no subscription.
-- Patients currently have free access: we are in a pilot phase until 31 March 2027, no card is requested and nothing is charged. After that date, patients will pay for access on our website, together with their physiotherapist's own fee, which goes entirely to the physiotherapist (EasyPhysio takes no commission). The patient screens of the app show no offers, no payment button and no link to pay.
-- The physiotherapist's "Follow-up & billing" page shows what their patients pay on the website after the pilot, lets them set their own professional fee, and lets them open a Stripe account (in the phone's browser) to receive it. This is for receiving money; the physiotherapist buys nothing there.
+- Patients subscribe on our website, not in the app. New patients get one month free (a card is requested on the website at sign-up and charged only after that month, unless they cancel). After that they pay a monthly fee for access, plus their physiotherapist's own professional fee in the months when the physiotherapist updates their programme. That fee goes entirely to the physiotherapist (EasyPhysio takes no commission). The patient screens of the app show no offers, no payment button and no link to pay.
+- The physiotherapist's "Follow-up & billing" page shows what their patients pay on the website, lets them set their own professional fee, and lets them open a Stripe account (in the phone's browser) to receive it. This is for receiving money; the physiotherapist buys nothing there.
 
 EasyPhysio is not a medical device and does not diagnose. Health data is hosted in France.
 
 Contact: [name, phone, e-mail]
 ```
 
-**À revoir si l'appli est envoyée après le 31 mars 2027** (fin du pilote, `PATIENT_FREE_ACCESS_UNTIL` dans `lib/launchFlags.ts`) : le passage « Payments » ne sera plus exact. L'ancienne version citait la règle 3.1.3(f) d'Apple : retirée, car cette règle ne vise que la téléphonie par internet, le stockage en ligne, l'e-mail et l'hébergement web. Avant de faire payer les patients, vérifier si Apple exige son propre système de paiement pour l'accès utilisé dans l'appli (règles 3.1.1 et 3.1.3(b)).
+**Point ouvert avant l'envoi (2026-12-29).** Depuis le 2026-12-28, les nouveaux patients donnent leur carte sur le site et paient après un mois gratuit (`FIRST_MONTH_FREE_UNTIL` dans `lib/launchFlags.ts`). La question du paiement se pose donc dès maintenant, plus seulement après le 31 mars 2027. La règle 3.1.3(b) d'Apple permet d'utiliser dans l'appli un accès acheté sur le web **à condition qu'il soit aussi proposé en achat intégré** ; ce n'est pas notre cas. La règle 3.1.3(f) ne cite que la téléphonie par internet, le stockage en ligne, l'e-mail et l'hébergement web. Les honoraires du kiné sont un service rendu par un professionnel ; c'est l'accès à la plateforme (2,99 à 6,99 €) qui peut poser problème. Un refus est donc possible : Philippe doit choisir entre envoyer tel quel ou ajouter l'achat intégré. Après le 31 mars 2027, remplacer « one month free » par « one week free ».
 
 Les comptes de démonstration : les créer depuis `/admin` → comptes de test (kiné avec accès actif + patient avec un programme). Les mettre en français ou en anglais au choix ; le testeur Apple lit l'anglais, donc choisir **English** dans les réglages des deux comptes.
 

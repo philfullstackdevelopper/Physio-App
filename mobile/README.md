@@ -14,7 +14,7 @@ Outil : **Expo** (SDK 58), qui construit l'appli iPhone sur ses propres Mac, dan
 
 ---
 
-## Où on en est (2026-11-08)
+## Où on en est (2026-12-29)
 
 | Étape | Qui | État |
 |---|---|---|
@@ -22,12 +22,12 @@ Outil : **Expo** (SDK 58), qui construit l'appli iPhone sur ses propres Mac, dan
 | Icône et écran de démarrage | Claude | ✅ redessinés en vecteur à partir du logo du site (`assets/`, source `store/icons/easyphysio-icon.svg`) |
 | Textes des fiches, réponses confidentialité, notes pour les testeurs | Claude | ✅ `store/FICHE-MAGASINS.md` |
 | Captures d'écran App Store et Google Play, image de présentation Google | Claude | ✅ `store/screenshots/` |
-| 1. Créer la société (SIRET) | Philippe | ⏳ pas encore fait |
-| 2. Numéro D-U-N-S (gratuit, dnb.com, avec le SIREN) | Philippe | ⏳ 1 à 4 semaines après le SIRET |
-| 3. Compte **Apple Developer** en tant qu'**organisation** (99 $/an). Apple exige qu'une appli de santé soit publiée par une société, pas par un particulier (règle 5.1.1 ix). | Philippe | ⏳ ~1 semaine après le D-U-N-S |
-| 4. Compte **Google Play Console** en tant qu'organisation (25 $ une fois). Un compte d'organisation évite les 14 jours de test obligatoires avec 12 testeurs. | Philippe | ⏳ quelques jours après le D-U-N-S |
+| 1. Créer la société (SIRET) | Philippe | ✅ micro-entreprise, SIREN reçu le 2026-11-09 |
+| 2. Numéro D-U-N-S (gratuit, dnb.com, avec le SIREN) | Philippe | ✅ reçu le 2026-11-24 |
+| 3. Compte **Apple Developer** en tant qu'**organisation** (99 $/an). Apple exige qu'une appli de santé soit publiée par une société, pas par un particulier (règle 5.1.1 ix). | Philippe | ⏳ inscription acceptée par Apple le 2026-12-29 ; reste à accepter le contrat et payer |
+| 4. Compte **Google Play Console** en tant qu'organisation (25 $ une fois). Un compte d'organisation évite les 14 jours de test obligatoires avec 12 testeurs. | Philippe | ⏳ possible dès maintenant |
 | 5. Compte **Expo** gratuit (expo.dev) | Philippe | ⏳ 5 minutes, possible dès maintenant |
-| 6. Adresse e-mail de contact + trous des textes légaux (`[SIREN]`, `[email de contact]`…), ajout de l'appli, de PostHog et d'Expo dans la politique de confidentialité | Philippe (+ relecture juriste) | ⏳ dès que la société existe ; brouillon dans `store/FICHE-MAGASINS.md` §7 |
+| 6. Adresse e-mail de contact + trous des textes légaux (`[SIREN]`, `[email de contact]`…), ajout de l'appli, de PostHog et d'Expo dans la politique de confidentialité | Philippe (+ relecture juriste) | ✅ pages en ligne complètes (vérifié le 2026-12-28) |
 | 7. Deux comptes de démonstration pour les testeurs (kiné + patient avec programme) | Philippe, depuis `/admin` | ⏳ 2 minutes, juste avant la soumission |
 
 Sans attendre la société, avec un compte Expo, on peut déjà **essayer l'appli sur un téléphone Android** (commande « Essayer sur son téléphone » ci-dessous). Pour l'iPhone, il faut le compte Apple Developer.
@@ -75,11 +75,11 @@ Sans `APPLE_TEAM_ID` et `ANDROID_CERT_SHA256`, ces liens s'ouvrent simplement da
 
 Parcours choisi (Philippe, 2026-11-07, « comme Netflix ») : le patient scanne le QR code du kiné, s'inscrit (et, si son kiné fait payer son suivi, accepte le prix et enregistre sa carte) **sur le site**, puis télécharge l'appli et s'y connecte. L'appli ne montre jamais de prix, de bouton « payer » ni de phrase « payez sur le site » ; un patient non activé lit seulement « votre kiné peut vous aider ».
 
-Avec le modèle de facturation du 2026-11-01, il y a deux flux d'argent, tous les deux **hors de l'appli** :
-- **Kiné → EasyPhysio** : abonnement à un outil professionnel, acheté sur le site. Règle Apple 3.1.3 (f) : une appli gratuite qui accompagne un outil web payant n'a pas besoin d'achat intégré, tant qu'elle ne pousse pas à acheter.
-- **Patient → kiné** : honoraires du kiné pour son suivi (programme mensuel « hors nomenclature »), 0 % pour EasyPhysio. C'est le paiement d'un service rendu par un professionnel de santé, pas un contenu numérique vendu par EasyPhysio (règles 3.1.3 (d) et 3.1.5).
+Deux flux d'argent, tous les deux **hors de l'appli** (le kiné, lui, ne paie rien) :
+- **Patient → EasyPhysio** : l'accès à la plateforme, par abonnement sur le site, après un mois gratuit. C'est le point sensible : Apple peut demander que cet accès soit aussi vendu en achat intégré (règles 3.1.1 et 3.1.3 (b)).
+- **Patient → kiné** : ses honoraires, 0 % pour EasyPhysio. C'est le paiement d'un service rendu par un professionnel de santé, pas un contenu numérique.
 
-Le risque est plus faible qu'avec l'ancien modèle (accès patient payé à EasyPhysio), mais pas nul : un testeur peut estimer que l'accès patient est « débloqué » par un paiement fait ailleurs. Les arguments sont déjà dans les notes pour le testeur (`store/FICHE-MAGASINS.md` §6).
+Les faits sont décrits dans les notes pour le testeur (`store/FICHE-MAGASINS.md` §6).
 
 Second risque : Apple refuse parfois une appli qui « n'est qu'un site dans une appli » (règle 4.2). Nos réponses : notifications, Face ID, écran hors connexion, liens qui ouvrent l'appli, caméra pour filmer les exercices.
 
