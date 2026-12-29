@@ -83,6 +83,9 @@ function VendoredIllustration({
               // eslint-disable-next-line @next/next/no-img-element -- static local SVG, no next/image benefit
               <img
                 key={frame}
+                // Le premier dessin d'abord, la suite du mouvement ensuite : chaque
+                // exercice s'affiche sans attendre ses 8 images (Philippe, 2026-12-29).
+                fetchPriority={frame === 1 ? undefined : "low"}
                 src={`/exercise-illustrations/${slug}/anim-${frame}.svg`}
                 alt=""
                 loading={eager ? "eager" : "lazy"}
@@ -101,6 +104,7 @@ function VendoredIllustration({
         // eslint-disable-next-line @next/next/no-img-element -- static local SVG, no next/image benefit
         <img
           key={frame}
+          fetchPriority={frame === 1 ? undefined : "low"}
           src={`/exercise-illustrations/${slug}/frame-${frame}.svg`}
           alt=""
           loading={eager ? "eager" : "lazy"}

@@ -218,6 +218,7 @@ export default async function PatientDetailPage({ params, searchParams }: { para
     workoutSummaries[r.workout.id] ??= {
       id: r.workout.id,
       name: r.workout.name,
+      timesPerWeek: r.workout.times_per_week,
       conditionId: r.workout.condition_id ?? null,
       stage: r.workout.stage ?? null,
       isPatientCopy: r.workout.patient_id === id,

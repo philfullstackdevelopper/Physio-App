@@ -28,15 +28,22 @@ export default async function AccueilPatientPrototype() {
   created.setDate(created.getDate() - 24);
   const weeks = buildWeeks(created.toISOString(), now, locale);
 
-  // Séances fictives : quelques jours par semaine passée, une cette semaine.
+  // Séances fictives : les 3 séances prévues (lundi, mercredi, vendredi) chaque
+  // semaine passée, une seule cette semaine — comme le « 1/3 » de la carte.
+  const week = currentWeekNumber(weeks, now);
+  const sessionDays = weeks
+    .filter((w) => w.weekNumber < week)
+    .flatMap((w) => [0, 2, 4].map((offset) => {
+      const d = new Date(w.startISO);
+      d.setDate(d.getDate() + offset);
+      return d;
+    }));
+  sessionDays.push(new Date(weeks[week - 1].startISO));
   const dayDetails: Record<string, SessionDetail[]> = {};
-  for (const daysAgo of [22, 20, 17, 15, 13, 10, 8, 6, 1]) {
-    const d = new Date(now);
-    d.setDate(d.getDate() - daysAgo);
-    if (d.getTime() < created.getTime()) continue;
+  for (const d of sessionDays) {
     dayDetails[localDateKey(d)] = [
       {
-        logId: `demo-${daysAgo}`,
+        logId: `demo-${localDateKey(d)}`,
         workoutName: t("kneeL2"),
         time: "18:15",
         durationMinutes: 20,
@@ -48,7 +55,6 @@ export default async function AccueilPatientPrototype() {
   }
 
   const today = new Intl.DateTimeFormat(intlTag(locale), { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Paris" }).format(now);
-  const week = currentWeekNumber(weeks, now);
 
   return (
     <div className="flex min-h-screen flex-col bg-app-bg text-ink max-sm:bg-phone-bg sm:flex-row">
@@ -73,6 +79,7 @@ export default async function AccueilPatientPrototype() {
           decision={{ concerning: false, held: false }}
           weeks={weeks}
           dayDetails={dayDetails}
+          weekTargets={Object.fromEntries(weeks.map((w) => [w.startDateKey, 3]))}
           currentWeekNumber={week}
           pending={false}
         />

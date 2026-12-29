@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useTranslations } from "next-intl";
-import { ArrowRight, CalendarDays, Check, Home, MessageCircle, Settings, TrendingUp, Play, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CalendarDays, Check, Home, MessageCircle, Settings, TrendingUp, Play } from "lucide-react";
 import { LogoLockup } from "@/components/Logo";
 import ExerciseIllustration from "@/components/ExerciseIllustration";
 import { EXERCISE_ILLUSTRATION_MAP } from "@/lib/exercise/illustrationMap";
@@ -208,21 +208,20 @@ export function HomeScreen({ tap }: { tap: boolean }) {
         </div>
 
         {/* La frise, sans titre au-dessus (Philippe, 2026-10-07 : « la frise
-            parle d'elle-même ») : semaine en cours en vert, « Vous êtes ici ». */}
+            parle d'elle-même ») : semaine en cours en bleu
+            (verte et cochée une fois les 3 séances faites), « Vous êtes ici ». */}
         <div className="relative mt-8 flex">
           <span className="absolute -top-4 left-[30%] -translate-x-1/2 rounded-full bg-blue-600 px-1.5 py-px text-[7px] font-semibold text-white">{t("youAreHere")}</span>
           <div
-            className="flex h-[150px] w-[64%] shrink-0 flex-col items-center justify-center gap-1 bg-emerald-50 text-emerald-600 shadow-sm"
+            className="flex h-[150px] w-[64%] shrink-0 flex-col items-center justify-center gap-1 bg-blue-50 text-blue-700 shadow-sm"
             style={{ clipPath: "polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%)", borderRadius: 14 }}
           >
-            <span className="flex items-center gap-1 text-[14px] font-semibold">
-              {t("week", { n: 5 })} <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} />
-            </span>
+            <span className="text-[14px] font-semibold">{t("week", { n: 5 })}</span>
             <span className="text-[8px] opacity-90">{t("weekRange")}</span>
-            <span className="mt-1 text-[8px] font-medium">{t("sessionsDone")}</span>
+            <span className="mt-1 text-[8px] font-medium">{t("sessionsCount")}</span>
             <span className="mt-1.5 flex gap-0.5">
               {t("dayLetters").split("").map((d, i) => (
-                <span key={i} className={`flex h-3.5 w-3.5 items-center justify-center rounded-full text-[6px] font-semibold ${i === 0 ? "bg-emerald-500 text-white" : "border border-emerald-300 bg-white/60"}`}>
+                <span key={i} className={`flex h-3.5 w-3.5 items-center justify-center rounded-full text-[6px] font-semibold ${i === 0 ? "bg-emerald-500 text-white" : "border border-blue-200 bg-white/60"}`}>
                   {d}
                 </span>
               ))}

@@ -231,6 +231,7 @@
     "youAreHere": "You are here",
     "weekAria": "Week {n}, {range}{active, select, true {, sessions done} other {}}{current, select, true { — current week} other {}}",
     "sessionsDone": "Sessions done",
+    "sessionsPartial": "{done} of {target} sessions",
     "currentWeek": "Current week",
     "upcoming": "Coming up",
     "noSession": "No session",

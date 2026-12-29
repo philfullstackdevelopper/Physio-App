@@ -21,9 +21,10 @@ process.env.TZ ||= "Europe/Paris";
 // Next les sert avec « Cache-Control: max-age=0 » — le navigateur redemande
 // chaque dessin au serveur à chaque affichage, donc à chaque clic sur une
 // partie du corps dans les listes d'exercices (Philippe, 2026-10-02 : « les
-// images mettent plein de temps à s'actualiser »). Un jour de cache, puis
-// mise à jour en arrière-plan (stale-while-revalidate) si un dessin change.
-const ILLUSTRATION_CACHE = "public, max-age=86400, stale-while-revalidate=604800";
+// images mettent plein de temps à s'actualiser »). Une semaine de
+// cache, puis pendant un an le dessin déjà là s'affiche tout de suite et se met
+// à jour en arrière-plan (stale-while-revalidate) s'il a changé (2026-12-29).
+const ILLUSTRATION_CACHE = "public, max-age=604800, stale-while-revalidate=31536000";
 
 // Même réglage pour les autres fichiers de public/ dont le nom ne change pas
 // quand le contenu change (pas d'empreinte dans le nom) : vidéos de

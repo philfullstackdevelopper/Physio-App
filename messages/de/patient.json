@@ -231,6 +231,7 @@
     "youAreHere": "Sie sind hier",
     "weekAria": "Woche {n}, {range}{active, select, true {, Einheiten absolviert} other {}}{current, select, true {, aktuelle Woche} other {}}",
     "sessionsDone": "Absolvierte Einheiten",
+    "sessionsPartial": "{done} von {target} Einheiten",
     "currentWeek": "Aktuelle Woche",
     "upcoming": "Demnächst",
     "noSession": "Keine Einheit",

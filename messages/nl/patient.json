@@ -231,6 +231,7 @@
     "youAreHere": "Je bent hier",
     "weekAria": "Week {n}, {range}{active, select, true {, sessies gedaan} other {}}{current, select, true {, huidige week} other {}}",
     "sessionsDone": "Sessies gedaan",
+    "sessionsPartial": "{done} van {target} sessies",
     "currentWeek": "Huidige week",
     "upcoming": "Komt eraan",
     "noSession": "Geen sessie",

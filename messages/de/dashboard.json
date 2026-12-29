@@ -322,6 +322,7 @@
     "weekAria": "Woche {n}, {range}, {workout}",
     "ariaPain": ", starke Schmerzen gemeldet",
     "ariaDone": ", Einheiten absolviert",
+    "sessionsPartial": "{done} von {target} Einheiten",
     "ariaCurrentWeek": ", aktuelle Woche",
     "ariaToday": ", heute",
     "weekN": "Woche {n}",
