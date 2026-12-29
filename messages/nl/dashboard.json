@@ -322,6 +322,7 @@
     "weekAria": "Week {n}, {range}, {workout}",
     "ariaPain": ", hevige pijn gemeld",
     "ariaDone": ", sessies gedaan",
+    "sessionsPartial": "{done} van {target} sessies",
     "ariaCurrentWeek": ", huidige week",
     "ariaToday": ", vandaag",
     "weekN": "Week {n}",

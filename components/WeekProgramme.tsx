@@ -12,6 +12,7 @@ import { daysOfWeek, localDateKey, type WeekInfo } from "@/lib/patient/weeks";
 // réutilise exactement le même rendu sur la fiche patient.
 import { SegmentRow, runViewTransition as runSharedViewTransition, type SegmentItem, type VTStyle } from "@/components/WeekStrip";
 import { PHONE_FORMAT_QUERY } from "@/lib/phoneFormat";
+import { weekStatus, type WeekTargets } from "@/lib/patient/weekStatus";
 
 export interface SessionDetail {
   logId: string;
@@ -51,11 +52,15 @@ export function useIsPhone() {
 export default function WeekProgramme({
   weeks,
   dayDetails,
+  weekTargets = {},
   currentWeekNumber,
   pending = false,
 }: {
   weeks: WeekInfo[];
   dayDetails: Record<string, SessionDetail[]>;
+  /** Séances prévues chaque semaine, par lundi : la coche n'apparaît qu'une
+   *  fois toutes faites (Philippe, 2026-12-29). */
+  weekTargets?: WeekTargets;
   currentWeekNumber: number;
   /** Aucun programme attribué : le titre de la section annonce qu'il arrive,
    *  au lieu d'un bloc séparé au-dessus qui prenait trop de place (Philippe,
@@ -66,7 +71,8 @@ export default function WeekProgramme({
   const tc = useTranslations("patient.common");
   const locale = useLocale() as Locale;
   const loggedDateKeys = new Set(Object.keys(dayDetails).filter((k) => dayDetails[k].length > 0));
-  const weekHasActivity = (week: WeekInfo) => daysOfWeek(week, loggedDateKeys, locale).some((d) => d.hasSession);
+  const sessionsInWeek = (week: WeekInfo) =>
+    daysOfWeek(week, loggedDateKeys, locale).reduce((n, d) => n + (dayDetails[localDateKey(d.date)]?.length ?? 0), 0);
   const todayKey = localDateKey(new Date());
   const isPhone = useIsPhone();
 
@@ -174,29 +180,33 @@ export default function WeekProgramme({
 
   if (view === "strip") {
     const weekItems: SegmentItem[] = weeks.map((week) => {
-      const active = weekHasActivity(week);
+      const done = sessionsInWeek(week);
+      const target = weekTargets[week.startDateKey];
+      const status = weekStatus(done, target);
+      const partialLabel = status === "partial" ? t("sessionsPartial", { done, target }) : null;
       const isCurrent = week.weekNumber === currentWeekNumber;
       return {
         key: String(week.weekNumber),
-        tone: active ? "active" : isCurrent ? "current" : "default",
+        tone: status === "done" ? "active" : isCurrent ? "current" : "default",
         badge: isCurrent ? t("youAreHere") : undefined,
         viewTransitionName: `week-strip-${week.weekNumber}`,
         buttonRef: isCurrent ? currentCardRef : undefined,
         onClick: () => openWeek(week.weekNumber),
-        ariaLabel: t("weekAria", { n: week.weekNumber, range: week.rangeLabel, active: String(active), current: String(isCurrent) }),
+        ariaLabel: t("weekAria", { n: week.weekNumber, range: week.rangeLabel, active: String(status === "done"), current: String(isCurrent) }) + (partialLabel ? `, ${partialLabel}` : ""),
         content: (
           <>
             {/* « Semaine N » plutôt qu'un numéro seul, dates entre
                 parenthèses (Philippe, 2026-10-01). */}
             <span className="flex items-center gap-1.5 text-2xl font-semibold">
               {tc("weekN", { n: week.weekNumber })}
-              {active && <CheckCircle2 className="h-5 w-5" strokeWidth={2} />}
+              {status === "done" && <CheckCircle2 className="h-5 w-5" strokeWidth={2} />}
             </span>
             <span className="text-sm font-medium opacity-90 sm:text-xs">({week.rangeLabel})</span>
             {/* Téléphone : la carte est haute — une ligne d'état et les 7 jours
                 de la semaine en pastilles (vert = séance faite). */}
+            {partialLabel && <span className="mt-1 text-xs font-medium opacity-90 max-sm:hidden">{partialLabel}</span>}
             <span className="mt-3 text-sm font-medium opacity-90 sm:hidden">
-              {active ? t("sessionsDone") : isCurrent ? t("currentWeek") : week.weekNumber > currentWeekNumber ? t("upcoming") : t("noSession")}
+              {status === "done" ? t("sessionsDone") : partialLabel ? partialLabel : isCurrent ? t("currentWeek") : week.weekNumber > currentWeekNumber ? t("upcoming") : t("noSession")}
             </span>
             <span className="mt-4 flex gap-1 sm:hidden" aria-hidden>
               {daysOfWeek(week, loggedDateKeys, locale).map((d) => (

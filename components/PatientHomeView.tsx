@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import WavingHand from "@/components/WavingHand";
 import WeekProgramme, { type SessionDetail } from "@/components/WeekProgramme";
+import type { WeekTargets } from "@/lib/patient/weekStatus";
 import MountainScene from "@/components/MountainScene";
 import type { WeekInfo } from "@/lib/patient/weeks";
 
@@ -34,6 +35,8 @@ export interface PatientHomeViewProps {
   decision: { concerning: boolean; held: boolean };
   weeks: WeekInfo[];
   dayDetails: Record<string, SessionDetail[]>;
+  /** Séances prévues chaque semaine, par lundi. */
+  weekTargets?: WeekTargets;
   currentWeekNumber: number;
   pending: boolean;
 }
@@ -49,6 +52,7 @@ export default function PatientHomeView({
   decision,
   weeks,
   dayDetails,
+  weekTargets,
   currentWeekNumber,
   pending,
 }: PatientHomeViewProps) {
@@ -186,6 +190,7 @@ export default function PatientHomeView({
         <WeekProgramme
           weeks={weeks}
           dayDetails={dayDetails}
+          weekTargets={weekTargets}
           currentWeekNumber={currentWeekNumber}
           // « En attente » = aucune séance attribuée cette semaine — PAS
           // « pas de condition » : le kiné peut attribuer une séance sans

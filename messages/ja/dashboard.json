@@ -322,6 +322,7 @@
     "weekAria": "第{n}週、{range}、{workout}",
     "ariaPain": "、強い痛みの報告あり",
     "ariaDone": "、セッション実施",
+    "sessionsPartial": "{target}回中{done}回",
     "ariaCurrentWeek": " — 今週",
     "ariaToday": " — 今日",
     "weekN": "第{n}週",

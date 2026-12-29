@@ -199,6 +199,15 @@ const SEANCE_EXERCISES: string[][] = [
   ["Straight Leg Raise", "Glute Bridge", "Terminal Knee Extension (Band)", "Quad Set"],
 ];
 
+/** Séances fictives régulières, d'accord avec l'adhérence affichée (6 séances en
+ *  deux semaines = 100 % = 3 par semaine) : la frise montre alors 3/3, 2/3 ou 1/3. */
+function sampleHistory(patient: FichePatient): [number, number][] {
+  const last = patient.lastSessionDaysAgo ?? 1;
+  const perWeek = Math.min(3, Math.max(1, Math.round(patient.sessionCount / 2)));
+  const days = [0, 7, 14, 21, 28].flatMap((w) => [0, 2, 4].slice(0, perWeek).map((d) => last + w + d)).filter((d) => d < 30);
+  return days.map((d, i) => [d, i === 0 ? (patient.painLatest ?? 3) : i === 1 ? (patient.painPrevious ?? patient.painLatest ?? 3) : 3]);
+}
+
 /** `tStage` = traducteur de « exercise.stage » (libellés des phases). */
 export function mockFiche(t: DemoT, now = new Date(), patient?: FichePatient, tStage?: Tr, locale?: Locale) {
   const created = new Date(now.getTime() - (patient?.fresh ? 1 : 30) * DAY);
@@ -226,7 +235,7 @@ export function mockFiche(t: DemoT, now = new Date(), patient?: FichePatient, tS
   const history: (readonly [number, number])[] = patient
     ? patient.invited || patient.fresh
       ? []
-      : [[patient.lastSessionDaysAgo ?? 1, patient.painLatest ?? 3], [(patient.lastSessionDaysAgo ?? 1) + 2, patient.painPrevious ?? patient.painLatest ?? 3], [9, 3], [15, 3], [22, 2]]
+      : sampleHistory(patient)
     : [[1, 7], [3, 6], [8, 7], [10, 4], [15, 3], [17, 3], [22, 2], [24, 3]];
   const dayDetails: Record<string, SessionDetail[]> = {};
   for (const [daysAgo, pain] of history) {
@@ -246,7 +255,7 @@ export function mockFiche(t: DemoT, now = new Date(), patient?: FichePatient, tS
     dayDetails,
     assignments: patient?.fresh ? [] : [{ id: "r1", workoutId: "w1", weekStartDate: weeks[0].startDateKey, weekCount: null }],
     // Pathologie et phase de la séance : « Séance suivante » et le filtre « Par pathologie » de la démo.
-    workoutsById: { w1: { id: "w1", name: seanceName, exercises, conditionId: DEMO_CONDITION_IDS[patient?.conditionId ?? ""] ?? "c-genou", stage: "acute" } },
+    workoutsById: { w1: { id: "w1", name: seanceName, timesPerWeek: 3, exercises, conditionId: DEMO_CONDITION_IDS[patient?.conditionId ?? ""] ?? "c-genou", stage: "acute" } },
     patientConditionId: DEMO_CONDITION_IDS[patient?.conditionId ?? ""] ?? "c-genou",
     patientStage: "acute" as const,
     bodyParts: demoBodyParts(t),

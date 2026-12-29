@@ -7,6 +7,7 @@ import { requirePatientAccess } from "@/lib/patient/requirePatientAccess";
 import { loadPatientHome } from "@/lib/patient/home-data";
 import { buildWeeks, currentWeekNumber, localDateKey } from "@/lib/patient/weeks";
 import type { SessionDetail } from "@/components/WeekProgramme";
+import { weekTargetsFor } from "@/lib/patient/weekStatus";
 import PatientHomeView, { type ProgrammeCard } from "@/components/PatientHomeView";
 import { loadUnpaidReviews } from "@/lib/billing/feeNotes";
 import { nativeAppPlatform } from "@/lib/app/nativeAppServer";
@@ -136,6 +137,7 @@ export default async function PatientDashboard() {
       decision={home.decision}
       weeks={weeks}
       dayDetails={dayDetails}
+      weekTargets={weekTargetsFor(weeks.map((w) => w.startDateKey), home.assignments)}
       currentWeekNumber={currentWeekNumber(weeks)}
       pending={!home.activeWorkout}
     />

@@ -65,7 +65,7 @@ export function applyDemoForm(form: HTMLFormElement, submitter: HTMLElement | nu
   const picked = base.addableWorkouts.find((w) => w.id === workoutId);
   const source: KineWorkoutSummary | undefined =
     now.workoutsById[workoutId] ??
-    (picked && { id: picked.id, name: picked.name, exercises: picked.exercises ?? [], conditionId: picked.conditionId, stage: picked.stage });
+    (picked && { id: picked.id, name: picked.name, exercises: picked.exercises ?? [], timesPerWeek: picked.timesPerWeek, conditionId: picked.conditionId, stage: picked.stage });
   if (!source) return null;
   const removed = new Set(data.getAll("remove_ids"));
   const added = data
