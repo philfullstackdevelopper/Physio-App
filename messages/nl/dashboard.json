@@ -390,6 +390,15 @@
     "body": "{greeting}\n\nEr is iets nieuws in je EasyPhysio-account.\n\nLog hier in om het te bekijken:\n{url}\n\nJe krijgt dit bericht hooguit één keer per dag, alleen als er iets verandert.\n\nHet team van EasyPhysio\nhttps://easyphysio.fr",
     "whatsapp": "{greeting}\n\nEr is iets nieuws in je EasyPhysio-account. Bekijk het hier:\n{url}"
   },
+  "firstPaymentReminder": {
+    "subject": "Je eerste betaling aan EasyPhysio: {date}",
+    "hello": "Hallo,",
+    "helloName": "Hallo {name},",
+    "body": "{greeting}\n\nJe gratis proefperiode bij EasyPhysio loopt bijna af. De eerste betaling van {amount} wordt op {date} afgeschreven van de kaart die je hebt opgeslagen.\n\n{after}\n\nWil je doorgaan, dan hoef je niets te doen. Zo niet, zeg dan op vóór {date} en er wordt niets afgeschreven:\n{url}\n\nDit bedrag is voor de toegang tot de app. Een eventueel tarief van je fysiotherapeut staat daar los van.\n\nVragen? Beantwoord gewoon deze e-mail.\n\nHet team van EasyPhysio\nhttps://easyphysio.fr",
+    "converted": "Het bedrag wordt omgerekend naar de valuta van je kaart.",
+    "noCommitment": "Daarna wordt elke maand hetzelfde bedrag afgeschreven. Je kunt altijd stoppen.",
+    "commitment": "Daarna wordt elke maand hetzelfde bedrag afgeschreven. Je contractperiode van {months} maanden begint bij deze eerste betaling."
+  },
   "sessionReminder": {
     "subject": "Je oefensessie staat klaar",
     "hello": "Hallo,",

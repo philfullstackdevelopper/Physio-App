@@ -390,6 +390,15 @@
     "body": "{greeting}\n\nEasyPhysioのアカウントに新しいお知らせがあります。\n\n確認するには、こちらからログインしてください。\n{url}\n\nこのメールは、変更があった場合にのみ、1日に最大1回お送りします。\n\nEasyPhysioチーム\nhttps://easyphysio.fr",
     "whatsapp": "{greeting}\n\nEasyPhysioのアカウントに新しいお知らせがあります。こちらからご確認ください。\n{url}"
   },
+  "firstPaymentReminder": {
+    "subject": "EasyPhysioの最初のお支払い日：{date}",
+    "hello": "こんにちは。",
+    "helloName": "{name}さん、こんにちは。",
+    "body": "{greeting}\n\nEasyPhysioの無料お試し期間がまもなく終了します。最初のお支払い{amount}は、{date}に、ご登録のカードから引き落とされます。\n\n{after}\n\nこのまま続ける場合、お手続きは不要です。続けない場合は、{date}より前に解約すれば請求されません：\n{url}\n\nこの金額はアプリの利用料です。担当の理学療法士の料金がある場合は、別途かかります。\n\nご質問は、このメールにそのままご返信ください。\n\nEasyPhysioチーム\nhttps://easyphysio.fr",
+    "converted": "金額はカードの通貨に換算されます。",
+    "noCommitment": "その後は毎月同じ金額が引き落とされます。いつでも解約できます。",
+    "commitment": "その後は毎月同じ金額が引き落とされます。{months}か月の契約期間は、この最初のお支払い日から始まります。"
+  },
   "sessionReminder": {
     "subject": "今週のセッションが残っています",
     "hello": "こんにちは。",
