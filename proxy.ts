@@ -46,6 +46,15 @@ export default clerkMiddleware(async (auth, req) => {
     return withHostRules(NextResponse.redirect(new URL("/apres-connexion", req.url)), host);
   }
 
+  // Appli ouverte sans être connecté : l'écran « Je suis kinésithérapeute /
+  // Je suis patient » du site mobile (Philippe, 2026-12-30), avec « Déjà un
+  // compte ? Se connecter » en bas, plutôt que le formulaire de connexion nu.
+  // Vrais chargements de page seulement : pas l'arrivée juste après connexion.
+  if (isPage && req.nextUrl.pathname === "/apres-connexion" && !req.nextUrl.search && nativePlatformFromUserAgent(req.headers.get("user-agent"))) {
+    const { userId } = await auth();
+    if (!userId) return withHostRules(NextResponse.redirect(new URL("/signup", req.url)), host);
+  }
+
   // Already signed in and asking for the login page (any « Se connecter »
   // link): go straight to the app instead of flashing Clerk's <SignIn> while
   // it notices the session and forwards (Philippe, 2026-10-02 — confusing for
