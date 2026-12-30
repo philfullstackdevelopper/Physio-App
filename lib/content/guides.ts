@@ -5019,13 +5019,17 @@ export const GUIDES: Guide[] = [
     audience: "kine",
     tool: "fami",
     published: "2026-12-09",
-    updated: "2026-12-27",
+    updated: "2026-12-30",
     text: {
       fr: {
         title: "FAMI kiné 2026 : montants, indicateurs et dates de déclaration",
         seoTitle: "FAMI kiné 2026 : jusqu'à 1 115 €, indicateurs et dates",
         summary: "Le FAMI du kiné verse 490 € par an si les 5 indicateurs obligatoires sont remplis, plus 100 € pour l'exercice coordonné, 175 € pour des appareils connectés et 350 € pour la vidéotransmission, soit jusqu'à 1 115 €. Pour l'année 2026, la déclaration sur amelipro est ouverte du 11 janvier au 1er mars 2027, et le paiement arrive au deuxième trimestre 2027.",
         faq: [
+          {
+            q: "Mon logiciel n'est pas à jour au 31 décembre 2026 : ai-je perdu le FAMI ?",
+            a: "Non. L'Assurance maladie laisse un mois de plus, jusqu'au 31 janvier 2027, pour mettre à jour le logiciel SESAM-Vitale et envoyer au moins une facture conforme. Le délai est écrit dans son guide du FAMI 2026.",
+          },
           {
             q: "Quel est le montant du FAMI pour un kiné en 2026 ?",
             a: "490 € si les cinq indicateurs obligatoires sont remplis. Les options ajoutent 100 €, 175 € et 350 €, soit 1 115 € au maximum.",
@@ -5076,7 +5080,7 @@ export const GUIDES: Guide[] = [
               columns: ["Indicateur", "Ce qui est demandé pour 2026"],
               rows: [
                 ["Logiciel compatible DMP", "Un logiciel métier homologué, pas le seul accès au DMP par internet"],
-                ["Version SESAM-Vitale", "Version 1.40 addendum 8 au 31 décembre 2026, avec au moins une facture conforme"],
+                ["Version SESAM-Vitale", "Version 1.40 addendum 8 et au moins une facture conforme, avec un délai jusqu'au 31 janvier 2027"],
                 ["SCOR", "Au moins un envoi d'ordonnance scannée"],
                 ["Télétransmission", "Au moins 70 % de feuilles de soins électroniques"],
                 ["Messagerie sécurisée", "Une adresse de messagerie sécurisée de santé"],
@@ -5109,8 +5113,9 @@ export const GUIDES: Guide[] = [
             table: {
               columns: ["Date", "Ce qui se passe"],
               rows: [
-                ["31 décembre 2026", "Fin de la période évaluée, logiciel à jour"],
+                ["31 décembre 2026", "Fin de la période évaluée"],
                 ["11 janvier 2027", "Ouverture de la déclaration sur amelipro"],
+                ["31 janvier 2027", "Dernier jour pour mettre à jour le logiciel SESAM-Vitale et envoyer une facture conforme"],
                 ["1er mars 2027", "Fermeture de la déclaration"],
                 ["Deuxième trimestre 2027", "Versement par la caisse"],
               ],
@@ -5156,6 +5161,10 @@ export const GUIDES: Guide[] = [
         title: "FAMI 2026 for French physios: amounts, indicators, deadlines",
         summary: "France's FAMI pays physios €490 a year if the 5 mandatory indicators are met, plus €100 for coordinated care, €175 for connected devices and €350 for video equipment: up to €1,115. For 2026, the amelipro declaration is open from 11 January to 1 March 2027, and payment comes in the second quarter of 2027.",
         faq: [
+          {
+            q: "My software is not up to date on 31 December 2026: have I lost the grant?",
+            a: "No. French health insurance allows one more month, until 31 January 2027, to update the SESAM-Vitale software and send at least one compliant claim. The extra time is written in its 2026 FAMI guide.",
+          },
           {
             q: "How much is FAMI for a physio in 2026?",
             a: "€490 if all five mandatory indicators are met. The options add €100, €175 and €350, for a maximum of €1,115.",
@@ -5208,7 +5217,7 @@ export const GUIDES: Guide[] = [
               columns: ["Indicator", "What is required for 2026"],
               rows: [
                 ["DMP-compatible software", "Approved practice software, not just web access to the shared record"],
-                ["SESAM-Vitale version", "Version 1.40 addendum 8 by 31 December 2026, with at least one compliant claim"],
+                ["SESAM-Vitale version", "Version 1.40 addendum 8 and at least one compliant claim, with extra time until 31 January 2027"],
                 ["SCOR", "At least one scanned prescription sent"],
                 ["Electronic claims", "At least 70% of claims sent electronically"],
                 ["Secure messaging", "A secure health messaging address"],
@@ -5241,8 +5250,9 @@ export const GUIDES: Guide[] = [
             table: {
               columns: ["Date", "What happens"],
               rows: [
-                ["31 December 2026", "End of the assessed period, software up to date"],
+                ["31 December 2026", "End of the assessed period"],
                 ["11 January 2027", "Declaration opens on amelipro"],
+                ["31 January 2027", "Last day to update the SESAM-Vitale software and send one compliant claim"],
                 ["1 March 2027", "Declaration closes"],
                 ["Second quarter of 2027", "Payment by the insurance"],
               ],
@@ -8541,7 +8551,7 @@ export const GUIDES: Guide[] = [
     slug: "lexique-kine-abreviations",
     audience: "kine",
     published: "2026-12-16",
-    updated: "2026-12-27",
+    updated: "2026-12-30",
     text: {
       fr: {
         title: "Lexique kiné : AMK, NGAP, IFD, FSE, SCOR, ADRi… les sigles expliqués",
@@ -8664,7 +8674,7 @@ export const GUIDES: Guide[] = [
               columns: ["Sigle", "Signification", "Repère 2026"],
               rows: [
                 ["CARPIMKO", "Caisse de retraite et de prévoyance des kinés libéraux", "Voir le [calculateur CARPIMKO](/guides/cotisation-carpimko-kine)"],
-                ["PASS", "Plafond annuel de la Sécurité sociale", "48 060 €"],
+                ["PASS", "Plafond annuel de la Sécurité sociale", "48 060 € en 2026, 48 900 € en 2027"],
                 ["ASV", "Avantage social vieillesse, retraite des conventionnés", "671 €, dont 447 € payés par l'Assurance maladie, plus une part proportionnelle"],
                 ["CNOMK", "Conseil national de l'Ordre des kinés", "[Cotisation](/guides/cotisation-ordre-kine) de 280 € en libéral"],
               ],
@@ -8683,6 +8693,10 @@ export const GUIDES: Guide[] = [
           {
             label: "Base de remboursement et tarif de responsabilité, service-public.gouv.fr (vérifié le 1er octobre 2026)",
             url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F165",
+          },
+          {
+            label: "Plafond de la Sécurité sociale 2027, service-public.gouv.fr (lu le 30 décembre 2026)",
+            url: "https://www.service-public.gouv.fr/particuliers/actualites/A15386",
           },
           {
             label: "Cotisations selon les revenus, CARPIMKO",
@@ -8811,7 +8825,7 @@ export const GUIDES: Guide[] = [
               columns: ["Acronym", "Meaning", "2026 figure"],
               rows: [
                 ["CARPIMKO", "Pension and disability fund for self-employed physios", "See the [CARPIMKO calculator](/guides/cotisation-carpimko-kine)"],
-                ["PASS", "Annual social security ceiling", "€48,060"],
+                ["PASS", "Annual social security ceiling", "€48,060 in 2026, €48,900 in 2027"],
                 ["ASV", "Extra pension for state-contracted physios", "€671, of which the insurance pays €447, plus a proportional share"],
                 ["CNOMK", "National council of physiotherapists", "[Fee](/guides/cotisation-ordre-kine) of €280 when self-employed"],
               ],
@@ -8830,6 +8844,10 @@ export const GUIDES: Guide[] = [
           {
             label: "Reference rate, service-public.gouv.fr, in French (checked on 1 October 2026)",
             url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F165",
+          },
+          {
+            label: "Social security ceiling for 2027, service-public.gouv.fr, in French (read on 30 December 2026)",
+            url: "https://www.service-public.gouv.fr/particuliers/actualites/A15386",
           },
           {
             label: "Contributions by income, CARPIMKO, in French",
