@@ -9,6 +9,7 @@ import DemoIntentField from "@/components/DemoIntentField";
 import SubmitButton from "@/components/SubmitButton";
 import { instructorCountry } from "@/lib/billing/countries";
 import { checkProfessionalId, professionalIdRule } from "@/lib/instructor/professionalId";
+import { HEARD_FROM } from "@/lib/analytics/signupSource";
 import { WAITLIST_HREF } from "@/lib/launchFlags";
 
 const fieldClass =
@@ -139,6 +140,22 @@ export default function SignupOnboardingView({
                   <span>{t("joinTitle", { name: invite.name })}</span>
                 </label>
               )}
+
+              {/* Facultatif (2026-12-30) : compté sans nom, jamais enregistré sur la fiche. */}
+              <label>
+                <span className="text-sm font-medium text-slate-700">{t("heardLabel")}</span>
+                <span className="relative block">
+                  <select name="heard_from" defaultValue="" className={`${fieldClass} appearance-none pr-10`}>
+                    <option value="">{t("heardChoose")}</option>
+                    {HEARD_FROM.map((h) => (
+                      <option key={h} value={h}>
+                        {t(`heard.${h}`)}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown aria-hidden className="pointer-events-none absolute bottom-3.5 right-3.5 h-4 w-4 text-slate-500 short:bottom-3" strokeWidth={1.75} />
+                </span>
+              </label>
 
               {/* Désactivé pendant l'envoi : pas de double clic (audit du 2026-11-10). */}
               <SubmitButton

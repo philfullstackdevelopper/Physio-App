@@ -11,7 +11,7 @@ export type TrackedEvent =
   | "demo_inscription" // « Créer mon compte » dans la démo { espace, depuis: "pastille" | "fin_visite" | "fenetre" | "carte" | "guide" }
   | "demo_invitation" // invitation à créer un compte { espace, forme: "fenetre" | "carte", suite: "affichee" | "fermee" }
   | "demo_guide" // visite guidée { espace, etape, numero, action: "vue" | "passee" | "finie" } — étape par étape, pour voir où l'on décroche
-  | "inscription_commencee" // /signup/kine : premier geste dans le formulaire { moyen: "email" | "google" }
+  | "inscription_commencee" // /signup/kine : premier geste dans le formulaire { moyen: "email" | "google", source, site, page } (signupSource.ts)
   | "seance_creee"
   | "seance_modifiee"
   | "seance_ajustee_patient"

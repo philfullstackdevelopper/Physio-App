@@ -1,6 +1,6 @@
 import ClientRedirect from "@/app/apres-connexion/ClientRedirect";
 import { cookies } from "next/headers";
-import { currentUser } from "@clerk/nextjs/server";
+import { clerkClient, currentUser } from "@clerk/nextjs/server";
 import { resolveAppUserId } from "@/lib/auth/user-map";
 import { createClient } from "@/lib/supabase/server";
 import { rppsInUse, setInstructorStatus, setInstructorRppsVerified } from "@/lib/db/admin";
@@ -17,6 +17,7 @@ function autoApprovable(c: PendingCabinet): boolean {
   return professionalIdAutoApproves(c.country, c.professionalId);
 }
 import { trackServer } from "@/lib/analytics/serverTrack";
+import { parseSignupSource } from "@/lib/analytics/signupSource";
 import { alertKineSignup } from "@/lib/alerts/discord";
 
 const PENDING_CABINET_COOKIE = "pending_cabinet";
@@ -53,6 +54,16 @@ async function applyCabinetChoice(appId: string, c: PendingCabinet): Promise<voi
     console.error("finalize : cabinet non enregistré", e);
   }
 }
+
+/** Jamais bloquant : au pire, la catégorie reste sur le compte Clerk. */
+async function forgetProvenance(clerkId: string): Promise<void> {
+  try {
+    await (await clerkClient()).users.updateUserMetadata(clerkId, { unsafeMetadata: { provenance: null } });
+  } catch (e) {
+    console.error("finalize : provenance non effacée", e);
+  }
+}
+
 // Page technique : rien à référencer dans les moteurs de recherche.
 export const metadata = { robots: { index: false, follow: false } };
 
@@ -167,7 +178,16 @@ async function destination(): Promise<string> {
       return (`/connection-error?next=${encodeURIComponent("/signup/finalize")}`);
     }
 
-    await trackServer("kine_compte_cree", { cabinet_saisi: !!pendingCabinet, mode_cabinet: pendingCabinet?.mode ?? "aucun" });
+    // Origine de l'inscription : comptée sans nom, puis effacée du compte Clerk.
+    const provenance = parseSignupSource(user.unsafeMetadata?.provenance);
+    await Promise.all([
+      trackServer("kine_compte_cree", {
+        cabinet_saisi: !!pendingCabinet,
+        mode_cabinet: pendingCabinet?.mode ?? "aucun",
+        ...(provenance ?? { source: "inconnue" }),
+      }),
+      user.unsafeMetadata?.provenance !== undefined && forgetProvenance(user.id),
+    ]);
     if (!pendingCabinet) await alertKineSignup("compte_cree", { name: fullName });
     // Badge « RPPS vérifié » : écrit par le serveur (migration 0063).
     if (rppsVerified && verification?.status === "verified") await setInstructorRppsVerified(appId, verification.verifiedAt);

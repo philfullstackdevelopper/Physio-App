@@ -10,6 +10,7 @@ import { joinCabinetByInvite } from "@/lib/db/cabinets";
 import { CABINET_INVITE_COOKIE, parseInviteCookie } from "@/lib/cabinet/inviteCookie";
 import { friendlyDbError } from "@/lib/format/dbError";
 import { trackServer } from "@/lib/analytics/serverTrack";
+import { parseHeardFrom } from "@/lib/analytics/signupSource";
 import { alertKineSignup } from "@/lib/alerts/discord";
 import { instructorCountry, isCountryEnabled } from "@/lib/billing/countries";
 import { isDemoIntent } from "@/lib/signup/demoIntent";
@@ -75,7 +76,7 @@ export async function saveInstructorOnboarding(formData: FormData) {
   }
   cookieStore.delete(CABINET_INVITE_COOKIE);
 
-  await trackServer("kine_inscription_terminee", { etape: "nom_pays" });
+  await trackServer("kine_inscription_terminee", { etape: "nom_pays", connu_par: parseHeardFrom(formData.get("heard_from")) });
   await alertKineSignup("terminee", { name: fullName });
   // Page de passage (chargement complet) plutôt qu'une navigation interne
   // vers /dashboard, qui pouvait laisser un écran blanc (2026-11-04).

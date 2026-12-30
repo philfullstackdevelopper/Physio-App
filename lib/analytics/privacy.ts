@@ -115,6 +115,14 @@ export function scrubEvent<T extends { properties?: Props; $set?: Props; $set_on
   if (!event || !isTrackedPath(pathname)) return null;
   for (const bag of [event.properties, event.$set, event.$set_once]) {
     if (!bag) continue;
+    // Vitesse (web vitals) : pages vitrine seulement, et seulement les chiffres
+    // (le détail « _event » contient l'adresse complète).
+    const vitals = Object.keys(bag).filter((k) => k.startsWith("$web_vitals_"));
+    if (vitals.length) {
+      const url = String(bag.$current_url ?? "");
+      if (!URL.canParse(url) || !isMarketingPath(new URL(url).pathname)) return null;
+      for (const k of vitals) if (k.endsWith("_event")) delete bag[k];
+    }
     for (const k of URL_PROPS) if (typeof bag[k] === "string") bag[k] = scrubUrl(bag[k] as string);
     for (const k of PATH_PROPS) {
       const v = bag[k];
