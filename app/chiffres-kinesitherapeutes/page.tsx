@@ -4,6 +4,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import GuidesShell, { GuideCta } from "@/components/GuidesShell";
 import JsonLd from "@/components/JsonLd";
 import KineStatsExplorer from "@/components/KineStatsExplorer";
+import { FEES_NATIONAL, FEES_SORTED, KINE_FEES } from "@/lib/content/kineFees";
+import { DEPS, depSlug } from "@/lib/content/kineStats";
 import { findGuide } from "@/lib/content/guides";
 import { articleLd, breadcrumbLd, faqLd, graph } from "@/lib/seo/structuredData";
 import { siteConfig } from "@/lib/site";
@@ -17,9 +19,11 @@ const PATH = "/chiffres-kinesitherapeutes";
 const CSV = "/donnees/kines-par-departement-2026.csv";
 const PNG = "/donnees/carte-kines-par-departement-2026.png";
 const SVG = "/donnees/carte-kines-par-departement-2026.svg";
+const FEES_CSV = "/donnees/honoraires-kines-par-departement-2025.csv";
 const SOURCES = [
   { key: "srcDrees", url: "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/la-demographie-des-professionnels-de-sante-depuis-2012/" },
   { key: "srcInsee", url: "https://www.insee.fr/fr/statistiques/8721456" },
+  { key: "srcFees", url: "https://data.ameli.fr/explore/dataset/honoraires/" },
 ] as const;
 
 export async function generateMetadata() {
@@ -39,12 +43,15 @@ export default async function KineStatsPage() {
   const url = `${siteConfig.url}${localizedHref(PATH, locale)}`;
   const faq = [1, 2, 3, 4].map((i) => ({ question: t(`q${i}`), answer: t(`a${i}`) }));
   const facts = [1, 2, 3, 4].map((i) => ({ value: t(`fact${i}Value`), label: t(`fact${i}Label`) }));
-  const related = ["prix-seance-kine", "cotation-kine-ngap-2026", "ordonnance-kine-validite-nombre-seances"].flatMap((slug) => {
+  const related = ["salaire-kine", "prix-seance-kine", "cotation-kine-ngap-2026", "ordonnance-kine-validite-nombre-seances"].flatMap((slug) => {
     const guide = findGuide(slug);
     return guide ? [{ href: localizedHref(`/guides/${slug}`, locale), title: guide.text[locale].title }] : [];
   });
   related.push({ href: localizedHref("/presse", locale), title: (await getTranslations("home.press"))("title") });
   const link = "font-medium text-blue-700 underline underline-offset-4 hover:text-blue-900";
+  const n = (v: number) => v.toLocaleString(locale === "fr" ? "fr-FR" : "en-GB");
+  const salary = findGuide("salaire-kine");
+  const feeRows = (codes: string[]) => codes.flatMap((c) => DEPS.filter((d) => d.code === c));
   return (
     <GuidesShell>
       <JsonLd
@@ -65,7 +72,7 @@ export default async function KineStatsPage() {
             spatialCoverage: "France",
             isBasedOn: SOURCES.map((s) => s.url),
             creator: { "@type": "Organization", "@id": `${siteConfig.url}/#organisation`, name: siteConfig.name, url: siteConfig.url },
-            distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${siteConfig.url}${CSV}` }],
+            distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${siteConfig.url}${CSV}` }, { "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${siteConfig.url}${FEES_CSV}` }],
           },
           faqLd(faq),
         )}
@@ -97,12 +104,50 @@ export default async function KineStatsPage() {
           ))}
         </section>
 
+        <section className="mt-14">
+          <h2 className="font-display text-2xl font-semibold text-slate-900">{t("feesTitle")}</h2>
+          <p className="mt-4 max-w-3xl leading-relaxed text-slate-700">{t("feesIntro", { national: n(FEES_NATIONAL[0]) })}</p>
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
+            {([["feesTop", FEES_SORTED.slice(0, 10)], ["feesLow", FEES_SORTED.slice(-10).reverse()]] as const).map(([key, codes]) => (
+              <div key={key} className="overflow-x-auto rounded-2xl border border-slate-200/70 bg-white shadow-sm">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-slate-600">
+                    <tr>
+                      <th scope="col" className="px-3 py-2.5 text-left font-medium">{t(key)}</th>
+                      <th scope="col" className="px-3 py-2.5 text-right font-medium">{t("colFees")}</th>
+                      <th scope="col" className="px-3 py-2.5 text-right font-medium">{t("colExtra")}</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 tabular-nums">
+                    {feeRows(codes).map((d) => (
+                      <tr key={d.code}>
+                        <th scope="row" className="px-3 py-2.5 text-left font-medium">
+                          <Link href={localizedHref(`${PATH}/${depSlug(d)}`, locale)} prefetch={false} className={link}>{d.code === "20" ? "Corse" : d.name}</Link>
+                        </th>
+                        <td className="px-3 py-2.5 text-right font-medium text-slate-900">{n(KINE_FEES[d.code][0])}</td>
+                        <td className="px-3 py-2.5 text-right">{n(KINE_FEES[d.code][1])}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ))}
+          </div>
+          {salary && (
+            <p className="mt-5 max-w-3xl leading-relaxed text-slate-700">
+              {t("feesNote")}{" "}
+              <Link href={localizedHref("/guides/salaire-kine", locale)} prefetch={false} className={link}>{salary.text[locale].title}</Link>.
+            </p>
+          )}
+        </section>
+
         <section className="mt-14 max-w-3xl">
           <h2 className="font-display text-2xl font-semibold text-slate-900">{t("reuseTitle")}</h2>
           <p className="mt-4 leading-relaxed text-slate-700">{t("reuseBody")}</p>
           <ul className="mt-5 flex flex-wrap gap-3">
             {[
               [CSV, t("dlCsv")],
+              [FEES_CSV, t("dlFees")],
               [PNG, t("dlPng")],
               [SVG, t("dlSvg")],
             ].map(([href, label]) => (

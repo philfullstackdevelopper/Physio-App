@@ -526,8 +526,27 @@
       "allDeps": "Voir la carte et le tableau des {total} départements",
       "sourceNote": "Sources : DREES, La démographie des professionnels de santé (RPPS, publié le 2 juillet 2026, Licence Ouverte 2.0) ; Insee, estimations de population au 1er janvier 2026. Densités calculées par EasyPhysio. Corse regroupée (2A et 2B).",
       "reuse": "Ces chiffres sont libres de réutilisation en citant la source : « DREES (RPPS) et Insee, calcul EasyPhysio, easyphysio.fr ».",
-      "listTitle": "Les chiffres par département"
-    }
+      "listTitle": "Les chiffres par département",
+      "feesTitle": "Honoraires d'un kiné libéral : {name} ({code})",
+      "feesAbove": "En 2025, un kiné libéral du département a encaissé en moyenne {fees} € d'honoraires sans dépassement. C'est {feesGap} % de plus que la moyenne nationale ({feesNational} €), et le {feesRank} rang sur {total}.",
+      "feesBelow": "En 2025, un kiné libéral du département a encaissé en moyenne {fees} € d'honoraires sans dépassement. C'est {feesGap} % de moins que la moyenne nationale ({feesNational} €), et le {feesRank} rang sur {total}.",
+      "feesSame": "En 2025, un kiné libéral du département a encaissé en moyenne {fees} € d'honoraires sans dépassement, presque autant que la moyenne nationale ({feesNational} €). C'est le {feesRank} rang sur {total}.",
+      "feesExtra": "Les dépassements ajoutent {extra} € en moyenne (France : {extraNational} €). Attention, ce n'est pas un salaire : il reste à payer les cotisations, le loyer et le matériel.",
+      "colFees": "Honoraires 2025",
+      "kineGuidesTitle": "Pour les kinés du département",
+      "faq3q": "Combien gagne un kiné libéral : {name} ({code}) ?",
+      "faq3a": "Aucun revenu net n'est publié par département. Le chiffre officiel le plus proche est celui des honoraires : {fees} € en moyenne en 2025, avant charges, contre {feesNational} € en France. Après charges, un kiné libéral gagnait en moyenne 51 100 € par an en 2021 (DREES, France entière).",
+      "feesSource": "Honoraires : Assurance Maladie, data.ameli.fr, année 2025, lu le 30 décembre 2026."
+    },
+    "feesTitle": "Combien encaisse un kiné libéral selon le département ?",
+    "feesIntro": "En moyenne {national} € d'honoraires sans dépassement en 2025, avant charges. L'Eure-et-Loir arrive en tête, les Hautes-Alpes en dernier. L'Eure-et-Loir est aussi l'un des départements les moins dotés en kinés, et les Hautes-Alpes le mieux doté.",
+    "feesTop": "Les 10 plus élevés",
+    "feesLow": "Les 10 plus bas",
+    "colFees": "Honoraires moyens",
+    "colExtra": "Dépassements",
+    "feesNote": "Paris est à part : 64 816 € d'honoraires sans dépassement, mais 29 888 € de dépassements en moyenne. Pour passer des honoraires au revenu, lisez",
+    "dlFees": "Honoraires par département (CSV)",
+    "srcFees": "Assurance Maladie : honoraires des professionnels de santé libéraux, année 2025"
   },
   "kineCall": {
     "metaTitle": "Réserver un premier appel de 10 minutes",

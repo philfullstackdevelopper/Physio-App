@@ -530,8 +530,27 @@
       "allDeps": "See the map and table of all {total} départements",
       "sourceNote": "Sources: DREES, La démographie des professionnels de santé (RPPS, published 2 July 2026, Licence Ouverte 2.0); Insee population estimates at 1 January 2026. Densities calculated by EasyPhysio. Corsica grouped (2A and 2B).",
       "reuse": "These figures are free to reuse with the source: “DREES (RPPS) and Insee, EasyPhysio calculation, easyphysio.fr”.",
-      "listTitle": "Figures by département"
-    }
+      "listTitle": "Figures by département",
+      "feesTitle": "What a self-employed physio bills: {name} ({code})",
+      "feesAbove": "In 2025 a self-employed physio here billed {fees} euros on average at standard rates. That is {feesGap}% above the national average ({feesNational} euros), {feesRank} out of {total}.",
+      "feesBelow": "In 2025 a self-employed physio here billed {fees} euros on average at standard rates. That is {feesGap}% below the national average ({feesNational} euros), {feesRank} out of {total}.",
+      "feesSame": "In 2025 a self-employed physio here billed {fees} euros on average at standard rates, almost the same as the national average ({feesNational} euros). It ranks {feesRank} out of {total}.",
+      "feesExtra": "Extra fees add {extra} euros on average (France: {extraNational} euros). This is not a salary: social contributions, rent and equipment still have to be paid.",
+      "colFees": "Fees 2025 (€)",
+      "kineGuidesTitle": "For physios in the area",
+      "faq3q": "How much does a self-employed physio earn: {name} ({code})?",
+      "faq3a": "No net income is published by department. The closest official figure is fees: {fees} euros on average in 2025, before expenses, against {feesNational} euros in France. After expenses, a self-employed physio earned 51,100 euros a year on average in 2021 (DREES, whole of France).",
+      "feesSource": "Fees: French health insurance, data.ameli.fr, 2025, read on 30 December 2026."
+    },
+    "feesTitle": "How much does a self-employed physio bill in each department?",
+    "feesIntro": "On average {national} euros at standard rates in 2025, before expenses. Eure-et-Loir comes first and Hautes-Alpes last. Eure-et-Loir is also one of the departments with the fewest physios per inhabitant, and Hautes-Alpes has the most.",
+    "feesTop": "The 10 highest",
+    "feesLow": "The 10 lowest",
+    "colFees": "Average fees (€)",
+    "colExtra": "Extra fees (€)",
+    "feesNote": "Paris stands apart: 64,816 euros at standard rates, but 29,888 euros in extra fees on average. To go from fees to income, read",
+    "dlFees": "Fees by department (CSV)",
+    "srcFees": "French health insurance: fees of self-employed health professionals, 2025"
   },
   "kineCall": {
     "metaTitle": "Book a free 10-minute call for physiotherapists",

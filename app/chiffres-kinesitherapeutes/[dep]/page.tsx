@@ -5,6 +5,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import GuidesShell, { GuideCta } from "@/components/GuidesShell";
 import JsonLd from "@/components/JsonLd";
 import { DEPS, DEP_PATHS, NATIONAL, densityColor, depPopulation, depRank, depSlug, findDep, pathsBox, type DepStat } from "@/lib/content/kineStats";
+import { FEES_NATIONAL, KINE_FEES, feesGap, feesRank } from "@/lib/content/kineFees";
 import { findGuide } from "@/lib/content/guides";
 import { guideText } from "@/lib/content/guideText";
 import { breadcrumbLd, faqLd, graph } from "@/lib/seo/structuredData";
@@ -17,6 +18,7 @@ import { bilingualAlternates, localizedHref } from "@/lib/i18n/localizedPaths";
 // « manque de kinés Oise »… Chaque page n'a que des chiffres propres à son
 // département (effectif, densité, rang, évolution, région, voisins de densité),
 // tirés de lib/content/kineStats.ts ; textes : home.json, home.kineStats.dep.
+// Honoraires 2025 par département : lib/content/kineFees.ts (2026-12-30).
 // Ne rien y écrire qui ne vienne pas de ces données (pas de zonage, pas de délais chiffrés).
 const BASE = "/chiffres-kinesitherapeutes";
 type Props = { params: Promise<{ dep: string }> };
@@ -94,14 +96,19 @@ export default async function DepPage({ params }: Props) {
   const near = sorted.slice(Math.max(0, rank - 3), rank + 2).filter((x) => x.code !== d.code);
 
   const kind = d.density < 100 ? "patientLow" : d.density >= NATIONAL.density * 1.2 ? "patientHigh" : "patientMid";
-  const guides = ["kine-sans-ordonnance-acces-direct", "remboursement-seance-kine", "exercices-kine-a-la-maison", "prix-seance-kine"]
-    .map((s) => findGuide(s))
-    .filter((x) => !!x)
-    .map((x) => ({ slug: x.slug, title: guideText(x, locale).title }));
+  const guideLinks = (slugs: string[]) =>
+    slugs.map((s) => findGuide(s)).filter((x) => !!x).map((x) => ({ slug: x.slug, title: guideText(x, locale).title }));
+  const guides = guideLinks(["kine-sans-ordonnance-acces-direct", "ordonnance-kine-validite-nombre-seances", "prix-seance-kine", "remboursement-seance-kine", "exercices-kine-a-la-maison"]);
+  // Ces pages parlent de kinés : elles mènent aussi aux guides que les kinés cherchent (2026-12-30).
+  const kineGuides = guideLinks(["salaire-kine", "forfait-fami-kine", "cotisation-ordre-kine", "comparatif-logiciel-exercices-kine"]);
+  const [feesAvg, extraAvg] = KINE_FEES[d.code];
+  const fGap = feesGap(d.code);
+  const fees = { ...base, fees: n(feesAvg), extra: n(extraAvg), feesNational: n(FEES_NATIONAL[0]), extraNational: n(FEES_NATIONAL[1]), feesGap: Math.abs(fGap), feesRank: ord(feesRank(d.code)), total };
 
   const faq = [
     { question: t("faq1q", base), answer: t("faq1a", { ...base, lib: n(d.libDensity, 1), n2017: n(d.n2017) }) },
     { question: t("faq2q", base), answer: t(above ? "faq2aAbove" : "faq2aBelow", cmp) },
+    { question: t("faq3q", fees), answer: t("faq3a", fees) },
   ];
   const facts = [
     { value: n(d.n2026), label: t("factCount") },
@@ -166,6 +173,20 @@ export default async function DepPage({ params }: Props) {
           </p>
         </section>
 
+        <section className="mt-12 max-w-3xl">
+          <h2 className={h2}>{t("feesTitle", fees)}</h2>
+          <p className={p}>{t(fGap === 0 ? "feesSame" : fGap > 0 ? "feesAbove" : "feesBelow", fees)}</p>
+          <p className={p}>{t("feesExtra", fees)}</p>
+          <h3 className="mt-6 font-semibold text-slate-900">{t("kineGuidesTitle")}</h3>
+          <ul className="mt-3 space-y-2">
+            {kineGuides.map((x) => (
+              <li key={x.slug}>
+                <Link href={localizedHref(`/guides/${x.slug}`, locale)} className={link}>{x.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section className="mt-12">
           <h2 className={h2}>{t("regionTitle", { region: d.region })}</h2>
           <p className={`${p} max-w-3xl`}>{region.length > 1 ? t("regionRank", { rank: ord(regionRank), count: region.length }) : t("regionAlone", { region: d.region })}</p>
@@ -179,13 +200,14 @@ export default async function DepPage({ params }: Props) {
               </svg>
             )}
             <div className="overflow-x-auto rounded-2xl border border-slate-200/70 bg-white shadow-sm">
-              <table className="w-full min-w-[28rem] text-sm">
+              <table className="w-full min-w-[34rem] text-sm">
                 <thead className="bg-slate-50 text-slate-600">
                   <tr>
                     <th scope="col" className="px-3 py-2.5 text-left font-medium">{t("colDep")}</th>
                     <th scope="col" className="px-3 py-2.5 text-right font-medium">{t("colCount")}</th>
                     <th scope="col" className="px-3 py-2.5 text-right font-medium">{t("colDensity")}</th>
                     <th scope="col" className="px-3 py-2.5 text-right font-medium">{t("colGrowth")}</th>
+                    <th scope="col" className="px-3 py-2.5 text-right font-medium">{t("colFees")}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 tabular-nums">
@@ -198,6 +220,7 @@ export default async function DepPage({ params }: Props) {
                       <td className="px-3 py-2.5 text-right">{n(x.n2026)}</td>
                       <td className="px-3 py-2.5 text-right font-medium text-slate-900">{n(x.density, 1)}</td>
                       <td className="px-3 py-2.5 text-right">{pct(growth(x))}</td>
+                      <td className="px-3 py-2.5 text-right">{n(KINE_FEES[x.code][0])}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -244,7 +267,7 @@ export default async function DepPage({ params }: Props) {
           <p>
             <Link href={localizedHref(BASE, locale)} className={link}>{t("allDeps", { total })}</Link>
           </p>
-          <p className="mt-4">{t("sourceNote")}</p>
+          <p className="mt-4">{t("sourceNote")} {t("feesSource")}</p>
           <p className="mt-2">{t("reuse")}</p>
         </section>
 

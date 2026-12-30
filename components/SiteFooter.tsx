@@ -60,6 +60,7 @@ const MAIN_GUIDES = {
     "forfait-fami-kine",
     "kine-tiers-payant",
     "remboursement-seance-kine",
+    "salaire-kine",
   ],
   en: [
     "comparatif-logiciel-exercices-kine",

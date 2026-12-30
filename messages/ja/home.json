@@ -530,8 +530,27 @@
       "allDeps": "全{total}県の地図と表を見る",
       "sourceNote": "出典：DREES「La démographie des professionnels de santé」（RPPS、2026年7月2日公表、Licence Ouverte 2.0）、2026年1月1日時点のInsee推計人口。密度はEasyPhysio算出。コルシカは2Aと2Bを合算。",
       "reuse": "出典「DREES (RPPS) and Insee, EasyPhysio calculation, easyphysio.fr」を明記すれば、これらの数値は自由に再利用できます。",
-      "listTitle": "県別の数値"
-    }
+      "listTitle": "県別の数値",
+      "feesTitle": "開業理学療法士の診療報酬：{name}（{code}）",
+      "feesAbove": "2025年、この県の開業理学療法士が受け取った標準料金の報酬は平均{fees}ユーロです。全国平均（{feesNational}ユーロ）より{feesGap}％高く、{total}県中{feesRank}位です。",
+      "feesBelow": "2025年、この県の開業理学療法士が受け取った標準料金の報酬は平均{fees}ユーロです。全国平均（{feesNational}ユーロ）より{feesGap}％低く、{total}県中{feesRank}位です。",
+      "feesSame": "2025年、この県の開業理学療法士が受け取った標準料金の報酬は平均{fees}ユーロで、全国平均（{feesNational}ユーロ）とほぼ同じです。{total}県中{feesRank}位です。",
+      "feesExtra": "追加料金は平均{extra}ユーロです（フランス全体：{extraNational}ユーロ）。これは給与ではありません。ここから社会保険料、家賃、機材費を支払います。",
+      "colFees": "報酬 2025年",
+      "kineGuidesTitle": "この県の理学療法士の方へ",
+      "faq3q": "開業理学療法士の収入はいくらですか：{name}（{code}）",
+      "faq3a": "県別の手取り収入は公表されていません。最も近い公式の数字は報酬額で、2025年は経費を引く前で平均{fees}ユーロ、フランス全体では{feesNational}ユーロです。経費を引いた後の収入は、2021年に平均で年51,100ユーロでした（DREES、フランス全体）。",
+      "feesSource": "報酬：フランス健康保険、data.ameli.fr、2025年、2026年12月30日閲覧。"
+    },
+    "feesTitle": "How much does a self-employed physio bill in each department?",
+    "feesIntro": "On average {national} euros at standard rates in 2025, before expenses. Eure-et-Loir comes first and Hautes-Alpes last. Eure-et-Loir is also one of the departments with the fewest physios per inhabitant, and Hautes-Alpes has the most.",
+    "feesTop": "The 10 highest",
+    "feesLow": "The 10 lowest",
+    "colFees": "Average fees (€)",
+    "colExtra": "Extra fees (€)",
+    "feesNote": "Paris stands apart: 64,816 euros at standard rates, but 29,888 euros in extra fees on average. To go from fees to income, read",
+    "dlFees": "Fees by department (CSV)",
+    "srcFees": "French health insurance: fees of self-employed health professionals, 2025"
   },
   "kineCall": {
     "metaTitle": "初回の10分通話を予約",

@@ -9705,6 +9705,10 @@ export const GUIDES: Guide[] = [
             a: "Aucune statistique officielle ne sépare les kinés du sport des autres. Un salaire affiché pour cette spécialité est donc une estimation. Demandez d'où elle vient.",
           },
           {
+            q: "Qui gagne le plus, un kiné ou un infirmier ?",
+            a: "En libéral, l'infirmier : 57 100 € par an en moyenne, contre 51 100 € pour le kiné. Les médianes vont dans le même sens, 49 600 € contre 43 500 €. Chiffres DREES, revenus 2021, charges déduites.",
+          },
+          {
             q: "Un kiné gagne-t-il plus en libéral ou à l'hôpital ?",
             a: "Le libéral gagne plus en moyenne, mais les deux chiffres ne se comparent pas directement. Le salaire hospitalier est un brut, avec congés payés et arrêts maladie. En libéral, une semaine sans patients est une semaine sans recettes.",
           },
@@ -9768,6 +9772,43 @@ export const GUIDES: Guide[] = [
             },
           },
           {
+            heading: "Et dans votre département ?",
+            paragraphs: [
+              "L'écart est plus net à cette échelle. Entre l'Eure-et-Loir et les Hautes-Alpes, il y a 50 629 € d'honoraires par an. Voici les cinq départements les plus hauts et les cinq plus bas en 2025, avant charges.",
+              "Le vôtre n'y est pas ? Les [chiffres de chaque département](/chiffres-kinesitherapeutes) donnent ses honoraires, son nombre de kinés et son rang.",
+            ],
+            table: {
+              columns: ["Département", "Honoraires sans dépassement", "Dépassements"],
+              rows: [
+                ["Eure-et-Loir", "113 563 €", "196 €"],
+                ["Corse", "111 230 €", "8 €"],
+                ["Seine-Saint-Denis", "109 147 €", "6 696 €"],
+                ["Mayotte", "108 274 €", "0 €"],
+                ["Nièvre", "107 387 €", "268 €"],
+                ["Haute-Savoie", "66 944 €", "1 017 €"],
+                ["Loire-Atlantique", "66 914 €", "132 €"],
+                ["Savoie", "65 226 €", "65 €"],
+                ["Paris", "64 816 €", "29 888 €"],
+                ["Hautes-Alpes", "62 934 €", "46 €"],
+              ],
+            },
+          },
+          {
+            heading: "Combien de séances pour quel chiffre d'affaires ?",
+            paragraphs: [
+              "Un calcul simple, avec la séance de lombalgie à 17,88 € et 45 semaines travaillées. C'est ce que le cabinet encaisse, pas ce qui reste. Vos actes n'ont pas tous ce tarif : refaites le calcul avec votre propre moyenne.",
+            ],
+            table: {
+              columns: ["Séances par semaine", "Encaissé par semaine", "Encaissé par an"],
+              rows: [
+                ["40", "715 €", "32 184 €"],
+                ["60", "1 073 €", "48 276 €"],
+                ["80", "1 430 €", "64 368 €"],
+                ["100", "1 788 €", "80 460 €"],
+              ],
+            },
+          },
+          {
             heading: "Quel est le salaire d'un kiné à l'hôpital public ?",
             paragraphs: [
               "Il suit une grille nationale. Le passage d'un échelon à l'autre dépend de l'ancienneté. Les primes s'ajoutent : demandez leur montant à l'établissement avant de signer, elles ne sont pas dans la grille.",
@@ -9812,7 +9853,7 @@ export const GUIDES: Guide[] = [
             url: "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/ods_revenu-liberal-des-medecins-liberaux_prod2022/",
           },
           {
-            label: "Assurance Maladie : honoraires des professionnels de santé libéraux par région, 2025 (lu le 30/12/2026)",
+            label: "Assurance Maladie : honoraires des professionnels de santé libéraux par région et département, 2025 (lu le 30/12/2026)",
             url: "https://data.ameli.fr/explore/dataset/honoraires/",
           },
           {
@@ -9847,6 +9888,10 @@ export const GUIDES: Guide[] = [
           {
             q: "How much does a sports physio earn in France?",
             a: "No official statistics separate sports physios from the others. Any salary quoted for that speciality is an estimate. Ask where it comes from.",
+          },
+          {
+            q: "Who earns more in France, a physio or a nurse?",
+            a: "In self-employed practice, the nurse: €57,100 a year on average against €51,100 for the physio. Medians point the same way, €49,600 against €43,500. Health ministry figures, 2021 income, after expenses.",
           },
           {
             q: "Does private practice pay more than a hospital?",
@@ -9908,6 +9953,43 @@ export const GUIDES: Guide[] = [
                 ["Pays de la Loire", "€72,915", "€135"],
                 ["Brittany", "€69,465", "€413"],
                 ["France, overseas included", "€85,729", "€2,443"],
+              ],
+            },
+          },
+          {
+            heading: "And in each department?",
+            paragraphs: [
+              "The gap is wider at this scale. Between Eure-et-Loir and Hautes-Alpes there is €50,629 a year in fees. These are the five highest and five lowest departments in 2025, before expenses.",
+              "Yours is not listed? The [figures for every department](/chiffres-kinesitherapeutes) give its fees, its number of physios and its rank.",
+            ],
+            table: {
+              columns: ["Department", "Standard-rate fees", "Extra fees"],
+              rows: [
+                ["Eure-et-Loir", "€113,563", "€196"],
+                ["Corsica", "€111,230", "€8"],
+                ["Seine-Saint-Denis", "€109,147", "€6,696"],
+                ["Mayotte", "€108,274", "€0"],
+                ["Nièvre", "€107,387", "€268"],
+                ["Haute-Savoie", "€66,944", "€1,017"],
+                ["Loire-Atlantique", "€66,914", "€132"],
+                ["Savoie", "€65,226", "€65"],
+                ["Paris", "€64,816", "€29,888"],
+                ["Hautes-Alpes", "€62,934", "€46"],
+              ],
+            },
+          },
+          {
+            heading: "How many sessions for what turnover?",
+            paragraphs: [
+              "A simple calculation, with a low back pain session at €17.88 and 45 working weeks. This is what the practice takes in, not what is left. Not every session has this rate, so redo the sum with your own average.",
+            ],
+            table: {
+              columns: ["Sessions a week", "Taken in per week", "Taken in per year"],
+              rows: [
+                ["40", "€715", "€32,184"],
+                ["60", "€1,073", "€48,276"],
+                ["80", "€1,430", "€64,368"],
+                ["100", "€1,788", "€80,460"],
               ],
             },
           },
