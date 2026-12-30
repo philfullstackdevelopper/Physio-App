@@ -144,6 +144,7 @@
     "disputed": "Betaling betwist bij de bank"
   },
   "suivi": {
+    "backToApp": "Terug naar de app",
     "_review": "Conceptvertaling: moet vóór de lancering door een jurist worden gecontroleerd",
     "kineFallback": "je fysio",
     "kineFallbackCap": "Je fysio",
@@ -232,11 +233,21 @@
     "trialLine": "Tijdens de proefperiode van {days} dagen wordt niets afgeschreven: herinnering op {reminder}, eerste betaling op {first}, tot dan altijd opzegbaar."
   },
   "appAccess": {
+    "waitText": "Je inschrijving is voltooid. Je programma verschijnt hier zodra je fysio het heeft gekozen.",
+    "emailTitle": "Laatste stap: bekijk je e-mail",
+    "emailText": "Je programma staat klaar. We sturen naar {email} wat je nodig hebt om je toegang te activeren. Kom daarna hier terug.",
+    "emailSent": "E-mail verzonden. Kijk ook in je spammap.",
+    "emailFailed": "De e-mail is niet verzonden. Probeer het over een paar minuten opnieuw.",
+    "emailResend": "E-mail opnieuw sturen",
+    "emailSending": "Verzenden…",
+    "emailDone": "Klaar",
+    "openOffers": "Doorgaan",
+    "mailSubject": "Je EasyPhysio-programma staat klaar",
+    "mailBody": "Hallo{name},\n\nJe oefenprogramma staat klaar. Kies op deze pagina je abonnement om het te openen:\n{url}\n\n{trial}Log in met hetzelfde e-mailadres en wachtwoord als in de app. Ga daarna terug naar de app: daar staat je programma.\n\nHet team van EasyPhysio\nhttps://easyphysio.fr",
+    "mailTrial": "De eerste {days} dagen zijn gratis. Je kaart is nodig, maar er wordt niets afgeschreven voor het einde van de proefperiode, en je kunt tot die tijd altijd stoppen.",
     "activeTitle": "Je toegang is actief",
-    "inactiveTitle": "Je toegang is nog niet geactiveerd",
     "activeUntil": "Je programma met {kineName} blijft beschikbaar tot {date}.",
     "activeText": "Je programma met {kineName} is beschikbaar.",
-    "inactiveText": "{kineName} heeft je uitgenodigd voor EasyPhysio. Je toegang moet worden geactiveerd voordat je met je programma begint: je fysio kan helpen.",
     "myProgramme": "Mijn programma",
     "settings": "Instellingen en gegevens"
   },

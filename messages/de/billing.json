@@ -144,6 +144,7 @@
     "disputed": "Zahlung bei der Bank angefochten"
   },
   "suivi": {
+    "backToApp": "Zurück zur App",
     "_review": "Draft translation: needs review by a lawyer before launch",
     "kineFallback": "Ihr Physio",
     "kineFallbackCap": "Ihr Physio",
@@ -232,11 +233,21 @@
     "trialLine": "Während der {days}-tägigen Testphase wird nichts abgebucht: Erinnerung am {reminder}, erste Zahlung am {first}, bis dahin jederzeit kündbar."
   },
   "appAccess": {
+    "waitText": "Ihre Registrierung ist abgeschlossen. Ihr Programm erscheint hier, sobald Ihr Physio es ausgewählt hat.",
+    "emailTitle": "Letzter Schritt: Prüfen Sie Ihre E-Mails",
+    "emailText": "Ihr Programm ist bereit. Wir senden Ihnen an {email}, was Sie zum Aktivieren Ihres Zugangs brauchen. Kommen Sie danach hierher zurück.",
+    "emailSent": "E-Mail gesendet. Schauen Sie auch im Spam-Ordner nach.",
+    "emailFailed": "Die E-Mail wurde nicht gesendet. Versuchen Sie es in einigen Minuten erneut.",
+    "emailResend": "E-Mail erneut senden",
+    "emailSending": "Wird gesendet…",
+    "emailDone": "Erledigt",
+    "openOffers": "Weiter",
+    "mailSubject": "Ihr EasyPhysio-Programm ist bereit",
+    "mailBody": "Guten Tag{name},\n\nIhr Übungsprogramm ist bereit. Wählen Sie auf dieser Seite Ihren Tarif, um es zu öffnen:\n{url}\n\n{trial}Melden Sie sich mit derselben E-Mail-Adresse und demselben Passwort wie in der App an. Kehren Sie danach in die App zurück: Dort finden Sie Ihr Programm.\n\nDas EasyPhysio-Team\nhttps://easyphysio.fr",
+    "mailTrial": "Die ersten {days} Tage sind kostenlos. Ihre Karte wird benötigt, aber vor Ende der Testphase wird nichts abgebucht, und Sie können sie bis dahin jederzeit beenden.",
     "activeTitle": "Ihr Zugang ist aktiv",
-    "inactiveTitle": "Ihr Zugang ist noch nicht aktiviert",
     "activeUntil": "Ihr Programm bei {kineName} bleibt bis {date} verfügbar.",
     "activeText": "Ihr Programm bei {kineName} ist verfügbar.",
-    "inactiveText": "{kineName} hat Sie zu EasyPhysio eingeladen. Ihr Zugang muss aktiviert werden, bevor Sie Ihr Programm starten: Ihr Physio kann helfen.",
     "myProgramme": "Mein Programm",
     "settings": "Einstellungen und Daten"
   },

@@ -22,7 +22,9 @@ import { loadUnpaidReviews } from "@/lib/billing/feeNotes";
 import SuiviView from "./SuiviView";
 import AppAccessNotice from "./AppAccessNotice";
 import ReviewPaymentNotice from "./ReviewPaymentNotice";
+import { headers } from "next/headers";
 import { nativeAppPlatform } from "@/lib/app/nativeAppServer";
+import { phoneFromUserAgent, storeLinks } from "@/lib/app/storeLinks";
 
 // « Mon suivi » côté patient : choisir, voir ou résilier sa formule
 // (modèle définitif du 2026-11-04 : accès 6,99 / 3,99 / 2,99 € selon l'engagement
@@ -97,12 +99,15 @@ export default async function SuiviPage({
     return (
       <AppAccessNotice
         active={!required}
+        programmeReady={(assignedCount ?? 0) > 0}
+        email={user.email}
         kineName={(kine?.full_name as string | null) ?? t("kineFallbackCap")}
         until={endsAt}
       />
     );
   }
 
+  const appPhone = phoneFromUserAgent((await headers()).get("user-agent"));
   // Honoraires du kiné refusés ou à valider par la banque : bouton « Payer ».
   const unpaid = await loadUnpaidReviews(supabase, user.id);
   const kineName = (kine?.full_name as string | null) ?? t("kineFallback");
@@ -139,6 +144,7 @@ export default async function SuiviPage({
       kineReady={kineReady}
       required={required}
       programmeReady={(assignedCount ?? 0) > 0}
+      appInstallable={!!appPhone && !!storeLinks()[appPhone]}
       paymentNotice={
         unpaid.length > 0 || priceNotice ? (
           <div className="space-y-3">

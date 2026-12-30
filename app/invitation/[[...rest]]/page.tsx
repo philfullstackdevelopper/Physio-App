@@ -1,5 +1,10 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { clerkAcceptUrl } from "@/lib/app/inviteLink";
+import { phoneFromUserAgent, storeLinks } from "@/lib/app/storeLinks";
+import InstallStep from "./InstallStep";
 import { ArrowLeft } from "lucide-react";
 import { SignIn, SignUp } from "@clerk/nextjs";
 import { brandedHeaderTitle } from "@/lib/clerk/brandedTitle";
@@ -24,9 +29,20 @@ export const metadata = { robots: { index: false, follow: false } };
 export default async function PatientInvitationPage({
   searchParams,
 }: {
-  searchParams: Promise<{ kine?: string; __clerk_status?: string; __clerk_ticket?: string }>;
+  searchParams: Promise<{ invite?: string; kine?: string; __clerk_status?: string; __clerk_ticket?: string }>;
 }) {
   const params = await searchParams;
+  const native = await nativeAppPlatform();
+  // Lien de notre e-mail (lib/app/inviteLink.ts) : sur téléphone, l'appli
+  // d'abord ; sinon Clerk, qui ramène ici avec son ticket.
+  if (params.invite && !params.__clerk_ticket) {
+    const next = clerkAcceptUrl(params.invite, process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
+    if (!next) redirect("/login");
+    const phone = native ? null : phoneFromUserAgent((await headers()).get("user-agent"));
+    const store = phone && storeLinks()[phone];
+    if (!phone || !store) redirect(next);
+    return <InstallStep store={{ phone, url: store }} ticket={params.invite} browserUrl={next} />;
+  }
   // Le nom du kiné vient de l'adresse du lien, que n'importe qui peut écrire
   // (audit du 2026-10-08) : on ne l'affiche que s'il ressemble à un nom —
   // lettres, espaces, tirets, apostrophes, 60 caractères au plus, aucun
@@ -50,7 +66,7 @@ export default async function PatientInvitationPage({
   // EXISTE déjà (lien du mail recliqué après avoir créé son mot de passe).
   // Il faut alors le formulaire de connexion, pas celui d'inscription.
   const accountExists = params.__clerk_status === "sign_in";
-  const appElements = (await nativeAppPlatform()) ? nativeAppClerkElements : {};
+  const appElements = native ? nativeAppClerkElements : {};
   const t = await getTranslations("auth.invitation");
   const tShared = await getTranslations("auth.shared");
   const tKine = await getTranslations("auth.signupKine");

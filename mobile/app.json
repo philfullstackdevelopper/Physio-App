@@ -41,7 +41,12 @@
           "autoVerify": true,
           "data": [
             { "scheme": "https", "host": "easyphysio.fr", "pathPrefix": "/login" },
-            { "scheme": "https", "host": "easyphysio.fr", "pathPrefix": "/patient" },
+            { "scheme": "https", "host": "easyphysio.fr", "path": "/patient" },
+            { "scheme": "https", "host": "easyphysio.fr", "pathPrefix": "/patient/messages" },
+            { "scheme": "https", "host": "easyphysio.fr", "pathPrefix": "/patient/programme" },
+            { "scheme": "https", "host": "easyphysio.fr", "pathPrefix": "/patient/progres" },
+            { "scheme": "https", "host": "easyphysio.fr", "pathPrefix": "/invitation" },
+            { "scheme": "https", "host": "easyphysio.fr", "pathPrefix": "/rejoindre/" },
             { "scheme": "https", "host": "easyphysio.fr", "pathPrefix": "/dashboard" }
           ],
           "category": ["BROWSABLE", "DEFAULT"]

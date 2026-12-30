@@ -144,6 +144,7 @@
     "disputed": "Payment disputed with the bank"
   },
   "suivi": {
+    "backToApp": "Back to the app",
     "_review": "Draft translation — needs review by a lawyer before launch",
     "kineFallback": "your physio",
     "kineFallbackCap": "Your physio",
@@ -232,11 +233,21 @@
     "trialLine": "Nothing is charged during the {days}-day trial: reminder on {reminder}, first payment on {first}, cancel any time until then."
   },
   "appAccess": {
+    "waitText": "Your sign-up is complete. Your programme will appear here as soon as your physio has chosen it.",
+    "emailTitle": "Last step: check your email",
+    "emailText": "Your programme is ready. We’re sending what you need to activate your access to {email}. Come back here afterwards.",
+    "emailSent": "Email sent. Check your junk folder too.",
+    "emailFailed": "The email didn’t go out. Try again in a few minutes.",
+    "emailResend": "Send the email again",
+    "emailSending": "Sending…",
+    "emailDone": "I’ve done it",
+    "openOffers": "Continue",
+    "mailSubject": "Your EasyPhysio programme is ready",
+    "mailBody": "Hello{name},\n\nYour exercise programme is ready. To open it, choose your plan on this page:\n{url}\n\n{trial}Sign in with the same email and password as in the app. Once you’ve chosen a plan, go back to the app: your programme will be there.\n\nThe EasyPhysio team\nhttps://easyphysio.fr",
+    "mailTrial": "The first {days} days are free. Your card is required, but nothing is charged before the trial ends, and you can stop it at any time before then.",
     "activeTitle": "Your access is active",
-    "inactiveTitle": "Your access isn't activated yet",
     "activeUntil": "Your programme with {kineName} stays available until {date}.",
     "activeText": "Your programme with {kineName} is available.",
-    "inactiveText": "{kineName} invited you to EasyPhysio. Your access needs to be activated before you start your programme: your physio can help.",
     "myProgramme": "My programme",
     "settings": "Settings and data"
   },

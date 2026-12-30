@@ -19,6 +19,7 @@
 import "server-only";
 import { clerkClient } from "@clerk/nextjs/server";
 import { isClerkAPIResponseError } from "@clerk/shared/error";
+import { inviteUrl } from "@/lib/app/inviteLink";
 import { requestOrigin } from "@/lib/requestOrigin";
 import { getTranslations } from "next-intl/server";
 import { emailSendingConfigured, sendPlainEmail } from "@/lib/email/send";
@@ -55,7 +56,7 @@ export async function invitePatient(email: string, fullName: string | null, cont
         const sent = await sendPlainEmail({
           to: email,
           subject: t("subject"),
-          text: t("body", { greeting: firstName ? t("helloName", { name: firstName }) : t("hello"), url: invitation.url, days: PATIENT_INVITATION_DAYS }),
+          text: t("body", { greeting: firstName ? t("helloName", { name: firstName }) : t("hello"), url: inviteUrl(invitation.url, origin, process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY), days: PATIENT_INVITATION_DAYS }),
         });
         if (sent) return "sent";
       }
