@@ -90,6 +90,8 @@ const CLERK = [
   "https://*.clerk.com",
 ];
 const R2 = "https://*.r2.cloudflarestorage.com";
+// Mesure d'audience des pages vitrine (components/AhrefsAnalytics.tsx).
+const AHREFS = "https://analytics.ahrefs.com";
 const STRIPE_PAGES = ["https://checkout.stripe.com", "https://connect.stripe.com", "https://billing.stripe.com"];
 
 const REPORT_ONLY_CSP = [
@@ -101,12 +103,13 @@ const REPORT_ONLY_CSP = [
     ...(process.env.NODE_ENV === "production" ? [] : ["'unsafe-eval'"]),
     ...CLERK,
     "https://challenges.cloudflare.com",
+    AHREFS,
   ].join(" "),
   "style-src 'self' 'unsafe-inline'",
   ["img-src 'self' data: blob: https://img.clerk.com https://i.ytimg.com", R2, ...STORAGE_ORIGINS].join(" "),
   "font-src 'self' data:",
   ["media-src 'self' blob:", R2, ...STORAGE_ORIGINS].join(" "),
-  ["connect-src 'self'", ...DATA_ORIGINS, ...STORAGE_ORIGINS, ...CLERK, "https://clerk-telemetry.com", R2].join(" "),
+  ["connect-src 'self'", ...DATA_ORIGINS, ...STORAGE_ORIGINS, ...CLERK, "https://clerk-telemetry.com", R2, AHREFS].join(" "),
   "frame-src 'self' https://challenges.cloudflare.com https://www.youtube.com https://www.youtube-nocookie.com",
   "worker-src 'self' blob:",
   ["form-action 'self'", ...STRIPE_PAGES, ...CLERK].join(" "),

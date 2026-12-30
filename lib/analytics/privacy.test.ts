@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { isTrackedPath, scrubEvent, scrubUrl } from "./privacy.ts";
+import { isMarketingPath, isSafeReferrer, isTrackedPath, scrubEvent, scrubUrl } from "./privacy.ts";
 
 const ID = "3f2b8c1e-9a4d-4c7b-8e2f-1a2b3c4d5e6f";
 
@@ -59,4 +59,19 @@ test("événement kiné : titre et texte retirés, liens nettoyés", () => {
   assert.equal(p.$el_text, undefined);
   assert.ok(!String(p.$elements_chain).includes(ID));
   assert.ok(!String(p.$elements_chain).includes("marie@"));
+});
+
+test("Ahrefs : pages vitrine seulement, jamais un espace connecté", () => {
+  for (const p of ["/", "/guides/prix-seance-kine", "/tarifs", "/en", "/en/pricing", "/de/pricing", "/demo/kine", "/kine"]) {
+    assert.equal(isMarketingPath(p), true, p);
+  }
+  for (const p of ["/dashboard", `/dashboard/patients/${ID}`, "/patient", "/admin", "/login", "/signup/kine", "/invitation/abc", "/documents/honoraires", "/rejoindre"]) {
+    assert.equal(isMarketingPath(p), false, p);
+  }
+});
+
+test("Ahrefs : une page privée d'où l'on vient n'est pas transmise", () => {
+  const site = "https://easyphysio.fr";
+  for (const r of ["", "https://www.google.com/", `${site}/guides`]) assert.equal(isSafeReferrer(r, site), true, r);
+  for (const r of [`${site}/dashboard/patients/${ID}`, `${site}/invitation/abc`, "???"]) assert.equal(isSafeReferrer(r, site), false, r);
 });

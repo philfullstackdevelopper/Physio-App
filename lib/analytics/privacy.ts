@@ -56,6 +56,29 @@ export function isTrackedPath(pathname: string): boolean {
   return TRACKED_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
 
+// Ahrefs (components/AhrefsAnalytics.tsx) : pages vitrine seulement. Pages
+// mesurées ci-dessus MOINS l'espace kiné, la connexion, l'inscription et les
+// textes légaux (ouverts aussi depuis l'appli mobile).
+const NOT_MARKETING = ["/dashboard", "/login", "/signup", "/forgot-password", "/cgu", "/confidentialite", "/mentions-legales"];
+
+export function isMarketingPath(pathname: string): boolean {
+  // « /local/… » : adresse interne des pages publiques « /de/<page> » (proxy.ts).
+  if (pathname.startsWith("/local/")) return true;
+  return isTrackedPath(pathname) && !NOT_MARKETING.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+}
+
+/** Faux si la page précédente est une page privée de notre site : son adresse
+ *  (identifiant, code d'invitation) ne doit pas partir chez Ahrefs. */
+export function isSafeReferrer(referrer: string, origin: string): boolean {
+  if (!referrer) return true;
+  try {
+    const u = new URL(referrer);
+    return u.origin !== origin || isMarketingPath(u.pathname);
+  } catch {
+    return false;
+  }
+}
+
 const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi;
 const EMAIL = /[^\s"'<>/?#&=]+@[^\s"'<>/?#&=]+\.[a-z]{2,}/gi;
 

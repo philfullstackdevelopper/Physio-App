@@ -5,6 +5,7 @@ import ClientMessages from "@/components/ClientMessages";
 import { ROOT_MESSAGES } from "@/lib/i18n/clientMessages";
 import { firstMonthFreeLabel, firstMonthFreeActive } from "@/lib/billing/patientPlans";
 import { getLocale, getTranslations } from "next-intl/server";
+import AhrefsAnalytics from "@/components/AhrefsAnalytics";
 import CookieBanner from "@/components/CookieBanner";
 import NoInstallPrompt from "@/components/NoInstallPrompt";
 import { INTL_TAGS, type Locale } from "@/i18n/locales";
@@ -125,6 +126,7 @@ export default async function RootLayout({
           <CookieBanner />
           <NoInstallPrompt />
         </ClientMessages>
+        <AhrefsAnalytics />
       </body>
     </html>
   );
