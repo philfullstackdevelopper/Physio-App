@@ -5320,7 +5320,8 @@ export const GUIDES: Guide[] = [
           {
             heading: "Les neuf applications, par tâche",
             paragraphs: [
-              "Notes et dates lues sur l'App Store français le 24 décembre 2026. EasyPhysio est notre application, placée en dernier. Elle s'ouvre dans le navigateur : elle n'a donc pas de note App Store."
+              "Notes et dates lues sur l'App Store français le 24 décembre 2026. EasyPhysio est notre application, placée en dernier. Elle s'ouvre dans le navigateur : elle n'a donc pas de note App Store.",
+              "Vous préparez un remplacement ? App'Ines publie aussi [une liste de questions à poser avant de signer](https://appines.fr/guide/emploi/kinesitherapeutes/remplacement/bonnes-pratiques), lisible sans installer l'application."
             ],
             table: {
               columns: [
@@ -5481,7 +5482,8 @@ export const GUIDES: Guide[] = [
           {
             heading: "The nine apps, by job",
             paragraphs: [
-              "Ratings and dates read on the French App Store on 24 December 2026. EasyPhysio is our app, listed last. It opens in the browser, so it has no App Store rating."
+              "Ratings and dates read on the French App Store on 24 December 2026. EasyPhysio is our app, listed last. It opens in the browser, so it has no App Store rating.",
+              "Planning locum work in France? App'Ines also publishes [a list of questions to ask before you sign](https://appines.fr/guide/emploi/kinesitherapeutes/remplacement/bonnes-pratiques), in French, which you can read without installing the app."
             ],
             table: {
               columns: [
