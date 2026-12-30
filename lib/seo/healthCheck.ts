@@ -2,6 +2,8 @@
 // testées dans healthCheck.test.ts. Le passage lui-même (lecture des pages,
 // alerte Discord) est dans scripts/cron-seo.mjs, lancé par cron.json.
 
+import { isAccountPath } from "./links.ts";
+
 export type PageAnswer = { status: number; html: string; robotsHeader?: string | null; finalUrl?: string };
 
 const decode = (s: string) => s.replace(/<[^>]+>/g, " ").replace(/&[a-z0-9#]+;/gi, "x").replace(/\s+/g, " ").trim();
@@ -29,12 +31,32 @@ export function pageProblems(url: string, a: PageAnswer): string[] {
   if (isNoindex(a)) out.push("est cachée de Google (noindex)");
   const head = a.html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "";
   if (!decode(head)) out.push("n'a plus de titre");
-  if (!tagValue(a.html, "meta", "name", "description", "content")?.trim()) out.push("n'a plus de description");
+  const description = decode(tagValue(a.html, "meta", "name", "description", "content") ?? "");
+  if (!description) out.push("n'a plus de description");
+  else if (description.length > 160) out.push("a une description trop longue (plus de 160 caractères)");
   if (![...a.html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/gi)].some((m) => decode(m[1]))) out.push("n'a plus de titre principal (h1)");
   const canonical = tagValue(a.html, "link", "rel", "canonical", "href");
   if (!canonical) out.push("n'a plus d'adresse de référence (canonical)");
   else if (!sameUrl(canonical, url)) out.push(`désigne une autre adresse de référence : ${canonical}`);
+  if (/<link\b[^>]*\bhreflang=/i.test(a.html) && !/<link\b[^>]*\bhreflang="x-default"/i.test(a.html)) out.push("n'indique plus la page à montrer aux autres pays (x-default)");
+  if (/"@type":"(?:SoftwareApplication|MobileApplication|WebApplication)"/.test(a.html) && !/"aggregateRating"/.test(a.html)) out.push("se déclare comme application sans note d'utilisateurs");
+  // Les pages de connexion et d'inscription peuvent se citer entre elles.
+  if (!isAccountPath(new URL(url).pathname) && anchors(a.html).some((l) => isAccountPath(l.href) && !/\bnofollow\b/.test(l.rel))) out.push("a un lien de connexion ou d'inscription sans « nofollow »");
   return out;
+}
+
+/** Liens <a> d'une page : adresse et « rel ». */
+function anchors(html: string): { href: string; rel: string }[] {
+  return [...html.matchAll(/<a\b[^>]*>/gi)].flatMap(([t]) => {
+    const href = t.match(/\bhref="([^"]*)"/i)?.[1];
+    return href ? [{ href: href.replace(/&amp;/g, "&"), rel: t.match(/\brel="([^"]*)"/i)?.[1] ?? "" }] : [];
+  });
+}
+
+/** Adresses du site citées par une page, sans les espaces privés ni les comptes. */
+export function internalPaths(html: string): string[] {
+  const paths = anchors(html).map((l) => l.href.split(/[#?]/)[0]).filter((h) => h.startsWith("/") && !h.startsWith("//"));
+  return [...new Set(paths)].filter((p) => !isAccountPath(p) && !/^\/(?:patient|dashboard|admin|api|forgot-password)(?:\/|$)/.test(p));
 }
 
 export const AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "PerplexityBot", "Google-Extended"];

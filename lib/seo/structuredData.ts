@@ -9,7 +9,6 @@ import { KINE_FOLLOW_UP_CENTS, LOWEST_PLATFORM_CENTS, HIGHEST_PLATFORM_CENTS } f
 
 const ORG_ID = `${siteConfig.url}/#organisation`;
 const SITE_ID = `${siteConfig.url}/#site`;
-const APP_ID = `${siteConfig.url}/#application`;
 
 /** Comptes publics d'EasyPhysio (à compléter quand ils existent : LinkedIn, Instagram…). */
 export const SAME_AS: string[] = [
@@ -17,6 +16,30 @@ export const SAME_AS: string[] = [
   "https://www.instagram.com/easyphysio.fr/", // créé le 2026-11-16 (compte pro, contact@easyphysio.fr)
   "https://www.facebook.com/profile.php?id=61597183929976", // Page « EasyPhysio », créée le 2026-12-09
 ];
+
+/** Prix publics : gratuit pour le kiné, abonnement du patient. */
+function offers() {
+  const euros = (c: number) => (c / 100).toFixed(2);
+  return [
+    {
+      "@type": "Offer",
+      name: "Kinésithérapeute",
+      price: "0",
+      priceCurrency: "EUR",
+      description: "Gratuit pour le kiné, sans abonnement, nombre de patients illimité.",
+    },
+    {
+      "@type": "AggregateOffer",
+      name: "Accès du patient à l'application",
+      lowPrice: euros(LOWEST_PLATFORM_CENTS),
+      highPrice: euros(HIGHEST_PLATFORM_CENTS),
+      priceCurrency: "EUR",
+      // Même formulation que la FAQ et les guides : depuis le 2026-11-19 le
+      // kiné fixe son prix (KINE_FOLLOW_UP_CENTS = prix par défaut).
+      description: `Abonnement mensuel du patient selon l'engagement, plus le prix du programme fixé par son kiné (${euros(KINE_FOLLOW_UP_CENTS)} € par mois par défaut), versé directement au kiné les mois où il met à jour le programme.`,
+    },
+  ];
+}
 
 export function organizationLd() {
   return {
@@ -44,6 +67,7 @@ export function organizationLd() {
     knowsAbout: ["kinésithérapie", "rééducation", "programme d'exercices à domicile", "home exercise programme"],
     // Inscriptions ouvertes dans la plupart des pays depuis décembre 2026.
     areaServed: "Worldwide",
+    makesOffer: offers(),
     ...(SAME_AS.length ? { sameAs: SAME_AS } : {}),
   };
 }
@@ -60,37 +84,21 @@ export function websiteLd(locale: string) {
   };
 }
 
-export function applicationLd(description: string) {
-  const euros = (c: number) => (c / 100).toFixed(2);
+/**
+ * La page elle-même. Remplace « SoftwareApplication » (2026-12-30) : Google
+ * exige de vraies notes d'utilisateurs avec ce type, et nous n'en avons pas
+ * encore. À remettre le jour où de vrais avis existent, avec leurs notes.
+ */
+export function webPageLd(p: { url: string; name: string; description: string; locale: string; type?: "WebPage" | "AboutPage" }) {
   return {
-    "@type": "SoftwareApplication",
-    "@id": APP_ID,
-    name: siteConfig.name,
-    applicationCategory: "HealthApplication",
-    applicationSubCategory: "Rééducation, exercices de kinésithérapie à domicile",
-    operatingSystem: "Web, iOS, Android",
-    url: siteConfig.url,
-    description,
-    publisher: { "@id": ORG_ID },
-    offers: [
-      {
-        "@type": "Offer",
-        name: "Kinésithérapeute",
-        price: "0",
-        priceCurrency: "EUR",
-        description: "Gratuit pour le kiné, sans abonnement, nombre de patients illimité.",
-      },
-      {
-        "@type": "AggregateOffer",
-        name: "Patient — accès à l'application",
-        lowPrice: euros(LOWEST_PLATFORM_CENTS),
-        highPrice: euros(HIGHEST_PLATFORM_CENTS),
-        priceCurrency: "EUR",
-        // Même formulation que la FAQ et les guides : depuis le 2026-11-19 le
-        // kiné fixe son prix (KINE_FOLLOW_UP_CENTS = prix par défaut).
-        description: `Abonnement mensuel du patient selon l'engagement, plus le prix du programme fixé par son kiné (${euros(KINE_FOLLOW_UP_CENTS)} € par mois par défaut), versé directement au kiné les mois où il met à jour le programme.`,
-      },
-    ],
+    "@type": p.type ?? "WebPage",
+    "@id": `${p.url}#page`,
+    url: p.url,
+    name: p.name,
+    description: p.description,
+    inLanguage: p.locale === "fr" ? "fr-FR" : p.locale,
+    isPartOf: { "@id": SITE_ID },
+    about: { "@id": ORG_ID },
   };
 }
 
@@ -118,24 +126,6 @@ export function articleLd(a: { url: string; title: string; description: string; 
     author: { "@type": "Person", name: "Philippe Maupain", url: `${siteConfig.url}${a.locale === "en" ? "/en/about" : "/a-propos"}`, worksFor: { "@id": ORG_ID } },
     publisher: { "@id": ORG_ID },
     image: `${siteConfig.url}/opengraph-image`,
-  };
-}
-
-/** Calculateur gratuit intégré à un guide (FAMI, remboursement, cotation) :
- *  signale à Google un outil en ligne gratuit, en plus de l'article. */
-export function calculatorLd(c: { url: string; name: string; description: string; locale: "fr" | "en" }) {
-  return {
-    "@type": "WebApplication",
-    name: c.name,
-    description: c.description,
-    url: c.url,
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Web",
-    browserRequirements: "Requires JavaScript",
-    isAccessibleForFree: true,
-    inLanguage: c.locale === "fr" ? "fr-FR" : c.locale,
-    offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
-    publisher: { "@id": ORG_ID },
   };
 }
 

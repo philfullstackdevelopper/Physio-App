@@ -377,6 +377,7 @@ export default function DemoShell({ side, children }: { side: Side; children: Re
               <div className="px-4 pb-3">
                 <Link
                   href={DEMO_SIGNUP_HREF}
+                  rel="nofollow"
                   prefetch
                   onClick={() => track("demo_inscription", { espace: side, depuis: "fin_visite" })}
                   className="flex w-full items-center justify-center rounded-full bg-brand py-2 text-sm font-semibold text-white hover:bg-brand-dark"
@@ -427,6 +428,7 @@ export default function DemoShell({ side, children }: { side: Side; children: Re
         <div className="flex items-center justify-end gap-2">
           <Link
             href={DEMO_SIGNUP_HREF}
+            rel="nofollow"
             prefetch
             onClick={() => track("demo_inscription", { espace: side, depuis: "pastille" })}
             className={`flex items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-3.5 py-2 text-xs font-semibold text-white shadow-lg hover:bg-brand-dark ${current === "conversation" || guide.status === "on" ? "max-sm:hidden" : card && !menuOpen ? "hidden" : ""}`}

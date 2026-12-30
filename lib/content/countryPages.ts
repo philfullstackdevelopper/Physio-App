@@ -172,7 +172,7 @@ export const COUNTRY_PAGES: readonly CountryPage[] = [
     country: "Malta",
     checked: "2026-12-25",
     metaTitle: "Home exercise software for physios in Malta: free, in euros",
-    description: "Home exercise software for physios in Malta: free for the physio, in English, prices in euros. Vendor prices compared and what the CPCM code says on advertising.",
+    description: "Home exercise software for physios in Malta: free for the physio, in English, prices in euros. Vendor prices compared, and the CPCM rules on advertising.",
     title: "Home exercise software for physios in Malta",
     answer: "EasyPhysio is free for physiotherapists in Malta and works in English. You build a programme with exercise videos, your patient follows it on their phone, and you see the sessions done and the pain reported. There is no Maltese version.",
     sections: [

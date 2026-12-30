@@ -72,7 +72,7 @@ export default function ProductPage(p: {
           {p.note && <p className="mt-4 rounded-2xl bg-blue-50 px-4 py-3 leading-relaxed text-slate-800">{p.note}</p>}
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Link href="/demo" className={`${BUTTON} bg-blue-600 text-white shadow-sm hover:bg-blue-700`}>{p.demo}</Link>
-            {!p.demoOnly && <Link href="/signup/kine" className={`${BUTTON} border border-slate-300 bg-white text-slate-900 hover:bg-slate-50`}>{p.account}</Link>}
+            {!p.demoOnly && <Link href="/signup/kine" rel="nofollow" className={`${BUTTON} border border-slate-300 bg-white text-slate-900 hover:bg-slate-50`}>{p.account}</Link>}
           </div>
           <p className="mt-4 text-sm text-slate-500">{p.updated}</p>
         </header>

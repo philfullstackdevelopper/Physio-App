@@ -274,7 +274,7 @@ export function RefundCalculator() {
           {!preset && <option value="custom">{t("presetCustom")}</option>}
           {presets.map((p) => (
             <option key={p.id} value={p.id}>
-              {p.label} — {euro(p.price)}
+              {p.label} ({euro(p.price)})
             </option>
           ))}
         </select>

@@ -23,3 +23,10 @@ test("chaque adresse anglaise de guide désigne un guide qui existe, sans collis
     assert.ok(!slugs.includes(en), en);
   }
 });
+
+test("pages par pays anglophone : le lien porte /en avant tout test de langue", () => {
+  const src = readFileSync("lib/i18n/localizedPaths.ts", "utf8");
+  const body = src.slice(src.indexOf("export function localizedHref"));
+  const rule = body.indexOf('if (href.startsWith("/home-exercise-software/")) return EN_PREFIX + href;');
+  assert.ok(rule > 0 && rule < body.indexOf("if ((locale"));
+});

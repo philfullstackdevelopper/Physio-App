@@ -60,6 +60,8 @@ function VendoredIllustration({
         <img
           src={stillSrc}
           alt=""
+          width={512}
+          height={512}
           loading={eager ? "eager" : "lazy"}
           decoding={eager ? "sync" : "async"}
           className="absolute inset-0 h-full w-full object-contain"
@@ -88,6 +90,8 @@ function VendoredIllustration({
                 fetchPriority={frame === 1 ? undefined : "low"}
                 src={`/exercise-illustrations/${slug}/anim-${frame}.svg`}
                 alt=""
+                width={512}
+                height={512}
                 loading={eager ? "eager" : "lazy"}
                 decoding={eager ? "sync" : "async"}
                 className="h-full w-full max-w-none shrink-0 object-contain"
@@ -107,6 +111,8 @@ function VendoredIllustration({
           fetchPriority={frame === 1 ? undefined : "low"}
           src={`/exercise-illustrations/${slug}/frame-${frame}.svg`}
           alt=""
+          width={512}
+          height={512}
           loading={eager ? "eager" : "lazy"}
           decoding={eager ? "sync" : "async"}
           className={`ei-frame-${frame} absolute inset-0 h-full w-full object-contain`}

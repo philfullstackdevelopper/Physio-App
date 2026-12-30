@@ -11,7 +11,7 @@ export default function ExerciseRibbon() {
           <div key={i} className="mr-5 h-28 w-28 shrink-0 overflow-hidden short:h-[4.5rem] short:w-[4.5rem]">
             <div className="ei8-strip h-full w-full">
               {/* eslint-disable-next-line @next/next/no-img-element -- dessin SVG local */}
-              <img src={`/login-showcase/${slug}.svg`} alt="" decoding="async" fetchPriority="low" className="h-full w-[800%] max-w-none" />
+              <img src={`/login-showcase/${slug}.svg`} alt="" width={4096} height={512} decoding="async" fetchPriority="low" className="h-full w-[800%] max-w-none" />
             </div>
           </div>
         ))}

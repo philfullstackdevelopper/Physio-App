@@ -40,7 +40,8 @@
       "demo": "Demo, no sign-up",
       "features": "Features",
       "about": "About",
-      "handouts": "Patient handouts"
+      "handouts": "Patient handouts",
+      "press": "Press"
     },
     "copyright": "© 2026 EasyPhysio · made in France, between two physio sessions",
     "illustrations": "Some illustrations:"
@@ -239,6 +240,8 @@
     "authorBody": "{name} created EasyPhysio after his own anterior cruciate ligament rehab. These guides describe the tool and how follow-up between sessions is organised; they do not replace your physio's advice.",
     "authorMore": "Read his story",
     "more": "Also worth reading",
+    "choose": "Choosing exercise software",
+    "allGuides": "All guides",
     "heading": "Following exercises between physio sessions, explained simply",
     "breadcrumb": "Breadcrumb",
     "inlineKineButton": "Create a free account",
@@ -383,7 +386,7 @@
         "colDap": "Prior approval",
         "dapFrom": "from session {n}",
         "dapBefore": "before starting",
-        "none": "—",
+        "none": "no",
         "noResult": "No code matches.",
         "note": "Shortened descriptions. If in doubt, the NGAP text on ameli.fr prevails. Prior approval is shown for situations covered by a protocol. For low back pain and neck pain, it is required from the 16th session, or from the 31st if 30 sessions were already covered in the previous 12 months."
       }
@@ -719,7 +722,10 @@
     "abroad": "Outside France, you pay in euros too. The app is in English, French, German and Dutch. Local prices and rules:",
     "calcTitle": "And what do I receive?",
     "compare": "What about other software? <link>Compare prices, taken from each vendor's site</link>.",
-    "screen": { "title": "What follow-up looks like", "caption": "A fictional patient's page: their sessions and their pain." },
+    "screen": {
+      "title": "What follow-up looks like",
+      "caption": "A fictional patient's page: their sessions and their pain."
+    },
     "limits": {
       "title": "What the price does not include",
       "b1": "No insurance billing or claims.",
@@ -884,6 +890,29 @@
         "q": "Is there an app on the App Store or Google Play?",
         "a": "Not yet. EasyPhysio runs in the phone's browser. A version for both stores is in preparation."
       }
+    }
+  },
+  "press": {
+    "metaTitle": "Press and partners: EasyPhysio facts, data and logos",
+    "metaDescription": "For an article, a course or a thesis: key facts about EasyPhysio, free-to-reuse figures on physiotherapists in France, logos and a contact address.",
+    "title": "Press, schools and partners",
+    "answer": "Writing about physiotherapy or home exercises? Here are the checked facts about EasyPhysio, data you are free to reuse, and our logos.",
+    "contact": "A question, an interview?",
+    "about": {
+      "title": "EasyPhysio in two paragraphs"
+    },
+    "data": {
+      "title": "Figures you can reuse",
+      "france": "<link>Number of physiotherapists by French département</link>: map and table calculated from DREES and Insee data, under the French Open Licence 2.0. Credit the sources; no need to ask.",
+      "world": "<link>Number of physiotherapists worldwide</link>: country by country, with the source of each figure.",
+      "tools": "Also free to use: <fees>the French NGAP physiotherapy fee table</fees> and <sheets>four printable patient handouts</sheets>.",
+      "csv": "Download the département table (CSV)"
+    },
+    "logos": {
+      "title": "Logos",
+      "body": "You may use them when writing about EasyPhysio. Please don't alter them, and write the name as one word with a capital E and a capital P.",
+      "logo": "Full logo (PNG)",
+      "icon": "Icon (PNG)"
     }
   }
 }

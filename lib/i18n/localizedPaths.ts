@@ -72,6 +72,7 @@ const EN_SLUGS: Record<string, string> = {
   "/tarifs": "/pricing",
   "/a-propos": "/about",
   "/fiches-patients": "/patient-handouts",
+  "/presse": "/press",
   ...Object.fromEntries(Object.entries(EN_GUIDE_SLUGS).map(([fr, en]) => [`/guides/${fr}`, `/guides/${en}`])),
 };
 const FR_SLUGS = Object.fromEntries(Object.entries(EN_SLUGS).map(([fr, en]) => [en, fr]));
@@ -142,6 +143,9 @@ export function stripLocalPrefix(path: string): { locale: Locale; inner: string;
  * (connexion, démo, inscription…) ne changent pas.
  */
 export function localizedHref(href: string, locale: Locale | string): string {
+  // Pages par pays anglophone : elles n'existent qu'en anglais. Depuis une page
+  // française, le lien sans /en passait par une redirection (2026-12-30).
+  if (href.startsWith("/home-exercise-software/")) return EN_PREFIX + href;
   if ((locale !== "en" && !isExtra(locale)) || !href.startsWith("/")) return href;
   const hashAt = href.indexOf("#");
   const path = (hashAt === -1 ? href : href.slice(0, hashAt)) || "/";

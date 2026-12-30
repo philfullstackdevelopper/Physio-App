@@ -40,7 +40,8 @@
       "demo": "Demo, zonder registratie",
       "features": "Functies",
       "about": "Over ons",
-      "handouts": "Patiëntenfolders"
+      "handouts": "Patiëntenfolders",
+      "press": "Pers"
     },
     "copyright": "© 2026 EasyPhysio · gemaakt in Frankrijk, tussen twee fysiosessies door",
     "illustrations": "Enkele illustraties:"
@@ -239,6 +240,8 @@
     "authorBody": "{name} maakte EasyPhysio na een eigen revalidatie van de voorste kruisband. Deze gidsen beschrijven de tool en hoe de opvolging tussen sessies is geregeld; ze vervangen het advies van je fysio niet.",
     "authorMore": "Lees het verhaal",
     "more": "Ook de moeite waard",
+    "choose": "Oefensoftware kiezen",
+    "allGuides": "Alle gidsen",
     "heading": "Oefeningen opvolgen tussen fysiosessies, eenvoudig uitgelegd",
     "breadcrumb": "Kruimelpad",
     "inlineKineButton": "Gratis account maken",
@@ -383,7 +386,7 @@
         "colDap": "Voorafgaande toestemming",
         "dapFrom": "vanaf sessie {n}",
         "dapBefore": "vóór de start",
-        "none": "-",
+        "none": "nee",
         "noResult": "Geen code gevonden.",
         "note": "Ingekorte omschrijvingen. Bij twijfel geldt de tekst van de NGAP op ameli.fr. Voorafgaande toestemming is aangegeven voor situaties die onder een protocol vallen. Bij lage rugpijn en nekpijn is die nodig vanaf de 16e sessie, of vanaf de 31e als er in de afgelopen 12 maanden al 30 sessies zijn vergoed."
       }
@@ -719,7 +722,10 @@
     "abroad": "Buiten Frankrijk betaal je ook in euro. De app is in het Nederlands, Engels, Frans en Duits. Lokale prijzen en regels:",
     "calcTitle": "En wat ontvang ik?",
     "compare": "En andere software? <link>Vergelijk prijzen, overgenomen van de site van elke aanbieder</link>.",
-    "screen": { "title": "Zo ziet de begeleiding eruit", "caption": "De pagina van een fictieve patiënt: diens sessies en pijn." },
+    "screen": {
+      "title": "Zo ziet de begeleiding eruit",
+      "caption": "De pagina van een fictieve patiënt: diens sessies en pijn."
+    },
     "limits": {
       "title": "Wat niet in de prijs zit",
       "b1": "Geen declaraties bij verzekeraars.",
@@ -884,6 +890,29 @@
         "q": "Is er een app in de App Store of Google Play?",
         "a": "Nog niet. EasyPhysio draait in de browser van de telefoon. Een versie voor beide stores is in voorbereiding."
       }
+    }
+  },
+  "press": {
+    "metaTitle": "Pers en partners: feiten, cijfers en logo’s van EasyPhysio",
+    "metaDescription": "Voor een artikel, les of scriptie: feiten over EasyPhysio, vrij te gebruiken cijfers over fysiotherapeuten in Frankrijk, logo’s en een contactadres.",
+    "title": "Pers, opleidingen en partners",
+    "answer": "Schrijf je over fysiotherapie of oefeningen thuis? Hier vind je gecontroleerde feiten over EasyPhysio, cijfers die je vrij mag gebruiken en onze logo’s.",
+    "contact": "Een vraag of interview?",
+    "about": {
+      "title": "EasyPhysio in twee alinea’s"
+    },
+    "data": {
+      "title": "Cijfers om over te nemen",
+      "france": "<link>Aantal fysiotherapeuten per Frans departement</link>: kaart en tabel op basis van DREES en Insee, onder de Franse Open Licence 2.0. Vermeld de bronnen.",
+      "world": "<link>Aantal fysiotherapeuten wereldwijd</link>: per land, met de bron van elk cijfer.",
+      "tools": "Ook vrij te gebruiken: <fees>de Franse NGAP-tarieventabel</fees> en <sheets>vier printbare patiëntenbladen</sheets>.",
+      "csv": "Tabel per departement downloaden (CSV)"
+    },
+    "logos": {
+      "title": "Logo’s",
+      "body": "Je mag ze gebruiken als je over EasyPhysio schrijft. Pas ze niet aan en schrijf de naam als één woord, met een hoofdletter E en P.",
+      "logo": "Volledig logo (PNG)",
+      "icon": "Icoon (PNG)"
     }
   }
 }

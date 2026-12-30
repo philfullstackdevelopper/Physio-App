@@ -43,6 +43,7 @@ export default async function KineStatsPage() {
     const guide = findGuide(slug);
     return guide ? [{ href: localizedHref(`/guides/${slug}`, locale), title: guide.text[locale].title }] : [];
   });
+  related.push({ href: localizedHref("/presse", locale), title: (await getTranslations("home.press"))("title") });
   const link = "font-medium text-blue-700 underline underline-offset-4 hover:text-blue-900";
   return (
     <GuidesShell>

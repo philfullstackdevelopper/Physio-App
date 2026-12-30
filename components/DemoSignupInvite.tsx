@@ -39,6 +39,7 @@ function SignupLink({ embedded, onClick, className }: { embedded: boolean; onCli
   return (
     <Link
       href={DEMO_SIGNUP_HREF}
+      rel="nofollow"
       prefetch={!embedded}
       // Démo affichée dans le téléphone de l'accueil : l'inscription s'ouvre
       // dans la page entière, pas dans le petit téléphone.

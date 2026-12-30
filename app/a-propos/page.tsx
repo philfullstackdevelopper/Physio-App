@@ -8,7 +8,7 @@ import { eurosFR, HIGHEST_PLATFORM_CENTS, KINE_FOLLOW_UP_CENTS, LOWEST_PLATFORM_
 import { FILMED_EXERCISE_NAMES } from "@/lib/exercise/filmedExercises";
 import { bilingualAlternates, localizedHref } from "@/lib/i18n/localizedPaths";
 import { intlTag } from "@/lib/i18n/translator";
-import { applicationLd, breadcrumbLd, faqLd, graph } from "@/lib/seo/structuredData";
+import { breadcrumbLd, faqLd, graph, organizationLd, webPageLd } from "@/lib/seo/structuredData";
 import { siteConfig } from "@/lib/site";
 
 // « À propos » (/en/about) : la fiche d'identité d'EasyPhysio, pour qui cherche
@@ -35,6 +35,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function AboutPage() {
   const t = await getTranslations("home.productAbout");
+  const tPress = await getTranslations("home.press");
   const locale = (await getLocale()) as Locale;
   const url = bilingualAlternates("/a-propos", locale).canonical;
   const values = {
@@ -67,7 +68,8 @@ export default async function AboutPage() {
     >
       <JsonLd
         data={graph(
-          applicationLd(t("answer")),
+          organizationLd(),
+          webPageLd({ url, name: t("title"), description: t("answer"), locale, type: "AboutPage" }),
           breadcrumbLd([
             { name: siteConfig.name, url: `${siteConfig.url}${localizedHref("/", locale)}` },
             { name: t("title"), url },
@@ -106,6 +108,7 @@ export default async function AboutPage() {
         <ProductSection title={t("who.title")}>
           <p className="mt-4 leading-relaxed text-slate-700">{t("who.body")}</p>
           <p className="mt-4 leading-relaxed text-slate-700">{t("who.names")}</p>
+          <p className="mt-4 leading-relaxed"><ProductLink href={localizedHref("/presse", locale)}>{tPress("title")}</ProductLink></p>
         </ProductSection>
       </div>
 

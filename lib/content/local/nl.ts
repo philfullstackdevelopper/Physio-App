@@ -38,7 +38,7 @@ export const nl: LocalPage[] = [
     checked: DATE,
     country: "Nederland",
     metaTitle: "Oefenprogramma-app voor fysiotherapeuten, gratis voor jou",
-    description: "Huiswerkoefeningen met video voor je patiënten. Gratis voor de fysiotherapeut. Wat de patiënt betaalt, wat NEN 7510 vraagt en wanneer je het beter niet gebruikt.",
+    description: "Huiswerkoefeningen met video voor je patiënten. Gratis voor de fysiotherapeut. Wat de patiënt betaalt, wat NEN 7510 vraagt en wanneer het niet past.",
     title: "Oefenprogramma-app voor fysiotherapeuten in Nederland",
     answer: "EasyPhysio is gratis voor de fysiotherapeut. Je stelt een oefenprogramma met video's samen, je patiënt volgt het op de telefoon en jij ziet welke sessies zijn gedaan en hoeveel pijn er is gemeld. De patiënt betaalt voor de toegang, en de app koppelt niet met een EPD.",
     sections: [

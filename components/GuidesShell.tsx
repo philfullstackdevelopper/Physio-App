@@ -7,6 +7,7 @@ import WaitlistForm from "@/components/WaitlistForm";
 import { SIGNUPS_OPEN } from "@/lib/launchFlags";
 import { localizedHref } from "@/lib/i18n/localizedPaths";
 import { guideCta } from "@/lib/content/guideCta";
+import { accountRel } from "@/lib/seo/links";
 
 // Cadre des pages /guides : fond uni (le bandeau bleu vient de chaque page),
 // même en-tête et même pied de page, pour que les guides fassent partie du site.
@@ -46,6 +47,7 @@ export async function GuideCta({ audience, source = "guides" }: { audience: "kin
         <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
           <Link
             href={patient ? "/login" : "/signup/kine"}
+            rel="nofollow"
             prefetch
             className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white px-6 py-3 font-medium text-slate-900 transition-[background-color,scale] duration-150 ease-out hover:bg-blue-50 active:scale-[0.97]"
           >
@@ -58,7 +60,7 @@ export async function GuideCta({ audience, source = "guides" }: { audience: "kin
             </Link>
           )}
           {patient && (
-            <Link href="/signup/patient" className="px-3 py-2 text-sm font-medium text-white underline underline-offset-4">
+            <Link href="/signup/patient" rel="nofollow" className="px-3 py-2 text-sm font-medium text-white underline underline-offset-4">
               {tg("patientCtaNotInvited")}
             </Link>
           )}
@@ -68,7 +70,7 @@ export async function GuideCta({ audience, source = "guides" }: { audience: "kin
           <WaitlistForm />
           <p className="mt-5 text-sm text-blue-100">
             {t("haveAccount")}{" "}
-            <Link href="/login" className="font-medium text-white underline-offset-4 hover:underline">
+            <Link href="/login" rel="nofollow" className="font-medium text-white underline-offset-4 hover:underline">
               {t("signIn")}
             </Link>
           </p>
@@ -101,6 +103,7 @@ export async function GuideTopicCta({ slug, audience, className = "" }: { slug: 
       <p className="mt-1.5 text-[0.95rem] leading-snug text-slate-600">{t(`cta.${topic}.body`)}</p>
       <Link
         href={patient ? "/signup/patient" : `/demo/kine${screen ? `?ecran=${screen}` : ""}`}
+        rel={patient ? "nofollow" : undefined}
         className="mt-4 flex items-center justify-center gap-1.5 rounded-full bg-blue-600 px-5 py-2.5 text-center text-sm font-medium text-white transition-[background-color,scale] duration-150 ease-out hover:bg-blue-700 active:scale-[0.97]"
       >
         {patient ? t("inlinePatientButton") : t("ctaDemo")}
@@ -108,7 +111,7 @@ export async function GuideTopicCta({ slug, audience, className = "" }: { slug: 
       </Link>
       <div className="mt-2 flex flex-wrap justify-center gap-x-4 text-sm font-medium">
         {links.map((l) => (
-          <Link key={l.href} href={l.href} className="py-1.5 text-blue-600 underline-offset-4 hover:underline">
+          <Link key={l.href} href={l.href} rel={accountRel(l.href)} className="py-1.5 text-blue-600 underline-offset-4 hover:underline">
             {l.label}
           </Link>
         ))}

@@ -2,7 +2,8 @@ import Link from "next/link";
 import { ArrowRight, Play } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import JsonLd from "@/components/JsonLd";
-import { applicationLd, faqLd, graph, organizationLd, websiteLd } from "@/lib/seo/structuredData";
+import { accountRel } from "@/lib/seo/links";
+import { faqLd, graph, organizationLd, webPageLd, websiteLd } from "@/lib/seo/structuredData";
 import { buildFaq } from "@/lib/seo/faq";
 import { intlTag } from "@/lib/i18n/translator";
 import type { Locale } from "@/i18n/locales";
@@ -47,6 +48,7 @@ function PrimaryCta({
   return (
     <Link
       href={href}
+      rel={accountRel(href)}
       prefetch={!href.startsWith("#")}
       className="inline-flex items-center justify-center gap-1.5 rounded-full bg-blue-600 px-6 py-3 font-medium text-white shadow-sm transition hover:bg-blue-700 active:scale-95"
     >
@@ -75,7 +77,7 @@ export default async function Home() {
   const seo = graph(
     organizationLd(),
     websiteLd(locale),
-    applicationLd(tSite("description")),
+    webPageLd({ url: bilingualAlternates("/", locale).canonical, name: tSite("homeTitle"), description: tSite("description"), locale }),
     faqLd(buildFaq(tFaq as unknown as Parameters<typeof buildFaq>[0], intlTag(locale))),
   );
   return (
@@ -155,6 +157,7 @@ export default async function Home() {
               </Link>
               <Link
                 href={SIGNUPS_OPEN ? "/signup/kine" : "#liste-attente"}
+                rel={SIGNUPS_OPEN ? "nofollow" : undefined}
                 prefetch={SIGNUPS_OPEN}
                 className="inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full border border-slate-300 bg-white px-3 text-[15px] font-medium text-slate-900 transition active:scale-[0.97]"
               >
@@ -185,6 +188,7 @@ export default async function Home() {
               </Link>
               <Link
                 href={SIGNUPS_OPEN ? "/signup/kine" : "#liste-attente"}
+                rel={SIGNUPS_OPEN ? "nofollow" : undefined}
                 prefetch={SIGNUPS_OPEN}
                 className="inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full border border-slate-300 bg-white px-6 font-medium text-slate-900 transition hover:border-slate-400 active:scale-[0.97] phone-land:h-11 phone-land:px-4 phone-land:text-sm"
               >
@@ -195,6 +199,7 @@ export default async function Home() {
             {/* Patients déjà suivis : à part des deux boutons, qui s'adressent aux kinés. */}
             <Link
               href="/login"
+              rel="nofollow"
               prefetch
               className="group/login mt-3 inline-flex items-center gap-1.5 rounded-full text-[15px] font-medium text-slate-900 transition-colors hover:text-blue-700 max-sm:hidden"
             >
@@ -397,6 +402,7 @@ export default async function Home() {
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:short:mt-5 phone-land:mt-4">
               <Link
                 href="/signup/kine"
+                rel="nofollow"
                 prefetch
                 className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white px-6 py-3 font-medium text-slate-900 shadow-sm transition hover:bg-slate-100 active:scale-95"
               >
@@ -405,6 +411,7 @@ export default async function Home() {
               </Link>
               <Link
                 href="/login"
+                rel="nofollow"
                 prefetch
                 className="inline-flex items-center justify-center font-medium text-slate-300 underline-offset-4 transition hover:text-white hover:underline"
               >
@@ -422,7 +429,7 @@ export default async function Home() {
                 <WaitlistForm />
                 <p className="mt-5 text-sm text-slate-400">
                   {t("haveAccount")}{" "}
-                  <Link href="/login" className="font-medium text-white underline-offset-4 hover:underline">
+                  <Link href="/login" rel="nofollow" className="font-medium text-white underline-offset-4 hover:underline">
                     {t("signIn")}
                   </Link>
                 </p>

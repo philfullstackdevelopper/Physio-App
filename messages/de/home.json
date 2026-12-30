@@ -40,7 +40,8 @@
       "demo": "Demo ohne Registrierung",
       "features": "Funktionen",
       "about": "Über uns",
-      "handouts": "Patientenblätter"
+      "handouts": "Patientenblätter",
+      "press": "Presse"
     },
     "copyright": "© 2026 EasyPhysio · gemacht in Frankreich, zwischen zwei Physiotherapie-Terminen",
     "illustrations": "Einige Illustrationen:"
@@ -239,6 +240,8 @@
     "authorBody": "{name} hat EasyPhysio nach seiner eigenen Reha des vorderen Kreuzbands entwickelt. Diese Ratgeber beschreiben das Tool und die Organisation der Betreuung zwischen den Einheiten; sie ersetzen nicht den Rat Ihres Physios.",
     "authorMore": "Seine Geschichte lesen",
     "more": "Auch lesenswert",
+    "choose": "Übungssoftware auswählen",
+    "allGuides": "Alle Ratgeber",
     "heading": "Übungsbetreuung zwischen den Physio-Terminen, einfach erklärt",
     "breadcrumb": "Brotkrumennavigation",
     "inlineKineButton": "Kostenloses Konto erstellen",
@@ -383,7 +386,7 @@
         "colDap": "Vorabgenehmigung",
         "dapFrom": "ab Einheit {n}",
         "dapBefore": "vor Beginn",
-        "none": "-",
+        "none": "nein",
         "noResult": "Keine passende Ziffer.",
         "note": "Gekürzte Bezeichnungen. Im Zweifel gilt der NGAP-Text auf ameli.fr. Die Vorabgenehmigung wird für Situationen angegeben, die unter ein Protokoll fallen. Bei Kreuzschmerzen und Nackenschmerzen ist sie ab der 16. Einheit erforderlich, oder ab der 31., wenn in den vorangegangenen 12 Monaten bereits 30 Einheiten erstattet wurden."
       }
@@ -719,7 +722,10 @@
     "abroad": "Außerhalb Frankreichs zahlen Sie ebenfalls in Euro. Die App gibt es auf Deutsch, Englisch, Französisch und Niederländisch. Lokale Preise und Regeln:",
     "calcTitle": "Und was erhalte ich?",
     "compare": "Und andere Software? <link>Vergleichen Sie die Preise, entnommen von den Websites der Anbieter</link>.",
-    "screen": { "title": "So sieht die Betreuung aus", "caption": "Die Seite eines fiktiven Patienten: seine Einheiten und seine Schmerzen." },
+    "screen": {
+      "title": "So sieht die Betreuung aus",
+      "caption": "Die Seite eines fiktiven Patienten: seine Einheiten und seine Schmerzen."
+    },
     "limits": {
       "title": "Was der Preis nicht enthält",
       "b1": "Keine Abrechnung mit Versicherungen oder Kassen.",
@@ -884,6 +890,29 @@
         "q": "Gibt es eine App im App Store oder bei Google Play?",
         "a": "Noch nicht. EasyPhysio läuft im Browser des Handys. Eine Version für beide Stores ist in Vorbereitung."
       }
+    }
+  },
+  "press": {
+    "metaTitle": "Presse und Partner: Fakten, Daten und Logos von EasyPhysio",
+    "metaDescription": "Für Artikel, Unterricht oder Abschlussarbeit: Fakten zu EasyPhysio, frei nutzbare Zahlen zu Physiotherapeuten in Frankreich, Logos und Kontakt.",
+    "title": "Presse, Schulen und Partner",
+    "answer": "Sie schreiben über Physiotherapie oder Heimübungen? Hier finden Sie geprüfte Fakten zu EasyPhysio, frei nutzbare Daten und unsere Logos.",
+    "contact": "Eine Frage, ein Interview?",
+    "about": {
+      "title": "EasyPhysio in zwei Absätzen"
+    },
+    "data": {
+      "title": "Zahlen zum Weiterverwenden",
+      "france": "<link>Physiotherapeuten je französischem Département</link>: Karte und Tabelle, berechnet aus Daten von DREES und Insee, unter der französischen Open Licence 2.0. Bitte die Quellen nennen.",
+      "world": "<link>Zahl der Physiotherapeuten weltweit</link>: Land für Land, mit Quelle zu jeder Zahl.",
+      "tools": "Ebenfalls frei nutzbar: <fees>die französische NGAP-Gebührentabelle</fees> und <sheets>vier Patientenblätter zum Ausdrucken</sheets>.",
+      "csv": "Tabelle der Départements herunterladen (CSV)"
+    },
+    "logos": {
+      "title": "Logos",
+      "body": "Sie dürfen sie verwenden, wenn Sie über EasyPhysio berichten. Bitte nicht verändern und den Namen in einem Wort mit großem E und großem P schreiben.",
+      "logo": "Vollständiges Logo (PNG)",
+      "icon": "Symbol (PNG)"
     }
   }
 }

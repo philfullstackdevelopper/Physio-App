@@ -6,6 +6,7 @@ import { LOCAL_PAGES } from "@/lib/content/local";
 import { LogoLockup } from "@/components/Logo";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { SIGNUPS_OPEN, WAITLIST_HREF } from "@/lib/launchFlags";
+import { accountRel } from "@/lib/seo/links";
 import { SAME_AS } from "@/lib/seo/structuredData";
 
 // Libellés : messages/<langue>/home.json (home.footer).
@@ -20,6 +21,7 @@ const COLUMNS = [
       { href: "/a-propos", label: "about" },
       { href: "/guides", label: "guides" },
       { href: "/fiches-patients", label: "handouts" },
+      { href: "/presse", label: "press" },
       // Démo sans compte : liée depuis toutes les pages publiques (SEO, 2026-11-25).
       { href: "/demo", label: "demo" },
     ],
@@ -48,6 +50,10 @@ const COLUMNS = [
 // En de, nl et ja, le pied de page liste les articles écrits pour ces langues.
 const MAIN_GUIDES = {
   fr: [
+    // Pages où l'on choisit un logiciel d'abord : ce sont elles qui amènent des kinés (2026-12-30).
+    "comparatif-logiciel-exercices-kine",
+    "logiciel-exercices-kine-gratuit",
+    "alternative-physitrack",
     "prix-seance-kine",
     "cotation-kine-ngap-2026",
     "ordonnance-kine-validite-nombre-seances",
@@ -56,6 +62,8 @@ const MAIN_GUIDES = {
     "remboursement-seance-kine",
   ],
   en: [
+    "comparatif-logiciel-exercices-kine",
+    "logiciel-exercices-kine-gratuit",
     "prix-seance-kine",
     "kine-sans-ordonnance-acces-direct",
     "alternative-physitrack",
@@ -110,6 +118,7 @@ export default function SiteFooter() {
                 <li key={l.label}>
                   <Link
                     href={localizedHref(l.href, locale)}
+                    rel={accountRel(l.href)}
                     // Pages préparées dès que le pied de page est visible
                     // (les textes légaux, rarement ouverts : au clic).
                     prefetch={col.title === "legal" ? null : true}

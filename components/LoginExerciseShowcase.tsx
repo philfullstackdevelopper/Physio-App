@@ -86,7 +86,7 @@ function FilmCard({ name }: { name: string }) {
       <div className="relative h-24 w-full overflow-hidden">
         <div className="ei8-strip h-full w-full">
           {/* eslint-disable-next-line @next/next/no-img-element -- dessin SVG local */}
-          <img src={`/login-showcase/${STRIPS[name]}.svg`} alt="" loading="lazy" decoding="async" className="h-full w-[800%] max-w-none" />
+          <img src={`/login-showcase/${STRIPS[name]}.svg`} alt="" width={4096} height={512} loading="lazy" decoding="async" className="h-full w-[800%] max-w-none" />
         </div>
       </div>
       <p className="line-clamp-3 text-center text-xs font-medium leading-snug text-slate-600">

@@ -208,6 +208,7 @@ function GuideEnd({ side, step }: { side: GuideSide; step: number }) {
       <p className="mt-1.5 text-sm leading-relaxed text-muted">{t(`end.${card}.text`)}</p>
       <Link
         href={DEMO_SIGNUP_HREF}
+        rel="nofollow"
         prefetch
         onClick={() => {
           try {

@@ -10,6 +10,7 @@ import { LogoLockup } from "@/components/Logo";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import PhoneHomeMenu, { type MenuLink } from "@/components/PhoneHomeMenu";
 import { SIGNUPS_OPEN, WAITLIST_HREF } from "@/lib/launchFlags";
+import { accountRel } from "@/lib/seo/links";
 
 // Un en-tête plein mais aéré (Philippe, 2026-10-07 : d'abord « too much
 // information », puis « fill out the header a bit more ») : les sections,
@@ -172,6 +173,7 @@ export default function SiteHeaderClient({ signedIn, menu }: { signedIn: boolean
             {!scrolled && <LanguageSwitcher className="max-sm:hidden max-[600px]:hidden" />}
             <Link
               href={isSignedIn ? "/dashboard" : "/login"}
+              rel={isSignedIn ? undefined : "nofollow"}
               // Connexion : préparée d'avance. L'espace privé (données de santé) :
               // jamais chargé depuis une page publique, seulement au clic.
               prefetch={isSignedIn ? null : true}
@@ -197,6 +199,7 @@ export default function SiteHeaderClient({ signedIn, menu }: { signedIn: boolean
             {!isSignedIn && (
               <Link
                 href={SIGNUPS_OPEN ? "/signup/kine" : WAITLIST_HREF}
+                rel={accountRel(SIGNUPS_OPEN ? "/signup/kine" : WAITLIST_HREF)}
                 prefetch={SIGNUPS_OPEN}
                 className={`shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition active:scale-[0.97] hover:bg-blue-700 max-sm:min-h-10 max-sm:px-3 max-sm:text-[13px] sm:inline-flex ${
                   accountOnPhone ? "inline-flex" : "hidden"

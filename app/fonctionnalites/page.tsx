@@ -8,9 +8,10 @@ import type { Locale } from "@/i18n/locales";
 import { STRIPE_CONNECT_COUNTRIES } from "@/lib/billing/countries";
 import { PATIENT_SCREENS } from "@/lib/content/guideVisuals";
 import { FILMED_EXERCISE_NAMES } from "@/lib/exercise/filmedExercises";
+import { countryLanguages } from "@/lib/content/countryAlternates";
 import { bilingualAlternates, localizedHref } from "@/lib/i18n/localizedPaths";
 import { intlTag } from "@/lib/i18n/translator";
-import { applicationLd, breadcrumbLd, faqLd, graph } from "@/lib/seo/structuredData";
+import { breadcrumbLd, faqLd, graph, webPageLd } from "@/lib/seo/structuredData";
 import { siteConfig } from "@/lib/site";
 
 // « Fonctionnalités » (/en/features) : ce que l'appli fait et ne fait pas.
@@ -21,7 +22,8 @@ const FACTS = ["price", "pricePatient", "exercises", "languages", "devices", "da
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("home.productFeatures");
-  const alternates = bilingualAlternates("/fonctionnalites", await getLocale());
+  // La page générale et les pages par pays se citent entre elles (hreflang).
+  const alternates = { ...bilingualAlternates("/fonctionnalites", await getLocale()), languages: countryLanguages() };
   const title = t("metaTitle");
   const description = t("metaDescription");
   return { title: { absolute: title }, description, alternates, openGraph: { title, description, url: alternates.canonical, images: ["/opengraph-image"] } };
@@ -47,7 +49,7 @@ export default async function FeaturesPage() {
     >
       <JsonLd
         data={graph(
-          applicationLd(t("answer")),
+          webPageLd({ url, name: t("title"), description: t("answer"), locale }),
           breadcrumbLd([
             { name: siteConfig.name, url: `${siteConfig.url}${localizedHref("/", locale)}` },
             { name: t("title"), url },

@@ -127,6 +127,7 @@ export default function KinePlans() {
           </p>
           <Link
             href={href}
+            rel={SIGNUPS_OPEN ? "nofollow" : undefined}
             className="mt-5 inline-flex w-fit items-center gap-1.5 rounded-full bg-blue-600 px-6 py-3 text-sm font-medium text-white transition hover:bg-blue-700 active:scale-[0.97] sm:short:mt-4"
           >
             {SIGNUPS_OPEN ? t("createFreeAccount") : t("joinWaitlist")}

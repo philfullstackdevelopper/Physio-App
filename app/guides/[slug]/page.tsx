@@ -16,7 +16,8 @@ import { CompareTable, GuideBullets, RichText } from "@/components/GuideText";
 import GuideVisual from "@/components/GuideVisual";
 import { GUIDE_CHARTS } from "@/lib/content/guideCharts";
 import { GUIDE_VISUALS } from "@/lib/content/guideVisuals";
-import { articleLd, breadcrumbLd, calculatorLd, faqLd, graph } from "@/lib/seo/structuredData";
+import { outboundRel } from "@/lib/seo/links";
+import { articleLd, breadcrumbLd, faqLd, graph } from "@/lib/seo/structuredData";
 import { siteConfig } from "@/lib/site";
 import { intlTag } from "@/lib/i18n/translator";
 import type { Locale } from "@/i18n/locales";
@@ -82,6 +83,21 @@ export default async function GuidePage({ params }: Props) {
     .slice(0, 3)
     .map((g) => ({ slug: g.slug, ...guideText(g, locale) }));
 
+  // Pages où un kiné choisit son logiciel : liées depuis le corps de chaque guide
+  // kiné, avec leur titre exact (2026-12-30). Elles ne l'étaient presque pas.
+  const tFeatures = await getTranslations("home.productFeatures");
+  const tPricing = await getTranslations("home.productPricing");
+  const choose = guide.audience === "kine"
+    ? [
+        ...["comparatif-logiciel-exercices-kine", "logiciel-exercices-kine-gratuit", "alternative-physitrack"].flatMap((s) => {
+          const g = s === slug ? undefined : findGuide(s);
+          return g ? [{ href: `/guides/${s}`, label: guideText(g, locale).title }] : [];
+        }),
+        { href: "/tarifs", label: tPricing("metaTitle") },
+        { href: "/fonctionnalites", label: tFeatures("metaTitle") },
+      ]
+    : [];
+
   const toc = [
     ...(guide.tool === "cotation" ? [{ id: "tableau", label: (await getTranslations("home.guides.tools.ngapTable"))("title") }] : []),
     ...(guide.slug === "prix-seance-kine" ? [{ id: "prix-par-motif", label: (await getTranslations("home.guides.tools.patientPrices"))("title") }] : []),
@@ -99,7 +115,6 @@ export default async function GuidePage({ params }: Props) {
             { name: t("title"), url: `${siteConfig.url}${guidesHref}` },
             { name: text.title, url },
           ]),
-          ...(guide.tool ? [calculatorLd({ url, name: text.title, description: text.description, locale: locale === "fr" ? "fr" : "en" })] : []),
           // Liens « [texte](/adresse) » réduits à leur texte dans les données.
           ...(text.faq?.length ? [faqLd(text.faq.map((f) => ({ question: f.q, answer: f.a.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1") })))] : []),
         )}
@@ -110,6 +125,8 @@ export default async function GuidePage({ params }: Props) {
           <div className="grid gap-x-12 md:grid-cols-[minmax(0,1fr)_12rem] md:items-center lg:grid-cols-[minmax(0,1fr)_15.5rem]">
             <div>
               <nav aria-label={t("breadcrumb")} className="flex items-center gap-1 text-sm text-slate-500">
+                <Link href={localizedHref("/", locale)} className="font-medium text-blue-600 hover:underline">{siteConfig.name}</Link>
+                <ChevronRight className="h-3.5 w-3.5" strokeWidth={2} />
                 <Link href={guidesHref} prefetch className="font-medium text-blue-600 hover:underline">{t("title")}</Link>
                 <ChevronRight className="h-3.5 w-3.5" strokeWidth={2} />
                 <span>{guide.audience === "kine" ? t("forKine") : t("forPatient")}</span>
@@ -198,7 +215,7 @@ export default async function GuidePage({ params }: Props) {
                 <ul className="mt-3 space-y-1.5 text-[0.95rem]">
                   {text.sources.map((s) => (
                     <li key={s.url}>
-                      <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-blue-600 underline-offset-4 hover:underline">
+                      <a href={s.url} target="_blank" rel={outboundRel(s.url)} className="text-blue-600 underline-offset-4 hover:underline">
                         {s.label}
                       </a>
                     </li>
@@ -253,6 +270,21 @@ export default async function GuidePage({ params }: Props) {
               </li>
             ))}
           </ul>
+          <div className="mt-10 border-t border-line pt-6 text-[0.95rem]">
+            {choose.length > 0 && (
+              <>
+                <h3 className="font-semibold text-slate-900">{t("choose")}</h3>
+                <ul className="mt-3 grid gap-x-10 gap-y-2.5 sm:grid-cols-2">
+                  {choose.map((c) => (
+                    <li key={c.href}>
+                      <Link href={localizedHref(c.href, locale)} className="text-blue-600 underline-offset-4 hover:underline">{c.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            <Link href={guidesHref} className={`inline-block font-medium text-blue-600 underline underline-offset-4 ${choose.length > 0 ? "mt-5" : ""}`}>{t("allGuides")}</Link>
+          </div>
         </section>
 
         <section className="my-20 sm:my-28">

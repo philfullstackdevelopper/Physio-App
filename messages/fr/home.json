@@ -40,7 +40,8 @@
       "demo": "Démo sans inscription",
       "features": "Fonctionnalités",
       "about": "À propos",
-      "handouts": "Fiches patients"
+      "handouts": "Fiches patients",
+      "press": "Presse"
     },
     "copyright": "© 2026 EasyPhysio · fait en France, entre deux séances de kiné",
     "illustrations": "Certaines illustrations :"
@@ -235,6 +236,8 @@
     "authorBody": "{name} a créé EasyPhysio après sa propre rééducation du ligament croisé antérieur. Ces guides décrivent l'outil et l'organisation du suivi entre les séances ; ils ne remplacent pas l'avis de votre kiné.",
     "authorMore": "Lire son histoire",
     "more": "À lire aussi",
+    "choose": "Choisir un logiciel d'exercices",
+    "allGuides": "Tous les guides",
     "heading": "Le suivi des exercices entre deux séances, expliqué simplement",
     "breadcrumb": "Fil d'Ariane",
     "inlineKineButton": "Créer un compte gratuit",
@@ -379,7 +382,7 @@
         "colDap": "Accord préalable",
         "dapFrom": "dès la {n}e séance",
         "dapBefore": "avant de commencer",
-        "none": "—",
+        "none": "non",
         "noResult": "Aucune cotation ne correspond.",
         "note": "Libellés abrégés. En cas de doute, le texte de la NGAP sur ameli.fr fait foi. L'accord préalable est indiqué pour les situations soumises à référentiel. Pour la lombalgie et la cervicalgie, il est demandé dès la 16e séance, ou dès la 31e si 30 séances ont déjà été prises en charge dans les 12 mois précédents."
       }
@@ -713,7 +716,10 @@
     "abroad": "Hors de France, les prix sont aussi en euros. L'appli est en français, en anglais, en allemand et en néerlandais. Règles et prix locaux :",
     "calcTitle": "Et moi, combien je touche ?",
     "compare": "Et les autres logiciels ? <link>Les prix comparés, relevés sur leurs sites</link>.",
-    "screen": { "title": "À quoi ressemble le suivi", "caption": "La fiche d'un patient fictif : ses séances et sa douleur." },
+    "screen": {
+      "title": "À quoi ressemble le suivi",
+      "caption": "La fiche d'un patient fictif : ses séances et sa douleur."
+    },
     "limits": {
       "title": "Ce que le prix ne comprend pas",
       "b1": "Pas de facturation SESAM-Vitale ni de télétransmission.",
@@ -877,6 +883,29 @@
         "q": "Y a-t-il une application sur l'App Store ou Google Play ?",
         "a": "Pas encore. EasyPhysio s'utilise dans le navigateur du téléphone. Une version pour les deux magasins est en préparation."
       }
+    }
+  },
+  "press": {
+    "metaTitle": "Presse et partenaires : faits, données et logos EasyPhysio",
+    "metaDescription": "Pour un article, un cours ou un mémoire : la fiche d'EasyPhysio, les chiffres des kinés par département libres de réutilisation, les logos et un contact.",
+    "title": "Presse, écoles et partenaires",
+    "answer": "Vous écrivez sur la kinésithérapie ou sur les exercices à domicile ? Voici les faits vérifiés sur EasyPhysio, des données que vous pouvez reprendre librement et les logos.",
+    "contact": "Une question, une interview ?",
+    "about": {
+      "title": "EasyPhysio en deux paragraphes"
+    },
+    "data": {
+      "title": "Des chiffres à reprendre",
+      "france": "<link>Nombre de kinés par département</link> : carte et tableau calculés à partir de la DREES et de l'Insee, sous Licence Ouverte 2.0. Citez les sources, rien d'autre à demander.",
+      "world": "<link>Nombre de physiothérapeutes dans le monde</link> : les effectifs pays par pays, avec la source de chaque chiffre.",
+      "tools": "Aussi en accès libre : <fees>le tableau des cotations NGAP</fees> et <sheets>quatre fiches à imprimer pour les patients</sheets>.",
+      "csv": "Télécharger le tableau des départements (CSV)"
+    },
+    "logos": {
+      "title": "Logos",
+      "body": "Vous pouvez les utiliser pour parler d'EasyPhysio. Merci de ne pas les modifier et d'écrire le nom en un mot, avec un E et un P majuscules.",
+      "logo": "Logo complet (PNG)",
+      "icon": "Icône (PNG)"
     }
   }
 }

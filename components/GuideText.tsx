@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Locale } from "@/i18n/locales";
 import { localizedHref } from "@/lib/i18n/localizedPaths";
+import { accountRel, outboundRel } from "@/lib/seo/links";
 
 // Texte avec liens « [texte](/adresse) » et tableau comparatif : guides et pages par pays.
 
@@ -17,7 +18,7 @@ export function RichText({ text, locale }: { text: string; locale: Locale }) {
         const m = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
         if (!m) return part;
         return (
-          <Link key={i} href={localizedHref(m[2], locale)} className="font-medium text-blue-600 underline underline-offset-4 hover:text-blue-700">
+          <Link key={i} href={localizedHref(m[2], locale)} rel={/^https?:/.test(m[2]) ? outboundRel(m[2]) : accountRel(m[2])} className="font-medium text-blue-600 underline underline-offset-4 hover:text-blue-700">
             {m[1]}
           </Link>
         );

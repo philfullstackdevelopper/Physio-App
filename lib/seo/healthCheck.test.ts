@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { alertText, blockedByRobots, isNoindex, pageProblems, robotsProblems, sitemapUrls } from "./healthCheck.ts";
+import { alertText, blockedByRobots, internalPaths, isNoindex, pageProblems, robotsProblems, sitemapUrls } from "./healthCheck.ts";
 
 const URL_ = "https://easyphysio.fr/kine";
 const good = `<html><head><title>Kiné</title><meta name="description" content="Texte"/><link rel="canonical" href="${URL_}"/></head><body><h1>Bonjour <b>vous</b></h1></body></html>`;
@@ -20,8 +20,18 @@ test("chaque panne est repérée", () => {
   assert.match(one(good.replace("<title>", '<meta content="noindex, nofollow" name="robots"><title>')), /noindex/);
   assert.match(one(good, { robotsHeader: "noindex" }), /noindex/);
   assert.match(one(good, { status: 500 }), /500/);
+  assert.match(one(good.replace('content="Texte"', `content="${"a".repeat(161)}"`)), /trop longue/);
+  assert.match(one(good.replace("<title>", '<link rel="alternate" hrefLang="fr" href="x"/><title>')), /x-default/);
+  assert.match(one(`${good}{"@type":"SoftwareApplication"}`), /sans note/);
+  assert.match(one(`${good}<a class="b" href="/signup/kine">x</a>`), /nofollow/);
+  assert.equal(one(`${good}<a rel="nofollow" href="/login">x</a><a href="/tarifs">y</a>`), "");
   assert.match(one("", { status: 0 }), /ne répond pas/);
   assert.match(one(good, { finalUrl: "https://easyphysio.fr/login" }), /renvoie vers/);
+});
+
+test("liens internes d'une page : ni comptes, ni espaces privés, ni doublons", () => {
+  const html = '<a href="/tarifs#x">a</a><a href="/tarifs">b</a><a href="/login">c</a><a href="/patient/compte">d</a><a href="//x.fr">e</a><a href="https://x.fr">f</a>';
+  assert.deepEqual(internalPaths(html), ["/tarifs"]);
 });
 
 test("index, follow n'est pas une page cachée", () => {

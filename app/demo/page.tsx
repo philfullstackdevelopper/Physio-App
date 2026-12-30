@@ -82,6 +82,7 @@ export default async function DemoPage() {
       {/* Déjà convaincu : pas besoin de passer par la démo (2026-12-28). */}
       <Link
         href="/signup/kine"
+        rel="nofollow"
         prefetch
         className="absolute right-4 top-4 z-10 flex h-10 items-center whitespace-nowrap rounded-full bg-white px-4 text-sm font-semibold text-slate-900 transition-colors hover:bg-blue-50 max-sm:px-3 max-sm:text-xs lg:right-8 lg:top-8"
       >

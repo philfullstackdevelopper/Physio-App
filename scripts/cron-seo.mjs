@@ -7,7 +7,7 @@
 //
 // Essai sans rien envoyer : node scripts/cron-seo.mjs --dry-run
 // Autre adresse : CRON_BASE_URL (les adresses du plan du site y sont ramenées).
-import { AI_BOTS, alertText, isNoindex, pageProblems, robotsProblems, sitemapUrls } from "../lib/seo/healthCheck.ts";
+import { AI_BOTS, alertText, internalPaths, isNoindex, pageProblems, robotsProblems, sitemapUrls } from "../lib/seo/healthCheck.ts";
 
 const SITE = "https://easyphysio.fr";
 const base = (process.env.CRON_BASE_URL || SITE).replace(/\/$/, "");
@@ -44,8 +44,16 @@ async function each(items, fn) {
   return out;
 }
 
-const checkPage = async (path) =>
-  pageProblems(SITE + path, await read(path)).map((what) => ({ where: path, what }));
+/** Un lien du site qui redirige ou ne mène nulle part : à corriger dans la page qui le contient. */
+async function checkLink(path, from) {
+  try {
+    const { status } = await fetch(base + path, { method: "HEAD", redirect: "manual", headers: { "user-agent": GOOGLE }, signal: AbortSignal.timeout(20_000) });
+    if (status < 300) return [];
+    return [{ where: from, what: status < 400 ? `a un lien qui passe par une redirection (${path})` : `a un lien cassé (${path}, code ${status})` }];
+  } catch {
+    return [{ where: from, what: `a un lien qui ne répond pas (${path})` }];
+  }
+}
 
 async function checkSite() {
   const [robots, sitemap] = await Promise.all([read("/robots.txt"), read("/sitemap.xml")]);
@@ -55,7 +63,14 @@ async function checkSite() {
   else if (listed.length < MIN_PAGES) general.push({ where: "/sitemap.xml", what: `ne liste plus que ${listed.length} pages` });
   const paths = [...new Set([...KEY_PATHS, ...listed])];
 
-  const pages = await each(paths, checkPage);
+  const linked = new Map(); // adresse citée → première page qui la cite
+  const pages = await each(paths, async (path) => {
+    const a = await read(path);
+    for (const p of a.status === 200 ? internalPaths(a.html) : []) if (!linked.has(p)) linked.set(p, path);
+    return pageProblems(SITE + path, a).map((what) => ({ where: path, what }));
+  });
+  // Les pages du plan du site viennent d'être lues : restent les autres liens.
+  const links = await each([...linked].filter(([p]) => !paths.includes(p)), ([p, from]) => checkLink(p, from));
   const hidden = await each(HIDDEN_PATHS, async (path) => {
     const a = await read(path);
     return a.status === 200 && !isNoindex(a) ? [{ where: path, what: "devrait rester cachée de Google (patients fictifs)" }] : [];
@@ -68,7 +83,7 @@ async function checkSite() {
     const ok = a.status === 200 && a.html.length > reference.html.length * 0.8;
     return ok ? [] : [{ where: "/", what: `n'est plus lisible par ${bot} (code ${a.status})` }];
   });
-  return { count: paths.length, problems: [...general, ...pages, ...hidden, ...bots] };
+  return { count: paths.length, problems: [...general, ...pages, ...links, ...hidden, ...bots] };
 }
 
 async function discord(text) {

@@ -19,7 +19,7 @@ import {
 } from "@/lib/billing/patientPlans";
 import { bilingualAlternates, localizedHref } from "@/lib/i18n/localizedPaths";
 import { intlTag } from "@/lib/i18n/translator";
-import { applicationLd, breadcrumbLd, faqLd, graph } from "@/lib/seo/structuredData";
+import { breadcrumbLd, faqLd, graph, organizationLd, webPageLd } from "@/lib/seo/structuredData";
 import { siteConfig } from "@/lib/site";
 
 // « Tarifs » (/en/pricing). Tous les montants viennent de
@@ -58,7 +58,8 @@ export default async function PricingPage() {
     >
       <JsonLd
         data={graph(
-          applicationLd(answer),
+          organizationLd(),
+          webPageLd({ url, name: t("title"), description: answer, locale }),
           breadcrumbLd([
             { name: siteConfig.name, url: `${siteConfig.url}${localizedHref("/", locale)}` },
             { name: t("title"), url },

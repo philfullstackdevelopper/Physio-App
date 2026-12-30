@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { CompareTable, RichText } from "@/components/GuideText";
 import JsonLd from "@/components/JsonLd";
@@ -6,7 +7,9 @@ import { INTL_TAGS, type Locale } from "@/i18n/locales";
 import { eurosFR, FRANCE_PRICING, firstMonthFreeLabel, STANDARD_TRIAL_DAYS } from "@/lib/billing/patientPlans";
 import { LEVEL_PRICES, priceLevel } from "@/lib/billing/priceLevels";
 import type { CountryPage } from "@/lib/content/countryPages";
-import { bilingualAlternates } from "@/lib/i18n/localizedPaths";
+import { relatedCountryPages } from "@/lib/content/countryAlternates";
+import { bilingualAlternates, localizedHref } from "@/lib/i18n/localizedPaths";
+import { outboundRel } from "@/lib/seo/links";
 import { breadcrumbLd, faqLd, graph } from "@/lib/seo/structuredData";
 import { siteConfig } from "@/lib/site";
 
@@ -30,7 +33,17 @@ const plain = (text: string) => text.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1");
 export default async function CountryPageView({ page, url, locale }: { page: CountryPage; url: string; locale: Locale }) {
   const t = await getTranslations("home.productFeatures");
   const tg = await getTranslations("home.guides");
+  const tp = await getTranslations("home.productPricing");
+  const ta = await getTranslations("home.productAbout");
   const fill = fillWith(page.code, locale);
+  // « À lire aussi » : sans ces liens, les pages d'un pays n'étaient citées que
+  // par 0 à 3 autres pages, et Google les visitait à peine (2026-12-30).
+  const related = [
+    ...relatedCountryPages(page.slug, locale),
+    { href: localizedHref("/tarifs", locale), title: tp("metaTitle") },
+    { href: localizedHref("/fonctionnalites", locale), title: t("metaTitle") },
+    { href: localizedHref("/a-propos", locale), title: ta("metaTitle") },
+  ];
   const faq = page.faq.map((f) => ({ question: f.q, answer: fill(f.a) }));
   const text = "mt-4 max-w-3xl leading-relaxed text-slate-700";
 
@@ -82,12 +95,21 @@ export default async function CountryPageView({ page, url, locale }: { page: Cou
           ))}
         </div>
       </ProductSection>
+      <ProductSection title={tg("more")}>
+        <ul className="mt-5 grid gap-x-12 gap-y-3 sm:grid-cols-2">
+          {related.map((r) => (
+            <li key={r.href} className="leading-snug">
+              <Link href={r.href} prefetch={false} className="font-medium text-blue-700 underline underline-offset-4 hover:text-blue-900">{r.title}</Link>
+            </li>
+          ))}
+        </ul>
+      </ProductSection>
       <section className="mt-14">
         <h2 className="font-display text-lg font-semibold text-slate-900">{tg("sources")}</h2>
         <ul className="mt-3 space-y-1.5 text-[0.95rem]">
           {page.sources.map((s) => (
             <li key={s.url}>
-              <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-blue-600 underline-offset-4 hover:underline">{s.label}</a>
+              <a href={s.url} target="_blank" rel={outboundRel(s.url)} className="text-blue-600 underline-offset-4 hover:underline">{s.label}</a>
             </li>
           ))}
         </ul>
