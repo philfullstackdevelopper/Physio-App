@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: page.description,
     // Les pages principales d'un pays se citent entre elles ; un guide local n'a pas d'équivalent.
     alternates: { canonical, languages: page.hreflang ? countryLanguages() : undefined },
-    openGraph: { title: page.metaTitle, description: page.description, url: canonical, images: ["/opengraph-image"] },
+    openGraph: { type: "website", title: page.metaTitle, description: page.description, url: canonical, images: ["/opengraph-image"] },
   };
 }
 

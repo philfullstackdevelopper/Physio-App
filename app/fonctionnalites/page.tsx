@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const alternates = { ...bilingualAlternates("/fonctionnalites", await getLocale()), languages: countryLanguages() };
   const title = t("metaTitle");
   const description = t("metaDescription");
-  return { title: { absolute: title }, description, alternates, openGraph: { title, description, url: alternates.canonical, images: ["/opengraph-image"] } };
+  return { title: { absolute: title }, description, alternates, openGraph: { type: "website", title, description, url: alternates.canonical, images: ["/opengraph-image"] } };
 }
 
 export default async function FeaturesPage() {

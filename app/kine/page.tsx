@@ -40,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = t("metaTitle");
   const description = t("metaDescription");
   const alternates = bilingualAlternates("/kine", await getLocale());
-  return { title, description, alternates, openGraph: { title, description, url: alternates.canonical, images: ["/opengraph-image"] } };
+  return { title, description, alternates, openGraph: { type: "website", title, description, url: alternates.canonical, images: ["/opengraph-image"] } };
 }
 
 async function callDays(locale: Locale): Promise<CallDay[]> {

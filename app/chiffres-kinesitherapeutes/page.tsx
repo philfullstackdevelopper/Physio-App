@@ -33,7 +33,7 @@ export async function generateMetadata() {
     title: t("metaTitle"),
     description: t("metaDescription"),
     alternates: bilingualAlternates(PATH, locale),
-    openGraph: { url: bilingualAlternates(PATH, locale).canonical, title: t("metaTitle"), description: t("metaDescription"), images: [{ url: PNG, width: 2000, height: 1560 }] },
+    openGraph: { type: "website", url: bilingualAlternates(PATH, locale).canonical, title: t("metaTitle"), description: t("metaDescription"), images: [{ url: PNG, width: 2000, height: 1560 }] },
   };
 }
 

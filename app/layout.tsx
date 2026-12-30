@@ -56,10 +56,12 @@ export async function generateMetadata(): Promise<Metadata> {
     // technique de Scalingo, et les moteurs de recherche ne doivent retenir
     // que easyphysio.fr (audit du 2026-11-10).
     alternates: { canonical: "./" },
-    // Sans titre, description ni adresse ici : chaque page garde les siens dans
+    // Sans titre ni description ici : chaque page garde les siens dans
     // l'aperçu d'un lien partagé (audit du 2026-12-20).
     openGraph: {
       type: "website",
+      // « ./ » = la page en cours, comme pour l'adresse de référence.
+      url: "./",
       locale: INTL_TAGS[locale as Locale].replace("-", "_"),
       siteName: siteConfig.name,
     },

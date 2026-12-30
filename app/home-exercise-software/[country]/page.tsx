@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: page.metaTitle },
     description: page.description,
     alternates: { canonical, languages: countryLanguages() },
-    openGraph: { title: page.metaTitle, description: page.description, url: canonical, images: ["/opengraph-image"] },
+    openGraph: { type: "website", title: page.metaTitle, description: page.description, url: canonical, images: ["/opengraph-image"] },
   };
 }
 

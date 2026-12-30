@@ -68,7 +68,7 @@ export async function generateMetadata({ params }: Props) {
     // pas la bloquer dans robots.txt, sinon Google ne lirait pas ce « noindex ».
     ...(locale !== "fr" ? { robots: { index: false, follow: true } } : {}),
     alternates: { canonical },
-    openGraph: { url: canonical, title: t("metaTitle", args), description: t("metaDescription", args), images: [{ url: "/donnees/carte-kines-par-departement-2026.png", width: 2000, height: 1560 }] },
+    openGraph: { type: "website", url: canonical, title: t("metaTitle", args), description: t("metaDescription", args), images: [{ url: "/donnees/carte-kines-par-departement-2026.png", width: 2000, height: 1560 }] },
   };
 }
 

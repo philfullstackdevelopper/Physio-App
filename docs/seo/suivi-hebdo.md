@@ -334,3 +334,10 @@ Aucun guide n'avait d'image. Modèle suivi : Ahrefs (l'outil montré à chaque �
 ## 30/12/2026 : audit approfondi appliqué
 - Détail, règles changées et points non retenus : `audit-approfondi-2026-12-30.md`.
 - Cinq pages nouvelles (FR et EN), trois guides retouchés. À comparer vers le 20/01/2027.
+
+## 30/12/2026 (soir) : audit Ahrefs, 22 erreurs expliquées
+- « JavaScript cassé » (10 pages) : robot passé entre deux mises en ligne (15:06 et 15:43). Revérifié le soir : 230 pages et 31 fichiers répondent tous. Rien à corriger.
+- Balises de partage : og:type manquait sur 92 pages du plan du site, og:url sur 12. Corrigé, 230 sur 230 complètes sur la version construite.
+- Page orpheline : aucune trouvée le soir. Pages en noindex : voulues (départements en anglais, outils à intégrer, démo).
+- Descriptions « trop courtes » : surtout le japonais, dont les caractères comptent double. Laissées.
+- Liens : pages contactées que nous avons pu retrouver relues, aucun nouveau lien. Toujours 2 qui comptent (App'Ines, kine-web).
