@@ -1,8 +1,10 @@
 import { Download } from "lucide-react";
+import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import GuidesShell, { GuideCta } from "@/components/GuidesShell";
 import JsonLd from "@/components/JsonLd";
 import KineStatsExplorer from "@/components/KineStatsExplorer";
+import { findGuide } from "@/lib/content/guides";
 import { articleLd, breadcrumbLd, faqLd, graph } from "@/lib/seo/structuredData";
 import { siteConfig } from "@/lib/site";
 import { bilingualAlternates, localizedHref } from "@/lib/i18n/localizedPaths";
@@ -37,6 +39,10 @@ export default async function KineStatsPage() {
   const url = `${siteConfig.url}${localizedHref(PATH, locale)}`;
   const faq = [1, 2, 3, 4].map((i) => ({ question: t(`q${i}`), answer: t(`a${i}`) }));
   const facts = [1, 2, 3, 4].map((i) => ({ value: t(`fact${i}Value`), label: t(`fact${i}Label`) }));
+  const related = ["prix-seance-kine", "cotation-kine-ngap-2026", "ordonnance-kine-validite-nombre-seances"].flatMap((slug) => {
+    const guide = findGuide(slug);
+    return guide ? [{ href: localizedHref(`/guides/${slug}`, locale), title: guide.text[locale].title }] : [];
+  });
   const link = "font-medium text-blue-700 underline underline-offset-4 hover:text-blue-900";
   return (
     <GuidesShell>
@@ -46,7 +52,7 @@ export default async function KineStatsPage() {
             { name: siteConfig.name, url: `${siteConfig.url}${localizedHref("/", locale)}` },
             { name: t("heading"), url },
           ]),
-          articleLd({ url, title: t("metaTitle"), description: t("metaDescription"), published: "2026-12-14", updated: "2026-12-14", locale }),
+          articleLd({ url, title: t("metaTitle"), description: t("metaDescription"), published: "2026-12-14", updated: "2026-12-30", locale }),
           {
             "@type": "Dataset",
             name: t("metaTitle"),
@@ -132,6 +138,17 @@ export default async function KineStatsPage() {
               <p className="mt-2 leading-relaxed text-slate-700">{f.answer}</p>
             </div>
           ))}
+        </section>
+
+        <section className="mt-14 max-w-3xl">
+          <h2 className="font-display text-2xl font-semibold text-slate-900">{t("relatedTitle")}</h2>
+          <ul className="mt-5 space-y-3">
+            {related.map((r) => (
+              <li key={r.href}>
+                <Link href={r.href} prefetch={false} className={link}>{r.title}</Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="my-24 sm:my-32">

@@ -7155,7 +7155,7 @@ export const GUIDES: Guide[] = [
     slug: "prix-seance-kine",
     audience: "patient",
     published: "2026-12-15",
-    updated: "2026-12-27",
+    updated: "2026-12-30",
     tool: "refund",
     text: {
       fr: {
@@ -7179,6 +7179,10 @@ export const GUIDES: Guide[] = [
           {
             q: "Pourquoi certains sites affichent-ils 16,13 € ?",
             a: "C'est l'ancien tarif. La lettre-clé est passée de 2,15 € à 2,21 € en février 2024, et les coefficients ont changé depuis.",
+          },
+          {
+            q: "Le prix d'une séance de kiné augmente-t-il en 2027 ?",
+            a: "Au 30 décembre 2026, l'Assurance maladie n'annonce aucune hausse datée de 2027 sur sa page des avenants. Le dernier texte, l'avenant 8, a avancé des hausses de coefficients au 28 mai 2026. Les prix de ce guide restent donc valables tant qu'aucun nouveau texte ne paraît.",
           },
           {
             q: "Ces prix valent-ils en Belgique ou en Suisse ?",
@@ -7276,6 +7280,10 @@ export const GUIDES: Guide[] = [
             url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs",
           },
           {
+            label: "Assurance maladie : avenants à la convention des kinésithérapeutes (consulté le 30 décembre 2026)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/textes-reference/convention/avenants",
+          },
+          {
             label: "Assurance maladie : taux de remboursement",
             url: "https://www.ameli.fr/assure/remboursements/rembourse/tableau-recapitulatif-taux-remboursement",
           },
@@ -7312,6 +7320,10 @@ export const GUIDES: Guide[] = [
           {
             q: "Why do some websites say €16.13?",
             a: "That is the old rate. The key letter went from €2.15 to €2.21 in February 2024, and coefficients have changed since.",
+          },
+          {
+            q: "Will the price of a physio session in France go up in 2027?",
+            a: "As of 30 December 2026, the French health insurance lists no increase dated 2027 on its page of agreement changes. The latest text, amendment 8, brought rises in some coefficients forward to 28 May 2026. The prices in this guide therefore stand until a new text is published.",
           },
           {
             q: "Do these prices apply in Belgium or Switzerland?",
@@ -7407,6 +7419,10 @@ export const GUIDES: Guide[] = [
           {
             label: "French health insurance: agreed physio rates, in French (read 27 December 2026)",
             url: "https://www.ameli.fr/masseur-kinesitherapeute/exercice-liberal/facturation-remuneration/tarifs-conventionnels/tarifs",
+          },
+          {
+            label: "French health insurance: changes to the physio agreement, in French (read 30 December 2026)",
+            url: "https://www.ameli.fr/masseur-kinesitherapeute/textes-reference/convention/avenants",
           },
           {
             label: "French health insurance: refund rates, in French",
