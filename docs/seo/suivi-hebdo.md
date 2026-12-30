@@ -319,3 +319,9 @@ Aucun guide n'avait d'image. Modèle suivi : Ahrefs (l'outil montré à chaque �
 - Claude in Chrome n'était pas connecté (extension absente ou déconnectée) : Search Console, PostHog et les demandes d'indexation n'ont pas pu être lus ni faits.
 - Aucun changement de contenu. Le tableau de bord des reels n'a pas été mis à jour.
 - À refaire jeudi 31/12 : mesure complète, puis la file d'indexation du 25/12.
+
+## 30/12/2026 : méthode « SaaS SEO » appliquée à tout le site
+- 28 jours au 28/12 : 80 clics, environ 6 600 affichages, position 25,5.
+- Changé : liens internes, page /presse, données structurées, plan du site, contrôles quotidiens (72a986d7). Aucun texte de guide.
+- Détail et chiffres de départ : docs/seo/audit-playbook-2026-12-30.md. Réponses des IA : docs/seo/questions-ia.md.
+- À vérifier le 14 et le 30 janvier : /tarifs, comparatif, logiciel gratuit, alternative Physitrack, /fonctionnalites.
