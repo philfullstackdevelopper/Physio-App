@@ -541,3 +541,24 @@ contact@easyphysio.fr
 ```
 
 **Checked and left out:** César Patrimoine, GoodAssur, aide-sociale.fr and À propos d'assurance are correct. PRO BTP, MutuelleFacile, Physio Learning and Body House Kiné show €16.58, like ameli's patient table, with the right €70 cap. MDHP, ilassur, acommeassure and LeLynx could not be read.
+
+## Sending log
+
+Philippe asked on 30 December 2026 to send early what was ready. Every form below was tried once on 30 December: do not try or send any of them again. The official figures were read again on ameli.fr the same day (unchanged).
+
+| Site | 30 December 2026 |
+|---|---|
+| Skarlett | Sent (Gmail reply, last message) |
+| JeChange | Sent, 11:45 |
+| Soutiain | Sent, about 11:49 |
+| Meilleurtaux | Skipped: robot check, phone and file number required |
+| Assurland | Skipped: robot check, phone field |
+| April | Skipped: product and contract questions only |
+| Aésio | Skipped: no written form for this |
+| Infos-entreprises | Skipped: robot check |
+| Maison Santé | Skipped: robot check, phone required |
+| Opaline Santé | Skipped: customer support only |
+| Magnolia | Skipped: robot check |
+| Démarches Administratives | Skipped: robot check |
+
+Still to do on their dates: Selectra (form, 7 January; JeChange's form is run by Selectra) and the four e-mails held on the server (Allodocteurs, Économie Matin, MGEN, Partner Assurances). Formatkine: Philippe, by hand.
