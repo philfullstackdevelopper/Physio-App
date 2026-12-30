@@ -263,7 +263,7 @@ export default function DemoShell({ side, children }: { side: Side; children: Re
       // vraiment à l'écran, et la fenêtre se referme (lib/demo/programme.ts).
       const change = applyDemoForm(e.target as HTMLFormElement, e.submitter);
       if (change) window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
-      if (guideSubmit(side, change)) return;
+      if (guideSubmit(side, change, e.target as HTMLFormElement)) return;
       // Entrée dans un champ de recherche : ce n'est pas une action à garder.
       const searching = (document.activeElement as HTMLInputElement | null)?.type === "search";
       if (searching || visit.get(INVITED) === "action") return show(t("nothingSaved"));

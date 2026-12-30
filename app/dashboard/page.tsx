@@ -71,6 +71,14 @@ async function firstStepsFor(supabase: Awaited<ReturnType<typeof createClient>>,
   // Pays où Stripe ne peut pas payer le kiné : ni tarif ni paiements à régler.
   const payouts = kinePayoutsAvailable((me?.country as string | null) ?? null);
   const steps = ([
+    // En premier depuis le 2026-12-30 (Philippe) ; le prix est rappelé sur la page d'invitation.
+    {
+      key: "patient",
+      done: (patients ?? 0) > 0,
+      href: "/dashboard/patients/new",
+      label: t("patient"),
+      hint: invitationsOpen ? t("patientHint") : t("patientClosed"),
+    },
     {
       key: "price",
       done: priceCents !== null,
@@ -84,13 +92,6 @@ async function firstStepsFor(supabase: Awaited<ReturnType<typeof createClient>>,
       href: "/dashboard/facturation?paiements=1",
       label: t("payments"),
       hint: t("paymentsHint"),
-    },
-    {
-      key: "patient",
-      done: (patients ?? 0) > 0,
-      href: "/dashboard/patients/new",
-      label: t("patient"),
-      hint: invitationsOpen ? t("patientHint") : t("patientClosed"),
     },
     !cabinet
       ? { key: "cabinet", done: false, href: "/dashboard/cabinet", label: t("cabinetNone"), hint: t("cabinetNoneHint") }

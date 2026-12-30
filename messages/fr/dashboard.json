@@ -192,7 +192,18 @@
     "connectLink": "Activer mes paiements",
     "connectNoticeAmount": "Vos paiements Stripe ne sont pas encore activés : d’ici là, vous ne recevrez pas les {amount} de vos patients pour leur programme (les mois où vous le mettez à jour).",
     "sentHint": "Invitation envoyée. Si votre patient ne la voit pas, qu’il regarde dans l’onglet « Promotions » (Gmail) ou dans ses spams. Sinon, faites-lui scanner votre QR code.",
-    "pilotNotice": "Le premier mois est gratuit pour ce patient s'il s'inscrit jusqu'au {date}. Il choisit son offre et enregistre sa carte ; il peut annuler à tout moment."
+    "pilotNotice": "Le premier mois est gratuit pour ce patient s'il s'inscrit jusqu'au {date}. Il choisit son offre et enregistre sa carte ; il peut annuler à tout moment.",
+    "how": {
+      "title": "Comment ça se passe",
+      "invite": "Vous l'invitez",
+      "inviteText": "Par e-mail, ou avec votre QR code au cabinet.",
+      "signUp": "Il crée son compte",
+      "signUpText": "Il ouvre le lien reçu par e-mail, choisit un mot de passe et répond à quelques questions.",
+      "session": "Vous lui donnez une séance",
+      "sessionText": "Il enregistre alors sa carte, commence sa période gratuite et voit ses exercices.",
+      "price": "Votre prix : {price} par mois. Vérifiez-le avant d'inviter : une hausse devra être acceptée par chaque patient.",
+      "priceLink": "Modifier mon prix"
+    }
   },
   "patientActions": {
     "fillAll": "Veuillez remplir tous les champs.",

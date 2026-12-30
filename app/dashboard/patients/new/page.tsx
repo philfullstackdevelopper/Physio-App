@@ -9,9 +9,10 @@ import { INVITE_DRAFT_COOKIE } from "./draft";
 import { addPatient } from "../actions";
 import JoinQrCard from "@/components/JoinQrCard";
 import NewPatientView from "@/components/NewPatientView";
-import { firstMonthFreeLabel, firstMonthFreeActive, pricingForCountry, withKinePrice } from "@/lib/billing/patientPlans";
+import { firstMonthFreeLabel, firstMonthFreeActive, moneyLabel, pricingForCountry, withKinePrice } from "@/lib/billing/patientPlans";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/locales";
+import { kinePayoutsAvailable } from "@/lib/billing/countries";
 
 export default async function NewPatientPage({
   searchParams,
@@ -39,7 +40,7 @@ export default async function NewPatientPage({
   // kiné (jamais les copies d'un patient), par pathologie puis par phase.
   // En même temps : ses paiements Stripe sont-ils actifs ? (rappel non
   // bloquant dans la page, audit du 2026-11-08).
-  const [{ data: rows }, { data: connect }, { data: me }] = await Promise.all([
+  const [{ data: rows }, { data: connect }, { data: me }, { count: patients }] = await Promise.all([
     supabase
       .from("workouts")
       .select("id, name, stage, created_by, conditions(name), workout_exercises(exercises(name))")
@@ -47,6 +48,7 @@ export default async function NewPatientPage({
       .or(`created_by.is.null,created_by.eq.${user.id}`),
     supabase.from("instructor_connect_accounts").select("status").eq("instructor_id", user.id).maybeSingle(),
     supabase.from("instructors").select("country, review_price_cents").eq("id", user.id).maybeSingle(),
+    supabase.from("patients").select("id", { count: "exact", head: true }).eq("instructor_id", user.id),
   ]);
   const rank = (s: string | null) => (isStage(s) ? STAGE_ORDER.indexOf(s) : 99);
   const groups = new Map<string, { id: string; label: string; rank: number }[]>();
@@ -65,15 +67,25 @@ export default async function NewPatientPage({
     }));
 
   const connectMissing = connect?.status !== "active";
+  const locale = (await getLocale()) as Locale;
+  const country = (me?.country as string | null) ?? null;
+  const base = pricingForCountry(country);
+  const pricing = base ? withKinePrice(base, (me?.review_price_cents as number | null) ?? null) : undefined;
+  // Tout premier patient : le déroulé, et son prix à vérifier avant d'inviter
+  // (une hausse demande ensuite l'accord de chaque patient). Programme offert
+  // ou pays sans versement Stripe : pas de prix à rappeler.
+  const tf = await getTranslations("billing.format");
+  const price =
+    pricing && pricing.kineFollowUp > 0 && kinePayoutsAvailable(country)
+      ? moneyLabel(pricing.kineFollowUp, pricing.currency, locale, (amount) => tf("eur", { amount }))
+      : null;
 
   return (
     <NewPatientView
       connectMissing={connectMissing}
-      offerEnd={firstMonthFreeActive() ? firstMonthFreeLabel((await getLocale()) as Locale) : null}
-      pricing={(() => {
-        const p = pricingForCountry((me?.country as string | null) ?? null);
-        return p ? withKinePrice(p, (me?.review_price_cents as number | null) ?? null) : undefined;
-      })()}
+      offerEnd={firstMonthFreeActive() ? firstMonthFreeLabel(locale) : null}
+      first={patients === 0 ? { price } : null}
+      pricing={pricing}
       open={open}
       error={error}
       draft={draft}

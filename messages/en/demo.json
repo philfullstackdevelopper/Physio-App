@@ -424,7 +424,9 @@
       "adjust": "This is where he stands. You can change his session.",
       "remove": "Tap an exercise to remove it.",
       "add": "Add another one instead.",
-      "save": "Save, and Thomas sees his new session."
+      "save": "Save, and Thomas sees his new session.",
+      "invite": "Let's see how to invite a patient. Tap here.",
+      "send": "A name and an email are enough. Send Nina her invitation."
     },
     "patient": {
       "start": "Today's session is ready. Start it.",
@@ -439,9 +441,14 @@
         "text": "He sees it straight away, with a video for each exercise.",
         "next": "Next: adjust a session"
       },
-      "kine": {
+      "kineSecond": {
         "title": "Thomas has his new session.",
-        "text": "You can now assign a session, spot rising pain and change the programme. Next, your real patients."
+        "text": "You can now assign a session, spot rising pain and change the programme.",
+        "next": "Next: invite a patient"
+      },
+      "kine": {
+        "title": "Nina is invited.",
+        "text": "This is a demo, so no email was sent. For real, your patient gets a link to create their account. At the practice, they can also scan your QR code."
       },
       "patient": {
         "title": "This is what your patient sees.",

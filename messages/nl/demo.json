@@ -424,7 +424,9 @@
       "adjust": "Zo staat hij ervoor. Je kunt zijn sessie aanpassen.",
       "remove": "Tik op een oefening om die te verwijderen.",
       "add": "Voeg er een andere voor in de plaats toe.",
-      "save": "Sla op: Thomas ziet zijn nieuwe sessie."
+      "save": "Sla op: Thomas ziet zijn nieuwe sessie.",
+      "invite": "Zo nodig je een patiënt uit. Tik hier.",
+      "send": "Een naam en e-mailadres zijn genoeg. Stuur Nina de uitnodiging."
     },
     "patient": {
       "start": "Je sessie van vandaag staat klaar. Begin.",
@@ -439,9 +441,14 @@
         "text": "Hij ziet die meteen, met een video bij elke oefening.",
         "next": "Hierna: een sessie aanpassen"
       },
-      "kine": {
+      "kineSecond": {
         "title": "Thomas heeft zijn nieuwe sessie.",
-        "text": "Je kunt nu een sessie toewijzen, toenemende pijn opmerken en het programma aanpassen. Nu je echte patiënten."
+        "text": "Je kunt nu een sessie toewijzen, toenemende pijn opmerken en het programma aanpassen.",
+        "next": "Hierna: een patiënt uitnodigen"
+      },
+      "kine": {
+        "title": "Nina is uitgenodigd.",
+        "text": "Dit is een demo, er is geen e-mail verstuurd. In het echt krijgt je patiënt een link om een account aan te maken. In de praktijk kan die ook je QR-code scannen."
       },
       "patient": {
         "title": "Dit ziet je patiënt.",

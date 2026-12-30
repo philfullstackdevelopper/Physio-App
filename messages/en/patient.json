@@ -346,5 +346,11 @@
     "progressShort": "Progress",
     "settings": "Settings",
     "accountAria": "My account ({name})"
+  },
+  "firstTips": {
+    "start": "Your session is ready. Start here.",
+    "done": "Watch the video, do the exercise, then tick it off here.",
+    "message": "Your physio can see your session. A question? Write to them here.",
+    "close": "Close this tip"
   }
 }

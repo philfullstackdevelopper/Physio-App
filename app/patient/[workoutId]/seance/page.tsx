@@ -6,6 +6,7 @@ import { requireUser } from "@/lib/supabase/require-user";
 import { requirePatientAccess } from "@/lib/patient/requirePatientAccess";
 import { doseFromRow, recommendPrescription } from "@/lib/exercise/prescription";
 import { isProfileComplete, profileToContext } from "@/lib/exercise/patientProfile";
+import FirstTip from "@/components/FirstTip";
 import WorkoutSession, { type SessionExercise } from "@/components/WorkoutSession";
 import { applyEquipmentSwaps } from "@/lib/exercise/applyEquipmentSwaps";
 import { isPlatformSeance } from "@/lib/exercise/equipmentSwaps";
@@ -43,7 +44,7 @@ export default async function SeancePage({
 
   // Lectures indépendantes en parallèle (vitesse, 2026-12-13). Les contrôles
   // (profil complet, séance bien à CE patient) restent faits avant l'affichage.
-  const [{ data: profile }, firstTry, { data: meta }, { data: patientRow }, { count: assignedCount }] = await Promise.all([
+  const [{ data: profile }, firstTry, { data: meta }, { data: patientRow }, { count: assignedCount }, { count: doneEver }] = await Promise.all([
     supabase
       .from("patient_profiles")
       .select("condition_id, injury_stage, date_of_birth, height_cm, weight_kg, activity_level, equipment")
@@ -63,6 +64,7 @@ export default async function SeancePage({
       .select("id", { count: "exact", head: true })
       .eq("patient_id", user.id)
       .eq("workout_id", workoutId),
+    supabase.from("workout_logs").select("id", { count: "exact", head: true }).eq("patient_id", user.id),
   ]);
   if (!isProfileComplete(profile)) redirect("/patient/onboarding");
 
@@ -129,6 +131,8 @@ export default async function SeancePage({
   return (
     <main className="p-6 max-sm:min-h-[calc(100dvh-var(--phone-chrome))] max-sm:p-4 max-sm:short:py-2 sm:min-h-dvh sm:p-8 short:sm:py-3">
       <div className="mx-auto max-w-xl sm:max-w-5xl">
+        {/* Toute première séance : un conseil sur le premier exercice. */}
+        {doneEver === 0 && <FirstTip id="done" owner={user.id} />}
         <WorkoutSession
           workoutId={workout.id}
           patientId={user.id}

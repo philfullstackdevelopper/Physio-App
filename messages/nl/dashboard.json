@@ -192,7 +192,18 @@
     "connectLink": "Mijn betalingen activeren",
     "connectNoticeAmount": "Je Stripe-betalingen zijn nog niet geactiveerd: tot die tijd ontvang je de {amount} van je patiënten voor het programma niet (in maanden waarin je het bijwerkt).",
     "sentHint": "Uitnodiging verstuurd. Vindt je patiënt die niet, laat dan bij ‘Reclame’ (Gmail) of in de spammap kijken. Anders kan je patiënt je QR-code scannen.",
-    "pilotNotice": "De eerste maand is gratis voor deze patiënt bij een start tot en met {date}. De patiënt kiest een abonnement en slaat een kaart op; opzeggen kan altijd."
+    "pilotNotice": "De eerste maand is gratis voor deze patiënt bij een start tot en met {date}. De patiënt kiest een abonnement en slaat een kaart op; opzeggen kan altijd.",
+    "how": {
+      "title": "Zo werkt het",
+      "invite": "Jij nodigt uit",
+      "inviteText": "Per e-mail, of met je QR-code in de praktijk.",
+      "signUp": "De patiënt maakt een account",
+      "signUpText": "Via de link in de e-mail: een wachtwoord kiezen en enkele vragen beantwoorden.",
+      "session": "Jij wijst een sessie toe",
+      "sessionText": "Daarna slaat de patiënt een kaart op, begint de gratis periode en zijn de oefeningen zichtbaar.",
+      "price": "Je prijs: {price} per maand. Controleer die voordat je uitnodigt: elke patiënt moet een latere verhoging accepteren.",
+      "priceLink": "Prijs wijzigen"
+    }
   },
   "patientActions": {
     "fillAll": "Vul alle velden in.",

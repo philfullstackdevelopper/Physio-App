@@ -192,7 +192,18 @@
     "connectLink": "Activate my payments",
     "connectNoticeAmount": "Your Stripe payments aren’t activated yet: until then, you won’t receive your patients’ {amount} for their programme (in months when you update it).",
     "sentHint": "Invitation sent. If your patient can’t find it, they should check the “Promotions” tab (Gmail) or their spam folder. Otherwise, let them scan your QR code.",
-    "pilotNotice": "The first month is free for this patient if they join by {date}. They choose a plan and save a card; they can cancel anytime."
+    "pilotNotice": "The first month is free for this patient if they join by {date}. They choose a plan and save a card; they can cancel anytime.",
+    "how": {
+      "title": "How it works",
+      "invite": "You invite them",
+      "inviteText": "By email, or with your QR code at the practice.",
+      "signUp": "They create their account",
+      "signUpText": "They open the link in the email, choose a password and answer a few questions.",
+      "session": "You give them a session",
+      "sessionText": "They then save their card, start their free period and see their exercises.",
+      "price": "Your price: {price} per month. Check it before you invite: each patient has to accept a later increase.",
+      "priceLink": "Change my price"
+    }
   },
   "patientActions": {
     "fillAll": "Please fill in all the fields.",

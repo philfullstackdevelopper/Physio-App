@@ -192,7 +192,18 @@
     "connectLink": "Meine Zahlungen aktivieren",
     "connectNoticeAmount": "Ihre Stripe-Zahlungen sind noch nicht aktiviert: Bis dahin erhalten Sie die {amount} Ihrer Patienten für deren Programm nicht (in Monaten, in denen Sie es aktualisieren).",
     "sentHint": "Einladung gesendet. Findet Ihr Patient sie nicht, sollte er im Tab „Werbung“ (Gmail) oder im Spam-Ordner nachsehen. Sonst lassen Sie ihn Ihren QR-Code scannen.",
-    "pilotNotice": "Der erste Monat ist für diesen Patienten gratis, wenn er bis {date} startet. Er wählt einen Tarif und hinterlegt eine Karte; er kann jederzeit kündigen."
+    "pilotNotice": "Der erste Monat ist für diesen Patienten gratis, wenn er bis {date} startet. Er wählt einen Tarif und hinterlegt eine Karte; er kann jederzeit kündigen.",
+    "how": {
+      "title": "So läuft es ab",
+      "invite": "Sie laden ein",
+      "inviteText": "Per E-Mail oder mit Ihrem QR-Code in der Praxis.",
+      "signUp": "Der Patient erstellt sein Konto",
+      "signUpText": "Er öffnet den Link in der E-Mail, wählt ein Passwort und beantwortet einige Fragen.",
+      "session": "Sie weisen eine Einheit zu",
+      "sessionText": "Dann hinterlegt er seine Karte, startet seine kostenlose Zeit und sieht seine Übungen.",
+      "price": "Ihr Preis: {price} pro Monat. Prüfen Sie ihn vor der Einladung: Einer späteren Erhöhung muss jeder Patient zustimmen.",
+      "priceLink": "Preis ändern"
+    }
   },
   "patientActions": {
     "fillAll": "Bitte füllen Sie alle Felder aus.",

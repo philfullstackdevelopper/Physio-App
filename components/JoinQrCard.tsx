@@ -24,7 +24,7 @@ export default async function JoinQrCard({
   const download = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 
   return (
-    <section className="mt-4 rounded-xl border border-line bg-surface p-6 max-sm:rounded-2xl max-sm:border-0 max-sm:p-5 max-sm:shadow-soft">
+    <section className="mt-4 rounded-xl border border-line bg-surface p-6 short:sm:mt-3 short:sm:p-5 max-sm:rounded-2xl max-sm:border-0 max-sm:p-5 max-sm:shadow-soft">
       <h2 className="flex items-center gap-2 text-base font-semibold text-ink">
         <QrCode className="h-5 w-5 shrink-0 text-brand" strokeWidth={1.75} />
         {t("title")}

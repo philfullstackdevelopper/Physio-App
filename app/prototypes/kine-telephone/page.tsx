@@ -264,6 +264,9 @@ export default async function KineTelephonePrototype({
         open
         offerEnd={pilot ? firstMonthFreeLabel(i18n.locale) : null}
         addPatientAction={noopVoid}
+        first={{ price: null }}
+        // Patiente fictive, déjà remplie : la visite n'a plus qu'à envoyer.
+        draft={["Nina Caron", "nina.caron@example.com"]}
         seanceGroups={[
           { condition: t("conditions.lowBack"), seances: [{ id: "d1", label: `${stageShort("subacute", tStageShort)} · ${t("seances.lowBackMorning")}` }, { id: "d2", label: `${stageShort("recovery", tStageShort)} · ${t("seances.lowBackCore")}` }] },
           { condition: t("conditions.kneeReplacement"), seances: [{ id: "d3", label: `${stageShort("acute", tStageShort)} · ${t("seances.kneeGentle")}` }] },

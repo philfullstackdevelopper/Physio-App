@@ -26,7 +26,7 @@ export interface GuideStep {
   low?: boolean;
   /** Rien à l'écran tant que ce repère y est : le visiteur est occupé. */
   quietIn?: string;
-  /** Chapitre : une carte de fin après chacun. Visites de 4 à 6 étapes, les plus
+  /** Chapitre : une carte de fin après chacun. Visites de 6 étapes au plus, les plus
    *  suivies (UserGuiding, Navattic) ; le compteur repart à 1 (2026-12-30). */
   chapter: number;
   /** Étapes d'une même partie : on peut y sauter en avant. */
@@ -47,6 +47,8 @@ const FRESH_ID = "p8";
 const K = "/demo/kine?ecran=";
 /** Présent pendant toute la séance guidée du patient. */
 const SESSION = g("quit-session");
+const NEW_PATIENT = link("/dashboard/patients/new", "nouveau");
+const SEND = g("invite-send");
 const ADJUST = `${g("adjust-header")},${g("choose")}`;
 
 export const GUIDE: Record<GuideSide, GuideStep[]> = {
@@ -63,6 +65,9 @@ export const GUIDE: Record<GuideSide, GuideStep[]> = {
     { id: "remove", chapter: 2, part: 3, target: g("exercise-remove"), via: [g("phone-back"), ADJUST, g("week")], home: `${K}fiche&patient=${WATCHED_ID}` },
     { id: "add", chapter: 2, part: 3, target: g("exercise-add"), via: [g("phone-add"), ADJUST, g("week")], home: `${K}fiche&patient=${WATCHED_ID}` },
     { id: "save", chapter: 2, part: 3, submit: true, target: `${g("save")}:not([disabled])`, via: [g("phone-back"), g("exercise-add"), g("phone-add"), ADJUST, g("week")], home: `${K}fiche&patient=${WATCHED_ID}` },
+    // Facultatif aussi (Philippe, 2026-12-30) : inviter un patient fictif, rien ne part.
+    { id: "invite", chapter: 3, part: 4, detour: "back", target: NEW_PATIENT, via: [PATIENTS], home: `${K}patients` },
+    { id: "send", chapter: 3, part: 5, submit: true, target: SEND, via: [NEW_PATIENT, PATIENTS], home: `${K}nouveau` },
   ],
   patient: [
     { id: "start", chapter: 1, part: 1, target: `a[href$="/seance"],a[href$="ecran=seance"]`, home: "/demo/patient?ecran=accueil" },
@@ -211,11 +216,16 @@ export function setAside(side: GuideSide, aside: boolean) {
 }
 
 /** Formulaire envoyé pendant la visite. Vrai si la visite s'en occupe. */
-export function guideSubmit(side: GuideSide, change: DemoChange | null): boolean {
+export function guideSubmit(side: GuideSide, change: DemoChange | null, form: HTMLFormElement): boolean {
   const s = guideState(side);
-  if (s.status !== "on" || !change) return false;
+  if (s.status !== "on") return false;
+  if (side === "kine" && GUIDE.kine[s.step].chapter === 3 && form.querySelector(SEND)) {
+    endAt(side, GUIDE.kine.length - 1);
+    return true;
+  }
+  if (!change) return false;
   const followUp = GUIDE.kine.findIndex((x) => x.id === "watch");
   if (side === "kine" && change.patientId === FRESH_ID && change.kind === "assign" && s.step < followUp) endAt(side, followUp - 1);
-  else if (side === "kine" && change.patientId !== FRESH_ID && s.step >= followUp) endAt(side, GUIDE.kine.length - 1);
+  else if (side === "kine" && change.patientId !== FRESH_ID && GUIDE.kine[s.step].chapter === 2) endAt(side, GUIDE.kine.findIndex((x) => x.id === "save"));
   return true;
 }

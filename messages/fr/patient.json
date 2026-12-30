@@ -341,5 +341,11 @@
     "progressShort": "Progrès",
     "settings": "Paramètres",
     "accountAria": "Mon compte ({name})"
+  },
+  "firstTips": {
+    "start": "Votre séance est prête. Commencez ici.",
+    "done": "Regardez la vidéo, faites l'exercice, puis validez-le ici.",
+    "message": "Votre kiné voit votre séance. Une question ? Écrivez-lui ici.",
+    "close": "Fermer le conseil"
   }
 }

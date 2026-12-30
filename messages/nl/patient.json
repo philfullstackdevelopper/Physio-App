@@ -346,5 +346,11 @@
     "progressShort": "Voortgang",
     "settings": "Instellingen",
     "accountAria": "Mijn account ({name})"
+  },
+  "firstTips": {
+    "start": "Je sessie staat klaar. Begin hier.",
+    "done": "Bekijk de video, doe de oefening en vink die hier af.",
+    "message": "Je fysio kan je sessie zien. Een vraag? Stuur hier een bericht.",
+    "close": "Tip sluiten"
   }
 }

@@ -424,7 +424,9 @@
       "adjust": "So steht es um ihn. Sie können seine Einheit ändern.",
       "remove": "Tippen Sie auf eine Übung, um sie zu entfernen.",
       "add": "Fügen Sie dafür eine andere hinzu.",
-      "save": "Speichern Sie: Thomas sieht seine neue Einheit."
+      "save": "Speichern Sie: Thomas sieht seine neue Einheit.",
+      "invite": "So laden Sie einen Patienten ein. Tippen Sie hier.",
+      "send": "Name und E-Mail genügen. Senden Sie Nina die Einladung."
     },
     "patient": {
       "start": "Ihre heutige Einheit ist bereit. Starten Sie.",
@@ -439,9 +441,14 @@
         "text": "Er sieht sie sofort, mit einem Video zu jeder Übung.",
         "next": "Weiter: eine Einheit anpassen"
       },
-      "kine": {
+      "kineSecond": {
         "title": "Thomas hat seine neue Einheit.",
-        "text": "Sie können jetzt eine Einheit zuweisen, zunehmende Schmerzen erkennen und das Programm anpassen. Als Nächstes: Ihre echten Patienten."
+        "text": "Sie können jetzt eine Einheit zuweisen, zunehmende Schmerzen erkennen und das Programm anpassen.",
+        "next": "Weiter: einen Patienten einladen"
+      },
+      "kine": {
+        "title": "Nina ist eingeladen.",
+        "text": "Dies ist eine Demo, es wurde keine E-Mail gesendet. In Wirklichkeit erhält Ihr Patient einen Link, um sein Konto zu erstellen. In der Praxis kann er auch Ihren QR-Code scannen."
       },
       "patient": {
         "title": "Das sieht Ihr Patient.",

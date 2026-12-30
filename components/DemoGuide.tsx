@@ -18,12 +18,11 @@ import { GUIDE, closeGuideEnd, guideCount, guideHasNext, guideLeaving, nextChapt
 import { DEMO_SIGNUP_HREF, useDemoOffer } from "@/components/DemoSignupInvite";
 import { DEMO_INTENT_KEY } from "@/lib/signup/demoIntent";
 import { track } from "@/lib/analytics/track";
+import { PAD, placeBubble, reachable } from "@/lib/ui/pointer";
 
 /** Avant de montrer un chemin de repli, puis « Reprendre » (ms). */
 const DETOUR_AFTER = 900;
 const LOST_AFTER = 3000;
-const PAD = 6;
-const GAP = 14;
 /** Glissement de la lumière vers le bouton suivant (ms). */
 const GLIDE = 400;
 
@@ -32,16 +31,6 @@ type Box = { x: number; y: number; w: number; h: number };
 let last: { box: Box; at: number } | null = null;
 
 const easeInOut = (p: number) => (p < 0.5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2);
-
-const center = (r: DOMRect) => [r.left + r.width / 2, r.top + r.height / 2] as const;
-
-/** Le bouton est-il vraiment sous le doigt (à l'écran, pas sous une fenêtre) ? */
-function reachable(el: Element) {
-  const r = el.getBoundingClientRect();
-  if (!r.width || !r.height) return false;
-  const hit = document.elementFromPoint(...center(r));
-  return !!hit && el.contains(hit);
-}
 
 function findTarget(selector: string, scrolled: Set<Element> | null): Element | null {
   const all = [...document.querySelectorAll(selector)];
@@ -139,42 +128,7 @@ function GuidePointer({ side, step, aside }: { side: GuideSide; step: number; as
       h.style.borderRadius = `calc(${getComputedStyle(el).borderTopLeftRadius || "0px"} + ${PAD}px)`;
       const b = bubble.current;
       if (!b) return;
-      // Bulle : dessous, sinon dessus, sinon à côté ; toujours dans l'écran.
-      const vw = document.documentElement.clientWidth;
-      const vh = window.innerHeight;
-      const w = b.offsetWidth;
-      const bh = b.offsetHeight;
-      const clamp = (v: number, max: number) => Math.max(10, Math.min(v, max - 10));
-      let x = clamp(r.left + r.width / 2 - w / 2, vw - w);
-      let y: number;
-      if (r.bottom + PAD + GAP + bh < vh - 10) y = r.bottom + PAD + GAP;
-      else if (r.top - PAD - GAP - bh > 10) y = r.top - PAD - GAP - bh;
-      else {
-        y = clamp(r.top + r.height / 2 - bh / 2, vh - bh);
-        x = r.left - PAD - GAP - w > 10 ? r.left - PAD - GAP - w : clamp(r.right + PAD + GAP, vw - w);
-      }
-      // Menu de gauche : à côté, pour ne pas cacher les autres rubriques.
-      if (el.closest("aside,nav") && r.right < vw / 3 && r.right + PAD + GAP + w < vw - 10 && r.height < vh / 3) {
-        x = r.right + PAD + GAP;
-        y = clamp(r.top + r.height / 2 - bh / 2, vh - bh);
-      }
-      if (current.low) y = clamp((el.closest('[role="dialog"]')?.getBoundingClientRect().bottom ?? vh) - bh - 12, vh - bh);
-      b.style.transform = `translate(${x}px, ${y}px)`;
-      // Flèche : sur le bord de la bulle tourné vers le bouton, si elle est juste à côté.
-      const tip = arrow.current;
-      if (!tip) return;
-      const [cx, cy] = center(r);
-      const near = (d: number) => d >= 0 && d <= PAD + GAP + 4;
-      const along = (v: number, size: number) => Math.max(20, Math.min(v, size - 20)) - 6;
-      const inX = cx > x + 10 && cx < x + w - 10;
-      const inY = cy > y + 10 && cy < y + bh - 10;
-      const spot = inX && near(y - r.bottom) ? [along(cx - x, w), -6]
-        : inX && near(r.top - y - bh) ? [along(cx - x, w), bh - 6]
-        : inY && near(r.left - x - w) ? [w - 6, along(cy - y, bh)]
-        : inY && near(x - r.right) ? [-6, along(cy - y, bh)]
-        : null;
-      tip.style.display = spot ? "" : "none";
-      if (spot) tip.style.transform = `translate(${spot[0]}px, ${spot[1]}px) rotate(45deg)`;
+      placeBubble(b, arrow.current, el, current.low ? el.closest('[role="dialog"]')?.getBoundingClientRect().bottom ?? window.innerHeight : null);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
@@ -243,7 +197,7 @@ function GuideEnd({ side, step }: { side: GuideSide; step: number }) {
   const offer = useDemoOffer();
   const other: GuideSide = side === "kine" ? "patient" : "kine";
   const more = guideHasNext(side, step);
-  const card = more ? "kineFirst" : side;
+  const card = !more ? side : GUIDE[side][step].chapter === 1 ? "kineFirst" : "kineSecond";
   return (
     <div
       role="region"
@@ -270,7 +224,7 @@ function GuideEnd({ side, step }: { side: GuideSide; step: number }) {
       <p className="mt-2 text-center text-xs text-muted">{offer}</p>
       {more && (
         <button type="button" onClick={() => nextChapter(side)} className="mt-3 flex w-full items-center justify-center rounded-full py-2.5 text-sm font-semibold text-ink ring-1 ring-line hover:bg-app-bg">
-          {t("end.kineFirst.next")}
+          {t(`end.${card}.next`)}
         </button>
       )}
       <div className="mt-3 flex items-center justify-between gap-3 border-t border-line pt-3 text-sm font-medium">

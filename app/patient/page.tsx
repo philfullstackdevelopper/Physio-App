@@ -8,6 +8,8 @@ import { loadPatientHome } from "@/lib/patient/home-data";
 import { buildWeeks, currentWeekNumber, localDateKey } from "@/lib/patient/weeks";
 import type { SessionDetail } from "@/components/WeekProgramme";
 import { weekTargetsFor } from "@/lib/patient/weekStatus";
+import FirstTip from "@/components/FirstTip";
+import { loadPatientGate } from "@/lib/patient/patientGate";
 import PatientHomeView, { type ProgrammeCard } from "@/components/PatientHomeView";
 import { loadUnpaidReviews } from "@/lib/billing/feeNotes";
 import { nativeAppPlatform } from "@/lib/app/nativeAppServer";
@@ -126,7 +128,14 @@ export default async function PatientDashboard() {
           done: false,
         };
 
+  // Premiers conseils : avant sa toute première séance, puis juste après.
+  const doneEver = rangeLogs?.length;
+  const tip =
+    doneEver === 0 && home.activeWorkout ? "start" : doneEver === 1 && !(await loadPatientGate()).kineSuspended ? "message" : null;
+
   const view = (
+    <>
+    {tip && <FirstTip key={tip} id={tip} owner={user.id} />}
     <PatientHomeView
       firstName={home.fullName ? home.fullName.split(" ")[0] : ""}
       today={today}
@@ -142,6 +151,7 @@ export default async function PatientDashboard() {
       currentWeekNumber={currentWeekNumber(weeks)}
       pending={!home.activeWorkout}
     />
+    </>
   );
   if (native || unpaid.length === 0) return view;
   const tSuivi = await getTranslations("billing.suivi");

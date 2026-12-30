@@ -346,5 +346,11 @@
     "progressShort": "Fortschritt",
     "settings": "Einstellungen",
     "accountAria": "Mein Konto ({name})"
+  },
+  "firstTips": {
+    "start": "Ihre Einheit ist bereit. Beginnen Sie hier.",
+    "done": "Sehen Sie sich das Video an, machen Sie die Übung und haken Sie sie hier ab.",
+    "message": "Ihr Physio sieht Ihre Einheit. Eine Frage? Schreiben Sie hier.",
+    "close": "Tipp schließen"
   }
 }

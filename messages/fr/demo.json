@@ -423,7 +423,9 @@
       "adjust": "Voici où il en est. Vous pouvez modifier sa séance.",
       "remove": "Touchez un exercice pour le retirer.",
       "add": "Ajoutez-en un autre à la place.",
-      "save": "Enregistrez : Thomas voit sa nouvelle séance."
+      "save": "Enregistrez : Thomas voit sa nouvelle séance.",
+      "invite": "Voyons comment inviter un patient. Touchez ici.",
+      "send": "Un nom et un e-mail suffisent. Envoyez l'invitation à Nina."
     },
     "patient": {
       "start": "Votre séance du jour est prête. Commencez.",
@@ -438,9 +440,14 @@
         "text": "Il la voit tout de suite, avec une vidéo pour chaque exercice.",
         "next": "La suite : ajuster une séance"
       },
-      "kine": {
+      "kineSecond": {
         "title": "Thomas a sa nouvelle séance.",
-        "text": "Vous savez assigner une séance, repérer une douleur qui monte et ajuster le programme. À vous, avec vos vrais patients."
+        "text": "Vous savez assigner une séance, repérer une douleur qui monte et ajuster le programme.",
+        "next": "La suite : inviter un patient"
+      },
+      "kine": {
+        "title": "Nina est invitée.",
+        "text": "C'est une démo : aucun e-mail n'est parti. En vrai, votre patient reçoit un lien pour créer son compte. Au cabinet, il peut aussi scanner votre QR code."
       },
       "patient": {
         "title": "Voilà ce que vit votre patient.",
