@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { APP_BUNDLE_ID, APP_LINK_PATHS } from "@/lib/app/appLinks";
+import { APP_BUNDLE_ID, APP_LINK_PATHS, BROWSER_ONLY_PATHS } from "@/lib/app/appLinks";
 
 // Fichier lu par l'iPhone pour ouvrir les liens easyphysio.fr dans l'appli
 // (voir lib/app/appLinks.ts).
@@ -12,7 +12,7 @@ export function GET() {
         details: [
           {
             appIDs: [`${team}.${APP_BUNDLE_ID}`],
-            components: APP_LINK_PATHS.map((path) => ({ "/": path })),
+            components: [...BROWSER_ONLY_PATHS.map((path) => ({ "/": path, exclude: true })), ...APP_LINK_PATHS.map((path) => ({ "/": path }))],
           },
         ],
       },

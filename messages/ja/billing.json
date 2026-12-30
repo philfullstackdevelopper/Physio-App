@@ -144,6 +144,7 @@
     "disputed": "銀行に異議申し立て中"
   },
   "suivi": {
+    "backToApp": "アプリに戻る",
     "_review": "下訳(公開前に弁護士の確認が必要)",
     "kineFallback": "担当の理学療法士",
     "kineFallbackCap": "担当の理学療法士",
@@ -232,11 +233,21 @@
     "trialLine": "{days}日間のお試し期間中は請求されません。{reminder}にお知らせし、最初の支払いは{first}です。それまではいつでも解約できます。"
   },
   "appAccess": {
+    "waitText": "登録が完了しました。担当の理学療法士がプログラムを選ぶと、ここに表示されます。",
+    "emailTitle": "最後のステップ：メールをご確認ください",
+    "emailText": "プログラムの準備ができました。利用を有効にするためのご案内を{email}にお送りします。完了したらこちらにお戻りください。",
+    "emailSent": "メールを送信しました。迷惑メールフォルダもご確認ください。",
+    "emailFailed": "メールを送信できませんでした。数分後にもう一度お試しください。",
+    "emailResend": "メールを再送信",
+    "emailSending": "送信中…",
+    "emailDone": "完了しました",
+    "openOffers": "続ける",
+    "mailSubject": "EasyPhysioのプログラムの準備ができました",
+    "mailBody": "{name}様\n\n運動プログラムの準備ができました。開くには、次のページでプランをお選びください。\n{url}\n\n{trial}アプリと同じメールアドレスとパスワードでログインしてください。プランを選んだらアプリに戻ると、プログラムが表示されます。\n\nEasyPhysioチーム\nhttps://easyphysio.fr",
+    "mailTrial": "最初の{days}日間は無料です。カードの登録が必要ですが、無料期間が終わるまで請求はなく、それまではいつでも解約できます。",
     "activeTitle": "ご利用いただけます",
-    "inactiveTitle": "まだ利用が有効になっていません",
     "activeUntil": "{kineName}さんとのプログラムは{date}まで利用できます。",
     "activeText": "{kineName}さんとのプログラムを利用できます。",
-    "inactiveText": "{kineName}さんがEasyPhysioに招待しました。プログラムを始めるには、利用を有効にする必要があります。担当の理学療法士にご相談ください。",
     "myProgramme": "自分のプログラム",
     "settings": "設定とデータ"
   },

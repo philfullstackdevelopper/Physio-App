@@ -140,6 +140,7 @@
     "disputed": "Paiement contesté auprès de la banque"
   },
   "suivi": {
+    "backToApp": "Revenir dans l’appli",
     "kineFallback": "votre kiné",
     "kineFallbackCap": "Votre kiné",
     "breakdownPlatform": "accès à la plateforme EasyPhysio, chaque mois (payé à EasyPhysio)",
@@ -226,11 +227,21 @@
     "trialLine": "Rien n'est prélevé pendant les {days} jours d'essai : rappel le {reminder}, premier paiement le {first}, annulable d'ici là."
   },
   "appAccess": {
+    "waitText": "Votre inscription est terminée. Votre programme s’affichera ici dès que votre kiné l’aura choisi.",
+    "emailTitle": "Dernière étape : consultez vos e-mails",
+    "emailText": "Votre programme est prêt. Nous vous envoyons à {email} de quoi activer votre accès. Revenez ensuite ici.",
+    "emailSent": "E-mail envoyé. Pensez à regarder dans les indésirables.",
+    "emailFailed": "L’e-mail n’est pas parti. Réessayez dans quelques minutes.",
+    "emailResend": "Renvoyer l’e-mail",
+    "emailSending": "Envoi en cours…",
+    "emailDone": "C’est fait",
+    "openOffers": "Continuer",
+    "mailSubject": "Votre programme EasyPhysio est prêt",
+    "mailBody": "Bonjour{name},\n\nVotre programme d’exercices est prêt. Pour l’ouvrir, choisissez votre formule sur cette page :\n{url}\n\n{trial}Connectez-vous avec le même e-mail et le même mot de passe que dans l’appli. Une fois la formule choisie, revenez dans l’appli : votre programme s’y affiche.\n\nL’équipe EasyPhysio\nhttps://easyphysio.fr",
+    "mailTrial": "Les {days} premiers jours sont gratuits. Votre carte est demandée, mais rien n’est prélevé avant la fin de l’essai, et vous pouvez l’arrêter à tout moment avant.",
     "activeTitle": "Votre accès est actif",
-    "inactiveTitle": "Votre accès n'est pas encore activé",
     "activeUntil": "Votre programme avec {kineName} reste accessible jusqu'au {date}.",
     "activeText": "Votre programme avec {kineName} est accessible.",
-    "inactiveText": "{kineName} vous a invité sur EasyPhysio. Votre accès doit être activé avant de commencer votre programme : votre kiné peut vous aider.",
     "myProgramme": "Mon programme",
     "settings": "Paramètres et données"
   },
