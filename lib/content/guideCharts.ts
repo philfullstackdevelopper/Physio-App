@@ -213,6 +213,21 @@ export const GUIDE_CHARTS: Record<string, GuideVisuals> = {
       ),
     },
   },
+  "salaire-kine": {
+    sections: {
+      1: bars(
+        l("Le revenu annuel moyen, 2021", "Average yearly income, 2021"),
+        [
+          [l("Femmes", "Women"), 41900, eur(41900)],
+          [l("Hommes", "Men"), 59700, eur(59700)],
+          [l("Moins de 10 ans d'installation", "Under 10 years in practice"), 50000, eur(50000)],
+          [l("De 10 à 29 ans", "10 to 29 years"), 51400, eur(51400)],
+          [l("Au-delà", "Beyond"), 53600, eur(53600)],
+        ],
+        l("Kinés libéraux, charges déduites.", "Self-employed physios, after expenses."),
+      ),
+    },
+  },
   "cotisation-carpimko-kine": {
     sections: {
       0: split(

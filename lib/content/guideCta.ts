@@ -26,6 +26,7 @@ const TOPICS: Record<string, GuideTopic> = {
   "forfait-fami-kine": "office",
   "cotation-kine-ngap-2026": "office",
   "cotisation-ordre-kine": "office",
+  "salaire-kine": "paid",
   "cotisation-carpimko-kine": "office",
   "gestion-tiers-payant-kine": "office",
   "logiciel-facturation-kine-prix": "office",

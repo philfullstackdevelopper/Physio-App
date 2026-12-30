@@ -34,6 +34,7 @@ const DRAWINGS: Record<string, string> = {
   "logiciel-facturation-kine-prix": "finger-extension-band",
   "cotisation-ordre-kine": "doorway-chest-stretch",
   "gestion-tiers-payant-kine": "obstacle-step-over",
+  "salaire-kine": "bulgarian-split-squat",
   "cotisation-carpimko-kine": "hamstring-stretch",
   "lexique-kine-abreviations": "cervical-rotation",
   "nouveau-tarif-physiotherapie-2027-suisse": "hiking",

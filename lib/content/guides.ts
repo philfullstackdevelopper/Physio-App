@@ -4540,10 +4540,11 @@ export const GUIDES: Guide[] = [
     "slug": "ordonnance-kine-validite-nombre-seances",
     "audience": "patient",
     "published": "2026-12-09",
-    "updated": "2026-12-27",
+    "updated": "2026-12-30",
     "text": {
       "fr": {
-        "title": "Ordonnance de kiné : validité, séances, changer de kiné",
+        "title": "Ordonnance de kiné : durée de validité et nombre de séances",
+        "seoTitle": "Ordonnance kiné : durée de validité et séances (2026)",
         description:
           "Ordonnance de kiné : durée de validité, nombre de séances, accord préalable dès la 16e séance pour une lombalgie, renouvellement et changement de kiné.",
         "seoDescription": "Ordonnance de kiné : durée de validité, nombre de séances, accord préalable dès la 16e séance pour une lombalgie, renouvellement et changement de kiné.",
@@ -4551,8 +4552,8 @@ export const GUIDES: Guide[] = [
           "Une ordonnance de kiné n'a pas de durée de validité fixée par la réglementation. L'Assurance maladie conseille tout de même de ne pas commencer sur une ordonnance de plus d'un an. Si le médecin n'a pas écrit de nombre de séances, votre kiné le fixe après son bilan. Vous pouvez changer de kiné à tout moment.",
         faq: [
           {
-            q: "Une ordonnance de kiné de plus d'un an est-elle encore valable ?",
-            a: "Aucun texte ne l'interdit, mais l'Assurance maladie recommande de ne pas commencer des soins sur une ordonnance de plus d'un an. Le plus simple est de revoir votre médecin.",
+            q: "Une ordonnance de kiné est valable combien de temps ?",
+            a: "Aucun texte ne fixe de durée. L'Assurance maladie recommande de commencer les soins dans l'année qui suit l'ordonnance. Si la vôtre a plus d'un an, le plus simple est de revoir votre médecin.",
           },
           {
             q: "Le médecin doit-il écrire le nombre de séances ?",
@@ -4569,7 +4570,7 @@ export const GUIDES: Guide[] = [
         ],
         sections: [
           {
-            heading: "Combien de temps une ordonnance de kiné est-elle valable ?",
+            heading: "Quelle est la durée de validité d'une ordonnance de kiné ?",
             paragraphs: [
               "Aucun texte ne fixe de limite. Le guide de l'Assurance maladie recommande de ne pas démarrer des soins avec une ordonnance de plus d'un an. Votre état a pu changer, et le bilan de départ ne correspondrait plus.",
             ],
@@ -4585,7 +4586,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Qui décide du nombre de séances ?",
             paragraphs: [
-              "Le kiné, dans la plupart des cas. Il fait un bilan, puis fixe le nombre et le rythme des séances. Si le médecin a écrit un nombre précis, le kiné le suit.",
+              "Le kiné, dans la plupart des cas. Il fait un [bilan](/guides/fiche-bilan-kine-pdf), puis fixe le nombre et le rythme des séances. Si le médecin a écrit un nombre précis, le kiné le suit.",
               "À partir de 10 séances, le kiné envoie une fiche de synthèse au médecin, au début et à la fin du traitement. Vous n'avez rien à faire pour cela.",
             ],
           },
@@ -6870,7 +6871,7 @@ export const GUIDES: Guide[] = [
     slug: "cotation-kine-ngap-2026",
     audience: "kine",
     published: "2026-12-15",
-    updated: "2026-12-27",
+    updated: "2026-12-30",
     tool: "cotation",
     text: {
       fr: {
@@ -6919,9 +6920,9 @@ export const GUIDES: Guide[] = [
             },
           },
           {
-            heading: "Les revalorisations récentes",
+            heading: "Avenant 7 et avenant 8 : les revalorisations des kinés",
             paragraphs: [
-              "Depuis l'avenant 7, ce sont les coefficients qui augmentent, pas la lettre clé. Une séance de lombalgie est ainsi passée de 16,58 € à 17,88 € le 1er janvier 2026.",
+              "Depuis l'avenant 7, ce sont les coefficients qui augmentent, pas la lettre clé. Une séance de lombalgie est ainsi passée de 16,58 € à 17,88 € le 1er janvier 2026. Pour l'effet sur une année entière, voyez le [salaire d'un kiné](/guides/salaire-kine).",
             ],
             table: {
               columns: ["Date", "Ce qui change"],
@@ -7269,7 +7270,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Un kiné peut-il demander plus que le tarif ?",
             paragraphs: [
-              "Oui, dans deux cas seulement. Le premier est une demande particulière de votre part, par exemple un horaire en dehors des plages habituelles. Le second est un acte que la Sécurité sociale ne rembourse pas, dit « hors nomenclature ». Le kiné doit vous annoncer son prix avant.",
+              "Oui, dans deux cas seulement. Le premier est une demande particulière de votre part, par exemple un horaire en dehors des plages habituelles. Le second est un acte que la Sécurité sociale ne rembourse pas, dit [hors nomenclature](/guides/acte-hors-nomenclature-kine). Le kiné doit vous annoncer son prix avant.",
               "Un supplément systématique sur chaque séance remboursée n'entre dans aucun de ces cas. Demandez d'abord une explication au cabinet. Sur le forum de l'Assurance maladie, un expert conseillait en novembre 2026 de le signaler ensuite à votre CPAM. Le conseil départemental de l'Ordre peut aussi vous répondre.",
             ],
           },
@@ -7410,7 +7411,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Can a physio charge more than the set rate?",
             paragraphs: [
-              "Yes, in two cases only. The first is a special request from you, such as an appointment outside normal hours. The second is a service the health insurance doesn't cover at all. The physio must tell you the price beforehand.",
+              "Yes, in two cases only. The first is a special request from you, such as an appointment outside normal hours. The second is [a service the health insurance doesn't cover](/guides/acte-hors-nomenclature-kine) at all. The physio must tell you the price beforehand.",
               "A systematic extra on every refunded session fits neither case. Ask the practice to explain it first. On the health insurance forum, an expert advised in November 2026 to report it to your local office (the CPAM) next. The local council of the physio Order can also answer you.",
             ],
           },
@@ -7735,7 +7736,7 @@ export const GUIDES: Guide[] = [
     slug: "cotisation-ordre-kine",
     audience: "kine",
     published: "2026-12-16",
-    updated: "2026-12-27",
+    updated: "2026-12-30",
     text: {
       fr: {
         title: "Cotisation à l'Ordre des kinés 2026 : montant et paiement",
@@ -7828,7 +7829,7 @@ export const GUIDES: Guide[] = [
             heading: "À quoi sert cet argent ?",
             paragraphs: [
               "Le conseil de l'Yonne publie la répartition de chaque cotisation.",
-              "La cotisation à l'Ordre n'est qu'une des charges d'un libéral. La plus lourde est souvent la [cotisation CARPIMKO](/guides/cotisation-carpimko-kine). Le [prix du logiciel de facturation](/guides/logiciel-facturation-kine-prix) s'y ajoute, en partie compensé par le [FAMI](/guides/forfait-fami-kine).",
+              "La cotisation à l'Ordre n'est qu'une des charges d'un libéral. La plus lourde est souvent la [cotisation CARPIMKO](/guides/cotisation-carpimko-kine). Le [prix du logiciel de facturation](/guides/logiciel-facturation-kine-prix) s'y ajoute, en partie compensé par le [FAMI](/guides/forfait-fami-kine). Ce qui reste une fois tout payé est dans le guide du [salaire d'un kiné](/guides/salaire-kine).",
             ],
             table: {
               columns: ["Niveau de l'Ordre", "Part"],
@@ -7945,7 +7946,7 @@ export const GUIDES: Guide[] = [
             heading: "Where does the money go?",
             paragraphs: [
               "The Yonne council publishes how each fee is shared.",
-              "The council fee is only one cost of self-employed practice. The largest is often the [CARPIMKO contribution](/guides/cotisation-carpimko-kine). The [price of billing software](/guides/logiciel-facturation-kine-prix) comes on top, partly offset by the [FAMI grant](/guides/forfait-fami-kine).",
+              "The council fee is only one cost of self-employed practice. The largest is often the [CARPIMKO contribution](/guides/cotisation-carpimko-kine). The [price of billing software](/guides/logiciel-facturation-kine-prix) comes on top, partly offset by the [FAMI grant](/guides/forfait-fami-kine). What is left once everything is paid is in the guide to [physio salaries in France](/guides/salaire-kine).",
             ],
             table: {
               columns: ["Level of the council", "Share"],
@@ -8294,7 +8295,7 @@ export const GUIDES: Guide[] = [
     audience: "kine",
     tool: "carpimko",
     published: "2026-12-16",
-    updated: "2026-12-27",
+    updated: "2026-12-30",
     text: {
       fr: {
         title: "Cotisation CARPIMKO 2026 du kiné : taux, montants et calculateur",
@@ -8345,7 +8346,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Trois exemples",
             paragraphs: [
-              "Ces montants supposent un revenu stable d'une année à l'autre et une activité conventionnée. Le calculateur ci-dessus fait le même calcul avec votre revenu.",
+              "Ces montants supposent un revenu stable d'une année à l'autre et une activité conventionnée. Le calculateur ci-dessus fait le même calcul avec votre revenu. Pour situer le vôtre, voyez [ce que gagne un kiné](/guides/salaire-kine).",
               "La part de 0,40 % de l'ASV est comptée en entier. La page de la CARPIMKO ne précise pas si l'Assurance Maladie en prend une partie.",
             ],
             table: {
@@ -8510,7 +8511,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "What CARPIMKO doesn't cover",
             paragraphs: [
-              "CARPIMKO handles pensions, disability and death. The rest is paid elsewhere.",
+              "CARPIMKO handles pensions, disability and death. The rest is paid elsewhere. To see where your income stands, read [what physios earn in France](/guides/salaire-kine).",
             ],
             table: {
               columns: ["What you pay", "To whom"],
@@ -8595,7 +8596,8 @@ export const GUIDES: Guide[] = [
                 ["NMI", "Rééducation neurologique et rhumatismes inflammatoires", "Hémiplégie, paraplégie"],
                 ["TER", "Rééducation de plusieurs territoires", "Un seul acte pour plusieurs zones du corps"],
                 ["ARL", "Rééducation respiratoire et vestibulaire", "Bronchiolite, vertiges"],
-                ["BDK", "Bilan-diagnostic kinésithérapique", "Le bilan fait par le kiné, à partir de 23,65 €"],
+                ["BDK", "Bilan-diagnostic kinésithérapique", "Le bilan fait par le kiné, à partir de 23,65 €. Voir la [fiche vierge](/guides/fiche-bilan-kine-pdf)"],
+                ["MKDE", "Masseur-kinésithérapeute diplômé d'État", "Le titre complet d'un kiné diplômé en France"],
                 ["DE", "Dépassement pour exigence particulière du patient", "Non remboursé, limité à une demande de lieu ou d'horaire"],
               ],
             },
@@ -8747,6 +8749,7 @@ export const GUIDES: Guide[] = [
                 ["TER", "Rehab of several body areas", "One code for several areas"],
                 ["ARL", "Respiratory and vestibular rehab", "Bronchiolitis, vertigo"],
                 ["BDK", "The physio's diagnostic assessment", "From €23.65"],
+                ["MKDE", "State-qualified physiotherapist", "The full title of a physio qualified in France"],
                 ["DE", "Extra fee for a patient's special request", "Not refunded, limited to a request about place or time"],
               ],
             },
@@ -9664,6 +9667,305 @@ export const GUIDES: Guide[] = [
           {
             label: "INAMI: telematics bonus (in French; read 26/12/2026)",
             url: "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/kinesitherapeutes/prime-telematique",
+          },
+        ],
+      },
+    },
+  },
+  {
+    // Première recherche des kinés chez les concurrents (relevé Ahrefs du 30/12/2026,
+    // docs/seo/mots-cles-concurrents-2026-12-30.md). Chiffres lus le même jour dans les jeux de
+    // données de la DREES et de l'Assurance Maladie. Aucun chiffre repris d'un concurrent.
+    slug: "salaire-kine",
+    audience: "kine",
+    published: "2026-12-30",
+    updated: "2026-12-30",
+    text: {
+      fr: {
+        title: "Salaire d'un kiné en 2026 : libéral, hôpital, débutant",
+        seoTitle: "Salaire kiné 2026 : libéral, hôpital, débutant",
+        seoDescription: "Combien gagne un kiné ? En libéral, la moitié gagne moins de 43 500 € par an. À l'hôpital, de 2 102 à 3 786 € brut par mois. Chiffres officiels et région.",
+        description: "Ce que gagne un kiné en libéral et à l'hôpital, avec les chiffres de la DREES et de l'Assurance Maladie, les écarts entre régions et ce qui manque.",
+        summary: "En libéral, un kiné installé gagne en moyenne 51 100 € par an, charges déduites, soit environ 4 258 € par mois avant impôt. La moitié gagne moins de 43 500 €. À l'hôpital public, le salaire de base va de 2 102 € à 3 786 € brut par mois, hors primes. Le chiffre du libéral date de 2021 : c'est le plus récent publié par la DREES, en septembre 2026.",
+        faq: [
+          {
+            q: "Combien gagne un kiné par mois ?",
+            a: "En libéral, environ 4 258 € en moyenne, charges déduites et avant impôt (DREES, revenus 2021). La médiane est plus basse : 3 625 €. À l'hôpital public, de 2 102 € à 3 786 € brut, hors primes.",
+          },
+          {
+            q: "Quel est le salaire d'un kiné débutant ?",
+            a: "À l'hôpital public, 2 102 € brut par mois au premier échelon, soit environ 1 669 € net, hors primes. En libéral, il n'existe pas de chiffre officiel pour la première année : la DREES écarte les kinés installés dans l'année et les remplaçants.",
+          },
+          {
+            q: "Quel est le salaire maximum d'un kiné ?",
+            a: "Il n'y a pas de plafond en libéral. Un kiné sur dix gagne plus de 85 700 € par an, charges déduites. À l'hôpital public, la grille s'arrête à 3 786 € brut par mois, hors primes.",
+          },
+          {
+            q: "Combien gagne un kiné du sport ?",
+            a: "Aucune statistique officielle ne sépare les kinés du sport des autres. Un salaire affiché pour cette spécialité est donc une estimation. Demandez d'où elle vient.",
+          },
+          {
+            q: "Un kiné gagne-t-il plus en libéral ou à l'hôpital ?",
+            a: "Le libéral gagne plus en moyenne, mais les deux chiffres ne se comparent pas directement. Le salaire hospitalier est un brut, avec congés payés et arrêts maladie. En libéral, une semaine sans patients est une semaine sans recettes.",
+          },
+        ],
+        sections: [
+          {
+            heading: "Combien gagne un kiné libéral ?",
+            paragraphs: [
+              "La DREES, le service statistique du ministère de la Santé, a croisé les déclarations d'impôts avec les données de l'Assurance Maladie. Résultat pour 2021 : 51 100 € par an en moyenne, contre 45 900 € en 2017. Ce revenu compte l'activité libérale et un éventuel salaire à côté.",
+              "La moyenne est tirée vers le haut par les plus gros revenus. La médiane donne une meilleure idée du kiné ordinaire : 43 500 €.",
+            ],
+            table: {
+              columns: ["Kinés libéraux, revenus 2021", "Par an", "Par mois"],
+              rows: [
+                ["Un sur dix gagne moins de", "22 300 €", "1 858 €"],
+                ["Un sur quatre gagne moins de", "31 400 €", "2 617 €"],
+                ["La moitié gagne moins de", "43 500 €", "3 625 €"],
+                ["Un sur quatre gagne plus de", "61 200 €", "5 100 €"],
+                ["Un sur dix gagne plus de", "85 700 €", "7 142 €"],
+              ],
+            },
+          },
+          {
+            heading: "Expérience, femmes, hommes : où sont les écarts ?",
+            paragraphs: [
+              "L'ancienneté change peu de chose : 50 000 € avant 10 ans d'installation, 51 400 € entre 10 et 29 ans, 53 600 € au-delà.",
+              "L'écart entre les femmes et les hommes est bien plus grand : 41 900 € contre 59 700 €. Le tableau de la DREES ne dit pas pourquoi. Il ne donne pas le nombre d'heures travaillées.",
+            ],
+          },
+          {
+            heading: "Honoraires et revenu : ne pas confondre",
+            paragraphs: [
+              "Certains sites annoncent plus de 80 000 €. Ce sont des honoraires, c'est-à-dire ce que le cabinet encaisse avant de payer le loyer, la rétrocession, le matériel et les cotisations.",
+              "En 2025, un kiné libéral a encaissé en moyenne 85 729 € d'honoraires sans dépassement, selon l'Assurance Maladie. L'année d'avant, c'était 84 670 €.",
+              "Parmi les charges, la caisse de retraite pèse lourd : environ 9 126 € par an pour 40 000 € de revenu. Le guide de la [cotisation CARPIMKO](/guides/cotisation-carpimko-kine) a un calculateur. Ajoutez l'Urssaf et la [cotisation à l'Ordre](/guides/cotisation-ordre-kine).",
+            ],
+          },
+          {
+            heading: "Dans quelles régions les kinés encaissent-ils le plus ?",
+            paragraphs: [
+              "Voici les honoraires moyens de 2025, avant charges. La Corse est en tête, la Bretagne en dernier. L'Île-de-France est à part : elle est sous la moyenne sur les tarifs conventionnés, mais les dépassements y atteignent 17 092 € par kiné.",
+            ],
+            table: {
+              columns: ["Région", "Honoraires sans dépassement", "Dépassements"],
+              rows: [
+                ["Corse", "111 230 €", "8 €"],
+                ["Provence-Alpes-Côte d'Azur", "98 669 €", "273 €"],
+                ["Hauts-de-France", "93 547 €", "122 €"],
+                ["Occitanie", "89 450 €", "35 €"],
+                ["Centre-Val de Loire", "89 345 €", "107 €"],
+                ["Normandie", "88 710 €", "207 €"],
+                ["Nouvelle-Aquitaine", "86 022 €", "97 €"],
+                ["Grand Est", "85 330 €", "536 €"],
+                ["Bourgogne-Franche-Comté", "82 619 €", "210 €"],
+                ["Île-de-France", "80 217 €", "17 092 €"],
+                ["Auvergne-Rhône-Alpes", "78 149 €", "223 €"],
+                ["Pays de la Loire", "72 915 €", "135 €"],
+                ["Bretagne", "69 465 €", "413 €"],
+                ["France, outre-mer compris", "85 729 €", "2 443 €"],
+              ],
+            },
+          },
+          {
+            heading: "Quel est le salaire d'un kiné à l'hôpital public ?",
+            paragraphs: [
+              "Il suit une grille nationale. Le passage d'un échelon à l'autre dépend de l'ancienneté. Les primes s'ajoutent : demandez leur montant à l'établissement avant de signer, elles ne sont pas dans la grille.",
+              "Le net est une estimation du site qui publie la grille, à 79,4 % du brut.",
+            ],
+            table: {
+              columns: ["Grade et échelon", "Brut par mois", "Net estimé"],
+              rows: [
+                ["Classe normale, échelon 1", "2 102 €", "1 669 €"],
+                ["Classe normale, échelon 5", "2 629 €", "2 087 €"],
+                ["Classe normale, échelon 11", "3 579 €", "2 842 €"],
+                ["Classe supérieure, échelon 1", "2 560 €", "2 033 €"],
+                ["Classe supérieure, échelon 9", "3 786 €", "3 006 €"],
+              ],
+            },
+          },
+          {
+            heading: "Remplaçant, salarié du privé : ce que l'on ne sait pas",
+            paragraphs: [
+              "Nous n'avons trouvé aucun chiffre officiel récent pour ces deux cas. Les fourchettes qui circulent n'indiquent pas toujours leur source.",
+            ],
+            bullets: [
+              "Remplaçant : tout dépend du taux de rétrocession écrit dans le contrat et du nombre de séances. Calculez-le avant de signer.",
+              "Salarié d'une clinique ou d'un centre : demandez la convention collective et le coefficient, puis comparez avec la grille de l'hôpital.",
+            ],
+          },
+          {
+            heading: "Qu'est-ce qui fait monter le revenu d'un kiné libéral ?",
+            paragraphs: [
+              "Une séance de lombalgie est payée 17,88 € en métropole. À tarif fixe, le revenu dépend surtout du nombre de séances et des charges. Trois autres leviers existent :",
+            ],
+            bullets: [
+              "Coter juste, suppléments compris : voir le [tableau de la cotation 2026](/guides/cotation-kine-ngap-2026).",
+              "Demander les aides auxquelles vous avez droit, comme le [forfait FAMI](/guides/forfait-fami-kine).",
+              "Facturer ce que l'Assurance Maladie ne paie pas, dans les règles de l'[acte hors nomenclature](/guides/acte-hors-nomenclature-kine). Le [suivi entre les séances](/guides/suivi-entre-seances-kine-remuneration) en est un exemple.",
+            ],
+          },
+        ],
+        sources: [
+          {
+            label: "DREES : revenus des professionnels de santé libéraux, 2017 et 2021 (mis à jour le 15 septembre 2026, lu le 30/12/2026)",
+            url: "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/ods_revenu-liberal-des-medecins-liberaux_prod2022/",
+          },
+          {
+            label: "Assurance Maladie : honoraires des professionnels de santé libéraux par région, 2025 (lu le 30/12/2026)",
+            url: "https://data.ameli.fr/explore/dataset/honoraires/",
+          },
+          {
+            label: "Grille hospitalière, masseur-kinésithérapeute de classe normale (lue le 30/12/2026)",
+            url: "https://www.emploi-collectivites.fr/grille-indiciaire-hospitaliere-masseur-kinesitherapeute-classe-normale/1/6297/10473.htm",
+          },
+          {
+            label: "Grille hospitalière, masseur-kinésithérapeute de classe supérieure (lue le 30/12/2026)",
+            url: "https://www.emploi-collectivites.fr/grille-indiciaire-hospitaliere-masseur-kinesitherapeute-classe-superieure/1/6297/10472.htm",
+          },
+        ],
+      },
+      en: {
+        title: "Physio salary in France in 2026: private practice and hospital",
+        seoTitle: "Physio salary in France 2026: practice and hospital",
+        seoDescription: "What does a physio earn in France? Half of self-employed physios make under €43,500 a year. Public hospitals pay €2,102 to €3,786 gross a month.",
+        description: "What physios earn in France, self-employed and in public hospitals, from official health ministry and health insurance data, with the gaps between regions.",
+        summary: "A self-employed physio in France earns €51,100 a year on average after expenses, about €4,258 a month before income tax. Half earn less than €43,500. In public hospitals, base pay runs from €2,102 to €3,786 gross a month, before bonuses. The self-employed figure covers 2021: it is the latest the health ministry has published, in September 2026.",
+        faq: [
+          {
+            q: "How much does a physio earn per month in France?",
+            a: "Self-employed, about €4,258 on average, after expenses and before income tax (health ministry, 2021 income). The median is lower: €3,625. In public hospitals, €2,102 to €3,786 gross, before bonuses.",
+          },
+          {
+            q: "What is the starting salary of a physio in France?",
+            a: "In a public hospital, €2,102 gross a month on the first step, about €1,669 net, before bonuses. There is no official figure for a first year in private practice: the ministry leaves out physios who set up that year, and locums.",
+          },
+          {
+            q: "What is the most a physio can earn?",
+            a: "There is no ceiling in private practice. One physio in ten earns more than €85,700 a year after expenses. In public hospitals the scale stops at €3,786 gross a month, before bonuses.",
+          },
+          {
+            q: "How much does a sports physio earn in France?",
+            a: "No official statistics separate sports physios from the others. Any salary quoted for that speciality is an estimate. Ask where it comes from.",
+          },
+          {
+            q: "Does private practice pay more than a hospital?",
+            a: "On average yes, but the two figures do not compare directly. Hospital pay is a gross salary, with paid holidays and sick leave. In private practice, a week without patients is a week without income.",
+          },
+        ],
+        sections: [
+          {
+            heading: "How much does a self-employed physio earn?",
+            paragraphs: [
+              "DREES, the statistics office of the French health ministry, matched tax returns with health insurance data. The result for 2021: €51,100 a year on average, up from €45,900 in 2017. It counts self-employed income plus any salary earned on the side.",
+              "The highest incomes pull that average up. The median says more about the ordinary physio: €43,500.",
+            ],
+            table: {
+              columns: ["Self-employed physios, 2021 income", "Per year", "Per month"],
+              rows: [
+                ["One in ten earns less than", "€22,300", "€1,858"],
+                ["One in four earns less than", "€31,400", "€2,617"],
+                ["Half earn less than", "€43,500", "€3,625"],
+                ["One in four earns more than", "€61,200", "€5,100"],
+                ["One in ten earns more than", "€85,700", "€7,142"],
+              ],
+            },
+          },
+          {
+            heading: "Experience, women, men: where are the gaps?",
+            paragraphs: [
+              "Years in practice change little: €50,000 under 10 years, €51,400 between 10 and 29 years, €53,600 beyond.",
+              "The gap between women and men is much wider: €41,900 against €59,700. The ministry's table does not say why. It gives no hours worked.",
+            ],
+          },
+          {
+            heading: "Fees are not income",
+            paragraphs: [
+              "Some sites quote more than €80,000. Those are fees: what the practice takes in before paying rent, the share owed to the practice owner, equipment and social contributions.",
+              "In 2025 a self-employed physio took in €85,729 in standard-rate fees on average, according to the health insurance. The year before, it was €84,670.",
+              "Among the costs, the pension fund weighs heavily: about €9,126 a year on €40,000 of income. The [CARPIMKO contribution](/guides/cotisation-carpimko-kine) guide has a calculator. Add Urssaf and the [professional body's fee](/guides/cotisation-ordre-kine).",
+            ],
+          },
+          {
+            heading: "In which regions do physios take in the most?",
+            paragraphs: [
+              "These are average fees for 2025, before expenses. Corsica comes first, Brittany last. The Paris region stands apart: it is below average on standard rates, but extra fees reach €17,092 per physio.",
+            ],
+            table: {
+              columns: ["Region", "Standard-rate fees", "Extra fees"],
+              rows: [
+                ["Corsica", "€111,230", "€8"],
+                ["Provence-Alpes-Côte d'Azur", "€98,669", "€273"],
+                ["Hauts-de-France", "€93,547", "€122"],
+                ["Occitanie", "€89,450", "€35"],
+                ["Centre-Val de Loire", "€89,345", "€107"],
+                ["Normandy", "€88,710", "€207"],
+                ["Nouvelle-Aquitaine", "€86,022", "€97"],
+                ["Grand Est", "€85,330", "€536"],
+                ["Bourgogne-Franche-Comté", "€82,619", "€210"],
+                ["Paris region", "€80,217", "€17,092"],
+                ["Auvergne-Rhône-Alpes", "€78,149", "€223"],
+                ["Pays de la Loire", "€72,915", "€135"],
+                ["Brittany", "€69,465", "€413"],
+                ["France, overseas included", "€85,729", "€2,443"],
+              ],
+            },
+          },
+          {
+            heading: "What does a physio earn in a French public hospital?",
+            paragraphs: [
+              "Pay follows a national scale. Moving up a step depends on years of service. Bonuses come on top: ask the hospital for the amount before signing, because the scale does not show them.",
+              "The net figure is an estimate by the site that publishes the scale, at 79.4% of gross.",
+            ],
+            table: {
+              columns: ["Grade and step", "Gross per month", "Estimated net"],
+              rows: [
+                ["Standard grade, step 1", "€2,102", "€1,669"],
+                ["Standard grade, step 5", "€2,629", "€2,087"],
+                ["Standard grade, step 11", "€3,579", "€2,842"],
+                ["Higher grade, step 1", "€2,560", "€2,033"],
+                ["Higher grade, step 9", "€3,786", "€3,006"],
+              ],
+            },
+          },
+          {
+            heading: "Locums and private clinics: what is not known",
+            paragraphs: [
+              "We found no recent official figure for either. The ranges in circulation do not always name their source.",
+            ],
+            bullets: [
+              "Locum: it all depends on the fee share written in the contract and the number of sessions. Work it out before signing.",
+              "Employed by a clinic or centre: ask for the collective agreement and your coefficient, then compare with the hospital scale.",
+            ],
+          },
+          {
+            heading: "What raises a self-employed physio's income?",
+            paragraphs: [
+              "A low back pain session pays €17.88 in mainland France. With fixed rates, income mostly depends on the number of sessions and on costs. There are three other levers:",
+            ],
+            bullets: [
+              "Bill the right code, extras included: see the [2026 billing table](/guides/cotation-kine-ngap-2026).",
+              "Claim the support you are entitled to, such as the [FAMI payment](/guides/forfait-fami-kine).",
+              "Bill for what the health insurance does not pay, within the rules on [non-reimbursed care](/guides/acte-hors-nomenclature-kine). [Follow-up between sessions](/guides/suivi-entre-seances-kine-remuneration) is one example.",
+            ],
+          },
+        ],
+        sources: [
+          {
+            label: "DREES: income of self-employed health professionals, 2017 and 2021 (in French; updated 15 September 2026, read 30/12/2026)",
+            url: "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/ods_revenu-liberal-des-medecins-liberaux_prod2022/",
+          },
+          {
+            label: "French health insurance: fees of self-employed health professionals by region, 2025 (in French; read 30/12/2026)",
+            url: "https://data.ameli.fr/explore/dataset/honoraires/",
+          },
+          {
+            label: "Hospital pay scale, physiotherapist, standard grade (in French; read 30/12/2026)",
+            url: "https://www.emploi-collectivites.fr/grille-indiciaire-hospitaliere-masseur-kinesitherapeute-classe-normale/1/6297/10473.htm",
+          },
+          {
+            label: "Hospital pay scale, physiotherapist, higher grade (in French; read 30/12/2026)",
+            url: "https://www.emploi-collectivites.fr/grille-indiciaire-hospitaliere-masseur-kinesitherapeute-classe-superieure/1/6297/10472.htm",
           },
         ],
       },

@@ -122,6 +122,10 @@ export const GUIDE_FIGURES: Record<string, { fr: KeyFigure[]; en: KeyFigure[] }>
     fr: [["7 jours", "ouvrés au plus pour être payé"], ["1 €", "de pénalité au 8e ou 9e jour ouvré"], ["10 %", "de la part due à partir du 10e"]],
     en: [["7 working days", "at most to be paid"], ["€1", "penalty on the 8th or 9th working day"], ["10%", "of the share due from the 10th"]],
   },
+  "salaire-kine": {
+    fr: [["51 100 €", "revenu moyen par an en libéral"], ["43 500 €", "revenu médian en libéral"], ["2 102 €", "brut par mois à l'hôpital, au début"], ["85 729 €", "d'honoraires en 2025, avant charges"]],
+    en: [["€51,100", "average self-employed income a year"], ["€43,500", "median self-employed income"], ["€2,102", "gross a month to start in a hospital"], ["€85,729", "in fees in 2025, before expenses"]],
+  },
   "cotisation-carpimko-kine": {
     fr: [["9 126 €", "à payer pour 40 000 € de revenu"], ["4 240 €", "de régime de base"], ["3 480 €", "de complémentaire"], ["1 022 €", "d'invalidité-décès"]],
     en: [["€9,126", "to pay on €40,000 of income"], ["€4,240", "basic pension"], ["€3,480", "supplementary pension"], ["€1,022", "disability and death cover"]],
