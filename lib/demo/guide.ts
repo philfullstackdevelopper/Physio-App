@@ -6,7 +6,7 @@
 // parce que le visiteur a fermé une fenêtre ou changé d'onglet, `via` donne le
 // bouton qui y ramène. Les repères data-guide sont posés sur les vrais boutons
 // de l'appli.
-import { track } from "@/lib/analytics/track";
+import { track } from "../analytics/track.ts";
 import type { DemoChange } from "@/lib/demo/programme";
 
 export type GuideSide = "kine" | "patient";
@@ -20,12 +20,15 @@ export interface GuideStep {
   detour?: string;
   /** Un formulaire fait avancer l'étape, pas le clic. */
   submit?: boolean;
-  /** Bulle à côté de la fenêtre, pas dessus : elle cacherait la vidéo. */
-  beside?: boolean;
+  /** Autre bouton qui valide aussi l'étape. */
+  or?: string;
   /** Bulle en bas de la fenêtre : la liste sous le bouton reste lisible. */
   low?: boolean;
-  /** Le bouton a disparu tout seul (fenêtre fermée autrement) : étape suivante. */
-  skipIfGone?: boolean;
+  /** Rien à l'écran tant que ce repère y est : le visiteur est occupé. */
+  quietIn?: string;
+  /** Chapitre : une carte de fin après chacun. Visites de 4 à 6 étapes, les plus
+   *  suivies (UserGuiding, Navattic) ; le compteur repart à 1 (2026-12-30). */
+  chapter: number;
   /** Étapes d'une même partie : on peut y sauter en avant. */
   part: number;
   /** Écran où reprendre si le visiteur s'est éloigné. */
@@ -42,30 +45,32 @@ const patient = (id: string) => `${g(`patient-${id}`)},a[href$="/dashboard/patie
 const WATCHED_ID = "p2";
 const FRESH_ID = "p8";
 const K = "/demo/kine?ecran=";
+/** Présent pendant toute la séance guidée du patient. */
+const SESSION = g("quit-session");
 const ADJUST = `${g("adjust-header")},${g("choose")}`;
 
 export const GUIDE: Record<GuideSide, GuideStep[]> = {
   kine: [
-    { id: "patients", part: 1, target: PATIENTS, home: `${K}accueil` },
-    { id: "fresh", part: 1, target: patient(FRESH_ID), via: [PATIENTS], home: `${K}patients` },
-    { id: "week", part: 2, target: g("week"), home: `${K}fiche&patient=${FRESH_ID}` },
-    { id: "choose", part: 2, target: g("choose"), via: [g("week")], home: `${K}fiche&patient=${FRESH_ID}` },
-    { id: "workout", part: 2, low: true, target: g("workout"), via: [g("choose"), g("week")], home: `${K}fiche&patient=${FRESH_ID}` },
-    { id: "video", part: 2, target: g("info"), via: [g("workout"), g("choose"), g("week")], home: `${K}fiche&patient=${FRESH_ID}` },
-    { id: "close", part: 2, beside: true, skipIfGone: true, target: g("info-close"), home: `${K}fiche&patient=${FRESH_ID}` },
-    { id: "assign", part: 2, submit: true, target: `${g("assign")}:not([disabled])`, via: [g("info-close"), g("phone-back"), g("workout"), g("choose"), g("week")], home: `${K}fiche&patient=${FRESH_ID}` },
+    { id: "patients", chapter: 1, part: 1, target: PATIENTS, home: `${K}accueil` },
+    { id: "fresh", chapter: 1, part: 1, target: patient(FRESH_ID), via: [PATIENTS], home: `${K}patients` },
+    { id: "week", chapter: 1, part: 2, target: g("week"), home: `${K}fiche&patient=${FRESH_ID}` },
+    { id: "choose", chapter: 1, part: 2, target: g("choose"), via: [g("week")], home: `${K}fiche&patient=${FRESH_ID}` },
+    { id: "workout", chapter: 1, part: 2, low: true, target: g("workout"), via: [g("choose"), g("week")], home: `${K}fiche&patient=${FRESH_ID}` },
+    { id: "assign", chapter: 1, part: 2, submit: true, target: `${g("assign")}:not([disabled])`, via: [g("info-close"), g("phone-back"), g("workout"), g("choose"), g("week")], home: `${K}fiche&patient=${FRESH_ID}` },
     // Il est sur la fiche de Hugo : « Mes patients » le ramène à la liste.
-    { id: "watch", part: 3, detour: "back", target: patient(WATCHED_ID), via: [PATIENTS], home: `${K}patients` },
-    { id: "adjust", part: 3, detour: "openWeek", target: ADJUST, via: [g("week")], home: `${K}fiche&patient=${WATCHED_ID}` },
-    { id: "remove", part: 3, target: g("exercise-remove"), via: [g("phone-back"), ADJUST, g("week")], home: `${K}fiche&patient=${WATCHED_ID}` },
-    { id: "add", part: 3, target: g("exercise-add"), via: [g("phone-add"), ADJUST, g("week")], home: `${K}fiche&patient=${WATCHED_ID}` },
-    { id: "save", part: 3, submit: true, target: `${g("save")}:not([disabled])`, via: [g("phone-back"), g("exercise-add"), g("phone-add"), ADJUST, g("week")], home: `${K}fiche&patient=${WATCHED_ID}` },
+    { id: "watch", chapter: 2, part: 3, detour: "back", target: patient(WATCHED_ID), via: [PATIENTS], home: `${K}patients` },
+    { id: "adjust", chapter: 2, part: 3, detour: "openWeek", target: ADJUST, via: [g("week")], home: `${K}fiche&patient=${WATCHED_ID}` },
+    { id: "remove", chapter: 2, part: 3, target: g("exercise-remove"), via: [g("phone-back"), ADJUST, g("week")], home: `${K}fiche&patient=${WATCHED_ID}` },
+    { id: "add", chapter: 2, part: 3, target: g("exercise-add"), via: [g("phone-add"), ADJUST, g("week")], home: `${K}fiche&patient=${WATCHED_ID}` },
+    { id: "save", chapter: 2, part: 3, submit: true, target: `${g("save")}:not([disabled])`, via: [g("phone-back"), g("exercise-add"), g("phone-add"), ADJUST, g("week")], home: `${K}fiche&patient=${WATCHED_ID}` },
   ],
   patient: [
-    { id: "start", part: 1, target: `a[href$="/seance"],a[href$="ecran=seance"]`, home: "/demo/patient?ecran=accueil" },
-    { id: "done", part: 2, target: g("exercise-done"), home: "/demo/patient?ecran=seance" },
-    { id: "progress", part: 3, target: link("/patient/progres", "progres"), via: [g("quit-session")], home: "/demo/patient?ecran=accueil" },
-    { id: "messages", part: 4, target: link("/patient/messages", "messages"), home: "/demo/patient?ecran=progres" },
+    { id: "start", chapter: 1, part: 1, target: `a[href$="/seance"],a[href$="ecran=seance"]`, home: "/demo/patient?ecran=accueil" },
+    { id: "done", chapter: 1, part: 2, target: g("exercise-done"), home: "/demo/patient?ecran=seance" },
+    { id: "next", chapter: 1, part: 3, target: g("exercise-next"), or: SESSION, home: "/demo/patient?ecran=seance" },
+    // Séance en cours : la visite se tait, et reprend quand elle est finie ou quittée.
+    { id: "progress", chapter: 1, part: 4, quietIn: SESSION, target: link("/patient/progres", "progres"), home: "/demo/patient?ecran=accueil" },
+    { id: "messages", chapter: 1, part: 5, target: link("/patient/messages", "messages"), home: "/demo/patient?ecran=progres" },
   ],
 };
 
@@ -118,11 +123,24 @@ function setGuide(side: GuideSide, state: GuideState) {
 const log = (side: GuideSide, step: number, action: "vue" | "passee" | "finie") =>
   track("demo_guide", { espace: side, etape: GUIDE[side][step].id, numero: step + 1, action });
 
+/** Place de l'étape dans son chapitre, pour le compteur. */
+export function guideCount(side: GuideSide, step: number) {
+  const all = GUIDE[side];
+  const same = all.filter((s) => s.chapter === all[step].chapter);
+  return { n: same.indexOf(all[step]) + 1, total: same.length };
+}
+
+/** Reste-t-il un chapitre après cette étape ? */
+export const guideHasNext = (side: GuideSide, step: number) => step < GUIDE[side].length - 1;
+
+/** Chapitre fini : carte de fin. */
+function endAt(side: GuideSide, step: number) {
+  log(side, step, "finie");
+  setGuide(side, { status: "end", step });
+}
+
 function goTo(side: GuideSide, step: number) {
-  if (step >= GUIDE[side].length) {
-    log(side, GUIDE[side].length - 1, "finie");
-    return setGuide(side, { status: "end", step: GUIDE[side].length - 1 });
-  }
+  if (step >= GUIDE[side].length) return endAt(side, GUIDE[side].length - 1);
   setGuide(side, { status: "on", step });
   log(side, step, "vue");
 }
@@ -139,8 +157,15 @@ export function skipGuide(side: GuideSide) {
   setGuide(side, { status: "off", step: s.step });
 }
 
+/** Carte refermée. S'il reste un chapitre, le menu Guide y reprendra. */
 export function closeGuideEnd(side: GuideSide) {
-  setGuide(side, { status: "done", step: GUIDE[side].length - 1 });
+  const { step } = guideState(side);
+  setGuide(side, guideHasNext(side, step) ? { status: "off", step: step + 1 } : { status: "done", step });
+}
+
+/** Chapitre suivant, demandé depuis la carte de fin. */
+export function nextChapter(side: GuideSide) {
+  goTo(side, guideState(side).step + 1);
 }
 
 /** Lien de la visite cliqué, page suivante pas encore affichée. */
@@ -159,7 +184,8 @@ export function guideClick(side: GuideSide, el: Element | null) {
   if (s.status !== "on" || !el) return;
   const steps = GUIDE[side];
   for (let i = s.step; i < steps.length && steps[i].part === steps[s.step].part; i++) {
-    if (!steps[i].submit && el.closest(steps[i].target)) {
+    const { target, or, submit } = steps[i];
+    if (!submit && el.closest(or ? `${target},${or}` : target)) {
       if (el.closest('a[href],[data-guide^="patient-"]')) leaving = { from: window.location.href, at: Date.now() };
       return goTo(side, i + 1);
     }
@@ -171,6 +197,8 @@ export function guideClick(side: GuideSide, el: Element | null) {
     if (back.matches("a[href]")) leaving = { from: window.location.href, at: Date.now() };
     return setAside(side, false);
   }
+  const quiet = steps[s.step].quietIn;
+  if (quiet && document.querySelector(quiet)) return;
   // Il a cliqué sur autre chose : on le laisse faire (Philippe, 2026-12-29 :
   // « moins rigide, pas de frustration »).
   if (el.closest("a[href],button") && !el.closest("[data-guide-ui]")) setAside(side, true);
@@ -182,17 +210,12 @@ export function setAside(side: GuideSide, aside: boolean) {
   if (s.status === "on" && !!s.aside !== aside) setGuide(side, { ...s, aside });
 }
 
-/** Le bouton attendu n'est plus là mais un suivant l'est : on y passe. */
-export function guideJump(side: GuideSide, step: number) {
-  if (guideState(side).status === "on") goTo(side, step);
-}
-
 /** Formulaire envoyé pendant la visite. Vrai si la visite s'en occupe. */
 export function guideSubmit(side: GuideSide, change: DemoChange | null): boolean {
   const s = guideState(side);
   if (s.status !== "on" || !change) return false;
   const followUp = GUIDE.kine.findIndex((x) => x.id === "watch");
-  if (side === "kine" && change.patientId === FRESH_ID && change.kind === "assign" && s.step < followUp) goTo(side, followUp);
-  else if (side === "kine" && change.patientId !== FRESH_ID && s.step >= followUp) goTo(side, GUIDE.kine.length);
+  if (side === "kine" && change.patientId === FRESH_ID && change.kind === "assign" && s.step < followUp) endAt(side, followUp - 1);
+  else if (side === "kine" && change.patientId !== FRESH_ID && s.step >= followUp) endAt(side, GUIDE.kine.length - 1);
   return true;
 }

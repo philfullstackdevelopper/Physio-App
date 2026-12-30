@@ -3,7 +3,7 @@
 // d'e-mail ni d'identifiant dans les propriétés : seulement des catégories.
 // Sans clé PostHog (posthog non chargé), ne fait rien.
 
-import { withPosthog } from "./posthogClient";
+import { withPosthog } from "./posthogClient.ts";
 
 export type TrackedEvent =
   | "liste_attente_inscription" // { role: "kine" | "patient" }

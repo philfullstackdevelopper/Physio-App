@@ -986,6 +986,7 @@ export default function WorkoutSession({
 
           <button
             onClick={next}
+            data-guide="exercise-next"
             disabled={saving}
             className="mt-6 flex w-full items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-4 py-3 font-medium text-white hover:bg-blue-700 disabled:opacity-50"
           >

@@ -416,10 +416,8 @@
       "week": "Sa semaine est vide. Ouvrez-la.",
       "choose": "Choisissez-lui une séance.",
       "workout": "Voici les séances adaptées. Touchez celle-ci, ou une autre, pour voir ses exercices.",
-      "video": "Le (i) montre la vidéo de l'exercice, comme la verra Hugo.",
-      "close": "Regardez la vidéo, puis fermez-la.",
       "assign": "La séance vous convient ? Assignez-la à Hugo.",
-      "back": "Hugo a sa première séance. Revenez à vos patients.",
+      "back": "Revenez à vos patients.",
       "watch": "La douleur de Thomas augmente. Ouvrez sa fiche.",
       "openWeek": "Voici sa semaine. Ouvrez-la.",
       "adjust": "Voici où il en est. Vous pouvez modifier sa séance.",
@@ -430,10 +428,16 @@
     "patient": {
       "start": "Votre séance du jour est prête. Commencez.",
       "done": "Faites l'exercice, puis validez-le.",
+      "next": "Un exercice de fait. Continuez, ou quittez la séance pour voir vos progrès.",
       "progress": "Vos progrès sont ici.",
       "messages": "Une question ? Écrivez à votre kiné."
     },
     "end": {
+      "kineFirst": {
+        "title": "Hugo a sa première séance.",
+        "text": "Il la voit tout de suite, avec une vidéo pour chaque exercice.",
+        "next": "La suite : ajuster une séance"
+      },
       "kine": {
         "title": "Thomas a sa nouvelle séance.",
         "text": "Vous savez assigner une séance, repérer une douleur qui monte et ajuster le programme. À vous, avec vos vrais patients."

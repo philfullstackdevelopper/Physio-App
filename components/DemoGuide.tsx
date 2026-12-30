@@ -14,7 +14,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { X } from "lucide-react";
-import { GUIDE, closeGuideEnd, guideJump, guideLeaving, setAside, skipGuide, type GuideSide, type GuideState } from "@/lib/demo/guide";
+import { GUIDE, closeGuideEnd, guideCount, guideHasNext, guideLeaving, nextChapter, setAside, skipGuide, type GuideSide, type GuideState } from "@/lib/demo/guide";
 import { DEMO_SIGNUP_HREF, useDemoOffer } from "@/components/DemoSignupInvite";
 import { DEMO_INTENT_KEY } from "@/lib/signup/demoIntent";
 import { track } from "@/lib/analytics/track";
@@ -95,6 +95,12 @@ function GuidePointer({ side, step, aside }: { side: GuideSide; step: number; as
       if (now - lastSearch > 120) {
         lastSearch = now;
         // Mise de côté : la page ne bouge plus toute seule, aucun autre chemin proposé.
+        if (current.quietIn && document.querySelector(current.quietIn)) {
+          el = null;
+          missingSince = now;
+          show("wait");
+          return;
+        }
         el = elsewhere ? null : findTarget(current.target, aside ? null : scrolled);
         if (el) {
           missingSince = now;
@@ -104,7 +110,6 @@ function GuidePointer({ side, step, aside }: { side: GuideSide; step: number; as
           show("wait");
         } else {
           const missing = now - missingSince;
-          if (current.skipIfGone && missing > DETOUR_AFTER) return guideJump(side, step + 1);
           if (!elsewhere && !aside && missing > DETOUR_AFTER) {
             for (const via of current.via ?? []) if ((el = findTarget(via, scrolled))) break;
           }
@@ -154,15 +159,6 @@ function GuidePointer({ side, step, aside }: { side: GuideSide; step: number; as
         y = clamp(r.top + r.height / 2 - bh / 2, vh - bh);
       }
       if (current.low) y = clamp((el.closest('[role="dialog"]')?.getBoundingClientRect().bottom ?? vh) - bh - 12, vh - bh);
-      const dialog = current.beside ? el.closest('[role="dialog"]')?.getBoundingClientRect() : null;
-      if (dialog && dialog.right + GAP + w < vw - 10) {
-        x = dialog.right + GAP;
-        y = clamp(r.top, vh - bh);
-      } else if (dialog) {
-        // Téléphone : sous la fenêtre, au plus bas de l'écran si elle est haute.
-        x = clamp(dialog.left + dialog.width / 2 - w / 2, vw - w);
-        y = clamp(dialog.bottom + GAP, vh - bh);
-      }
       b.style.transform = `translate(${x}px, ${y}px)`;
       // Flèche : sur le bord de la bulle tourné vers le bouton, si elle est juste à côté.
       const tip = arrow.current;
@@ -191,7 +187,8 @@ function GuidePointer({ side, step, aside }: { side: GuideSide; step: number; as
     if (!near || mode === "lost") router.push(current.home);
   };
 
-  const count = <span className="tabular-nums">{t("count", { n: step + 1, total: GUIDE[side].length })}</span>;
+  const { n, total } = guideCount(side, step);
+  const count = <span className="tabular-nums">{t("count", { n, total })}</span>;
   const quit = (
     <button type="button" onClick={() => skipGuide(side)} aria-label={t("skip")} title={t("skip")} className="-m-1.5 shrink-0 rounded-full p-2 text-muted hover:bg-app-bg hover:text-ink">
       <X className="h-4 w-4" strokeWidth={2} />
@@ -208,8 +205,9 @@ function GuidePointer({ side, step, aside }: { side: GuideSide; step: number; as
         </div>
       )}
       {pill ? (
-        // Une fenêtre est ouverte : il est occupé, la pastille attend.
-        <div key="pill" className="demo-guide-pill pointer-events-auto absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-surface py-1.5 pl-1.5 pr-3 text-xs text-muted max-sm:bottom-[calc(5.75rem+env(safe-area-inset-bottom))] [body:has([aria-modal=true])_&]:hidden">
+        // Fenêtre ouverte ou séance en cours : la pastille attend (elle couvrait
+        // « Terminer la séance », 2026-12-30).
+        <div key="pill" className="demo-guide-pill pointer-events-auto absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-surface py-1.5 pl-1.5 pr-3 text-xs text-muted max-sm:bottom-[calc(5.75rem+env(safe-area-inset-bottom))] [body:has([aria-modal=true])_&]:hidden [body:has([data-guide=quit-session])_&]:hidden">
           <button type="button" onClick={resume} className="rounded-full bg-amber-400 px-3.5 py-2 font-semibold text-slate-950 hover:bg-amber-300">
             {t("resume")}
           </button>
@@ -225,26 +223,35 @@ function GuidePointer({ side, step, aside }: { side: GuideSide; step: number; as
             </p>
             {quit}
           </div>
-          <p className="mt-1.5 text-xs text-muted">{count}</p>
+          <div className="mt-2.5 flex items-center gap-3 text-xs text-muted">
+            <span aria-hidden className="flex flex-1 gap-1">
+              {Array.from({ length: total }, (_, i) => (
+                <span key={i} className={`h-1 flex-1 rounded-full ${i < n ? "bg-amber-400" : "bg-line"}`} />
+              ))}
+            </span>
+            {count}
+          </div>
         </div>
       )}
     </div>
   );
 }
 
-function GuideEnd({ side }: { side: GuideSide }) {
+function GuideEnd({ side, step }: { side: GuideSide; step: number }) {
   const t = useTranslations("demo.guide");
   const tShell = useTranslations("demo.shell");
   const offer = useDemoOffer();
   const other: GuideSide = side === "kine" ? "patient" : "kine";
+  const more = guideHasNext(side, step);
+  const card = more ? "kineFirst" : side;
   return (
     <div
       role="region"
-      aria-label={t(`end.${side}.title`)}
+      aria-label={t(`end.${card}.title`)}
       className="demo-guide-end fixed bottom-5 right-5 z-[80] w-[22rem] rounded-2xl bg-surface p-5 shadow-2xl ring-1 ring-line max-sm:inset-x-3 max-sm:bottom-[calc(5.5rem+env(safe-area-inset-bottom))] max-sm:w-auto"
     >
-      <p role="status" className="text-lg font-semibold leading-snug text-ink">{t(`end.${side}.title`)}</p>
-      <p className="mt-1.5 text-sm leading-relaxed text-muted">{t(`end.${side}.text`)}</p>
+      <p role="status" className="text-lg font-semibold leading-snug text-ink">{t(`end.${card}.title`)}</p>
+      <p className="mt-1.5 text-sm leading-relaxed text-muted">{t(`end.${card}.text`)}</p>
       <Link
         href={DEMO_SIGNUP_HREF}
         prefetch
@@ -261,6 +268,11 @@ function GuideEnd({ side }: { side: GuideSide }) {
         {tShell("signup")}
       </Link>
       <p className="mt-2 text-center text-xs text-muted">{offer}</p>
+      {more && (
+        <button type="button" onClick={() => nextChapter(side)} className="mt-3 flex w-full items-center justify-center rounded-full py-2.5 text-sm font-semibold text-ink ring-1 ring-line hover:bg-app-bg">
+          {t("end.kineFirst.next")}
+        </button>
+      )}
       <div className="mt-3 flex items-center justify-between gap-3 border-t border-line pt-3 text-sm font-medium">
         <Link href={`/demo/${other}`} onClick={() => closeGuideEnd(side)} className="text-brand hover:underline">
           {tShell("seeOtherSide", { side: other })}
@@ -275,6 +287,6 @@ function GuideEnd({ side }: { side: GuideSide }) {
 
 export default function DemoGuide({ side, state }: { side: GuideSide; state: GuideState }) {
   if (state.status === "on") return createPortal(<GuidePointer key={`${side}-${state.step}`} side={side} step={state.step} aside={!!state.aside} />, document.body);
-  if (state.status === "end") return createPortal(<GuideEnd side={side} />, document.body);
+  if (state.status === "end") return createPortal(<GuideEnd side={side} step={state.step} />, document.body);
   return null;
 }

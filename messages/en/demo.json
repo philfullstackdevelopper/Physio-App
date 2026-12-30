@@ -417,10 +417,8 @@
       "week": "His week is empty. Open it.",
       "choose": "Choose a session for him.",
       "workout": "These sessions fit his case. Pick this one, or any other, to see its exercises.",
-      "video": "The (i) plays the exercise video, just as Hugo will see it.",
-      "close": "Watch the video, then close it.",
       "assign": "Happy with it? Assign it to Hugo.",
-      "back": "Hugo has his first session. Go back to your patients.",
+      "back": "Go back to your patients.",
       "watch": "Thomas's pain is going up. Open his file.",
       "openWeek": "This is his week. Open it.",
       "adjust": "This is where he stands. You can change his session.",
@@ -431,10 +429,16 @@
     "patient": {
       "start": "Today's session is ready. Start it.",
       "done": "Do the exercise, then tick it off.",
+      "next": "Nice, one done. Carry on, or leave the session to see your progress.",
       "progress": "Your progress is here.",
       "messages": "A question? Write to your physio."
     },
     "end": {
+      "kineFirst": {
+        "title": "Hugo has his first session.",
+        "text": "He sees it straight away, with a video for each exercise.",
+        "next": "Next: adjust a session"
+      },
       "kine": {
         "title": "Thomas has his new session.",
         "text": "You can now assign a session, spot rising pain and change the programme. Next, your real patients."

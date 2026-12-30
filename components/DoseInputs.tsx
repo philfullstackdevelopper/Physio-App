@@ -25,8 +25,9 @@ export default function DoseInputs({
   onEdit?: () => void;
 }) {
   const t = useTranslations("exercise.dose");
+  // Flèches natives retirées : elles rognaient « 8-12 » en « 8-1 » dans ces petites cases.
   const field =
-    "w-full min-w-0 rounded-md border border-line bg-surface px-1 py-0.5 text-center text-xs tabular-nums text-ink placeholder:text-muted/70 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand-soft";
+    "w-full min-w-0 rounded-md border border-line bg-surface px-1 py-0.5 text-center text-xs tabular-nums text-ink placeholder:text-muted/70 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand-soft [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none";
   // Un clic dans les champs ne doit pas déclencher le bouton de la carte (retirer l'exercice).
   const stop = (e: React.SyntheticEvent) => e.stopPropagation();
   return (

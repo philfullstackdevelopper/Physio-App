@@ -417,10 +417,8 @@
       "week": "Zijn week is leeg. Open die.",
       "choose": "Kies een sessie voor hem.",
       "workout": "Deze sessies passen bij hem. Kies deze, of een andere, om de oefeningen te zien.",
-      "video": "De (i) toont de oefenvideo, zoals Hugo die te zien krijgt.",
-      "close": "Bekijk de video en sluit hem daarna.",
       "assign": "Tevreden? Wijs de sessie toe aan Hugo.",
-      "back": "Hugo heeft zijn eerste sessie. Ga terug naar je patiënten.",
+      "back": "Ga terug naar je patiënten.",
       "watch": "De pijn van Thomas neemt toe. Open zijn dossier.",
       "openWeek": "Dit is zijn week. Open die.",
       "adjust": "Zo staat hij ervoor. Je kunt zijn sessie aanpassen.",
@@ -431,10 +429,16 @@
     "patient": {
       "start": "Je sessie van vandaag staat klaar. Begin.",
       "done": "Doe de oefening en vink die af.",
+      "next": "Eén oefening gedaan. Ga verder, of verlaat de sessie om je vooruitgang te zien.",
       "progress": "Hier zie je je vooruitgang.",
       "messages": "Een vraag? Schrijf je fysio."
     },
     "end": {
+      "kineFirst": {
+        "title": "Hugo heeft zijn eerste sessie.",
+        "text": "Hij ziet die meteen, met een video bij elke oefening.",
+        "next": "Hierna: een sessie aanpassen"
+      },
       "kine": {
         "title": "Thomas heeft zijn nieuwe sessie.",
         "text": "Je kunt nu een sessie toewijzen, toenemende pijn opmerken en het programma aanpassen. Nu je echte patiënten."
