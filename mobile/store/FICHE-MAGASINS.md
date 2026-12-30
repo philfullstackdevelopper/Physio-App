@@ -51,9 +51,9 @@ Reste à faire par Philippe : connexion Apple pour fabriquer l'appli, comptes de
 
 ## 2. App Store — fiche en français
 
-**Sous-titre** (30 caractères max) :
+**Sous-titre** (30 caractères max, compte dans la recherche) :
 ```
-Rééducation guidée par le kiné
+Exercices de kiné à la maison
 ```
 
 **Texte promotionnel** (170 max, modifiable à tout moment sans nouvelle version) :
@@ -63,7 +63,7 @@ Vos exercices de rééducation, préparés par votre kiné, toujours dans votre 
 
 **Mots-clés** (100 max, séparés par des virgules, sans espace) :
 ```
-kiné,kinésithérapie,rééducation,exercices,physiothérapie,programme,douleur,lombalgie,genou,épaule
+kinésithérapeute,rééducation,physio,programme,patient,douleur,dos,lombalgie,genou,épaule,sport
 ```
 
 **Description** :
@@ -104,7 +104,7 @@ Première version d'EasyPhysio sur iPhone.
 
 **Subtitle**:
 ```
-Rehab guided by your physio
+Physio exercises at home
 ```
 
 **Promotional text**:
@@ -114,7 +114,7 @@ Your rehab exercises, prepared by your physiotherapist, always in your pocket: g
 
 **Keywords**:
 ```
-physio,physiotherapy,rehab,exercises,home exercise,pain,back pain,knee,shoulder,recovery
+physiotherapy,physiotherapist,rehab,patient,program,pain,back,knee,shoulder,injury,recovery,sport
 ```
 
 **Description**:
@@ -203,7 +203,8 @@ Demo accounts (both fully active, no payment needed):
 How it works:
 - A physiotherapist builds an exercise programme for each patient. The patient opens the app, follows a guided session (animated drawings and demo videos), rates their pain, and can message their physiotherapist.
 - Sign-in inside the app is by e-mail. The app offers no third-party or social login.
-- Patient accounts are created only by invitation from their physiotherapist; there is no public sign-up for patients.
+- Patient accounts are created only from their physiotherapist's invitation (e-mail link or QR code). The invitation opens the app, where the patient creates the account; it is linked to that physiotherapist automatically.
+- After the questionnaire, a new patient sees a waiting screen and receives an e-mail to activate access on our website. The demo patient is already active.
 - Native features: push notifications (new message, daily session reminder), Face ID / fingerprint lock (health data), offline screen, universal links.
 - Account deletion is available in the app: Patient > Settings > Delete my account (immediate). Physiotherapist > My information > Delete my account.
 
