@@ -59,12 +59,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...bilingual("/fiches-patients", new Date("2026-12-24"), "monthly", 0.7),
     ...bilingual("/presse", homePass, "monthly", 0.5),
     ...bilingual("/guides", latestGuide, "weekly", 0.8),
-    ...bilingual("/chiffres-kinesitherapeutes", new Date("2026-12-14"), "monthly", 0.8),
+    ...bilingual("/chiffres-kinesitherapeutes", new Date("2026-12-30"), "monthly", 0.8),
     // Une page par département (2026-12-16), en français seulement : la version
     // anglaise est en « noindex » (2026-12-20).
     ...DEPS.filter((d) => INDEXED_DEPS.has(d.code)).map((d) => ({
       url: bilingualAlternates(`/chiffres-kinesitherapeutes/${depSlug(d)}`, "fr").canonical,
-      lastModified: new Date("2026-12-16"),
+      lastModified: new Date("2026-12-30"),
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
