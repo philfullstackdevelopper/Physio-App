@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { isMarketingPath, isSafeReferrer } from "@/lib/analytics/privacy";
+import { isExcludedDevice } from "@/lib/analytics/ownDevice";
 
 // Ahrefs Web Analytics (Philippe, 2026-12-30) : d'où viennent les visiteurs du
 // site public. Clé publique, visible dans la page de toute façon.
@@ -31,6 +32,7 @@ export default function AhrefsAnalytics() {
     if (!measured) return;
     if (window.self !== window.top) return; // aperçu de la démo, calculateurs intégrés
     if (navigator.doNotTrack === "1") return; // promis dans la politique de confidentialité
+    if (isExcludedDevice()) return; // appareils de Philippe, navigateurs de test
     if (!isSafeReferrer(document.referrer, window.location.origin)) return;
 
     const send = () => ahrefs()?.sendEvent("pageview");

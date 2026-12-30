@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { requireUser } from "@/lib/supabase/require-user";
 import { isAdminEmail } from "@/lib/admin";
 import ClerkShell from "@/components/ClerkShell";
+import MarkOwnDevice from "@/components/MarkOwnDevice";
 
 // Gate for every /admin/* route. Single-owner allowlist (ADMIN_EMAILS) rather
 // than a roles table — see lib/admin.ts.
@@ -18,6 +19,7 @@ async function AdminLayoutInner({ children }: { children: React.ReactNode }) {
     // Une page = un écran (audit des formats, 2026-10-12) : l'en-tête reste
     // en place, seule la zone des listes défile.
     <div className="flex h-dvh flex-col bg-slate-50">
+      <MarkOwnDevice />
       <header className="flex shrink-0 items-center justify-between border-b border-slate-200 bg-white px-6 py-4 max-sm:px-4 max-sm:py-3 short:py-2.5">
         <span className="flex items-center gap-2 font-display text-lg font-semibold text-slate-900">
           <ShieldCheck className="h-5 w-5 text-blue-600" strokeWidth={1.75} />
