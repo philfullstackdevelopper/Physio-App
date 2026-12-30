@@ -3,7 +3,6 @@
 L'appli affiche le site **easyphysio.fr** (les mêmes écrans téléphone, kiné et patient) dans une vraie appli, avec en plus :
 
 - **Notifications** : nouveau message (kiné ⇄ patient) et rappel « votre séance du jour vous attend » (chaque jour à 18 h, heure d'hiver). Jamais le contenu d'un message ni un nom de patient sur l'écran verrouillé.
-- **Face ID / empreinte** : verrouillage au lancement et après 5 minutes en arrière-plan (si le téléphone a Face ID ou une empreinte enregistrée).
 - **Écran hors connexion** natif, avec « Réessayer ».
 - **Liens qui ouvrent l'appli** : la connexion et les espaces kiné et patient. **Pas** le lien ni le QR code d'invitation du kiné : ils s'ouvrent toujours sur le site, car le patient s'inscrit et paie sur le site (jamais dans l'appli), puis télécharge l'appli et s'y connecte avec son compte.
 - **Aucun paiement dans l'appli** (choix de Philippe, 2026-11-07) : le patient s'inscrit et paie sur le site ; dans l'appli, l'écran « Mon suivi » dit seulement si l'accès est actif, sans prix ni lien de paiement.
@@ -81,7 +80,7 @@ Deux flux d'argent, tous les deux **hors de l'appli** (le kiné, lui, ne paie ri
 
 Les faits sont décrits dans les notes pour le testeur (`store/FICHE-MAGASINS.md` §6).
 
-Second risque : Apple refuse parfois une appli qui « n'est qu'un site dans une appli » (règle 4.2). Nos réponses : notifications, Face ID, écran hors connexion, liens qui ouvrent l'appli, caméra pour filmer les exercices.
+Second risque : Apple refuse parfois une appli qui « n'est qu'un site dans une appli » (règle 4.2). Nos réponses : notifications, écran hors connexion, liens qui ouvrent l'appli, caméra pour filmer les exercices.
 
 Si Apple refuse, dans l'ordre :
 1. Répondre au testeur / faire appel avec ces arguments.

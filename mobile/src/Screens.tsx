@@ -1,8 +1,8 @@
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { TEXTS } from "./texts";
 
-// Écrans natifs de l'appli, aux couleurs du site (app/globals.css) : hors
-// connexion, et verrouillé (Face ID / empreinte).
+// Écrans natifs de l'appli, aux couleurs du site (app/globals.css) :
+// hors connexion.
 
 const COLORS = { bg: "#f5f7fb", ink: "#0f172a", muted: "#64748b", brand: "#155dfc", surface: "#ffffff" };
 
@@ -28,17 +28,6 @@ export function OfflineScreen({ onRetry }: { onRetry: () => void }) {
       text={TEXTS.offlineText}
       action={TEXTS.retry}
       onPress={onRetry}
-    />
-  );
-}
-
-export function LockScreen({ onUnlock }: { onUnlock: () => void }) {
-  return (
-    <Card
-      title={TEXTS.lockTitle}
-      text={TEXTS.lockText}
-      action={TEXTS.unlock}
-      onPress={onUnlock}
     />
   );
 }

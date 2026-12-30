@@ -20,8 +20,7 @@
       "infoPlist": {
         "NSCameraUsageDescription": "EasyPhysio utilise l'appareil photo pour filmer vos exercices et les ajouter à votre bibliothèque.",
         "NSMicrophoneUsageDescription": "EasyPhysio utilise le micro uniquement pendant l'enregistrement d'une vidéo d'exercice.",
-        "NSPhotoLibraryUsageDescription": "EasyPhysio accède à vos vidéos pour que vous puissiez choisir celle d'un exercice.",
-        "NSFaceIDUsageDescription": "EasyPhysio utilise Face ID pour protéger l'accès à vos données de santé."
+        "NSPhotoLibraryUsageDescription": "EasyPhysio accède à vos vidéos pour que vous puissiez choisir celle d'un exercice."
       }
     },
     "android": {
@@ -34,7 +33,7 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "permissions": ["CAMERA", "RECORD_AUDIO", "USE_BIOMETRIC", "USE_FINGERPRINT", "POST_NOTIFICATIONS"],
+      "permissions": ["CAMERA", "RECORD_AUDIO", "POST_NOTIFICATIONS"],
       "intentFilters": [
         {
           "action": "VIEW",
@@ -68,12 +67,6 @@
         "expo-notifications",
         {
           "color": "#155dfc"
-        }
-      ],
-      [
-        "expo-local-authentication",
-        {
-          "faceIDPermission": "EasyPhysio utilise Face ID pour protéger l'accès à vos données de santé."
         }
       ]
     ],

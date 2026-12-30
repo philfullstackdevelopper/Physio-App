@@ -87,7 +87,6 @@ POUR LES KINÉSITHÉRAPEUTES
 VOS DONNÉES
 • Les données de santé sont hébergées en France.
 • Votre kiné est le seul professionnel à voir votre programme et vos résultats.
-• Accès protégé par Face ID ou empreinte digitale.
 • Vous pouvez exporter ou supprimer votre compte à tout moment, depuis l'appli.
 
 L'accès patient se fait sur invitation de votre kinésithérapeute.
@@ -138,7 +137,6 @@ FOR PHYSIOTHERAPISTS
 YOUR DATA
 • Health data is hosted in France.
 • Your physio is the only professional who sees your programme and results.
-• Access protected by Face ID or fingerprint.
 • Export or delete your account at any time, from within the app.
 
 Patient access is by invitation from your physiotherapist.
@@ -205,7 +203,7 @@ How it works:
 - Sign-in inside the app is by e-mail. The app offers no third-party or social login.
 - Patient accounts are created only from their physiotherapist's invitation (e-mail link or QR code). The invitation opens the app, where the patient creates the account; it is linked to that physiotherapist automatically.
 - After the questionnaire, a new patient sees a waiting screen and receives an e-mail to activate access on our website. The demo patient is already active.
-- Native features: push notifications (new message, daily session reminder), Face ID / fingerprint lock (health data), offline screen, universal links.
+- Native features: push notifications (new message, daily session reminder), offline screen, universal links.
 - Account deletion is available in the app: Patient > Settings > Delete my account (immediate). Physiotherapist > My information > Delete my account.
 
 Payments: nothing can be purchased in the app.
@@ -228,4 +226,4 @@ Les comptes de démonstration : les créer depuis `/admin` → comptes de test (
 
 Apple et Google ouvrent la page de confidentialité. Vérifié le 2026-12-28 : `/confidentialite`, `/mentions-legales` et `/cgu` sont en ligne et sans trou.
 
-La politique en ligne couvre déjà l'appli mobile : notifications (Expo), Face ID / empreinte et mesure d'audience (PostHog).
+La politique en ligne couvre déjà l'appli mobile : notifications (Expo) et mesure d'audience (PostHog).

@@ -9,10 +9,9 @@ import NetInfo from "@react-native-community/netinfo";
 import { WebView, type WebViewMessageEvent, type WebViewNavigation } from "react-native-webview";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 import { START_URL, USER_AGENT_MARK } from "./src/config";
-import { isOpeningPage, isPrivatePage, isSignedOutPage, opensInApp, toSiteUrl } from "./src/links";
+import { isOpeningPage, opensInApp, toSiteUrl } from "./src/links";
 import { getPushToken, notificationUrl } from "./src/push";
-import { useBiometricLock } from "./src/useBiometricLock";
-import { LockScreen, OfflineScreen } from "./src/Screens";
+import { OfflineScreen } from "./src/Screens";
 
 // Appli EasyPhysio : le site easyphysio.fr, mêmes écrans téléphone, dans une
 // vraie appli (voir src/config.ts et README.md).
@@ -29,9 +28,7 @@ function Shell() {
   const [canGoBack, setCanGoBack] = useState(false);
   const pushToken = useRef<string | null>(null);
   const askedPush = useRef(false);
-  const [inPrivateArea, setInPrivateArea] = useState<boolean | null>(null);
   const [opening, setOpening] = useState(false);
-  const { locked, unlock } = useBiometricLock(inPrivateArea);
 
   const open = useCallback((raw: string | null | undefined) => {
     const target = toSiteUrl(raw);
@@ -113,7 +110,7 @@ function Shell() {
     webRef.current?.reload();
   }, []);
 
-  const blue = opening && !offline && !locked;
+  const blue = opening && !offline;
 
   return (
     // En haut, l'appli laisse toujours la place de l'heure et de la batterie :
@@ -138,9 +135,6 @@ function Shell() {
         onNavigationStateChange={(s: WebViewNavigation) => {
           setCanGoBack(s.canGoBack);
           setOpening(isOpeningPage(s.url));
-          // Page de passage (/apres-connexion, Clerk…) : on ne sait pas encore.
-          if (isPrivatePage(s.url)) setInPrivateArea(true);
-          else if (isSignedOutPage(s.url)) setInPrivateArea(false);
         }}
         onLoadEnd={() => SplashScreen.hideAsync().catch(() => {})}
         onError={() => {
@@ -168,7 +162,6 @@ function Shell() {
         style={styles.web}
       />
       {offline && <OfflineScreen onRetry={retry} />}
-      {locked && <LockScreen onUnlock={unlock} />}
     </View>
   );
 }
