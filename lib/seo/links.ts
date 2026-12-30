@@ -14,9 +14,10 @@ export const isAccountPath = (href: string) => ACCOUNT_PATH.test(href);
 /** `rel` d'un lien interne : « nofollow » vers connexion / inscription, rien ailleurs. */
 export const accountRel = (href: string): "nofollow" | undefined => (isAccountPath(href) ? "nofollow" : undefined);
 
-/** Logiciels concurrents ou voisins : cités comme source datée d'un prix, sans les recommander à Google. */
+/** Logiciels concurrents ou voisins : cités comme source datée d'un prix, sans les recommander à Google.
+ * App'Ines (site de remplacements, pas un concurrent) n'y est plus : lien normal, décision de Philippe du 2026-12-30. */
 const VENDORS = [
-  "adrine.in", "andrewapp.com", "appines.fr", "axomove.com", "cegedim-sante.com", "clicgest.ma", "cliniko.com", "embodiaapp.com",
+  "adrine.in", "andrewapp.com", "axomove.com", "cegedim-sante.com", "clicgest.ma", "cliniko.com", "embodiaapp.com",
   "exerciseprolive.com", "exorlive.com", "fullphysio.com", "hep2go.com", "hexfit.com", "jane.app", "kinedo.app", "kinedoc.com",
   "kinehub.fr", "kinesuite.com", "kinevolu.fr", "medbridge.com", "milo-kine.fr", "monassistantkine.fr", "phydeo.com",
   "physication.de", "physioapp.ch", "physiocarepms.com", "physiodesk.org", "physiom.tech", "physitrack.com", "plusphysio.com",
