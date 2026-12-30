@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { localizedHref } from "@/lib/i18n/localizedPaths";
+import { findGuide } from "@/lib/content/guides";
 import { LOCAL_PAGES } from "@/lib/content/local";
 import { LogoLockup } from "@/components/Logo";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
@@ -43,12 +44,39 @@ const COLUMNS = [
   },
 ];
 
+// Guides les plus cherchés, liés depuis toutes les pages publiques (fr et en).
+// En de, nl et ja, le pied de page liste les articles écrits pour ces langues.
+const MAIN_GUIDES = {
+  fr: [
+    "prix-seance-kine",
+    "cotation-kine-ngap-2026",
+    "ordonnance-kine-validite-nombre-seances",
+    "forfait-fami-kine",
+    "kine-tiers-payant",
+    "remboursement-seance-kine",
+  ],
+  en: [
+    "prix-seance-kine",
+    "kine-sans-ordonnance-acces-direct",
+    "alternative-physitrack",
+    "alternative-wibbi-physiotec",
+    "prix-seance-kine-prive-royaume-uni",
+    "remboursement-seance-kine",
+  ],
+} as const;
+
 export default function SiteFooter() {
   const t = useTranslations("home.footer");
   const locale = useLocale();
   // Articles écrits dans la langue affichée (/de, /nl…) : sans ce lien, aucune
   // page du site ne menait à eux et Google les voyait à peine (2026-12-25).
-  const articles = LOCAL_PAGES.filter((p) => p.locale === locale);
+  const articles =
+    locale === "fr" || locale === "en"
+      ? MAIN_GUIDES[locale].flatMap((slug) => {
+          const guide = findGuide(slug);
+          return guide ? [{ path: localizedHref(`/guides/${slug}`, locale), title: guide.text[locale].title }] : [];
+        })
+      : LOCAL_PAGES.filter((p) => p.locale === locale).map(({ path, page }) => ({ path, title: page.title }));
   return (
     <footer className="border-t border-slate-200/70 bg-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
@@ -100,10 +128,10 @@ export default function SiteFooter() {
         <nav aria-label={t("links.guides")} className="mx-auto max-w-6xl px-6 pb-10">
           <p className="text-sm font-semibold text-slate-900">{t("links.guides")}</p>
           <ul className="mt-4 grid gap-x-10 gap-y-2.5 sm:grid-cols-2">
-            {articles.map(({ path, page }) => (
+            {articles.map(({ path, title }) => (
               <li key={path}>
                 <Link href={path} prefetch={false} className="text-sm text-slate-600 transition hover:text-blue-700">
-                  {page.title}
+                  {title}
                 </Link>
               </li>
             ))}
