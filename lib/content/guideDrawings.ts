@@ -39,6 +39,7 @@ const DRAWINGS: Record<string, string> = {
   "cotisation-ordre-kine": "doorway-chest-stretch",
   "gestion-tiers-payant-kine": "obstacle-step-over",
   "salaire-kine": "bulgarian-split-squat",
+  "physiotherapie-ou-kine-difference": "arm-circles",
   "cotisation-carpimko-kine": "hamstring-stretch",
   "lexique-kine-abreviations": "cervical-rotation",
   "nouveau-tarif-physiotherapie-2027-suisse": "hiking",

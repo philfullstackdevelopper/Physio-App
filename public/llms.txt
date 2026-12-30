@@ -60,6 +60,7 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - [Remboursement d'une séance de kiné et tiers payant](https://easyphysio.fr/guides/remboursement-seance-kine)
 - [Kiné et tiers payant : quand ne rien avancer ?](https://easyphysio.fr/guides/kine-tiers-payant)
 - [Exercices de kiné à la maison](https://easyphysio.fr/guides/exercices-kine-a-la-maison)
+- [Physiothérapie ou kiné : quelle différence ?](https://easyphysio.fr/guides/physiotherapie-ou-kine-difference)
 - [Prix d'une séance de kiné en 2026 : tarif, remboursement, reste à charge](https://easyphysio.fr/guides/prix-seance-kine)
 - [Cotation kiné 2026 : tableau NGAP complet (95 cotations) et calculateur gratuit](https://easyphysio.fr/guides/cotation-kine-ngap-2026)
 - [Logiciels de facturation kiné : prix 2026 (Vega, Topaze, Milo, Maiia, Kiné+4000)](https://easyphysio.fr/guides/logiciel-facturation-kine-prix)

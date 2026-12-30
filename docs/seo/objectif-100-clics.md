@@ -18,7 +18,7 @@ Volumes : Ahrefs, France, par mois. Hypothèse : place 3 à 5, environ 5 % des r
 | Cotation, avenant 7, sigles, bilan | 2 200 | 3 à 4 | en ligne |
 | FAMI, Ordre, tiers payant, logiciels, pages anglaises | non mesuré | 5 à 10 | FAMI : 5e sur Google France le 30/12 |
 | **Total avec les sujets de kinés** | | **environ 40 à 45** | |
-| Physiothérapie ou kiné, quelle différence | 16 000 | 27 | décision de Philippe : surtout des patients |
+| Physiothérapie ou kiné, quelle différence | 16 000 | 27 | accord de Philippe le 30/12 (« Yes, start with one ») ; article écrit et testé, prévu le 19 janvier si la vérification d'indexation du 16 est bonne |
 | Bibliothèque d'exercices, une page chacun | 30 000 et plus | 50 | décision de Philippe et relecture du kiné partenaire |
 
 Conclusion : les seules recherches de kinés mènent à peu près à la moitié. Pour 100 par jour, il faut aussi des pages que cherchent les patients.

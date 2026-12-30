@@ -52,6 +52,7 @@ const EN_GUIDE_SLUGS: Record<string, string> = {
   "codes-suivi-a-distance-etats-unis": "rtm-cpt-codes-physical-therapy",
   "tarifs-acc-kine-nouvelle-zelande": "acc-physiotherapy-rates",
   "exercices-kine-a-la-maison": "how-to-keep-up-physio-exercises-at-home",
+  "physiotherapie-ou-kine-difference": "kine-or-physiotherapist-difference",
   "remboursement-kine-irlande-impots-assurance": "claim-physio-tax-relief-ireland",
   "prix-logiciel-exercices-kine-royaume-uni": "exercise-prescription-software-prices-uk",
   "cotisations-physiotherapeute-royaume-uni": "uk-physiotherapist-fees-hcpc-csp",

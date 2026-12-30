@@ -6257,7 +6257,7 @@ export const GUIDES: Guide[] = [
             heading: "Payer ou ne pas avancer",
             paragraphs: [
               "Avec le tiers payant, vous n'avancez pas la part de l'Assurance Maladie. Il est automatique dans certains cas, et proposé dans d'autres : tout est dans [kiné et tiers payant](/guides/kine-tiers-payant). Pour le prix de départ selon votre motif (dos, genou, périnée…), voir [le prix d'une séance de kiné](/guides/prix-seance-kine).",
-              "Le régime local d'Alsace-Moselle a ses propres taux, à lire sur ameli.fr. Une application d'[exercices à la maison](/guides/exercices-kine-a-la-maison) comme EasyPhysio n'est pas remboursée. Montants relevés le 20 décembre 2026 : votre caisse reste la référence."
+              "Le régime local d'Alsace-Moselle a ses propres taux, à lire sur ameli.fr. Une application d'[exercices à la maison](/guides/exercices-kine-a-la-maison) comme EasyPhysio n'est pas remboursée. Montants relevés le 20 décembre 2026 : votre caisse reste la référence. Votre ordonnance parle de physiothérapie ? Voyez [la différence entre physiothérapie et kiné](/guides/physiotherapie-ou-kine-difference)."
             ]
           }
         ],
@@ -6349,7 +6349,7 @@ export const GUIDES: Guide[] = [
             heading: "Paying upfront or not",
             paragraphs: [
               "With tiers payant you don't advance the health insurance's share. It is automatic in some cases and offered in others: all explained in [physio and tiers payant](/guides/kine-tiers-payant). For the starting price by reason (back, knee, pelvic floor…), see [the cost of a physio session](/guides/prix-seance-kine).",
-              "The Alsace-Moselle local scheme has its own rates, shown on ameli.fr. A [home exercise](/guides/exercices-kine-a-la-maison) app such as EasyPhysio is not reimbursed. Amounts checked on 20 December 2026: your insurance fund remains the reference."
+              "The Alsace-Moselle local scheme has its own rates, shown on ameli.fr. A [home exercise](/guides/exercices-kine-a-la-maison) app such as EasyPhysio is not reimbursed. Amounts checked on 20 December 2026: your insurance fund remains the reference. Unsure about the words? See [the difference between a kiné and a physiotherapist](/guides/physiotherapie-ou-kine-difference)."
             ]
           }
         ],
@@ -6688,7 +6688,7 @@ export const GUIDES: Guide[] = [
             heading: "Quand contacter votre kiné",
             paragraphs: [
               "N'attendez pas le prochain rendez-vous si un exercice provoque une douleur vive ou inhabituelle, si votre état a changé ou si vous avez arrêté. Si quelque chose vous paraît urgent, appelez un médecin ou le 15.",
-              "Pour des fiches d'exercices sur papier, voyez les [fiches patients](/fiches-patients).",
+              "Pour des fiches d'exercices sur papier, voyez les [fiches patients](/fiches-patients). Kiné ou physio ? Voici [la différence entre les deux mots](/guides/physiotherapie-ou-kine-difference).",
               "Un message à recopier :",
             ],
             bullets: [
@@ -6793,7 +6793,7 @@ export const GUIDES: Guide[] = [
             heading: "When to contact your physio",
             paragraphs: [
               "Do not wait for the next appointment if an exercise brings sharp or unusual pain, if something has changed in your condition, or if you have stopped. For anything that feels urgent, call a doctor or the emergency number.",
-              "For paper versions of exercise sheets, see [patient handouts](/fiches-patients).",
+              "For paper versions of exercise sheets, see [patient handouts](/fiches-patients). In France, see also [what a kiné is, compared with a physiotherapist](/guides/physiotherapie-ou-kine-difference).",
               "A message you can copy:",
             ],
             bullets: [
@@ -9105,7 +9105,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Comment suivre les exercices à domicile en attendant ?",
             paragraphs: [
-              "Une feuille imprimée suffit à certains patients : voyez notre [fiche d'exercices à imprimer](/guides/fiche-exercices-kine-imprimer-pdf). Un outil en ligne ajoute les vidéos et le retour sur les séances faites, comme l'explique [comment savoir si un patient fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices).",
+              "Une feuille imprimée suffit à certains patients : voyez notre [fiche d'exercices à imprimer](/guides/fiche-exercices-kine-imprimer-pdf). Un outil en ligne ajoute les vidéos et le retour sur les séances faites, comme l'explique [comment savoir si un patient fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices). Pour vos patients venus de France, voyez aussi [physiothérapie ou kiné, la différence](/guides/physiotherapie-ou-kine-difference).",
               "EasyPhysio, que nous éditons, est gratuit pour le physiothérapeute ; le patient paie son accès de {low} à {high} € par mois, plus le prix que vous fixez si vous en fixez un. Ce n'est ni une position tarifaire, ni un outil de téléconsultation, ni un logiciel de facturation. L'application existe en français, en anglais, en allemand, en néerlandais et en japonais, les données de santé sont hébergées en France, et vous pouvez [voir la démo](/demo). Avant de faire payer quoi que ce soit en plus à un patient, demandez comment la protection tarifaire de la LAMal s'applique à votre cas. Les détails pour la Suisse sont sur [notre page Suisse](/logiciel-exercices-kine/suisse).",
             ],
           },
@@ -9231,7 +9231,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "How can you follow home exercises in the meantime?",
             paragraphs: [
-              "A printed sheet is enough for some patients; a [printable exercise sheet](/guides/fiche-exercices-kine-imprimer-pdf) costs nothing. An online tool adds videos and shows which sessions were done, as explained in [how to check whether patients do their exercises](/guides/savoir-si-patient-fait-ses-exercices).",
+              "A printed sheet is enough for some patients; a [printable exercise sheet](/guides/fiche-exercices-kine-imprimer-pdf) costs nothing. An online tool adds videos and shows which sessions were done, as explained in [how to check whether patients do their exercises](/guides/savoir-si-patient-fait-ses-exercices). For patients coming from France, see also [kiné or physiotherapist, the difference](/guides/physiotherapie-ou-kine-difference).",
               "EasyPhysio, which we make, is free for the physiotherapist; the patient pays €{low} to €{high} a month for access, plus your own price if you set one. It is not a tariff item, a video consultation tool or billing software. The app is in English, French, German, Dutch and Japanese, health data is hosted in France, and you can [try the demo](/demo). Before charging a patient anything extra, ask how tariff protection under the health insurance act applies to you. Details for Switzerland are on [our Switzerland page, in French](/logiciel-exercices-kine/suisse).",
             ],
           },
@@ -9373,7 +9373,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Que faire en tant que kiné aujourd'hui ?",
             paragraphs: [
-              "Pour les exercices entre les séances, voyez [comment envoyer des vidéos d'exercices au patient](/guides/envoyer-exercices-video-patient) et les [obligations MyCareNet de janvier 2027](/guides/kine-mycarenet-2027-belgique). Vous pouvez aussi comparer avec [l'accès direct en France](/guides/kine-sans-ordonnance-acces-direct).",
+              "Pour les exercices entre les séances, voyez [comment envoyer des vidéos d'exercices au patient](/guides/envoyer-exercices-video-patient) et les [obligations MyCareNet de janvier 2027](/guides/kine-mycarenet-2027-belgique). Vous pouvez aussi comparer avec [l'accès direct en France](/guides/kine-sans-ordonnance-acces-direct), ou lire [ce qui change entre kiné et physiothérapeute selon le pays](/guides/physiotherapie-ou-kine-difference).",
               "Un programme à la maison n'est pas une séance et ne s'atteste pas comme telle. EasyPhysio, que nous éditons, montre les exercices cochés et la douleur notée. Il est gratuit pour le kiné ; le patient paie {low} à {high} € par mois, plus le prix que vous fixez si vous en fixez un. Il ne facture rien aux mutualités. Si vous êtes conventionné, renseignez-vous auprès de votre union professionnelle avant de fixer un prix, ou laissez-le à 0 €. Le détail est sur [notre page Belgique](/logiciel-exercices-kine/belgique).",
               "Continuez à demander une prescription et surveillez le Moniteur belge. Message à envoyer à un patient qui pose la question :",
             ],
@@ -9509,7 +9509,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "What should physiotherapists do now?",
             paragraphs: [
-              "For exercises between sessions, see [how to send exercise videos to patients](/guides/envoyer-exercices-video-patient) and the [MyCareNet obligations from January 2027](/guides/kine-mycarenet-2027-belgique). You can also compare with [direct access in France](/guides/kine-sans-ordonnance-acces-direct).",
+              "For exercises between sessions, see [how to send exercise videos to patients](/guides/envoyer-exercices-video-patient) and the [MyCareNet obligations from January 2027](/guides/kine-mycarenet-2027-belgique). You can also compare with [direct access in France](/guides/kine-sans-ordonnance-acces-direct), or read [how the title changes from kiné to physiotherapist by country](/guides/physiotherapie-ou-kine-difference).",
               "A home programme is not a session and is not billed as one. EasyPhysio, which we make, shows which exercises were marked done and the pain noted. It is free for the physiotherapist; the patient pays €{low} to €{high} a month, plus any price you set. It does not bill insurers. If you are under contract, check with your professional body before setting a price, or leave it at €0. Details are on [our Belgium page, in French](/logiciel-exercices-kine/belgique).",
               "Keep asking for a prescription and watch the Belgian official gazette. A message you can send a patient who asks:",
             ],
@@ -10188,6 +10188,232 @@ export const GUIDES: Guide[] = [
             label: "Hospital pay scale, physiotherapist, higher grade (in French; read 30/12/2026)",
             url: "https://www.emploi-collectivites.fr/grille-indiciaire-hospitaliere-masseur-kinesitherapeute-classe-superieure/1/6297/10472.htm",
           },
+        ],
+      },
+    },
+  },
+  {
+    // Premier guide pour une recherche de patients (accord de Philippe le 30/12/2026 : « Yes, start with one »).
+    // Aucun contenu clinique : titres protégés, durée des études, remboursement. Sources lues le 30/12/2026.
+    slug: "physiotherapie-ou-kine-difference",
+    audience: "patient",
+    published: "2027-01-19",
+    updated: "2027-01-19",
+    text: {
+      fr: {
+        title: "Physiothérapie ou kiné : quelle différence ?",
+        seoTitle: "Physiothérapie ou kiné : quelle différence en France ?",
+        seoDescription: "Kiné en France et en Belgique, physio en Suisse et au Québec : ce que dit la loi, les études pays par pays et ce que la Sécurité sociale rembourse.",
+        description: "Deux noms proches, un sens de plus en France. Les titres protégés et la durée des études dans six pays, avec les sources.",
+        summary: "En France, le professionnel s'appelle masseur-kinésithérapeute, ou kiné. En Suisse et au Québec, il s'appelle physiothérapeute. Les deux métiers sont très proches, mais les études et les règles changent d'un pays à l'autre. En France, « physiothérapie » a aussi un second sens : le chaud, le froid, les courants électriques ou les ultrasons, que le kiné peut utiliser pendant une séance.",
+        faq: [
+          {
+            q: "Quelle est la différence entre un kiné et un physiothérapeute ?",
+            a: "Surtout le pays. « Kinésithérapeute » est le titre protégé en France, en Belgique et au Luxembourg. « Physiothérapeute » est celui de la Suisse et du Québec. La durée des études varie de 3 à 5 ans entre la France, la Belgique et la Suisse.",
+          },
+          {
+            q: "Est-ce qu'un kiné peut faire de la physiothérapie ?",
+            a: "Oui. Le Code de la santé publique (article R4321-7) autorise le kiné à utiliser les courants électriques, les ultrasons, les infrarouges, le chaud, le froid et l'eau.",
+          },
+          {
+            q: "C'est quoi, des séances de physiothérapie ?",
+            a: "En Suisse ou au Québec, ce sont des séances chez un physiothérapeute, l'équivalent d'un rendez-vous chez le kiné. En France, l'expression peut aussi désigner la partie de la séance faite avec un appareil, du chaud ou du froid.",
+          },
+          {
+            q: "Est-ce que la physiothérapie est remboursée par la Sécurité sociale ?",
+            a: "Une séance chez un kiné conventionné est remboursée à 60 % du tarif, moins 1 € de franchise. Le détail est dans notre guide sur le [remboursement d'une séance de kiné](/guides/remboursement-seance-kine).",
+          },
+          {
+            q: "Peut-on s'appeler physiothérapeute en France ?",
+            a: "Le titre professionnel français est masseur-kinésithérapeute. Un kiné diplômé à l'étranger peut citer son diplôme dans la langue du pays, en précisant le lieu et l'établissement (article L4321-8).",
+          },
+        ],
+        sections: [
+          {
+            heading: "Kiné et physiothérapeute : est-ce le même métier ?",
+            paragraphs: [
+              "En pratique, un patient suisse va chez le physio pour les mêmes raisons qu'un patient français va chez le kiné. La fédération mondiale de la profession, World Physiotherapy, réunit les deux. Son membre français est le Conseil national de l'Ordre des masseurs-kinésithérapeutes.",
+              "Tout le monde ne les confond pas pour autant. L'Office québécois de la langue française écrit que la physiothérapie nord-américaine est une discipline distincte de la kinésithérapie française. Un diplôme obtenu dans un pays ne donne donc pas le droit d'exercer dans l'autre sans démarche.",
+            ],
+          },
+          {
+            heading: "Quel nom dans quel pays ?",
+            paragraphs: [
+              "Le nom protégé par la loi change avec la frontière, et la durée des études aussi. Le tableau reprend les fiches de World Physiotherapy, chiffres déclarés pour 2024 et lus le 30 décembre 2026.",
+              "Les durées ne se comparent pas toutes. Pour le Canada, les 2 ans sont ceux du master.",
+            ],
+            table: {
+              columns: ["Pays", "Nom à chercher", "Diplôme pour exercer", "Études à temps plein"],
+              rows: [
+                ["France", "Masseur-kinésithérapeute", "Master", "5 ans"],
+                ["Luxembourg", "Masseur-kinésithérapeute", "Master", "5 ans"],
+                ["Belgique", "Kinésithérapeute", "Master", "4 ans"],
+                ["Suisse", "Physiothérapeute", "Bachelor", "3 ans"],
+                ["Canada, dont Québec", "Physiothérapeute", "Master", "2 ans"],
+                ["Maroc", "Kinésithérapeute", "Bachelor", "3 ans"],
+              ],
+            },
+          },
+          {
+            heading: "En France, que veut dire « physiothérapie » ?",
+            paragraphs: [
+              "Le mot apparaît dans la liste des techniques permises au kiné, à l'article R4321-7 du Code de la santé publique. Il y désigne des moyens physiques, à côté du massage, de la mobilisation et des étirements :",
+            ],
+            bullets: [
+              "Les courants électriques.",
+              "Les ultrasons et les vibrations.",
+              "Les ondes électromagnétiques, dont les infrarouges.",
+              "Le chaud, le froid, l'eau et la pression.",
+            ],
+          },
+          {
+            heading: "La physiothérapie est-elle remboursée en France ?",
+            paragraphs: [
+              "L'Assurance maladie rembourse la séance chez un kiné conventionné à 60 % du tarif, puis retire 1 € de franchise. La mutuelle prend en général le reste, sauf cette franchise. Certains patients, par exemple en affection de longue durée, sont remboursés à 100 % du tarif.",
+              "Pour connaître votre reste à charge, utilisez le calculateur de notre guide sur le [remboursement kiné](/guides/remboursement-seance-kine). Les montants par type de soin sont dans [le prix d'une séance de kiné](/guides/prix-seance-kine). L'ordonnance n'est pas exigée partout : voyez [quand consulter un kiné sans ordonnance](/guides/kine-sans-ordonnance-acces-direct).",
+            ],
+          },
+          {
+            heading: "Vous déménagez : qui chercher, et quoi vérifier ?",
+            paragraphs: [
+              "Cherchez le nom du pays où vous arrivez, puis vérifiez deux choses : le droit d'exercer et le remboursement.",
+            ],
+            bullets: [
+              "En Suisse, cherchez un physiothérapeute. Celui qui exerce sous sa propre responsabilité a besoin d'une autorisation du canton.",
+              "Au Québec, le titre est réservé aux membres de l'Ordre professionnel de la physiothérapie du Québec. L'Ordre délivre aussi un permis de technologue en physiothérapie.",
+              "Ailleurs au Canada, les règles changent selon la province : voyez [la prise en charge au Canada](/guides/remboursement-kine-canada).",
+              "En Belgique, le titre est kinésithérapeute. Le remboursement demande encore une prescription : voyez [le point sur la Belgique](/guides/kine-sans-prescription-belgique).",
+            ],
+          },
+          {
+            heading: "Un kiné français peut-il travailler comme physiothérapeute ?",
+            paragraphs: [
+              "Oui, après une démarche. Entre la France et le Québec, un accord de reconnaissance est en vigueur depuis le 11 décembre 2014. Il peut demander une mesure de compensation, comme un stage ou une formation. En Suisse, un diplôme étranger doit être reconnu par la Confédération, qui a confié cette tâche à la Croix-Rouge suisse pour certaines professions de la santé.",
+              "Pour situer la profession en France, voyez [le nombre de kinés par département](/chiffres-kinesitherapeutes).",
+            ],
+          },
+        ],
+        sources: [
+          { label: "World Physiotherapy : fiche de la France, titre protégé et études (en anglais ; lue le 30/12/2026)", url: "https://world.physio/membership/france" },
+          { label: "World Physiotherapy : fiche de la Suisse (en anglais ; lue le 30/12/2026)", url: "https://world.physio/membership/switzerland" },
+          { label: "World Physiotherapy : fiche de la Belgique (en anglais ; lue le 30/12/2026)", url: "https://world.physio/membership/belgium" },
+          { label: "World Physiotherapy : fiche du Canada (en anglais ; lue le 30/12/2026)", url: "https://world.physio/membership/canada" },
+          { label: "World Physiotherapy : fiche du Luxembourg (en anglais ; lue le 30/12/2026)", url: "https://world.physio/membership/luxembourg" },
+          { label: "World Physiotherapy : fiche du Maroc (en anglais ; lue le 30/12/2026)", url: "https://world.physio/membership/morocco" },
+          { label: "Code de la santé publique, article R4321-7 : techniques permises au kiné (traduction anglaise ; lue le 30/12/2026)", url: "https://french-business-law.com/french-legislation-art/article-r4321-7-of-the-french-public-health-code" },
+          { label: "Code de la santé publique, article L4321-8 : titre professionnel (traduction anglaise ; lue le 30/12/2026)", url: "https://french-business-law.com/french-legislation-art/article-l4321-8-of-the-french-public-health-code" },
+          { label: "OFSP : questions fréquentes sur la loi suisse des professions de la santé (lue le 30/12/2026)", url: "https://www.bag.admin.ch/fr/foire-aux-questions-faq-sur-la-loi-federale-sur-les-professions-de-la-sante-lpsan" },
+          { label: "OFSP : professions de la santé et diplômes étrangers en Suisse (lu le 30/12/2026)", url: "https://www.bag.admin.ch/fr/professions-de-la-sante-de-niveau-tertiaire" },
+          { label: "Office québécois de la langue française : fiche « physiothérapeute », 2004 (lue le 30/12/2026)", url: "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8383242/physiotherapeute" },
+          { label: "Gouvernement du Québec : entente Québec-France pour les physiothérapeutes (lue le 30/12/2026)", url: "https://www.quebec.ca/emploi/travailler-hors-quebec/faire-reconnaitre-competences-etranger/entente-quebec-france/physiotherapeute" },
+        ],
+      },
+      en: {
+        title: "Physiotherapy or \"kiné\": what is the difference?",
+        seoTitle: "Physiotherapist or kiné in France: what is the difference?",
+        seoDescription: "In France a physiotherapist is called a kiné. What the law says, how long training lasts in six countries, and what French health insurance refunds.",
+        description: "Two close names, and an extra meaning in France. Protected titles and length of training in six countries, with sources.",
+        summary: "In France, a physiotherapist is called a masseur-kinésithérapeute, or kiné for short. In Switzerland and Quebec, French speakers say physiothérapeute. The two jobs are very close, but training and rules change from one country to the next. In France, \"physiothérapie\" also has a second meaning: heat, cold, electrical currents or ultrasound, which the kiné may use during a session.",
+        faq: [
+          {
+            q: "What is the difference between a kiné and a physiotherapist?",
+            a: "Mostly the country. \"Kinésithérapeute\" is the protected title in France, Belgium and Luxembourg. \"Physiothérapeute\" is the one used in Switzerland and Quebec. Training lasts from 3 to 5 years across France, Belgium and Switzerland.",
+          },
+          {
+            q: "Can a kiné use electrotherapy or ultrasound?",
+            a: "Yes. The French Public Health Code (article R4321-7) allows a kiné to use electrical currents, ultrasound, infrared, heat, cold and water.",
+          },
+          {
+            q: "What are \"séances de physiothérapie\"?",
+            a: "In Switzerland or Quebec, they are sessions with a physiotherapist, the same as an appointment with a kiné. In France, the phrase can also mean the part of the session done with a device, heat or cold.",
+          },
+          {
+            q: "Does French health insurance refund physiotherapy?",
+            a: "A session with a kiné under contract is refunded at 60% of the set rate, minus a €1 charge. The details are in our guide to [physio refunds in France](/guides/remboursement-seance-kine).",
+          },
+          {
+            q: "Can someone use the title physiotherapist in France?",
+            a: "The French professional title is masseur-kinésithérapeute. A kiné who qualified abroad may quote their diploma in the language of that country, with the place and school (article L4321-8).",
+          },
+        ],
+        sections: [
+          {
+            heading: "Are a kiné and a physiotherapist the same job?",
+            paragraphs: [
+              "In practice, a Swiss patient sees a physio for the same reasons a French patient sees a kiné. The world body for the profession, World Physiotherapy, brings both together. Its French member is the national council of the Order of masseurs-kinésithérapeutes.",
+              "Not everyone treats them as one. Quebec's French language office writes that North American physiotherapy is a separate discipline from French kinésithérapie. So a diploma from one country does not give the right to practise in the other without an application.",
+            ],
+          },
+          {
+            heading: "Which name in which country?",
+            paragraphs: [
+              "The name protected by law changes at the border, and so does the length of training. The table uses World Physiotherapy's country pages, with figures reported for 2024 and read on 30 December 2026.",
+              "Not all the lengths compare. For Canada, the 2 years are those of the master's degree.",
+            ],
+            table: {
+              columns: ["Country", "Name to look for", "Degree to practise", "Full-time training"],
+              rows: [
+                ["France", "Masseur-kinésithérapeute", "Master's", "5 years"],
+                ["Luxembourg", "Masseur-kinésithérapeute", "Master's", "5 years"],
+                ["Belgium", "Kinésithérapeute", "Master's", "4 years"],
+                ["Switzerland", "Physiothérapeute", "Bachelor's", "3 years"],
+                ["Canada, including Quebec", "Physiotherapist, physiothérapeute", "Master's", "2 years"],
+                ["Morocco", "Kinésithérapeute", "Bachelor's", "3 years"],
+              ],
+            },
+          },
+          {
+            heading: "What does \"physiothérapie\" mean in France?",
+            paragraphs: [
+              "The word appears in the list of techniques a kiné may use, in article R4321-7 of the Public Health Code. There it means physical agents, alongside massage, mobilisation and stretching:",
+            ],
+            bullets: [
+              "Electrical currents.",
+              "Ultrasound and vibration.",
+              "Electromagnetic waves, including infrared.",
+              "Heat, cold, water and pressure.",
+            ],
+          },
+          {
+            heading: "Is physiotherapy refunded in France?",
+            paragraphs: [
+              "Health insurance refunds a session with a kiné under contract at 60% of the set rate, then takes off a €1 charge. Top-up insurance usually pays the rest, except that charge. Some patients, for example with a recognised long-term illness, are refunded at 100% of the rate.",
+              "To work out what you pay, use the calculator in our guide to [physio refunds in France](/guides/remboursement-seance-kine). Prices by type of care are in [the price of a physio session](/guides/prix-seance-kine). A prescription is not required everywhere: see [when you can see a kiné without one](/guides/kine-sans-ordonnance-acces-direct).",
+            ],
+          },
+          {
+            heading: "Moving country: who to look for, and what to check?",
+            paragraphs: [
+              "Search for the name used where you are going, then check two things: the right to practise and the refund.",
+            ],
+            bullets: [
+              "In Switzerland, look for a physiothérapeute. Anyone practising under their own responsibility needs a permit from the canton.",
+              "In Quebec, the title is reserved for members of the professional order, the OPPQ. The order also issues a physiotherapy technologist permit.",
+              "Elsewhere in Canada, rules change by province: see [physio cover in Canada](/guides/remboursement-kine-canada).",
+              "In Belgium, the title is kinésithérapeute. A refund still requires a prescription: see [where Belgium stands](/guides/kine-sans-prescription-belgique).",
+            ],
+          },
+          {
+            heading: "Can a French kiné work as a physiotherapist abroad?",
+            paragraphs: [
+              "Yes, after an application. Between France and Quebec, a recognition agreement has been in force since 11 December 2014. It can require a compensation measure, such as a placement or a course. In Switzerland, a foreign diploma has to be recognised by the federal authorities, who gave this task to the Swiss Red Cross for certain health professions.",
+              "For the profession in France, see [the number of kinés by département](/chiffres-kinesitherapeutes).",
+            ],
+          },
+        ],
+        sources: [
+          { label: "World Physiotherapy: France, protected title and training (read 30/12/2026)", url: "https://world.physio/membership/france" },
+          { label: "World Physiotherapy: Switzerland (read 30/12/2026)", url: "https://world.physio/membership/switzerland" },
+          { label: "World Physiotherapy: Belgium (read 30/12/2026)", url: "https://world.physio/membership/belgium" },
+          { label: "World Physiotherapy: Canada (read 30/12/2026)", url: "https://world.physio/membership/canada" },
+          { label: "World Physiotherapy: Luxembourg (read 30/12/2026)", url: "https://world.physio/membership/luxembourg" },
+          { label: "World Physiotherapy: Morocco (read 30/12/2026)", url: "https://world.physio/membership/morocco" },
+          { label: "French Public Health Code, article R4321-7: techniques a kiné may use (read 30/12/2026)", url: "https://french-business-law.com/french-legislation-art/article-r4321-7-of-the-french-public-health-code" },
+          { label: "French Public Health Code, article L4321-8: professional title (read 30/12/2026)", url: "https://french-business-law.com/french-legislation-art/article-l4321-8-of-the-french-public-health-code" },
+          { label: "Swiss Federal Office of Public Health: health professions act, questions and answers (in French; read 30/12/2026)", url: "https://www.bag.admin.ch/fr/foire-aux-questions-faq-sur-la-loi-federale-sur-les-professions-de-la-sante-lpsan" },
+          { label: "Swiss Federal Office of Public Health: health professions and foreign diplomas (in French; read 30/12/2026)", url: "https://www.bag.admin.ch/fr/professions-de-la-sante-de-niveau-tertiaire" },
+          { label: "Office québécois de la langue française: entry for physiothérapeute, 2004 (in French; read 30/12/2026)", url: "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8383242/physiotherapeute" },
+          { label: "Government of Quebec: Quebec-France agreement for physiotherapists (in French; read 30/12/2026)", url: "https://www.quebec.ca/emploi/travailler-hors-quebec/faire-reconnaitre-competences-etranger/entente-quebec-france/physiotherapeute" },
         ],
       },
     },

@@ -238,4 +238,8 @@ export const GUIDE_FIGURES: Record<string, { fr: KeyFigure[]; en: KeyFigure[] }>
     fr: [["4,8", "la meilleure note : Rempleo, App'Ines et FullPhysio"], ["24 décembre 2026", "notes lues sur l'App Store français"], ["31 janvier 2027", "arrêt de Kobus, l'appli de bilans"]],
     en: [["4.8", "the best rating: Rempleo, App'Ines and FullPhysio"], ["24 December 2026", "ratings read on the French App Store"], ["31 January 2027", "Kobus, the assessment app, closes"]],
   },
+  "physiotherapie-ou-kine-difference": {
+    fr: [["5 ans", "d'études en France"], ["3 ans", "d'études en Suisse"], ["60 %", "du tarif remboursé en France, moins 1 €"]],
+    en: [["5 years", "of training in France"], ["3 years", "of training in Switzerland"], ["60%", "of the set rate refunded in France, minus €1"]],
+  },
 };

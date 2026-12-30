@@ -60,7 +60,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
           },
           {
             q: "Kinésithérapeute et physiothérapeute, est-ce le même métier ?",
-            a: "Oui. « Physiotherapist » au Royaume-Uni et « physical therapist » aux États-Unis désignent la même profession.",
+            a: "Oui. « Physiotherapist » au Royaume-Uni et « physical therapist » aux États-Unis désignent la même profession. Les titres et les études changent selon le pays : voyez [physiothérapie ou kiné, la différence](/guides/physiotherapie-ou-kine-difference).",
           },
           {
             q: "Où sont l'Inde et le Canada ?",
@@ -246,7 +246,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
           },
           {
             q: "Is a physiotherapist the same as a physical therapist?",
-            a: "Yes, they are two names for the same profession. In France the title is masseur-kinésithérapeute.",
+            a: "Yes, they are two names for the same profession. In France the title is masseur-kinésithérapeute. See [kiné or physiotherapist, the difference](/guides/physiotherapie-ou-kine-difference).",
           },
           {
             q: "Where can I find India or Canada?",
