@@ -50,7 +50,7 @@ export function isTrackedPath(pathname: string): boolean {
   // (seules les pages publiques ont une version /en : accueil, guides, chiffres, calculateurs)
   if (pathname === "/en" || pathname.startsWith("/en/")) {
     const inner = pathname.slice(3) || "/";
-    return inner === "/" || ["/guides", "/chiffres-kinesitherapeutes", "/embed", "/kine", "/features", "/pricing", "/about", "/patient-handouts", "/press", "/home-exercise-software"].some((p) => inner === p || inner.startsWith(`${p}/`));
+    return inner === "/" || ["/guides", "/chiffres-kinesitherapeutes", "/embed", "/kine", "/demo", "/features", "/pricing", "/about", "/patient-handouts", "/press", "/home-exercise-software"].some((p) => inner === p || inner.startsWith(`${p}/`));
   }
   // Pages publiques des autres langues (« /de », « /de/pricing », « /de/<page> »).
   if (/^\/(de|nl|ja|es|it|pt)(\/[a-z0-9-]+)?$/.test(pathname)) return true;

@@ -25,6 +25,8 @@ test("chaque panne est repérée", () => {
   assert.match(one(`${good}{"@type":"SoftwareApplication"}`), /sans note/);
   assert.match(one(`${good}<a class="b" href="/signup/kine">x</a>`), /nofollow/);
   assert.equal(one(`${good}<a rel="nofollow" href="/login">x</a><a href="/tarifs">y</a>`), "");
+  assert.match(one(`${good}<th>[Prix](/tarifs)</th>`), /lien en code/);
+  assert.equal(one(`${good}<script>[Prix](/tarifs)</script>`), "");
   assert.match(one("", { status: 0 }), /ne répond pas/);
   assert.match(one(good, { finalUrl: "https://easyphysio.fr/login" }), /renvoie vers/);
 });

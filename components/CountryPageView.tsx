@@ -33,6 +33,7 @@ const plain = (text: string) => text.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1");
 export default async function CountryPageView({ page, url, locale }: { page: CountryPage; url: string; locale: Locale }) {
   const t = await getTranslations("home.productFeatures");
   const tg = await getTranslations("home.guides");
+  const th = await getTranslations("home.productHub");
   const tp = await getTranslations("home.productPricing");
   const ta = await getTranslations("home.productAbout");
   const fill = fillWith(page.code, locale);
@@ -40,6 +41,7 @@ export default async function CountryPageView({ page, url, locale }: { page: Cou
   // par 0 à 3 autres pages, et Google les visitait à peine (2026-12-30).
   const related = [
     ...relatedCountryPages(page.slug, locale),
+    ...(locale === "fr" || locale === "en" ? [{ href: localizedHref("/logiciel-exercices-kine", locale), title: th("title") }] : []),
     { href: localizedHref("/tarifs", locale), title: tp("metaTitle") },
     { href: localizedHref("/fonctionnalites", locale), title: t("metaTitle") },
     { href: localizedHref("/a-propos", locale), title: ta("metaTitle") },
@@ -61,7 +63,9 @@ export default async function CountryPageView({ page, url, locale }: { page: Cou
         data={graph(
           breadcrumbLd([
             { name: siteConfig.name, url: locale === "fr" ? siteConfig.url : bilingualAlternates("/", locale).canonical },
-            { name: t("title"), url: bilingualAlternates("/fonctionnalites", locale).canonical },
+            locale === "fr" || locale === "en"
+              ? { name: th("title"), url: bilingualAlternates("/logiciel-exercices-kine", locale).canonical }
+              : { name: t("title"), url: bilingualAlternates("/fonctionnalites", locale).canonical },
             { name: page.title, url },
           ]),
           faqLd(faq.map((f) => ({ ...f, answer: plain(f.answer) }))),

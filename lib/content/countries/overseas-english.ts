@@ -100,7 +100,7 @@ export const OVERSEAS_ENGLISH_PAGES: readonly CountryPage[] = [
         paragraphs: [
           "Under PIPEDA, the federal Privacy Commissioner's guideline says sending data abroad for processing needs no extra consent when the purpose stays the same. Your organisation remains accountable and must be open about it.",
           "In Ontario, the Information and Privacy Commissioner states that PHIPA does not require personal health information to be stored in Ontario or Canada. The health information custodian remains accountable, and disclosing it to someone outside Ontario has its own conditions.",
-          "Other provinces have their own rules, Quebec and Alberta among them. Check yours before you invite a patient. We don't publish a ready-made data-processing agreement yet: write to contact@easyphysio.fr.",
+          "Other provinces have their own rules, Quebec and Alberta among them. Check yours before you invite a patient: our [guide to patient data outside Canada](/guides/donnees-patients-hors-canada) has the details. We don't publish a ready-made data-processing agreement yet: write to contact@easyphysio.fr.",
         ],
       },
       {
@@ -108,7 +108,7 @@ export const OVERSEAS_ENGLISH_PAGES: readonly CountryPage[] = [
         paragraphs: ["No. In Ontario, the College of Physiotherapists requires records to be kept for at least 10 years, counted from the last patient encounter for adults, and from the 18th birthday for children. EasyPhysio is not a record system: keep your notes where you keep them today."],
       },
       {
-        heading: "Is it available in French? Details in our [guide to patient data outside Canada](/guides/donnees-patients-hors-canada).",
+        heading: "Is it available in French?",
         paragraphs: ["Yes. The whole app is in English, French, German and Dutch, and each person picks their own language, so you can work in one and your patient in the other. Exercise instructions you write yourself are not translated."],
       },
       {

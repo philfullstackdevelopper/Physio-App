@@ -15,11 +15,12 @@
     "createAccount": "Create an account",
     "waitlist": "Waiting list",
     "signingOut": "Signing out",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "closeHint": "Close"
   },
   "footer": {
     "tagline": "Your physio's rehab programmes, properly followed at home.",
-    "hosting": "Your data is hosted in France and never sold.",
+    "hosting": "Health data hosted in France with Scalingo, certified for health data (HDS). Never sold.",
     "changelog": "<b>December 2026</b> · sign-up open to physios in most countries.",
     "columns": {
       "product": "Product",
@@ -41,7 +42,8 @@
       "features": "Features",
       "about": "About",
       "handouts": "Patient handouts",
-      "press": "Press"
+      "press": "Press",
+      "hub": "Exercise software"
     },
     "copyright": "© 2026 EasyPhysio · made in France, between two physio sessions",
     "illustrations": "Some illustrations:"
@@ -67,7 +69,7 @@
     "comparisonBody1": "It doesn't show the movement and doesn't tell you if it hurts.",
     "comparisonBody2": "On their phone, the patient sees the exercise and reports their pain to you.",
     "showcaseTitle": "Exercises your patients understand the first time.",
-    "showcaseBody": "292 drawn and animated movements, with the key exercises filmed by a physio.",
+    "showcaseBody": "{count} filmed exercises, each with an animated drawing and written instructions. You can add your own videos too.",
     "testimonialsTitle1": "Used in the practice,",
     "testimonialsTitle2": "and above all at home",
     "pricingTitle": "“And how do I get paid?”",
@@ -109,7 +111,7 @@
     "q4": "Do I need equipment or a camera at home?",
     "a4": "No, a phone is enough: you follow the exercises on screen, with the drawing and instructions in front of you. No camera or smartwatch. If an exercise needs an object (resistance band, chair), your physio knows from what you declared.",
     "q5": "What happens to my health data?",
-    "a5": "It is used only for your follow-up: your sessions and how you felt are visible to you and your practitioner, never sold or used for advertising.",
+    "a5": "It is used only for your follow-up: your sessions and how you felt are visible to you and your practitioner, never sold or used for advertising. It is hosted in France with Scalingo, a host certified for health data (HDS).",
     "q6": "How much does the app cost me as a patient?",
     "a6": "After {trialDays} free days, you choose a monthly plan: {offers}. Each total combines access to the app (€{low} to €{high} depending on the commitment), paid monthly to EasyPhysio, and the price of your physio’s programme, set by them (€{kine} by default, sometimes free), paid directly to them, only in months when they update your programme. You receive two separate invoices, and you can cancel at any time from the app. Not reimbursed by the French national health insurance (Assurance Maladie).",
     "offerNoCommitment": "€{total} with no commitment",
@@ -117,9 +119,11 @@
     "offerCommitment": "€{total} on a {months}-month commitment",
     "offersJoin": "{head} or {last}",
     "q7": "I'm a practitioner: how can I try it with my patients?",
-    "a7Open": "Create your practitioner account, build a first programme from the exercise library, connect your Stripe account to be paid directly by your patients, then invite them. They'll get access without installing anything other than the app on their phone.",
+    "a7Open": "Try the demo first, with no sign-up. Then create your practitioner account, build a programme and give the patient their link or QR code: it opens in the browser on their phone, with nothing to install. To be paid by your patients, connect your Stripe account.",
     "a7Waitlist": "EasyPhysio is in testing: join the waiting list at the bottom of this page and we'll write to you when we open. Then create your practitioner account, build a first programme from the exercise library, connect your Stripe account to be paid directly by your patients, then invite them. They'll get access without installing anything other than the app on their phone.",
-    "a6Pilot": "The first month is free for every patient who joins by {date}, and can be cancelled at any time. A card is asked at sign-up and nothing is charged before the free month ends. In detail:"
+    "a6Pilot": "The first month is free for every patient who joins by {date}, and can be cancelled at any time. A card is asked at sign-up and nothing is charged before the free month ends. In detail:",
+    "q8": "Does it replace my practice software?",
+    "a8": "No. EasyPhysio is for exercises at home: video programmes, sessions done, pain ratings, messages. Keep your software for billing, appointments and clinical notes; EasyPhysio opens next to it, in a browser tab."
   },
   "testimonials": {
     "julien": {
@@ -201,9 +205,6 @@
       "name": "Y balance",
       "zone": "Knee / ankle"
     }
-  },
-  "intro": {
-    "tagline": "Your physio exercises, at home"
   },
   "notFound": {
     "metaTitle": "Page not found",
@@ -770,6 +771,14 @@
         "q": "Which currency are the prices in?",
         "a": "Euros, in every country. At checkout, Stripe can show the patient the amount in their own currency."
       }
+    },
+    "included": {
+      "title": "What you get for €0",
+      "b1": "{count} filmed exercises, plus your own videos.",
+      "b2": "A link or QR code for the patient, who has nothing to install.",
+      "b3": "Sessions done and pain ratings, visible before the next appointment.",
+      "b4": "No limit on patients or programmes, and no bank card asked of the physio.",
+      "b5": "Health data hosted in France with Scalingo, <link>certified for health data (HDS)</link>."
     }
   },
   "handouts": {
@@ -932,6 +941,116 @@
       "body": "You may use them when writing about EasyPhysio. Please don't alter them, and write the name as one word with a capital E and a capital P.",
       "logo": "Full logo (PNG)",
       "icon": "Icon (PNG)"
+    }
+  },
+  "productHub": {
+    "_review": "Draft translation: billing and data wording needs human review",
+    "metaTitle": "Free home exercise software for physiotherapists",
+    "metaDescription": "Send exercise videos by link or QR code, then see sessions done and pain ratings. €0 for the physio, no patient limit. Try the demo with no sign-up.",
+    "title": "Home exercise software that is free for physiotherapists",
+    "answer": "EasyPhysio is home exercise software for physiotherapists and physical therapists. You build a session with exercise videos, send it by link or QR code, and see what was done and how much it hurt before the next appointment. It costs the therapist €0, with no patient limit. The patient pays for access, €{low} to €{high} a month.",
+    "demo": "Try the demo",
+    "account": "Create an account",
+    "updated": "Page checked on {date}",
+    "how": {
+      "title": "How do you follow patients between appointments?",
+      "body": "At the clinic, you set up the session with the patient: exercises, reps, rest. They scan the QR code with their phone and find it again at home.",
+      "b1": "Pick from {count} filmed exercises, or add your own video.",
+      "b2": "The patient follows the session step by step and rates their pain at the end.",
+      "b3": "You see who did their exercises, who is in pain and who stopped.",
+      "b4": "You change the session remotely. A message tells the patient.",
+      "caption": "The session editor in the demo, with a fictional patient."
+    },
+    "patient": {
+      "title": "What does the patient see on their phone?",
+      "body": "Today's session, in the browser, with nothing to install. At the end, one question about pain. The answer appears on the patient's page for the physio."
+    },
+    "free": {
+      "title": "Why is it free for the therapist?",
+      "body": "Because the patient pays. After a {trial}-day trial they pay EasyPhysio €{low} to €{high} a month for access. Your programme is added in the months when you update it, at the price you set: €{kine} by default, or zero. That money goes to your account with no commission.",
+      "body2": "This doesn't suit every practice. If your patients can't pay, software paid by the clinic is a better fit. See [full pricing](/tarifs). Prices are in euros and are lower in some countries."
+    },
+    "compare": {
+      "title": "EasyPhysio and other exercise software",
+      "body": "Prices for one therapist, read on each vendor's site in December 2026. Our [comparison of 11 tools](/guides/comparatif-logiciel-exercices-kine) has the other prices and trial terms.",
+      "columns": [
+        "Software",
+        "Price for the therapist",
+        "Free version",
+        "Exercises listed"
+      ],
+      "rows": [
+        [
+          "EasyPhysio (ours)",
+          "€0",
+          "No patient limit",
+          "About 100, plus your own"
+        ],
+        [
+          "[HEP2go](/guides/alternative-hep2go)",
+          "$0, or Pro from $7 a month",
+          "Yes, for printing",
+          "See vendor"
+        ],
+        [
+          "[Rehab Guru](/guides/alternative-rehab-guru)",
+          "£12 a month before VAT",
+          "6 clients",
+          "More than 6,000"
+        ],
+        [
+          "[SimpleSet](/guides/alternative-simpleset)",
+          "US$14.24 a month",
+          "No, 14-day trial",
+          "See vendor"
+        ],
+        [
+          "Exercise Pro Live",
+          "US$16.99 a month",
+          "No, 2-week trial",
+          "More than 7,000"
+        ],
+        [
+          "[Physitrack](/guides/alternative-physitrack)",
+          "US$23.99 or £19.49 a month",
+          "No, 2-week trial",
+          "More than 18,000"
+        ]
+      ]
+    },
+    "data": {
+      "title": "Where is patient data kept?",
+      "body": "In France, with Scalingo, a host certified under the French health-data scheme (HDS, LNE certificate no. 38436-2, valid until 11 September 2028). A patient sees only their own data, and no other physio sees your patients. They can export their data or delete their account.",
+      "more": "We don't sign a Business Associate Agreement (BAA), so check your HIPAA duties before using it with patients in the US. Comparing tools? Here are [five questions to ask about health data hosting](/guides/appli-kine-hebergement-hds)."
+    },
+    "limits": {
+      "title": "What doesn't it do?",
+      "body": "EasyPhysio sits next to your practice software. Keep Cliniko, Jane or WebPT for the rest. The two are not linked.",
+      "b1": "No insurance billing or claims.",
+      "b2": "No calendar.",
+      "b3": "No video appointments.",
+      "b4": "About 100 filmed exercises: Physitrack lists more than 18,000.",
+      "more": "The full list is on the [features page](/fonctionnalites)."
+    },
+    "countries": "Prices and local rules, country by country:",
+    "faqTitle": "Frequently asked questions",
+    "faq": {
+      "q1": {
+        "q": "Which home exercise software is free for physiotherapists?",
+        "a": "EasyPhysio is free for the therapist with no patient limit, because the patient pays for access. HEP2go is free for printed programmes. Rehab Guru has a free plan for 6 clients."
+      },
+      "q2": {
+        "q": "Do patients have to install an app?",
+        "a": "No. They open a link or scan a QR code, and the session shows in the browser of their phone, tablet or computer."
+      },
+      "q3": {
+        "q": "Can I try it without an account?",
+        "a": "Yes. The demo shows the physio's side and the patient's side with fictional patients. A real account needs your professional number."
+      },
+      "q4": {
+        "q": "Can I use my own videos?",
+        "a": "Yes. Create an exercise with your instructions and your video, then use it in a session like any other."
+      }
     }
   }
 }

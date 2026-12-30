@@ -18,6 +18,6 @@ export type TrackedEvent =
   | "calculateur_utilise"; // { outil: "fami" | "refund" | "cotation" | "carpimko", integre: boolean }
 
 export function track(event: TrackedEvent, props: Record<string, string | number | boolean> = {}) {
-  const demo = window.location.pathname.startsWith("/demo");
+  const demo = /^(\/en)?\/demo(\/|$)/.test(window.location.pathname);
   withPosthog((posthog) => posthog.capture(event, { ...props, demo }));
 }

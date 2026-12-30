@@ -1,8 +1,8 @@
 import { clerkMiddleware } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 import { isAppPath, nativePlatformFromUserAgent } from "@/lib/app/nativeApp";
-import { LOCALE_COOKIE, LOCALE_GUESSED_COOKIE, localeFromAcceptLanguage } from "@/i18n/locales";
-import { FORCED_LOCALE_HEADER, renamedEnPath, stripEnPrefix, stripLocalPrefix } from "@/lib/i18n/localizedPaths";
+import { LOCALE_COOKIE, LOCALE_GUESSED_COOKIE, isLocale, localeFromAcceptLanguage } from "@/i18n/locales";
+import { FORCED_LOCALE_HEADER, isFrenchAddress, localizedHref, renamedEnPath, stripEnPrefix, stripLocalPrefix } from "@/lib/i18n/localizedPaths";
 
 // Next.js 16 renamed Middleware → Proxy (same job: runs before each request).
 // clerkMiddleware() makes the Clerk session available to Server Components and
@@ -36,6 +36,17 @@ export default clerkMiddleware(async (auth, req) => {
   const host = (req.headers.get("host") ?? "").split(":")[0].toLowerCase();
   if (ALIAS_HOSTS.has(host)) {
     return NextResponse.redirect(`https://${MAIN_HOST}${req.nextUrl.pathname}${req.nextUrl.search}`, 301);
+  }
+
+  // « /en/ » et « /en » affichaient la même page à deux adresses (audit du
+  // 2026-12-30) : une seule, sans la barre finale. Lectures seulement, jamais
+  // les appels de données (Stripe ne suit pas les redirections).
+  if ((req.method === "GET" || req.method === "HEAD") && /.\/+$/.test(req.nextUrl.pathname) && !req.nextUrl.pathname.startsWith("/api/")) {
+    // On ne change que le chemin de l'adresse en cours : « //autre-site.com/ » ne peut pas mener ailleurs.
+    // Pas de « nextUrl.clone() » : il remet la barre finale, et la page se redirige vers elle-même.
+    const url = new URL(req.url);
+    url.pathname = `/${url.pathname.replace(/^\/+|\/+$/g, "")}`;
+    return withHostRules(NextResponse.redirect(url, 301), host);
   }
 
   // Appli mobile (lib/app/nativeApp.ts) : pas de pages vitrine (accueil,
@@ -124,12 +135,28 @@ export default clerkMiddleware(async (auth, req) => {
   // Personne ne doit pouvoir forcer la langue depuis l'extérieur.
   requestHeaders.delete(FORCED_LOCALE_HEADER);
 
+  // Adresses françaises (« / », « /tarifs », « /guides/… ») : toujours en
+  // français (audit du 2026-12-30). Elles suivaient la langue du navigateur : un
+  // robot ou un outil anglophone y lisait de l'anglais, et la page française
+  // disparaissait de ses résultats. Une langue vraiment CHOISIE avec le
+  // sélecteur mène à l'adresse de cette langue ; une langue seulement devinée
+  // est proposée par un petit lien (components/LanguageHint.tsx).
+  const cookieLocale = req.cookies.get(LOCALE_COOKIE)?.value;
+  if (isFrenchAddress(pathname)) {
+    if (isLocale(cookieLocale) && cookieLocale !== "fr" && !req.cookies.get(LOCALE_GUESSED_COOKIE)) {
+      const target = localizedHref(pathname, cookieLocale);
+      if (target !== pathname) return withHostRules(NextResponse.redirect(new URL(`${target}${req.nextUrl.search}`, req.url), 307), host);
+    }
+    // La démo n'a pas d'adresse allemande, néerlandaise ou japonaise : elle suit le cookie s'il existe.
+    if (pathname !== "/demo" || !cookieLocale) requestHeaders.set(FORCED_LOCALE_HEADER, "fr");
+  }
+
   // Première visite (pas encore de cookie de langue) : langue devinée depuis
   // le navigateur (i18n/locales.ts). Le cookie est posé sur la réponse pour
   // les visites suivantes, et ajouté à la requête en cours pour que cette
   // toute première page s'affiche déjà dans la bonne langue. Un choix fait
   // avec le sélecteur, ou enregistré sur le compte, l'emporte toujours.
-  if (!req.cookies.get(LOCALE_COOKIE)) {
+  if (!cookieLocale) {
     const guessed = localeFromAcceptLanguage(req.headers.get("accept-language"));
     const existing = req.headers.get("cookie");
     requestHeaders.set("cookie", `${existing ? `${existing}; ` : ""}${LOCALE_COOKIE}=${guessed}`);

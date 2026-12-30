@@ -330,3 +330,7 @@ Aucun guide n'avait d'image. Modèle suivi : Ahrefs (l'outil montré à chaque �
 - Départ : 80 clics en 28 jours, 3 par jour. Le calcul par sujet est dans docs/seo/objectif-100-clics.md.
 - Changé : honoraires officiels 2025 sur les 100 pages département et la page des chiffres, guide du salaire complété (infirmiers, départements, séances), lien vers ce guide dans le pied de page français.
 - À vérifier : places le 14 janvier, clics le 28 janvier.
+
+## 30/12/2026 : audit approfondi appliqué
+- Détail, règles changées et points non retenus : `audit-approfondi-2026-12-30.md`.
+- Cinq pages nouvelles (FR et EN), trois guides retouchés. À comparer vers le 20/01/2027.

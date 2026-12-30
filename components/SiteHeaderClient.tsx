@@ -5,9 +5,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { localizedHref } from "@/lib/i18n/localizedPaths";
-import { LogOut, UserRound } from "lucide-react";
+import { LogOut } from "lucide-react";
 import { LogoLockup } from "@/components/Logo";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import LanguageHint from "@/components/LanguageHint";
 import PhoneHomeMenu, { type MenuLink } from "@/components/PhoneHomeMenu";
 import { SIGNUPS_OPEN, WAITLIST_HREF } from "@/lib/launchFlags";
 import { accountRel } from "@/lib/seo/links";
@@ -16,14 +17,17 @@ import { accountRel } from "@/lib/seo/links";
 // information », puis « fill out the header a bit more ») : les sections,
 // sans le texte « Connecté·e en tant que … ». « Comment ça marche » retiré :
 // la section n'existe plus sur l'accueil (Philippe, 2026-11-06 : audit, on allège).
-const NAV_LINKS = [
-  { href: "/#cote-kine", key: "practitioners" },
-  { href: "/#comparaison", key: "comparison" },
-  { href: "/#formules", key: "pricing" },
+// De vraies pages plutôt que des parties de l'accueil (audit du 2026-12-30) :
+// ce sont elles qui répondent aux recherches. `local` : en allemand, néerlandais
+// et japonais, où la page n'existe pas, la partie de l'accueil.
+const NAV_LINKS: readonly { href: string; key: string; local?: string }[] = [
+  { href: "/logiciel-exercices-kine", key: "practitioners", local: "/#cote-kine" },
+  { href: "/guides/comparatif-logiciel-exercices-kine", key: "comparison", local: "/#comparaison" },
+  { href: "/tarifs", key: "pricing" },
   { href: "/#faq", key: "faq" },
   // Guides : lien depuis toutes les pages vers les articles (SEO, 2026-11-25).
   { href: "/guides", key: "guides" },
-] as const;
+];
 
 // L'état « connecté » arrive du serveur (components/SiteHeader.tsx) : le code
 // de Clerk n'est plus chargé sur les pages publiques (audit vitesse du
@@ -47,7 +51,8 @@ export default function SiteHeaderClient({ signedIn, menu }: { signedIn: boolean
   // Téléphone (2026-12-28) : la barre n'offrait que « Se connecter », même dans
   // les guides où arrivent les kinés venus de Google. « Créer un compte » y est
   // maintenant partout, sauf en haut de l'accueil, où il est déjà dans
-  // l'accroche juste en dessous. Se connecter devient alors une icône.
+  // l'accroche juste en dessous. « Se connecter » passe alors dans le menu,
+  // présent sur toutes les pages (2026-12-30 : les guides n'en avaient pas).
   const accountOnPhone = localizedHref("/", locale) !== pathname || scrolled;
   const [signingOut, setSigningOut] = useState(false);
 
@@ -141,15 +146,15 @@ export default function SiteHeaderClient({ signedIn, menu }: { signedIn: boolean
           </Link>
 
           <nav className="hidden items-center gap-7 text-[15px] font-medium text-slate-600 lg:flex">
-            {NAV_LINKS.map((l) => (
+            {NAV_LINKS.map((l) => ({ ...l, href: localizedHref(locale !== "fr" && locale !== "en" && l.local ? l.local : l.href, locale) })).map((l) => (
               // <Link prefetch> et pas <a> : avec <a>, chaque clic rechargeait tout
               // le site (et rejouait l'ouverture de l'accueil). La page est prête
               // avant le clic (vitesse, 2026-12-13). Les liens vers une section de
               // la page où l'on est déjà n'ont rien à préparer.
               <Link
-                key={l.href}
-                href={localizedHref(l.href, locale)}
-                prefetch={localizedHref(l.href, locale).split("#")[0] !== pathname}
+                key={l.key}
+                href={l.href}
+                prefetch={l.href.split("#")[0] !== pathname}
                 className="whitespace-nowrap transition hover:text-blue-700"
               >
                 {t(`nav.${l.key}`)}
@@ -177,23 +182,15 @@ export default function SiteHeaderClient({ signedIn, menu }: { signedIn: boolean
               // Connexion : préparée d'avance. L'espace privé (données de santé) :
               // jamais chargé depuis une page publique, seulement au clic.
               prefetch={isSignedIn ? null : true}
-              aria-label={isSignedIn ? undefined : t("signIn")}
               className={`shrink-0 items-center justify-center whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition active:scale-[0.97] ${
-                !isSignedIn && accountOnPhone ? (scrolled ? "max-sm:hidden " : "max-sm:h-10 max-sm:w-10 max-sm:px-0 max-sm:py-0 max-[359px]:hidden ") : ""
+                !isSignedIn && accountOnPhone ? "max-sm:hidden " : ""
               }${
                 isSignedIn
                   ? "inline-flex bg-blue-600 text-white shadow-sm hover:bg-blue-700"
                   : "inline-flex border border-slate-300 bg-white/60 text-slate-700 hover:border-blue-200 hover:bg-white"
               }`}
             >
-              {isSignedIn ? (
-                t("mySpace")
-              ) : (
-                <>
-                  {accountOnPhone && <UserRound className="h-[18px] w-[18px] sm:hidden" strokeWidth={1.75} aria-hidden />}
-                  <span className={accountOnPhone ? "max-sm:hidden" : undefined}>{t("signIn")}</span>
-                </>
-              )}
+              {isSignedIn ? t("mySpace") : t("signIn")}
             </Link>
 
             {!isSignedIn && (
@@ -221,10 +218,11 @@ export default function SiteHeaderClient({ signedIn, menu }: { signedIn: boolean
                 <LogOut className={`h-4 w-4 shrink-0 ${signingOut ? "animate-pulse" : ""}`} strokeWidth={1.75} />
               </button>
             )}
-            {!accountOnPhone && <PhoneHomeMenu links={menu} />}
+            <PhoneHomeMenu links={menu} />
           </div>
         </div>
       </header>
+      {!scrolled && <LanguageHint />}
     </>
   );
 }

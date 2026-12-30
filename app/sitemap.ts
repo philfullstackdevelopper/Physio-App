@@ -53,6 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...bilingual("/", homePass, "monthly", 1),
     ...bilingual("/kine", new Date("2026-12-21"), "monthly", 0.9),
+    ...bilingual("/logiciel-exercices-kine", new Date("2026-12-30"), "monthly", 0.9),
     ...bilingual("/fonctionnalites", new Date("2026-12-23"), "monthly", 0.9),
     ...bilingual("/tarifs", new Date("2026-12-22"), "monthly", 0.9),
     ...bilingual("/a-propos", new Date("2026-12-23"), "monthly", 0.9),
@@ -90,7 +91,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     })),
     // Démo publique, sans compte : la page « essayer gratuitement » du site.
-    { url: `${base}/demo`, lastModified: homePass, changeFrequency: "monthly", priority: 0.7 },
+    ...bilingual("/demo", homePass, "monthly", 0.7),
     // Guides publics (lib/content/guides.ts) : date de leur dernière mise à jour.
     ...GUIDES.flatMap((g) => {
       return bilingual(`/guides/${g.slug}`, new Date(g.updated), "monthly", 0.7);

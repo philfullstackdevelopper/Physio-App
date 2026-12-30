@@ -51,7 +51,7 @@ export function CompareTable({ table, locale }: { table: { columns: string[]; ro
           <tr key={r.join()} className={`border-b border-line align-top max-sm:grid max-sm:gap-x-4 max-sm:py-3 ${grid}`}>
             {r.map((cell, i) =>
               i === 0 ? (
-                <th key={i} scope="row" className="py-4 pr-5 font-semibold text-slate-900 max-sm:col-span-full max-sm:pb-1.5 max-sm:pr-0 max-sm:pt-0 max-sm:text-sm max-sm:text-slate-500">{cell}</th>
+                <th key={i} scope="row" className="py-4 pr-5 font-semibold text-slate-900 max-sm:col-span-full max-sm:pb-1.5 max-sm:pr-0 max-sm:pt-0 max-sm:text-sm max-sm:text-slate-500"><RichText text={cell} locale={locale} /></th>
               ) : (
                 <td key={i} className={`py-4 pr-5 max-sm:p-0 ${wide} ${tint(i)}`}><RichText text={cell} locale={locale} /></td>
               ),

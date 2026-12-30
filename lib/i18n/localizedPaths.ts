@@ -40,6 +40,10 @@ const EN_GUIDE_SLUGS: Record<string, string> = {
   "alternative-physitrack": "physitrack-alternative",
   "alternative-medbridge": "medbridge-alternative",
   "alternative-simpleset": "simpleset-alternative",
+  "alternative-axomove": "axomove-alternative",
+  "alternative-fullphysio": "fullphysio-alternative",
+  "alternative-andrew-kinehub": "andrew-kinehub-alternative",
+  "alternative-rehab-guru": "rehab-guru-alternative",
   "alternative-hep2go": "hep2go-alternative",
   "alternative-wibbi-physiotec": "wibbi-physiotec-alternative",
   "nombre-physiotherapeutes-dans-le-monde": "how-many-physiotherapists-are-there",
@@ -73,13 +77,24 @@ const EN_SLUGS: Record<string, string> = {
   "/a-propos": "/about",
   "/fiches-patients": "/patient-handouts",
   "/presse": "/press",
+  "/logiciel-exercices-kine": "/home-exercise-software",
   ...Object.fromEntries(Object.entries(EN_GUIDE_SLUGS).map(([fr, en]) => [`/guides/${fr}`, `/guides/${en}`])),
 };
 const FR_SLUGS = Object.fromEntries(Object.entries(EN_SLUGS).map(([fr, en]) => [en, fr]));
 
 /** Pages qui existent aussi à une adresse /en/… */
 export function isLocalizablePath(path: string): boolean {
-  return path in EN_SLUGS || path === "/" || path === "/kine" || path.startsWith("/home-exercise-software/") || path === "/guides" || path.startsWith("/guides/") || path === "/chiffres-kinesitherapeutes" || path.startsWith("/chiffres-kinesitherapeutes/") || path.startsWith("/embed/");
+  return path in EN_SLUGS || path === "/" || path === "/kine" || path === "/demo" || path.startsWith("/home-exercise-software/") || path === "/guides" || path.startsWith("/guides/") || path === "/chiffres-kinesitherapeutes" || path.startsWith("/chiffres-kinesitherapeutes/") || path.startsWith("/embed/");
+}
+
+/**
+ * Adresse dont la page doit toujours s'afficher en français (proxy.ts) : celles
+ * qui ont une jumelle anglaise, et les pages par pays francophone. Pas les
+ * calculateurs intégrés ailleurs (/embed), qui suivent la langue du lecteur.
+ */
+export function isFrenchAddress(path: string): boolean {
+  if (path.startsWith("/embed/") || path.startsWith("/home-exercise-software/")) return false;
+  return isLocalizablePath(path) || path.startsWith("/logiciel-exercices-kine/");
 }
 
 /** Ancienne adresse anglaise (slug français) → nouvelle ; null sinon. */
@@ -152,6 +167,8 @@ export function localizedHref(href: string, locale: Locale | string): string {
   const hash = hashAt === -1 ? "" : href.slice(hashAt);
   if (path.startsWith(`${EN_PREFIX}/`) || path === EN_PREFIX) return href;
   if (!isLocalizablePath(path)) return href;
+  // La démo n'a que deux adresses ; les autres langues y suivent le cookie.
+  if (path === "/demo" && isExtra(locale)) return href;
   if (isExtra(locale) && CORE_PAGES.includes(path)) return localCoreHref(path, locale) + hash;
   const own = isExtra(locale) ? LOCAL_EQUIVALENTS[locale]?.[path] : undefined;
   if (own) return `/${locale}${own}${hash}`;
@@ -167,6 +184,7 @@ export function switchLocalePath(currentPath: string, target: Locale): string | 
   // Page écrite pour un seul pays : l'accueil dans la langue choisie.
   const inner = local ? (local.core ? local.inner : "/") : (stripEnPrefix(currentPath) ?? (isLocalizablePath(currentPath) ? currentPath : null));
   if (!inner) return null;
+  if (inner === "/demo" && isExtra(target)) return "/demo";
   // Guides, etc. n'existent pas dans les autres langues : leur accueil.
   if (isExtra(target) && !CORE_PAGES.includes(inner)) return `/${target}`;
   return localizedHref(inner, target);

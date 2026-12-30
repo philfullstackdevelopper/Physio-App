@@ -17,6 +17,7 @@ import {
   PLATFORM_OFFERS,
   trialDays,
 } from "@/lib/billing/patientPlans";
+import { FILMED_EXERCISE_NAMES } from "@/lib/exercise/filmedExercises";
 import { bilingualAlternates, localizedHref } from "@/lib/i18n/localizedPaths";
 import { intlTag } from "@/lib/i18n/translator";
 import { breadcrumbLd, faqLd, graph, organizationLd, webPageLd } from "@/lib/seo/structuredData";
@@ -96,6 +97,18 @@ export default async function PricingPage() {
         <CountryLinks intro={t("abroad")} />
       </ProductSection>
 
+      <ProductSection title={t("included.title")}>
+        <Bullets
+          items={[
+            t("included.b1", { count: FILMED_EXERCISE_NAMES.size }),
+            t("included.b2"),
+            t("included.b3"),
+            t("included.b4"),
+            t.rich("included.b5", { link: (c) => <ProductLink href={localizedHref("/guides/appli-kine-hebergement-hds", locale)}>{c}</ProductLink> }),
+          ]}
+        />
+      </ProductSection>
+
       <ProductSection title={t("who.title")}>
         <Bullets items={[t("who.b1"), t("who.b2"), t("who.b3")]} />
       </ProductSection>
@@ -121,7 +134,7 @@ export default async function PricingPage() {
         <p className="mt-6 leading-relaxed text-slate-700">
           {t.rich("limits.more", {
             features: (c) => <ProductLink href={localizedHref("/fonctionnalites", locale)}>{c}</ProductLink>,
-            demo: (c) => <ProductLink href="/demo">{c}</ProductLink>,
+            demo: (c) => <ProductLink href={localizedHref("/demo", locale)}>{c}</ProductLink>,
             guide: (c) => <ProductLink href={localizedHref("/guides/logiciel-exercices-kine-gratuit", locale)}>{c}</ProductLink>,
           })}
         </p>

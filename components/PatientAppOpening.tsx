@@ -7,7 +7,7 @@ import { LogoMark } from "@/components/Logo";
  * Ouverture douce de l'appli patient sur téléphone (Philippe, 2026-10-07 :
  * « le même feature que sur le web Aurascan, où ça s'ouvre doucement ») :
  * écran plein bleu marine avec le logo, puis fondu vers l'appli. Même esprit
- * que l'ouverture de la landing (IntroSplash), en plus court.
+ * que l'ancienne ouverture de l'accueil (retirée le 2026-12-30), en plus court.
  *
  * - Téléphone uniquement (sm:hidden) : rien ne change sur ordinateur/tablette.
  * - Une fois par visite (sessionStorage) : le script en ligne marque

@@ -17,7 +17,7 @@ import GuideVisual from "@/components/GuideVisual";
 import { GUIDE_CHARTS } from "@/lib/content/guideCharts";
 import { GUIDE_VISUALS } from "@/lib/content/guideVisuals";
 import { outboundRel } from "@/lib/seo/links";
-import { articleLd, breadcrumbLd, faqLd, graph } from "@/lib/seo/structuredData";
+import { articleLd, breadcrumbLd, faqLd, itemListLd, graph } from "@/lib/seo/structuredData";
 import { siteConfig } from "@/lib/site";
 import { intlTag } from "@/lib/i18n/translator";
 import type { Locale } from "@/i18n/locales";
@@ -62,6 +62,9 @@ export async function generateMetadata({ params }: Props) {
   };
 }
 
+/** Texte sans liens « [texte](/adresse) », pour les données structurées. */
+const plain = (s: string) => s.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1");
+
 export default async function GuidePage({ params }: Props) {
   const { slug } = await params;
   const guide = findGuide(slug);
@@ -86,6 +89,7 @@ export default async function GuidePage({ params }: Props) {
   // Pages où un kiné choisit son logiciel : liées depuis le corps de chaque guide
   // kiné, avec leur titre exact (2026-12-30). Elles ne l'étaient presque pas.
   const tFeatures = await getTranslations("home.productFeatures");
+  const tHub = await getTranslations("home.productHub");
   const tPricing = await getTranslations("home.productPricing");
   const choose = guide.audience === "kine"
     ? [
@@ -93,6 +97,7 @@ export default async function GuidePage({ params }: Props) {
           const g = s === slug ? undefined : findGuide(s);
           return g ? [{ href: `/guides/${s}`, label: guideText(g, locale).title }] : [];
         }),
+        { href: "/logiciel-exercices-kine", label: tHub("title") },
         { href: "/tarifs", label: tPricing("metaTitle") },
         { href: "/fonctionnalites", label: tFeatures("metaTitle") },
       ]
@@ -115,8 +120,10 @@ export default async function GuidePage({ params }: Props) {
             { name: t("title"), url: `${siteConfig.url}${guidesHref}` },
             { name: text.title, url },
           ]),
+          // Logiciels du tableau principal (section marquée « tools »).
+          ...text.sections.flatMap((s) => (s.table?.tools ? [itemListLd({ url, name: s.heading, items: s.table.rows.map(([name]) => plain(name)) })] : [])),
           // Liens « [texte](/adresse) » réduits à leur texte dans les données.
-          ...(text.faq?.length ? [faqLd(text.faq.map((f) => ({ question: f.q, answer: f.a.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1") })))] : []),
+          ...(text.faq?.length ? [faqLd(text.faq.map((f) => ({ question: f.q, answer: plain(f.a) })))] : []),
         )}
       />
       <main>

@@ -40,6 +40,9 @@ export function pageProblems(url: string, a: PageAnswer): string[] {
   else if (!sameUrl(canonical, url)) out.push(`désigne une autre adresse de référence : ${canonical}`);
   if (/<link\b[^>]*\bhreflang=/i.test(a.html) && !/<link\b[^>]*\bhreflang="x-default"/i.test(a.html)) out.push("n'indique plus la page à montrer aux autres pays (x-default)");
   if (/"@type":"(?:SoftwareApplication|MobileApplication|WebApplication)"/.test(a.html) && !/"aggregateRating"/.test(a.html)) out.push("se déclare comme application sans note d'utilisateurs");
+  // Un lien resté en code (« [texte](/adresse) ») se voit tel quel par le visiteur.
+  const raw = a.html.replace(/<script\b[\s\S]*?<\/script>/gi, "").match(/\[[^\]<>]{1,120}\]\(\/[^)\s<>]*\)/);
+  if (raw) out.push(`montre un lien en code : ${raw[0]}`);
   // Les pages de connexion et d'inscription peuvent se citer entre elles.
   if (!isAccountPath(new URL(url).pathname) && anchors(a.html).some((l) => isAccountPath(l.href) && !/\bnofollow\b/.test(l.rel))) out.push("a un lien de connexion ou d'inscription sans « nofollow »");
   return out;

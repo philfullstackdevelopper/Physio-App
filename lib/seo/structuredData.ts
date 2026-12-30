@@ -136,6 +136,18 @@ export function breadcrumbLd(items: { name: string; url: string }[]) {
   };
 }
 
+/** Liste de logiciels comparés, dans l'ordre du tableau (ce n'est pas un classement). */
+export function itemListLd(p: { url: string; name: string; items: string[] }) {
+  return {
+    "@type": "ItemList",
+    "@id": `${p.url}#liste`,
+    name: p.name,
+    itemListOrder: "https://schema.org/ItemListUnordered",
+    numberOfItems: p.items.length,
+    itemListElement: p.items.map((name, i) => ({ "@type": "ListItem", position: i + 1, name })),
+  };
+}
+
 /** Un seul bloc JSON-LD qui regroupe plusieurs objets. */
 export function graph(...nodes: object[]) {
   return { "@context": "https://schema.org", "@graph": nodes };

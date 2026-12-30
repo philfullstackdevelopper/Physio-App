@@ -149,6 +149,8 @@ const nextConfig: NextConfig = {
   // apparaissait déjà dans Google ; l'ancienne adresse y renvoie (301).
   async redirects() {
     return [
+      // Page anglaise des tarifs cherchée sans /en (audit du 2026-12-30).
+      { source: "/pricing", destination: "/en/pricing", permanent: true },
       { source: "/guides/alternative-wibbi", destination: "/guides/alternative-wibbi-physiotec", permanent: true },
       { source: "/en/guides/alternative-wibbi", destination: "/en/guides/alternative-wibbi-physiotec", permanent: true },
       { source: "/guides/tarif-seance-kine-2026", destination: "/guides/prix-seance-kine", permanent: true },

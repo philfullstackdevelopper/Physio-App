@@ -11,6 +11,7 @@
 // - Français = texte de référence ; l'anglais est une traduction de Claude.
 
 import { OVERSEAS_GUIDES } from "./guidesOverseas.ts";
+import { ALTERNATIVE_GUIDES } from "./guidesAlternatives.ts";
 
 export type GuideLocale = "fr" | "en";
 
@@ -19,7 +20,12 @@ export interface GuideSection {
   paragraphs: string[];
   bullets?: string[];
   /** Tableau comparatif : 1re colonne = le critère. Liens « [texte](/adresse) » acceptés. */
-  table?: { columns: string[]; rows: string[][] };
+  table?: {
+    columns: string[];
+    rows: string[][];
+    /** Liste de logiciels : la 1re colonne part aussi dans les données structurées (ItemList). */
+    tools?: true;
+  };
 }
 
 export interface GuideText {
@@ -54,7 +60,7 @@ export const GUIDES: Guide[] = [
     slug: "logiciel-exercices-kine-gratuit",
     audience: "kine",
     published: "2026-11-16",
-    updated: "2026-12-26",
+    updated: "2026-12-30",
     text: {
       fr: {
         title: "Logiciel et application kiné gratuits : ce qui l'est vraiment",
@@ -141,6 +147,7 @@ export const GUIDES: Guide[] = [
             heading: "Ce que coûtent les autres",
             paragraphs: [
               "La plupart des logiciels d'exercices demandent un abonnement mensuel au kiné, souvent entre 19 et 50 €, qu'il suive deux patients ou quarante. Les prix de douze logiciels, relevés sur leurs sites : [comparatif 2026](/guides/comparatif-logiciel-exercices-kine).",
+              "Le détail outil par outil : [Axomove](/guides/alternative-axomove) (30 € par mois), [Fullphysio](/guides/alternative-fullphysio) (25 €), [Andrew et KineHub](/guides/alternative-andrew-kinehub) (39,90 € et 19 €).",
             ],
           },
           {
@@ -253,6 +260,7 @@ export const GUIDES: Guide[] = [
             heading: "What the others cost",
             paragraphs: [
               "Most exercise software charges the physio a monthly subscription, often between €19 and €50, whether they follow two patients or forty. Prices of twelve tools, taken from their own sites: [2026 comparison](/guides/comparatif-logiciel-exercices-kine).",
+              "Outside France, two free versions are worth knowing: HEP2go is free for printed programmes, and [Rehab Guru](/guides/alternative-rehab-guru) has a free plan for 6 clients. What ours does is on the [home exercise software](/logiciel-exercices-kine) page.",
             ],
           },
           {
@@ -2219,11 +2227,11 @@ export const GUIDES: Guide[] = [
     slug: "comparatif-logiciel-exercices-kine",
     audience: "kine",
     published: "2026-11-25",
-    updated: "2026-12-26",
+    updated: "2026-12-30",
     text: {
       fr: {
-        title: "Meilleur logiciel d'exercices kiné ? 12 logiciels comparés en 2026",
-        seoTitle: "Meilleur logiciel d'exercices kiné : 12 prix en 2026",
+        title: "Meilleur logiciel d'exercices kiné ? 12 logiciels comparés pour 2027",
+        seoTitle: "Meilleur logiciel d'exercices kiné 2027 : 12 prix",
         summary: "Comptez souvent entre 19 et 50 € par mois, payés par le kiné. Weasyo et EasyPhysio sont gratuits pour lui ; FullPhysio et Kinedo ont une version gratuite limitée à 3 patients. Pour une très grande bibliothèque, regardez Physitrack (plus de 18 000 exercices) ; pour le télésoin, KineHub ou Axomove.",
         faq: [
           { q: "Ce comparatif est-il neutre ?", a: "Il est publié par EasyPhysio, qui figure dans le tableau : nous le disons clairement. Pour rester vérifiable, chaque prix vient de la page officielle de l'éditeur, avec la date de lecture, et nous ne classons pas les logiciels entre eux." },
@@ -2288,6 +2296,7 @@ export const GUIDES: Guide[] = [
               "Par ordre alphabétique, EasyPhysio en dernier parce que c'est nous. Chaque prix a été relu le 24 décembre 2026 sur la page officielle de l'éditeur, en lien plus bas. C'est le prix sans engagement annuel, sauf mention.",
             ],
             table: {
+              tools: true,
               columns: ["Logiciel", "Prix pour le kiné", "Essai et conditions"],
               rows: [
                 ["Andrew", "Andrew Lite 39,90 € par mois (34,90 € en paiement annuel) ; Andrew Coach 59,90 € (49,90 € en paiement annuel)", "15 jours d'essai, carte bancaire requise. Andrew Lite : patients illimités"],
@@ -2302,6 +2311,24 @@ export const GUIDES: Guide[] = [
                 ["SimpleSet", "14,24 $ US par praticien et par mois (1 à 15 praticiens), 10 % de moins en paiement annuel", "14 jours d'essai, carte bancaire requise. Éditeur canadien, site en français"],
                 ["Weasyo", "Gratuit pour les professionnels de santé, selon sa page pro", "Abonnements Premium proposés aux patients, prix non affiché sur la page lue"],
                 ["EasyPhysio", "0 €, sans abonnement", "Patients illimités, [démo](/demo) sans inscription. Ce que paie le patient est détaillé sous le tableau"],
+              ],
+            },
+          },
+          {
+            heading: "Où sont les données, et que doit installer le patient ?",
+            paragraphs: [
+              "En France, des données de santé se confient à un hébergeur certifié HDS : c'est l'article L.1111-8 du code de la santé publique. La question se pose donc avant celle du prix.",
+              "Voici ce qu'écrivent six éditeurs sur leur site, relu le 30 décembre 2026. Pour les autres, demandez le nom de l'hébergeur et son certificat : [les cinq questions à envoyer](/guides/appli-kine-hebergement-hds).",
+            ],
+            table: {
+              columns: ["Logiciel", "Hébergement annoncé", "Côté patient"],
+              rows: [
+                ["Andrew", "France, HDS", "Application patient"],
+                ["Axomove", "France, HDS", "Mobile, PC ou tablette"],
+                ["FullPhysio", "Union européenne, HDS", "Lien reçu par e-mail"],
+                ["KineHub", "France, HDS", "Application patient"],
+                ["Physitrack", "Francfort pour la France, HDS non mentionné sur sa page sécurité", "Application PhysiApp"],
+                ["EasyPhysio (nous)", "France, HDS (Scalingo)", "Lien ou QR code dans le navigateur, rien à installer"],
               ],
             },
           },
@@ -2388,7 +2415,8 @@ export const GUIDES: Guide[] = [
           {
             heading: "Vous utilisez déjà un autre logiciel ?",
             paragraphs: [
-              "Voir ce qui change avec [Physitrack](/guides/alternative-physitrack), [MedBridge](/guides/alternative-medbridge), [Wibbi (ex-Physiotec)](/guides/alternative-wibbi-physiotec), [SimpleSet](/guides/alternative-simpleset), [HEP2go](/guides/alternative-hep2go) ou [Rehab My Patient](/guides/alternative-rehab-my-patient). Les prix peuvent changer : vérifiez-les chez l'éditeur.",
+              "Outils français : [Axomove](/guides/alternative-axomove), [Fullphysio](/guides/alternative-fullphysio), [Andrew et KineHub](/guides/alternative-andrew-kinehub). Notre propre outil est présenté sur la page [logiciel d'exercices pour kinés](/logiciel-exercices-kine).",
+              "Outils étrangers : voir ce qui change avec [Physitrack](/guides/alternative-physitrack), [MedBridge](/guides/alternative-medbridge), [Wibbi (ex-Physiotec)](/guides/alternative-wibbi-physiotec), [SimpleSet](/guides/alternative-simpleset), [HEP2go](/guides/alternative-hep2go), [Rehab Guru](/guides/alternative-rehab-guru) ou [Rehab My Patient](/guides/alternative-rehab-my-patient). Les prix peuvent changer : vérifiez-les chez l'éditeur.",
             ],
           },
         ],
@@ -2409,8 +2437,8 @@ export const GUIDES: Guide[] = [
         ],
       },
       en: {
-        title: "Best HEP software for physical therapists in 2026: 10 tools compared",
-        seoTitle: "Best HEP software for physios in 2026: 10 tools and prices",
+        title: "Best HEP software for physical therapists in 2027: 11 tools compared",
+        seoTitle: "Best HEP software for physios in 2027: 11 tools, prices",
         summary: "Most home exercise programme (HEP) software costs the therapist roughly £10 to £20 a month. Rehab My Patient (£11.42) and Rehab Guru (£12) are among the cheapest paid tools for one practitioner. HEP2go is free for printed handouts ($7 a month to send them). EasyPhysio, ours, is free for the therapist. MedBridge suits US practices that also want continuing education.",
         faq: [
           {
@@ -2430,7 +2458,7 @@ export const GUIDES: Guide[] = [
             a: "We make no HIPAA compliance claim. Data is stored in France under the GDPR, with a host certified for health data. We don't offer a business associate agreement (BAA), so it isn't suitable for US clinics that HIPAA covers: see [HEP software in the US](/home-exercise-software/us)."
           }
         ],
-        description: "Ten home exercise programme (HEP) tools for physiotherapists and physical therapists compared: HEP2go, MedBridge, Physitrack, Rehab My Patient, Rehab Guru, SimpleSet and more. Prices read on each vendor's site, with dates.",
+        description: "Eleven home exercise programme (HEP) tools for physiotherapists and physical therapists compared: HEP2go, MedBridge, Physitrack, Rehab My Patient, Rehab Guru, SimpleSet and more. Prices read on each vendor's site, with dates.",
         seoDescription: "HEP2go, MedBridge, Physitrack, Rehab My Patient, Rehab Guru and more: 2026 prices from each vendor's site, free trials, and which tool suits which practice.",
         sections: [
           {
@@ -2490,12 +2518,18 @@ export const GUIDES: Guide[] = [
               "For one practitioner, in alphabetical order, with EasyPhysio last because it is ours. Prices were read on the vendors' own pages between 22 and 24 December 2026 and are shown in each vendor's currency. For local rules and prices: [UK](/home-exercise-software/uk), [Ireland](/home-exercise-software/ireland), [US](/home-exercise-software/us), [Australia](/home-exercise-software/australia), [Canada](/home-exercise-software/canada), [New Zealand](/home-exercise-software/new-zealand), [Singapore](/home-exercise-software/singapore)."
             ],
             table: {
+              tools: true,
               columns: [
                 "Software",
                 "Price for the therapist",
                 "Trial and conditions"
               ],
               rows: [
+                [
+                  "Exercise Pro Live",
+                  "US$134 a year, or $16.99 a month",
+                  "2-week trial. 7,000+ exercises listed, unlimited patients"
+                ],
                 [
                   "HEP2go",
                   "Free, or Pro at $7 a month ($70 a year)",
@@ -2523,8 +2557,8 @@ export const GUIDES: Guide[] = [
                 ],
                 [
                   "Rehab Guru",
-                  "£12 a month excl. VAT for exercise prescription",
-                  "Free trial, no card. Unlimited clients. Notes and bookings cost extra"
+                  "£12 a month or £120 a year excl. VAT for exercise prescription",
+                  "Free plan for 6 clients. Paid: unlimited clients, notes and bookings cost extra"
                 ],
                 [
                   "Rehab My Patient",
@@ -2550,6 +2584,30 @@ export const GUIDES: Guide[] = [
             }
           },
           {
+            heading: "What do 1 and 5 therapists pay in a year?",
+            paragraphs: [
+              "The gap between tools shows up with a team. These totals use the yearly price where there is one, before tax and without first-year discounts, from vendor pages read between 24 and 30 December 2026.",
+              "MedBridge sells its cheapest practice plan from 2 seats, so a therapist working alone pays for Premium. With EasyPhysio the practice pays nothing and each patient who subscribes pays for access.",
+            ],
+            table: {
+              columns: ["Software", "1 therapist, 1 year", "5 therapists, 1 year"],
+              rows: [
+                ["EasyPhysio (ours)", "€0", "€0"],
+                ["Exercise Pro Live", "US$134", "US$445"],
+                ["SimpleSet", "US$154", "US$769"],
+                ["Physitrack (US price)", "US$259", "US$1,295"],
+                ["MedBridge", "US$455 (Premium, list price)", "US$845 (Care Essentials)"],
+              ],
+            },
+          },
+          {
+            heading: "Does the patient have to install an app?",
+            paragraphs: [
+              "Often not. HEP2go Pro sends a link by e-mail or text, SimpleSet has a patient portal and printed PDFs, and EasyPhysio opens in the phone's browser from a link or QR code. Physitrack uses its own app, PhysiApp, and Rehab Guru has a free client app.",
+              "Ask one patient to open a test programme before you subscribe to anything. If they need your help twice, choose another tool.",
+            ],
+          },
+          {
             heading: "How big is each exercise library?",
             paragraphs: [
               "Vendors don't all count the same way, and a big library only helps if you can find the exercise you want. Search for your ten most prescribed exercises during the trial. The table only lists figures found on the vendors' own sites."
@@ -2571,6 +2629,14 @@ export const GUIDES: Guide[] = [
                 [
                   "MedBridge",
                   "More than 8,000"
+                ],
+                [
+                  "Exercise Pro Live",
+                  "More than 7,000 videos"
+                ],
+                [
+                  "Rehab Guru",
+                  "More than 6,000"
                 ],
                 [
                   "Rehab My Patient",
@@ -2670,7 +2736,8 @@ export const GUIDES: Guide[] = [
           {
             heading: "Already using another tool?",
             paragraphs: [
-              "See what changes with [Physitrack](/guides/alternative-physitrack), [MedBridge](/guides/alternative-medbridge), [Wibbi (formerly Physiotec)](/guides/alternative-wibbi-physiotec), [SimpleSet](/guides/alternative-simpleset), [HEP2go](/guides/alternative-hep2go) or [Rehab My Patient](/guides/alternative-rehab-my-patient)."
+              "See what changes with [Physitrack](/guides/alternative-physitrack), [MedBridge](/guides/alternative-medbridge), [Wibbi (formerly Physiotec)](/guides/alternative-wibbi-physiotec), [SimpleSet](/guides/alternative-simpleset), [HEP2go](/guides/alternative-hep2go), [Rehab Guru](/guides/alternative-rehab-guru) or [Rehab My Patient](/guides/alternative-rehab-my-patient). French tools have their own pages too: [Axomove](/guides/alternative-axomove), [Fullphysio](/guides/alternative-fullphysio), [Andrew and KineHub](/guides/alternative-andrew-kinehub).",
+              "Want to see ours first? Start with [EasyPhysio home exercise software](/logiciel-exercices-kine)."
             ]
           }
         ],
@@ -2704,7 +2771,11 @@ export const GUIDES: Guide[] = [
             url: "https://www.physitrack.com/pricing"
           },
           {
-            label: "Rehab Guru: pricing (official page, checked 22/12/2026)",
+            label: "Exercise Pro Live: pricing (official page, checked 30/12/2026)",
+            url: "https://www.exerciseprolive.com/hep-software-pricing/"
+          },
+          {
+            label: "Rehab Guru: pricing (official page, checked 30/12/2026)",
             url: "https://www.rehabguru.com/pricing"
           },
           {
@@ -2755,6 +2826,7 @@ export const GUIDES: Guide[] = [
       },
     },
   },
+  ...ALTERNATIVE_GUIDES,
   {
     // Recherche « alternative à Physitrack » / « free Physitrack alternative »
     // (SEO, 2026-12-09) : les pages « alternative à… » sont celles que Google
@@ -2763,15 +2835,15 @@ export const GUIDES: Guide[] = [
     slug: "alternative-physitrack",
     audience: "kine",
     published: "2026-12-09",
-    updated: "2026-12-26",
+    updated: "2026-12-30",
     text: {
       fr: {
         title:
-          "Physitrack : prix 2026 et alternative gratuite pour les kinés",
+          "Alternative à Physitrack pour les kinés : prix 2026 et option gratuite",
         seoTitle:
-          "Physitrack : prix 2026 et alternative gratuite pour kinés",
+          "Alternative à Physitrack : prix 2026 et option gratuite",
         summary:
-          "Physitrack coûte 22,95 € HT par praticien et par mois pour ses programmes d'exercices, avec 10 % de moins en paiement annuel. EasyPhysio, que nous éditons, est gratuit pour le kiné car le patient paie l'accès, mais Physitrack reste préférable pour une grande bibliothèque ou la vidéoconsultation.",
+          "Les alternatives françaises à Physitrack coûtent de 0 à 40 € par mois : EasyPhysio (gratuit pour le kiné), KineHub (19 €), Fullphysio (25 €), Axomove (30 €) et Andrew (39,90 €). Physitrack coûte 22,95 € HT par praticien et par mois. EasyPhysio, que nous éditons, est gratuit pour le kiné car le patient paie l'accès, mais Physitrack reste préférable pour une grande bibliothèque ou la vidéoconsultation.",
         faq: [
           {
             q: "Physitrack est-il gratuit ?",
@@ -2793,7 +2865,7 @@ export const GUIDES: Guide[] = [
         description:
           "Ce que coûte Physitrack en France pour 1, 4 ou 10 praticiens, les alternatives moins chères, EasyPhysio gratuit pour le kiné, et quand garder Physitrack.",
         seoDescription:
-          "Physitrack prix 2026 : 22,95 € HT par praticien et par mois, le calcul pour 1, 4 ou 10 kinés, les alternatives, dont une gratuite, et quand le garder.",
+          "Physitrack coûte 22,95 € HT par mois. Cinq alternatives françaises de 0 à 39,90 €, un tableau point par point, le calcul pour 1, 4 ou 10 kinés.",
         sections: [
           {
             heading: "Combien coûte Physitrack en 2026 ?",
@@ -2829,18 +2901,39 @@ export const GUIDES: Guide[] = [
             },
           },
           {
-            heading: "Et les alternatives, en dollars américains ?",
+            heading: "Quelles alternatives françaises à Physitrack, et à quel prix ?",
             paragraphs: [
-              "Prix annuels hors taxes, relevés sur la page de chaque éditeur le 26 décembre 2026, sans les remises de première année.",
-              "Au Royaume-Uni, [Rehab My Patient](/guides/alternative-rehab-my-patient) affiche 123,34 £ par an pour un praticien, contre environ 210 £ pour Physitrack.",
+              "Prix pour un praticien, relevés sur la page de chaque éditeur en décembre 2026. Celui de Physitrack est hors taxes. Fullphysio, Axomove et KineHub affichent des prix TTC.",
+              "Chaque nom mène à notre page détaillée, avec ce que l'outil fait mieux que nous.",
+              "Hors de France, les prix sont plus bas : SimpleSet revient à 154 $ US par an et Exercise Pro Live à 134 $ US. Au Royaume-Uni, [Rehab My Patient](/guides/alternative-rehab-my-patient) affiche 123,34 £ par an pour un praticien, contre environ 210 £ pour Physitrack.",
             ],
             table: {
-              columns: ["Outil", "1 praticien", "4 praticiens", "10 praticiens"],
+              tools: true,
+              columns: ["Outil", "Par mois", "Par an", "Version gratuite"],
               rows: [
-                ["Physitrack", "259 $ US", "1 036 $ US", "2 591 $ US"],
-                ["SimpleSet", "154 $ US", "615 $ US", "1 538 $ US"],
-                ["Exercise Pro Live", "134 $ US", "356 $ US", "790 $ US"],
-                ["EasyPhysio (le nôtre)", "0 €", "0 €", "0 €"],
+                ["Physitrack", "22,95 € HT", "247,92 € HT", "Non, 2 semaines d'essai"],
+                ["[EasyPhysio](/logiciel-exercices-kine) (le nôtre)", "0 €", "0 €", "Oui, patients illimités"],
+                ["[KineHub](/guides/alternative-andrew-kinehub)", "19 €", "199 €", "Oui, sans les exercices"],
+                ["[Fullphysio](/guides/alternative-fullphysio)", "25 €", "249 €", "Oui, 3 patients"],
+                ["[Axomove](/guides/alternative-axomove)", "30 €", "300 €", "Non, 15 jours d'essai"],
+                ["[Andrew Lite](/guides/alternative-andrew-kinehub)", "39,90 €", "418,80 €", "Non, 15 jours d'essai avec carte"],
+              ],
+            },
+          },
+          {
+            heading: "Physitrack, EasyPhysio, Axomove et Andrew : le tableau",
+            paragraphs: [
+              "Quatre outils qui envoient des exercices en vidéo et montrent au kiné ce que le patient a fait. Les différences sont dans la taille de la bibliothèque, la vidéo et l'hébergement.",
+            ],
+            table: {
+              columns: ["", "Physitrack", "EasyPhysio", "Axomove", "Andrew"],
+              rows: [
+                ["Exercices en vidéo", "Plus de 18 000", "Une centaine, plus les vôtres", "Plus de 1 800", "Voir l'éditeur"],
+                ["Ajouter vos vidéos", "Oui", "Oui", "Oui", "Oui"],
+                ["Rendez-vous en vidéo", "Option à 11,99 €", "Non", "Pack à 60 €", "Andrew Coach, 59,90 €"],
+                ["Hébergement annoncé", "Francfort", "France, HDS", "France, HDS", "France, HDS"],
+                ["Le patient installe", "PhysiApp", "Rien", "Au choix, mobile ou PC", "L'application"],
+                ["Essai sans carte", "Voir l'éditeur", "Démo sans compte", "Voir l'éditeur", "Non"],
               ],
             },
           },
@@ -2853,10 +2946,19 @@ export const GUIDES: Guide[] = [
             ],
           },
           {
+            heading: "Pourquoi changer de Physitrack ?",
+            paragraphs: [
+              "La raison la plus simple est le prix par praticien : à dix, vous payez dix fois le tarif d'un seul. La seconde est la vidéo, facturée en plus. La troisième est propre à la France : vous voulez lire « HDS » noir sur blanc chez l'hébergeur.",
+            ],
+          },
+          {
             heading: "Quelle alternative à Physitrack choisir ?",
             paragraphs: [
+              "Partez de ce qui vous gêne aujourd'hui, puis essayez un seul outil à la fois.",
             ],
             bullets: [
+              "Le télésoin et l'aide FAMI : Axomove ou KineHub.",
+              "La veille scientifique et la formation : Fullphysio.",
               "Une facture d'équipe plus basse : Exercise Pro Live, 79 $ US par utilisateur et par an de 6 à 10 utilisateurs.",
               "Le logiciel de cabinet Jane : SimpleSet dit se synchroniser avec lui. Voir [les alternatives à SimpleSet](/guides/alternative-simpleset).",
               "Des prix en livres avec la télé-rééducation incluse : Rehab My Patient.",
@@ -2867,6 +2969,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Quand garder Physitrack ?",
             paragraphs: [
+              "Physitrack fait plusieurs choses que nous ne faisons pas. Gardez-le dans ces cas :",
             ],
             bullets: [
               "Vous utilisez une grande variété d'exercices. Physitrack annonce plus de 18 000 vidéos ; nous en avons une centaine de filmées, plus les vôtres.",
@@ -2915,17 +3018,21 @@ export const GUIDES: Guide[] = [
             label: "HEP2go : formules et prix (consultés le 26/12/2026)",
             url: "https://www.hep2go.com/register_options.php",
           },
+          { label: "Axomove : offre et prix pour les kinés (lue le 30/12/2026)", url: "https://www.axomove.com/kinesitherapeute" },
+          { label: "Fullphysio : tarifs (lus le 30/12/2026)", url: "https://www.fullphysio.com/tarification" },
+          { label: "KineHub : tarifs (lus le 30/12/2026)", url: "https://www.kinehub.fr/tarifs" },
+          { label: "Andrew : formules (lues le 30/12/2026 ; prix au mois lus le 24/12/2026)", url: "https://www.andrewapp.com/#tarifs" },
         ],
       },
       en: {
         title:
-          "Physitrack pricing in 2026, and what the alternatives cost",
+          "Physitrack alternatives in 2026: 7 tools, real prices and a free option",
         seoTitle:
-          "Physitrack pricing 2026 and what alternatives cost",
+          "Physitrack alternatives (2026): 7 tools and real prices",
         seoDescription:
-          "Physitrack pricing 2026: €22.95, £19.49 or $23.99 per practitioner a month, yearly totals for 1, 4 and 10, cheaper alternatives and when you should keep it.",
+          "Physitrack costs $23.99, £19.49 or €22.95 a month per practitioner. Seven alternatives with prices read in December 2026, and when to keep Physitrack.",
         summary:
-          "Physitrack's exercise programme tool costs €22.95 a month per practitioner in the euro area, £19.49 in the UK and $23.99 in the US, before tax, with 10% off if you pay yearly. SimpleSet and Exercise Pro Live cost less per person, and EasyPhysio, which we make, is free for the physio because the patient pays for access.",
+          "The cheapest Physitrack alternatives are Exercise Pro Live ($134 a year), SimpleSet ($154) and Rehab Guru (£120). EasyPhysio, which we make, is free for the physio because the patient pays for access. Physitrack itself costs $23.99 a month in the US, £19.49 in the UK and €22.95 in the euro area, before tax. It is still the one to keep for a very large library or video calls.",
         description:
           "What Physitrack costs by country, what 1, 4 and 10 practitioners pay in a year, which alternatives cost less, and when to keep Physitrack.",
         faq: [
@@ -2947,6 +3054,33 @@ export const GUIDES: Guide[] = [
           },
         ],
         sections: [
+          {
+            heading: "Which Physitrack alternatives are worth a look?",
+            paragraphs: [
+              "Seven tools do the same main job: you pick exercises, the patient follows them at home. Prices are for one practitioner, before tax, read on each vendor's page in December 2026.",
+              "Each name leads to our detailed page, including what that tool does better than ours. EasyPhysio is ours, so check it with [the demo](/demo).",
+            ],
+            table: {
+              tools: true,
+              columns: ["Tool", "Price for one", "Free plan or trial", "Best for"],
+              rows: [
+                ["[EasyPhysio](/logiciel-exercices-kine) (ours)", "€0, the patient pays", "Free, no patient limit", "No software bill"],
+                ["Exercise Pro Live", "US$134 a year", "2-week trial", "Teams on a budget"],
+                ["[SimpleSet](/guides/alternative-simpleset)", "US$154 a year", "14-day trial, card needed", "Jane or Cliniko users"],
+                ["[Rehab Guru](/guides/alternative-rehab-guru)", "£120 a year", "Free for 6 clients", "Notes and bookings too"],
+                ["[Rehab My Patient](/guides/alternative-rehab-my-patient)", "£123.34 a year", "14-day trial, no card", "UK practices"],
+                ["[MedBridge](/guides/alternative-medbridge)", "From $169 a seat, 2+ seats", "Ask the vendor", "US education and RTM"],
+                ["[Wibbi](/guides/alternative-wibbi-physiotec)", "On quote", "30-day trial", "A very large library"],
+              ],
+            },
+          },
+          {
+            heading: "Why do physios leave Physitrack?",
+            paragraphs: [
+              "Its own price page gives three reasons to compare. Ten practitioners cost ten times one, because there is no team discount below 20. Video consultations are charged on top. And there is no free plan, only a 2-week trial.",
+              "None of that makes it a bad tool. If you use the library every day, the price may be fair.",
+            ],
+          },
           {
             heading: "How much does Physitrack cost in your country?",
             paragraphs: [
@@ -3007,6 +3141,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Which alternative fits you?",
             paragraphs: [
+              "Start from what bothers you today, then try one tool at a time.",
             ],
             bullets: [
               "A lower bill for a team: Exercise Pro Live, US$79 per user a year for 6 to 10 users.",
@@ -3019,6 +3154,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "When should you keep Physitrack?",
             paragraphs: [
+              "Physitrack does several things we don't. Keep it in these cases:",
             ],
             bullets: [
               "You use a wide range of exercises. Physitrack announces 18,000+ videos; we have about 100 filmed ones, plus your own.",
@@ -3067,6 +3203,9 @@ export const GUIDES: Guide[] = [
             label: "HEP2go: plans and prices (read 26/12/2026)",
             url: "https://www.hep2go.com/register_options.php",
           },
+          { label: "Rehab Guru: pricing (read 30/12/2026)", url: "https://www.rehabguru.com/pricing" },
+          { label: "MedBridge: pricing for practices (read 26/12/2026)", url: "https://www.medbridge.com/pricing/business" },
+          { label: "Wibbi: pricing (read 22/12/2026)", url: "https://wibbi.com/fr/tarification/" },
         ],
       },
     },

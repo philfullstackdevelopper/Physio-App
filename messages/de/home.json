@@ -15,11 +15,12 @@
     "createAccount": "Konto erstellen",
     "waitlist": "Warteliste",
     "signingOut": "Abmeldung läuft",
-    "signOut": "Abmelden"
+    "signOut": "Abmelden",
+    "closeHint": "Schließen"
   },
   "footer": {
     "tagline": "Die Übungsprogramme Ihres Physios, zu Hause richtig umgesetzt.",
-    "hosting": "Ihre Daten werden in Frankreich gehostet und niemals verkauft.",
+    "hosting": "Gesundheitsdaten in Frankreich bei Scalingo gehostet, für Gesundheitsdaten zertifiziert (HDS). Niemals verkauft.",
     "changelog": "<b>Dezember 2026</b> · Registrierung für Physios in den meisten Ländern geöffnet.",
     "columns": {
       "product": "Produkt",
@@ -41,7 +42,8 @@
       "features": "Funktionen",
       "about": "Über uns",
       "handouts": "Patientenblätter",
-      "press": "Presse"
+      "press": "Presse",
+      "hub": "Übungssoftware"
     },
     "copyright": "© 2026 EasyPhysio · gemacht in Frankreich, zwischen zwei Physiotherapie-Terminen",
     "illustrations": "Einige Illustrationen:"
@@ -67,7 +69,7 @@
     "comparisonBody1": "Es zeigt die Bewegung nicht und sagt Ihnen nicht, ob sie wehtut.",
     "comparisonBody2": "Auf dem Handy sieht der Patient die Übung und meldet Ihnen seine Schmerzen.",
     "showcaseTitle": "Übungen, die Ihre Patienten sofort verstehen.",
-    "showcaseBody": "292 gezeichnete und animierte Bewegungen, die wichtigsten Übungen von einem Physio gefilmt.",
+    "showcaseBody": "{count} gefilmte Übungen, jede mit animierter Zeichnung und schriftlicher Anleitung. Eigene Videos können Sie hinzufügen.",
     "testimonialsTitle1": "In der Praxis genutzt,",
     "testimonialsTitle2": "und vor allem zu Hause",
     "pricingTitle": "„Und wie werde ich bezahlt?“",
@@ -109,7 +111,7 @@
     "q4": "Brauche ich zu Hause Geräte oder eine Kamera?",
     "a4": "Nein, ein Handy genügt: Sie folgen den Übungen auf dem Bildschirm, mit Zeichnung und Anleitung vor sich. Keine Kamera und keine Smartwatch. Wenn eine Übung einen Gegenstand braucht (Widerstandsband, Stuhl), weiß Ihr Physio aus Ihren Angaben, was Sie haben.",
     "q5": "Was passiert mit meinen Gesundheitsdaten?",
-    "a5": "Sie werden nur für Ihre Betreuung verwendet: Ihre Einheiten und Ihr Befinden sehen Sie und Ihre Physiotherapeutin oder Ihr Physiotherapeut. Sie werden nie verkauft oder für Werbung genutzt.",
+    "a5": "Sie werden nur für Ihre Betreuung verwendet: Ihre Einheiten und Ihr Befinden sehen Sie und Ihre Physiotherapeutin oder Ihr Physiotherapeut. Sie werden nie verkauft oder für Werbung genutzt. Sie werden in Frankreich bei Scalingo gehostet, einem für Gesundheitsdaten zertifizierten Anbieter (HDS).",
     "q6": "Was kostet mich die App als Patient?",
     "a6": "Nach {trialDays} kostenlosen Tagen wählen Sie ein Monatsangebot: {offers}. Jeder Gesamtbetrag setzt sich zusammen aus dem Zugang zur App (je nach Bindung {low} bis {high} €), monatlich an EasyPhysio gezahlt, und dem Preis des Programms Ihres Physios, den Ihr Physio selbst festlegt (standardmäßig {kine} €, manchmal kostenlos), direkt an Ihren Physio gezahlt, nur in Monaten, in denen Ihr Programm aktualisiert wird. Sie erhalten zwei getrennte Rechnungen und können jederzeit in der App kündigen. Keine Erstattung durch die französische Krankenversicherung (Assurance Maladie).",
     "offerNoCommitment": "{total} € ohne Bindung",
@@ -117,9 +119,11 @@
     "offerCommitment": "{total} € bei {months} Monaten Bindung",
     "offersJoin": "{head} oder {last}",
     "q7": "Ich bin Physio: Wie kann ich es mit meinen Patienten testen?",
-    "a7Open": "Erstellen Sie Ihr Physio-Konto, bauen Sie aus der Übungsbibliothek ein erstes Programm, verbinden Sie Ihr Stripe-Konto, um direkt von Ihren Patienten bezahlt zu werden, und laden Sie sie dann ein. Sie erhalten Zugang und müssen auf dem Handy nichts außer der App installieren.",
+    "a7Open": "Testen Sie zuerst die Demo, ohne Anmeldung. Erstellen Sie dann Ihr Physio-Konto, stellen Sie ein Programm zusammen und geben Sie dem Patienten seinen Link oder QR-Code: Er öffnet sich im Browser des Handys, ohne Installation. Damit Ihre Patienten Sie bezahlen können, verbinden Sie Ihr Stripe-Konto.",
     "a7Waitlist": "EasyPhysio wird gerade getestet: Tragen Sie sich unten auf dieser Seite in die Warteliste ein, wir schreiben Ihnen zum Start. Dann erstellen Sie Ihr Physio-Konto, bauen aus der Übungsbibliothek ein erstes Programm, verbinden Ihr Stripe-Konto, um direkt von Ihren Patienten bezahlt zu werden, und laden sie ein. Sie erhalten Zugang und müssen auf dem Handy nichts außer der App installieren.",
-    "a6Pilot": "Der erste Monat ist gratis für jeden Patienten, der bis {date} startet, und jederzeit kündbar. Die Karte wird bei der Anmeldung hinterlegt; vor Ende des Gratismonats wird nichts abgebucht. Im Einzelnen:"
+    "a6Pilot": "Der erste Monat ist gratis für jeden Patienten, der bis {date} startet, und jederzeit kündbar. Die Karte wird bei der Anmeldung hinterlegt; vor Ende des Gratismonats wird nichts abgebucht. Im Einzelnen:",
+    "q8": "Ersetzt es meine Praxissoftware?",
+    "a8": "Nein. EasyPhysio ist für die Übungen zu Hause da: Videoprogramme, absolvierte Einheiten, Schmerzangaben, Nachrichten. Abrechnung, Termine und Befunde bleiben in Ihrer Software; EasyPhysio öffnen Sie daneben im Browser."
   },
   "testimonials": {
     "julien": {
@@ -201,9 +205,6 @@
       "name": "Y-Balance",
       "zone": "Knie / Sprunggelenk"
     }
-  },
-  "intro": {
-    "tagline": "Ihre Physio-Übungen, zu Hause"
   },
   "notFound": {
     "metaTitle": "Seite nicht gefunden",
@@ -770,6 +771,14 @@
         "q": "In welcher Währung sind die Preise?",
         "a": "In Euro, in jedem Land. Beim Bezahlen kann Stripe dem Patienten den Betrag in seiner Währung anzeigen."
       }
+    },
+    "included": {
+      "title": "Was Sie für 0 € bekommen",
+      "b1": "{count} gefilmte Übungen und dazu Ihre eigenen Videos.",
+      "b2": "Ein Link oder QR-Code für den Patienten, der nichts installieren muss.",
+      "b3": "Absolvierte Einheiten und Schmerzangaben, sichtbar vor dem nächsten Termin.",
+      "b4": "Keine Begrenzung bei Patienten oder Programmen, keine Bankkarte für die Praxis nötig.",
+      "b5": "Gesundheitsdaten in Frankreich bei Scalingo gehostet, <link>für Gesundheitsdaten zertifiziert (HDS)</link>."
     }
   },
   "handouts": {

@@ -7,9 +7,9 @@ import { useTranslations } from "next-intl";
 import { Menu, X } from "lucide-react";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 
-export type MenuLink = { href: string; label: string; small?: boolean };
+export type MenuLink = { href: string; label: string; small?: boolean; rel?: string };
 
-/** Menu de l'accueil sur téléphone : tout ce qui se trouvait plus bas dans la
+/** Menu des pages publiques sur téléphone : tout ce qui se trouvait plus bas dans la
  *  page (comparaison, tarifs, questions…), plus la langue et les pages légales. */
 export default function PhoneHomeMenu({ links }: { links: MenuLink[] }) {
   const t = useTranslations("home.header");
@@ -59,7 +59,7 @@ export default function PhoneHomeMenu({ links }: { links: MenuLink[] }) {
             </button>
             <nav className="flex flex-1 flex-col">
               {links.filter((l) => !l.small).map((l) => (
-                <Link key={l.href} href={l.href} onClick={close} className="border-b border-slate-200 py-3 text-lg font-medium text-slate-900">
+                <Link key={l.href} href={l.href} rel={l.rel} onClick={close} className="border-b border-slate-200 py-3 text-lg font-medium text-slate-900">
                   {l.label}
                 </Link>
               ))}

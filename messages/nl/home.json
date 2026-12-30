@@ -15,11 +15,12 @@
     "createAccount": "Account maken",
     "waitlist": "Wachtlijst",
     "signingOut": "Uitloggen…",
-    "signOut": "Uitloggen"
+    "signOut": "Uitloggen",
+    "closeHint": "Sluiten"
   },
   "footer": {
     "tagline": "De oefenprogramma’s van je fysio, thuis goed opgevolgd.",
-    "hosting": "Je gegevens staan in Frankrijk en worden nooit verkocht.",
+    "hosting": "Gezondheidsgegevens staan in Frankrijk bij Scalingo, gecertificeerd voor gezondheidsgegevens (HDS). Nooit verkocht.",
     "changelog": "<b>December 2026</b> · registratie geopend voor fysio’s in de meeste landen.",
     "columns": {
       "product": "Product",
@@ -41,7 +42,8 @@
       "features": "Functies",
       "about": "Over ons",
       "handouts": "Patiëntenfolders",
-      "press": "Pers"
+      "press": "Pers",
+      "hub": "Oefensoftware"
     },
     "copyright": "© 2026 EasyPhysio · gemaakt in Frankrijk, tussen twee fysiosessies door",
     "illustrations": "Enkele illustraties:"
@@ -67,7 +69,7 @@
     "comparisonBody1": "Het laat de beweging niet zien en vertelt je niet of het pijn doet.",
     "comparisonBody2": "Op de telefoon ziet de patiënt de oefening en laat je weten of iets pijn doet.",
     "showcaseTitle": "Oefeningen die je patiënten in één keer begrijpen.",
-    "showcaseBody": "292 getekende en geanimeerde bewegingen, met de belangrijkste oefeningen gefilmd door een fysio.",
+    "showcaseBody": "{count} gefilmde oefeningen, elk met een geanimeerde tekening en geschreven uitleg. Je kunt ook je eigen video's toevoegen.",
     "testimonialsTitle1": "Gebruikt in de praktijk,",
     "testimonialsTitle2": "en vooral thuis",
     "pricingTitle": "“En hoe word ik betaald?”",
@@ -109,7 +111,7 @@
     "q4": "Heb ik thuis materiaal of een camera nodig?",
     "a4": "Nee, een telefoon is genoeg: je volgt de oefeningen op het scherm, met de tekening en instructies voor je. Geen camera of smartwatch. Heeft een oefening materiaal nodig (weerstandsband, stoel), dan ziet je fysio in wat je hebt opgegeven of je dat in huis hebt.",
     "q5": "Wat gebeurt er met mijn gezondheidsgegevens?",
-    "a5": "Ze worden alleen gebruikt voor je opvolging: je sessies en hoe je je voelde zijn zichtbaar voor jou en je behandelaar, en worden nooit verkocht of voor reclame gebruikt.",
+    "a5": "Ze worden alleen gebruikt voor je opvolging: je sessies en hoe je je voelde zijn zichtbaar voor jou en je behandelaar, en worden nooit verkocht of voor reclame gebruikt. Ze staan in Frankrijk bij Scalingo, een host die gecertificeerd is voor gezondheidsgegevens (HDS).",
     "q6": "Wat kost de app mij als patiënt?",
     "a6": "Na {trialDays} gratis dagen kies je een maandabonnement: {offers}. Elk totaal bestaat uit toegang tot de app (€{low} tot €{high}, afhankelijk van de looptijd), maandelijks betaald aan EasyPhysio, en de prijs van het programma van je fysio, die je fysio zelf bepaalt (standaard €{kine}, soms gratis), rechtstreeks aan je fysio betaald en alleen in maanden waarin die je programma bijwerkt. Je krijgt twee aparte facturen en je kunt op elk moment opzeggen in de app. Niet vergoed door de Franse ziektekostenverzekering (Assurance Maladie).",
     "offerNoCommitment": "€{total} zonder looptijd",
@@ -117,9 +119,11 @@
     "offerCommitment": "€{total} bij een looptijd van {months} maanden",
     "offersJoin": "{head} of {last}",
     "q7": "Ik ben behandelaar: hoe probeer ik het met mijn patiënten?",
-    "a7Open": "Maak je fysio-account, stel een eerste programma samen uit de oefenbibliotheek, koppel je Stripe-account om rechtstreeks door je patiënten te worden betaald, en nodig ze daarna uit. Ze krijgen toegang zonder iets anders te installeren dan de app op hun telefoon.",
+    "a7Open": "Probeer eerst de demo, zonder account. Maak daarna je fysio-account, stel een programma samen en geef de patiënt een link of QR-code: die opent in de browser van de telefoon, zonder iets te installeren. Wil je door je patiënten betaald worden, koppel dan je Stripe-account.",
     "a7Waitlist": "EasyPhysio wordt getest: schrijf je onder aan deze pagina in op de wachtlijst, dan schrijven we je als we opengaan. Daarna maak je je fysio-account, stel je een eerste programma samen uit de oefenbibliotheek, koppel je je Stripe-account om rechtstreeks door je patiënten te worden betaald, en nodig je ze uit. Ze krijgen toegang zonder iets anders te installeren dan de app op hun telefoon.",
-    "a6Pilot": "De eerste maand is gratis voor elke patiënt die start tot en met {date}, en altijd opzegbaar. Bij het aanmelden wordt een kaart gevraagd; voor het einde van de gratis maand wordt niets afgeschreven. In detail:"
+    "a6Pilot": "De eerste maand is gratis voor elke patiënt die start tot en met {date}, en altijd opzegbaar. Bij het aanmelden wordt een kaart gevraagd; voor het einde van de gratis maand wordt niets afgeschreven. In detail:",
+    "q8": "Vervangt het mijn praktijksoftware?",
+    "a8": "Nee. EasyPhysio is voor oefeningen thuis: videoprogramma's, gedane sessies, pijnscores, berichten. Houd je eigen software voor declaraties, agenda en verslagen; EasyPhysio open je ernaast in de browser."
   },
   "testimonials": {
     "julien": {
@@ -201,9 +205,6 @@
       "name": "Y-balans",
       "zone": "Knie / enkel"
     }
-  },
-  "intro": {
-    "tagline": "Je fysio-oefeningen, thuis"
   },
   "notFound": {
     "metaTitle": "Pagina niet gevonden",
@@ -770,6 +771,14 @@
         "q": "In welke valuta zijn de prijzen?",
         "a": "In euro, in elk land. Bij het betalen kan Stripe de patiënt het bedrag in de eigen valuta tonen."
       }
+    },
+    "included": {
+      "title": "Wat je krijgt voor € 0",
+      "b1": "{count} gefilmde oefeningen, plus je eigen video's.",
+      "b2": "Een link of QR-code voor de patiënt, die niets hoeft te installeren.",
+      "b3": "Gedane sessies en pijnscores, zichtbaar vóór de volgende afspraak.",
+      "b4": "Geen limiet op patiënten of programma's, en geen bankkaart nodig voor de fysio.",
+      "b5": "Gezondheidsgegevens in Frankrijk bij Scalingo, <link>gecertificeerd voor gezondheidsgegevens (HDS)</link>."
     }
   },
   "handouts": {

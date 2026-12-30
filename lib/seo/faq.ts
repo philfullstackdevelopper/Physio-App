@@ -57,5 +57,6 @@ export function buildFaq(t: Translate, intlTag: string): { question: string; ans
       // liste d'attente ; la suite décrit ce qui se passera à l'ouverture.
       answer: SIGNUPS_OPEN ? t("a7Open") : t("a7Waitlist"),
     },
+    { question: t("q8"), answer: t("a8") },
   ];
 }

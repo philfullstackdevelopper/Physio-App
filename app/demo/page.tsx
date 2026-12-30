@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import ExerciseIllustration from "@/components/ExerciseIllustration";
 import { LogoLockup } from "@/components/Logo";
 import JsonLd from "@/components/JsonLd";
+import { bilingualAlternates, localizedHref } from "@/lib/i18n/localizedPaths";
 import { breadcrumbLd, graph } from "@/lib/seo/structuredData";
 import { siteConfig } from "@/lib/site";
 
@@ -20,7 +21,13 @@ export async function generateMetadata() {
   // Seule cette page d'entrée est indexée (« essayer gratuitement, sans
   // inscription ») ; les écrans /demo/kine et /demo/patient, avec leurs
   // patients fictifs, restent hors index (app/demo/layout.tsx).
-  return { title: t("entry"), description: t("entryDescription"), robots: { index: true, follow: true } };
+  return {
+    title: t("entry"),
+    description: t("entryDescription"),
+    robots: { index: true, follow: true },
+    // « /demo » en français, « /en/demo » en anglais (audit du 2026-12-30).
+    alternates: bilingualAlternates("/demo", await getLocale()),
+  };
 }
 
 const SIDE =
@@ -49,6 +56,9 @@ export default async function DemoPage() {
   const tMeta = await getTranslations("demo.meta");
   const tShell = await getTranslations("demo.shell");
   const tWeeks = await getTranslations("dashboard.weekProgramme");
+  const locale = await getLocale();
+  const url = bilingualAlternates("/demo", locale).canonical;
+  const home = localizedHref("/", locale);
   return (
     <main className="relative min-h-dvh bg-slate-950">
       {/* Titre principal pour les moteurs et les lecteurs d'écran ; rien ne change à l'œil. */}
@@ -62,21 +72,21 @@ export default async function DemoPage() {
         data={graph(
           {
             "@type": "WebPage",
-            "@id": `${siteConfig.url}/demo#page`,
-            url: `${siteConfig.url}/demo`,
+            "@id": `${url}#page`,
+            url,
             name: tMeta("entry"),
             description: t("intro"),
             isPartOf: { "@id": `${siteConfig.url}/#site` },
-            about: { "@id": `${siteConfig.url}/#application` },
-            inLanguage: "fr",
+            about: { "@id": `${siteConfig.url}/#organisation` },
+            inLanguage: locale === "fr" ? "fr-FR" : locale,
           },
           breadcrumbLd([
-            { name: siteConfig.name, url: siteConfig.url },
-            { name: tMeta("entry"), url: `${siteConfig.url}/demo` },
+            { name: siteConfig.name, url: `${siteConfig.url}${home}` },
+            { name: tMeta("entry"), url },
           ]),
         )}
       />
-      <Link href="/" prefetch aria-label={t("homeAria")} className="absolute left-4 top-4 z-10 flex origin-left items-center gap-2.5 max-sm:scale-[0.8] lg:left-8 lg:top-8">
+      <Link href={home} prefetch aria-label={t("homeAria")} className="absolute left-4 top-4 z-10 flex origin-left items-center gap-2.5 max-sm:scale-[0.8] lg:left-8 lg:top-8">
         <LogoLockup height={40} tone="light" />
       </Link>
       {/* Déjà convaincu : pas besoin de passer par la démo (2026-12-28). */}
@@ -119,7 +129,7 @@ export default async function DemoPage() {
       {/* Bandeau du bas : ce qu'est la démo + retour. */}
       <p className="absolute bottom-4 left-1/2 z-10 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 text-center text-xs text-white/80 sm:text-sm lg:bottom-8">
         {t("footer")}{" "}
-        <Link href="/" className="font-medium text-white underline underline-offset-2 hover:no-underline">
+        <Link href={home} className="font-medium text-white underline underline-offset-2 hover:no-underline">
           {t("back")}
         </Link>
       </p>

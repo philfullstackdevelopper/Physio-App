@@ -49,6 +49,16 @@ export const LOCALE_LABELS: Record<Locale, string> = {
   tr: "Türkçe",
 };
 
+// « Lire dans ma langue », écrit dans cette langue (components/LanguageHint.tsx).
+// À ajouter en ouvrant une langue ; sans texte, rien n'est proposé.
+export const LOCALE_HINTS: Partial<Record<Locale, string>> = {
+  fr: "Voir en français",
+  en: "Read in English",
+  de: "Auf Deutsch ansehen",
+  nl: "Bekijk in het Nederlands",
+  ja: "日本語で見る",
+};
+
 // Étiquette complète pour Intl (dates, montants). Anglais britannique :
 // jour/mois/année et euros, comme le public visé (Belgique, Luxembourg,
 // Suisse…).

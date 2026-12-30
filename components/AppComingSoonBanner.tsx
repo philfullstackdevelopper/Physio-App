@@ -35,7 +35,7 @@ function hiddenOn(pathname: string): boolean {
     pathname.startsWith("/patient/appli") ||
     pathname.startsWith("/admin") ||
     pathname.startsWith("/prototypes") ||
-    pathname.startsWith("/demo") ||
+    /^(\/en)?\/demo(\/|$)/.test(pathname) ||
     pathname.startsWith("/embed") ||
     /^(\/en)?\/kine$/.test(pathname) ||
     /^\/(signup|login|rejoindre|cabinet|invitation)(\/|$)/.test(pathname)

@@ -17,6 +17,7 @@ import KineJourneyDemo from "@/components/KineJourneyDemo";
 import KinePhonePreview from "@/components/KinePhonePreview";
 import ComparisonTable from "@/components/ComparisonTable";
 import KinePlans from "@/components/KinePlans";
+import { FILMED_EXERCISE_NAMES } from "@/lib/exercise/filmedExercises";
 import ExerciseShowcase from "@/components/ExerciseShowcase";
 import Testimonials from "@/components/Testimonials";
 import { HandNote, Underlined } from "@/components/HandDrawn";
@@ -24,13 +25,12 @@ import Reveal from "@/components/Reveal";
 import ClientMessages from "@/components/ClientMessages";
 import { HOME_MESSAGES } from "@/lib/i18n/clientMessages";
 import SkipOnPhone from "@/components/SkipOnPhone";
-import IntroSplash from "@/components/IntroSplash";
 import HashAnchor from "@/components/HashAnchor";
 import PhoneHomePages from "@/components/PhoneHomePages";
 import WaitlistForm from "@/components/WaitlistForm";
 import { SIGNUPS_OPEN } from "@/lib/launchFlags";
 import { firstMonthFreeLabel, firstMonthFreeActive } from "@/lib/billing/patientPlans";
-import { bilingualAlternates } from "@/lib/i18n/localizedPaths";
+import { bilingualAlternates, localizedHref } from "@/lib/i18n/localizedPaths";
 
 // Textes de la landing réécrits le 2026-10-10 (Philippe : le site faisait
 // trop « IA ») : des phrases qu'un kiné dirait, des faits vérifiables, plus de
@@ -84,8 +84,6 @@ export default async function Home() {
     <ClientMessages only={HOME_MESSAGES}>
     <div className="relative min-h-screen bg-[#f6f8fd] text-slate-800">
       <JsonLd data={seo} />
-      {/* Ouverture façon Aurascan (2026-10-07) : à chaque chargement de la page. */}
-      <IntroSplash />
       <HashAnchor />
       <div className="relative z-10">
       <SiteHeader />
@@ -142,7 +140,7 @@ export default async function Home() {
                 (Philippe, 2026-12-29 : la démo doit donner envie dès l'arrivée). */}
             <div className="mt-4 flex flex-col gap-3.5 sm:hidden">
               <Link
-                href="/demo"
+                href={localizedHref("/demo", locale)}
                 prefetch
                 className="demo-cta flex h-16 items-center gap-3 rounded-full bg-amber-400 pl-2.5 pr-5 text-slate-950 transition active:scale-[0.97]"
               >
@@ -174,7 +172,7 @@ export default async function Home() {
                   jaune, la seule couleur chaude de la page, reprise sur le téléphone au
                   survol et par le guide de la démo (Philippe, 2026-12-29). */}
               <Link
-                href="/demo"
+                href={localizedHref("/demo", locale)}
                 prefetch
                 className="demo-cta group/demo inline-flex items-center gap-3.5 whitespace-nowrap rounded-full bg-amber-400 py-2.5 pl-2.5 pr-8 text-slate-950 transition hover:bg-amber-300 active:scale-[0.97] phone-land:gap-2 phone-land:py-1.5 phone-land:pl-1.5 phone-land:pr-4"
               >
@@ -246,7 +244,7 @@ export default async function Home() {
               {t("showcaseTitle")}
             </h2>
             <p className="mt-3 max-w-xl leading-relaxed text-slate-600 sm:short:mt-1 phone-land:hidden">
-              {t("showcaseBody")}
+              {t("showcaseBody", { count: FILMED_EXERCISE_NAMES.size })}
             </p>
           </div>
           {/* Pas de FitToViewport : le bandeau a déjà une hauteur qui tient

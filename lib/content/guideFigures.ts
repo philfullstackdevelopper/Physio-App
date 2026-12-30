@@ -32,11 +32,27 @@ export const GUIDE_FIGURES: Record<string, { fr: KeyFigure[]; en: KeyFigure[] }>
   },
   "comparatif-logiciel-exercices-kine": {
     fr: [["19 à 50 €", "par mois le plus souvent, payés par le kiné"], ["18 000", "exercices chez Physitrack, la plus grande bibliothèque citée"], ["3 patients", "la limite des versions gratuites de FullPhysio et Kinedo"]],
-    en: [["€19 to €50", "a month in most cases, paid by the physio"], ["18,000", "exercises at Physitrack, the largest library listed"], ["3 patients", "the limit of the free FullPhysio and Kinedo plans"]],
+    en: [["$134", "a year at Exercise Pro Live, one therapist"], ["20,000", "exercise videos at Wibbi, the largest library listed"], ["6 clients", "the limit of Rehab Guru's free plan"]],
   },
   "alternative-physitrack": {
     fr: [["22,95 €", "HT par praticien et par mois chez Physitrack"], ["10 %", "de moins en paiement annuel"], ["0 €", "pour le kiné chez EasyPhysio"]],
-    en: [["€22.95", "per practitioner a month at Physitrack, before VAT"], ["10%", "off with annual payment"], ["€0", "for the physio at EasyPhysio"]],
+    en: [["$23.99", "a month at Physitrack in the US, £19.49 in the UK"], ["$134", "a year at Exercise Pro Live"], ["€0", "for the physio at EasyPhysio"]],
+  },
+  "alternative-axomove": {
+    fr: [["30 €", "par mois pour les exercices chez Axomove"], ["60 €", "par mois avec la vidéo et la messagerie"], ["0 €", "pour le kiné chez EasyPhysio"]],
+    en: [["€30", "a month for exercises at Axomove"], ["€60", "a month with video calls and messaging"], ["€0", "for the physio at EasyPhysio"]],
+  },
+  "alternative-fullphysio": {
+    fr: [["3 patients", "au maximum dans la version gratuite"], ["249 €", "par an pour Fullphysio Illimité"], ["0 €", "pour le kiné chez EasyPhysio"]],
+    en: [["3 patients", "at most on the free plan"], ["€249", "a year for Fullphysio Unlimited"], ["€0", "for the physio at EasyPhysio"]],
+  },
+  "alternative-andrew-kinehub": {
+    fr: [["39,90 €", "par mois pour Andrew Lite"], ["19 €", "par mois pour les exercices chez KineHub"], ["0 €", "pour le kiné chez EasyPhysio"]],
+    en: [["€39.90", "a month for Andrew Lite"], ["€19", "a month for exercises at KineHub"], ["€0", "for the physio at EasyPhysio"]],
+  },
+  "alternative-rehab-guru": {
+    fr: [["12 £", "par mois hors taxes, un praticien"], ["6 clients", "au maximum dans la version gratuite"], ["0 €", "pour le kiné chez EasyPhysio"]],
+    en: [["£12", "a month before VAT, one clinician"], ["6 clients", "at most on the free plan"], ["€0", "for the physio at EasyPhysio"]],
   },
   "alternative-medbridge": {
     fr: [["169 $", "par praticien et par an chez MedBridge, première formule"], ["100", "programmes inclus par praticien et par an"], ["1,50 $", "par programme supplémentaire"]],
@@ -216,7 +232,7 @@ export const GUIDE_FIGURES: Record<string, { fr: KeyFigure[]; en: KeyFigure[] }>
   },
   "logiciel-exercices-kine-gratuit": {
     fr: [["0 à 500 €", "par mois, le prix que vous fixez pour votre programme"], ["3 patients", "au maximum dans les versions gratuites de FullPhysio et Kinedo"], ["19 à 50 €", "par mois, l'abonnement courant des logiciels payants"]],
-    en: [["€0 to €500", "a month, the price you set for your programme"], ["3 patients", "at most in the free versions of FullPhysio and Kinedo"], ["€19 to €50", "a month, the usual subscription for paid software"]],
+    en: [["€0 to €500", "a month, the price you set for your programme"], ["6 clients", "the limit of Rehab Guru's free plan"], ["€19 to €50", "a month, the usual subscription for paid software"]],
   },
   "application-kine": {
     fr: [["4,8", "la meilleure note : Rempleo, App'Ines et FullPhysio"], ["24 décembre 2026", "notes lues sur l'App Store français"], ["31 janvier 2027", "arrêt de Kobus, l'appli de bilans"]],

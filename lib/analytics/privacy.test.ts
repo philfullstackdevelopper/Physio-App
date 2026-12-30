@@ -62,7 +62,7 @@ test("événement kiné : titre et texte retirés, liens nettoyés", () => {
 });
 
 test("Ahrefs : pages vitrine seulement, jamais un espace connecté", () => {
-  for (const p of ["/", "/guides/prix-seance-kine", "/tarifs", "/en", "/en/pricing", "/de/pricing", "/demo/kine", "/kine"]) {
+  for (const p of ["/", "/guides/prix-seance-kine", "/tarifs", "/logiciel-exercices-kine", "/en", "/en/pricing", "/en/demo", "/en/home-exercise-software", "/de/pricing", "/demo/kine", "/kine"]) {
     assert.equal(isMarketingPath(p), true, p);
   }
   for (const p of ["/dashboard", `/dashboard/patients/${ID}`, "/patient", "/admin", "/login", "/signup/kine", "/invitation/abc", "/documents/honoraires", "/rejoindre"]) {

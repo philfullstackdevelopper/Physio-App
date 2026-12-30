@@ -19,7 +19,6 @@ const withRoot = (...paths: string[]) => [...ROOT_MESSAGES, ...paths];
 
 export const HOME_MESSAGES = withRoot(
   "home.faq",
-  "home.intro",
   "home.plans",
   "home.testimonials",
   "home.waitlist",

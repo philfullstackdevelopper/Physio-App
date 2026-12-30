@@ -248,11 +248,27 @@ export const GUIDE_VISUALS: Record<string, GuideVisuals> = {
     },
     sections: {
       2: { kind: "app", screen: "editeur", caption: { fr: "Composer une séance dans la démo d'EasyPhysio, sans inscription.", en: "Building a session in the EasyPhysio demo, no sign-up." } },
-      4: { kind: "app", screen: "fiche", caption: { fr: "Ce qu'il faut pouvoir voir entre deux rendez-vous. Ici, la démo d'EasyPhysio.", en: "What you should be able to see between appointments. Here, the EasyPhysio demo." } },
+      5: { kind: "app", screen: "fiche", caption: { fr: "Ce qu'il faut pouvoir voir entre deux rendez-vous. Ici, la démo d'EasyPhysio.", en: "What you should be able to see between appointments. Here, the EasyPhysio demo." } },
     },
   },
   "alternative-physitrack": {
-    sections: { 4: { kind: "phones", screens: [SEANCE, DOULEUR] } },
+    sections: {
+      2: { kind: "app", screen: "editeur", caption: { fr: "Composer une séance dans la démo d'EasyPhysio, sans inscription.", en: "Building a session in the EasyPhysio demo, no sign-up." } },
+      4: { kind: "phones", screens: [SEANCE, DOULEUR] },
+      6: { kind: "app", screen: "fiche", caption: { fr: "La fiche d'un patient fictif : séances faites et douleur, semaine par semaine.", en: "A fictional patient's page: sessions done and pain, week by week." } },
+    },
+  },
+  "alternative-axomove": {
+    sections: { 2: { kind: "app", screen: "fiche", caption: { fr: "Dans EasyPhysio : les séances faites et la douleur d'un patient fictif.", en: "In EasyPhysio: a fictional patient's sessions and pain." } }, 4: { kind: "phones", screens: [SEANCE, DOULEUR] } },
+  },
+  "alternative-fullphysio": {
+    sections: { 1: { kind: "app", screen: "patients", caption: { fr: "La liste des patients dans la démo, sans limite de nombre.", en: "The patient list in the demo, with no limit." } }, 2: { kind: "phones", screens: [SEANCE, PROGRES] } },
+  },
+  "alternative-andrew-kinehub": {
+    sections: { 3: { kind: "phones", screens: [SEANCE, DOULEUR] }, 5: { kind: "app", screen: "editeur", caption: { fr: "Composer une séance dans la démo, sans compte.", en: "Building a session in the demo, no account." } } },
+  },
+  "alternative-rehab-guru": {
+    sections: { 1: { kind: "phones", screens: [SEANCE, DOULEUR] }, 3: { kind: "app", screen: "editeur", caption: { fr: "Composer une séance dans la démo d'EasyPhysio.", en: "Building a session in the EasyPhysio demo." } } },
   },
   "alternative-medbridge": {
     sections: { 3: { kind: "app", screen: "editeur", caption: { fr: "Composer une séance dans la démo, sans inscription.", en: "Building a session in the demo, no sign-up." } } },

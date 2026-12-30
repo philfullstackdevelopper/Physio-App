@@ -11,6 +11,8 @@ import { LOCALES, READY_LOCALES } from "../../i18n/locales.ts";
 const AREAS = ["common", "home", "auth", "legal", "patient", "dashboard", "billing", "exercise", "admin", "demo"];
 // L'espace d'administration n'est vu que par Philippe : pas à traduire.
 const OPTIONAL_AREAS = new Set(["admin"]);
+// Pages publiées en français et en anglais seulement (aucune adresse /de, /nl, /ja).
+const FR_EN_ONLY = /^productHub\./;
 
 const read = (p: string) => JSON.parse(readFileSync(new URL(`../../${p}`, import.meta.url), "utf8"));
 const exists = (p: string) => existsSync(new URL(`../../${p}`, import.meta.url));
@@ -52,7 +54,7 @@ for (const locale of LOCALES.filter((l) => l !== "fr" && l !== "en")) {
         assert.equal(parts(text), parts(en[key]), `${file} : variables ou balises différentes de l'anglais (${key})`);
       }
       if (ready && !OPTIONAL_AREAS.has(area)) {
-        const missing = Object.keys(en).filter((k) => !(k in own));
+        const missing = Object.keys(en).filter((k) => !(k in own) && !(area === "home" && FR_EN_ONLY.test(k)));
         assert.deepEqual(missing, [], `${file} : textes pas encore traduits`);
       }
     }

@@ -16,6 +16,8 @@ const COLUMNS = [
     // « Comment ça marche » retiré : la section n'existe plus (Philippe, 2026-11-06 : audit, on allège).
     links: [
       { href: "/#comparaison", label: "comparison" },
+      // Page « logiciel d'exercices » (2026-12-30) : la page à faire monter sur Google.
+      { href: "/logiciel-exercices-kine", label: "hub" },
       { href: "/fonctionnalites", label: "features" },
       { href: "/tarifs", label: "pricing" },
       { href: "/a-propos", label: "about" },
@@ -115,7 +117,7 @@ export default function SiteFooter() {
               {t(`columns.${col.title}`)}
             </p>
             <ul className="mt-4 space-y-2.5">
-              {col.links.map((l) => (
+              {col.links.filter((l) => l.label !== "hub" || locale === "fr" || locale === "en").map((l) => (
                 <li key={l.label}>
                   <Link
                     href={localizedHref(l.href, locale)}
@@ -166,7 +168,7 @@ export default function SiteFooter() {
           </p>
           <p className="text-center text-xs text-slate-500 sm:text-right">
             {t("illustrations")}{" "}
-            <a href="https://injurymap.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-700">
+            <a href="https://injurymap.com" target="_blank" rel="nofollow noopener noreferrer" className="underline hover:text-slate-700">
               Injurymap
             </a>{" "}
             (CC BY 4.0)
