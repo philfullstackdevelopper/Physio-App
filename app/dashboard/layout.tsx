@@ -11,6 +11,8 @@ import { getInstructor } from "@/lib/dashboard/instructor";
 import { loadUnreadCount } from "@/lib/dashboard/unreadMessages";
 import { setInstructorStatus } from "@/lib/db/admin";
 import ClerkShell from "@/components/ClerkShell";
+import MarkOwnDevice from "@/components/MarkOwnDevice";
+import { isAdminEmail } from "@/lib/admin";
 
 // The one shared gate for every /dashboard/* route: not an instructor at all
 // -> back to the patient side; instructor but not yet approved by Philippe
@@ -103,6 +105,7 @@ async function DashboardLayoutInner({ children }: { children: React.ReactNode })
 
   return (
     <div className="flex min-h-screen flex-col bg-app-bg text-ink max-sm:bg-phone-bg sm:flex-row">
+      {isAdminEmail(user.email) && <MarkOwnDevice />}
       <DashboardSidebar
         instructorName={instructor.full_name ?? null}
         unreadCount={unreadCount}

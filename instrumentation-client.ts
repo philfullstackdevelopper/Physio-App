@@ -20,6 +20,7 @@
 
 import { posthogReady } from "@/lib/analytics/posthogClient";
 import { scrubEvent } from "@/lib/analytics/privacy";
+import { isExcludedDevice, requestedChoice, setOwnDevice } from "@/lib/analytics/ownDevice";
 
 const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
 
@@ -28,7 +29,13 @@ const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
 // des 83 « ouvertures » de /demo/kine venaient de là).
 const demoPreview = typeof window !== "undefined" && window.self !== window.top && window.location.pathname.startsWith("/demo");
 
-if (key && !demoPreview) {
+// Appareils de Philippe et navigateurs de test : jamais comptés.
+if (typeof window !== "undefined") {
+  const choice = requestedChoice(window.location.search);
+  if (choice !== null) setOwnDevice(choice);
+}
+
+if (key && !demoPreview && !isExcludedDevice()) {
   const early: unknown[] = [];
   const onError = (e: ErrorEvent) => early.push(e.error ?? e.message);
   const onRejection = (e: PromiseRejectionEvent) => early.push(e.reason);
@@ -62,7 +69,8 @@ if (key && !demoPreview) {
         capture_dead_clicks: true,
         advanced_disable_flags: true,
         respect_dnt: true,
-        before_send: (event) => scrubEvent(event, window.location.pathname),
+        // Revérifié à chaque envoi : l'appareil peut être marqué après le chargement.
+        before_send: (event) => (isExcludedDevice() ? null : scrubEvent(event, window.location.pathname)),
       });
       window.removeEventListener("error", onError);
       window.removeEventListener("unhandledrejection", onRejection);
