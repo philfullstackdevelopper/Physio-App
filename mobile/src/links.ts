@@ -40,3 +40,6 @@ export const isPrivatePage = (url: string) => /^\/(patient|dashboard|documents|a
 
 /** Page où personne n'est encore connecté. */
 export const isSignedOutPage = (url: string) => /^\/(login|signup|forgot-password|invitation|rejoindre)(\/|$)/.test(sitePath(url));
+
+/** Écran d'ouverture « Je suis kinésithérapeute / Je suis patient » (fond bleu et vert). */
+export const isOpeningPage = (url: string) => /^\/signup\/?$/.test(sitePath(url));

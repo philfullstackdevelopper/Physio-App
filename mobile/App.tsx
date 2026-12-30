@@ -9,7 +9,7 @@ import NetInfo from "@react-native-community/netinfo";
 import { WebView, type WebViewMessageEvent, type WebViewNavigation } from "react-native-webview";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 import { START_URL, USER_AGENT_MARK } from "./src/config";
-import { isPrivatePage, isSignedOutPage, opensInApp, toSiteUrl } from "./src/links";
+import { isOpeningPage, isPrivatePage, isSignedOutPage, opensInApp, toSiteUrl } from "./src/links";
 import { getPushToken, notificationUrl } from "./src/push";
 import { useBiometricLock } from "./src/useBiometricLock";
 import { LockScreen, OfflineScreen } from "./src/Screens";
@@ -30,6 +30,7 @@ function Shell() {
   const pushToken = useRef<string | null>(null);
   const askedPush = useRef(false);
   const [inPrivateArea, setInPrivateArea] = useState<boolean | null>(null);
+  const [opening, setOpening] = useState(false);
   const { locked, unlock } = useBiometricLock(inPrivateArea);
 
   const open = useCallback((raw: string | null | undefined) => {
@@ -112,12 +113,17 @@ function Shell() {
     webRef.current?.reload();
   }, []);
 
+  const blue = opening && !offline && !locked;
+
   return (
     // En haut, l'appli laisse toujours la place de l'heure et de la batterie :
     // aucune page, même en défilant, ne passe dessous. En bas, sur iPhone, le
     // site s'en charge (sa barre d'onglets va jusqu'au bord).
     <View style={[styles.root, { paddingTop: insets.top, paddingBottom: Platform.OS === "android" ? insets.bottom : 0 }]}>
-      <StatusBar style="dark" />
+      <StatusBar style={blue ? "light" : "dark"} />
+      {/* Écran d'ouverture (bleu en haut, vert en bas) : la couleur va jusqu'aux bords. */}
+      {blue && <View style={[styles.strip, { top: 0, height: insets.top, backgroundColor: "#1c398e" }]} />}
+      {blue && Platform.OS === "android" && <View style={[styles.strip, { bottom: 0, height: insets.bottom, backgroundColor: "#004f3b" }]} />}
       <WebView
         ref={webRef}
         source={{ uri: url }}
@@ -131,6 +137,7 @@ function Shell() {
         }}
         onNavigationStateChange={(s: WebViewNavigation) => {
           setCanGoBack(s.canGoBack);
+          setOpening(isOpeningPage(s.url));
           // Page de passage (/apres-connexion, Clerk…) : on ne sait pas encore.
           if (isPrivatePage(s.url)) setInPrivateArea(true);
           else if (isSignedOutPage(s.url)) setInPrivateArea(false);
@@ -176,5 +183,6 @@ export default function App() {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: "#f5f7fb" },
+  strip: { position: "absolute", left: 0, right: 0 },
   web: { flex: 1, backgroundColor: "#f5f7fb" },
 });

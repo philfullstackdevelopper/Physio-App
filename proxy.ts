@@ -42,8 +42,14 @@ export default clerkMiddleware(async (auth, req) => {
   // tarifs, démo) dans l'appli, on ouvre directement l'espace de la personne.
   // Seulement les pages (pas les vidéos, images ou appels de données).
   const isPage = (req.headers.get("accept") ?? "").includes("text/html");
-  if (isPage && nativePlatformFromUserAgent(req.headers.get("user-agent")) && !isAppPath(req.nextUrl.pathname)) {
-    return withHostRules(NextResponse.redirect(new URL("/apres-connexion", req.url)), host);
+  // Un lien touché dans l'appli ne redemande pas la page entière mais ses
+  // données (accept « */* ») : sans cette règle, la flèche retour de la
+  // connexion ouvrait l'accueil du site, avec ses prix (2026-12-30).
+  const { pathname } = req.nextUrl;
+  const inAppLink = (req.headers.get("accept") ?? "").trim() === "*/*" && !pathname.includes(".") && !pathname.startsWith("/_next");
+  if ((isPage || inAppLink) && nativePlatformFromUserAgent(req.headers.get("user-agent")) && !isAppPath(pathname)) {
+    const { userId } = await auth();
+    return withHostRules(NextResponse.redirect(new URL(userId ? "/apres-connexion" : "/signup", req.url)), host);
   }
 
   // Appli ouverte sans être connecté : l'écran « Je suis kinésithérapeute /
