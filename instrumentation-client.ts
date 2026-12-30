@@ -67,6 +67,9 @@ if (key && !demoPreview && !isExcludedDevice()) {
         // Clics qui ne font rien (bouton muet, page bloquée) : remplace
         // l'enregistrement d'écran, texte masqué comme pour autocapture.
         capture_dead_clicks: true,
+        // Vitesse réelle chez les visiteurs (2026-12-30) : quatre chiffres
+        // (LCP, INP, CLS, FCP), pages publiques seulement (privacy.ts).
+        capture_performance: { web_vitals: true, network_timing: false, web_vitals_attribution: false },
         advanced_disable_flags: true,
         respect_dnt: true,
         // Revérifié à chaque envoi : l'appareil peut être marqué après le chargement.

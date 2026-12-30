@@ -11,6 +11,7 @@ import AuthFrame from "@/components/AuthFrame";
 import Spinner from "@/components/Spinner";
 import { nativeAppClerkElements, plainClerkElements } from "@/lib/clerk/compact";
 import { track } from "@/lib/analytics/track";
+import { readSignupSource, type SignupSource } from "@/lib/analytics/signupSource";
 import { CABINET_INVITE_COOKIE, CABINET_INVITE_MAX_AGE } from "@/lib/cabinet/inviteCookie";
 import { firstMonthFreeLabel, firstMonthFreeActive } from "@/lib/billing/patientPlans";
 import type { Locale } from "@/i18n/locales";
@@ -72,13 +73,16 @@ export default function KineSignupFlow({
   const begin = (moyen: "email" | "google") => {
     if (started.current || !start) return;
     started.current = true;
-    track("inscription_commencee", { moyen });
+    track("inscription_commencee", { moyen, ...readSignupSource() });
   };
 
   // « Je certifie être kinésithérapeute » (Philippe, 2026-12-29) : à cocher avant
   // Google comme avant l'e-mail. Une déclaration, pas une vérification. Sa date
   // est gardée par Clerk avec le compte (unsafeMetadata), rien dans notre base.
   const [certifiedAt, setCertifiedAt] = useState<string | null>(null);
+  // D'où vient le visiteur (lib/analytics/signupSource.ts) : voyage avec la
+  // création du compte, compté puis effacé par /signup/finalize.
+  const [source, setSource] = useState<SignupSource | null>(null);
   const [certifyMissing, setCertifyMissing] = useState(false);
   const certifyRef = useRef<HTMLInputElement>(null);
   /** Case non cochée : le clic n'atteint pas Clerk, on dit quoi faire. */
@@ -107,6 +111,7 @@ export default function KineSignupFlow({
               checked={!!certifiedAt}
               onChange={(e) => {
                 setCertifiedAt(e.target.checked ? new Date().toISOString() : null);
+                setSource(readSignupSource());
                 setCertifyMissing(false);
               }}
               aria-required="true"
@@ -138,7 +143,7 @@ export default function KineSignupFlow({
         <SignUp
           fallbackRedirectUrl="/signup/finalize"
           signInUrl="/login"
-          unsafeMetadata={certifiedAt ? { physioCertifiedAt: certifiedAt } : undefined}
+          unsafeMetadata={certifiedAt ? { physioCertifiedAt: certifiedAt, ...(source ? { provenance: source } : {}) } : undefined}
           appearance={{ elements: { ...plainClerkElements, ...(start ? { header: { display: "none" } } : {}), ...(googleReturn ? { footer: { display: "none" } } : {}), ...(inApp ? nativeAppClerkElements : {}) } }}
           fallback={waiting}
         />
