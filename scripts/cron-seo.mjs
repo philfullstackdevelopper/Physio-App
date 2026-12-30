@@ -16,7 +16,7 @@ const GOOGLE = "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/b
 // Pages à contrôler même si elles sortaient du plan du site par erreur.
 const KEY_PATHS = ["/", "/en", "/de", "/nl", "/ja", "/kine", "/tarifs", "/fonctionnalites", "/a-propos", "/guides", "/demo", "/signup/kine"];
 const HIDDEN_PATHS = ["/demo/kine"]; // patients fictifs : doit rester hors de Google
-const MIN_PAGES = 250; // 288 au 2026-12-29 ; en dessous, des pages ont disparu
+const MIN_PAGES = 190; // 216 au 2026-12-30 (72 pages département retirées exprès) ; en dessous, des pages ont disparu
 
 const pathOf = (url) => new URL(url).pathname;
 
