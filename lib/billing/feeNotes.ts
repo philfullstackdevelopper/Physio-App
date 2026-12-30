@@ -27,6 +27,8 @@ export type FeeNote = {
   paymentStatus: ReviewPaymentStatus;
   paidAt: string | null;
   patientName: string;
+  /** Vide quand le patient a été supprimé. */
+  patientId?: string | null;
   kine: {
     name: string;
     cabinet: string | null;
@@ -80,6 +82,7 @@ async function toNotes(supabase: SupabaseClient, rows: Row[], locale: Locale = "
       amountCents: r.amount_cents,
       paymentStatus: r.payment_status,
       paidAt: r.paid_at,
+      patientId: r.patient_id,
       patientName: feeNotePatientName({
         currentName: r.patient_id ? (patientName.get(r.patient_id) ?? null) : null,
         nameOnNote: r.patient_name,

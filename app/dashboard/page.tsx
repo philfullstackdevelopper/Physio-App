@@ -1,3 +1,4 @@
+import { kinePayoutsAvailable } from "@/lib/billing/countries";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { requireUser } from "@/lib/supabase/require-user";
@@ -67,7 +68,9 @@ async function firstStepsFor(supabase: Awaited<ReturnType<typeof createClient>>,
   const price = pricing.kineFollowUp === 0 ? t("priceFree") : moneyLabel(pricing.kineFollowUp, pricing.currency, locale, (amount) => tf("eur", { amount }));
   const activeMembers = cabinet?.members.filter((m) => m.status === "active").length ?? 0;
   const invitationsOpen = canInvitePatients(email);
-  const steps: FirstStep[] = [
+  // Pays où Stripe ne peut pas payer le kiné : ni tarif ni paiements à régler.
+  const payouts = kinePayoutsAvailable((me?.country as string | null) ?? null);
+  const steps = ([
     {
       key: "price",
       done: priceCents !== null,
@@ -78,7 +81,7 @@ async function firstStepsFor(supabase: Awaited<ReturnType<typeof createClient>>,
     {
       key: "payments",
       done: connect?.status === "active",
-      href: "/dashboard/facturation",
+      href: "/dashboard/facturation?paiements=1",
       label: t("payments"),
       hint: t("paymentsHint"),
     },
@@ -94,8 +97,9 @@ async function firstStepsFor(supabase: Awaited<ReturnType<typeof createClient>>,
       : cabinet.me.status === "pending"
         ? { key: "cabinet", done: false, href: "/dashboard/cabinet", label: t("cabinetPending"), hint: cabinet.cabinet.name }
         : { key: "cabinet", done: activeMembers >= 2, href: "/dashboard/cabinet", label: t("cabinetInvite"), hint: t("cabinetInviteHint") },
-  ];
-  if (steps.every((s) => s.done)) return null;
+  ] as FirstStep[]).filter((s) => payouts || (s.key !== "price" && s.key !== "payments"));
+  // Le cabinet est facultatif : un kiné seul doit pouvoir terminer la liste.
+  if (steps.every((s) => s.done || s.key === "cabinet")) return null;
   const maxPrice = new Intl.NumberFormat(intlTag(locale), { style: "currency", currency: pricing.currency.toUpperCase(), maximumFractionDigits: 0 }).format(KINE_PRICE_MAX_CENTS / 100);
   return <FirstSteps steps={steps} maxPrice={maxPrice} trialDays={trialDays()} offerEnd={firstMonthFreeActive() ? firstMonthFreeLabel(locale) : null} />;
 }

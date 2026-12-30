@@ -4,6 +4,8 @@ import { canInvitePatients } from "@/lib/launch";
 import { isPickableSeance } from "@/lib/exercise/filmedExercises";
 import { STAGE_ORDER } from "@/lib/exercise/levelStep";
 import { PHASE_NUMBER, isStage } from "@/lib/exercise/phasePlan";
+import { cookies } from "next/headers";
+import { INVITE_DRAFT_COOKIE } from "./draft";
 import { addPatient } from "../actions";
 import JoinQrCard from "@/components/JoinQrCard";
 import NewPatientView from "@/components/NewPatientView";
@@ -17,6 +19,15 @@ export default async function NewPatientPage({
   searchParams: Promise<{ error?: string }>;
 }) {
   const { error } = await searchParams;
+  let draft: string[] = [];
+  if (error) {
+    try {
+      const v: unknown = JSON.parse((await cookies()).get(INVITE_DRAFT_COOKIE)?.value ?? "[]");
+      if (Array.isArray(v)) draft = v.map(String);
+    } catch {
+      // Cookie illisible : formulaire vide.
+    }
+  }
   // Avant le lancement, les invitations sont fermées (lib/launch.ts) : le
   // formulaire reste visible, pour montrer comment ça marchera, mais éteint.
   const supabase = await createClient();
@@ -65,6 +76,7 @@ export default async function NewPatientPage({
       })()}
       open={open}
       error={error}
+      draft={draft}
       addPatientAction={addPatient}
       seanceGroups={seanceGroups}
       qr={<JoinQrCard instructorId={user.id} open={open} />}

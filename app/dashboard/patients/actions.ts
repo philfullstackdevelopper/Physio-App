@@ -1,5 +1,7 @@
 "use server";
 
+import { cookies } from "next/headers";
+import { INVITE_DRAFT_COOKIE } from "./new/draft";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { clerkClient } from "@clerk/nextjs/server";
@@ -32,9 +34,23 @@ export async function addPatient(formData: FormData) {
   const t = await getTranslations("dashboard.patientActions");
   const { t: tLib } = await getLibI18n();
 
+  // En cas d'erreur, ce qui était tapé revient dans le formulaire (cookie de
+  // quelques minutes : jamais de nom ni d'e-mail dans l'adresse de la page).
+  const back = async (message: string): Promise<never> => {
+    const draft = ["full_name", "email", "workout_id"].map((k) => String(formData.get(k) ?? "").trim().slice(0, 254));
+    (await cookies()).set(INVITE_DRAFT_COOKIE, JSON.stringify(draft), {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      path: "/dashboard/patients/new",
+      maxAge: 10 * 60,
+    });
+    redirect(`/dashboard/patients/new?error=${encodeURIComponent(message)}`);
+  };
+
   // Avant le lancement : aucune invitation de vrai patient (lib/launch.ts).
   if (!canInvitePatients(user.email)) {
-    redirect(`/dashboard/patients/new?error=${encodeURIComponent((await getTranslations("dashboard.newPatient"))("invitationsClosed"))}`);
+    return back((await getTranslations("dashboard.newPatient"))("invitationsClosed"));
   }
 
   const fullName = String(formData.get("full_name") ?? "").trim();
@@ -45,10 +61,10 @@ export async function addPatient(formData: FormData) {
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
 
   if (!fullName || !email) {
-    redirect(`/dashboard/patients/new?error=${encodeURIComponent(t("fillAll"))}`);
+    return back(t("fillAll"));
   }
   if (!inviteLimiter.allow(user.id)) {
-    redirect(`/dashboard/patients/new?error=${encodeURIComponent(t("tooManyInvites"))}`);
+    return back(t("tooManyInvites"));
   }
 
   // Reserve the internal uuid BEFORE the invite goes out, so patients.id and
@@ -60,7 +76,7 @@ export async function addPatient(formData: FormData) {
     ({ appId, isNew: appIdIsNew } = await precreateAppUserId(email));
   } catch (e) {
     console.error("addPatient: precreateAppUserId failed", e);
-    redirect(`/dashboard/patients/new?error=${encodeURIComponent(t("prepareFailed"))}`);
+    return back(t("prepareFailed"));
   }
   // Un échec plus bas ne doit pas laisser derrière lui l'identifiant que l'on
   // vient de réserver (audit du 2026-10-08) — seulement s'il est neuf.
@@ -82,7 +98,7 @@ export async function addPatient(formData: FormData) {
   // confrère (donnée de santé indirecte). Le détail reste dans les journaux.
   if (!appIdIsNew) {
     const asKine = await joinLinkKine(appId).catch(() => null);
-    if (asKine) redirect(`/dashboard/patients/new?error=${encodeURIComponent(t("cannotInvite"))}`);
+    if (asKine) return back(t("cannotInvite"));
   }
 
   // Invitation Clerk (lib/patient/invitation.ts : rien qui révèle le suivi
@@ -93,7 +109,7 @@ export async function addPatient(formData: FormData) {
   if (outcome !== "sent") {
     const message = outcome === "duplicate" ? t("cannotInvite") : outcome === "pending" ? t("pendingInvite") : t("inviteFailed");
     await discardReservedId();
-    redirect(`/dashboard/patients/new?error=${encodeURIComponent(message)}`);
+    return back(message);
   }
 
   // Record the patient, owned by the current instructor. Done with the
@@ -124,7 +140,7 @@ export async function addPatient(formData: FormData) {
       patientError.code === "23505"
         ? t("cannotInvite")
         : t("saveFailed", { reason: friendlyDbError(patientError, undefined, tLib) });
-    redirect(`/dashboard/patients/new?error=${encodeURIComponent(message)}`);
+    return back(message);
   }
 
   // Première séance choisie dans le formulaire (facultatif, proposition 4) :

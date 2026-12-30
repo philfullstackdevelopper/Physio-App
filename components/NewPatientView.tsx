@@ -1,4 +1,5 @@
 import Link from "@/components/AppLink";
+import SubmitButton from "@/components/SubmitButton";
 import type { ReactNode } from "react";
 import { CreditCard, Gift, Info } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -11,6 +12,7 @@ import type { Locale } from "@/i18n/locales";
 export default function NewPatientView({
   open,
   error,
+  draft = [],
   addPatientAction,
   qr,
   seanceGroups = [],
@@ -28,6 +30,8 @@ export default function NewPatientView({
   seanceGroups?: { condition: string; seances: { id: string; label: string }[] }[];
   open: boolean;
   error?: string;
+  /** Nom, e-mail et séance déjà choisis, après une erreur. */
+  draft?: string[];
   addPatientAction: (formData: FormData) => void | Promise<void>;
   /** La carte « QR code » (components/JoinQrCard). */
   qr: ReactNode;
@@ -113,6 +117,7 @@ export default function NewPatientView({
                 name="full_name"
                 type="text"
                 required
+                defaultValue={draft[0]}
                 className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand-soft"
               />
             </div>
@@ -125,6 +130,7 @@ export default function NewPatientView({
                 name="email"
                 type="email"
                 required
+                defaultValue={draft[1]}
                 className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand-soft"
               />
             </div>
@@ -139,7 +145,7 @@ export default function NewPatientView({
                 <select
                   id="workout_id"
                   name="workout_id"
-                  defaultValue=""
+                  defaultValue={draft[2] ?? ""}
                   className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand-soft"
                 >
                   <option value="">{t("later")}</option>
@@ -155,12 +161,12 @@ export default function NewPatientView({
                 </select>
               </div>
             )}
-            <button
-              type="submit"
+            <SubmitButton
+              pendingText={t("sending")}
               className="w-full rounded-full bg-brand py-2.5 font-medium text-white transition-colors duration-150 hover:bg-brand-dark disabled:cursor-not-allowed"
             >
               {open ? t("send") : t("atLaunch")}
-            </button>
+            </SubmitButton>
             </fieldset>
           </form>
         </div>

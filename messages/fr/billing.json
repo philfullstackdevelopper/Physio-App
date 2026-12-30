@@ -11,6 +11,10 @@
     "plan_6m": "Engagement 6 mois"
   },
   "facturation": {
+    "documentsTitle": "Documents",
+    "documentsRecap": "Récapitulatif",
+    "documentsNotes": "Notes d'honoraires",
+    "documentsCsv": "Tableur",
     "title": "Suivi & facturation",
     "subtitle": "EasyPhysio est gratuit pour vous. Vos honoraires sont versés directement sur votre compte.",
     "patientFallback": "Patient",
@@ -35,13 +39,13 @@
     "rowTotal": "Total pour le patient, par mois",
     "patientPaysNote": "Vos {amount} sont prélevés directement sur votre compte Stripe, avec la note d'honoraires à votre nom, seulement les mois où vous mettez à jour le programme ({net} après frais de carte). EasyPhysio ne prend rien sur vos honoraires. {days} jours offerts au patient. Acte non remboursé par l'Assurance Maladie.",
     "connect": {
-      "cardTitle": "Encaisser les formules",
+      "cardTitle": "Encaisser vos honoraires",
       "activeTitle": "Paiements activés",
-      "activeText": "Les formules de vos patients sont versées directement sur votre compte.",
+      "activeText": "Vos honoraires sont versés directement sur votre compte.",
       "onboardingTitle": "Inscription en cours",
-      "onboardingText": "Terminez l'inscription Stripe pour commencer à encaisser les formules.",
+      "onboardingText": "Terminez l'inscription Stripe pour commencer à recevoir vos honoraires.",
       "notStartedTitle": "Paiements non activés",
-      "notStartedText": "Activez votre compte de paiement (Stripe) pour que vos patients puissent payer leur formule.",
+      "notStartedText": "Activez votre compte de paiement (Stripe) pour recevoir vos honoraires.",
       "summaryActive": "Activés",
       "summaryOnboarding": "En cours",
       "summaryNotStarted": "À activer",
@@ -69,6 +73,7 @@
     "verifyError": "Impossible de vérifier votre compte Stripe pour le moment. Rechargez cette page dans quelques minutes."
   },
   "documents": {
+    "back": "Retour",
     "metaTitle": "Documents de facturation",
     "noteTitle": "Note d'honoraires n° {number}",
     "notesTitle": "Notes d'honoraires — {period}",
@@ -140,6 +145,7 @@
     "disputed": "Paiement contesté auprès de la banque"
   },
   "suivi": {
+    "feeNotes": "Notes d'honoraires de votre kiné :",
     "getApp": "Télécharger l’appli",
     "backToApp": "Revenir dans l’appli",
     "kineFallback": "votre kiné",

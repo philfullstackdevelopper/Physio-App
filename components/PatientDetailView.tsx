@@ -6,6 +6,7 @@
 // chiffres en trois cases côte à côte, puis la frise qui prend toute la place
 // restante (une semaine par écran, voir KineWeekProgramme).
 
+import HintChip from "@/components/HintChip";
 import Link from "@/components/AppLink";
 import { Activity, AlertTriangle, ArrowDown, ArrowLeft, ArrowUp, CheckCircle2, MessageCircle, Minus } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -96,15 +97,15 @@ export default function PatientDetailView({
             {/* Alerte programme à côté du nom (Philippe, 2026-09-29) — le
                 texte complet reste au survol. */}
             {warning && (
-              <span title={warning.detail} className="inline-flex items-center gap-1.5 rounded-full bg-warn-soft px-3 py-1 text-xs font-medium text-warn max-sm:px-2 max-sm:py-0.5 max-sm:text-[11px]">
+              <HintChip hint={warning.detail} className="inline-flex items-center gap-1.5 rounded-full bg-warn-soft px-3 py-1 text-xs font-medium text-warn max-sm:px-2 max-sm:py-0.5 max-sm:text-[11px]">
                 <AlertTriangle className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
                 {warning.label}
-              </span>
+              </HintChip>
             )}
             {/* Exercice à surveiller (suivi par exercice, 2026-11-02). */}
             {exerciseWatch.length > 0 && (
-              <span
-                title={exerciseWatch.map((w) => t("watchItem", { name: w.name, reason: w.reason })).join(" · ")}
+              <HintChip
+                hint={exerciseWatch.map((w) => t("watchItem", { name: w.name, reason: w.reason })).join(" · ")}
                 className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-danger-soft px-3 py-1 text-xs font-medium text-danger max-sm:px-2 max-sm:py-0.5 max-sm:text-[11px]"
               >
                 <Activity className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
@@ -113,7 +114,7 @@ export default function PatientDetailView({
                     ? t("watchItem", { name: exerciseWatch[0].name, reason: exerciseWatch[0].reason })
                     : t("watchCount", { count: exerciseWatch.length })}
                 </span>
-              </span>
+              </HintChip>
             )}
             {exerciseGrid}
           </div>

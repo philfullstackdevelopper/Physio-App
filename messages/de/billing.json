@@ -11,6 +11,10 @@
     "plan_6m": "6 Monate Bindung"
   },
   "facturation": {
+    "documentsTitle": "Dokumente",
+    "documentsRecap": "Übersicht",
+    "documentsNotes": "Honorarnoten",
+    "documentsCsv": "Tabelle",
     "_review": "Draft translation: needs review by a lawyer before launch",
     "title": "Betreuung & Abrechnung",
     "subtitle": "EasyPhysio ist für Sie kostenlos. Ihr Honorar geht direkt auf Ihr Konto.",
@@ -36,13 +40,13 @@
     "rowTotal": "Gesamt für den Patienten, pro Monat",
     "patientPaysNote": "Ihre {amount} gehen direkt auf Ihr Stripe-Konto, mit der Honorarnote (note d'honoraires) in Ihrem Namen, nur in Monaten, in denen Sie das Programm aktualisieren ({net} nach Kartengebühren). EasyPhysio nimmt nichts von Ihrem Honorar. {days} Tage kostenlos für den Patienten. Nicht von der französischen Krankenversicherung (Assurance Maladie) erstattet.",
     "connect": {
-      "cardTitle": "Zahlungen erhalten",
+      "cardTitle": "Honorar erhalten",
       "activeTitle": "Zahlungen aktiviert",
-      "activeText": "Die Zahlungen Ihrer Patienten gehen direkt auf Ihr Konto.",
+      "activeText": "Ihr Honorar geht direkt auf Ihr Konto.",
       "onboardingTitle": "Registrierung läuft",
-      "onboardingText": "Schließen Sie die Registrierung bei Stripe ab, um Zahlungen zu erhalten.",
+      "onboardingText": "Schließen Sie die Registrierung bei Stripe ab, um Ihr Honorar zu erhalten.",
       "notStartedTitle": "Zahlungen nicht aktiviert",
-      "notStartedText": "Aktivieren Sie Ihr Zahlungskonto (Stripe), damit Ihre Patienten ihren Tarif bezahlen können.",
+      "notStartedText": "Aktivieren Sie Ihr Zahlungskonto (Stripe), um Ihr Honorar zu erhalten.",
       "summaryActive": "Aktiviert",
       "summaryOnboarding": "In Bearbeitung",
       "summaryNotStarted": "Noch zu aktivieren",
@@ -70,6 +74,7 @@
     "verifyError": "Ihr Stripe-Konto kann gerade nicht geprüft werden. Laden Sie die Seite in ein paar Minuten neu."
   },
   "documents": {
+    "back": "Zurück",
     "_review": "Draft translation: needs review by a lawyer before launch",
     "metaTitle": "Abrechnungsunterlagen",
     "noteTitle": "Honorarnote (note d'honoraires) Nr. {number}",
@@ -144,6 +149,7 @@
     "disputed": "Zahlung bei der Bank angefochten"
   },
   "suivi": {
+    "feeNotes": "Honorarnoten Ihrer Physiotherapie:",
     "getApp": "App herunterladen",
     "backToApp": "Zurück zur App",
     "_review": "Draft translation: needs review by a lawyer before launch",

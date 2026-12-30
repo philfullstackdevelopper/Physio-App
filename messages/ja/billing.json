@@ -11,6 +11,10 @@
     "plan_6m": "6か月の契約期間"
   },
   "facturation": {
+    "documentsTitle": "書類",
+    "documentsRecap": "集計",
+    "documentsNotes": "領収書",
+    "documentsCsv": "表計算ファイル",
     "_review": "下訳(公開前に弁護士の確認が必要)",
     "title": "フォローアップと請求",
     "subtitle": "理学療法士はEasyPhysioを無料で利用できます。料金はあなたの口座に直接支払われます。",
@@ -36,13 +40,13 @@
     "rowTotal": "患者さんの月々の合計",
     "patientPaysNote": "あなたの{amount}は、プログラムを更新した月にのみ、あなた名義の領収書(note d'honoraires)とともに、Stripeアカウントに直接支払われます(カード手数料を差し引くと{net})。EasyPhysioは料金から何も差し引きません。患者さんには{days}日間の無料期間があります。フランスの公的医療保険(Assurance Maladie)の償還対象外です。",
     "connect": {
-      "cardTitle": "支払いの受け取り",
+      "cardTitle": "料金の受け取り",
       "activeTitle": "受け取りは有効です",
-      "activeText": "患者さんの支払いは、あなたの口座に直接入ります。",
+      "activeText": "あなたの料金は、口座に直接入ります。",
       "onboardingTitle": "登録手続き中",
-      "onboardingText": "支払いを受け取るには、Stripeの登録を完了してください。",
+      "onboardingText": "料金を受け取るには、Stripeの登録を完了してください。",
       "notStartedTitle": "受け取りは未設定",
-      "notStartedText": "患者さんがプランの料金を支払えるように、支払い用アカウント(Stripe)を有効にしてください。",
+      "notStartedText": "料金を受け取るには、支払い用アカウント(Stripe)を有効にしてください。",
       "summaryActive": "有効",
       "summaryOnboarding": "手続き中",
       "summaryNotStarted": "未設定",
@@ -70,6 +74,7 @@
     "verifyError": "現在、Stripeアカウントを確認できません。数分後にこのページを再読み込みしてください。"
   },
   "documents": {
+    "back": "戻る",
     "_review": "下訳(公開前に弁護士の確認が必要)",
     "metaTitle": "請求書類",
     "noteTitle": "領収書(note d'honoraires)No. {number}",
@@ -144,6 +149,7 @@
     "disputed": "銀行に異議申し立て中"
   },
   "suivi": {
+    "feeNotes": "理学療法士の領収書:",
     "getApp": "アプリをダウンロード",
     "backToApp": "アプリに戻る",
     "_review": "下訳(公開前に弁護士の確認が必要)",

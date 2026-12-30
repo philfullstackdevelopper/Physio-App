@@ -6,6 +6,7 @@
 // téléphone, une chose à la fois (Philippe, 2026-12-30) : la liste, puis la
 // séance touchée seule sur sa page (`phoneSession`). Une seule barre du bas,
 // donc un seul bouton « Appliquer », pour les deux formats.
+import SubmitButton from "@/components/SubmitButton";
 import { useCallback, useRef, useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { CalendarDays, ChevronRight, Clock, Dumbbell, Info } from "lucide-react";
@@ -225,15 +226,14 @@ export default function WorkoutChooser({
         >
           {t("edit")}
         </button>
-        <button
-          type="submit"
+        <SubmitButton
           name="workout_id"
           value={selected.id}
           data-guide="assign"
           className={`shrink-0 rounded-full bg-brand px-5 py-2 text-sm font-semibold text-white hover:bg-brand-dark max-sm:flex-1 ${press} ${focus}`}
         >
           {t("apply")}
-        </button>
+        </SubmitButton>
       </div>
     </div>
   );

@@ -409,6 +409,11 @@ export default function PatientsTable({
                       </span>
                       <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5">
                         <SignalCell row={r} compact />
+                        {reactivating[r.id] && reactivating[r.id] !== "loading" && (
+                          <span role="status" className={`text-xs ${reactivating[r.id] === "done" ? "text-ok" : "text-danger"}`}>
+                            {reactivating[r.id] === "done" ? t("resent") : reactivating[r.id]}
+                          </span>
+                        )}
                         {/* Même idée que les colonnes Phase / Séances du tableau : segments + « 1 / 3 cette sem. » (2026-11-08). */}
                         {!r.onboardingStage && <PhaseSegments row={r} compact />}
                         {!r.onboardingStage && (r.thisWeek.target !== null || r.thisWeek.done > 0) && <SessionsCell row={r} compact />}
@@ -430,7 +435,7 @@ export default function PatientsTable({
                     <span
                       title={t("profileHint")}
                       aria-label={t("profilePending", { name: r.name })}
-                      className="flex h-8 w-8 shrink-0 items-center justify-center text-muted"
+                      className="flex h-8 w-8 shrink-0 items-center justify-center text-muted max-sm:hidden"
                     >
                       <Info className="h-4 w-4" strokeWidth={1.75} />
                     </span>

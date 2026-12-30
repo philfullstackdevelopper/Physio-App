@@ -33,6 +33,7 @@ import { type BodyPart } from "@/lib/exercise/category";
 import { SegmentRow, runViewTransition as runSharedViewTransition, type SegmentItem, type SegmentTone, type VTStyle } from "@/components/WeekStrip";
 import type { Recommendation } from "@/lib/exercise/variants";
 import AdjustWorkoutModal, { type AddableExercise, type AddableWorkout, type ModalExercise } from "@/components/AdjustWorkoutModal";
+import SubmitButton from "@/components/SubmitButton";
 import ExerciseIllustration from "@/components/ExerciseIllustration";
 import { nextSeance, PHASE_NUMBER, phasePass, isStage } from "@/lib/exercise/phasePlan";
 import { type SessionDetail } from "@/components/WeekProgramme";
@@ -593,8 +594,7 @@ export default function KineWeekProgramme({
               <form action={assignAction} className="shrink-0">
                 <input type="hidden" name="patient_id" value={patientId} />
                 <input type="hidden" name="week_start_date" value={selectedWeek.startDateKey} />
-                <button
-                  type="submit"
+                <SubmitButton
                   name="workout_id"
                   value={next.id}
                   title={passCriterion ? t("nextTitleCriterion", { name: next.name, criterion: passCriterion }) : next.name}
@@ -604,7 +604,7 @@ export default function KineWeekProgramme({
                   <span className="max-sm:hidden">{nextLabel}</span>
                   <span className="sm:hidden">{nextShortLabel}</span>
                   <ChevronRight className="h-4 w-4" strokeWidth={2} />
-                </button>
+                </SubmitButton>
               </form>
             )}
           </div>

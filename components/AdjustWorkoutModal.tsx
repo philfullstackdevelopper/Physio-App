@@ -1,5 +1,7 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
+import FormDone from "@/components/FormDone";
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
@@ -654,6 +656,21 @@ export default function AdjustWorkoutModal({
     window.addEventListener(openOnEvent, onOpen);
     return () => window.removeEventListener(openOnEvent, onOpen);
   });
+  // Retour de « Créer une séance » (?creee=<id>) : la nouvelle séance s'ouvre,
+  // prête à être appliquée. Une seule fenêtre s'en charge, celle de l'en-tête.
+  const createdId = useSearchParams().get("creee");
+  const createdSeen = useRef(false);
+  useEffect(() => {
+    if (!openOnEvent || !createdId || createdSeen.current || !addableWorkouts.some((w) => w.id === createdId)) return;
+    const id = window.setTimeout(() => {
+      createdSeen.current = true;
+      openModal();
+      setView("template");
+      setPhoneStep("session");
+      pick(createdId);
+    }, 0);
+    return () => window.clearTimeout(id);
+  });
   // Période choisie : à partir de la semaine sélectionnée dans la frise.
   const fromKey = weekStartDate ?? thisWeekStartDateKey();
   const shortDate = (d: Date) => d.toLocaleDateString(intlTag(locale), { day: "numeric", month: "short", timeZone: "UTC" });
@@ -811,11 +828,11 @@ export default function AdjustWorkoutModal({
                       « Passer en phase N » sur la fiche fait la même chose.
                       Formulaire à part (hors du formulaire « Enregistrer »). */}
                   {view === "exercises" && workout && easierWorkout && (
-                    <form action={assignAction} onSubmit={close} className="flex items-center gap-1 max-sm:hidden">
+                    <form action={assignAction} className="flex items-center gap-1 max-sm:hidden">
+                      <FormDone onDone={close} />
                       <input type="hidden" name="patient_id" value={patientId} />
                       {weekStartDate && <input type="hidden" name="week_start_date" value={weekStartDate} />}
-                      <button
-                        type="submit"
+                      <SubmitButton
                         name="workout_id"
                         value={easierWorkout.id}
                         title={easierWorkout.stageLabel ? t("easierTitleStage", { name: easierWorkout.name, stage: easierWorkout.stageLabel }) : t("easierTitle", { name: easierWorkout.name })}
@@ -823,7 +840,7 @@ export default function AdjustWorkoutModal({
                       >
                         <ChevronDown className="h-3.5 w-3.5" strokeWidth={2.25} />
                         {t("easier")}
-                      </button>
+                      </SubmitButton>
                     </form>
                   )}
                   {view === "exercises" && workout && addableWorkouts.length > 0 && (
@@ -873,6 +890,7 @@ export default function AdjustWorkoutModal({
               {view === "exercises" && workout ? (
                 <>
                   <form action={adjustAction} onSubmit={() => track("seance_ajustee_patient")} className="flex min-h-0 flex-1 flex-col">
+                    <FormDone onDone={close} />
                     <input type="hidden" name="patient_id" value={patientId} />
                     <input type="hidden" name="workout_id" value={workout.id} />
                     {recId && <input type="hidden" name="rec_id" value={recId} />}
@@ -1017,7 +1035,8 @@ export default function AdjustWorkoutModal({
                     </form>
                   )}
                   {recId && (
-                    <form id={removeFormId} action={removeAction} onSubmit={close} className="hidden">
+                    <form id={removeFormId} action={removeAction} className="hidden">
+                      <FormDone onDone={close} />
                       <input type="hidden" name="patient_id" value={patientId} />
                       <input type="hidden" name="rec_id" value={recId} />
                     </form>
@@ -1031,10 +1050,10 @@ export default function AdjustWorkoutModal({
                   action={assignAction}
                   onSubmit={() => {
                     if (!noChanges) track("seance_ajustee_patient");
-                    close();
                   }}
                   className="flex min-h-0 flex-1 flex-col"
                 >
+                  <FormDone onDone={close} />
                   <input type="hidden" name="patient_id" value={patientId} />
                   <input type="hidden" name="workout_id" value={picked.id} />
                   {weekStartDate && <input type="hidden" name="week_start_date" value={weekStartDate} />}
@@ -1074,14 +1093,14 @@ export default function AdjustWorkoutModal({
                           {t("back")}
                         </button>
                         {phoneAddButton}
-                        <button
-                          type="submit"
+                        <SubmitButton
+                          pendingText={t("saving")}
                           data-guide="assign"
                           disabled={wouldBeEmpty}
                           className="rounded-full bg-brand px-5 py-2 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-50 max-sm:flex-1 max-sm:py-2.5"
                         >
                           {t("apply")}
-                        </button>
+                        </SubmitButton>
                       </div>
                     </div>
                   </div>
@@ -1091,7 +1110,8 @@ export default function AdjustWorkoutModal({
                 // présélectionnées pour ce patient. Toucher une séance la montre
                 // en aperçu ; « Modifier » l'ouvre, « Appliquer » l'assigne
                 // (WorkoutChooser, Philippe, 2026-12-29).
-                <form action={assignAction} onSubmit={close} className="flex min-h-0 flex-1 flex-col">
+                <form action={assignAction} className="flex min-h-0 flex-1 flex-col">
+                  <FormDone onDone={close} />
                   <input type="hidden" name="patient_id" value={patientId} />
                   {weekStartDate && <input type="hidden" name="week_start_date" value={weekStartDate} />}
                   {weekCount && <input type="hidden" name="week_count" value={weekCount} />}

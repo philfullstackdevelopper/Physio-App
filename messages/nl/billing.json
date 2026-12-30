@@ -11,6 +11,10 @@
     "plan_6m": "6 maanden looptijd"
   },
   "facturation": {
+    "documentsTitle": "Documenten",
+    "documentsRecap": "Overzicht",
+    "documentsNotes": "Honorariumnota's",
+    "documentsCsv": "Spreadsheet",
     "_review": "Conceptvertaling: moet vóór de lancering door een jurist worden gecontroleerd",
     "title": "Opvolging & facturatie",
     "subtitle": "EasyPhysio is gratis voor jou. Je honorarium komt rechtstreeks op je rekening.",
@@ -36,13 +40,13 @@
     "rowTotal": "Totaal voor de patiënt, per maand",
     "patientPaysNote": "Je {amount} komt rechtstreeks op je Stripe-account, met de honorariumnota (note d'honoraires) op jouw naam, alleen in de maanden waarin je het programma bijwerkt ({net} na kaartkosten). EasyPhysio neemt niets van je honorarium. {days} dagen gratis voor de patiënt. Niet vergoed door de Franse nationale zorgverzekering (Assurance Maladie).",
     "connect": {
-      "cardTitle": "Betalingen ontvangen",
+      "cardTitle": "Je honorarium ontvangen",
       "activeTitle": "Betalingen geactiveerd",
-      "activeText": "De abonnementen van je patiënten komen rechtstreeks op je rekening.",
+      "activeText": "Je honorarium komt rechtstreeks op je rekening.",
       "onboardingTitle": "Registratie bezig",
-      "onboardingText": "Rond de registratie bij Stripe af om betalingen te ontvangen.",
+      "onboardingText": "Rond de registratie bij Stripe af om je honorarium te ontvangen.",
       "notStartedTitle": "Betalingen niet geactiveerd",
-      "notStartedText": "Activeer je betaalaccount (Stripe), zodat je patiënten hun abonnement kunnen betalen.",
+      "notStartedText": "Activeer je betaalaccount (Stripe) om je honorarium te ontvangen.",
       "summaryActive": "Geactiveerd",
       "summaryOnboarding": "Bezig",
       "summaryNotStarted": "Te activeren",
@@ -70,6 +74,7 @@
     "verifyError": "Je Stripe-account kan nu niet worden gecontroleerd. Laad deze pagina over een paar minuten opnieuw."
   },
   "documents": {
+    "back": "Terug",
     "_review": "Conceptvertaling: moet vóór de lancering door een jurist worden gecontroleerd",
     "metaTitle": "Facturatiedocumenten",
     "noteTitle": "Honorariumnota (note d'honoraires) nr. {number}",
@@ -144,6 +149,7 @@
     "disputed": "Betaling betwist bij de bank"
   },
   "suivi": {
+    "feeNotes": "Honorariumnota's van je fysio:",
     "getApp": "App downloaden",
     "backToApp": "Terug naar de app",
     "_review": "Conceptvertaling: moet vóór de lancering door een jurist worden gecontroleerd",

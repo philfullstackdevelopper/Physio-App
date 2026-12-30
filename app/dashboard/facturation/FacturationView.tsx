@@ -50,6 +50,9 @@ export default function FacturationView({
   priceSaved = false,
   focusPrice = false,
   payoutsAvailable = true,
+  focusPayments = false,
+  billedMonths = [],
+  inApp = false,
   demo = false,
   offerEnd = null,
 }: {
@@ -57,6 +60,12 @@ export default function FacturationView({
   offerEnd?: string | null;
   /** Arrivée depuis « Premiers pas → Fixer votre prix » : carte ouverte, champ actif. */
   focusPrice?: boolean;
+  /** Arrivée depuis « Activer les paiements » : carte ouverte sur téléphone. */
+  focusPayments?: boolean;
+  /** Mois où un programme a été facturé, du plus récent au plus ancien. */
+  billedMonths?: { period: string; label: string }[];
+  /** Appli mobile : pas de fichier à télécharger. */
+  inApp?: boolean;
   /** Démo (/demo/kine) : le tarif s'affiche, rien n'est enregistré. */
   demo?: boolean;
   /** Stripe peut payer un kiné de ce pays ; sinon programme offert, pas de carte Stripe. */
@@ -257,7 +266,23 @@ export default function FacturationView({
 
           {/* ── Colonne 3 : encaissement ───────────────────────────── */}
           <div className="flex min-w-0 flex-col gap-3">
-            {payoutsAvailable && <ConnectCard status={connectStatus} />}
+            {payoutsAvailable && <ConnectCard status={connectStatus} defaultOpen={focusPayments} />}
+            {billedMonths.length > 0 && (
+              <PhoneFold className={CARD} title={<h2 className="text-base font-semibold text-ink">{t("documentsTitle")}</h2>} summary={billedMonths[0].label}>
+                <ul className="mt-2 max-h-40 divide-y divide-line overflow-y-auto text-xs">
+                  {billedMonths.map((m) => (
+                    <li key={m.period} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2">
+                      <span className="min-w-0 flex-1 text-ink">{m.label}</span>
+                      <Link href={`/documents/honoraires?period=${m.period}&type=recap`} className="font-medium text-brand hover:underline">{t("documentsRecap")}</Link>
+                      <Link href={`/documents/honoraires?period=${m.period}&type=notes`} className="font-medium text-brand hover:underline">{t("documentsNotes")}</Link>
+                      {!inApp && (
+                        <a href={`/documents/honoraires/export?period=${m.period}`} className="font-medium text-brand hover:underline">{t("documentsCsv")}</a>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </PhoneFold>
+            )}
           </div>
         </div>
       </div>
@@ -265,7 +290,7 @@ export default function FacturationView({
   );
 }
 
-function ConnectCard({ status }: { status: ConnectStatus }) {
+function ConnectCard({ status, defaultOpen }: { status: ConnectStatus; defaultOpen: boolean }) {
   const t = useTranslations("billing.facturation.connect");
   const s = {
     active: {
@@ -293,6 +318,7 @@ function ConnectCard({ status }: { status: ConnectStatus }) {
   return (
     <PhoneFold
       className={CARD}
+      defaultOpen={defaultOpen}
       title={<h2 className="text-base font-semibold text-ink">{t("cardTitle")}</h2>}
       summary={<span className={s.titleClass}>{status === "active" ? t("summaryActive") : status === "onboarding" ? t("summaryOnboarding") : t("summaryNotStarted")}</span>}
     >

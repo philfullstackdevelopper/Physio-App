@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/locales";
@@ -35,11 +37,11 @@ export default async function HonorairesDocumentsPage({
   const t = await getTranslations("billing.documents");
 
   if (review) {
-    await requireUser(supabase);
+    const user = await requireUser(supabase);
     const note = await loadFeeNote(supabase, review, locale);
     if (!note) notFound();
     return (
-      <Shell title={t("noteTitle", { number: note.number })}>
+      <Shell back={note.patientId === user.id ? "/patient/suivi" : "/dashboard/facturation"} title={t("noteTitle", { number: note.number })}>
         <FeeNoteSheet note={note} />
       </Shell>
     );
@@ -51,7 +53,7 @@ export default async function HonorairesDocumentsPage({
 
   if (type === "notes") {
     return (
-      <Shell title={t("notesTitle", { period: periodLabel(period, locale) })}>
+      <Shell back="/dashboard/facturation" title={t("notesTitle", { period: periodLabel(period, locale) })}>
         {notes.length === 0 ? (
           <Empty period={period} />
         ) : (
@@ -72,19 +74,25 @@ export default async function HonorairesDocumentsPage({
     .eq("period_start", period)
     .maybeSingle();
   return (
-    <Shell title={t("recapTitle", { period: periodLabel(period, locale) })}>
+    <Shell back="/dashboard/facturation" title={t("recapTitle", { period: periodLabel(period, locale) })}>
       <Recap notes={notes} period={period} invoice={invoice as { amount_cents: number; status: string; patient_count: number } | null} />
     </Shell>
   );
 }
 
-async function Shell({ title, children }: { title: string; children: React.ReactNode }) {
+async function Shell({ title, back, children }: { title: string; back: string; children: React.ReactNode }) {
   const locale = await getLocale();
   const tc = await getTranslations("common");
+  const t = await getTranslations("billing.documents");
   return (
     <main className="min-h-screen bg-app-bg px-4 py-6 print:bg-white print:p-0">
       <div className="mx-auto mb-4 flex max-w-[720px] flex-wrap items-center justify-between gap-3 print:hidden">
-        <h1 className="text-lg font-semibold text-ink">{title}</h1>
+        <h1 className="flex items-center gap-2 text-lg font-semibold text-ink">
+          <Link href={back} aria-label={t("back")} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full hover:bg-surface">
+            <ArrowLeft className="h-5 w-5" strokeWidth={2} />
+          </Link>
+          {title}
+        </h1>
         <PrintButton />
       </div>
       {/* Traduction des mentions légales à faire relire : le français fait foi. */}

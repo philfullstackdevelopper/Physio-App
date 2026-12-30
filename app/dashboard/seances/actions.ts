@@ -69,7 +69,7 @@ export async function createSeance(formData: FormData) {
   // Venu d'une fiche patient (« Créer une séance ») : on y retourne pour
   // attribuer la nouvelle séance. Seule une fiche patient est acceptée.
   const returnTo = String(formData.get("return_to") ?? "");
-  if (/^\/dashboard\/patients\/[0-9a-f-]{36}$/.test(returnTo)) redirect(returnTo);
+  if (/^\/dashboard\/patients\/[0-9a-f-]{36}$/.test(returnTo)) redirect(exerciseIds.length ? `${returnTo}?creee=${data.id}` : returnTo);
   // Sinon : séance composée ici, retour à la liste.
   redirect(exerciseIds.length ? "/dashboard/seances" : `/dashboard/seances/${data.id}`);
 }

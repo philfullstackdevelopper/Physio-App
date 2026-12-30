@@ -1,3 +1,4 @@
+import { periodLabel } from "@/lib/billing/reviewModel";
 import { getTranslations } from "next-intl/server";
 import { FRANCE_PRICING, chargeableKineCents, kinePriceRaisePending, moneyLabel, pricingForCountry, withKinePrice } from "@/lib/billing/patientPlans";
 import { kineFeesAcceptedCents } from "@/lib/db/admin";
@@ -107,9 +108,12 @@ export default async function SuiviPage({
     );
   }
 
+  const notesLocale = (await getLocale()) as Locale;
   const appPhone = phoneFromUserAgent((await headers()).get("user-agent"));
   // Honoraires du kiné refusés ou à valider par la banque : bouton « Payer ».
   const unpaid = await loadUnpaidReviews(supabase, user.id);
+  const { data: billed } = await supabase.from("monthly_reviews").select("id, period").eq("patient_id", user.id).order("period", { ascending: false }).limit(12);
+  const feeNotes = (billed ?? []).map((b) => ({ id: b.id as string, label: periodLabel(b.period as string, notesLocale) }));
   const kineName = (kine?.full_name as string | null) ?? t("kineFallback");
   // Monnaie du pays du kiné + SON tarif (2026-11-19, de 0 à 500).
   const countryPricing = pricingForCountry((kine?.country as string | null) ?? null);
@@ -143,6 +147,7 @@ export default async function SuiviPage({
       kineName={kineName}
       kineReady={kineReady}
       required={required}
+      feeNotes={feeNotes}
       programmeReady={(assignedCount ?? 0) > 0}
       appStep={(await cookies()).has("ep_from_app") ? "return" : appPhone && storeLinks()[appPhone] ? "install" : null}
       paymentNotice={

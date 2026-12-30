@@ -174,6 +174,7 @@
     "add": "Patiënt toevoegen"
   },
   "newPatient": {
+    "sending": "Verzenden",
     "back": "← Mijn patiënten",
     "title": "Patiënt toevoegen",
     "intro": "De patiënt krijgt een e-mail om een wachtwoord aan te maken. Laat het even weten: die komt soms bij ‘Reclame’ of in de spammap terecht.",

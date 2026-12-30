@@ -174,6 +174,7 @@
     "add": "Patient hinzufügen"
   },
   "newPatient": {
+    "sending": "Wird gesendet",
     "back": "← Meine Patienten",
     "title": "Patient hinzufügen",
     "intro": "Der Patient erhält eine E-Mail, um sein Passwort zu erstellen. Sagen Sie ihm Bescheid: Sie landet manchmal im Tab „Werbung“ oder im Spam.",

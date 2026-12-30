@@ -11,6 +11,10 @@
     "plan_6m": "6-month commitment"
   },
   "facturation": {
+    "documentsTitle": "Documents",
+    "documentsRecap": "Summary",
+    "documentsNotes": "Fee notes",
+    "documentsCsv": "Spreadsheet",
     "_review": "Draft translation — needs review by a lawyer before launch",
     "title": "Follow-up & billing",
     "subtitle": "EasyPhysio is free for you. Your fees are paid straight into your account.",
@@ -36,13 +40,13 @@
     "rowTotal": "Total for the patient, per month",
     "patientPaysNote": "Your {amount} is paid directly into your Stripe account, with the fee note (note d'honoraires) in your name, only in months when you update the programme ({net} after card fees). EasyPhysio takes nothing from your fees. {days} days free for the patient. Not reimbursed by the French national health insurance (Assurance Maladie).",
     "connect": {
-      "cardTitle": "Collect payments",
+      "cardTitle": "Receive your fees",
       "activeTitle": "Payments activated",
-      "activeText": "Your patients' plans are paid straight into your account.",
+      "activeText": "Your fees are paid straight into your account.",
       "onboardingTitle": "Sign-up in progress",
-      "onboardingText": "Finish the Stripe sign-up to start collecting payments.",
+      "onboardingText": "Finish the Stripe sign-up to start receiving your fees.",
       "notStartedTitle": "Payments not activated",
-      "notStartedText": "Activate your payment account (Stripe) so your patients can pay for their plan.",
+      "notStartedText": "Activate your payment account (Stripe) to receive your fees.",
       "summaryActive": "Activated",
       "summaryOnboarding": "In progress",
       "summaryNotStarted": "To activate",
@@ -70,6 +74,7 @@
     "verifyError": "Couldn't check your Stripe account right now. Reload this page in a few minutes."
   },
   "documents": {
+    "back": "Back",
     "_review": "Draft translation — needs review by a lawyer before launch",
     "metaTitle": "Billing documents",
     "noteTitle": "Fee note (note d'honoraires) no. {number}",
@@ -144,6 +149,7 @@
     "disputed": "Payment disputed with the bank"
   },
   "suivi": {
+    "feeNotes": "Your physio's fee notes:",
     "getApp": "Get the app",
     "backToApp": "Back to the app",
     "_review": "Draft translation — needs review by a lawyer before launch",

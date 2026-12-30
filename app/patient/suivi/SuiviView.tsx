@@ -55,6 +55,8 @@ export type SuiviViewProps = {
   subscription: SuiviSubscription | null;
   /** Le kiné a déjà attribué au moins une séance (titre du paywall). */
   programmeReady?: boolean;
+  /** Notes d'honoraires du kiné, un lien par mois facturé. */
+  feeNotes?: { id: string; label: string }[];
   /** Après l'activation : revenir dans l'appli (on en vient) ou la télécharger. */
   appStep?: "return" | "install" | null;
   /** Démo : les boutons ne mènent nulle part. */
@@ -113,6 +115,7 @@ export default function SuiviView({
   subscription,
   programmeReady = false,
   appStep = null,
+  feeNotes = [],
   demo = false,
   paymentNotice = null,
   canManageCard = false,
@@ -280,6 +283,16 @@ export default function SuiviView({
                     </SubmitButton>
                   </form>
                 </div>
+              )}
+              {feeNotes.length > 0 && (
+                <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-sm text-muted">
+                  {t("feeNotes")}
+                  {feeNotes.map((n) => (
+                    <Link key={n.id} href={`/documents/honoraires?review=${n.id}`} className="font-medium text-brand hover:underline">
+                      {n.label}
+                    </Link>
+                  ))}
+                </p>
               )}
               {!legacy && (
                 <div className="mt-4 border-t border-line pt-4">
