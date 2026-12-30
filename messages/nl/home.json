@@ -429,7 +429,7 @@
     "metaDescription": "111.384 fysiotherapeuten in Frankrijk op 1 januari 2026, oftewel 161 per 100.000 inwoners. Kaart, tabel per departement en gegevens om te downloaden.",
     "heading": "Hoeveel fysiotherapeuten zijn er in Frankrijk? Cijfers 2026 per departement",
     "intro": "Op 1 januari 2026 werkten er 111.384 fysiotherapeuten in Frankrijk, oftewel 161 per 100.000 inwoners. Maar binnen Europees Frankrijk verschilt de dichtheid een factor vijf, van Seine-Saint-Denis tot Hautes-Alpes.",
-    "updated": "DREES-gegevens gepubliceerd op 2 juli 2026, bevolkingscijfers van Insee op 1 januari 2026. Pagina bijgewerkt op 14 december 2026.",
+    "updated": "DREES-gegevens gepubliceerd op 2 juli 2026, bevolkingscijfers van Insee op 1 januari 2026. Pagina bijgewerkt op 30 december 2026.",
     "fact1Value": "111.384",
     "fact1Label": "werkzame fysio’s op 1 januari 2026",
     "fact2Value": "+32%",
@@ -542,14 +542,14 @@
       "faq3a": "Er wordt geen netto-inkomen per departement gepubliceerd. Het dichtst in de buurt komt het officiële cijfer voor honoraria: gemiddeld € {fees} in 2025, vóór kosten, tegenover € {feesNational} in Frankrijk. Na kosten was dat in 2021 gemiddeld € 51.100 per jaar (DREES, heel Frankrijk).",
       "feesSource": "Honoraria: Franse ziekteverzekering, data.ameli.fr, 2025, gelezen op 30 december 2026."
     },
-    "feesTitle": "How much does a self-employed physio bill in each department?",
-    "feesIntro": "On average {national} euros at standard rates in 2025, before expenses. Eure-et-Loir comes first and Hautes-Alpes last. Eure-et-Loir is also one of the departments with the fewest physios per inhabitant, and Hautes-Alpes has the most.",
+    "feesTitle": "How much does a self-employed physio bill in each département?",
+    "feesIntro": "On average {national} euros at standard rates in 2025, before expenses. Eure-et-Loir comes first and Hautes-Alpes last. Eure-et-Loir is also one of the départements with the fewest physios per inhabitant, and Hautes-Alpes has the most.",
     "feesTop": "The 10 highest",
     "feesLow": "The 10 lowest",
     "colFees": "Average fees (€)",
     "colExtra": "Extra fees (€)",
     "feesNote": "Paris stands apart: 64,816 euros at standard rates, but 29,888 euros in extra fees on average. To go from fees to income, read",
-    "dlFees": "Fees by department (CSV)",
+    "dlFees": "Fees by département (CSV)",
     "srcFees": "French health insurance: fees of self-employed health professionals, 2025"
   },
   "kineCall": {

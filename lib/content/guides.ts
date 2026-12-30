@@ -9957,13 +9957,13 @@ export const GUIDES: Guide[] = [
             },
           },
           {
-            heading: "And in each department?",
+            heading: "And in each département?",
             paragraphs: [
-              "The gap is wider at this scale. Between Eure-et-Loir and Hautes-Alpes there is €50,629 a year in fees. These are the five highest and five lowest departments in 2025, before expenses.",
-              "Yours is not listed? The [figures for every department](/chiffres-kinesitherapeutes) give its fees, its number of physios and its rank.",
+              "The gap is wider at this scale. Between Eure-et-Loir and Hautes-Alpes there is €50,629 a year in fees. These are the five highest and five lowest départements in 2025, before expenses.",
+              "Yours is not listed? The [figures for every département](/chiffres-kinesitherapeutes) give its fees, its number of physios and its rank.",
             ],
             table: {
-              columns: ["Department", "Standard-rate fees", "Extra fees"],
+              columns: ["Département", "Standard-rate fees", "Extra fees"],
               rows: [
                 ["Eure-et-Loir", "€113,563", "€196"],
                 ["Corsica", "€111,230", "€8"],

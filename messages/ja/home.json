@@ -429,7 +429,7 @@
     "metaDescription": "2026年1月1日時点でフランスの理学療法士は111,384人、人口10万人あたり161人。地図、県別の表、ダウンロード用データ。",
     "heading": "フランスの理学療法士は何人？2026年の県別データ",
     "intro": "2026年1月1日時点で、フランスでは111,384人の理学療法士が活動しており、人口10万人あたり161人です。ただし本土内でも、セーヌ＝サン＝ドニ県とオート＝ザルプ県では5倍の開きがあります。",
-    "updated": "DREESが2026年7月2日に公表したデータと、2026年1月1日時点のInseeの人口に基づきます。ページ更新日：2026年12月14日。",
+    "updated": "DREESが2026年7月2日に公表したデータと、2026年1月1日時点のInseeの人口に基づきます。ページ更新日：2026年12月30日。",
     "fact1Value": "111,384人",
     "fact1Label": "2026年1月1日時点で活動している理学療法士",
     "fact2Value": "+32%",
@@ -542,14 +542,14 @@
       "faq3a": "県別の手取り収入は公表されていません。最も近い公式の数字は報酬額で、2025年は経費を引く前で平均{fees}ユーロ、フランス全体では{feesNational}ユーロです。経費を引いた後の収入は、2021年に平均で年51,100ユーロでした（DREES、フランス全体）。",
       "feesSource": "報酬：フランス健康保険、data.ameli.fr、2025年、2026年12月30日閲覧。"
     },
-    "feesTitle": "How much does a self-employed physio bill in each department?",
-    "feesIntro": "On average {national} euros at standard rates in 2025, before expenses. Eure-et-Loir comes first and Hautes-Alpes last. Eure-et-Loir is also one of the departments with the fewest physios per inhabitant, and Hautes-Alpes has the most.",
+    "feesTitle": "How much does a self-employed physio bill in each département?",
+    "feesIntro": "On average {national} euros at standard rates in 2025, before expenses. Eure-et-Loir comes first and Hautes-Alpes last. Eure-et-Loir is also one of the départements with the fewest physios per inhabitant, and Hautes-Alpes has the most.",
     "feesTop": "The 10 highest",
     "feesLow": "The 10 lowest",
     "colFees": "Average fees (€)",
     "colExtra": "Extra fees (€)",
     "feesNote": "Paris stands apart: 64,816 euros at standard rates, but 29,888 euros in extra fees on average. To go from fees to income, read",
-    "dlFees": "Fees by department (CSV)",
+    "dlFees": "Fees by département (CSV)",
     "srcFees": "French health insurance: fees of self-employed health professionals, 2025"
   },
   "kineCall": {

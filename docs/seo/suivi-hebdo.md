@@ -325,3 +325,8 @@ Aucun guide n'avait d'image. Modèle suivi : Ahrefs (l'outil montré à chaque �
 - Changé : liens internes, page /presse, données structurées, plan du site, contrôles quotidiens (72a986d7). Aucun texte de guide.
 - Détail et chiffres de départ : docs/seo/audit-playbook-2026-12-30.md. Réponses des IA : docs/seo/questions-ia.md.
 - À vérifier le 14 et le 30 janvier : /tarifs, comparatif, logiciel gratuit, alternative Physitrack, /fonctionnalites.
+
+## 30/12/2026 (soir) : objectif 100 clics par jour
+- Départ : 80 clics en 28 jours, 3 par jour. Le calcul par sujet est dans docs/seo/objectif-100-clics.md.
+- Changé : honoraires officiels 2025 sur les 100 pages département et la page des chiffres, guide du salaire complété (infirmiers, départements, séances), lien vers ce guide dans le pied de page français.
+- À vérifier : places le 14 janvier, clics le 28 janvier.
