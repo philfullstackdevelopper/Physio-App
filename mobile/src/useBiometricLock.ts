@@ -2,12 +2,17 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AppState } from "react-native";
 import * as LocalAuthentication from "expo-local-authentication";
 import { LOCK_AFTER_MS } from "./config";
+import { TEXTS } from "./texts";
 
 // Verrouillage par Face ID / empreinte (données de santé) : au lancement, puis
 // après LOCK_AFTER_MS en arrière-plan. Seulement si le téléphone a Face ID ou
 // une empreinte enregistrée ; sinon l'appli ne se verrouille pas. Le code du
 // téléphone reste accepté en secours.
-export function useBiometricLock() {
+//
+// `inPrivateArea` : l'écran affiché est-il l'espace du patient ou du kiné ?
+// (null : pas encore su.) Personne de connecté = rien à protéger : pas de verrou
+// devant une invitation, ni juste après la première connexion (2026-12-30).
+export function useBiometricLock(inPrivateArea: boolean | null) {
   const [available, setAvailable] = useState(false);
   const [locked, setLocked] = useState(false);
   const backgroundAt = useRef<number | null>(null);
@@ -32,12 +37,22 @@ export function useBiometricLock() {
 
   const unlock = useCallback(async () => {
     const res = await LocalAuthentication.authenticateAsync({
-      promptMessage: "Déverrouiller EasyPhysio",
-      cancelLabel: "Annuler",
-      fallbackLabel: "Utiliser le code",
+      promptMessage: TEXTS.unlockPrompt,
+      cancelLabel: TEXTS.cancel,
+      fallbackLabel: TEXTS.useCode,
     });
     if (res.success) setLocked(false);
   }, []);
 
-  return { locked: available && locked, unlock };
+  useEffect(() => {
+    if (inPrivateArea === false) setLocked(false);
+  }, [inPrivateArea]);
+
+  // Face ID se lance tout seul ; le bouton ne sert que si on l'a refusé.
+  const visible = available && locked && inPrivateArea === true;
+  useEffect(() => {
+    if (visible && AppState.currentState === "active") void unlock();
+  }, [visible, unlock]);
+
+  return { locked: visible, unlock };
 }

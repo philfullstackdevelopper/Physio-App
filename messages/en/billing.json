@@ -144,6 +144,7 @@
     "disputed": "Payment disputed with the bank"
   },
   "suivi": {
+    "getApp": "Get the app",
     "backToApp": "Back to the app",
     "_review": "Draft translation — needs review by a lawyer before launch",
     "kineFallback": "your physio",
@@ -233,6 +234,8 @@
     "trialLine": "Nothing is charged during the {days}-day trial: reminder on {reminder}, first payment on {first}, cancel any time until then."
   },
   "appAccess": {
+    "emailLimited": "You’ve already asked for several emails. The last one still works.",
+    "emailNotYet": "Not active yet. Open the link in the email, then come back here.",
     "waitText": "Your sign-up is complete. Your programme will appear here as soon as your physio has chosen it.",
     "emailTitle": "Last step: check your email",
     "emailText": "Your programme is ready. We’re sending what you need to activate your access to {email}. Come back here afterwards.",

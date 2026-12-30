@@ -144,6 +144,7 @@
     "disputed": "Zahlung bei der Bank angefochten"
   },
   "suivi": {
+    "getApp": "App herunterladen",
     "backToApp": "Zurück zur App",
     "_review": "Draft translation: needs review by a lawyer before launch",
     "kineFallback": "Ihr Physio",
@@ -233,6 +234,8 @@
     "trialLine": "Während der {days}-tägigen Testphase wird nichts abgebucht: Erinnerung am {reminder}, erste Zahlung am {first}, bis dahin jederzeit kündbar."
   },
   "appAccess": {
+    "emailLimited": "Sie haben bereits mehrere E-Mails angefordert. Die letzte ist noch gültig.",
+    "emailNotYet": "Noch nicht aktiv. Öffnen Sie den Link in der E-Mail und kommen Sie dann zurück.",
     "waitText": "Ihre Registrierung ist abgeschlossen. Ihr Programm erscheint hier, sobald Ihr Physio es ausgewählt hat.",
     "emailTitle": "Letzter Schritt: Prüfen Sie Ihre E-Mails",
     "emailText": "Ihr Programm ist bereit. Wir senden Ihnen an {email}, was Sie zum Aktivieren Ihres Zugangs brauchen. Kommen Sie danach hierher zurück.",

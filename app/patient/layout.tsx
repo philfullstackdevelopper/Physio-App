@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { CalendarClock, Info } from "lucide-react";
+import { ArrowLeft, CalendarClock, Info } from "lucide-react";
 import { headers } from "next/headers";
 import { getLocale, getTranslations } from "next-intl/server";
 import { parisDateLabel } from "@/lib/billing/patientPlans";
@@ -90,7 +90,21 @@ async function PatientLayoutInner({ children }: { children: React.ReactNode }) {
   const mustAcceptFollowUp = gate.mustSubscribe;
   if (mustAcceptFollowUp && gate.healthConsent && !onSuiviPath && !onAccountPage && !onOnboardingPath) redirect(SUIVI_PATH);
   // Écran de suivi ou questionnaire avant l'accès : plein écran, sans la barre d'onglets.
-  if (mustAcceptFollowUp) return <>{children}</>;
+  if (mustAcceptFollowUp) {
+    if (!onAccountPage) return <>{children}</>;
+    // Paramètres ouverts avant l'accès : sans barre d'onglets, l'appli n'avait
+    // aucun moyen d'en sortir (audit du 2026-12-30).
+    const tBack = await getTranslations("patient.compte");
+    return (
+      <div className="min-h-dvh bg-app-bg max-sm:bg-phone-bg">
+        <Link href={SUIVI_PATH} className="inline-flex items-center gap-1.5 px-4 pb-1 pt-[calc(0.75rem+env(safe-area-inset-top))] text-sm font-medium text-brand sm:px-8">
+          <ArrowLeft className="h-4 w-4" strokeWidth={2} />
+          {tBack("backBeforeAccess")}
+        </Link>
+        {children}
+      </div>
+    );
+  }
 
   // Onboarding renders full-bleed, its own step-wizard layout — the real nav
   // only makes sense once there's a real profile to navigate around

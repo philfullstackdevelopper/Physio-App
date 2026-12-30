@@ -11,6 +11,7 @@
     "notConfigured": "Votre praticien n'a pas encore configuré votre programme. Revenez bientôt !"
   },
   "compte": {
+    "backBeforeAccess": "Retour",
     "title": "Paramètres",
     "subtitle": "Gérez votre compte, votre suivi et vos données.",
     "myAccount": "Mon compte",

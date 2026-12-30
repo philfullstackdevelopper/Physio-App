@@ -140,6 +140,7 @@
     "disputed": "Paiement contesté auprès de la banque"
   },
   "suivi": {
+    "getApp": "Télécharger l’appli",
     "backToApp": "Revenir dans l’appli",
     "kineFallback": "votre kiné",
     "kineFallbackCap": "Votre kiné",
@@ -227,6 +228,8 @@
     "trialLine": "Rien n'est prélevé pendant les {days} jours d'essai : rappel le {reminder}, premier paiement le {first}, annulable d'ici là."
   },
   "appAccess": {
+    "emailLimited": "Vous avez déjà demandé plusieurs e-mails. Le dernier reçu reste valable.",
+    "emailNotYet": "Pas encore actif. Ouvrez le lien reçu par e-mail, puis revenez ici.",
     "waitText": "Votre inscription est terminée. Votre programme s’affichera ici dès que votre kiné l’aura choisi.",
     "emailTitle": "Dernière étape : consultez vos e-mails",
     "emailText": "Votre programme est prêt. Nous vous envoyons à {email} de quoi activer votre accès. Revenez ensuite ici.",

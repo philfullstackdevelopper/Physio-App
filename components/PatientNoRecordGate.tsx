@@ -5,6 +5,7 @@ import { SignOutButton } from "@clerk/nextjs";
 import { getTranslations } from "next-intl/server";
 import LoginExerciseShowcase from "@/components/LoginExerciseShowcase";
 import SubmitButton from "@/components/SubmitButton";
+import UrlError from "@/components/UrlError";
 import { deleteOrphanIdentity } from "@/app/patient/compte/actions";
 
 // Shown in place of every /patient/* page (onboarding included) when this
@@ -45,6 +46,8 @@ export default async function PatientNoRecordGate({ email }: { email: string }) 
                 b: (c) => <span className="ph-no-capture break-all font-medium text-slate-700">{c}</span>,
               })}
             </p>
+
+            <UrlError />
 
             <SignOutButton redirectUrl="/login">
               <button

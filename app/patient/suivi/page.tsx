@@ -22,7 +22,7 @@ import { loadUnpaidReviews } from "@/lib/billing/feeNotes";
 import SuiviView from "./SuiviView";
 import AppAccessNotice from "./AppAccessNotice";
 import ReviewPaymentNotice from "./ReviewPaymentNotice";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { nativeAppPlatform } from "@/lib/app/nativeAppServer";
 import { phoneFromUserAgent, storeLinks } from "@/lib/app/storeLinks";
 
@@ -144,7 +144,7 @@ export default async function SuiviPage({
       kineReady={kineReady}
       required={required}
       programmeReady={(assignedCount ?? 0) > 0}
-      appInstallable={!!appPhone && !!storeLinks()[appPhone]}
+      appStep={(await cookies()).has("ep_from_app") ? "return" : appPhone && storeLinks()[appPhone] ? "install" : null}
       paymentNotice={
         unpaid.length > 0 || priceNotice ? (
           <div className="space-y-3">

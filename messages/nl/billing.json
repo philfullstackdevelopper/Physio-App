@@ -144,6 +144,7 @@
     "disputed": "Betaling betwist bij de bank"
   },
   "suivi": {
+    "getApp": "App downloaden",
     "backToApp": "Terug naar de app",
     "_review": "Conceptvertaling: moet vóór de lancering door een jurist worden gecontroleerd",
     "kineFallback": "je fysio",
@@ -233,6 +234,8 @@
     "trialLine": "Tijdens de proefperiode van {days} dagen wordt niets afgeschreven: herinnering op {reminder}, eerste betaling op {first}, tot dan altijd opzegbaar."
   },
   "appAccess": {
+    "emailLimited": "Je hebt al meerdere e-mails aangevraagd. De laatste werkt nog.",
+    "emailNotYet": "Nog niet actief. Open de link in de e-mail en kom dan hier terug.",
     "waitText": "Je inschrijving is voltooid. Je programma verschijnt hier zodra je fysio het heeft gekozen.",
     "emailTitle": "Laatste stap: bekijk je e-mail",
     "emailText": "Je programma staat klaar. We sturen naar {email} wat je nodig hebt om je toegang te activeren. Kom daarna hier terug.",

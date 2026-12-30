@@ -1,3 +1,4 @@
+import SubmitButton from "@/components/SubmitButton";
 import Link from "@/components/AppLink";
 import { AlertTriangle, ArrowRight, CheckCircle2, ChevronRight, CreditCard, Download, LogOut, ShieldCheck, Trash2, User } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -151,13 +152,10 @@ export default function CompteView({
                   required
                   className="w-full min-w-0 rounded-lg border border-line bg-surface px-3 py-2 text-base text-ink sm:text-sm focus:border-danger focus:outline-none focus:ring-2 focus:ring-danger-soft sm:max-w-xs"
                 />
-                <button
-                  type="submit"
-                  className="shrink-0 rounded-full bg-danger px-4 py-2 text-sm font-medium text-white hover:brightness-95"
-                >
+                <SubmitButton className="shrink-0 rounded-full bg-danger px-4 py-2 text-sm font-medium text-white hover:brightness-95">
                   <span className="sm:hidden">{t("delete")}</span>
                   <span className="hidden sm:inline">{t("deleteAccount")}</span>
-                </button>
+                </SubmitButton>
               </form>
             </div>
           </div>
@@ -299,9 +297,7 @@ function PhoneSettings({
                 required
                 className="w-full min-w-0 rounded-lg border border-line bg-surface px-3 py-2 text-base text-ink focus:border-danger focus:outline-none focus:ring-2 focus:ring-danger-soft"
               />
-              <button type="submit" className="shrink-0 rounded-full bg-danger px-4 py-2 text-sm font-medium text-white">
-                {t("delete")}
-              </button>
+              <SubmitButton className="shrink-0 rounded-full bg-danger px-4 py-2 text-sm font-medium text-white">{t("delete")}</SubmitButton>
             </form>
           </div>
         </details>

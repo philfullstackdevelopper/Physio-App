@@ -14,10 +14,10 @@ import { createRateLimiter } from "@/lib/rateLimit";
 const limiter = createRateLimiter({ limit: 3, windowMs: 60 * 60_000 });
 const ORIGIN = process.env.NEXT_PUBLIC_SITE_URL || "https://easyphysio.fr";
 
-export async function sendAccessEmail(): Promise<{ ok: boolean }> {
+export async function sendAccessEmail(): Promise<{ ok: boolean; limited?: boolean }> {
   const gate = await loadPatientGate();
   if (gate.readFailed || !gate.healthConsent || !gate.mustSubscribe || !gate.programmeReady) return { ok: false };
-  if (!limiter.allow(gate.user.id)) return { ok: false };
+  if (!limiter.allow(gate.user.id)) return { ok: false, limited: true };
 
   const supabase = await createClient();
   const [{ data: patient }, { data: sub, error }, used] = await Promise.all([

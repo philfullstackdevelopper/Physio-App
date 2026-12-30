@@ -9,7 +9,7 @@ import { discardReservedAppUser, joinLinkKine, joinLinkPendingPatientName, joinP
 import { instructorIdFromJoinCode } from "@/lib/patient/joinLink";
 import { invitePatient } from "@/lib/patient/invitation";
 import { clientIp, createRateLimiter } from "@/lib/rateLimit";
-import { JOIN_EMAIL_COOKIE, JOIN_HONEYPOT_FIELD } from "./shared";
+import { JOIN_DRAFT_COOKIE, JOIN_EMAIL_COOKIE, JOIN_HONEYPOT_FIELD } from "./shared";
 import { alertPatient } from "@/lib/alerts/discord";
 
 // Le patient a scanné le QR code de son kiné (Philippe, 2026-11-04). Même
@@ -32,19 +32,19 @@ const ipLimiter = createRateLimiter({ limit: 8, windowMs: 10 * 60 * 1000 });
 export async function joinViaLink(code: string, formData: FormData) {
   const t = await getTranslations("auth.join.errors");
   const page = `/rejoindre/${encodeURIComponent(code)}`;
-  const back = (msg: string) => redirect(`${page}?error=${encodeURIComponent(msg)}`);
+  // En cas d'erreur, le nom et l'e-mail déjà tapés reviennent dans le formulaire.
+  const cookie = { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/rejoindre", maxAge: 10 * 60 } as const;
+  const jar = await cookies();
+  const back = (msg: string) => {
+    const draft = ["full_name", "email"].map((k) => String(formData.get(k) ?? "").trim().slice(0, 254));
+    jar.set(JOIN_DRAFT_COOKIE, JSON.stringify(draft), cookie);
+    redirect(`${page}?error=${encodeURIComponent(msg)}`);
+  };
   // L'adresse e-mail ne passe jamais dans l'adresse de la page (historique du
   // navigateur, journaux) : un cookie de quelques minutes, lu par la page.
   const done = async (email: string | null) => {
-    if (email) {
-      (await cookies()).set(JOIN_EMAIL_COOKIE, email, {
-        httpOnly: true,
-        sameSite: "lax",
-        secure: process.env.NODE_ENV === "production",
-        path: "/rejoindre",
-        maxAge: 10 * 60,
-      });
-    }
+    jar.delete({ name: JOIN_DRAFT_COOKIE, path: "/rejoindre" });
+    if (email) jar.set(JOIN_EMAIL_COOKIE, email, cookie);
     redirect(`${page}?ok=1`);
   };
 

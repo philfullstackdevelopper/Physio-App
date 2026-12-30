@@ -32,3 +32,11 @@ export function opensInApp(rawUrl: string): boolean {
     return false;
   }
 }
+
+const sitePath = (url: string) => /^https?:\/\/(?:www\.)?easyphysio\.fr(\/[^?#]*)?/.exec(url)?.[1] ?? "";
+
+/** Espace d'une personne connectée : protégé par Face ID / l'empreinte. */
+export const isPrivatePage = (url: string) => /^\/(patient|dashboard|documents|admin)(\/|$)/.test(sitePath(url));
+
+/** Page où personne n'est encore connecté. */
+export const isSignedOutPage = (url: string) => /^\/(login|signup|forgot-password|invitation|rejoindre)(\/|$)/.test(sitePath(url));

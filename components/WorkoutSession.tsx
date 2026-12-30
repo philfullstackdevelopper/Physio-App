@@ -890,8 +890,12 @@ export default function WorkoutSession({
           </p>
         )}
 
+        {/* Une note écrite mais pas envoyée part avec la personne (2026-12-30). */}
         <Link
           href="/patient"
+          onClick={() => {
+            if (note.trim() && !fbSent && !fbBusy) void saveFeeling();
+          }}
           className="mt-4 block rounded-xl border border-slate-300 py-3 font-medium text-slate-700 hover:bg-slate-50"
         >
           {t("backHome")}

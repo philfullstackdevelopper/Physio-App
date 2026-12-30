@@ -11,6 +11,7 @@
     "notConfigured": "Your physio hasn't set up your programme yet. Check back soon!"
   },
   "compte": {
+    "backBeforeAccess": "Back",
     "_review": "Draft translation of billing wording — needs review by a lawyer before launch",
     "title": "Settings",
     "subtitle": "Manage your account, your follow-up and your data.",

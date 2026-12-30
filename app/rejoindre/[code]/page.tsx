@@ -8,7 +8,7 @@ import { joinLinkKine } from "@/lib/db/admin";
 import { instructorIdFromJoinCode } from "@/lib/patient/joinLink";
 import { canInvitePatients } from "@/lib/launch";
 import { joinViaLink } from "./actions";
-import { JOIN_EMAIL_COOKIE, JOIN_HONEYPOT_FIELD } from "./shared";
+import { JOIN_DRAFT_COOKIE, JOIN_EMAIL_COOKIE, JOIN_HONEYPOT_FIELD } from "./shared";
 import { cookies } from "next/headers";
 
 // Page ouverte en scannant le QR code d'un kiné, ou par son lien (Philippe,
@@ -65,7 +65,15 @@ export default async function JoinPage({
   const kineName = kine?.full_name ?? null;
   const t = await getTranslations("auth.join");
   const tShared = await getTranslations("auth.shared");
-  const STEPS = [t("stepEmail"), t("stepPassword"), t("stepProgramme")];
+  let draft: string[] = [];
+  if (sp.error) {
+    try {
+      const v: unknown = JSON.parse((await cookies()).get(JOIN_DRAFT_COOKIE)?.value ?? "[]");
+      if (Array.isArray(v)) draft = v.map(String);
+    } catch {
+      // Cookie illisible : formulaire vide.
+    }
+  }
 
   return (
     <main className="relative min-h-dvh bg-[#f6f8fd]">
@@ -117,19 +125,6 @@ export default async function JoinPage({
                   {t("subtitle")}
                 </p>
 
-                {/* Les trois étapes, pour savoir où l'on va. */}
-                <ol className="mt-4 flex items-center gap-2 text-xs font-medium text-slate-500">
-                  {STEPS.map((s, i) => (
-                    <li key={s} className="flex items-center gap-2 whitespace-nowrap">
-                      <span className={`flex h-5 w-5 items-center justify-center rounded-full text-[11px] ${i === 0 ? "bg-blue-600 text-white" : "bg-slate-200 text-slate-600"}`}>
-                        {i + 1}
-                      </span>
-                      <span className={i === 0 ? "text-slate-900" : ""}>{s}</span>
-                      {i < STEPS.length - 1 && <span className="h-px w-3 bg-slate-300" />}
-                    </li>
-                  ))}
-                </ol>
-
                 {!open && (
                   <p className="mt-5 flex items-start gap-2 rounded-xl border border-blue-100 bg-blue-50 p-3.5 text-sm text-slate-700">
                     <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-blue-700" strokeWidth={1.75} />
@@ -155,11 +150,11 @@ export default async function JoinPage({
                   <fieldset disabled={!open} className="space-y-3.5 disabled:opacity-50">
                     <label className="block text-sm font-medium text-slate-700">
                       {t("fullName")}
-                      <input name="full_name" type="text" required autoComplete="name" className={field} />
+                      <input name="full_name" type="text" required defaultValue={draft[0]} autoComplete="name" className={field} />
                     </label>
                     <label className="block text-sm font-medium text-slate-700">
                       {t("email")}
-                      <input name="email" type="email" required autoComplete="email" inputMode="email" className={field} />
+                      <input name="email" type="email" required defaultValue={draft[1]} autoComplete="email" inputMode="email" className={field} />
                     </label>
                     <SubmitButton
                       pendingText={t("sending")}

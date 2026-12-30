@@ -1,4 +1,5 @@
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { TEXTS } from "./texts";
 
 // Écrans natifs de l'appli, aux couleurs du site (app/globals.css) : hors
 // connexion, et verrouillé (Face ID / empreinte).
@@ -23,9 +24,9 @@ function Card({ title, text, action, onPress }: { title: string; text: string; a
 export function OfflineScreen({ onRetry }: { onRetry: () => void }) {
   return (
     <Card
-      title="Pas de connexion"
-      text="EasyPhysio a besoin d'Internet pour afficher votre programme. Vérifiez votre Wi-Fi ou vos données mobiles."
-      action="Réessayer"
+      title={TEXTS.offlineTitle}
+      text={TEXTS.offlineText}
+      action={TEXTS.retry}
       onPress={onRetry}
     />
   );
@@ -34,9 +35,9 @@ export function OfflineScreen({ onRetry }: { onRetry: () => void }) {
 export function LockScreen({ onUnlock }: { onUnlock: () => void }) {
   return (
     <Card
-      title="EasyPhysio est verrouillé"
-      text="Vos données de santé sont protégées. Déverrouillez avec Face ID, votre empreinte ou le code du téléphone."
-      action="Déverrouiller"
+      title={TEXTS.lockTitle}
+      text={TEXTS.lockText}
+      action={TEXTS.unlock}
       onPress={onUnlock}
     />
   );

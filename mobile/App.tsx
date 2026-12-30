@@ -9,7 +9,7 @@ import NetInfo from "@react-native-community/netinfo";
 import { WebView, type WebViewMessageEvent, type WebViewNavigation } from "react-native-webview";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 import { START_URL, USER_AGENT_MARK } from "./src/config";
-import { opensInApp, toSiteUrl } from "./src/links";
+import { isPrivatePage, isSignedOutPage, opensInApp, toSiteUrl } from "./src/links";
 import { getPushToken, notificationUrl } from "./src/push";
 import { useBiometricLock } from "./src/useBiometricLock";
 import { LockScreen, OfflineScreen } from "./src/Screens";
@@ -29,7 +29,8 @@ function Shell() {
   const [canGoBack, setCanGoBack] = useState(false);
   const pushToken = useRef<string | null>(null);
   const askedPush = useRef(false);
-  const { locked, unlock } = useBiometricLock();
+  const [inPrivateArea, setInPrivateArea] = useState<boolean | null>(null);
+  const { locked, unlock } = useBiometricLock(inPrivateArea);
 
   const open = useCallback((raw: string | null | undefined) => {
     const target = toSiteUrl(raw);
@@ -128,7 +129,12 @@ function Shell() {
           if (opensInApp(target)) setUrl(target);
           else WebBrowser.openBrowserAsync(target).catch(() => {});
         }}
-        onNavigationStateChange={(s: WebViewNavigation) => setCanGoBack(s.canGoBack)}
+        onNavigationStateChange={(s: WebViewNavigation) => {
+          setCanGoBack(s.canGoBack);
+          // Page de passage (/apres-connexion, Clerk…) : on ne sait pas encore.
+          if (isPrivatePage(s.url)) setInPrivateArea(true);
+          else if (isSignedOutPage(s.url)) setInPrivateArea(false);
+        }}
         onLoadEnd={() => SplashScreen.hideAsync().catch(() => {})}
         onError={() => {
           setOffline(true);

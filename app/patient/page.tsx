@@ -12,6 +12,7 @@ import PatientHomeView, { type ProgrammeCard } from "@/components/PatientHomeVie
 import { loadUnpaidReviews } from "@/lib/billing/feeNotes";
 import { nativeAppPlatform } from "@/lib/app/nativeAppServer";
 import ReviewPaymentNotice from "./suivi/ReviewPaymentNotice";
+import { pricingForCountry } from "@/lib/billing/patientPlans";
 
 // Philippe, 2026-09-08: Accueil is now the week-by-week programme browser
 // (moved here from /patient/programme, which is now reserved for "what's
@@ -144,10 +145,12 @@ export default async function PatientDashboard() {
   );
   if (native || unpaid.length === 0) return view;
   const tSuivi = await getTranslations("billing.suivi");
+  const { data: mine } = await supabase.from("patients").select("instructors ( full_name, country )").eq("id", user.id).maybeSingle();
+  const kine = mine?.instructors as unknown as { full_name: string | null; country: string | null } | null;
   return (
     <>
       <div className="px-4 pt-3 sm:px-8 sm:pt-5">
-        <ReviewPaymentNotice reviews={unpaid} kineName={tSuivi("kineFallback")} />
+        <ReviewPaymentNotice reviews={unpaid} kineName={kine?.full_name ?? tSuivi("kineFallback")} pricing={pricingForCountry(kine?.country ?? null) ?? undefined} />
       </div>
       {view}
     </>

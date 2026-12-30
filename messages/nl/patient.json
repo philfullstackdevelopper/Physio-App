@@ -11,6 +11,7 @@
     "notConfigured": "Je fysio heeft je programma nog niet ingesteld. Kijk snel weer!"
   },
   "compte": {
+    "backBeforeAccess": "Terug",
     "_review": "Conceptvertaling van de betaalteksten: moet vóór de lancering door een jurist worden gecontroleerd",
     "title": "Instellingen",
     "subtitle": "Beheer je account, je opvolging en je gegevens.",

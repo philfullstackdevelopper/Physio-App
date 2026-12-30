@@ -55,8 +55,8 @@ export type SuiviViewProps = {
   subscription: SuiviSubscription | null;
   /** Le kiné a déjà attribué au moins une séance (titre du paywall). */
   programmeReady?: boolean;
-  /** Téléphone dont le magasin propose l'appli : après l'activation, on y retourne. */
-  appInstallable?: boolean;
+  /** Après l'activation : revenir dans l'appli (on en vient) ou la télécharger. */
+  appStep?: "return" | "install" | null;
   /** Démo : les boutons ne mènent nulle part. */
   demo?: boolean;
   /** Honoraires du kiné à régler par le patient (ReviewPaymentNotice), s'il y en a. */
@@ -112,7 +112,7 @@ export default function SuiviView({
   required = false,
   subscription,
   programmeReady = false,
-  appInstallable = false,
+  appStep = null,
   demo = false,
   paymentNotice = null,
   canManageCard = false,
@@ -216,9 +216,9 @@ export default function SuiviView({
             </a>
           </p>
         )}
-        {sp.ok === "1" && appInstallable && (
-          <a href="easyphysio://patient" className="mt-3 flex justify-center rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-white">
-            {t("backToApp")}
+        {sp.ok === "1" && appStep && (
+          <a href={appStep === "return" ? "easyphysio://patient" : "/patient/appli"} className="mt-3 flex justify-center rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-white">
+            {appStep === "return" ? t("backToApp") : t("getApp")}
           </a>
         )}
         {sp.attente === "1" && (

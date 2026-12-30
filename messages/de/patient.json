@@ -11,6 +11,7 @@
     "notConfigured": "Ihr Physio hat Ihr Programm noch nicht eingerichtet. Schauen Sie bald wieder vorbei!"
   },
   "compte": {
+    "backBeforeAccess": "Zurück",
     "_review": "Draft translation of billing wording: needs review by a lawyer before launch",
     "title": "Einstellungen",
     "subtitle": "Konto, Betreuung und Daten verwalten.",

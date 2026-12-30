@@ -46,7 +46,7 @@ export default function AppAccessNotice({
               : t("waitText")}
         </p>
         {!active && programmeReady && (
-          <AccessEmailStep labels={{ sent: t("emailSent"), failed: t("emailFailed"), resend: t("emailResend"), sending: t("emailSending"), done: t("emailDone") }} />
+          <AccessEmailStep email={email} labels={{ sent: t("emailSent"), failed: t("emailFailed"), limited: t("emailLimited"), notYet: t("emailNotYet"), resend: t("emailResend"), sending: t("emailSending"), done: t("emailDone") }} />
         )}
         <div className={`flex flex-col gap-2 ${!active && programmeReady ? "mt-2" : "mt-5"}`}>
           {(active || !programmeReady) && (

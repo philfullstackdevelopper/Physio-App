@@ -11,9 +11,8 @@ export async function generateMetadata() {
   return { title: t("metaTitle") };
 }
 
-// Dernier écran de l'inscription sur le site (après le profil) : propose
-// l'appli. Inscription et paiement se font sur le site, jamais dans l'appli
-// (règles d'Apple) ; ensuite le patient s'y connecte avec le même compte.
+// Après l'activation de l'accès dans le navigateur (SuiviView, `appStep`) :
+// propose l'appli ; le patient s'y connecte avec le même compte.
 // Sans appli dans son magasin (lib/app/storeLinks.ts), ou déjà dans l'appli :
 // directement le programme.
 export default async function PatientAppPage() {
