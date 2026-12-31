@@ -9,7 +9,10 @@ import GuideTool from "@/components/GuideTools";
 import EmbedCode from "@/components/EmbedCode";
 import CotationTable from "@/components/CotationTable";
 import PatientPriceTable from "@/components/PatientPriceTable";
+import AuthorPhoto from "@/components/AuthorPhoto";
 import JsonLd from "@/components/JsonLd";
+import { EXERCISE_PAGES } from "@/lib/content/exercisePages";
+import { AUTHOR } from "@/lib/seo/author";
 import { GUIDES, findGuide } from "@/lib/content/guides";
 import { guideText } from "@/lib/content/guideText";
 import { CompareTable, GuideBullets, RichText } from "@/components/GuideText";
@@ -27,9 +30,6 @@ import { bilingualAlternates, localizedHref } from "@/lib/i18n/localizedPaths";
 // home.json, home.guides). Même habillage que l'accueil.
 
 type Props = { params: Promise<{ slug: string }> };
-
-/** Auteur des guides (identique à l'auteur des données Article, lib/seo/structuredData.ts). */
-const AUTHOR = "Philippe Maupain";
 
 /** Ancre d'un intertitre : « Qui paie ? » → « qui-paie » (menu « Sur cette page »). */
 const anchor = (heading: string) =>
@@ -139,12 +139,15 @@ export default async function GuidePage({ params }: Props) {
                 <span>{guide.audience === "kine" ? t("forKine") : t("forPatient")}</span>
               </nav>
               <h1 className="font-display mt-4 text-balance text-[2rem] font-semibold leading-[1.1] tracking-[-0.025em] text-slate-900 sm:text-[2.35rem] lg:text-[2.6rem]">{text.title}</h1>
-              <p className="mt-5 text-sm text-slate-500">
-                {t.rich("byline", {
-                  name: AUTHOR,
-                  link: (c) => <Link href={localizedHref("/a-propos", locale)} className="underline underline-offset-4 hover:text-slate-900">{c}</Link>,
-                })}. {t("updated", { date: updated })}
-              </p>
+              <div className="mt-5 flex items-center gap-3 text-sm text-slate-500">
+                <AuthorPhoto size={40} />
+                <p>
+                  {t.rich("byline", {
+                    name: AUTHOR.name,
+                    link: (c) => <Link href={localizedHref(`/a-propos#${AUTHOR.anchor}`, locale)} className="underline underline-offset-4 hover:text-slate-900">{c}</Link>,
+                  })}. {t("updated", { date: updated })}
+                </p>
+              </div>
             </div>
             <GuideFigure slug={slug} className="hidden w-full md:block" />
           </div>
@@ -232,12 +235,15 @@ export default async function GuidePage({ params }: Props) {
             )}
           </div>
 
-          <aside className="mt-10 border-t border-line pt-6 text-[0.95rem] leading-relaxed text-slate-600">
-            <p className="font-semibold text-slate-900">{t("authorTitle")}</p>
-            <p className="mt-1.5">
-              {t("authorBody", { name: AUTHOR })}{" "}
-              <Link href={localizedHref("/a-propos", locale)} className="text-blue-600 underline-offset-4 hover:underline">{t("authorMore")}</Link>
-            </p>
+          <aside className="mt-10 flex gap-5 border-t border-line pt-6 text-[0.95rem] leading-relaxed text-slate-600">
+            <AuthorPhoto size={72} className="max-sm:hidden" />
+            <div>
+              <p className="font-semibold text-slate-900">{t("authorTitle")}</p>
+              <p className="mt-1.5">
+                {t("authorBody", { name: AUTHOR.name })}{" "}
+                <Link href={localizedHref(`/a-propos#${AUTHOR.anchor}`, locale)} className="text-blue-600 underline-offset-4 hover:underline">{t("authorMore")}</Link>
+              </p>
+            </div>
           </aside>
         </article>
 
@@ -285,6 +291,18 @@ export default async function GuidePage({ params }: Props) {
                   {choose.map((c) => (
                     <li key={c.href}>
                       <Link href={localizedHref(c.href, locale)} className="text-blue-600 underline-offset-4 hover:underline">{c.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {locale === "fr" && guide.audience === "patient" && (
+              <>
+                <h3 className="font-semibold text-slate-900">Exercices expliqués en vidéo</h3>
+                <ul className="mb-5 mt-3 grid gap-x-10 gap-y-2.5 sm:grid-cols-3">
+                  {EXERCISE_PAGES.map((e) => (
+                    <li key={e.slug}>
+                      <Link href={`/exercices/${e.slug}`} prefetch={false} className="text-blue-600 underline-offset-4 hover:underline">{e.name}</Link>
                     </li>
                   ))}
                 </ul>

@@ -22,6 +22,8 @@ const COLUMNS = [
       { href: "/tarifs", label: "pricing" },
       { href: "/a-propos", label: "about" },
       { href: "/guides", label: "guides" },
+      // Fiches d'exercices en vidéo (2026-12-31), en français seulement.
+      { href: "/exercices", label: "exercises" },
       { href: "/fiches-patients", label: "handouts" },
       { href: "/presse", label: "press" },
       // Démo sans compte : liée depuis toutes les pages publiques (SEO, 2026-11-25).
@@ -117,7 +119,7 @@ export default function SiteFooter() {
               {t(`columns.${col.title}`)}
             </p>
             <ul className="mt-4 space-y-2.5">
-              {col.links.filter((l) => l.label !== "hub" || locale === "fr" || locale === "en").map((l) => (
+              {col.links.filter((l) => (l.label !== "hub" || locale === "fr" || locale === "en") && (l.label !== "exercises" || locale === "fr")).map((l) => (
                 <li key={l.label}>
                   <Link
                     href={localizedHref(l.href, locale)}

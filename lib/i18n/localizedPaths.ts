@@ -89,12 +89,13 @@ export function isLocalizablePath(path: string): boolean {
 
 /**
  * Adresse dont la page doit toujours s'afficher en français (proxy.ts) : celles
- * qui ont une jumelle anglaise, et les pages par pays francophone. Pas les
+ * qui ont une jumelle anglaise, les pages par pays francophone et les fiches
+ * d'exercices (français seulement pour l'instant). Pas les
  * calculateurs intégrés ailleurs (/embed), qui suivent la langue du lecteur.
  */
 export function isFrenchAddress(path: string): boolean {
   if (path.startsWith("/embed/") || path.startsWith("/home-exercise-software/")) return false;
-  return isLocalizablePath(path) || path.startsWith("/logiciel-exercices-kine/");
+  return isLocalizablePath(path) || path.startsWith("/logiciel-exercices-kine/") || path === "/exercices" || path.startsWith("/exercices/");
 }
 
 /** Ancienne adresse anglaise (slug français) → nouvelle ; null sinon. */

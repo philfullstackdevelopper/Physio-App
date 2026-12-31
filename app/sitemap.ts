@@ -4,6 +4,7 @@ import { GUIDES } from "@/lib/content/guides";
 import { COUNTRY_PAGES, COUNTRY_PATH } from "@/lib/content/countryPages";
 import { LOCAL_PAGES } from "@/lib/content/local";
 import { COUNTRY_PAGES_FR, COUNTRY_PATH_FR } from "@/lib/content/countryPagesFr";
+import { EXERCISE_PAGES } from "@/lib/content/exercisePages";
 import { DEPS, depSlug } from "@/lib/content/kineStats";
 import { countryLanguages } from "@/lib/content/countryAlternates";
 import { bilingualAlternates } from "@/lib/i18n/localizedPaths";
@@ -96,6 +97,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...GUIDES.flatMap((g) => {
       return bilingual(`/guides/${g.slug}`, new Date(g.updated), "monthly", 0.7);
     }),
+    // Fiches d'exercices en vidéo, en français seulement (2026-12-31).
+    ...["", ...EXERCISE_PAGES.map((e) => `/${e.slug}`)].map((path) => ({
+      url: `${base}/exercices${path}`,
+      lastModified: new Date(EXERCISE_PAGES.find((e) => path === `/${e.slug}`)?.updated ?? EXERCISE_PAGES.map((e) => e.updated).sort().at(-1)!),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     { url: `${base}/cgu`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${base}/confidentialite`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${base}/mentions-legales`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },

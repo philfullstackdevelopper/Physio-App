@@ -1,4 +1,5 @@
 import { siteConfig } from "@/lib/site";
+import { AUTHOR } from "@/lib/seo/author";
 import { KINE_FOLLOW_UP_CENTS, LOWEST_PLATFORM_CENTS, HIGHEST_PLATFORM_CENTS } from "@/lib/billing/patientPlans";
 
 // Données structurées (schema.org, JSON-LD) lues par Google, Bing et les
@@ -41,6 +42,18 @@ function offers() {
   ];
 }
 
+/** L'auteur et fondateur : une seule personne pour toutes les pages (« @id » commun). */
+export function personLd(locale: string) {
+  return {
+    "@type": "Person",
+    "@id": `${siteConfig.url}/#${AUTHOR.anchor}`,
+    name: AUTHOR.name,
+    url: `${siteConfig.url}${locale === "en" ? "/en/about" : "/a-propos"}`,
+    image: `${siteConfig.url}${AUTHOR.photo}`,
+    sameAs: [AUTHOR.linkedin],
+  };
+}
+
 export function organizationLd() {
   return {
     "@type": "Organization",
@@ -62,7 +75,7 @@ export function organizationLd() {
     address: { "@type": "PostalAddress", addressLocality: "Cergy", postalCode: "95000", addressCountry: "FR" },
     email: "contact@easyphysio.fr",
     contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: "contact@easyphysio.fr", availableLanguage: ["fr", "en"] },
-    founder: { "@type": "Person", name: "Philippe Maupain", url: `${siteConfig.url}/a-propos` },
+    founder: personLd("fr"),
     foundingDate: "2026",
     knowsAbout: ["kinésithérapie", "rééducation", "programme d'exercices à domicile", "home exercise programme"],
     // Inscriptions ouvertes dans la plupart des pays depuis décembre 2026.
@@ -113,7 +126,7 @@ export function faqLd(items: { question: string; answer: string }[]) {
   };
 }
 
-export function articleLd(a: { url: string; title: string; description: string; published: string; updated: string; locale: "fr" | "en" }) {
+export function articleLd(a: { url: string; title: string; description: string; published: string; updated: string; locale: "fr" | "en"; image?: string }) {
   return {
     "@type": "Article",
     headline: a.title,
@@ -123,9 +136,25 @@ export function articleLd(a: { url: string; title: string; description: string; 
     datePublished: a.published,
     dateModified: a.updated,
     inLanguage: a.locale === "fr" ? "fr-FR" : a.locale,
-    author: { "@type": "Person", name: "Philippe Maupain", url: `${siteConfig.url}${a.locale === "en" ? "/en/about" : "/a-propos"}`, worksFor: { "@id": ORG_ID } },
+    author: { ...personLd(a.locale), worksFor: { "@id": ORG_ID } },
     publisher: { "@id": ORG_ID },
-    image: `${siteConfig.url}/opengraph-image`,
+    image: a.image ?? `${siteConfig.url}/opengraph-image`,
+  };
+}
+
+/** Vidéo montrée sur la page (résultats « vidéos » de Google). */
+export function videoLd(v: { name: string; description: string; src: string; poster: string; seconds: number; uploaded: string; page: string }) {
+  return {
+    "@type": "VideoObject",
+    "@id": `${v.page}#video`,
+    name: v.name,
+    description: v.description,
+    contentUrl: v.src,
+    thumbnailUrl: v.poster,
+    uploadDate: `${v.uploaded}T12:00:00+01:00`,
+    duration: `PT${v.seconds}S`,
+    inLanguage: "fr-FR",
+    publisher: { "@id": ORG_ID },
   };
 }
 

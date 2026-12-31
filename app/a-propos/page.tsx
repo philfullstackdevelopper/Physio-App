@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import CountryLinks from "@/components/CountryLinks";
+import AuthorPhoto from "@/components/AuthorPhoto";
 import JsonLd from "@/components/JsonLd";
 import ProductPage, { Bullets, PRODUCT_PAGES_CHECKED, ProductFaq, ProductLink, ProductSection } from "@/components/ProductPage";
 import type { Locale } from "@/i18n/locales";
@@ -9,6 +10,7 @@ import { FILMED_EXERCISE_NAMES } from "@/lib/exercise/filmedExercises";
 import { bilingualAlternates, localizedHref } from "@/lib/i18n/localizedPaths";
 import { intlTag } from "@/lib/i18n/translator";
 import { breadcrumbLd, faqLd, graph, organizationLd, webPageLd } from "@/lib/seo/structuredData";
+import { AUTHOR } from "@/lib/seo/author";
 import { siteConfig } from "@/lib/site";
 
 // « À propos » (/en/about) : la fiche d'identité d'EasyPhysio, pour qui cherche
@@ -114,11 +116,18 @@ export default async function AboutPage() {
 
       {/* Écrit à partir de ce que Philippe a raconté (2026-12-23) : ne rien y ajouter sans lui. */}
       <ProductSection title={t("story.title")}>
-        <div className="max-w-prose text-lg leading-relaxed text-slate-700">
+        <div id={AUTHOR.anchor} className="max-w-prose scroll-mt-40 text-lg leading-relaxed text-slate-700">
           <p className="mt-4">{t("story.p1")}</p>
           <p className="mt-4">{t("story.p2")}</p>
           <p className="mt-4">{t("story.p3")}</p>
-          <p className="mt-4 text-base text-slate-500">{t("story.signature")}</p>
+          <div className="mt-6 flex items-center gap-4 text-base text-slate-500">
+            <AuthorPhoto size={88} />
+            <p>
+              {t("story.signature")}
+              <br />
+              <a href={AUTHOR.linkedin} target="_blank" rel="me noopener noreferrer" className="font-medium text-blue-700 underline underline-offset-4 hover:text-blue-900">LinkedIn</a>
+            </p>
+          </div>
         </div>
       </ProductSection>
 

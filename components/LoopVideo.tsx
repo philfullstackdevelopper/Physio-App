@@ -17,7 +17,7 @@ import { useEffect, useRef } from "react";
 // ne commençait à charger qu'en entrant et passait en image fixe.
 // Elles ne démarrent qu'après le chargement de la page et un premier geste
 // du visiteur (ou 6 s), voir plus bas.
-export default function LoopVideo({ src, poster, className, label }: { src: string; poster: string; className?: string; label: string }) {
+export default function LoopVideo({ src, poster, className, label, controls }: { src: string; poster: string; className?: string; label: string; /** Boutons lecture et plein écran (fiches d'exercices). */ controls?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -119,6 +119,7 @@ export default function LoopVideo({ src, poster, className, label }: { src: stri
       poster={poster}
       muted
       loop
+      controls={controls}
       playsInline
       preload="none"
       aria-label={label}

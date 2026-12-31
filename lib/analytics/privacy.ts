@@ -42,6 +42,8 @@ const TRACKED_PREFIXES = [
   "/presse",
   "/home-exercise-software",
   "/logiciel-exercices-kine",
+  // 2026-12-31 : fiches d'exercices en vidéo.
+  "/exercices",
 ];
 
 export function isTrackedPath(pathname: string): boolean {

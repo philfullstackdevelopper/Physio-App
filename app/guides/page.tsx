@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import GuidesShell, { GuideCta } from "@/components/GuidesShell";
 import { GuideFigure, GuideTile } from "@/components/GuideFigure";
 import JsonLd from "@/components/JsonLd";
+import { EXERCISES_HUB } from "@/lib/content/exercisePages";
 import { GUIDES } from "@/lib/content/guides";
 import { guideText } from "@/lib/content/guideText";
 import { guideThumb } from "@/lib/content/guideVisuals";
@@ -71,6 +72,14 @@ export default async function GuidesPage() {
             >
               {ts("guidesTeaser")}
             </Link>
+            {locale === "fr" && (
+              <Link
+                href="/exercices"
+                className="mt-3 block w-fit rounded-sm font-medium text-blue-600 underline decoration-blue-600/30 underline-offset-4 hover:decoration-blue-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
+              >
+                {EXERCISES_HUB.teaser}
+              </Link>
+            )}
             </div>
             <GuideFigure slug="exercices-kine-a-la-maison" className="hidden w-full lg:block" />
           </header>
