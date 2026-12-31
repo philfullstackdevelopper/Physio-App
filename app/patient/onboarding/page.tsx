@@ -1,10 +1,13 @@
 import { createClient } from "@/lib/supabase/server";
 import { requireUser } from "@/lib/supabase/require-user";
 import { requirePatientOnboardingAccess } from "@/lib/patient/requirePatientAccess";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { DEFAULT_LOCALE, isLocale } from "@/i18n/locales";
 import { STAGE_LABELS, stageLabel, type InjuryStage } from "@/lib/exercise/prescription";
 import { EQUIPMENT_OPTIONS, equipmentLabels, type EquipmentId } from "@/lib/exercise/equipment";
 import { mainBodyPartId } from "@/lib/exercise/category";
+import { conditionAreaByName } from "@/lib/exercise/conditionArea";
+import { dictionaryFor } from "@/lib/i18n/dbContent";
 import OnboardingView from "./OnboardingView";
 import { saveOnboarding } from "./actions";
 
@@ -39,8 +42,8 @@ export default async function OnboardingPage({
   ]);
 
   // Zone choisie par le kiné (Philippe, 2026-11-08) : celle de la condition
-  // qu'il a attribuée (patients.condition_id), déduite des exercices de ses
-  // séances (mainBodyPartId). Déjà cochée au questionnaire, avec la mention
+  // qu'il a attribuée (patients.condition_id), rangée à la main pour les pathologies de la
+  // plateforme (conditionArea.ts), sinon déduite des exercices de ses séances (mainBodyPartId). Déjà cochée au questionnaire, avec la mention
   // « Choisi par … ». Pas de condition attribuée : rien de coché, comme avant.
   const conditionId = (patient?.condition_id as string | null) ?? null;
   const { data: conditionWorkouts } = conditionId
@@ -53,7 +56,13 @@ export default async function OnboardingPage({
   const exerciseTags = ((conditionWorkouts ?? []) as unknown as WorkoutTags[]).flatMap((w) =>
     (w.workout_exercises ?? []).map((we) => (we.exercises?.exercise_body_parts ?? []).map((t) => t.body_part_id)),
   );
-  const kineBodyPartId = conditionId ? mainBodyPartId(exerciseTags, bodyParts ?? []) : null;
+  const { data: condition } = conditionId ? await supabase.from("conditions").select("name").eq("id", conditionId).maybeSingle() : { data: null };
+  const conditionName = condition?.name as string | undefined;
+  const locale = await getLocale();
+  const knownArea = conditionName ? conditionAreaByName(await dictionaryFor(isLocale(locale) ? locale : DEFAULT_LOCALE)).get(conditionName) : undefined;
+  const kineBodyPartId = conditionId
+    ? ((bodyParts ?? []).find((bp) => bp.slug === knownArea)?.id ?? mainBodyPartId(exerciseTags, bodyParts ?? []))
+    : null;
   // Jointure plusieurs-vers-un (patients → instructors) : un objet, pas un tableau.
   const kineName = (patient?.instructors as unknown as { full_name: string | null } | null)?.full_name ?? null;
 

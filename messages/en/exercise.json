@@ -212,10 +212,20 @@
     "add": "Add a video"
   },
   "conditionSelect": {
-    "placeholder": "Choose a condition…",
+    "choose": "Choose the condition",
+    "change": "Change",
+    "title": "What are you treating {name} for?",
+    "search": "Search for a condition…",
+    "results": "Results",
+    "other": "Other",
+    "declared": "Chosen by {name}",
+    "count": "{count, plural, one {# condition} other {# conditions}}",
+    "pick": "Pick a condition from the list.",
+    "noMatch": "No condition matches “{query}”.",
     "willClear": "The recommended sessions will be removed.",
-    "confirm": "Confirm",
-    "cancel": "Cancel"
+    "save": "Save",
+    "back": "Back",
+    "close": "Close"
   },
   "library": {
     "options": "Options",

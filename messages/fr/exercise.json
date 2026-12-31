@@ -209,10 +209,20 @@
     "add": "Ajouter une vidéo"
   },
   "conditionSelect": {
-    "placeholder": "Choisir une condition…",
+    "choose": "Choisir la pathologie",
+    "change": "Changer",
+    "title": "Quelle pathologie suivez-vous pour {name} ?",
+    "search": "Rechercher une pathologie…",
+    "results": "Résultats",
+    "other": "Autres",
+    "declared": "Indiqué par {name}",
+    "count": "{count, plural, one {# pathologie} other {# pathologies}}",
+    "pick": "Choisissez une pathologie dans la liste.",
+    "noMatch": "Aucune pathologie ne correspond à « {query} ».",
     "willClear": "Les séances recommandées seront retirées.",
-    "confirm": "Confirmer",
-    "cancel": "Annuler"
+    "save": "Enregistrer",
+    "back": "Retour",
+    "close": "Fermer"
   },
   "library": {
     "options": "Options",

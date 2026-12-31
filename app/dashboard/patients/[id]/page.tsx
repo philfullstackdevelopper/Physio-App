@@ -16,7 +16,9 @@ import { initials } from "@/lib/format/initials";
 import { STAGE_LABELS, stageLabel, doseFromRow, goalPartsFor, type InjuryStage } from "@/lib/exercise/prescription";
 import { ageFromDob } from "@/lib/exercise/patientProfile";
 import { equipmentLabels, type EquipmentId } from "@/lib/exercise/equipment";
-import { bodyPartLabel } from "@/lib/exercise/category";
+import { bodyPartLabel, mainBodyPartId } from "@/lib/exercise/category";
+import { conditionAreaByName } from "@/lib/exercise/conditionArea";
+import { dictionaryFor } from "@/lib/i18n/dbContent";
 import { getTranslations } from "next-intl/server";
 import { getLibI18n } from "@/lib/dashboard/libI18n";
 import { intlTag } from "@/lib/i18n/translator";
@@ -25,7 +27,7 @@ import { isPlatformSeance, swapRows } from "@/lib/exercise/equipmentSwaps";
 import { platformExerciseName } from "@/lib/exercise/exerciseNames";
 import KineWeekProgramme, { type KineWorkoutSummary } from "@/components/KineWeekProgramme";
 import PatientActionsMenu from "@/components/PatientActionsMenu";
-import ConditionSelect from "@/components/ConditionSelect";
+import ConditionPicker from "@/components/ConditionPicker";
 import PatientDetailView, { type SeanceNotice } from "@/components/PatientDetailView";
 import { getLocaleByAppId } from "@/lib/db/locale";
 import { whatsappShareUrl } from "@/lib/patient/whatsapp";
@@ -311,6 +313,18 @@ export default async function PatientDetailPage({ params, searchParams }: { para
       })),
   });
 
+  // Choix de la pathologie par zone du corps (Philippe, 2026-12-31). Celles
+  // créées par le kiné sont rangées d'après les exercices de leurs séances.
+  const areaByName = conditionAreaByName(await dictionaryFor(locale));
+  const tagsById = new Map((allExercises ?? []).map((e) => [e.id as string, (e.exercise_body_parts ?? []).map((tag) => tag.body_part_id as string)]));
+  const pickerConditions = (conditions ?? []).map((c) => {
+    const tags = addableWorkouts.filter((w) => w.conditionId === c.id).flatMap((w) => w.exercises.map((e) => tagsById.get(e.id) ?? []));
+    const area = areaByName.get(c.name as string) ?? bodyParts?.find((bp) => bp.id === mainBodyPartId(tags, bodyParts ?? []))?.slug ?? null;
+    return { id: c.id as string, name: c.name as string, area: area as string | null };
+  });
+  const declaredIds = (profile?.declared_body_part_ids as string[] | null) ?? [];
+  const declaredArea = declaredIds.length === 1 ? ((bodyParts?.find((bp) => bp.id === declaredIds[0])?.slug as string | undefined) ?? null) : null;
+
   const profileUpdated = profile?.updated_at ? new Date(profile.updated_at as string).toLocaleDateString(intlTag(locale)) : null;
 
   const lastWorkoutExercises = lastWorkout?.workout_exercises.length ?? 0;
@@ -383,10 +397,15 @@ export default async function PatientDetailPage({ params, searchParams }: { para
         }}
         conditionMissing={!patient.condition_id}
         conditionSlot={
-          <form action={assignCondition} className="flex flex-wrap items-center gap-2">
-            <input type="hidden" name="patient_id" value={patient.id} />
-            <ConditionSelect currentConditionId={(patient.condition_id as string | null) ?? null} conditions={conditions ?? []} />
-          </form>
+          <ConditionPicker
+            patientId={patient.id}
+            patientName={firstName}
+            currentConditionId={(patient.condition_id as string | null) ?? null}
+            conditions={pickerConditions}
+            areas={(bodyParts ?? []).map((bp) => ({ slug: bp.slug as string, label: bodyPartLabel(bp, locale, tBodyParts) }))}
+            suggestedArea={declaredArea}
+            action={assignCondition}
+          />
         }
         profileSlot={
       profile ? (

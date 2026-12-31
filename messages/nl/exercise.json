@@ -212,10 +212,20 @@
     "add": "Video toevoegen"
   },
   "conditionSelect": {
-    "placeholder": "Kies een aandoening…",
+    "choose": "Kies de aandoening",
+    "change": "Wijzigen",
+    "title": "Waarvoor behandelt u {name}?",
+    "search": "Zoek een aandoening…",
+    "results": "Resultaten",
+    "other": "Overige",
+    "declared": "Aangegeven door {name}",
+    "count": "{count, plural, one {# aandoening} other {# aandoeningen}}",
+    "pick": "Kies een aandoening uit de lijst.",
+    "noMatch": "Geen aandoening gevonden voor ‘{query}’.",
     "willClear": "De aanbevolen sessies worden verwijderd.",
-    "confirm": "Bevestigen",
-    "cancel": "Annuleren"
+    "save": "Opslaan",
+    "back": "Terug",
+    "close": "Sluiten"
   },
   "library": {
     "options": "Opties",

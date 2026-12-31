@@ -143,7 +143,7 @@ function Preview({
 }
 
 export default function WorkoutChooser({
-  workouts,
+  workouts: unsorted,
   groupOf,
   selectedId,
   onSelect,
@@ -168,9 +168,13 @@ export default function WorkoutChooser({
 }) {
   const t = useTranslations("exercise.adjust");
   const comma = useLocale() === "ja" ? "、" : ", ";
+  // Chaque sous-catégorie une seule fois : ses séances se suivent toujours.
+  const byGroup = new Map<string, AddableWorkout[]>();
+  for (const w of unsorted) byGroup.set(groupOf(w), [...(byGroup.get(groupOf(w)) ?? []), w]);
+  const workouts = [...byGroup.values()].flat();
   // Une séance écartée par un filtre laisse la place à la première de la liste.
   const selected = workouts.find((w) => w.id === selectedId) ?? workouts[0];
-  const grouped = new Set(workouts.map(groupOf)).size > 1;
+  const grouped = byGroup.size > 1;
   const preview = { patientEquipment, patientFirstName, onInfo };
 
   return (
@@ -193,7 +197,7 @@ export default function WorkoutChooser({
                 >
                   {groupOf(w)}
                   <span className="hidden shrink-0 text-[13px] font-semibold text-brand max-sm:inline">
-                    {t("sessionCount", { count: workouts.filter((x) => groupOf(x) === groupOf(w)).length })}
+                    {t("sessionCount", { count: byGroup.get(groupOf(w))?.length ?? 0 })}
                   </span>
                 </p>
               )}

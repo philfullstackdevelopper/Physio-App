@@ -62,7 +62,7 @@ export default function PatientActionsMenu({
     getThread: (patientId: string) => Promise<{ thread: ThreadMessage[] } | { error: string }>;
     sendMessage: (formData: FormData) => Promise<{ ok: true } | { error: string }>;
   };
-  /** Le formulaire « Condition » (ConditionSelect dans son <form>), rendu tel quel. */
+  /** Le formulaire « Condition » (ConditionPicker), rendu tel quel. */
   conditionSlot?: ReactNode;
   /** Le patient n'a pas encore de condition (Philippe, 2026-10-01) : pastille
    *  « ! » sur « Gérer », et le bloc Condition s'encadre et tremble à

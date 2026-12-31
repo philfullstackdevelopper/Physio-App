@@ -194,7 +194,7 @@ export async function assignCondition(formData: FormData) {
   if (error) {
     redirect(`/dashboard/patients/${patientId}?error=${encodeURIComponent(friendlyDbError(error, undefined, await tLib()))}`);
   }
-  // Only when REPLACING a condition (ConditionSelect confirms that first).
+  // Only when REPLACING a condition (ConditionPicker says that first).
   // A first condition must keep the séances already assigned: the kiné can
   // assign a séance before any condition, and setting one afterwards — which
   // the « Condition à renseigner » nudge now asks for — used to silently

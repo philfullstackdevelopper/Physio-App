@@ -212,10 +212,20 @@
     "add": "Video hinzufügen"
   },
   "conditionSelect": {
-    "placeholder": "Beschwerdebild wählen…",
+    "choose": "Beschwerdebild wählen",
+    "change": "Ändern",
+    "title": "Was behandeln Sie bei {name}?",
+    "search": "Beschwerdebild suchen…",
+    "results": "Ergebnisse",
+    "other": "Weitere",
+    "declared": "Von {name} angegeben",
+    "count": "{count, plural, one {# Beschwerdebild} other {# Beschwerdebilder}}",
+    "pick": "Wählen Sie ein Beschwerdebild aus der Liste.",
+    "noMatch": "Kein Beschwerdebild passt zu „{query}“.",
     "willClear": "Die empfohlenen Einheiten werden entfernt.",
-    "confirm": "Bestätigen",
-    "cancel": "Abbrechen"
+    "save": "Speichern",
+    "back": "Zurück",
+    "close": "Schließen"
   },
   "library": {
     "options": "Optionen",

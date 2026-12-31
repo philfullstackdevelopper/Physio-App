@@ -212,10 +212,20 @@
     "add": "動画を追加"
   },
   "conditionSelect": {
-    "placeholder": "疾患を選択…",
+    "choose": "疾患を選択",
+    "change": "変更",
+    "title": "{name}さんの治療対象の疾患",
+    "search": "疾患を検索…",
+    "results": "検索結果",
+    "other": "その他",
+    "declared": "{name}さんが選択",
+    "count": "{count, plural, other {#件の疾患}}",
+    "pick": "一覧から疾患を選んでください。",
+    "noMatch": "「{query}」に一致する疾患はありません。",
     "willClear": "おすすめのセッションは解除されます。",
-    "confirm": "確定",
-    "cancel": "キャンセル"
+    "save": "保存",
+    "back": "戻る",
+    "close": "閉じる"
   },
   "library": {
     "options": "オプション",
