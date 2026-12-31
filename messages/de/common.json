@@ -34,5 +34,9 @@
     "submit": "OK",
     "thanks": "Notiert: Wir schreiben Ihnen, sobald die App da ist.",
     "privacy": "Ihre E-Mail-Adresse wird nur genutzt, um Sie über den Start der App zu informieren."
+  },
+  "backToApp": {
+    "title": "Gespeichert",
+    "body": "Schließen Sie dieses Fenster, um zur App zurückzukehren, und tippen Sie dann auf „Ich bin bei Stripe fertig“."
   }
 }

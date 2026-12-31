@@ -52,7 +52,8 @@
       "payouts": "Mes versements (Stripe)",
       "redirecting": "Redirection…",
       "resume": "Reprendre l'inscription",
-      "activate": "Activer les paiements"
+      "activate": "Activer les paiements",
+      "finished": "J'ai terminé sur Stripe"
     },
     "priceLabel": "Votre tarif mensuel",
     "priceAria": "Votre tarif mensuel, de 0 à 500",

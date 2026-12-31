@@ -16,6 +16,16 @@ export function nativePlatformFromUserAgent(ua: string | null | undefined): Nati
   return m ? (m[1] as NativePlatform) : null;
 }
 
+/** L'appli sait-elle imprimer ? Une vue web ignore « window.print() » : c'est
+ *  l'appli qui ouvre l'impression du téléphone, depuis la version 1.0.1. */
+export function printModeFromUserAgent(ua: string | null | undefined): "browser" | "app" | "none" {
+  if (!nativePlatformFromUserAgent(ua)) return "browser";
+  const v = /EasyPhysioApp\/(\d+)\.(\d+)\.(\d+)/.exec(ua ?? "");
+  if (!v) return "none";
+  const [a, b, c] = v.slice(1).map(Number);
+  return a > 1 || (a === 1 && (b > 0 || c >= 1)) ? "app" : "none";
+}
+
 /** Pages du site qui gardent tout leur sens dans l'appli ; les autres (accueil,
  *  vitrine, démo) renvoient vers l'espace de la personne. */
 const APP_PATH_PREFIXES = [

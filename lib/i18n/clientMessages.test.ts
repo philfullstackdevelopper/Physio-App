@@ -52,7 +52,7 @@ function assertCovered(entries: string[], allowed: readonly string[]) {
 
 test("cadre général et pages sans cadre propre", () =>
   assertCovered(
-    ["app/layout.tsx", "app/error.tsx", "app/not-found.tsx", ...["cgu", "confidentialite", "mentions-legales", "praticiens", "forgot-password"].flatMap((d) => pagesUnder(`app/${d}`))],
+    ["app/layout.tsx", "app/error.tsx", "app/not-found.tsx", ...["cgu", "confidentialite", "mentions-legales", "praticiens", "forgot-password", "retour-appli"].flatMap((d) => pagesUnder(`app/${d}`))],
     ROOT_MESSAGES,
   ));
 test("accueil", () => assertCovered(["app/page.tsx"], HOME_MESSAGES));
@@ -75,7 +75,7 @@ test("inscription", () => assertCovered(pagesUnder("app/signup"), SIGNUP_MESSAGE
 // Toute autre partie du site doit recevoir tous les textes : par ClerkShell ou
 // par <ClientMessages> dans son cadre.
 test("chaque partie du site a ses textes", () => {
-  const handled = new Set(["chiffres-kinesitherapeutes", "cgu", "confidentialite", "mentions-legales", "praticiens", "forgot-password", "guides", "embed"]);
+  const handled = new Set(["chiffres-kinesitherapeutes", "cgu", "confidentialite", "mentions-legales", "praticiens", "forgot-password", "retour-appli", "guides", "embed"]);
   for (const d of readdirSync(join(ROOT, "app"), { withFileTypes: true })) {
     if (!d.isDirectory() || handled.has(d.name) || !pagesUnder(`app/${d.name}`).some((f) => f.endsWith("page.tsx"))) continue;
     const layout = join(ROOT, "app", d.name, "layout.tsx");

@@ -6,6 +6,8 @@
 //   - il annonce à l'appli que la page est prête ; l'appli répond avec le
 //     jeton de notifications du téléphone (événement « ep-native ») ;
 //   - connecté : il enregistre ce jeton pour le compte (/api/push/register) ;
+//   - il remplace ce qu'une vue web ne sait pas faire : enregistrer un fichier
+//     (feuille de partage du téléphone) et ouvrir un « nouvel onglet » ;
 //   - déconnecté (quel que soit le bouton utilisé) : il le retire
 //     (/api/push/unregister), pour que ce téléphone ne reçoive plus rien.
 
@@ -18,6 +20,33 @@ type NativeEvent = { type: "push-token"; token: string; platform: "ios" | "andro
 declare global {
   interface Window {
     ReactNativeWebView?: NativeBridge;
+  }
+}
+
+/** Liens que la vue web gère mal (31/12/2026) : un fichier s'affichait en texte
+ *  brut à la place de l'appli, et un lien « nouvel onglet » vers le site ne
+ *  répondait plus au deuxième appui. */
+function onAppLinkClick(e: MouseEvent) {
+  const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+  if (!a) return;
+  const isFile = a.hasAttribute("download") || a.hasAttribute("data-app-file");
+  if (isFile && typeof navigator.canShare === "function") {
+    e.preventDefault();
+    e.stopPropagation();
+    void shareFile(a.href, a.getAttribute("download") || a.getAttribute("data-app-file") || "easyphysio.txt");
+    return;
+  }
+  if (a.target === "_blank" && a.origin === window.location.origin) a.removeAttribute("target");
+}
+
+async function shareFile(href: string, name: string) {
+  try {
+    const res = await fetch(href);
+    if (!res.ok) return;
+    const blob = await res.blob();
+    await navigator.share({ files: [new File([blob], name, { type: blob.type || "application/octet-stream" })] });
+  } catch {
+    /* partage annulé */
   }
 }
 
@@ -35,8 +64,12 @@ export default function AppBridge() {
       if (detail?.type === "push-token" && detail.token) setPush({ token: detail.token, platform: detail.platform });
     };
     window.addEventListener("ep-native", onNative);
+    document.addEventListener("click", onAppLinkClick, true);
     bridge.postMessage(JSON.stringify({ type: "ready", path: window.location.pathname }));
-    return () => window.removeEventListener("ep-native", onNative);
+    return () => {
+      window.removeEventListener("ep-native", onNative);
+      document.removeEventListener("click", onAppLinkClick, true);
+    };
   }, []);
 
   useEffect(() => {

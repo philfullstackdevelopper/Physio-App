@@ -53,7 +53,8 @@
       "payouts": "Auszahlungen (Stripe)",
       "redirecting": "Weiterleitung…",
       "resume": "Registrierung fortsetzen",
-      "activate": "Zahlungen aktivieren"
+      "activate": "Zahlungen aktivieren",
+      "finished": "Ich bin bei Stripe fertig"
     },
     "priceLabel": "Ihr Monatshonorar",
     "priceAria": "Ihr Monatshonorar, von 0 bis 500",

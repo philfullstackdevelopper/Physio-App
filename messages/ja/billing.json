@@ -53,7 +53,8 @@
       "payouts": "振込の確認(Stripe)",
       "redirecting": "移動中…",
       "resume": "登録を再開",
-      "activate": "受け取りを有効にする"
+      "activate": "受け取りを有効にする",
+      "finished": "Stripeでの手続きが完了しました"
     },
     "priceLabel": "月額料金",
     "priceAria": "月額料金(0〜500)",

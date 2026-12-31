@@ -164,7 +164,7 @@ export default function CompteView({
         {/* Actions secondaires — pas le même poids que résilier ou supprimer,
             un simple lien suffit (Philippe, 2026-09-11 : "pas forcément vital"). */}
         <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-muted sm:mt-6 sm:gap-x-6 sm:text-sm short:sm:mt-3">
-          <Link href="/patient/compte/export" prefetch={false} className="inline-flex items-center gap-1.5 hover:text-ink">
+          <Link href="/patient/compte/export" prefetch={false} data-app-file="easyphysio.json" className="inline-flex items-center gap-1.5 hover:text-ink">
             <Download className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
             {t("downloadData")}
           </Link>
@@ -247,7 +247,7 @@ function PhoneSettings({
       <section>
         <h2 className="mb-1.5 px-1 text-sm font-semibold text-ink short:hidden">{t("myData")}</h2>
         <div className="divide-y divide-line overflow-hidden rounded-2xl bg-surface shadow-soft">
-          <Link href="/patient/compte/export" prefetch={false} className={ROW}>
+          <Link href="/patient/compte/export" prefetch={false} data-app-file="easyphysio.json" className={ROW}>
             <span className={ROW_ICON}>
               <Download className="h-[18px] w-[18px]" strokeWidth={1.75} />
             </span>

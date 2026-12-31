@@ -34,5 +34,9 @@
     "submit": "OK",
     "thanks": "Got it: we'll email you as soon as the app is out.",
     "privacy": "Your email is only used to tell you when the app is out."
+  },
+  "backToApp": {
+    "title": "All saved",
+    "body": "Close this window to go back to the app, then tap “I've finished on Stripe”."
   }
 }

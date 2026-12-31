@@ -34,5 +34,9 @@
     "submit": "OK",
     "thanks": "Genoteerd: we mailen je zodra de app er is.",
     "privacy": "Je e-mailadres gebruiken we alleen om je te laten weten dat de app er is."
+  },
+  "backToApp": {
+    "title": "Opgeslagen",
+    "body": "Sluit dit venster om terug te gaan naar de app en tik daarna op ‘Ik ben klaar bij Stripe’."
   }
 }

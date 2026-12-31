@@ -15,6 +15,7 @@ import {
   stripeFeeCents,
   type CountryPricing,
 } from "@/lib/billing/patientPlans";
+import AppConnectButton from "@/components/AppConnectButton";
 import { startConnectOnboarding } from "../connect/actions";
 import { setKinePrice } from "./actions";
 import { KINE_PRICE_MAX_CENTS } from "@/lib/billing/patientPlans";
@@ -266,7 +267,7 @@ export default function FacturationView({
 
           {/* ── Colonne 3 : encaissement ───────────────────────────── */}
           <div className="flex min-w-0 flex-col gap-3">
-            {payoutsAvailable && <ConnectCard status={connectStatus} defaultOpen={focusPayments} />}
+            {payoutsAvailable && <ConnectCard status={connectStatus} defaultOpen={focusPayments} inApp={inApp} />}
             {billedMonths.length > 0 && (
               <PhoneFold className={CARD} title={<h2 className="text-base font-semibold text-ink">{t("documentsTitle")}</h2>} summary={billedMonths[0].label}>
                 <ul className="mt-2 max-h-40 divide-y divide-line overflow-y-auto text-xs">
@@ -290,7 +291,7 @@ export default function FacturationView({
   );
 }
 
-function ConnectCard({ status, defaultOpen }: { status: ConnectStatus; defaultOpen: boolean }) {
+function ConnectCard({ status, defaultOpen, inApp }: { status: ConnectStatus; defaultOpen: boolean; inApp: boolean }) {
   const t = useTranslations("billing.facturation.connect");
   const s = {
     active: {
@@ -340,6 +341,8 @@ function ConnectCard({ status, defaultOpen }: { status: ConnectStatus; defaultOp
             {t("payouts")}
             <ExternalLink className="h-4 w-4" strokeWidth={1.75} />
           </a>
+        ) : inApp ? (
+          <AppConnectButton label={status === "onboarding" ? t("resume") : t("activate")} />
         ) : (
           <form action={startConnectOnboarding}>
             <SubmitButton pendingText={t("redirecting")} className="w-full rounded-xl bg-brand px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-dark">

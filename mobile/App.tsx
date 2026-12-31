@@ -4,6 +4,7 @@ import { StatusBar } from "expo-status-bar";
 import * as SplashScreen from "expo-splash-screen";
 import * as WebBrowser from "expo-web-browser";
 import * as Application from "expo-application";
+import * as Print from "expo-print";
 import * as Notifications from "expo-notifications";
 import NetInfo from "@react-native-community/netinfo";
 import { WebView, type WebViewMessageEvent, type WebViewNavigation } from "react-native-webview";
@@ -25,6 +26,8 @@ function Shell() {
   const insets = useSafeAreaInsets();
   const [url, setUrl] = useState(START_URL);
   const [offline, setOffline] = useState(false);
+  // La dernière page a-t-elle échoué à se charger ?
+  const failed = useRef(false);
   const [canGoBack, setCanGoBack] = useState(false);
   const pushToken = useRef<string | null>(null);
   const askedPush = useRef(false);
@@ -53,6 +56,14 @@ function Shell() {
     () =>
       NetInfo.addEventListener((s) => {
         if (s.isConnected === false) setOffline(true);
+        // Réseau revenu : on rend la main là où la personne en était (une
+        // séance en cours n'est pas perdue) ; on recharge seulement si la
+        // page n'avait pas pu s'afficher.
+        else if (s.isConnected) {
+          if (failed.current) webRef.current?.reload();
+          failed.current = false;
+          setOffline(false);
+        }
       }),
     [],
   );
@@ -78,10 +89,15 @@ function Shell() {
   // Messages du site (components/AppBridge.tsx).
   const onMessage = useCallback(
     async (e: WebViewMessageEvent) => {
-      let msg: { type?: string; path?: string } = {};
+      let msg: { type?: string; path?: string; html?: string } = {};
       try {
         msg = JSON.parse(e.nativeEvent.data);
       } catch {
+        return;
+      }
+      if (msg.type === "print" && msg.html) {
+        // Impression du téléphone (une vue web ignore « window.print() »).
+        Print.printAsync({ html: msg.html }).catch(() => {});
         return;
       }
       if (msg.type !== "ready") return;
@@ -105,7 +121,15 @@ function Shell() {
     return false;
   }, []);
 
+  // Le téléphone a fermé la page pour libérer de la mémoire (appli restée
+  // longtemps en arrière-plan) : sans rechargement, l'écran resterait blanc.
+  const reload = useCallback(() => webRef.current?.reload(), []);
+  // Android : la vue web fermée par le téléphone ne peut pas être rechargée,
+  // il en faut une neuve.
+  const [viewKey, setViewKey] = useState(0);
+
   const retry = useCallback(() => {
+    failed.current = false;
     setOffline(false);
     webRef.current?.reload();
   }, []);
@@ -122,6 +146,7 @@ function Shell() {
       {blue && <View style={[styles.strip, { top: 0, height: insets.top, backgroundColor: "#1c398e" }]} />}
       {blue && Platform.OS === "android" && <View style={[styles.strip, { bottom: 0, height: insets.bottom, backgroundColor: "#004f3b" }]} />}
       <WebView
+        key={viewKey}
         ref={webRef}
         source={{ uri: url }}
         applicationNameForUserAgent={USER_AGENT}
@@ -129,7 +154,7 @@ function Shell() {
         onShouldStartLoadWithRequest={onShouldStart}
         onOpenWindow={(e: { nativeEvent: { targetUrl: string } }) => {
           const target = e.nativeEvent.targetUrl;
-          if (opensInApp(target)) setUrl(target);
+          if (opensInApp(target)) open(target);
           else WebBrowser.openBrowserAsync(target).catch(() => {});
         }}
         onNavigationStateChange={(s: WebViewNavigation) => {
@@ -137,7 +162,10 @@ function Shell() {
           setOpening(isOpeningPage(s.url));
         }}
         onLoadEnd={() => SplashScreen.hideAsync().catch(() => {})}
+        onContentProcessDidTerminate={reload}
+        onRenderProcessGone={() => setViewKey((k) => k + 1)}
         onError={() => {
+          failed.current = true;
           setOffline(true);
           SplashScreen.hideAsync().catch(() => {});
         }}

@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { nativeAppPlatform } from "@/lib/app/nativeAppServer";
 import { createClient } from "@/lib/supabase/server";
 import { upsertConnectAccount } from "@/lib/db/admin";
 import { requireApprovedInstructor } from "@/lib/dashboard/requireApprovedInstructor";
@@ -20,6 +21,12 @@ import { pricingForCountry } from "@/lib/billing/patientPlans";
 // disconnected it from EasyPhysio (account.application.deauthorized), Stripe
 // refuses to read it and a fresh Standard account is created below.
 export async function startConnectOnboarding() {
+  redirect(await connectOnboardingUrl());
+}
+
+/** Même chose, mais rend l'adresse au lieu d'y aller : dans l'appli, Stripe
+ *  s'ouvre par-dessus dans le navigateur du téléphone (components/AppConnectButton). */
+export async function connectOnboardingUrl(): Promise<string> {
   const supabase = await createClient();
   // Kiné validé uniquement (audit du 2026-10-08) : un compte en attente,
   // refusé ou suspendu — ou un patient — ne crée pas de compte Stripe.
@@ -95,12 +102,16 @@ export async function startConnectOnboarding() {
   }
 
   const base = await requestOrigin();
+  // Dans l'appli, Stripe s'ouvre dans le navigateur du téléphone, où le kiné
+  // n'est pas connecté : on revient sur une page publique « revenez dans
+  // l'appli » plutôt que sur l'écran de connexion.
+  const inApp = !!(await nativeAppPlatform());
   let linkUrl: string;
   try {
     const link = await stripe.accountLinks.create({
       account: accountId,
-      refresh_url: `${base}/dashboard/connect/refresh`,
-      return_url: `${base}/dashboard/connect/return`,
+      refresh_url: inApp ? `${base}/retour-appli` : `${base}/dashboard/connect/refresh`,
+      return_url: inApp ? `${base}/retour-appli` : `${base}/dashboard/connect/return`,
       type: "account_onboarding",
     });
     linkUrl = link.url;
@@ -109,5 +120,5 @@ export async function startConnectOnboarding() {
     const t = await getTranslations("dashboard.patientActions");
     redirect(`/dashboard/facturation?error=${encodeURIComponent(t("connectStartFailed"))}`);
   }
-  redirect(linkUrl);
+  return linkUrl;
 }

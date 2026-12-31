@@ -9,7 +9,9 @@
 // =============================================================================
 
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/locales";
 import { intlTag } from "@/lib/i18n/translator";
@@ -21,6 +23,7 @@ import { FIXED_GOAL_REPS, FIXED_GOAL_SETS, doseFromRow, goalTextFor } from "@/li
 import { parseSteps } from "@/lib/exercise/steps";
 import ExerciseIllustration from "@/components/ExerciseIllustration";
 import PrintButton from "@/components/PrintButton";
+import { nativeAppPlatform, printMode } from "@/lib/app/nativeAppServer";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("exercise.programmeDoc");
@@ -45,6 +48,7 @@ export default async function ProgrammeDocumentPage({ searchParams }: { searchPa
     getTranslations("exercise.goal"),
     getLocale(),
   ]);
+  const tBack = await getTranslations("billing.documents");
   const supabase = await createClient();
   const { user } = await requireApprovedInstructor(supabase);
 
@@ -75,8 +79,15 @@ export default async function ProgrammeDocumentPage({ searchParams }: { searchPa
   return (
     <main className="min-h-screen bg-app-bg px-4 py-6 print:bg-white print:p-0">
       <div className="mx-auto mb-4 flex max-w-[720px] flex-wrap items-center justify-between gap-3 print:hidden">
-        <h1 className="text-lg font-semibold text-ink">{t("heading", { name: (patient.full_name as string | null) ?? t("yourPatient") })}</h1>
-        <PrintButton />
+        <h1 className="flex items-center gap-2 text-lg font-semibold text-ink">
+          {/* Dans l'appli, pas d'onglet à fermer : une flèche ramène au patient. */}
+          {(await nativeAppPlatform()) && (
+            <Link href={`/dashboard/patients/${patientId}`} aria-label={tBack("back")} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full hover:bg-surface">
+              <ArrowLeft className="h-5 w-5" strokeWidth={2} />
+            </Link>
+          )}
+          {t("heading", { name: (patient.full_name as string | null) ?? t("yourPatient") })}</h1>
+        <PrintButton mode={await printMode()} />
       </div>
 
       {/* Fiches en 2 colonnes (Philippe, 2026-11-02, option B validée) : bandeau,

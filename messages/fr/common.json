@@ -34,5 +34,9 @@
     "submit": "OK",
     "thanks": "C'est noté : nous vous écrirons dès la sortie de l'appli.",
     "privacy": "Votre e-mail sert uniquement à vous prévenir de la sortie de l'appli."
+  },
+  "backToApp": {
+    "title": "C'est enregistré",
+    "body": "Fermez cette fenêtre pour revenir dans l'appli, puis touchez « J'ai terminé sur Stripe »."
   }
 }

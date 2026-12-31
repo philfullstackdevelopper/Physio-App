@@ -53,7 +53,8 @@
       "payouts": "Mijn uitbetalingen (Stripe)",
       "redirecting": "Doorsturen…",
       "resume": "Registratie hervatten",
-      "activate": "Betalingen activeren"
+      "activate": "Betalingen activeren",
+      "finished": "Ik ben klaar bij Stripe"
     },
     "priceLabel": "Je maandprijs",
     "priceAria": "Je maandprijs, van 0 tot 500",

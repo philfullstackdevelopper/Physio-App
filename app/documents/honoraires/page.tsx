@@ -14,6 +14,7 @@ import { eurosFR, nextPeriod, periodLabel, periodOf } from "@/lib/billing/review
 import { moneyLabel } from "@/lib/billing/patientPlans";
 import FeeNoteSheet from "@/components/FeeNoteSheet";
 import PrintButton from "@/components/PrintButton";
+import { printMode } from "@/lib/app/nativeAppServer";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("billing.documents");
@@ -93,7 +94,7 @@ async function Shell({ title, back, children }: { title: string; back: string; c
           </Link>
           {title}
         </h1>
-        <PrintButton />
+        <PrintButton mode={await printMode()} />
       </div>
       {/* Traduction des mentions légales à faire relire : le français fait foi. */}
       {locale !== "fr" && (

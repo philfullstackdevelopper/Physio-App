@@ -143,7 +143,7 @@ export default function PatientHomeView({
                 <Link
                   href={programmeCard.href ?? "/patient/programme"}
                   data-tip={programmeCard.href ? "start" : undefined}
-                  className={`flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-semibold max-sm:justify-center max-sm:whitespace-nowrap max-sm:py-3 max-sm:text-base max-sm:short:py-2.5 shadow-sm transition hover:bg-white/90 cta-pulse ${
+                  className={`flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-semibold max-sm:justify-center max-sm:whitespace-nowrap max-sm:py-3 max-sm:text-base max-sm:short:py-2.5 shadow-sm transition hover:bg-white/90 cta-pulse max-[430px]:px-2 max-[430px]:text-sm max-[430px]:whitespace-normal max-[430px]:text-center max-[374px]:tracking-tight max-[389px]:[&>svg]:hidden ${
                     programmeCard.done ? "text-ok" : "text-brand"
                   }`}
                 >
