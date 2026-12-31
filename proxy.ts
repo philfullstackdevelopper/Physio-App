@@ -1,5 +1,6 @@
 import { clerkMiddleware } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
+import { HOME_COOKIE, homeFromCookie } from "@/lib/app/homeCookie";
 import { isAppPath, nativePlatformFromUserAgent } from "@/lib/app/nativeApp";
 import { LOCALE_COOKIE, LOCALE_GUESSED_COOKIE, isLocale, localeFromAcceptLanguage } from "@/i18n/locales";
 import { FORCED_LOCALE_HEADER, isFrenchAddress, localizedHref, renamedEnPath, stripEnPrefix, stripLocalPrefix } from "@/lib/i18n/localizedPaths";
@@ -70,6 +71,10 @@ export default clerkMiddleware(async (auth, req) => {
   if (isPage && req.nextUrl.pathname === "/apres-connexion" && !req.nextUrl.search && nativePlatformFromUserAgent(req.headers.get("user-agent"))) {
     const { userId } = await auth();
     if (!userId) return withHostRules(NextResponse.redirect(new URL("/signup", req.url)), host);
+    // Déjà connecté sur cet appareil : droit dans son espace, sans l'écran de
+    // passage « Connexion en cours » (31/12/2026, lib/app/homeCookie.ts).
+    const home = homeFromCookie(req.cookies.get(HOME_COOKIE)?.value, userId);
+    if (home) return withHostRules(NextResponse.redirect(new URL(home, req.url)), host);
   }
 
   // Already signed in and asking for the login page (any « Se connecter »

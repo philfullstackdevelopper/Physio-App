@@ -6,6 +6,7 @@ import { auth } from "@clerk/nextjs/server";
 import { LOCALE_COOKIE, LOCALE_GUESSED_COOKIE, isLocale, type Locale } from "@/i18n/locales";
 import { getUserLocale, setUserLocale } from "@/lib/db/locale";
 import { destinationAfterSignup } from "@/lib/signup/demoIntent";
+import { homeCookieValue } from "@/lib/app/homeCookie";
 import ClientRedirect from "./ClientRedirect";
 
 // Langue du compte ↔ cookie de l'appareil, juste après la connexion :
@@ -61,6 +62,7 @@ export default async function AfterSignIn({ searchParams }: { searchParams: Prom
   // La cible est calculée dans le try, le JSX rendu en dehors (règle React :
   // pas de JSX construit dans un try/catch) — même comportement qu'avant.
   let to: string;
+  let home: string | null = null;
   try {
     const user = await requireUser(supabase);
     // getInstructor() throws on a real query failure (PostgREST hiccup)
@@ -69,6 +71,7 @@ export default async function AfterSignIn({ searchParams }: { searchParams: Prom
     // instructor to /patient.
     const instructor = await getInstructor(supabase, user.id);
     to = instructor ? destinationAfterSignup(suite) : "/patient";
+    home = homeCookieValue(user.clerkId, instructor ? "/dashboard" : "/patient");
   } catch (err) {
     const digest = (err as { digest?: unknown })?.digest;
     if (typeof digest === "string" && digest.startsWith("NEXT_REDIRECT")) {
@@ -80,5 +83,5 @@ export default async function AfterSignIn({ searchParams }: { searchParams: Prom
     }
   }
   const locale = await syncLocale();
-  return <ClientRedirect to={to} locale={locale} />;
+  return <ClientRedirect to={to} locale={locale} home={home} />;
 }

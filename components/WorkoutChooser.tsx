@@ -186,7 +186,16 @@ export default function WorkoutChooser({
           return (
             <li key={w.id}>
               {grouped && (i === 0 || groupOf(workouts[i - 1]) !== groupOf(w)) && (
-                <p className={`px-3 pb-1 text-[13px] font-medium text-muted ${i === 0 ? "" : "pt-3"}`}>{groupOf(w)}</p>
+                // Téléphone : bandeau bleu bien visible (Philippe, 2026-12-31 :
+                // les sous-catégories se remarquaient à peine).
+                <p
+                  className={`px-3 pb-1 text-[13px] font-medium text-muted max-sm:mb-1 max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3 max-sm:rounded-xl max-sm:bg-brand-soft max-sm:py-2.5 max-sm:text-base max-sm:font-bold max-sm:leading-tight max-sm:text-brand-dark ${i === 0 ? "" : "pt-3 max-sm:mt-4"}`}
+                >
+                  {groupOf(w)}
+                  <span className="hidden shrink-0 text-[13px] font-semibold text-brand max-sm:inline">
+                    {t("sessionCount", { count: workouts.filter((x) => groupOf(x) === groupOf(w)).length })}
+                  </span>
+                </p>
               )}
               <button
                 type="button"
