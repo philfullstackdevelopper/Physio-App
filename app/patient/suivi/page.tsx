@@ -25,7 +25,7 @@ import AppAccessNotice from "./AppAccessNotice";
 import ReviewPaymentNotice from "./ReviewPaymentNotice";
 import { cookies, headers } from "next/headers";
 import { nativeAppPlatform } from "@/lib/app/nativeAppServer";
-import { phoneFromUserAgent, storeLinks } from "@/lib/app/storeLinks";
+import { appStepAfterAccess, phoneFromUserAgent } from "@/lib/app/storeLinks";
 
 // « Mon suivi » côté patient : choisir, voir ou résilier sa formule
 // (modèle définitif du 2026-11-04 : accès 6,99 / 3,99 / 2,99 € selon l'engagement
@@ -149,7 +149,7 @@ export default async function SuiviPage({
       required={required}
       feeNotes={feeNotes}
       programmeReady={(assignedCount ?? 0) > 0}
-      appStep={(await cookies()).has("ep_from_app") ? "return" : appPhone && storeLinks()[appPhone] ? "install" : null}
+      appStep={appStepAfterAccess((await cookies()).has("ep_from_app"), appPhone)}
       paymentNotice={
         unpaid.length > 0 || priceNotice ? (
           <div className="space-y-3">

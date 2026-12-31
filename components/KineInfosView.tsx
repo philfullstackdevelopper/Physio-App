@@ -25,6 +25,7 @@ export default function KineInfosView({
   nameEditor,
   footer,
   cabinet,
+  offerApp = false,
 }: {
   instructorName: string | null;
   /** « Votre nom », modifiable (2026-11-16) — absent dans la démo. */
@@ -32,6 +33,8 @@ export default function KineInfosView({
   footer?: ReactNode;
   /** Son cabinet ; `null` = aucun, on l'invite à en rejoindre un. Absent dans la démo. */
   cabinet?: { name: string; pending: boolean; requests: number } | null;
+  /** Ligne « Installer l'appli » : appli publiée, et on n'est pas déjà dedans. */
+  offerApp?: boolean;
 }) {
   const tr = useTranslations("dashboard.infos");
   // Sans cabinet, la case passe en premier et dit quoi faire : l'inscription
@@ -87,6 +90,12 @@ export default function KineInfosView({
           <div className="px-5 py-3">
             <LanguageSwitcher variant="row" />
           </div>
+          {offerApp && (
+            <a href="/appli" className="flex items-center justify-between px-5 py-3 text-sm font-medium text-ink hover:text-brand">
+              {tr("getApp")}
+              <ChevronRight className="h-5 w-5 text-muted" strokeWidth={1.75} aria-hidden />
+            </a>
+          )}
         </div>
         {footer}
       </div>

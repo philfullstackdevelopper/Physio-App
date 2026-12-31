@@ -103,6 +103,9 @@
     "text": "Installieren Sie die EasyPhysio-App, um Nachrichten Ihres Physios und Ihre Trainingserinnerung zu erhalten. Melden Sie sich mit derselben E-Mail-Adresse und demselben Passwort an.",
     "appStore": "Laden im App Store",
     "googlePlay": "Jetzt bei Google Play",
+    "publicTitle": "Die EasyPhysio-App",
+    "publicText": "Installieren Sie sie auf Ihrem Smartphone und melden Sie sich mit derselben E-Mail-Adresse und demselben Passwort an.",
+    "scan": "Scannen Sie diesen Code mit der Kamera Ihres Smartphones.",
     "continueBrowser": "Im Browser fortfahren"
   },
   "layout": {

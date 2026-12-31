@@ -103,6 +103,9 @@
     "text": "Install the EasyPhysio app to receive messages from your physio and your session reminder. Sign in with the same email and password.",
     "appStore": "Download on the App Store",
     "googlePlay": "Get it on Google Play",
+    "publicTitle": "The EasyPhysio app",
+    "publicText": "Install it on your phone, then sign in with the same email and password.",
+    "scan": "Scan this code with your phone's camera.",
     "continueBrowser": "Continue in the browser"
   },
   "layout": {

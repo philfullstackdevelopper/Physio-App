@@ -19,6 +19,7 @@ export default function robots(): MetadataRoute.Robots {
         "/cabinet",
         "/invitation",
         "/activer",
+        "/appli",
         "/apres-connexion",
         "/connection-error",
         "/signup/finalize",

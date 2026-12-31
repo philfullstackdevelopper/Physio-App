@@ -23,6 +23,13 @@ export function appStoreId(url: string | null = storeLinks().ios): string | null
   return /\/id(\d+)/.exec(url ?? "")?.[1] ?? null;
 }
 
+/** Après l'activation de l'accès : revenir dans l'appli (sur le téléphone d'où
+ *  l'on vient) ou l'installer ; sur ordinateur, QR code à scanner. */
+export function appStepAfterAccess(cameFromApp: boolean, phone: "ios" | "android" | null, links: StoreLinks = storeLinks()): "return" | "install" | null {
+  if (phone && cameFromApp) return "return";
+  return (phone ? links[phone] : links.ios || links.android) ? "install" : null;
+}
+
 /** Téléphone du visiteur, d'après son navigateur : pour ne montrer que le bon magasin. */
 export function phoneFromUserAgent(ua: string | null | undefined): "ios" | "android" | null {
   if (/iPhone|iPad|iPod/i.test(ua ?? "")) return "ios";

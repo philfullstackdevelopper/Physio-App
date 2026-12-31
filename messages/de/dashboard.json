@@ -127,6 +127,7 @@
     "joinCabinet": "Praxis beitreten"
   },
   "infos": {
+    "getApp": "App installieren",
     "title": "Meine Angaben",
     "physio": "Physiotherapeut/in",
     "sessions": {

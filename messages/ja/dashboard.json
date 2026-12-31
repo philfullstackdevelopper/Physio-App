@@ -127,6 +127,7 @@
     "joinCabinet": "施設に参加"
   },
   "infos": {
+    "getApp": "アプリを入手",
     "title": "登録情報",
     "physio": "理学療法士",
     "sessions": {

@@ -3,6 +3,7 @@ import KineInfosView from "@/components/KineInfosView";
 import AccountDeletionCard from "@/components/AccountDeletionCard";
 import { requireApprovedInstructor } from "@/lib/dashboard/requireApprovedInstructor";
 import { cabinetView } from "@/lib/db/cabinets";
+import { canOfferApp } from "@/lib/app/nativeAppServer";
 import KineNameForm from "@/components/KineNameForm";
 import { cancelAccountDeletionAction, requestAccountDeletionAction, updateInstructorNameAction } from "./actions";
 
@@ -22,8 +23,10 @@ export default async function InformationsPage() {
     pending: team.me.status === "pending",
     requests: team.me.status === "active" ? team.members.filter((m) => m.status === "pending").length : 0,
   };
+  const offerApp = await canOfferApp();
   return (
     <KineInfosView
+      offerApp={offerApp}
       instructorName={(instructor?.full_name as string | null) ?? null}
       cabinet={cabinet}
       nameEditor={<KineNameForm fullName={(instructor?.full_name as string | null) ?? null} action={updateInstructorNameAction} />}

@@ -127,6 +127,7 @@
     "joinCabinet": "Join a practice"
   },
   "infos": {
+    "getApp": "Get the app",
     "title": "My details",
     "physio": "Physiotherapist",
     "sessions": {

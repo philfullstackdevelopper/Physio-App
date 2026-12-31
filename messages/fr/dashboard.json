@@ -127,6 +127,7 @@
     "joinCabinet": "Rejoindre un cabinet"
   },
   "infos": {
+    "getApp": "Installer l'appli",
     "title": "Mes informations",
     "physio": "Kinésithérapeute",
     "sessions": {

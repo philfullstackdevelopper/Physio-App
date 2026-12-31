@@ -9,6 +9,7 @@ import DashboardHomeView from "@/components/DashboardHomeView";
 import { getLibI18n } from "@/lib/dashboard/libI18n";
 import { cookies } from "next/headers";
 import { getLocale, getTranslations } from "next-intl/server";
+import { canOfferApp } from "@/lib/app/nativeAppServer";
 import FirstSteps, { FIRST_STEPS_COOKIE, type FirstStep } from "@/components/FirstSteps";
 import { cabinetView } from "@/lib/db/cabinets";
 import { canInvitePatients } from "@/lib/launch";
@@ -102,5 +103,6 @@ async function firstStepsFor(supabase: Awaited<ReturnType<typeof createClient>>,
   // Le cabinet est facultatif : un kiné seul doit pouvoir terminer la liste.
   if (steps.every((s) => s.done || s.key === "cabinet")) return null;
   const maxPrice = new Intl.NumberFormat(intlTag(locale), { style: "currency", currency: pricing.currency.toUpperCase(), maximumFractionDigits: 0 }).format(KINE_PRICE_MAX_CENTS / 100);
-  return <FirstSteps steps={steps} maxPrice={maxPrice} trialDays={trialDays()} offerEnd={firstMonthFreeActive() ? firstMonthFreeLabel(locale) : null} />;
+  const offerApp = await canOfferApp();
+  return <FirstSteps offerApp={offerApp} steps={steps} maxPrice={maxPrice} trialDays={trialDays()} offerEnd={firstMonthFreeActive() ? firstMonthFreeLabel(locale) : null} />;
 }

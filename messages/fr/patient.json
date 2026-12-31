@@ -102,6 +102,9 @@
     "text": "Installez l'appli EasyPhysio pour recevoir les messages de votre kiné et le rappel de votre séance. Connectez-vous avec le même e-mail et le même mot de passe.",
     "appStore": "Télécharger dans l'App Store",
     "googlePlay": "Télécharger sur Google Play",
+    "publicTitle": "L'appli EasyPhysio",
+    "publicText": "Installez-la sur votre téléphone, puis connectez-vous avec le même e-mail et le même mot de passe.",
+    "scan": "Scannez ce code avec l'appareil photo de votre téléphone.",
     "continueBrowser": "Continuer dans le navigateur"
   },
   "layout": {

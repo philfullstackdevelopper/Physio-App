@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { Check, ChevronDown, ChevronRight, X } from "lucide-react";
+import { Check, ChevronDown, ChevronRight, Smartphone, X } from "lucide-react";
 
 // « Premiers pas » du kiné (Philippe, 2026-11-16) : les 3 choses à faire après
 // l'inscription — un patient, ses paiements, son cabinet. Sobre, sans barre de
@@ -20,6 +20,7 @@ export default function FirstSteps({
   maxPrice,
   trialDays,
   offerEnd = null,
+  offerApp = false,
 }: {
   steps: FirstStep[];
   /** « 500 € » dans la monnaie du kiné. */
@@ -27,8 +28,11 @@ export default function FirstSteps({
   trialDays: number;
   /** Offre « 1 mois gratuit » en cours : « 31 mars 2027 » (accès gratuit pour les patients jusque-là). */
   offerEnd?: string | null;
+  /** Lien « Installer l'appli » : appli publiée, et on n'est pas déjà dedans. */
+  offerApp?: boolean;
 }) {
   const t = useTranslations("dashboard.home.firstSteps");
+  const tInfos = useTranslations("dashboard.infos");
   const [hidden, setHidden] = useState(false);
   if (hidden || steps.every((s) => s.done)) return null;
 
@@ -46,6 +50,12 @@ export default function FirstSteps({
         <h2 id="first-steps" className="text-sm font-semibold text-ink">
           {t("title")}
         </h2>
+        {offerApp && (
+          <a href="/appli" className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-brand hover:underline">
+            <Smartphone className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
+            {tInfos("getApp")}
+          </a>
+        )}
         <button type="button" onClick={close} aria-label={t("close")} className="rounded-md p-1 text-muted hover:bg-app-bg hover:text-ink">
           <X className="h-4 w-4" strokeWidth={1.75} />
         </button>

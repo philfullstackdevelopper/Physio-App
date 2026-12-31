@@ -103,6 +103,9 @@
     "text": "EasyPhysioアプリを入れると、担当の理学療法士からのメッセージやセッションのリマインダーを受け取れます。同じメールアドレスとパスワードでログインしてください。",
     "appStore": "App Storeでダウンロード",
     "googlePlay": "Google Playで手に入れる",
+    "publicTitle": "EasyPhysioアプリ",
+    "publicText": "スマートフォンにインストールし、同じメールアドレスとパスワードでログインしてください。",
+    "scan": "スマートフォンのカメラでこのコードを読み取ってください。",
     "continueBrowser": "ブラウザで続ける"
   },
   "layout": {

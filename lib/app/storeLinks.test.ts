@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { appStoreId, phoneFromUserAgent, storeLinks } from "./storeLinks.ts";
+import { appStepAfterAccess, appStoreId, phoneFromUserAgent, storeLinks } from "./storeLinks.ts";
 
 test("adresses des magasins : absentes tant qu'elles ne sont pas renseignées", () => {
   delete process.env.APP_STORE_URL;
@@ -25,4 +25,14 @@ test("bon magasin selon le téléphone", () => {
   assert.equal(phoneFromUserAgent("Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X)"), "ios");
   assert.equal(phoneFromUserAgent("Mozilla/5.0 (Linux; Android 16; Pixel 9)"), "android");
   assert.equal(phoneFromUserAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64)"), null);
+});
+
+test("après l'activation : retour dans l'appli, ou installation", () => {
+  const ios = { ios: "https://apps.apple.com/x/id1", android: null };
+  assert.equal(appStepAfterAccess(true, "ios", ios), "return");
+  assert.equal(appStepAfterAccess(false, "ios", ios), "install");
+  assert.equal(appStepAfterAccess(false, "android", ios), null);
+  // Ordinateur : le bouton « Revenir dans l'appli » n'y ouvrirait rien.
+  assert.equal(appStepAfterAccess(true, null, ios), "install");
+  assert.equal(appStepAfterAccess(false, null, { ios: null, android: null }), null);
 });
