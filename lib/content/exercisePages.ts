@@ -580,7 +580,11 @@ export const LABELS = {
   area: "Zone",
   related: "Exercices proches",
   all: "Tous les exercices en vidéo",
-  guide: "Faire ses exercices de kiné à la maison",
+  guides: [
+    { href: "/guides/exercices-kine-a-la-maison", label: "Faire ses exercices de kiné à la maison" },
+    { href: "/guides/remboursement-seance-kine", label: "Remboursement d'une séance de kiné" },
+    { href: "/guides/prix-seance-kine", label: "Prix d'une séance de kiné" },
+  ],
   author: (name: string) =>
     `${name} a créé EasyPhysio après sa propre rééducation du ligament croisé antérieur. Il n'est pas kiné. Cette page explique un geste ; elle ne remplace pas l'avis de votre kiné.`,
   forKine:

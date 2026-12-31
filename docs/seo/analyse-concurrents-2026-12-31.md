@@ -39,7 +39,7 @@ Le volume trompe : on regarde les visites de la première page.
 - 12 fiches `/exercices/<slug>` et leur liste `/exercices`, en français : vidéo, réponse d'abord, questions en intertitres, tableaux, FAQ, auteur. Textes : `lib/content/exercisePages.ts`.
 - Mise en ligne décidée par Philippe. **Aucun kiné n'a relu les textes** : ne jamais écrire le contraire. Demander cette relecture reste utile.
 - Photo, lien LinkedIn et données « Person » de l'auteur sur les guides, les fiches et À propos.
-- Liens vers les fiches : pied de page français, liste des guides, bas de chaque guide patient.
+- Liens vers les fiches : pied de page français, liste des guides, guide « exercices à la maison ». Pas sur tous les guides patients : la simulation montrait 12 à 17 % de force en moins pour les guides de prix et de remboursement.
 
 ## Ensuite
 - 14 et 30 janvier : fiches indexées ? impressions dans Search Console ? Les suivantes (et l'anglais) seulement si ces 12 sont lues par Google.

@@ -296,7 +296,9 @@ export default async function GuidePage({ params }: Props) {
                 </ul>
               </>
             )}
-            {locale === "fr" && guide.audience === "patient" && (
+            {/* Sur ce seul guide : douze liens sur tous les guides patients retiraient
+                12 à 17 % de force aux guides de prix et de remboursement (simulation du 2026-12-31). */}
+            {locale === "fr" && slug === "exercices-kine-a-la-maison" && (
               <>
                 <h3 className="font-semibold text-slate-900">Exercices expliqués en vidéo</h3>
                 <ul className="mb-5 mt-3 grid gap-x-10 gap-y-2.5 sm:grid-cols-3">

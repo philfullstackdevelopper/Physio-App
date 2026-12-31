@@ -188,7 +188,9 @@ export default async function ExercisePage({ params }: Props) {
           </ul>
           <p className="mt-8 flex flex-wrap gap-x-8 gap-y-2.5 border-t border-line pt-6 text-[0.95rem] font-medium">
             <Link href="/exercices" className="text-blue-600 underline underline-offset-4">{LABELS.all}</Link>
-            <Link href="/guides/exercices-kine-a-la-maison" className="text-blue-600 underline underline-offset-4">{LABELS.guide}</Link>
+            {LABELS.guides.map((g) => (
+              <Link key={g.href} href={g.href} className="text-blue-600 underline underline-offset-4">{g.label}</Link>
+            ))}
           </p>
         </section>
 
