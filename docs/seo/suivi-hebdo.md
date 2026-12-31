@@ -341,3 +341,9 @@ Aucun guide n'avait d'image. Modèle suivi : Ahrefs (l'outil montré à chaque �
 - Page orpheline : aucune trouvée le soir. Pages en noindex : voulues (départements en anglais, outils à intégrer, démo).
 - Descriptions « trop courtes » : surtout le japonais, dont les caractères comptent double. Laissées.
 - Liens : pages contactées que nous avons pu retrouver relues, aucun nouveau lien. Toujours 2 qui comptent (App'Ines, kine-web).
+
+## 31/12/2026 : 12 fiches d'exercices en vidéo
+- En ligne : /exercices et 12 fiches (français), photo et profil de l'auteur sur les guides. Raisons et chiffres : `analyse-concurrents-2026-12-31.md`.
+- Aucun kiné n'a relu les textes : ne jamais écrire le contraire.
+- Liens vers les 12 fiches sur un seul guide patient : les mettre partout retirait 12 à 17 % de force aux guides de prix et de remboursement.
+- À vérifier : fiches indexées le 14 janvier, places et clics le 30 janvier. Pas de nouvelle série avant.
