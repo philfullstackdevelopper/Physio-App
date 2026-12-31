@@ -9,7 +9,8 @@ test("adresses des magasins : absentes tant qu'elles ne sont pas renseignées", 
   process.env.APP_STORE_URL = " https://apps.apple.com/fr/app/easyphysio/id1234567890 ";
   process.env.PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=fr.easyphysio.app";
   assert.deepEqual(storeLinks(), {
-    ios: "https://apps.apple.com/fr/app/easyphysio/id1234567890",
+    // Sans « /fr/ » : chacun dans le magasin de son pays.
+    ios: "https://apps.apple.com/app/easyphysio/id1234567890",
     android: "https://play.google.com/store/apps/details?id=fr.easyphysio.app",
   });
   delete process.env.APP_STORE_URL;

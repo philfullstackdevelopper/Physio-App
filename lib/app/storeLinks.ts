@@ -14,8 +14,14 @@ function clean(v: string | undefined): string | null {
   return s && /^https:\/\//.test(s) ? s : null;
 }
 
+/** Adresse Apple sans pays (« /fr/ » mène au magasin français) : chacun arrive
+ *  dans le magasin de son pays (appli ouverte dans 171 pays le 31/12/2026). */
+function anyCountry(url: string | null): string | null {
+  return url?.replace(/^(https:\/\/apps\.apple\.com)\/[a-z]{2}\//, "$1/") ?? null;
+}
+
 export function storeLinks(): StoreLinks {
-  return { ios: clean(process.env.APP_STORE_URL), android: clean(process.env.PLAY_STORE_URL) };
+  return { ios: anyCountry(clean(process.env.APP_STORE_URL)), android: clean(process.env.PLAY_STORE_URL) };
 }
 
 /** Identifiant numérique de l'appli chez Apple (bannière « Ouvrir dans l'App Store » de Safari). */
