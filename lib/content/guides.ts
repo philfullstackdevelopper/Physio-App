@@ -7010,16 +7010,16 @@ export const GUIDES: Guide[] = [
     slug: "cotation-kine-ngap-2026",
     audience: "kine",
     published: "2026-12-15",
-    updated: "2026-12-30",
+    updated: "2027-01-01",
     tool: "cotation",
     text: {
       fr: {
-        title: "Cotation kiné 2026 : tableau NGAP complet et calculateur",
-        seoTitle: "Cotation kiné 2026 : tableau NGAP et calculateur",
-        summary: "En 2026, la lettre clé des kinés vaut 2,21 € en métropole et 2,43 € dans les DOM, et une séance vaut coefficient × lettre clé : une lombalgie (RAM 8,09) est à 17,88 €, une rééducation après ligamentoplastie du LCA (RIC 8,08) à 17,86 €. Le [tableau complet](#tableau) donne les 95 cotations ; le calculateur ajoute déplacements, majorations et remboursement.",
+        title: "Cotation kiné 2027 : tarifs, tableau NGAP complet et calculateur",
+        seoTitle: "Cotation et tarif kiné 2027 : tableau NGAP, calculateur",
+        summary: "Au 1er janvier 2027, les tarifs ne changent pas : la lettre clé des kinés vaut 2,21 € en métropole et 2,43 € dans les DOM, et une séance vaut coefficient × lettre clé : une lombalgie (RAM 8,09) est à 17,88 €, une rééducation après ligamentoplastie du LCA (RIC 8,08) à 17,86 €. Le [tableau complet](#tableau) donne les 95 cotations ; le calculateur ajoute déplacements, majorations et remboursement.",
         faq: [
           {
-            q: "Combien vaut l'AMK en 2026 ?",
+            q: "Combien vaut l'AMK en 2027 ?",
             a: "L'AMK vaut 2,21 € en métropole et 2,43 € dans les DOM. Toutes les autres lettres clés de la kinésithérapie ont la même valeur.",
           },
           {
@@ -7027,7 +7027,7 @@ export const GUIDES: Guide[] = [
             a: "Une lombalgie se cote RAM 8,09, soit 17,88 € en métropole et 19,66 € dans les DOM.",
           },
           {
-            q: "Combien est payée une séance de kiné en 2026 ?",
+            q: "Combien est payée une séance de kiné en 2027 ?",
             a: "Entre 17,66 € et 17,97 € pour la plupart des séances en métropole. Les suppléments de déplacement s'ajoutent à domicile. Le guide du [prix d'une séance](/guides/prix-seance-kine) détaille ce que paie le patient.",
           },
           {
@@ -7036,7 +7036,7 @@ export const GUIDES: Guide[] = [
           },
         ],
         description:
-          "Cotation kiné 2026 : AMK à 2,21 €, tableau NGAP des actes courants avec coefficient et prix, frais de déplacement, majorations et calculateur par séance.",
+          "Tarif kiné 2027 : AMK à 2,21 €, rien ne change en janvier, +0,3 point prévu en juillet. Tableau NGAP des 95 cotations, déplacements et calculateur.",
         sections: [
           {
             heading: "Comment se calcule une séance de kiné",
@@ -7055,6 +7055,25 @@ export const GUIDES: Guide[] = [
                 ["NMI", "Neurologie et rhumatismes inflammatoires"],
                 ["ARL", "Respiratoire et vestibulaire"],
                 ["RAB", "Abdomen et périnée"],
+              ],
+            },
+          },
+          {
+            heading: "Tarif kiné 2027 : ce qui change, et quand",
+            paragraphs: [
+              "Rien ne change le 1er janvier 2027. La lettre clé reste à 2,21 €, et aucun nouveau coefficient n'est publié à cette date.",
+              "La prochaine hausse est inscrite au calendrier de l'avenant 7 pour le 1er juillet 2027 : +0,3 point sur les actes cotés AMS 7,5 avant le 22 février 2024. Une séance de lombalgie passerait alors de RAM 8,09 à RAM 8,39, soit 0,66 € de plus.",
+              "Cette date peut encore bouger : la hausse prévue en juillet 2025 a été repoussée de six mois. Les montants de juillet ci-dessous sont notre calcul, avec une lettre clé inchangée.",
+            ],
+            table: {
+              columns: ["Acte", "1er janvier 2027", "1er juillet 2027 (prévu)"],
+              rows: [
+                ["Lombalgie", "17,88 €", "18,54 €"],
+                ["Cervicalgie", "17,83 €", "18,50 €"],
+                ["Coiffe des rotateurs non opérée", "17,88 €", "18,54 €"],
+                ["Entorse de cheville", "17,90 €", "18,56 €"],
+                ["Ligament croisé opéré (LCA)", "17,86 €", "18,52 €"],
+                ["Prothèse de genou (PTG)", "17,95 €", "18,61 €"],
               ],
             },
           },
@@ -7146,6 +7165,10 @@ export const GUIDES: Guide[] = [
             url: "https://local.pastel.cpam-isere.fr/wp-content/uploads/2026/08/GUIDE-PRATIQUE-DE-LA-NGAP-MASSO-KINESITHERAPIE_Assurance-Maladie-AURA_28-mai_2-2026.pdf",
           },
           {
+            label: "FFMKR 69 : revalorisations 2026 et 2027, coefficient par coefficient",
+            url: "https://ffmkr69.org/wp-content/uploads/2026/05/Revalorisations-kine-2026-2027.pdf",
+          },
+          {
             label: "Ameli : avenants à la convention nationale",
             url: "https://www.ameli.fr/masseur-kinesitherapeute/textes-reference/convention/avenants",
           },
@@ -7156,12 +7179,12 @@ export const GUIDES: Guide[] = [
         ],
       },
       en: {
-        title: "Physio billing codes in France 2026: full NGAP table and calculator",
-        seoTitle: "Physio billing codes France 2026: full NGAP table",
-        summary: "In 2026 the key letter for French physiotherapists is worth €2.21 in mainland France and €2.43 in the overseas departments, and a session is worth coefficient × key letter: low back pain (RAM 8.09) is €17.88, rehabilitation after ACL reconstruction (RIC 8.08) €17.86. The [full table](#tableau) lists all 95 codes; the calculator adds travel, surcharges and reimbursement.",
+        title: "Physio billing codes in France 2027: rates, full NGAP table and calculator",
+        seoTitle: "Physio billing codes France 2027: full NGAP table",
+        summary: "Rates do not change on 1 January 2027: the key letter for French physiotherapists is worth €2.21 in mainland France and €2.43 in the overseas departments, and a session is worth coefficient × key letter: low back pain (RAM 8.09) is €17.88, rehabilitation after ACL reconstruction (RIC 8.08) €17.86. The [full table](#tableau) lists all 95 codes; the calculator adds travel, surcharges and reimbursement.",
         faq: [
           {
-            q: "How much is the AMK worth in 2026?",
+            q: "How much is the AMK worth in 2027?",
             a: "The AMK is worth €2.21 in mainland France and €2.43 overseas. Every other physiotherapy key letter has the same value.",
           },
           {
@@ -7169,7 +7192,7 @@ export const GUIDES: Guide[] = [
             a: "Low back pain is coded RAM 8.09, which is €17.88 in mainland France and €19.66 overseas.",
           },
           {
-            q: "How much is a physio session paid in 2026?",
+            q: "How much is a physio session paid in 2027?",
             a: "Between €17.66 and €17.97 for most sessions in mainland France. Travel fees are added for home visits. The guide to the [cost of a session](/guides/prix-seance-kine) shows what the patient pays.",
           },
           {
@@ -7178,7 +7201,7 @@ export const GUIDES: Guide[] = [
           },
         ],
         description:
-          "Physio billing codes in France for 2026: NGAP table with coefficients and prices, travel fees, night and Sunday surcharges, and a calculator for any session.",
+          "Physio billing codes in France for 2027: NGAP table with coefficients and prices, travel fees, night and Sunday surcharges, and a calculator for any session.",
         sections: [
           {
             heading: "How a physio session is priced",
@@ -7197,6 +7220,25 @@ export const GUIDES: Guide[] = [
                 ["NMI", "Neurology and inflammatory rheumatology"],
                 ["ARL", "Respiratory and vestibular"],
                 ["RAB", "Abdomen and pelvic floor"],
+              ],
+            },
+          },
+          {
+            heading: "French physio rates in 2027: what changes, and when",
+            paragraphs: [
+              "Nothing changes on 1 January 2027. The key letter stays at €2.21, and no new coefficient is published for that date.",
+              "The next rise is on the amendment 7 timetable for 1 July 2027: +0.3 point on acts coded AMS 7.5 before 22 February 2024. A low back pain session would then go from RAM 8.09 to RAM 8.39, or €0.66 more.",
+              "The date can still move: the rise planned for July 2025 was put back six months. The July amounts below are our own calculation, with an unchanged key letter.",
+            ],
+            table: {
+              columns: ["Act", "1 January 2027", "1 July 2027 (planned)"],
+              rows: [
+                ["Low back pain", "€17.88", "€18.54"],
+                ["Neck pain", "€17.83", "€18.50"],
+                ["Rotator cuff, no surgery", "€17.88", "€18.54"],
+                ["Ankle sprain", "€17.90", "€18.56"],
+                ["ACL reconstruction", "€17.86", "€18.52"],
+                ["Knee replacement", "€17.95", "€18.61"],
               ],
             },
           },
@@ -7288,6 +7330,10 @@ export const GUIDES: Guide[] = [
             url: "https://local.pastel.cpam-isere.fr/wp-content/uploads/2026/08/GUIDE-PRATIQUE-DE-LA-NGAP-MASSO-KINESITHERAPIE_Assurance-Maladie-AURA_28-mai_2-2026.pdf",
           },
           {
+            label: "FFMKR 69 (physio union): 2026 and 2027 rises, code by code (in French)",
+            url: "https://ffmkr69.org/wp-content/uploads/2026/05/Revalorisations-kine-2026-2027.pdf",
+          },
+          {
             label: "Ameli: amendments to the national agreement",
             url: "https://www.ameli.fr/masseur-kinesitherapeute/textes-reference/convention/avenants",
           },
@@ -7307,7 +7353,7 @@ export const GUIDES: Guide[] = [
     slug: "prix-seance-kine",
     audience: "patient",
     published: "2026-12-15",
-    updated: "2026-12-30",
+    updated: "2027-01-01",
     tool: "refund",
     text: {
       fr: {
@@ -7334,7 +7380,7 @@ export const GUIDES: Guide[] = [
           },
           {
             q: "Le prix d'une séance de kiné augmente-t-il en 2027 ?",
-            a: "Au 30 décembre 2026, l'Assurance maladie n'annonce aucune hausse datée de 2027 sur sa page des avenants. Le dernier texte, l'avenant 8, a avancé des hausses de coefficients au 28 mai 2026. Les prix de ce guide restent donc valables tant qu'aucun nouveau texte ne paraît.",
+            a: "Pas en janvier : les prix de ce guide restent valables au 1er janvier 2027. Une hausse est prévue le 1er juillet 2027 pour les séances les plus courantes. Une lombalgie passerait de 17,88 € à 18,54 €, sauf report. Le détail est dans le guide des [cotations et tarifs 2027](/guides/cotation-kine-ngap-2026).",
           },
           {
             q: "Ces prix valent-ils en Belgique ou en Suisse ?",
@@ -7475,7 +7521,7 @@ export const GUIDES: Guide[] = [
           },
           {
             q: "Will the price of a physio session in France go up in 2027?",
-            a: "As of 30 December 2026, the French health insurance lists no increase dated 2027 on its page of agreement changes. The latest text, amendment 8, brought rises in some coefficients forward to 28 May 2026. The prices in this guide therefore stand until a new text is published.",
+            a: "Not in January: the prices in this guide still apply on 1 January 2027. A rise is planned for 1 July 2027 on the most common sessions. A low back pain session would go from €17.88 to €18.54, unless it is postponed. Details are in the guide to [2027 codes and rates](/guides/cotation-kine-ngap-2026).",
           },
           {
             q: "Do these prices apply in Belgium or Switzerland?",
