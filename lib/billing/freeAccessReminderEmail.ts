@@ -4,7 +4,7 @@ import { getLocaleByAppId } from "@/lib/db/locale";
 import { getPool } from "@/lib/db/pool";
 import { emailSendingConfigured, sendPlainEmail } from "@/lib/email/send";
 import { freeAccessReminderOpen, shouldRemindFreeAccess } from "./freeAccessReminder";
-import { moneyLabel, parisDateLabel, platformOffersIn, pricingForCountry, withKinePrice } from "./patientPlans";
+import { moneyLabel, parisDateLabel, soldOfferIn, pricingForCountry, withKinePrice } from "./patientPlans";
 
 // Envoi du rappel d'accès offert (voir freeAccessReminder.ts), le soir, par
 // /api/cron/rappels. Une seule fois par patient : noté dans
@@ -65,7 +65,6 @@ async function sendOne(c: Candidate): Promise<boolean> {
   const t = await getTranslations({ locale, namespace: "dashboard.freeAccessReminder" });
   const tFormat = await getTranslations({ locale, namespace: "billing.format" });
   const money = (cents: number) => moneyLabel(cents, pricing.currency, locale, (amount) => tFormat("eur", { amount }));
-  const monthly = platformOffersIn(pricing).map((o) => o.platformCents);
   const date = parisDateLabel(c.out_trial_ends_at.toISOString(), locale);
   const firstName = (c.out_full_name ?? "").trim().split(/\s+/)[0];
 
@@ -75,8 +74,7 @@ async function sendOne(c: Candidate): Promise<boolean> {
     text: t("body", {
       greeting: firstName ? t("helloName", { name: firstName }) : t("hello"),
       date,
-      low: money(Math.min(...monthly)),
-      high: money(Math.max(...monthly)),
+      access: money(soldOfferIn(pricing).platformCents),
       kineFee: pricing.kineFollowUp > 0 ? t("kineFee", { fee: money(pricing.kineFollowUp) }) : t("noKineFee"),
       url: `${ORIGIN}/patient`,
     }),

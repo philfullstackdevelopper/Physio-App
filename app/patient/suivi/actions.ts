@@ -18,6 +18,7 @@ import {
   moneyLabel,
   platformInvoiceFooter,
   platformOfferIn,
+  soldOfferIn,
   pricingForCountry,
   type PlatformOfferKey,
   withKinePrice,
@@ -82,8 +83,6 @@ async function context() {
 
 export async function startPlan(formData: FormData) {
   const t = await tr();
-  const key = formData.get("plan");
-  if (!isPlatformOfferKey(key)) fail(t("chooseOffer"));
   if (formData.get("consent") !== "on") fail(t("consentRequired"));
   // L'accès est vendu par EasyPhysio : pas besoin que le kiné ait activé
   // Stripe. Sa part (6 €) démarre quand ses paiements sont actifs.
@@ -101,7 +100,11 @@ export async function startPlan(formData: FormData) {
   const countryPricing = pricingForCountry((kine?.country as string | null) ?? null);
   if (!countryPricing) fail(t("kineUnavailable"));
   const pricing = withKinePrice(countryPricing!, (kine?.review_price_cents as number | null) ?? null);
-  const offer = platformOfferIn(key as PlatformOfferKey, pricing!);
+  const offer = soldOfferIn(pricing!);
+  // Les deux montants affichés au patient doivent être ceux qu'il accepte : un
+  // prix changé entre l'affichage et le clic (ou une ancienne page à trois
+  // offres restée ouverte) est refusé, et la page se recharge à jour.
+  if (Number(formData.get("platform_cents")) !== offer.platformCents || formData.get("kine_cents") !== String(pricing!.kineFollowUp)) fail(t("priceChanged"));
   const stripe = getStripe();
   // Langue de la page de paiement Stripe = celle du patient.
   const locale = (await getLocale()) === "fr" ? "fr" : "en";
@@ -210,7 +213,7 @@ export async function startPlan(formData: FormData) {
             unit_amount: offer.platformCents,
             recurring: { interval: "month" },
             product_data: {
-              name: `Accès à la plateforme EasyPhysio — ${offer.label.toLowerCase()}`,
+              name: "Accès à la plateforme EasyPhysio, au mois, sans engagement",
               description: "Application, vidéos, messagerie et hébergement sécurisé de vos données de santé.",
             },
           },

@@ -8,7 +8,7 @@ import { localizedHref } from "@/lib/i18n/localizedPaths";
 // dans le premier paragraphe, les titres sont les questions qu'on se pose.
 
 /** Date à avancer à chaque relecture des deux pages. */
-export const PRODUCT_PAGES_CHECKED = "2026-12-23";
+export const PRODUCT_PAGES_CHECKED = "2027-01-01";
 
 const BUTTON = "inline-flex items-center justify-center rounded-full px-6 py-3 font-medium transition active:scale-95";
 

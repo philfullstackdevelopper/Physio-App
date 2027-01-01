@@ -1,7 +1,7 @@
 // Pages Hong Kong et Malaisie (publiées le 25/12/2026). Sources en bas de page ;
 // à faire relire par un juriste local. Non vérifié, donc absent : accès direct
 // en Malaisie, durée de conservation des dossiers, prix des outils concurrents.
-// Marqueurs {low} {high} {kine} {trial} {pilot} : lib/billing/patientPlans.ts.
+// Marqueurs {access} {kine} {trial} {pilot} : lib/billing/patientPlans.ts.
 
 import type { CountryPage } from "../countryPages";
 
@@ -77,7 +77,7 @@ export const ASIA_ENGLISH_PAGES: readonly CountryPage[] = [
       },
       {
         heading: "What does it cost?",
-        paragraphs: ["The physiotherapist pays nothing: no subscription and no patient limit. Patients who join by {pilot} get their first month free ({trial} days free after that date) and can cancel anytime. Then each patient pays for access, €{low} to €{high} a month depending on commitment, plus the price you set for your own programme (€{kine} suggested, and it can be €0). Compare that total with your own session fee before you offer it."],
+        paragraphs: ["The physiotherapist pays nothing: no subscription and no patient limit. Patients who join by {pilot} get their first month free ({trial} days free after that date) and can cancel anytime. Then each patient pays for access, €{access} a month with no commitment, plus the price you set for your own programme (€{kine} suggested, and it can be €0). Compare that total with your own session fee before you offer it."],
       },
       {
         heading: "When is it the wrong choice?",

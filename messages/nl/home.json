@@ -86,11 +86,10 @@
   "plans": {
     "_review": "Conceptvertaling: de teksten over betalen moeten vóór de lancering door een jurist worden nagekeken",
     "patientsFollowed": "Patiënten in opvolging",
-    "patientPays": "Elke patiënt betaalt na {trialDays} gratis dagen €{low} tot €{high} per maand, afhankelijk van de looptijd, in twee delen:",
+    "patientPays": "Elke patiënt betaalt na {trialDays} gratis dagen €{total} per maand, zonder looptijd, in twee delen:",
     "kineShare": "Jouw programma, voor de prijs die jij bepaalt, aan jou betaald",
     "amount": "€{value}",
     "platformShare": "Toegang tot de app, betaald aan EasyPhysio",
-    "range": "€{low} tot €{high}",
     "feesNote": "Je honorarium wordt alleen in rekening gebracht in maanden waarin je het programma bijwerkt.",
     "handNote": "en de app is gratis",
     "forYou": "Voor jou, per maand",
@@ -99,7 +98,7 @@
     "joinWaitlist": "Op de wachtlijst",
     "footnote": "Gratis registreren, zonder verplichtingen, onbeperkt aantal patiënten. Je betaalt nooit aan EasyPhysio.",
     "pilot": "1 maand gratis voor elke patiënt die start tot en met {date}, altijd opzegbaar.",
-    "patientPaysAfterPilot": "Daarna betaalt elke patiënt €{low} tot €{high} per maand, afhankelijk van de looptijd, in twee delen:"
+    "patientPaysAfterPilot": "Daarna betaalt elke patiënt €{total} per maand, zonder looptijd, in twee delen:"
   },
   "faq": {
     "_review": "Conceptvertaling: moet vóór de lancering door een jurist (teksten over betalen) en de partner-fysio (teksten over veiligheid) worden nagekeken",
@@ -114,11 +113,7 @@
     "q5": "Wat gebeurt er met mijn gezondheidsgegevens?",
     "a5": "Ze worden alleen gebruikt voor je opvolging: je sessies en hoe je je voelde zijn zichtbaar voor jou en je behandelaar, en worden nooit verkocht of voor reclame gebruikt. Ze staan in Frankrijk bij Scalingo, een host die gecertificeerd is voor gezondheidsgegevens (HDS).",
     "q6": "Wat kost de app mij als patiënt?",
-    "a6": "Na {trialDays} gratis dagen kies je een maandabonnement: {offers}. Elk totaal bestaat uit toegang tot de app (€{low} tot €{high}, afhankelijk van de looptijd), maandelijks betaald aan EasyPhysio, en de prijs van het programma van je fysio, die je fysio zelf bepaalt (standaard €{kine}, soms gratis), rechtstreeks aan je fysio betaald en alleen in maanden waarin die je programma bijwerkt. Je krijgt twee aparte facturen en je kunt op elk moment opzeggen in de app. Niet vergoed door de Franse ziektekostenverzekering (Assurance Maladie).",
-    "offerNoCommitment": "€{total} zonder looptijd",
-    "offerCommitmentFirst": "€{total} met een looptijd van {months} maanden",
-    "offerCommitment": "€{total} bij een looptijd van {months} maanden",
-    "offersJoin": "{head} of {last}",
+    "a6": "Na {trialDays} gratis dagen geldt één prijs: €{total} per maand, zonder looptijd. Die bestaat uit toegang tot de app (€{access}), maandelijks betaald aan EasyPhysio, en de prijs van het programma van je fysio, die je fysio zelf bepaalt (standaard €{kine}, soms gratis), rechtstreeks aan je fysio betaald en alleen in maanden waarin die je programma bijwerkt. Je krijgt twee aparte facturen en je kunt op elk moment opzeggen in de app. Niet vergoed door de Franse ziektekostenverzekering (Assurance Maladie).",
     "q7": "Ik ben behandelaar: hoe probeer ik het met mijn patiënten?",
     "a7Open": "Probeer eerst de demo, zonder account. Maak daarna je fysio-account, stel een programma samen en geef de patiënt een link of QR-code: die opent in de browser van de telefoon, zonder iets te installeren. Wil je door je patiënten betaald worden, koppel dan je Stripe-account.",
     "a7Waitlist": "EasyPhysio wordt getest: schrijf je onder aan deze pagina in op de wachtlijst, dan schrijven we je als we opengaan. Daarna maak je je fysio-account, stel je een eerste programma samen uit de oefenbibliotheek, koppel je je Stripe-account om rechtstreeks door je patiënten te worden betaald, en nodig je ze uit. Ze krijgen toegang zonder iets anders te installeren dan de app op hun telefoon.",
@@ -599,8 +594,8 @@
     "questions": {
       "pay": {
         "q": "Wie betaalt?",
-        "aPilot": "De eerste maand is gratis voor elke patiënt die start tot en met {date}. De patiënt betaalt voor toegang tot EasyPhysio, van {low} tot {high} per maand, afhankelijk van de looptijd. Jij bepaalt vrij de prijs van je programma, ook €0, en wij houden daar niets van in. In Nederland en België: zet je prijs voorlopig op €0 (nog niet door een lokale jurist bevestigd).",
-        "a": "De patiënt betaalt voor toegang tot EasyPhysio, van {low} tot {high} per maand, afhankelijk van de looptijd. Jij bepaalt vrij de prijs van je programma, ook €0, en wij houden daar niets van in. In Nederland en België: zet je prijs voorlopig op €0 (nog niet door een lokale jurist bevestigd)."
+        "aPilot": "De eerste maand is gratis voor elke patiënt die start tot en met {date}. De patiënt betaalt voor toegang tot EasyPhysio, {access} per maand, zonder looptijd. Jij bepaalt vrij de prijs van je programma, ook €0, en wij houden daar niets van in. In Nederland en België: zet je prijs voorlopig op €0 (nog niet door een lokale jurist bevestigd).",
+        "a": "De patiënt betaalt voor toegang tot EasyPhysio, {access} per maand, zonder looptijd. Jij bepaalt vrij de prijs van je programma, ook €0, en wij houden daar niets van in. In Nederland en België: zet je prijs voorlopig op €0 (nog niet door een lokale jurist bevestigd)."
       },
       "legal": {
         "q": "Mag ik hiervoor geld vragen?",
@@ -716,25 +711,27 @@
   "productPricing": {
     "_review": "Conceptvertaling: de teksten over betalen moeten door een mens worden nagekeken",
     "metaTitle": "Prijzen EasyPhysio 2027: gratis voor fysiotherapeuten",
-    "metaDescription": "€0 voor de fysio, geen abonnement, onbeperkt aantal patiënten. Wat de patiënt betaalt per abonnement en wat de fysio ontvangt. Actuele prijzen in euro.",
+    "metaDescription": "€0 voor de fysio, geen abonnement, onbeperkt aantal patiënten. Wat de patiënt betaalt (één prijs, zonder looptijd) en wat de fysio ontvangt. Actuele prijzen in euro.",
     "title": "Wat kost EasyPhysio?",
-    "answer": "EasyPhysio is gratis voor fysiotherapeuten: €0, geen abonnement, onbeperkt aantal patiënten. De patiënt betaalt voor toegang, €{low} tot €{high} per maand, afhankelijk van de looptijd, plus het programma van de fysio, voor de prijs die de fysio bepaalt (standaard €{kine}).",
+    "answer": "EasyPhysio is gratis voor fysiotherapeuten: €0, geen abonnement, onbeperkt aantal patiënten. De patiënt betaalt voor toegang, €{access} per maand zonder looptijd, plus het programma van de fysio, voor de prijs die de fysio bepaalt (standaard €{kine}).",
     "pilot": "Huidige aanbieding: eerste maand gratis voor elke patiënt die start tot en met {date}, altijd opzegbaar. De prijzen hieronder gelden daarna.",
     "demo": "Probeer de demo",
     "account": "Account maken",
     "updated": "Prijzen gecontroleerd op {date}",
     "table": {
       "title": "Wat betaalt de patiënt?",
-      "lead": "Tussen €{min} en €{max} in een maand waarin de fysio het programma bijwerkt, afhankelijk van de gekozen looptijd. In de andere maanden betaalt de patiënt alleen de toegang tot de app.",
-      "offer": "Abonnement",
+      "lead": "Eén prijs, zonder looptijd: €{total} in een maand waarin de fysio het programma bijwerkt, €{access} in de andere maanden.",
+      "offer": "Maand",
       "access": "Toegang tot de app",
       "programme": "Programma van de fysio",
       "total": "Totaal per maand",
-      "none": "Zonder looptijd",
-      "months": "{months} maanden looptijd",
       "amount": "€{value}",
       "note": "Totaal berekend met de standaardprijs van het programma (€{kine}). Het programma wordt alleen in rekening gebracht in maanden waarin de fysio het bijwerkt. Gratis proefperiode van {trial} dagen. Geen btw in rekening gebracht (Franse vrijstelling voor kleine ondernemers, art. 293 B CGI).",
-      "countryNote": "Dit zijn de prijzen voor Frankrijk. De prijs hangt af van het land van de fysio: hij is lager waar de gemiddelde inkomens lager zijn. De patiënt ziet altijd het exacte bedrag vóór het betalen."
+      "countryNote": "Dit zijn de prijzen voor Frankrijk. De prijs hangt af van het land van de fysio: hij is lager waar de gemiddelde inkomens lager zijn. De patiënt ziet altijd het exacte bedrag vóór het betalen.",
+      "rowFree": "Eerste maand",
+      "rowTrial": "Eerste {trial} dagen",
+      "rowUpdate": "Maand met een wijziging van het programma",
+      "rowQuiet": "Maand zonder wijziging"
     },
     "who": {
       "title": "Waar gaat het geld heen?",
@@ -764,7 +761,7 @@
       },
       "q2": {
         "q": "Kan de patiënt op elk moment stoppen?",
-        "a": "Ja, in de app. Bij een looptijd van 3 of 6 maanden blijft de toegang verschuldigd tot het einde van de gekozen periode. Daarna loopt die door voor dezelfde prijs, per maand."
+        "a": "Ja, op elk moment in de app, zonder kosten. De toegang blijft open tot het einde van de lopende maand, daarna wordt er niets meer afgeschreven."
       },
       "q3": {
         "q": "Vergoedt de verzekering het?",
@@ -861,7 +858,7 @@
       "price": "Prijs voor de fysio",
       "priceV": "€0, zonder abonnement, zonder commissie en zonder limiet op patiënten.",
       "pricePatient": "Prijs voor de patiënt",
-      "pricePatientV": "€{low} tot €{high} per maand, afhankelijk van de looptijd, plus het programma van de fysio, voor de prijs die de fysio bepaalt (standaard €{kine}). <link>Alle prijzen</link>.",
+      "pricePatientV": "€{access} per maand, zonder looptijd, plus het programma van de fysio, voor de prijs die de fysio bepaalt (standaard €{kine}). <link>Alle prijzen</link>.",
       "exercises": "Oefeningen",
       "exercisesV": "{count} gefilmde oefeningen. Fysio’s kunnen ook eigen oefeningen toevoegen, met eigen video.",
       "data": "Gezondheidsgegevens",

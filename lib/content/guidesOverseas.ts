@@ -698,7 +698,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
             heading: "Les exercices à la maison entre deux séances ACC",
             paragraphs: [
               "Les montants ci-dessus paient des consultations et du matériel listé. Pour donner un programme à domicile entre deux rendez-vous, vous pouvez [envoyer des vidéos d'exercices à votre patient](/guides/envoyer-exercices-video-patient) et vérifier [si votre patient fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices).",
-              "EasyPhysio, que nous éditons, le fait dans un navigateur web. Il est gratuit pour le kiné, sans limite de patients. Le patient coche ses séances, note sa douleur et peut vous écrire. C'est le patient qui paie l'accès : {trial} jours d'essai gratuit, puis {low} € à {high} € par mois, plus votre forfait de programme, {kine} € par défaut. Les montants sont en euros. EasyPhysio ne facture pas l'ACC, ne gère pas l'agenda et ne fait pas de consultation vidéo. Les données de santé sont hébergées en France et la connexion est gérée par un service situé aux États-Unis. Voyez [la démo](/demo) ou [comment fonctionne un programme d'exercices à domicile](/guides/programme-exercices-domicile-patient).",
+              "EasyPhysio, que nous éditons, le fait dans un navigateur web. Il est gratuit pour le kiné, sans limite de patients. Le patient coche ses séances, note sa douleur et peut vous écrire. C'est le patient qui paie l'accès : {trial} jours d'essai gratuit, puis {access} € par mois, plus votre forfait de programme, {kine} € par défaut. Les montants sont en euros. EasyPhysio ne facture pas l'ACC, ne gère pas l'agenda et ne fait pas de consultation vidéo. Les données de santé sont hébergées en France et la connexion est gérée par un service situé aux États-Unis. Voyez [la démo](/demo) ou [comment fonctionne un programme d'exercices à domicile](/guides/programme-exercices-domicile-patient).",
             ],
           },
         ],
@@ -830,7 +830,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
             heading: "Home exercises between ACC visits",
             paragraphs: [
               "The amounts above pay for consultations and listed items. To give a home programme between two of them, you can [send exercise videos to your patient](/guides/envoyer-exercices-video-patient) and check [whether your patient does the exercises](/guides/savoir-si-patient-fait-ses-exercices).",
-              "EasyPhysio, which we make, does this in a web browser. It is free for the physio, with unlimited patients. The patient marks sessions done, reports pain and can message you. Your patient pays for access: a {trial}-day free trial, then €{low} to €{high} a month, plus your programme fee, €{kine} by default. Amounts are in euros. It does not invoice ACC, book appointments or run video consultations. Health data is hosted in France and sign-in is handled by a service in the United States. See [the demo](/demo) or [how a home exercise programme works](/guides/programme-exercices-domicile-patient). More on [our New Zealand page](/en/home-exercise-software/new-zealand).",
+              "EasyPhysio, which we make, does this in a web browser. It is free for the physio, with unlimited patients. The patient marks sessions done, reports pain and can message you. Your patient pays for access: a {trial}-day free trial, then €{access} a month, plus your programme fee, €{kine} by default. Amounts are in euros. It does not invoice ACC, book appointments or run video consultations. Health data is hosted in France and sign-in is handled by a service in the United States. See [the demo](/demo) or [how a home exercise programme works](/guides/programme-exercices-domicile-patient). More on [our New Zealand page](/en/home-exercise-software/new-zealand).",
             ],
           },
         ],
@@ -1988,7 +1988,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
           {
             heading: "Où se place EasyPhysio ?",
             paragraphs: [
-              "EasyPhysio est notre outil : lisez cette partie en le sachant. Le kiné ne paie rien. Le patient paie l'accès, de {low} à {high} € par mois selon l'engagement, après {trial} jours d'essai. Les prix sont en euros.",
+              "EasyPhysio est notre outil : lisez cette partie en le sachant. Le kiné ne paie rien. Le patient paie l'accès, {access} € par mois, sans engagement, après {trial} jours d'essai. Les prix sont en euros.",
               "Vous avez une centaine d'exercices filmés, vos propres vidéos, les séances cochées par le patient, ses douleurs et une messagerie. La [page Royaume-Uni](/en/home-exercise-software/uk) (en anglais) dit ce qui manque, et la [démo](/demo) s'ouvre sans compte.",
             ],
           },
@@ -2112,7 +2112,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
           {
             heading: "Where does EasyPhysio fit?",
             paragraphs: [
-              "EasyPhysio is our own tool, so weigh this part accordingly. The physio pays nothing. The patient pays for access, €{low} to €{high} a month depending on the commitment, after a {trial}-day trial. Prices are in euros.",
+              "EasyPhysio is our own tool, so weigh this part accordingly. The physio pays nothing. The patient pays for access, €{access} a month with no commitment, after a {trial}-day trial. Prices are in euros.",
               "You get about 100 filmed exercises, your own videos, sessions ticked off by the patient, pain reports and messages. The [UK page](/en/home-exercise-software/uk) lists what is missing, and the [demo](/demo) opens without an account.",
             ],
           },
@@ -2261,7 +2261,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
             heading: "La place du logiciel dans ce budget",
             paragraphs: [
               "Le logiciel d'exercices est souvent la facture suivante, de zéro à environ 250 £ par an. Nous avons comparé les prix publiés dans [les logiciels d'exercices au Royaume-Uni, en livres](/guides/prix-logiciel-exercices-kine-royaume-uni).",
-              "EasyPhysio est notre outil et ne coûte rien au kiné. Après {trial} jours d'essai, le patient paie entre {low} € et {high} € par mois pour l'application. Le détail est sur la page [EasyPhysio au Royaume-Uni](/en/home-exercise-software/uk) (en anglais).",
+              "EasyPhysio est notre outil et ne coûte rien au kiné. Après {trial} jours d'essai, le patient paie {access} € par mois pour l'application. Le détail est sur la page [EasyPhysio au Royaume-Uni](/en/home-exercise-software/uk) (en anglais).",
             ],
           },
         ],
@@ -2389,7 +2389,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
             heading: "Where software fits in the budget",
             paragraphs: [
               "Exercise software is often the next yearly bill, from nothing to about £250. We compared the published prices in [exercise software for UK physios, in pounds](/guides/prix-logiciel-exercices-kine-royaume-uni).",
-              "EasyPhysio is ours and costs the physio nothing. After a {trial}-day trial, the patient pays between €{low} and €{high} a month for the app. Details are on the page about [EasyPhysio in the UK](/en/home-exercise-software/uk).",
+              "EasyPhysio is ours and costs the physio nothing. After a {trial}-day trial, the patient pays €{access} a month for the app. Details are on the page about [EasyPhysio in the UK](/en/home-exercise-software/uk).",
             ],
           },
         ],
@@ -2527,7 +2527,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
             heading: "Avec EasyPhysio",
             paragraphs: [
               "EasyPhysio, que nous éditons, montre au patient ses séances et ses vidéos dans un espace à connexion. L'outil contient environ 100 exercices filmés et vous pouvez ajouter vos vidéos : filmez un collègue ou vous-même avec son accord, pas le patient. Le patient coche ses séances, indique sa douleur et vous échangez des messages. Il n'y a pas d'appel vidéo.",
-              "Le logiciel est gratuit pour le kiné. Le patient paie son accès, de {low} € à {high} € par mois après {trial} jours d'essai, et le prix de votre programme ({kine} € par mois par défaut, modifiable jusqu'à 0 €) est facturé à part. Les données sont hébergées en France chez un hébergeur certifié pour la santé au sens français, et le service d'identité de connexion est aux États-Unis. Cela ne prouve pas à lui seul que vous respectez vos obligations britanniques. Vous pouvez [essayer la démo](/demo) ou comparer les [prix des logiciels d'exercices au Royaume-Uni](/guides/prix-logiciel-exercices-kine-royaume-uni).",
+              "Le logiciel est gratuit pour le kiné. Le patient paie son accès, {access} € par mois après {trial} jours d'essai, et le prix de votre programme ({kine} € par mois par défaut, modifiable jusqu'à 0 €) est facturé à part. Les données sont hébergées en France chez un hébergeur certifié pour la santé au sens français, et le service d'identité de connexion est aux États-Unis. Cela ne prouve pas à lui seul que vous respectez vos obligations britanniques. Vous pouvez [essayer la démo](/demo) ou comparer les [prix des logiciels d'exercices au Royaume-Uni](/guides/prix-logiciel-exercices-kine-royaume-uni).",
               "Si le papier convient mieux au patient, nous proposons des [fiches d'exercices à imprimer](/fiches-patients). Pour un patient en France, voyez comment [envoyer des exercices en vidéo](/guides/envoyer-exercices-video-patient).",
             ],
           },
@@ -2658,7 +2658,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
             heading: "With EasyPhysio",
             paragraphs: [
               "EasyPhysio, which we make, shows patients their sessions and videos behind their own login. It has about 100 filmed exercises, and you can add your own videos: film a colleague or yourself with consent, not the patient. The patient marks sessions done and reports pain, and you can exchange messages. It does not do video calls.",
-              "The software is free for the physio. The patient pays for access, from €{low} to €{high} a month after a {trial}-day trial, and your programme fee, €{kine} a month by default (you can set it to zero), is billed separately. Data is hosted in France by a host certified for health data under French rules, and the sign-in identity service is in the US. That does not by itself show that you meet your UK duties. See [what EasyPhysio offers UK physios](/en/home-exercise-software/uk), [try the demo](/demo) or compare [exercise software prices in the UK](/guides/prix-logiciel-exercices-kine-royaume-uni).",
+              "The software is free for the physio. The patient pays for access, €{access} a month after a {trial}-day trial, and your programme fee, €{kine} a month by default (you can set it to zero), is billed separately. Data is hosted in France by a host certified for health data under French rules, and the sign-in identity service is in the US. That does not by itself show that you meet your UK duties. See [what EasyPhysio offers UK physios](/en/home-exercise-software/uk), [try the demo](/demo) or compare [exercise software prices in the UK](/guides/prix-logiciel-exercices-kine-royaume-uni).",
               "If paper suits the patient better, we publish [printable patient handouts](/fiches-patients).",
             ],
           },
@@ -3080,7 +3080,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
             heading: "Logiciel de cabinet ou application d'exercices ?",
             paragraphs: [
               "Si vous avez besoin de factures, d'agenda et de dossiers, prenez un logiciel de cabinet. EasyPhysio n'en fait pas. Il fait une seule chose : le programme d'exercices à domicile, avec environ 100 exercices filmés et vos propres vidéos, les séances cochées, le retour sur la douleur et la messagerie. Il marche dans le navigateur, en anglais, français, allemand, néerlandais et japonais.",
-              "Il est gratuit pour vous, sans limite de patients. Le patient paie l'accès : {trial} jours d'essai gratuit, puis {low} € à {high} € par mois, en euros. En Inde, vous ne pouvez pas y facturer de forfait de programme, car notre prestataire de paiement ne peut pas y verser d'argent aux kinés. Les données de santé sont hébergées en France et la connexion est gérée par un service situé aux États-Unis. Voyez [la démo](/demo) et [comment fonctionne un programme à domicile](/guides/programme-exercices-domicile-patient).",
+              "Il est gratuit pour vous, sans limite de patients. Le patient paie l'accès : {trial} jours d'essai gratuit, puis {access} € par mois, en euros. En Inde, vous ne pouvez pas y facturer de forfait de programme, car notre prestataire de paiement ne peut pas y verser d'argent aux kinés. Les données de santé sont hébergées en France et la connexion est gérée par un service situé aux États-Unis. Voyez [la démo](/demo) et [comment fonctionne un programme à domicile](/guides/programme-exercices-domicile-patient).",
             ],
           },
           {
@@ -3223,7 +3223,7 @@ export const OVERSEAS_GUIDES: Guide[] = [
             heading: "Clinic software or a home exercise app?",
             paragraphs: [
               "If you need bills, appointments and patient records, choose clinic software. EasyPhysio does not have them. It does one job: the exercise programme at home, with about 100 filmed exercises plus your own videos, sessions marked done, pain feedback and messages. It works in the browser, in English, French, German, Dutch and Japanese.",
-              "It is free for you with unlimited patients. Your patient pays for access: a {trial}-day free trial, then €{low} to €{high} a month, in euros. You cannot charge a programme fee through it in India, because our payment provider cannot pay physiotherapists there. Health data is hosted in France and sign-in is handled by a service in the United States. See [the demo](/demo) and [the India page](/en/home-exercise-software/india).",
+              "It is free for you with unlimited patients. Your patient pays for access: a {trial}-day free trial, then €{access} a month, in euros. You cannot charge a programme fee through it in India, because our payment provider cannot pay physiotherapists there. Health data is hosted in France and sign-in is handled by a service in the United States. See [the demo](/demo) and [the India page](/en/home-exercise-software/india).",
             ],
           },
           {
@@ -4096,7 +4096,7 @@ OVERSEAS_GUIDES.push(
               columns: ["Critère", "MoveHealth (VALD)", "EasyPhysio"],
               rows: [
                 ["Prix pour le kiné", "Annoncé gratuit", "Gratuit, patients illimités"],
-                ["Prix pour le patient", "Aucun prix annoncé par l'éditeur", "{low} € à {high} € par mois, après {trial} jours d'essai"],
+                ["Prix pour le patient", "Aucun prix annoncé par l'éditeur", "{access} € par mois, après {trial} jours d'essai"],
                 ["Bibliothèque", "Plus de 7 000 exercices annoncés", "Environ 100 filmés, plus vos vidéos"],
                 ["Questionnaires de résultats", "Questionnaires validés inclus", "Non, douleur notée après la séance"],
                 ["Côté patient", "Application MoveHealth", "Navigateur du téléphone ou de l'ordinateur"],
@@ -4214,7 +4214,7 @@ OVERSEAS_GUIDES.push(
               columns: ["Criterion", "MoveHealth (VALD)", "EasyPhysio"],
               rows: [
                 ["Price for the physio", "Advertised as free", "Free, unlimited patients"],
-                ["Price for the patient", "None shown by the vendor", "€{low} to €{high} a month, after a {trial}-day trial"],
+                ["Price for the patient", "None shown by the vendor", "€{access} a month, after a {trial}-day trial"],
                 ["Exercise library", "Over 7,000 advertised", "About 100 filmed, plus your own videos"],
                 ["Outcome questionnaires", "Validated ones included", "No, pain feedback after sessions"],
                 ["Patient side", "MoveHealth phone app", "Phone or computer browser"],

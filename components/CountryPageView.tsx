@@ -4,7 +4,7 @@ import { CompareTable, RichText } from "@/components/GuideText";
 import JsonLd from "@/components/JsonLd";
 import ProductPage, { PRODUCT_PAGES_CHECKED, ProductSection } from "@/components/ProductPage";
 import { INTL_TAGS, type Locale } from "@/i18n/locales";
-import { eurosFR, FRANCE_PRICING, firstMonthFreeLabel, STANDARD_TRIAL_DAYS } from "@/lib/billing/patientPlans";
+import { eurosFR, FRANCE_PRICING, firstMonthFreeLabel, STANDARD_TRIAL_DAYS, SOLD_OFFER_KEY } from "@/lib/billing/patientPlans";
 import { LEVEL_PRICES, priceLevel } from "@/lib/billing/priceLevels";
 import type { CountryPage } from "@/lib/content/countryPages";
 import { relatedCountryPages } from "@/lib/content/countryAlternates";
@@ -19,10 +19,8 @@ import { siteConfig } from "@/lib/site";
 const fillWith = (code: string | undefined, locale: Locale) => {
   const level = code ? priceLevel(code) : "standard";
   const prices = level === "standard" ? FRANCE_PRICING : LEVEL_PRICES[level];
-  const access = Object.values(prices.platform);
   return (text: string) => text
-    .replaceAll("{low}", eurosFR(Math.min(...access), locale))
-    .replaceAll("{high}", eurosFR(Math.max(...access), locale))
+    .replaceAll("{access}", eurosFR(prices.platform[SOLD_OFFER_KEY], locale))
     .replaceAll("{kine}", eurosFR(prices.kineFollowUp, locale))
     .replaceAll("{trial}", String(STANDARD_TRIAL_DAYS))
     .replaceAll("{pilot}", firstMonthFreeLabel(locale));

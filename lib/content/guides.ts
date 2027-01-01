@@ -7,7 +7,7 @@
 //   contenu n'est pas relu par le kiné partenaire. On décrit l'outil et
 //   l'organisation du suivi, et on renvoie toujours au kiné du patient.
 // - Les montants viennent de lib/billing/patientPlans.ts via des repères
-//   {kine}, {low}, {high}, {trial} remplacés à l'affichage.
+//   {kine}, {access}, {trial} remplacés à l'affichage.
 // - Français = texte de référence ; l'anglais est une traduction de Claude.
 
 import { OVERSEAS_GUIDES } from "./guidesOverseas.ts";
@@ -75,7 +75,7 @@ export const GUIDES: Guide[] = [
         ],
         faq: [
           { q: "Existe-t-il un logiciel kiné vraiment gratuit ?", a: "Oui. EasyPhysio est gratuit pour le kiné : pas d'abonnement, pas de limite de patients ni de programmes. C'est le patient qui choisit de souscrire au suivi entre les séances." },
-          { q: "Comment un logiciel peut-il être gratuit pour le kiné ?", a: "Le patient qui souscrit paie l'accès à l'application ({low} € à {high} € par mois selon l'engagement) et, à son kiné, le prix du programme fixé par celui-ci, versé sans commission. Le kiné ne paie rien." },
+          { q: "Comment un logiciel peut-il être gratuit pour le kiné ?", a: "Le patient qui souscrit paie l'accès à l'application ({access} € par mois, sans engagement) et, à son kiné, le prix du programme fixé par celui-ci, versé sans commission. Le kiné ne paie rien." },
           { q: "Faut-il installer quelque chose au cabinet ?", a: "Non. Le kiné utilise EasyPhysio depuis un navigateur ; le patient ouvre le lien ou le QR code de son kiné sur son téléphone, sans rien installer (l'appli iPhone et Android arrive bientôt). La [démo](/demo) s'essaie sans inscription." },
         ],
         description:
@@ -99,7 +99,7 @@ export const GUIDES: Guide[] = [
               "Le patient, s'il choisit de souscrire au suivi entre les séances. Il paie deux choses :",
             ],
             bullets: [
-              "l'accès à l'application, {low} € à {high} € par mois selon l'engagement ;",
+              "l'accès à l'application, {access} € par mois, sans engagement ;",
               "le programme de son kiné, au prix que vous fixez ({kine} € par mois par défaut, de 0 à 500 €), les mois où vous le mettez à jour. L'argent arrive sur votre compte, sans commission.",
             ],
           },
@@ -186,7 +186,7 @@ export const GUIDES: Guide[] = [
         ],
         faq: [
           { q: "Is there truly free physio exercise software?", a: "Yes. EasyPhysio is free for the physio: no subscription, no limit on patients or programs. The patient chooses whether to subscribe to follow-up between sessions." },
-          { q: "How can software be free for the physio?", a: "A patient who subscribes pays for app access (€{low} to €{high} a month depending on commitment) and, to their physio, the program price the physio sets, paid with no commission. The physio pays nothing." },
+          { q: "How can software be free for the physio?", a: "A patient who subscribes pays for app access (€{access} a month with no commitment) and, to their physio, the program price the physio sets, paid with no commission. The physio pays nothing." },
           { q: "Do I need to install anything at the practice?", a: "No. The physio uses EasyPhysio in a web browser; the patient opens their physio's link or QR code on their phone, with nothing to install (the iPhone and Android app is coming soon). The [demo](/demo) works without signing up." },
         ],
         description:
@@ -212,7 +212,7 @@ export const GUIDES: Guide[] = [
               "The patient, if they choose to subscribe to follow-up between sessions. They pay for two things:",
             ],
             bullets: [
-              "app access, €{low} to €{high} a month depending on commitment;",
+              "app access, €{access} a month with no commitment;",
               "their physio's programme, at the price you set (€{kine} a month by default, from €0 to €500), in months when you update it. The money goes to your account, with no commission.",
             ],
           },
@@ -567,7 +567,7 @@ export const GUIDES: Guide[] = [
               "Votre prix n'est prélevé que les mois où vous travaillez sur le programme. Vous voyez aussi [si le patient a fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices), ce qui raccourcit la mise à jour. La [démo](/demo) s'essaie sans compte.",
             ],
             bullets: [
-              "L'application : le patient paie entre {low} € et {high} € par mois à EasyPhysio, après {trial} jours d'essai.",
+              "L'application : le patient paie {access} € par mois à EasyPhysio, après {trial} jours d'essai.",
               "Votre suivi : le patient vous paie, directement sur votre compte Stripe, et nous ne prenons aucune part. Vous choisissez le prix, de 0 à 500 €.",
             ],
           },
@@ -678,7 +678,7 @@ export const GUIDES: Guide[] = [
               "Your fee is charged only in a month when you work on the programme. You also see [whether the patient did the exercises](/guides/savoir-si-patient-fait-ses-exercices), which makes the update quicker. Try it in the [demo](/demo), without an account.",
             ],
             bullets: [
-              "The app: the patient pays between €{low} and €{high} a month to EasyPhysio, after a {trial}-day trial.",
+              "The app: the patient pays €{access} a month to EasyPhysio, after a {trial}-day trial.",
               "Your follow-up: the patient pays you, straight into your own Stripe account, and we take no share. You choose the price, from €0 to €500.",
             ],
           },
@@ -2378,7 +2378,7 @@ export const GUIDES: Guide[] = [
             heading: "Qui paie : le kiné ou le patient ?",
             paragraphs: [
               "Le kiné, dans la plupart des cas : souvent entre 19 et 50 € par mois. Weasyo et EasyPhysio sont gratuits pour lui.",
-              "Avec EasyPhysio, le patient qui souscrit paie [l'accès à l'application](/tarifs) ({low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai) et le programme de son kiné, au prix fixé par celui-ci ({kine} € par mois par défaut). Ce second montant va au kiné, sans commission.",
+              "Avec EasyPhysio, le patient qui souscrit paie [l'accès à l'application](/tarifs) ({access} € par mois, sans engagement, après {trial} jours d'essai) et le programme de son kiné, au prix fixé par celui-ci ({kine} € par mois par défaut). Ce second montant va au kiné, sans commission.",
             ],
           },
           {
@@ -2657,7 +2657,7 @@ export const GUIDES: Guide[] = [
             heading: "Who pays: the therapist or the patient?",
             paragraphs: [
               "With most tools, the therapist pays a subscription whether two patients use it or forty.",
-              "EasyPhysio works the other way round. The therapist pays nothing. A patient who subscribes pays for [app access](/tarifs) (€{low} to €{high} a month depending on commitment, after a {trial}-day trial) and their physio's programme, at the price the physio sets (€{kine} a month by default). That second amount goes to the physio, with no commission."
+              "EasyPhysio works the other way round. The therapist pays nothing. A patient who subscribes pays for [app access](/tarifs) (€{access} a month with no commitment, after a {trial}-day trial) and their physio's programme, at the price the physio sets (€{kine} a month by default). That second amount goes to the physio, with no commission."
             ]
           },
           {
@@ -2940,7 +2940,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Physitrack ou EasyPhysio : qui paie ?",
             paragraphs: [
-              "Avec Physitrack, le praticien paie et l'application patient, PhysiApp, est comprise. Avec EasyPhysio, c'est l'inverse : le patient qui choisit le suivi paie l'accès, {low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai.",
+              "Avec Physitrack, le praticien paie et l'application patient, PhysiApp, est comprise. Avec EasyPhysio, c'est l'inverse : le patient qui choisit le suivi paie l'accès, {access} € par mois, sans engagement, après {trial} jours d'essai.",
               "Vous pouvez aussi facturer votre programme, {kine} € par mois par défaut, ou le mettre à zéro. L'argent arrive sur votre compte, sans commission pour nous. Si vos patients ne doivent rien payer, prenez un autre outil.",
               "Le patient suit la séance sur son téléphone, la valide et note sa douleur : vous pouvez [voir s'il fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices). Les données sont hébergées en France chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds). La page sécurité de Physitrack indique Francfort pour sa plateforme française et ne mentionne pas HDS.",
             ],
@@ -3133,7 +3133,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Physitrack or EasyPhysio: who pays?",
             paragraphs: [
-              "With Physitrack the practitioner pays and the patient app, PhysiApp, comes with it. With EasyPhysio it is the other way round: a patient who chooses follow-up pays €{low} to €{high} a month for [app access](/tarifs), depending on commitment, after a {trial}-day trial.",
+              "With Physitrack the practitioner pays and the patient app, PhysiApp, comes with it. With EasyPhysio it is the other way round: a patient who chooses follow-up pays €{access} a month for [app access](/tarifs), with no commitment, after a {trial}-day trial.",
               "You can also charge for your programme, €{kine} a month by default, or set it to zero. It goes to your own account and we take no commission. If your patients must not pay anything, choose another tool.",
               "The patient follows the session on their phone, marks it done and rates their pain, so you can [see whether they do their exercises](/guides/savoir-si-patient-fait-ses-exercices). Data is hosted in France with a [certified health-data host (HDS)](/guides/appli-kine-hebergement-hds); Physitrack's security page lists Frankfurt for its French platform and does not mention HDS.",
             ],
@@ -3308,7 +3308,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "MedBridge ou EasyPhysio ?",
             paragraphs: [
-              "Le mode de paiement change tout. Avec MedBridge, le cabinet paie par poste. Avec EasyPhysio, le kiné ne paie rien. Le patient qui choisit le suivi paie [l'accès à l'application](/tarifs), de {low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai. Le kiné peut aussi fixer le prix de son programme, {kine} € par mois par défaut ou rien, et nous ne prenons aucune commission.",
+              "Le mode de paiement change tout. Avec MedBridge, le cabinet paie par poste. Avec EasyPhysio, le kiné ne paie rien. Le patient qui choisit le suivi paie [l'accès à l'application](/tarifs), {access} € par mois, sans engagement, après {trial} jours d'essai. Le kiné peut aussi fixer le prix de son programme, {kine} € par mois par défaut ou rien, et nous ne prenons aucune commission.",
               "L'interface existe en français, anglais, allemand, néerlandais et japonais. Le service de connexion est aux États-Unis. Il n'y a pas de consultation vidéo. Voir ce qu'est un [hébergement HDS pour une application de kiné](/guides/appli-kine-hebergement-hds).",
             ],
             table: {
@@ -3476,7 +3476,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "MedBridge or EasyPhysio?",
             paragraphs: [
-              "They are paid for differently. With MedBridge, the practice pays per seat. With EasyPhysio, the physio pays nothing. A patient who chooses follow-up pays €{low} to €{high} a month for [app access](/tarifs), depending on commitment, after a {trial}-day trial. The physio can also set a price for the program, €{kine} a month by default or nothing, and we take no commission.",
+              "They are paid for differently. With MedBridge, the practice pays per seat. With EasyPhysio, the physio pays nothing. A patient who chooses follow-up pays €{access} a month for [app access](/tarifs), with no commitment, after a {trial}-day trial. The physio can also set a price for the program, €{kine} a month by default or nothing, and we take no commission.",
               "Our interface is in English, French, German, Dutch and Japanese. Health data is hosted in France on certified health hosting, and the sign-in service is in the US. There are no video visits. For US limits, see [exercise software for US therapists](/en/home-exercise-software/us).",
             ],
             table: {
@@ -3627,7 +3627,7 @@ export const GUIDES: Guide[] = [
             heading: "Qui paie, avec chaque outil",
             paragraphs: [
               "Avec Rehab My Patient, le cabinet porte le coût, quel que soit le nombre de patients suivis ce mois-là.",
-              "Avec EasyPhysio, vous ne payez rien. Le patient qui choisit le suivi paie [l'accès à l'application](/tarifs), {low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai. Il paie aussi votre programme si vous le facturez ({kine} € par mois par défaut, modifiable) ; cet argent vous revient sans commission.",
+              "Avec EasyPhysio, vous ne payez rien. Le patient qui choisit le suivi paie [l'accès à l'application](/tarifs), {access} € par mois, sans engagement, après {trial} jours d'essai. Il paie aussi votre programme si vous le facturez ({kine} € par mois par défaut, modifiable) ; cet argent vous revient sans commission.",
               "Le coût passe donc au patient. Si vous préférez le prendre à votre charge pour que le suivi lui soit gratuit, un abonnement comme Rehab My Patient convient mieux.",
             ],
           },
@@ -3745,7 +3745,7 @@ export const GUIDES: Guide[] = [
             heading: "Who pays, with each tool",
             paragraphs: [
               "With Rehab My Patient the practice carries the cost, however many patients you follow that month.",
-              "With EasyPhysio you pay nothing. A patient who chooses follow-up pays €{low} to €{high} a month for [app access](/tarifs), depending on commitment, after a {trial}-day trial. They also pay your programme fee, €{kine} a month by default, which you set and which goes to you with no commission to us.",
+              "With EasyPhysio you pay nothing. A patient who chooses follow-up pays €{access} a month for [app access](/tarifs), with no commitment, after a {trial}-day trial. They also pay your programme fee, €{kine} a month by default, which you set and which goes to you with no commission to us.",
               "That moves the cost to your patient. If you would rather absorb it yourself and keep follow-up free for them, a subscription such as Rehab My Patient fits better.",
             ],
           },
@@ -3905,7 +3905,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Combien coûte EasyPhysio, et qui paie ?",
             paragraphs: [
-              "Vous ne payez rien. Le patient qui choisit le suivi paie [l'accès à l'application](/tarifs), de {low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai. Vous pouvez aussi faire payer votre programme, {kine} € par mois par défaut, ou le mettre à zéro. Nous ne prenons aucune commission.",
+              "Vous ne payez rien. Le patient qui choisit le suivi paie [l'accès à l'application](/tarifs), {access} € par mois, sans engagement, après {trial} jours d'essai. Vous pouvez aussi faire payer votre programme, {kine} € par mois par défaut, ou le mettre à zéro. Nous ne prenons aucune commission.",
               "La bibliothèque compte environ 100 exercices filmés, plus vos vidéos : vérifiez que les vôtres y sont dans la [démo](/demo), sans inscription. L'interface existe en français, anglais, allemand, néerlandais et japonais. En France, les données de santé doivent être chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds), ce qui est le cas d'EasyPhysio.",
             ],
           },
@@ -4052,7 +4052,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "What does EasyPhysio cost, and who pays?",
             paragraphs: [
-              "You pay nothing. A patient who chooses follow-up pays €{low} to €{high} a month for [app access](/tarifs), depending on commitment, after a {trial}-day trial. You can also charge for your program, €{kine} a month by default, or set it to zero. We take no commission.",
+              "You pay nothing. A patient who chooses follow-up pays €{access} a month for [app access](/tarifs), with no commitment, after a {trial}-day trial. You can also charge for your program, €{kine} a month by default, or set it to zero. We take no commission.",
               "The library is about 100 filmed exercises plus your own videos, so check that yours are there in the [demo](/demo), which needs no sign-up. The interface is in English, French, German, Dutch and Japanese. We offer no HIPAA business associate agreement, so it is not for US clinics covered by that law. Prices and rules differ by country; for example, see [our New Zealand page](/en/home-exercise-software/new-zealand).",
             ],
           },
@@ -4183,7 +4183,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Qui paie quand le kiné ne paie rien ?",
             paragraphs: [
-              "Avec EasyPhysio, ce sont vos patients. Il faut le savoir avant de vous inscrire. Le patient qui choisit le suivi paie l'accès à l'application : {low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai. Vous pouvez aussi faire payer votre programme, {kine} € par mois par défaut, ou le mettre à zéro. Cet argent arrive sur votre compte, sans commission.",
+              "Avec EasyPhysio, ce sont vos patients. Il faut le savoir avant de vous inscrire. Le patient qui choisit le suivi paie l'accès à l'application : {access} € par mois, sans engagement, après {trial} jours d'essai. Vous pouvez aussi faire payer votre programme, {kine} € par mois par défaut, ou le mettre à zéro. Cet argent arrive sur votre compte, sans commission.",
               "L'outil ne fait pas de consultation vidéo, ne sert pas à facturer le suivi à distance aux États-Unis et ne propose pas d'accord HIPAA. Si vous préférez que le patient ne paie rien, un outil facturé au praticien comme SimpleSet vous conviendra mieux.",
             ],
           },
@@ -4316,7 +4316,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Who pays when the physio pays nothing?",
             paragraphs: [
-              "With EasyPhysio, your patients do. Know that before you sign up. A patient who chooses follow-up pays for [app access](/tarifs): €{low} to €{high} a month depending on commitment, after a {trial}-day trial. You can also charge for your program, €{kine} a month by default, or set it to zero. That money goes to your own account and we take no commission.",
+              "With EasyPhysio, your patients do. Know that before you sign up. A patient who chooses follow-up pays for [app access](/tarifs): €{access} a month with no commitment, after a {trial}-day trial. You can also charge for your program, €{kine} a month by default, or set it to zero. That money goes to your own account and we take no commission.",
               "You cannot use it to bill US remote monitoring, it offers no video visits, and we do not offer a HIPAA business associate agreement. If you would rather not ask patients to pay, a per-clinician tool like SimpleSet suits you better.",
             ],
           },
@@ -6681,7 +6681,7 @@ export const GUIDES: Guide[] = [
             heading: "Faire ses exercices avec EasyPhysio",
             paragraphs: [
               "Si votre kiné utilise EasyPhysio, que nous éditons, il prépare votre programme et vous invite. L'application marche dans le navigateur. Les exercices sont montrés en vidéo ou en dessin, vous cochez la séance, vous notez votre douleur et vous pouvez écrire à votre kiné. Elle ne remplace pas vos rendez-vous et ne propose pas d'appel vidéo.",
-              "Après {trial} jours offerts, l'accès coûte de {low} € à {high} € par mois selon l'engagement, plus le prix du programme fixé par votre kiné ({kine} € par défaut, parfois offert), versé à votre kiné les mois où il met à jour votre programme. Ce n'est pas remboursé et vous pouvez arrêter à tout moment.",
+              "Après {trial} jours offerts, l'accès coûte {access} € par mois, sans engagement, plus le prix du programme fixé par votre kiné ({kine} € par défaut, parfois offert), versé à votre kiné les mois où il met à jour votre programme. Ce n'est pas remboursé et vous pouvez arrêter à tout moment.",
             ],
           },
           {
@@ -6786,7 +6786,7 @@ export const GUIDES: Guide[] = [
             heading: "Doing your exercises with EasyPhysio",
             paragraphs: [
               "If your physio uses EasyPhysio, which we make, they prepare your programme and invite you. It works in your browser. Exercises are shown on video or as drawings, you mark the session done and rate your pain, and you can write to your physio. It does not replace your appointments and has no video calls.",
-              "After a {trial}-day free trial, access costs €{low} to €{high} a month depending on commitment, plus your physio's programme price (€{kine} by default, sometimes free), paid to your physio in months when they update your programme. It is not reimbursed, and you can stop at any time.",
+              "After a {trial}-day free trial, access costs €{access} a month with no commitment, plus your physio's programme price (€{kine} by default, sometimes free), paid to your physio in months when they update your programme. It is not reimbursed, and you can stop at any time.",
             ],
           },
           {
@@ -6891,7 +6891,7 @@ export const GUIDES: Guide[] = [
             heading: "Qui paie, avec chaque outil",
             paragraphs: [
               "Avec Wibbi, c'est le praticien ou l'établissement qui paie son abonnement.",
-              "Avec EasyPhysio, le kiné ne paie rien. Le patient qui souscrit au suivi paie [l'accès à l'application](/tarifs) ({low} € à {high} € par mois selon l'engagement, après {trial} jours d'essai) et, à son kiné, le prix du programme ({kine} € par mois par défaut), versé sur le compte du kiné sans commission. Voir [être rémunéré pour le suivi entre les séances](/guides/suivi-entre-seances-kine-remuneration).",
+              "Avec EasyPhysio, le kiné ne paie rien. Le patient qui souscrit au suivi paie [l'accès à l'application](/tarifs) ({access} € par mois, sans engagement, après {trial} jours d'essai) et, à son kiné, le prix du programme ({kine} € par mois par défaut), versé sur le compte du kiné sans commission. Voir [être rémunéré pour le suivi entre les séances](/guides/suivi-entre-seances-kine-remuneration).",
             ],
           },
           {
@@ -6975,7 +6975,7 @@ export const GUIDES: Guide[] = [
             heading: "Who pays, with each tool",
             paragraphs: [
               "With Wibbi, the practitioner or the institution pays the subscription.",
-              "With EasyPhysio, the physio pays nothing. A patient who subscribes to follow-up pays for [app access](/tarifs) (€{low} to €{high} a month depending on commitment, after a {trial}-day trial) and, to their physio, the programme price (€{kine} a month by default), paid into the physio's own account with no commission. See [being paid for follow-up between sessions](/guides/suivi-entre-seances-kine-remuneration).",
+              "With EasyPhysio, the physio pays nothing. A patient who subscribes to follow-up pays for [app access](/tarifs) (€{access} a month with no commitment, after a {trial}-day trial) and, to their physio, the programme price (€{kine} a month by default), paid into the physio's own account with no commission. See [being paid for follow-up between sessions](/guides/suivi-entre-seances-kine-remuneration).",
             ],
           },
           {
@@ -9152,7 +9152,7 @@ export const GUIDES: Guide[] = [
             heading: "Comment suivre les exercices à domicile en attendant ?",
             paragraphs: [
               "Une feuille imprimée suffit à certains patients : voyez notre [fiche d'exercices à imprimer](/guides/fiche-exercices-kine-imprimer-pdf). Un outil en ligne ajoute les vidéos et le retour sur les séances faites, comme l'explique [comment savoir si un patient fait ses exercices](/guides/savoir-si-patient-fait-ses-exercices).",
-              "EasyPhysio, que nous éditons, est gratuit pour le physiothérapeute ; le patient paie son accès de {low} à {high} € par mois, plus le prix que vous fixez si vous en fixez un. Ce n'est ni une position tarifaire, ni un outil de téléconsultation, ni un logiciel de facturation. L'application existe en français, en anglais, en allemand, en néerlandais et en japonais, les données de santé sont hébergées en France, et vous pouvez [voir la démo](/demo). Avant de faire payer quoi que ce soit en plus à un patient, demandez comment la protection tarifaire de la LAMal s'applique à votre cas. Les détails pour la Suisse sont sur [notre page Suisse](/logiciel-exercices-kine/suisse).",
+              "EasyPhysio, que nous éditons, est gratuit pour le physiothérapeute ; le patient paie son accès {access} € par mois, plus le prix que vous fixez si vous en fixez un. Ce n'est ni une position tarifaire, ni un outil de téléconsultation, ni un logiciel de facturation. L'application existe en français, en anglais, en allemand, en néerlandais et en japonais, les données de santé sont hébergées en France, et vous pouvez [voir la démo](/demo). Avant de faire payer quoi que ce soit en plus à un patient, demandez comment la protection tarifaire de la LAMal s'applique à votre cas. Les détails pour la Suisse sont sur [notre page Suisse](/logiciel-exercices-kine/suisse).",
             ],
           },
         ],
@@ -9278,7 +9278,7 @@ export const GUIDES: Guide[] = [
             heading: "How can you follow home exercises in the meantime?",
             paragraphs: [
               "A printed sheet is enough for some patients; a [printable exercise sheet](/guides/fiche-exercices-kine-imprimer-pdf) costs nothing. An online tool adds videos and shows which sessions were done, as explained in [how to check whether patients do their exercises](/guides/savoir-si-patient-fait-ses-exercices).",
-              "EasyPhysio, which we make, is free for the physiotherapist; the patient pays €{low} to €{high} a month for access, plus your own price if you set one. It is not a tariff item, a video consultation tool or billing software. The app is in English, French, German, Dutch and Japanese, health data is hosted in France, and you can [try the demo](/demo). Before charging a patient anything extra, ask how tariff protection under the health insurance act applies to you. Details for Switzerland are on [our Switzerland page, in French](/logiciel-exercices-kine/suisse).",
+              "EasyPhysio, which we make, is free for the physiotherapist; the patient pays €{access} a month for access, plus your own price if you set one. It is not a tariff item, a video consultation tool or billing software. The app is in English, French, German, Dutch and Japanese, health data is hosted in France, and you can [try the demo](/demo). Before charging a patient anything extra, ask how tariff protection under the health insurance act applies to you. Details for Switzerland are on [our Switzerland page, in French](/logiciel-exercices-kine/suisse).",
             ],
           },
         ],
@@ -9420,7 +9420,7 @@ export const GUIDES: Guide[] = [
             heading: "Que faire en tant que kiné aujourd'hui ?",
             paragraphs: [
               "Pour les exercices entre les séances, voyez [comment envoyer des vidéos d'exercices au patient](/guides/envoyer-exercices-video-patient) et les [obligations MyCareNet de janvier 2027](/guides/kine-mycarenet-2027-belgique). Vous pouvez aussi comparer avec [l'accès direct en France](/guides/kine-sans-ordonnance-acces-direct).",
-              "Un programme à la maison n'est pas une séance et ne s'atteste pas comme telle. EasyPhysio, que nous éditons, montre les exercices cochés et la douleur notée. Il est gratuit pour le kiné ; le patient paie {low} à {high} € par mois, plus le prix que vous fixez si vous en fixez un. Il ne facture rien aux mutualités. Si vous êtes conventionné, renseignez-vous auprès de votre union professionnelle avant de fixer un prix, ou laissez-le à 0 €. Le détail est sur [notre page Belgique](/logiciel-exercices-kine/belgique).",
+              "Un programme à la maison n'est pas une séance et ne s'atteste pas comme telle. EasyPhysio, que nous éditons, montre les exercices cochés et la douleur notée. Il est gratuit pour le kiné ; le patient paie {access} € par mois, plus le prix que vous fixez si vous en fixez un. Il ne facture rien aux mutualités. Si vous êtes conventionné, renseignez-vous auprès de votre union professionnelle avant de fixer un prix, ou laissez-le à 0 €. Le détail est sur [notre page Belgique](/logiciel-exercices-kine/belgique).",
               "Continuez à demander une prescription et surveillez le Moniteur belge. Message à envoyer à un patient qui pose la question :",
             ],
             bullets: [
@@ -9556,7 +9556,7 @@ export const GUIDES: Guide[] = [
             heading: "What should physiotherapists do now?",
             paragraphs: [
               "For exercises between sessions, see [how to send exercise videos to patients](/guides/envoyer-exercices-video-patient) and the [MyCareNet obligations from January 2027](/guides/kine-mycarenet-2027-belgique). You can also compare with [direct access in France](/guides/kine-sans-ordonnance-acces-direct).",
-              "A home programme is not a session and is not billed as one. EasyPhysio, which we make, shows which exercises were marked done and the pain noted. It is free for the physiotherapist; the patient pays €{low} to €{high} a month, plus any price you set. It does not bill insurers. If you are under contract, check with your professional body before setting a price, or leave it at €0. Details are on [our Belgium page, in French](/logiciel-exercices-kine/belgique).",
+              "A home programme is not a session and is not billed as one. EasyPhysio, which we make, shows which exercises were marked done and the pain noted. It is free for the physiotherapist; the patient pays €{access} a month, plus any price you set. It does not bill insurers. If you are under contract, check with your professional body before setting a price, or leave it at €0. Details are on [our Belgium page, in French](/logiciel-exercices-kine/belgique).",
               "Keep asking for a prescription and watch the Belgian official gazette. A message you can send a patient who asks:",
             ],
             bullets: [
@@ -9699,7 +9699,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Et les programmes d'exercices ?",
             paragraphs: [
-              "Ces obligations concernent la facturation. EasyPhysio, que nous éditons, ne facture rien aux mutualités et ne remplace pas votre logiciel de cabinet. Il sert à [envoyer des exercices en vidéo](/guides/envoyer-exercices-video-patient) et à [voir si le patient les fait](/guides/savoir-si-patient-fait-ses-exercices). Il est gratuit pour le kiné ; le patient paie son accès de {low} à {high} € par mois, plus le prix que vous fixez, que vous pouvez laisser à 0 €. L'application existe en français, en anglais, en allemand, en néerlandais et en japonais ; [voir la démo](/demo). Le détail est sur [notre page Belgique](/logiciel-exercices-kine/belgique).",
+              "Ces obligations concernent la facturation. EasyPhysio, que nous éditons, ne facture rien aux mutualités et ne remplace pas votre logiciel de cabinet. Il sert à [envoyer des exercices en vidéo](/guides/envoyer-exercices-video-patient) et à [voir si le patient les fait](/guides/savoir-si-patient-fait-ses-exercices). Il est gratuit pour le kiné ; le patient paie son accès {access} € par mois, plus le prix que vous fixez, que vous pouvez laisser à 0 €. L'application existe en français, en anglais, en allemand, en néerlandais et en japonais ; [voir la démo](/demo). Le détail est sur [notre page Belgique](/logiciel-exercices-kine/belgique).",
             ],
           },
         ],
@@ -9828,7 +9828,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Does this cover exercise programmes?",
             paragraphs: [
-              "No. These rules are about billing. EasyPhysio, which we make, bills nothing to insurers and does not replace your practice software. It sends [exercise videos to patients](/guides/envoyer-exercices-video-patient) and shows [whether they do them](/guides/savoir-si-patient-fait-ses-exercices). It is free for the physiotherapist; the patient pays €{low} to €{high} a month for access, plus your own price, which you can leave at €0. The app is in English, French, German, Dutch and Japanese; [try the demo](/demo). Details are on [our Belgium page, in French](/logiciel-exercices-kine/belgique).",
+              "No. These rules are about billing. EasyPhysio, which we make, bills nothing to insurers and does not replace your practice software. It sends [exercise videos to patients](/guides/envoyer-exercices-video-patient) and shows [whether they do them](/guides/savoir-si-patient-fait-ses-exercices). It is free for the physiotherapist; the patient pays €{access} a month for access, plus your own price, which you can leave at €0. The app is in English, French, German, Dutch and Japanese; [try the demo](/demo). Details are on [our Belgium page, in French](/logiciel-exercices-kine/belgique).",
             ],
           },
         ],

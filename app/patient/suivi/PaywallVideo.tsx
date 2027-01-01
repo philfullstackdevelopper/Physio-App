@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Link from "@/components/AppLink";
 import { useLocale, useTranslations } from "next-intl";
 import type { Locale } from "@/i18n/locales";
@@ -8,14 +7,12 @@ import { AlertTriangle, Bell, Lock } from "lucide-react";
 import LoopVideo from "@/components/LoopVideo";
 import SubmitButton from "@/components/SubmitButton";
 import {
-  DEFAULT_OFFER_KEY,
+  FIRST_MONTH_FREE_DAYS,
   FRANCE_PRICING,
   moneyLabel,
   monthlyTotalIn,
-  platformOffersIn,
-  savingsPercentIn,
+  soldOfferIn,
   type CountryPricing,
-  type PlatformOfferKey,
 } from "@/lib/billing/patientPlans";
 import { startPlan } from "./actions";
 
@@ -24,11 +21,11 @@ import { startPlan } from "./actions";
 // anti-slop de taste-skill). Ce que voit TOUT patient juste après avoir
 // rejoint son kiné.
 //   - Ordinateur : à gauche Jules qui fait l'exercice, toute la hauteur ; à
-//     droite le choix de la durée et le prix.
-//   - Téléphone : la vidéo en haut, le choix dessous.
-// Le choix de l'offre : les trois formules en liste (2026-11-19, à la place du
-// curseur « Libre / 3 mois / 6 mois »), comparables d'un coup d'œil ; dessous,
-// UNE ligne dit l'origine des deux montants. Tient sur un écran.
+//     droite le prix.
+//   - Téléphone : la vidéo en haut, le prix dessous.
+// Un seul prix, sans engagement (Philippe, 2027-01-01, à la place des trois
+// formules) : rien à choisir, le total et les deux montants qui le composent.
+// Tient sur un écran.
 //
 // Les vidéos (Philippe, 2026-11-04 : « les exos qui coulissent du haut vers le
 // bas … celle où la caméra reste le plus stable ») : deux bandes qui
@@ -107,12 +104,10 @@ export default function PaywallVideo({
   /** Monnaie et montants du pays du kiné (2026-11-18) ; défaut : France. */
   pricing?: CountryPricing;
 }) {
-  const [offerKey, setOfferKey] = useState<PlatformOfferKey>(DEFAULT_OFFER_KEY);
-  const offers = platformOffersIn(pricing);
-  const offer = offers.find((o) => o.key === offerKey) ?? offers[0];
+  const offer = soldOfferIn(pricing);
+  const kineFree = pricing.kineFollowUp === 0;
   const t = useTranslations("billing.paywall");
   const tf = useTranslations("billing.format");
-  const tOffer = useTranslations("billing.offers");
   const tc = useTranslations("common");
   const locale = useLocale() as Locale;
   const eur = (cents: number) => moneyLabel(cents, pricing.currency, locale, (amount) => tf("eur", { amount }));
@@ -135,7 +130,7 @@ export default function PaywallVideo({
         </div>
       </div>
 
-      {/* Le choix */}
+      {/* Le prix */}
       <div className="flex flex-col justify-center px-5 pb-5 max-md:-mt-6 md:px-12 md:py-8 short:md:py-4">
         <form action={demo ? undefined : startPlan} className="relative mx-auto w-full max-w-md">
           <h1 className="font-display text-2xl font-semibold leading-tight tracking-tight sm:text-3xl short:md:text-2xl">
@@ -144,7 +139,7 @@ export default function PaywallVideo({
             {programmeReady ? t("titleReady") : t("titleWith", { kineName })}
           </h1>
           <p className="mt-1 text-sm text-slate-400">
-            {trial ? t("trialSubtitle", { days: trialLength }) : t("chooseSubtitle")}
+            {trial ? (trialLength >= FIRST_MONTH_FREE_DAYS ? t("trialSubtitle") : t("trialSubtitleDays", { days: trialLength })) : t("chooseSubtitle")}
           </p>
 
           {(refused || error) && (
@@ -154,58 +149,36 @@ export default function PaywallVideo({
             </p>
           )}
 
-          {/* Les trois formules côte à côte (Philippe, 2026-11-19 : le curseur
-              ne permettait pas de comparer d'un coup d'œil). Une ligne par
-              formule : total par mois, accès par mois × durée, économie. */}
-          <fieldset className="mt-4 short:md:mt-3">
-            <legend className="sr-only">{t("plansLegend")}</legend>
-            <div className="grid gap-1.5">
-              {offers.map((o) => {
-                const pct = savingsPercentIn(o, pricing);
-                const selected = o.key === offer.key;
-                return (
-                  <label
-                    key={o.key}
-                    className={`flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-2 transition short:md:py-1.5 ${
-                      selected ? "border-blue-500 bg-blue-500/10" : "border-slate-700 hover:border-slate-500"
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name="plan"
-                      value={o.key}
-                      checked={selected}
-                      onChange={() => setOfferKey(o.key)}
-                      className="h-4 w-4 shrink-0 accent-blue-500"
-                    />
-                    <span className="min-w-0 flex-1">
-                      <span className="flex items-center gap-2 text-sm font-semibold">
-                        {tOffer(o.key)}
-                        {pct > 0 && <span className="rounded-full bg-emerald-400/15 px-1.5 py-px text-[11px] font-semibold text-emerald-300">{tf("pct", { n: pct })}</span>}
-                      </span>
-                      <span className="block text-[11px] leading-snug text-slate-400">
-                        {o.commitmentMonths
-                          ? t("planAccessCommit", { access: eur(o.platformCents), months: o.commitmentMonths, total: eur(o.platformCents * o.commitmentMonths) })
-                          : t("planAccessFree", { access: eur(o.platformCents) })}
-                      </span>
-                    </span>
-                    <span className="shrink-0 text-right">
-                      <span className="block font-display text-lg font-semibold tabular-nums leading-tight">{eur(monthlyTotalIn(o, pricing))}</span>
-                      <span className="block text-[11px] text-slate-400">{t("perMonth")}</span>
-                    </span>
-                  </label>
-                );
-              })}
-            </div>
-          </fieldset>
-
-          {/* L'origine du total : deux paiements séparés. */}
-          <p className="mt-2 text-[11px] leading-snug text-slate-400" aria-live="polite">
-            {pricing.kineFollowUp === 0
-              ? t("originFree", { platform: eur(offer.platformCents), kineName })
-              : t("origin", { platform: eur(offer.platformCents), kine: eur(pricing.kineFollowUp), kineName })}{" "}
-            {t("afterCommitment")}
+          {/* Un seul prix (Philippe, 2027-01-01) : le total en grand, et dessous
+              les deux paiements qui le composent, avec leurs montants. */}
+          <div className="mt-4 rounded-2xl border border-slate-700 bg-slate-900/60 p-4 short:md:mt-3 short:md:p-3.5">
+            {trial && (
+              <p className="text-sm">
+                <span className="font-semibold text-emerald-300">{t("todayFree")}</span>{" "}
+                <span className="text-slate-300">{t("thenFrom", { first: firstChargeLabel })}</span>
+              </p>
+            )}
+            <p className="flex items-baseline gap-2">
+              <span className="font-display text-4xl font-semibold tabular-nums tracking-tight">{eur(monthlyTotalIn(offer, pricing))}</span>
+              <span className="text-sm text-slate-400">{t("perMonth")}</span>
+            </p>
+            <dl className="mt-3 space-y-1.5 border-t border-slate-700 pt-3 text-[13px] leading-snug short:md:mt-2 short:md:pt-2">
+              <div className="flex justify-between gap-4">
+                <dt className="text-slate-300">{t("partPlatform")}</dt>
+                <dd className="shrink-0 font-semibold tabular-nums">{eur(offer.platformCents)}</dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-slate-300">{kineFree ? t("partKineFree", { kineName }) : t("partKine", { kineName })}</dt>
+                <dd className="shrink-0 font-semibold tabular-nums">{eur(pricing.kineFollowUp)}</dd>
+              </div>
+            </dl>
+          </div>
+          <p className="mt-2.5 text-[13px] leading-snug text-slate-300">
+            {t("cancelAnytime")} {!kineFree && t("twoPayments")}
           </p>
+          {/* Ce que le patient voit est ce qu'il accepte : revérifié par startPlan. */}
+          <input type="hidden" name="platform_cents" value={offer.platformCents} />
+          <input type="hidden" name="kine_cents" value={pricing.kineFollowUp} />
 
           {trial && (
             <p className="mt-2 flex items-start gap-2 text-xs text-slate-300">
@@ -217,7 +190,7 @@ export default function PaywallVideo({
           <label className="mt-4 flex items-start gap-2.5 text-[11px] leading-snug text-slate-400 short:md:mt-3">
             <input type="checkbox" name="consent" required className="mt-0.5 h-4 w-4 shrink-0 rounded accent-blue-500" />
             <span>
-              {pricing.kineFollowUp === 0 ? t("consentFree") : t("consent")}{" "}
+              {kineFree ? t("consentFree") : t("consent")}{" "}
               <Link href="/cgu" target="_blank" className="underline hover:text-white">
                 {t("conditions")}
               </Link>

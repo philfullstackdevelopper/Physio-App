@@ -1,9 +1,7 @@
 {
   "print": "印刷またはPDF保存",
   "format": {
-    "eur": "€{amount}",
-    "eurRange": "€{low}〜€{high}",
-    "pct": "−{n}%"
+    "eur": "€{amount}"
   },
   "offers": {
     "plan_1m": "期間の縛りなし",
@@ -36,7 +34,7 @@
     "patientPaysTitle": "患者さんの支払い額",
     "patientPaysSummary": "あなたへの支払い {amount}",
     "rowProgramme": "あなたのプログラム(あなたの料金、あなたに支払われます)",
-    "rowAccess": "アプリの利用料(EasyPhysioへの支払い、契約期間により異なります)",
+    "rowAccess": "アプリの利用料(EasyPhysioへの支払い)",
     "rowTotal": "患者さんの月々の合計",
     "patientPaysNote": "あなたの{amount}は、プログラムを更新した月にのみ、あなた名義の領収書(note d'honoraires)とともに、Stripeアカウントに直接支払われます(カード手数料を差し引くと{net})。EasyPhysioは料金から何も差し引きません。患者さんには{days}日間の無料期間があります。フランスの公的医療保険(Assurance Maladie)の償還対象外です。",
     "connect": {
@@ -221,24 +219,26 @@
     "preparedBy": "{kineName}さんが作成",
     "titleReady": "プログラムの準備ができました。",
     "titleWith": "{kineName}さんとのフォローアップ",
-    "trialSubtitle": "{days}日間無料。その後はお好きな期間を選べます。",
-    "chooseSubtitle": "ご希望の期間を選んでください。",
-    "refused": "前回のお支払いが拒否されました。もう一度期間を選んでください。",
+    "trialSubtitle": "最初の1か月は無料で、その後は定額です。",
+    "chooseSubtitle": "月額の定額料金です。",
+    "refused": "前回のお支払いが拒否されました。もう一度カードを登録してください。",
     "perMonth": "/ 月",
-    "consent": "EasyPhysioと担当の理学療法士による、この2つの金額の毎月の請求、選んだ契約期間、すぐに利用を開始することに同意します(撤回した場合、利用した期間分のみ支払います)。",
+    "consent": "EasyPhysioと担当の理学療法士による、この2つの金額の請求と、すぐに利用を開始することに同意します(撤回した場合、利用した期間分のみ支払います)。",
     "conditions": "利用条件",
     "redirecting": "移動中…",
     "startFree": "無料で始める",
     "activate": "フォローアップを有効にする",
     "myData": "自分のデータ",
-    "consentFree": "EasyPhysioによるこの金額の毎月の請求、選んだ契約期間、すぐに利用を開始することに同意します(撤回した場合、利用した期間分のみ支払います)。",
-    "plansLegend": "プランを選択",
-    "planAccessFree": "利用料 月{access}、いつでも解約可",
-    "planAccessCommit": "利用料 月{access}、{months}か月で{total}",
-    "origin": "この合計は2つの別々の支払いです。EasyPhysioの利用料(月{platform})と、{kineName}さんのフォローアップ料({kine})で、後者はプログラムが更新された月にのみ担当の理学療法士に支払われます。",
-    "originFree": "この合計はEasyPhysioの利用料(月{platform})です。{kineName}さんはプログラムのフォローアップを無料で提供しています。",
-    "afterCommitment": "契約期間は利用料のみが対象です。期間の終了後は月ごとの契約となり、いつでも解約できます。",
-    "trialLine": "{days}日間のお試し期間中は請求されません。{reminder}にお知らせし、最初の支払いは{first}です。それまではいつでも解約できます。"
+    "consentFree": "EasyPhysioによるこの金額の毎月の請求と、すぐに利用を開始することに同意します(撤回した場合、利用した期間分のみ支払います)。",
+    "trialLine": "{days}日間のお試し期間中は請求されません。{reminder}にお知らせし、最初の支払いは{first}です。それまではいつでも解約できます。",
+    "trialSubtitleDays": "{days}日間無料で、その後は定額です。",
+    "todayFree": "本日のお支払いは€0",
+    "thenFrom": "{first}から",
+    "cancelAnytime": "契約期間の縛りはなく、アプリからいつでも解約できます。",
+    "partPlatform": "EasyPhysioアプリ（毎月）",
+    "partKine": "{kineName}さんのフォローアップ（プログラムが更新された月のみ）",
+    "partKineFree": "{kineName}さんのフォローアップ（無料）",
+    "twoPayments": "同じカードで2回に分けて請求されます。"
   },
   "appAccess": {
     "emailLimited": "すでに複数のメールをお送りしています。最後に届いたメールは引き続き有効です。",
@@ -253,7 +253,7 @@
     "emailDone": "完了しました",
     "openOffers": "続ける",
     "mailSubject": "EasyPhysioのプログラムの準備ができました",
-    "mailBody": "{name}様\n\n運動プログラムの準備ができました。開くには、次のページでプランをお選びください。\n{url}\n\n{trial}アプリと同じメールアドレスとパスワードでログインしてください。プランを選んだらアプリに戻ると、プログラムが表示されます。\n\nEasyPhysioチーム\nhttps://easyphysio.fr",
+    "mailBody": "{name}様\n\n運動プログラムの準備ができました。開くには、次のページで利用を開始してください。\n{url}\n\n{trial}アプリと同じメールアドレスとパスワードでログインしてください。手続きが終わったらアプリに戻ると、プログラムが表示されます。\n\nEasyPhysioチーム\nhttps://easyphysio.fr",
     "mailTrial": "最初の{days}日間は無料です。カードの登録が必要ですが、無料期間が終わるまで請求はなく、それまではいつでも解約できます。",
     "activeTitle": "ご利用いただけます",
     "activeUntil": "{kineName}さんとのプログラムは{date}まで利用できます。",
@@ -263,7 +263,6 @@
   },
   "suiviActions": {
     "patientNotFound": "患者アカウントが見つかりません。",
-    "chooseOffer": "プランを選んでください。",
     "consentRequired": "2つの金額と毎月の請求に同意する場合は、チェックを入れてください。",
     "kineUnavailable": "担当の理学療法士は現在、フォローアップを提供していません。",
     "kineFallback": "担当の理学療法士",
@@ -277,7 +276,7 @@
     "reviewNotPayable": "このお支払いは不要になりました。",
     "reviewKineUnavailable": "担当の理学療法士は現在、オンラインでの支払いを受け取れません。",
     "reviewProductName": "月ごとのプログラム(フランスの公的診療報酬の対象外)— {period}",
-    "priceChanged": "担当の理学療法士の料金が変更されました。新しい金額をご確認ください。"
+    "priceChanged": "料金が変更されました。ご確認のうえ、もう一度お試しください。"
   },
   "reviewPayment": {
     "actionRequired": "{kineName}さんの{period}の料金({amount})について、銀行から支払いの確認を求められています。",
@@ -348,9 +347,11 @@
     "title": "{date}まで患者さんは無料",
     "freeTitle": "{date}まで無料でご利用いただけます",
     "freeBody": "それまではお支払いもカード登録も不要で、プログラム、セッション、メッセージを利用できます。",
-    "afterTitle": "{date}より後は、次のいずれかのプランで継続できます:",
-    "afterNote": "プランはご自身で選びます。選ばない限り請求されません。2つの支払い(アプリの利用料と理学療法士のプログラム)は、その時点で詳しく表示されます。",
+    "afterTitle": "{date}より後も続ける場合:",
+    "afterNote": "契約期間の縛りはありません。同意なしに請求されることはなく、2つの支払い(アプリの利用料と理学療法士のプログラム)は、その時点で詳しく表示されます。",
     "bannerText": "無料期間は{date}に終了します。",
-    "bannerLink": "プランを見る"
+    "bannerLink": "プランを見る",
+    "price": "利用料と理学療法士のプログラム",
+    "priceFree": "アプリの利用料"
   }
 }

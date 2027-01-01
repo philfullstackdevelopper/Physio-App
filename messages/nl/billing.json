@@ -1,9 +1,7 @@
 {
   "print": "Afdrukken of opslaan als pdf",
   "format": {
-    "eur": "€{amount}",
-    "eurRange": "€{low} tot €{high}",
-    "pct": "−{n}%"
+    "eur": "€{amount}"
   },
   "offers": {
     "plan_1m": "Zonder looptijd",
@@ -36,7 +34,7 @@
     "patientPaysTitle": "Wat een patiënt betaalt",
     "patientPaysSummary": "{amount} voor jou",
     "rowProgramme": "Jouw programma (je honorarium, aan jou betaald)",
-    "rowAccess": "Toegang tot de app (aan EasyPhysio betaald, afhankelijk van de looptijd)",
+    "rowAccess": "Toegang tot de app (aan EasyPhysio betaald)",
     "rowTotal": "Totaal voor de patiënt, per maand",
     "patientPaysNote": "Je {amount} komt rechtstreeks op je Stripe-account, met de honorariumnota (note d'honoraires) op jouw naam, alleen in de maanden waarin je het programma bijwerkt ({net} na kaartkosten). EasyPhysio neemt niets van je honorarium. {days} dagen gratis voor de patiënt. Niet vergoed door de Franse nationale zorgverzekering (Assurance Maladie).",
     "connect": {
@@ -221,24 +219,26 @@
     "preparedBy": "Gemaakt door {kineName}",
     "titleReady": "Je programma staat klaar.",
     "titleWith": "Je opvolging met {kineName}.",
-    "trialSubtitle": "{days} dagen gratis, daarna de duur die jij kiest.",
-    "chooseSubtitle": "Kies de duur die bij je past.",
-    "refused": "Je laatste betaling is geweigerd. Kies opnieuw een duur.",
+    "trialSubtitle": "De eerste maand is gratis, daarna geldt één prijs.",
+    "chooseSubtitle": "Eén prijs per maand.",
+    "refused": "Je laatste betaling is geweigerd. Sla opnieuw een kaart op.",
     "perMonth": "/ maand",
-    "consent": "Ik ga akkoord met deze twee bedragen, elke maand afgeschreven door EasyPhysio en door mijn fysio, met de gekozen looptijd en directe toegang (bij herroeping betaal ik alleen de gebruikte periode).",
+    "consent": "Ik ga akkoord met deze twee bedragen, afgeschreven door EasyPhysio en door mijn fysio, en met directe toegang (bij herroeping betaal ik alleen de gebruikte periode).",
     "conditions": "Voorwaarden",
     "redirecting": "Doorsturen…",
     "startFree": "Gratis starten",
     "activate": "Mijn opvolging activeren",
     "myData": "Mijn gegevens",
-    "consentFree": "Ik ga akkoord met dit bedrag, elke maand afgeschreven door EasyPhysio, met de gekozen looptijd en directe toegang (bij herroeping betaal ik alleen de gebruikte periode).",
-    "plansLegend": "Kies je abonnement",
-    "planAccessFree": "Toegang {access} / maand, altijd opzegbaar",
-    "planAccessCommit": "Toegang {access} / maand, {total} over {months} maanden",
-    "origin": "Dit totaal bestaat uit twee aparte betalingen: toegang tot EasyPhysio ({platform} / maand) en de opvolging door {kineName} ({kine}), alleen aan je fysio betaald in maanden waarin je programma wordt bijgewerkt.",
-    "originFree": "Dit totaal is de toegang tot EasyPhysio ({platform} / maand). {kineName} biedt de opvolging van je programma gratis aan.",
-    "afterCommitment": "De looptijd geldt alleen voor de toegang; daarna per maand, altijd opzegbaar.",
-    "trialLine": "Tijdens de proefperiode van {days} dagen wordt niets afgeschreven: herinnering op {reminder}, eerste betaling op {first}, tot dan altijd opzegbaar."
+    "consentFree": "Ik ga akkoord met dit bedrag, elke maand afgeschreven door EasyPhysio, en met directe toegang (bij herroeping betaal ik alleen de gebruikte periode).",
+    "trialLine": "Tijdens de proefperiode van {days} dagen wordt niets afgeschreven: herinnering op {reminder}, eerste betaling op {first}, tot dan altijd opzegbaar.",
+    "trialSubtitleDays": "{days} dagen gratis, daarna één prijs.",
+    "todayFree": "Vandaag €0",
+    "thenFrom": "daarna, vanaf {first}",
+    "cancelAnytime": "Zonder looptijd: je stopt wanneer je wilt, in de app.",
+    "partPlatform": "De app EasyPhysio, elke maand",
+    "partKine": "Opvolging door {kineName}, alleen in maanden waarin je programma wijzigt",
+    "partKineFree": "Opvolging door {kineName}, gratis",
+    "twoPayments": "Twee aparte betalingen met dezelfde kaart."
   },
   "appAccess": {
     "emailLimited": "Je hebt al meerdere e-mails aangevraagd. De laatste werkt nog.",
@@ -253,7 +253,7 @@
     "emailDone": "Klaar",
     "openOffers": "Doorgaan",
     "mailSubject": "Je EasyPhysio-programma staat klaar",
-    "mailBody": "Hallo{name},\n\nJe oefenprogramma staat klaar. Kies op deze pagina je abonnement om het te openen:\n{url}\n\n{trial}Log in met hetzelfde e-mailadres en wachtwoord als in de app. Ga daarna terug naar de app: daar staat je programma.\n\nHet team van EasyPhysio\nhttps://easyphysio.fr",
+    "mailBody": "Hallo{name},\n\nJe oefenprogramma staat klaar. Activeer op deze pagina je toegang om het te openen:\n{url}\n\n{trial}Log in met hetzelfde e-mailadres en wachtwoord als in de app. Ga daarna terug naar de app: daar staat je programma.\n\nHet team van EasyPhysio\nhttps://easyphysio.fr",
     "mailTrial": "De eerste {days} dagen zijn gratis. Je kaart is nodig, maar er wordt niets afgeschreven voor het einde van de proefperiode, en je kunt tot die tijd altijd stoppen.",
     "activeTitle": "Je toegang is actief",
     "activeUntil": "Je programma met {kineName} blijft beschikbaar tot {date}.",
@@ -263,7 +263,6 @@
   },
   "suiviActions": {
     "patientNotFound": "Patiëntaccount niet gevonden.",
-    "chooseOffer": "Kies een abonnement.",
     "consentRequired": "Vink het vakje aan om akkoord te gaan met de twee bedragen en de maandelijkse afschrijving.",
     "kineUnavailable": "Je fysiotherapeut biedt op dit moment geen opvolging aan.",
     "kineFallback": "je fysiotherapeut",
@@ -277,7 +276,7 @@
     "reviewNotPayable": "Deze betaling hoeft niet meer te worden gedaan.",
     "reviewKineUnavailable": "Je fysiotherapeut kan op dit moment geen online betalingen ontvangen.",
     "reviewProductName": "Maandelijks programma (buiten het Franse tarievenstelsel): {period}",
-    "priceChanged": "De prijs van je fysio is net gewijzigd: controleer het nieuwe bedrag."
+    "priceChanged": "De prijs is net gewijzigd: controleer hem en probeer het opnieuw."
   },
   "reviewPayment": {
     "actionRequired": "Je bank vraagt je de betaling van het honorarium van {kineName} voor {period} te bevestigen ({amount}).",
@@ -348,9 +347,11 @@
     "title": "Gratis toegang voor patiënten tot {date}",
     "freeTitle": "Je toegang is gratis tot {date}",
     "freeBody": "Tot dan betaal je niets en is er geen bankkaart nodig. Je programma, je sessies en de berichten zijn open.",
-    "afterTitle": "Na {date} loopt de toegang door met een van deze abonnementen:",
-    "afterNote": "Je kiest je abonnement zelf; zonder je keuze wordt niets afgeschreven. De twee betalingen (toegang tot de app en het programma van je fysio) worden dan in detail getoond.",
+    "afterTitle": "Na {date}, als je doorgaat:",
+    "afterNote": "Zonder looptijd. Zonder je akkoord wordt niets afgeschreven: de twee betalingen (toegang tot de app en het programma van je fysio) worden dan in detail getoond.",
     "bannerText": "Je gratis toegang eindigt op {date}.",
-    "bannerLink": "Bekijk de abonnementen"
+    "bannerLink": "Bekijk de abonnementen",
+    "price": "Toegang en programma van de fysio",
+    "priceFree": "Toegang tot de app"
   }
 }

@@ -6,7 +6,7 @@ import GuidesShell from "@/components/GuidesShell";
 import JsonLd from "@/components/JsonLd";
 import { ProductLink, ProductSection } from "@/components/ProductPage";
 import type { Locale } from "@/i18n/locales";
-import { eurosFR, HIGHEST_PLATFORM_CENTS, KINE_FOLLOW_UP_CENTS, LOWEST_PLATFORM_CENTS } from "@/lib/billing/patientPlans";
+import { eurosFR, KINE_FOLLOW_UP_CENTS, PLATFORM_CENTS } from "@/lib/billing/patientPlans";
 import { FILMED_EXERCISE_NAMES } from "@/lib/exercise/filmedExercises";
 import { bilingualAlternates, localizedHref } from "@/lib/i18n/localizedPaths";
 import { breadcrumbLd, graph, organizationLd, webPageLd } from "@/lib/seo/structuredData";
@@ -46,8 +46,7 @@ export default async function PressPage() {
   const url = bilingualAlternates("/presse", locale).canonical;
   const values = {
     count: FILMED_EXERCISE_NAMES.size,
-    low: eurosFR(LOWEST_PLATFORM_CENTS, locale),
-    high: eurosFR(HIGHEST_PLATFORM_CENTS, locale),
+    access: eurosFR(PLATFORM_CENTS, locale),
     kine: eurosFR(KINE_FOLLOW_UP_CENTS, locale),
   };
   const button = "inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-900 transition hover:border-blue-400";

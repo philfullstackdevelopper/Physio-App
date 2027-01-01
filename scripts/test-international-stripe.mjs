@@ -14,7 +14,7 @@
 //
 // Usage : node --env-file=<chemin>/.env.local scripts/test-international-stripe.mjs FR CH GB
 import Stripe from "stripe";
-import { pricingForCountry, platformOfferIn, platformInvoiceFooter } from "../lib/billing/patientPlans.ts";
+import { pricingForCountry, soldOfferIn, platformInvoiceFooter } from "../lib/billing/patientPlans.ts";
 import { countryConfig } from "../lib/billing/countries.ts";
 
 const key = process.env.STRIPE_SECRET_KEY ?? "";
@@ -126,7 +126,7 @@ async function runCountry(code) {
   }
 
   // 2. Abonnement d'accès sur le compte d'EasyPhysio, monnaie du pays.
-  const offer = platformOfferIn("plan_3m", pricing);
+  const offer = soldOfferIn(pricing);
   const footer = platformInvoiceFooter(code);
   let customer, sub;
   try {

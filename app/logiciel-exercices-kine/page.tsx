@@ -6,7 +6,7 @@ import GuideVisual from "@/components/GuideVisual";
 import JsonLd from "@/components/JsonLd";
 import ProductPage, { Bullets, ProductFaq, ProductSection } from "@/components/ProductPage";
 import type { Locale } from "@/i18n/locales";
-import { eurosFR, firstMonthFreeActive, firstMonthFreeLabel, HIGHEST_PLATFORM_CENTS, KINE_FOLLOW_UP_CENTS, LOWEST_PLATFORM_CENTS, trialDays } from "@/lib/billing/patientPlans";
+import { eurosFR, firstMonthFreeActive, firstMonthFreeLabel, KINE_FOLLOW_UP_CENTS, trialDays, PLATFORM_CENTS } from "@/lib/billing/patientPlans";
 import { PATIENT_SCREENS } from "@/lib/content/guideVisuals";
 import { FILMED_EXERCISE_NAMES } from "@/lib/exercise/filmedExercises";
 import { bilingualAlternates, localizedHref } from "@/lib/i18n/localizedPaths";
@@ -37,8 +37,7 @@ export default async function ExerciseSoftwarePage() {
   const locale = (await getLocale()) as Locale;
   const lang = locale === "fr" ? "fr" : "en";
   const prices = {
-    low: eurosFR(LOWEST_PLATFORM_CENTS, locale),
-    high: eurosFR(HIGHEST_PLATFORM_CENTS, locale),
+    access: eurosFR(PLATFORM_CENTS, locale),
     kine: eurosFR(KINE_FOLLOW_UP_CENTS, locale),
     trial: trialDays(),
   };

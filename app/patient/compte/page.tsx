@@ -12,7 +12,7 @@ import {
   parisDateLabel,
   ownFreeAccessActive,
   platformOffer,
-  platformOffersIn,
+  soldOfferIn,
   pricingForCountry,
   withKinePrice,
   type SubscriptionRow,
@@ -46,7 +46,7 @@ export default async function CompteePage({
     ? await supabase.from("instructors").select("country, review_price_cents").eq("id", patient.instructor_id as string).maybeSingle()
     : { data: null };
   const pricing = withKinePrice(pricingForCountry((kine?.country as string | null) ?? null) ?? FRANCE_PRICING, (kine?.review_price_cents as number | null) ?? null);
-  const lowestTotal = Math.min(...platformOffersIn(pricing).map((o) => monthlyTotalIn(o, pricing)));
+  const monthlyTotal = monthlyTotalIn(soldOfferIn(pricing), pricing);
   const row = (sub as unknown as SubscriptionRow | null) ?? null;
   const legacy = isLegacySubscription(row);
   const known = legacy || isPlatformSubscription(row);
@@ -73,8 +73,8 @@ export default async function CompteePage({
         : refused
           ? t("lineRefused")
           : pricing.currency === "eur"
-            ? t("lineNone", { days: trialDaysFor(freeUntil), price: eurosFR(lowestTotal, locale) })
-            : t("lineNoneAmount", { days: trialDaysFor(freeUntil), price: moneyLabel(lowestTotal, pricing.currency, locale, (a) => a) }),
+            ? t("lineNone", { days: trialDaysFor(freeUntil), price: eurosFR(monthlyTotal, locale) })
+            : t("lineNoneAmount", { days: trialDaysFor(freeUntil), price: moneyLabel(monthlyTotal, pricing.currency, locale, (a) => a) }),
   };
 
   // Appli mobile : pas de carte « Mon suivi » avec ses prix (règles d'Apple / Google).

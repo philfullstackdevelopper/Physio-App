@@ -1,7 +1,7 @@
 // Pages « par pays » d'Asie du Sud et du Sud-Est, en anglais (25/12/2026).
 // Chaque fait vient d'une page officielle ou d'un éditeur (sources en bas de
 // page) ; à faire relire par un juriste du pays avant publication.
-// Marqueurs {low} {high} {trial} {pilot} : lib/billing/patientPlans.ts.
+// Marqueurs {access} {trial} {pilot} : lib/billing/patientPlans.ts.
 // {kine} n'a pas sa place ici : Stripe ne peut pas payer un kiné en Inde.
 
 import type { CountryPage } from "../countryPages";
@@ -38,7 +38,7 @@ export const SOUTH_ASIA_ENGLISH_PAGES: readonly CountryPage[] = [
       {
         heading: "What will my patients pay?",
         paragraphs: [
-          "The first month is free for patients who join by {pilot} ({trial} days free after that date), and they can cancel anytime. Then each patient pays €{low} to €{high} a month for access, depending on commitment. The price is in euros.",
+          "The first month is free for patients who join by {pilot} ({trial} days free after that date), and they can cancel anytime. Then each patient pays €{access} a month for access, with no commitment. The price is in euros.",
           "You cannot charge your own programme fee through EasyPhysio in India: our payment provider cannot pay physiotherapists there. Your consultation fees stay between you and your patient.",
         ],
       },
@@ -72,7 +72,7 @@ export const SOUTH_ASIA_ENGLISH_PAGES: readonly CountryPage[] = [
       },
     ],
     faq: [
-      { q: "Is there free physiotherapy exercise software in India?", a: "EasyPhysio is free for the physiotherapist, with no subscription. Patients who join by {pilot} get their first month free, then pay €{low} to €{high} a month." },
+      { q: "Is there free physiotherapy exercise software in India?", a: "EasyPhysio is free for the physiotherapist, with no subscription. Patients who join by {pilot} get their first month free, then pay €{access} a month." },
       { q: "Do patients need to install anything?", a: "No. They open your link or QR code in their phone's browser." },
       { q: "Can I use my own exercise videos?", a: "Yes. You can film an exercise on your phone and add it to your programmes, with the filmed person's agreement." },
     ],
@@ -121,7 +121,7 @@ export const SOUTH_ASIA_ENGLISH_PAGES: readonly CountryPage[] = [
       {
         heading: "What will my patients pay?",
         paragraphs: [
-          "The first month is free for patients who join by {pilot} ({trial} days free after that date), and they can cancel anytime. Then each patient pays €{low} to €{high} a month for access, depending on commitment. The price is in euros.",
+          "The first month is free for patients who join by {pilot} ({trial} days free after that date), and they can cancel anytime. Then each patient pays €{access} a month for access, with no commitment. The price is in euros.",
           "You cannot charge your own programme fee through EasyPhysio in the Philippines: our payment provider cannot pay therapists there. Your fees stay between you and your patient.",
         ],
       },
@@ -150,7 +150,7 @@ export const SOUTH_ASIA_ENGLISH_PAGES: readonly CountryPage[] = [
       },
     ],
     faq: [
-      { q: "Is there free home exercise software for physical therapists in the Philippines?", a: "EasyPhysio is free for the therapist, with no subscription. Patients who join by {pilot} get their first month free, then pay €{low} to €{high} a month." },
+      { q: "Is there free home exercise software for physical therapists in the Philippines?", a: "EasyPhysio is free for the therapist, with no subscription. Patients who join by {pilot} get their first month free, then pay €{access} a month." },
       { q: "Do patients need to install anything?", a: "No. They open your link or QR code in their phone's browser." },
     ],
     sources: [

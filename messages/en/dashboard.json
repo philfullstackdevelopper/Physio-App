@@ -408,7 +408,7 @@
     "subject": "Your free EasyPhysio access continues until {date}",
     "hello": "Hello,",
     "helloName": "Hello {name},",
-    "body": "{greeting}\n\nYour EasyPhysio access stays free until {date}. There is nothing to do today, and we are not asking for a card.\n\nIf you want to continue after that date, the app will ask you to choose a plan and save a card. You will then get one more free month before the first payment. After that, access costs {low} to {high} a month. The lowest price needs a 6-month commitment. {kineFee}\n\nIf you don’t want to continue, do nothing: you won’t be charged.\n\nYour sessions:\n{url}\n\nAny questions? Just reply to this e-mail.\n\nThe EasyPhysio team\nhttps://easyphysio.fr",
+    "body": "{greeting}\n\nYour EasyPhysio access stays free until {date}. There is nothing to do today, and we are not asking for a card.\n\nIf you want to continue after that date, the app will ask you to save a card. You will then get one more free month before the first payment. After that, access costs {access} a month, with no commitment. {kineFee}\n\nIf you don’t want to continue, do nothing: you won’t be charged.\n\nYour sessions:\n{url}\n\nAny questions? Just reply to this e-mail.\n\nThe EasyPhysio team\nhttps://easyphysio.fr",
     "kineFee": "Your physio also charges {fee} for their programme, only in months when they work on it.",
     "noKineFee": "Your physio’s programme is free."
   },

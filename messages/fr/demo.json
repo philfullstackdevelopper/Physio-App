@@ -376,13 +376,11 @@
       "quadrupedThoracicRotation": "Rotation thoracique à quatre pattes"
     },
     "plans": {
-      "plan_1m": "Sans engagement",
-      "plan_3m": "Engagement 3 mois",
-      "plan_6m": "Engagement 6 mois"
+      "plan_1m": "Sans engagement"
     },
     "freeTrial": "Essai gratuit",
     "contributorTitle": "Contributeur EasyPhysio",
-    "followUpLine": "3 mois · renouvelée le 4 février",
+    "followUpLine": "Sans engagement · renouvelée le 4 février",
     "backHome": "Accueil"
   },
   "invite": {

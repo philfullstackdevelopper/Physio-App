@@ -16,7 +16,7 @@ import {
   monthlyTotalIn,
   parisDateLabel,
   platformOfferIn,
-  platformOffersIn,
+  soldOfferIn,
   type CountryPricing,
   type PlatformOffer,
 } from "@/lib/billing/patientPlans";
@@ -350,12 +350,11 @@ export default function SuiviView({
   );
 }
 
-/** « Mon suivi » pendant un accès offert : gratuit, puis les offres, pour information. Tient sur un écran. */
+/** « Mon suivi » pendant un accès offert : gratuit, puis le prix, pour information. Tient sur un écran. */
 function FreeAccessView({ freeUntil, pricing }: { freeUntil: string; pricing: CountryPricing }) {
   const t = useTranslations("billing.suivi");
   const tp = useTranslations("billing.pilot");
   const tf = useTranslations("billing.format");
-  const tOffer = useTranslations("billing.offers");
   const tPay = useTranslations("billing.paywall");
   const locale = useLocale() as Locale;
   const date = parisDateLabel(freeUntil, locale);
@@ -387,17 +386,13 @@ function FreeAccessView({ freeUntil, pricing }: { freeUntil: string; pricing: Co
           {showOffers && (
           <div className="mt-4 border-t border-line pt-4">
             <p className="text-sm font-medium text-ink">{tp("afterTitle", { date })}</p>
-            <ul className="mt-2 divide-y divide-line rounded-xl bg-app-bg px-3">
-              {platformOffersIn(pricing).map((o) => (
-                <li key={o.key} className="flex items-baseline justify-between gap-3 py-1.5 text-sm">
-                  <span className="text-ink">{tOffer(o.key)}</span>
-                  <span className="tabular-nums text-ink">
-                    <span className="font-semibold">{money(monthlyTotalIn(o, pricing))}</span>{" "}
-                    <span className="text-xs text-muted">{tPay("perMonth")}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <p className="mt-2 flex items-baseline justify-between gap-3 rounded-xl bg-app-bg px-3 py-2 text-sm text-ink">
+              <span>{pricing.kineFollowUp === 0 ? tp("priceFree") : tp("price")}</span>
+              <span className="shrink-0 tabular-nums">
+                <span className="font-semibold">{money(monthlyTotalIn(soldOfferIn(pricing), pricing))}</span>{" "}
+                <span className="text-xs text-muted">{tPay("perMonth")}</span>
+              </span>
+            </p>
             <p className="mt-2 text-xs leading-snug text-muted">{tp("afterNote")}</p>
           </div>
           )}

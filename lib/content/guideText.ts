@@ -1,12 +1,4 @@
-import {
-  HIGHEST_PLATFORM_CENTS,
-  KINE_FOLLOW_UP_CENTS,
-  LOWEST_PLATFORM_CENTS,
-  STANDARD_TRIAL_DAYS,
-  trialDays,
-  firstMonthFreeLabel,
-  firstMonthFreeActive,
-} from "@/lib/billing/patientPlans";
+import { KINE_FOLLOW_UP_CENTS, STANDARD_TRIAL_DAYS, trialDays, firstMonthFreeLabel, firstMonthFreeActive, PLATFORM_CENTS } from "@/lib/billing/patientPlans";
 import { intlTag } from "@/lib/i18n/translator";
 import type { Guide, GuideLocale, GuideText } from "@/lib/content/guides";
 
@@ -17,8 +9,7 @@ export function guideText(guide: Guide, locale: string): GuideText {
   const euros = (c: number) => (c / 100).toLocaleString(tag, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const values: Record<string, string> = {
     kine: euros(KINE_FOLLOW_UP_CENTS),
-    low: euros(LOWEST_PLATFORM_CENTS),
-    high: euros(HIGHEST_PLATFORM_CENTS),
+    access: euros(PLATFORM_CENTS),
     trial: String(trialDays()),
   };
   // Français : espace insécable devant € % : ; ! ? » et après «, pour qu'un prix
@@ -35,7 +26,7 @@ export function guideText(guide: Guide, locale: string): GuideText {
       : `Offre en cours : 1 mois gratuit pour les patients inscrits jusqu'au ${firstMonthFreeLabel("fr")}, annulable à tout moment. Après cette date, l'essai gratuit est de ${STANDARD_TRIAL_DAYS} jours.`
     : null;
   const showsPatientPrice = (s: { paragraphs: string[]; bullets?: string[]; table?: { rows: string[][] } }) =>
-    [...s.paragraphs, ...(s.bullets ?? []), ...(s.table?.rows.flat() ?? [])].some((x) => x.includes("{low}") || x.includes("{trial}"));
+    [...s.paragraphs, ...(s.bullets ?? []), ...(s.table?.rows.flat() ?? [])].some((x) => x.includes("{access}") || x.includes("{trial}"));
   return {
     title: fill(src.title),
     seoTitle: src.seoTitle,

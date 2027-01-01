@@ -3,7 +3,15 @@ import { getLocale, getTranslations } from "next-intl/server";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import DotCanvas from "@/components/DotCanvas";
-import { HIGHEST_MONTHLY_TOTAL_CENTS, HIGHEST_PLATFORM_CENTS, LOWEST_MONTHLY_TOTAL_CENTS, LOWEST_PLATFORM_CENTS, KINE_FOLLOW_UP_CENTS, PLATFORM_OFFERS, trialDays, eurosFR, firstMonthFreeLabel, firstMonthFreeActive } from "@/lib/billing/patientPlans";
+import {
+  KINE_FOLLOW_UP_CENTS,
+  trialDays,
+  eurosFR,
+  firstMonthFreeLabel,
+  firstMonthFreeActive,
+  PLATFORM_CENTS,
+  MONTHLY_TOTAL_CENTS,
+} from "@/lib/billing/patientPlans";
 import { intlTag } from "@/lib/i18n/translator";
 import type { Locale } from "@/i18n/locales";
 // Titre et description propres à la page (audit du 2026-11-10 : toutes les
@@ -57,7 +65,7 @@ export default async function CguPage() {
             <p className="mt-1">{t("s3Intro")}</p>
             <ul className="mt-2 list-disc space-y-1 pl-5">
               <li>
-                {t.rich("s3Platform", { b, low: eur(LOWEST_PLATFORM_CENTS), high: eur(HIGHEST_PLATFORM_CENTS) })}
+                {t.rich("s3Platform", { b, access: eur(PLATFORM_CENTS) })}
               </li>
               <li>
                 {t.rich("s3Kine", { b, kine: eur(KINE_FOLLOW_UP_CENTS) })}
@@ -65,12 +73,7 @@ export default async function CguPage() {
             </ul>
             <p className="mt-2">
               {t("s3Total", {
-                low: eur(LOWEST_MONTHLY_TOTAL_CENTS),
-                high: eur(HIGHEST_MONTHLY_TOTAL_CENTS),
-                kine: eur(KINE_FOLLOW_UP_CENTS),
-                offers: PLATFORM_OFFERS.map((o) =>
-                  t("offer", { label: o.label.toLowerCase(), months: o.commitmentMonths, price: eur(o.platformCents) }),
-                ).join(", "),
+                total: eur(MONTHLY_TOTAL_CENTS),
               })}
             </p>
             {/* Offre de lancement (Philippe, 2026-12-07) : affichée tant qu'elle dure. */}

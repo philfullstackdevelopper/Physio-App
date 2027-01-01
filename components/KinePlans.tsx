@@ -8,13 +8,11 @@ import { HandNote } from "@/components/HandDrawn";
 import {
   KINE_FOLLOW_UP_CENTS,
   KINE_NET_CENTS,
-  HIGHEST_MONTHLY_TOTAL_CENTS,
-  HIGHEST_PLATFORM_CENTS,
-  LOWEST_MONTHLY_TOTAL_CENTS,
-  LOWEST_PLATFORM_CENTS,
   trialDays,
   firstMonthFreeLabel,
   firstMonthFreeActive,
+  PLATFORM_CENTS,
+  MONTHLY_TOTAL_CENTS,
 } from "@/lib/billing/patientPlans";
 import { SIGNUPS_OPEN } from "@/lib/launchFlags";
 import { intlTag } from "@/lib/i18n/translator";
@@ -92,8 +90,7 @@ export default function KinePlans() {
             )}
             <p>
               {t(pilot ? "patientPaysAfterPilot" : "patientPays", {
-                low: euros(LOWEST_MONTHLY_TOTAL_CENTS),
-                high: euros(HIGHEST_MONTHLY_TOTAL_CENTS),
+                total: euros(MONTHLY_TOTAL_CENTS),
                 trialDays: trialDays(),
               })}
             </p>
@@ -104,7 +101,7 @@ export default function KinePlans() {
               </li>
               <li className="flex justify-between gap-3">
                 <span>{t("platformShare")}</span>
-                <span className="font-semibold tabular-nums text-slate-900">{t("range", { low: euros(LOWEST_PLATFORM_CENTS), high: euros(HIGHEST_PLATFORM_CENTS) })}</span>
+                <span className="font-semibold tabular-nums text-slate-900">{t("amount", { value: euros(PLATFORM_CENTS) })}</span>
               </li>
             </ul>
             <p className="mt-2 text-xs text-slate-500">{t("feesNote")}</p>

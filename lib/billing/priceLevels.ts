@@ -37,11 +37,15 @@ const COUNTRIES_BY_LEVEL: Record<Exclude<PriceLevel, "standard">, readonly strin
   ],
 };
 
-/** Centimes d'euro par mois : accès (1, 3, 6 mois d'engagement) et tarif conseillé du kiné. */
+/**
+ * Centimes d'euro par mois : accès et tarif conseillé du kiné. Seul plan_1m est
+ * vendu depuis le 2027-01-01 (un seul prix par pays, sans engagement) ;
+ * plan_3m et plan_6m : anciennes offres, pour les abonnements déjà pris.
+ */
 export const LEVEL_PRICES: Record<Exclude<PriceLevel, "standard">, { platform: { plan_1m: number; plan_3m: number; plan_6m: number }; kineFollowUp: number }> = {
-  medium: { platform: { plan_1m: 599, plan_3m: 349, plan_6m: 269 }, kineFollowUp: 500 },
-  low: { platform: { plan_1m: 499, plan_3m: 299, plan_6m: 229 }, kineFollowUp: 400 },
-  lowest: { platform: { plan_1m: 299, plan_3m: 199, plan_6m: 149 }, kineFollowUp: 200 },
+  medium: { platform: { plan_1m: 349, plan_3m: 349, plan_6m: 269 }, kineFollowUp: 500 },
+  low: { platform: { plan_1m: 299, plan_3m: 299, plan_6m: 229 }, kineFollowUp: 400 },
+  lowest: { platform: { plan_1m: 199, plan_3m: 199, plan_6m: 149 }, kineFollowUp: 200 },
 };
 
 const LEVEL_OF = new Map(Object.entries(COUNTRIES_BY_LEVEL).flatMap(([level, codes]) => codes.map((c) => [c, level as Exclude<PriceLevel, "standard">] as const)));

@@ -2,7 +2,7 @@
 // Abonnement patient — côté serveur (modèle définitif, Philippe 2026-11-04 ;
 // montants et règles : lib/billing/patientPlans.ts).
 //
-// - L'ACCÈS À LA PLATEFORME (6,99 / 3,99 / 2,99 € par mois selon l'engagement) est un abonnement Stripe sur le
+// - L'ACCÈS À LA PLATEFORME (un seul prix par pays, sans engagement ; 3,99 € par mois en France) est un abonnement Stripe sur le
 //   compte d'EasyPhysio (accountId = null ici). Il est recopié dans la table
 //   `subscriptions` depuis le webhook, le retour de paiement et la relecture
 //   quand la période est dépassée (pour ne pas dépendre des seuls webhooks).
@@ -55,7 +55,7 @@ export async function syncPatientSubscription(sub: Stripe.Subscription, accountI
   }
   const userId = sub.metadata.user_id;
   const plan = sub.metadata.plan;
-  // Compte EasyPhysio : une des trois offres d'accès (ou l'accès à 3,99 € du
+  // Compte EasyPhysio : l'offre vendue ou une ancienne offre avec engagement (ou l'accès à 3,99 € du
   // 2026-11-04). Compte du kiné : formule de l'ancien modèle.
   if (accountId === null ? !isPlatformOfferKey(plan) && plan !== EARLY_ACCESS_PLAN_KEY : !isPlatformOfferKey(plan)) return null;
   // Ancien modèle (compte du kiné) : plus vendu depuis le 2026-11-04. Une

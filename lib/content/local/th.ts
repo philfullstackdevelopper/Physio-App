@@ -3,7 +3,7 @@ import type { LocalPage } from "./index";
 // Pages en thaï. BROUILLON (25/12/2026) : masqué tant que « th » n'est pas dans
 // READY_LOCALES ; à faire relire par un kiné thaïlandais (langue) et un juriste
 // (PDPA, facturation) avant publication.
-// Marqueurs {kine} {low} {high} {trial} {pilot} : lib/billing/patientPlans.ts.
+// Marqueurs {kine} {access} {trial} {pilot} : lib/billing/patientPlans.ts.
 export const th: LocalPage[] = [
   {
     slug: "software-kaiyaphap-bambat",
@@ -19,7 +19,7 @@ export const th: LocalPage[] = [
       {
         heading: "ผู้ป่วยต้องจ่ายเท่าไร",
         paragraphs: [
-          "ผู้ป่วยที่สมัครภายใน {pilot} ใช้ฟรีเดือนแรก (หลังวันนั้นฟรี {trial} วัน) และยกเลิกได้ทุกเมื่อ จากนั้นผู้ป่วยจ่ายค่าใช้งานเดือนละ €{low} ถึง €{high} ตามระยะเวลาที่เลือก ราคาเป็นสกุลยูโร",
+          "ผู้ป่วยที่สมัครภายใน {pilot} ใช้ฟรีเดือนแรก (หลังวันนั้นฟรี {trial} วัน) และยกเลิกได้ทุกเมื่อ จากนั้นผู้ป่วยจ่ายค่าใช้งานเดือนละ €{access} โดยไม่มีสัญญาผูกมัด ราคาเป็นสกุลยูโร",
           "คุณตั้งค่าโปรแกรมของคุณเองได้ (แนะนำ €{kine}) โดยเรียกเก็บแยกต่างหาก เฉพาะเดือนที่คุณปรับโปรแกรม และคุณตั้งเป็น 0 ได้",
         ],
       },

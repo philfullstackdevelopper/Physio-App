@@ -2,7 +2,7 @@
 // directement en allemand (2026-12-25). Elles ne sont en ligne que lorsque
 // « de » est dans READY_LOCALES. Brouillon : à relire par un kiné germanophone
 // et, pour le droit des données, par un juriste de chaque pays.
-// Marqueurs {low} {high} {kine} {trial} {pilot} : lib/billing/patientPlans.ts.
+// Marqueurs {access} {kine} {trial} {pilot} : lib/billing/patientPlans.ts.
 
 import type { LocalPage } from "./index";
 
@@ -30,7 +30,7 @@ const PRICE_TABLE = {
   ],
 };
 
-const PATIENT_MONEY = "Für die Praxis kostet EasyPhysio nichts. Für Patienten, die bis zum {pilot} starten, ist der erste Monat gratis (danach {trial} Tage Testphase), jederzeit kündbar. Anschließend kostet der Zugang {low} bis {high} € im Monat, dazu kommt der Preis, den Sie selbst für Ihr Programm festlegen (Vorschlag: {kine} €, auch 0 € möglich).";
+const PATIENT_MONEY = "Für die Praxis kostet EasyPhysio nichts. Für Patienten, die bis zum {pilot} starten, ist der erste Monat gratis (danach {trial} Tage Testphase), jederzeit kündbar. Anschließend kostet der Zugang {access} € im Monat, dazu kommt der Preis, den Sie selbst für Ihr Programm festlegen (Vorschlag: {kine} €, auch 0 € möglich).";
 
 const HOSTING = "Die Gesundheitsdaten liegen in Frankreich bei einem Anbieter, der dort als Host für Gesundheitsdaten zertifiziert ist (HDS). Die Anmeldung läuft über einen Dienst in den USA, der keine Gesundheitsdaten erhält.";
 
@@ -72,7 +72,7 @@ export const de: LocalPage[] = [
       },
     ],
     faq: [
-      { q: "Gibt es eine kostenlose Heimübungs-Software für Physiotherapeuten?", a: "EasyPhysio kostet die Praxis nichts, ohne Begrenzung der Patientenzahl. Für Patienten, die bis zum {pilot} starten, ist der erste Monat gratis, danach zahlen sie {low} bis {high} € im Monat für den Zugang." },
+      { q: "Gibt es eine kostenlose Heimübungs-Software für Physiotherapeuten?", a: "EasyPhysio kostet die Praxis nichts, ohne Begrenzung der Patientenzahl. Für Patienten, die bis zum {pilot} starten, ist der erste Monat gratis, danach zahlen sie {access} € im Monat für den Zugang." },
       { q: "Müssen Patienten eine App installieren?", a: "Nein. Sie öffnen Ihren Link oder QR-Code im Browser des Handys." },
       { q: "Erfüllt EasyPhysio § 393 SGB V?", a: "Das behaupten wir nicht. Es gibt kein C5-Testat und keine Niederlassung in Deutschland." },
     ],
@@ -124,7 +124,7 @@ export const de: LocalPage[] = [
       },
     ],
     faq: [
-      { q: "Was kostet EasyPhysio für Wahltherapeuten?", a: "Nichts. Für Patienten, die bis zum {pilot} starten, ist der erste Monat gratis, danach zahlen sie {low} bis {high} € im Monat für den Zugang, plus den Preis, den Sie festlegen." },
+      { q: "Was kostet EasyPhysio für Wahltherapeuten?", a: "Nichts. Für Patienten, die bis zum {pilot} starten, ist der erste Monat gratis, danach zahlen sie {access} € im Monat für den Zugang, plus den Preis, den Sie festlegen." },
       { q: "Darf ich Werbung per E-Mail an Patienten schicken?", a: "§ 174 Abs. 3 TKG 2021 verlangt für Werbe-E-Mails in der Regel eine vorherige Einwilligung." },
       { q: "Brauchen Patienten eine App?", a: "Nein, der Link oder QR-Code öffnet im Browser." },
     ],
@@ -174,7 +174,7 @@ export const de: LocalPage[] = [
       },
     ],
     faq: [
-      { q: "Gibt es ein kostenloses Heimprogramm für Physios in der Schweiz?", a: "EasyPhysio kostet die Praxis nichts. Für Patienten, die bis zum {pilot} starten, ist der erste Monat gratis, danach zahlen sie {low} bis {high} € im Monat für den Zugang." },
+      { q: "Gibt es ein kostenloses Heimprogramm für Physios in der Schweiz?", a: "EasyPhysio kostet die Praxis nichts. Für Patienten, die bis zum {pilot} starten, ist der erste Monat gratis, danach zahlen sie {access} € im Monat für den Zugang." },
       { q: "Wo liegen die Daten?", a: "In Frankreich, bei einem als HDS zertifizierten Anbieter. Eine Schweizer Zertifizierung haben wir nicht." },
     ],
     sources: [
@@ -200,7 +200,7 @@ export const de: LocalPage[] = [
         table: {
           columns: ["Angebot", "Kostenlos für", "Worauf Sie achten sollten"],
           rows: [
-            ["EasyPhysio (von uns)", "die Praxis, beliebig viele Patienten", "Patienten: erster Monat gratis bei Start bis {pilot}, danach {low} bis {high} € im Monat. Sprache der Oberfläche und Datenschutz vorher prüfen"],
+            ["EasyPhysio (von uns)", "die Praxis, beliebig viele Patienten", "Patienten: erster Monat gratis bei Start bis {pilot}, danach {access} € im Monat. Sprache der Oberfläche und Datenschutz vorher prüfen"],
             ["MoveHealth (VALD)", "die Praxis", "Konto nötig, Angaben zu deutscher Oberfläche nicht geprüft"],
             ["Rehab Guru", "bis zu 6 Klienten", "Darüber kostenpflichtig"],
             ["Papier oder PDF", "alle", "Sie sehen nicht, ob geübt wurde"],
@@ -219,7 +219,7 @@ export const de: LocalPage[] = [
       },
     ],
     faq: [
-      { q: "Ist EasyPhysio wirklich kostenlos für Physios?", a: "Ja, es gibt kein Abo für die Praxis. Den Zugang bezahlen die Patienten: Wer bis zum {pilot} startet, hat den ersten Monat gratis, danach kostet er {low} bis {high} € im Monat. Was andere Programme für ein Team kosten, steht unter [Alternativen zu Physitrack](/de/physitrack-alternativen)." },
+      { q: "Ist EasyPhysio wirklich kostenlos für Physios?", a: "Ja, es gibt kein Abo für die Praxis. Den Zugang bezahlen die Patienten: Wer bis zum {pilot} startet, hat den ersten Monat gratis, danach kostet er {access} € im Monat. Was andere Programme für ein Team kosten, steht unter [Alternativen zu Physitrack](/de/physitrack-alternativen)." },
       { q: "Reicht eine Vorlage auf Papier?", a: "Für ein kurzes Programm ja. Wer sehen will, ob geübt wird, braucht eine Rückmeldung, siehe [Therapietreue messen](/de/therapietreue-heimuebungen-studien)." },
     ],
     sources: [

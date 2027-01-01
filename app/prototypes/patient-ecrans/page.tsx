@@ -160,7 +160,7 @@ export default async function PatientEcransPrototype({ searchParams }: { searchP
             )}
           />
         ) : ecran === "suivi" ? (
-          // Formules patient (2026-11-02) : la démo montre le choix des trois formules.
+          // Écran de paiement du patient : un seul prix (2027-01-01).
           <SuiviView sp={{}} kineName="Julien Roux" kineReady subscription={null} programmeReady demo />
         ) : ecran === "compte" ? (
           <CompteView

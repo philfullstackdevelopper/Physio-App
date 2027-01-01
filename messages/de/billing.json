@@ -1,9 +1,7 @@
 {
   "print": "Drucken oder als PDF speichern",
   "format": {
-    "eur": "{amount} €",
-    "eurRange": "{low} € bis {high} €",
-    "pct": "−{n} %"
+    "eur": "{amount} €"
   },
   "offers": {
     "plan_1m": "Ohne Bindung",
@@ -36,7 +34,7 @@
     "patientPaysTitle": "Was ein Patient zahlt",
     "patientPaysSummary": "{amount} für Sie",
     "rowProgramme": "Ihr Programm (Ihr Honorar, an Sie)",
-    "rowAccess": "App-Zugang (an EasyPhysio, je nach Bindung)",
+    "rowAccess": "App-Zugang (an EasyPhysio)",
     "rowTotal": "Gesamt für den Patienten, pro Monat",
     "patientPaysNote": "Ihre {amount} gehen direkt auf Ihr Stripe-Konto, mit der Honorarnote (note d'honoraires) in Ihrem Namen, nur in Monaten, in denen Sie das Programm aktualisieren ({net} nach Kartengebühren). EasyPhysio nimmt nichts von Ihrem Honorar. {days} Tage kostenlos für den Patienten. Nicht von der französischen Krankenversicherung (Assurance Maladie) erstattet.",
     "connect": {
@@ -221,24 +219,26 @@
     "preparedBy": "Erstellt von {kineName}",
     "titleReady": "Ihr Programm ist bereit.",
     "titleWith": "Ihre Betreuung bei {kineName}.",
-    "trialSubtitle": "{days} Tage kostenlos, danach die Laufzeit Ihrer Wahl.",
-    "chooseSubtitle": "Wählen Sie die passende Laufzeit.",
-    "refused": "Ihre letzte Zahlung wurde abgelehnt. Bitte wählen Sie erneut eine Laufzeit.",
+    "trialSubtitle": "Der erste Monat ist gratis, danach gilt ein Preis.",
+    "chooseSubtitle": "Ein Preis, monatlich.",
+    "refused": "Ihre letzte Zahlung wurde abgelehnt. Bitte hinterlegen Sie erneut eine Karte.",
     "perMonth": "/ Monat",
-    "consent": "Ich akzeptiere diese beiden Beträge, die EasyPhysio und mein Physio jeden Monat abbuchen, die gewählte Bindung und den sofortigen Zugang (bei Widerruf ist nur der genutzte Zeitraum zu bezahlen).",
+    "consent": "Ich akzeptiere diese beiden Beträge, die EasyPhysio und mein Physio abbuchen, und den sofortigen Zugang (bei Widerruf ist nur der genutzte Zeitraum zu bezahlen).",
     "conditions": "Bedingungen",
     "redirecting": "Weiterleitung…",
     "startFree": "Kostenlos starten",
     "activate": "Betreuung aktivieren",
     "myData": "Meine Daten",
-    "consentFree": "Ich akzeptiere diesen Betrag, den EasyPhysio jeden Monat abbucht, die gewählte Bindung und den sofortigen Zugang (bei Widerruf ist nur der genutzte Zeitraum zu bezahlen).",
-    "plansLegend": "Tarif wählen",
-    "planAccessFree": "Zugang {access} / Monat, jederzeit kündbar",
-    "planAccessCommit": "Zugang {access} / Monat, {total} über {months} Monate",
-    "origin": "Dieser Gesamtbetrag besteht aus zwei getrennten Zahlungen: Zugang zu EasyPhysio ({platform} / Monat) und Betreuung durch {kineName} ({kine}), an Ihren Physio nur in Monaten, in denen Ihr Programm aktualisiert wird.",
-    "originFree": "Dieser Gesamtbetrag ist der Zugang zu EasyPhysio ({platform} / Monat). {kineName} betreut Ihr Programm kostenlos.",
-    "afterCommitment": "Die Bindung gilt nur für den Zugang; danach Monat für Monat, jederzeit kündbar.",
-    "trialLine": "Während der {days}-tägigen Testphase wird nichts abgebucht: Erinnerung am {reminder}, erste Zahlung am {first}, bis dahin jederzeit kündbar."
+    "consentFree": "Ich akzeptiere diesen Betrag, den EasyPhysio jeden Monat abbucht, und den sofortigen Zugang (bei Widerruf ist nur der genutzte Zeitraum zu bezahlen).",
+    "trialLine": "Während der {days}-tägigen Testphase wird nichts abgebucht: Erinnerung am {reminder}, erste Zahlung am {first}, bis dahin jederzeit kündbar.",
+    "trialSubtitleDays": "{days} Tage gratis, danach ein Preis.",
+    "todayFree": "Heute 0 €",
+    "thenFrom": "danach, ab {first}",
+    "cancelAnytime": "Ohne Bindung: Sie kündigen in der App, wann Sie möchten.",
+    "partPlatform": "Die App EasyPhysio, jeden Monat",
+    "partKine": "Betreuung durch {kineName}, nur in Monaten mit neuem Programm",
+    "partKineFree": "Betreuung durch {kineName}, kostenlos",
+    "twoPayments": "Zwei getrennte Zahlungen über dieselbe Karte."
   },
   "appAccess": {
     "emailLimited": "Sie haben bereits mehrere E-Mails angefordert. Die letzte ist noch gültig.",
@@ -253,7 +253,7 @@
     "emailDone": "Erledigt",
     "openOffers": "Weiter",
     "mailSubject": "Ihr EasyPhysio-Programm ist bereit",
-    "mailBody": "Guten Tag{name},\n\nIhr Übungsprogramm ist bereit. Wählen Sie auf dieser Seite Ihren Tarif, um es zu öffnen:\n{url}\n\n{trial}Melden Sie sich mit derselben E-Mail-Adresse und demselben Passwort wie in der App an. Kehren Sie danach in die App zurück: Dort finden Sie Ihr Programm.\n\nDas EasyPhysio-Team\nhttps://easyphysio.fr",
+    "mailBody": "Guten Tag{name},\n\nIhr Übungsprogramm ist bereit. Aktivieren Sie auf dieser Seite Ihren Zugang, um es zu öffnen:\n{url}\n\n{trial}Melden Sie sich mit derselben E-Mail-Adresse und demselben Passwort wie in der App an. Kehren Sie danach in die App zurück: Dort finden Sie Ihr Programm.\n\nDas EasyPhysio-Team\nhttps://easyphysio.fr",
     "mailTrial": "Die ersten {days} Tage sind kostenlos. Ihre Karte wird benötigt, aber vor Ende der Testphase wird nichts abgebucht, und Sie können sie bis dahin jederzeit beenden.",
     "activeTitle": "Ihr Zugang ist aktiv",
     "activeUntil": "Ihr Programm bei {kineName} bleibt bis {date} verfügbar.",
@@ -263,7 +263,6 @@
   },
   "suiviActions": {
     "patientNotFound": "Patientenkonto nicht gefunden.",
-    "chooseOffer": "Wählen Sie einen Tarif.",
     "consentRequired": "Setzen Sie das Häkchen, um die beiden Beträge und die monatliche Abbuchung zu akzeptieren.",
     "kineUnavailable": "Ihr Physio bietet zurzeit keine Betreuung an.",
     "kineFallback": "Ihr Physio",
@@ -277,7 +276,7 @@
     "reviewNotPayable": "Diese Zahlung ist nicht mehr nötig.",
     "reviewKineUnavailable": "Ihr Physio kann zurzeit keine Online-Zahlungen empfangen.",
     "reviewProductName": "Monatsprogramm (außerhalb des französischen Leistungskatalogs): {period}",
-    "priceChanged": "Das Honorar Ihres Physios wurde gerade geändert: Bitte prüfen Sie den neuen Betrag."
+    "priceChanged": "Der Preis hat sich gerade geändert: Bitte prüfen Sie ihn und versuchen Sie es erneut."
   },
   "reviewPayment": {
     "actionRequired": "Ihre Bank bittet Sie, die Zahlung des Honorars von {kineName} für {period} ({amount}) zu bestätigen.",
@@ -348,9 +347,11 @@
     "title": "Kostenloser Zugang für Patienten bis {date}",
     "freeTitle": "Ihr Zugang ist bis {date} kostenlos",
     "freeBody": "Bis dahin ist nichts zu zahlen, keine Bankkarte nötig. Programm, Einheiten und Nachrichten stehen Ihnen offen.",
-    "afterTitle": "Nach dem {date} läuft der Zugang mit einem dieser Tarife weiter:",
-    "afterNote": "Sie wählen Ihren Tarif selbst; ohne Ihre Wahl wird nichts abgebucht. Die beiden Zahlungen (App-Zugang und Programm Ihres Physios) werden dann im Detail angezeigt.",
+    "afterTitle": "Nach dem {date}, wenn Sie weitermachen:",
+    "afterNote": "Ohne Bindung. Ohne Ihre Zustimmung wird nichts abgebucht: Die beiden Zahlungen (App-Zugang und Programm Ihres Physios) werden dann im Detail angezeigt.",
     "bannerText": "Ihr kostenloser Zugang endet am {date}.",
-    "bannerLink": "Tarife ansehen"
+    "bannerLink": "Tarife ansehen",
+    "price": "Zugang und Programm des Physios",
+    "priceFree": "App-Zugang"
   }
 }

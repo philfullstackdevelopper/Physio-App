@@ -54,14 +54,14 @@ export const ALTERNATIVE_GUIDES: Guide[] = [
           {
             heading: "Axomove et EasyPhysio, point par point",
             paragraphs: [
-              "La différence principale est la personne qui paie. Avec Axomove, le cabinet paie chaque mois, quel que soit le nombre de patients. Avec EasyPhysio, le cabinet ne paie rien et le patient qui choisit le suivi paie son accès : {low} € à {high} € par mois après {trial} jours d'essai.",
+              "La différence principale est la personne qui paie. Avec Axomove, le cabinet paie chaque mois, quel que soit le nombre de patients. Avec EasyPhysio, le cabinet ne paie rien et le patient qui choisit le suivi paie son accès : {access} € par mois après {trial} jours d'essai.",
               "Le programme du kiné s'ajoute, au prix qu'il fixe : {kine} € par mois par défaut, ou zéro. Cette somme lui revient sans commission.",
             ],
             table: {
               columns: ["", "Axomove", "EasyPhysio (nous)"],
               rows: [
                 ["Prix pour le kiné", "300 € ou 600 € par an", "0 €"],
-                ["Prix pour le patient", "Aucun prix patient sur la page kiné", "{low} à {high} € par mois, plus le programme du kiné"],
+                ["Prix pour le patient", "Aucun prix patient sur la page kiné", "{access} € par mois, plus le programme du kiné"],
                 ["Exercices en vidéo", "Plus de 1 800", "Une centaine, plus vos vidéos"],
                 ["Rendez-vous en vidéo", "Oui, à 60 € par mois", "Non"],
                 ["Douleur et séances faites", "Oui", "Oui"],
@@ -154,14 +154,14 @@ export const ALTERNATIVE_GUIDES: Guide[] = [
           {
             heading: "Axomove and EasyPhysio, point by point",
             paragraphs: [
-              "The main difference is who pays. With Axomove, the practice pays every month, however many patients use it. With EasyPhysio, the practice pays nothing and a patient who chooses follow-up pays for access: €{low} to €{high} a month after a {trial}-day trial.",
+              "The main difference is who pays. With Axomove, the practice pays every month, however many patients use it. With EasyPhysio, the practice pays nothing and a patient who chooses follow-up pays for access: €{access} a month after a {trial}-day trial.",
               "The physio's own programme is added, at the price they set: €{kine} a month by default, or zero. That money goes to the physio with no commission.",
             ],
             table: {
               columns: ["", "Axomove", "EasyPhysio (ours)"],
               rows: [
                 ["Price for the physio", "€300 or €600 a year", "€0"],
-                ["Price for the patient", "No patient price on the physio page", "€{low} to €{high} a month, plus the physio's programme"],
+                ["Price for the patient", "No patient price on the physio page", "€{access} a month, plus the physio's programme"],
                 ["Filmed exercises", "More than 1,800", "About 100, plus your own"],
                 ["Video appointments", "Yes, at €60 a month", "No"],
                 ["Pain and sessions done", "Yes", "Yes"],
@@ -263,7 +263,7 @@ export const ALTERNATIVE_GUIDES: Guide[] = [
             heading: "Fullphysio et EasyPhysio, point par point",
             paragraphs: [
               "Les deux envoient des exercices en vidéo et ramènent la douleur du patient au kiné. Le reste diffère beaucoup. Fullphysio est une plateforme de connaissances avec la prescription dedans. EasyPhysio fait une seule chose : le suivi des exercices à la maison.",
-              "Le patient d'EasyPhysio paie {low} € à {high} € par mois après {trial} jours d'essai, plus le programme de son kiné si celui-ci le fait payer ({kine} € par défaut, versés sans commission). Si vos patients ne peuvent pas payer, Fullphysio est le meilleur choix des deux.",
+              "Le patient d'EasyPhysio paie {access} € par mois après {trial} jours d'essai, plus le programme de son kiné si celui-ci le fait payer ({kine} € par défaut, versés sans commission). Si vos patients ne peuvent pas payer, Fullphysio est le meilleur choix des deux.",
             ],
             table: {
               columns: ["", "Fullphysio Découverte", "Fullphysio Illimité", "EasyPhysio (nous)"],
@@ -349,7 +349,7 @@ export const ALTERNATIVE_GUIDES: Guide[] = [
             heading: "Fullphysio and EasyPhysio, point by point",
             paragraphs: [
               "Both send exercise videos and bring the patient's pain rating back to the physio. The rest is quite different. Fullphysio is a knowledge platform with prescription inside it. EasyPhysio does one thing: following exercises at home.",
-              "An EasyPhysio patient pays €{low} to €{high} a month after a {trial}-day trial, plus their physio's programme if the physio charges for it (€{kine} by default, paid with no commission). If your patients can't pay, Fullphysio is the better choice of the two.",
+              "An EasyPhysio patient pays €{access} a month after a {trial}-day trial, plus their physio's programme if the physio charges for it (€{kine} by default, paid with no commission). If your patients can't pay, Fullphysio is the better choice of the two.",
             ],
             table: {
               columns: ["", "Fullphysio Discovery", "Fullphysio Unlimited", "EasyPhysio (ours)"],
@@ -458,7 +458,7 @@ export const ALTERNATIVE_GUIDES: Guide[] = [
           {
             heading: "Qui paie avec EasyPhysio ?",
             paragraphs: [
-              "Le patient qui choisit le suivi : {low} € à {high} € par mois selon la durée, après {trial} jours d'essai. Vous pouvez faire payer votre programme en plus, {kine} € par mois par défaut, ou le laisser à zéro. Cette somme arrive sur votre compte sans commission.",
+              "Le patient qui choisit le suivi : {access} € par mois, sans engagement, après {trial} jours d'essai. Vous pouvez faire payer votre programme en plus, {kine} € par mois par défaut, ou le laisser à zéro. Cette somme arrive sur votre compte sans commission.",
               "Andrew Coach permet aussi de vendre un abonnement au patient, à un prix que vous fixez. Son site précise que des frais de plateforme s'appliquent sur ce montant.",
             ],
           },
@@ -542,7 +542,7 @@ export const ALTERNATIVE_GUIDES: Guide[] = [
           {
             heading: "Who pays with EasyPhysio?",
             paragraphs: [
-              "The patient who chooses follow-up: €{low} to €{high} a month depending on the length, after a {trial}-day trial. You can charge for your programme on top, €{kine} a month by default, or leave it at zero. That money reaches your account with no commission.",
+              "The patient who chooses follow-up: €{access} a month with no commitment, after a {trial}-day trial. You can charge for your programme on top, €{kine} a month by default, or leave it at zero. That money reaches your account with no commission.",
               "Andrew Coach also lets you sell patients a subscription at a price you set. Its site says platform fees apply to that amount.",
             ],
           },
@@ -607,7 +607,7 @@ export const ALTERNATIVE_GUIDES: Guide[] = [
           {
             heading: "Rehab Guru et EasyPhysio, point par point",
             paragraphs: [
-              "Rehab Guru vend un abonnement au praticien et comprend l'application du patient. EasyPhysio ne facture rien au kiné : le patient paie {low} € à {high} € par mois après {trial} jours d'essai, plus le programme de son kiné ({kine} € par défaut, ou zéro).",
+              "Rehab Guru vend un abonnement au praticien et comprend l'application du patient. EasyPhysio ne facture rien au kiné : le patient paie {access} € par mois après {trial} jours d'essai, plus le programme de son kiné ({kine} € par défaut, ou zéro).",
               "Les données d'EasyPhysio sont en France, chez un [hébergeur certifié HDS](/guides/appli-kine-hebergement-hds). En France, cette certification est obligatoire : posez la question à tout éditeur étranger.",
             ],
             table: {
@@ -683,7 +683,7 @@ export const ALTERNATIVE_GUIDES: Guide[] = [
           {
             heading: "Rehab Guru and EasyPhysio, side by side",
             paragraphs: [
-              "Rehab Guru charges the clinician and includes the client app. EasyPhysio charges the clinician nothing: a patient who chooses follow-up pays €{low} to €{high} a month after a {trial}-day trial, plus the physio's own programme if they charge for it (€{kine} by default, or zero, with no commission).",
+              "Rehab Guru charges the clinician and includes the client app. EasyPhysio charges the clinician nothing: a patient who chooses follow-up pays €{access} a month after a {trial}-day trial, plus the physio's own programme if they charge for it (€{kine} by default, or zero, with no commission).",
             ],
             table: {
               columns: ["", "Rehab Guru", "EasyPhysio (ours)"],

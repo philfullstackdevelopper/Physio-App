@@ -3,12 +3,15 @@ import assert from "node:assert/strict";
 import {
   BILLING_TERMS_VERSION,
   BILLING_TERMS_VERSION_AFTER_OFFER,
-  billingTermsVersion,
   EARLY_ACCESS_PLAN_KEY,
+  FRANCE_PRICING,
   KINE_FOLLOW_UP_CENTS,
   KINE_NET_CENTS,
-  PLATFORM_OFFERS,
+  MONTHLY_TOTAL_CENTS,
+  PLATFORM_CENTS,
+  SOLD_OFFER_KEY,
   STANDARD_TRIAL_DAYS,
+  billingTermsVersion,
   cancellationMode,
   commitmentEnd,
   commitmentEndOfSubscription,
@@ -16,39 +19,46 @@ import {
   firstMonthFreeActive,
   firstMonthFreeLabel,
   freeAccessEndingNotice,
-  ownFreeAccessActive,
+  isPlatformOfferKey,
   kineFeesAccepted,
   kineFollowUpChargeable,
   legacySubscriptionAccepted,
-  trialDays,
-  trialDaysFor,
-  trialGranted,
-  monthlyTotalCents,
-  offersSummaryFR,
+  ownFreeAccessActive,
   patientMustSubscribe,
   platformNetCents,
   platformOffer,
+  soldOfferIn,
   stripeFeeCents,
   subscriptionGivesAccess,
   subscriptionNeedsRefresh,
+  trialDays,
+  trialDaysFor,
+  trialGranted,
 } from "./patientPlans.ts";
 
-// Modèle définitif (Philippe, 2026-11-04) : trois offres d'accès + 6 € du kiné.
+// Un seul prix par pays, sans engagement (Philippe, 2027-01-01) + 6 € du kiné.
 
-test("trois offres : 12,99 / 9,99 / 8,99 € = accès 6,99 / 3,99 / 2,99 € + 6,00 € pour le kiné", () => {
-  assert.deepEqual(PLATFORM_OFFERS.map((o) => o.platformCents), [699, 399, 299]);
-  assert.deepEqual(PLATFORM_OFFERS.map(monthlyTotalCents), [1299, 999, 899]);
-  assert.deepEqual(PLATFORM_OFFERS.map((o) => o.commitmentMonths), [0, 3, 6]);
+test("un seul prix : 9,99 € = accès 3,99 € + 6,00 € pour le kiné, sans engagement", () => {
+  const sold = platformOffer(SOLD_OFFER_KEY);
+  assert.equal(sold.commitmentMonths, 0);
+  assert.equal(commitmentEnd(sold, new Date()), null);
+  assert.equal(PLATFORM_CENTS, 399);
+  assert.equal(MONTHLY_TOTAL_CENTS, 999);
   assert.equal(KINE_FOLLOW_UP_CENTS, 600);
   assert.equal(STANDARD_TRIAL_DAYS, 7);
-  assert.equal(offersSummaryFR(), "12,99 € sans engagement, 9,99 € avec un engagement de 3 mois ou 8,99 € avec 6 mois");
+  assert.deepEqual(soldOfferIn(FRANCE_PRICING), sold);
 });
 
-test("ce que chacun garde : kiné ≈ 5,66 € quelle que soit l'offre ; EasyPhysio selon l'offre", () => {
+test("les anciennes offres avec engagement restent reconnues, à leur prix", () => {
+  assert.ok(isPlatformOfferKey("plan_3m") && isPlatformOfferKey("plan_6m"));
+  assert.deepEqual([platformOffer("plan_3m"), platformOffer("plan_6m")].map((o) => [o.platformCents, o.commitmentMonths]), [[399, 3], [299, 6]]);
+});
+
+test("ce que chacun garde après frais de carte : kiné ≈ 5,66 €, EasyPhysio ≈ 3,68 €", () => {
   assert.equal(stripeFeeCents(600), 34);
   assert.equal(KINE_NET_CENTS, 566);
   // Sans TVA (micro-entreprise) : EasyPhysio garde le prix moins les frais de carte.
-  assert.deepEqual(PLATFORM_OFFERS.map(platformNetCents), [664, 368, 270]);
+  assert.equal(platformNetCents(platformOffer(SOLD_OFFER_KEY)), 368);
 });
 
 test("engagement : compté à partir du premier mois payé (après l'essai)", () => {

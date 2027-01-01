@@ -377,13 +377,11 @@
       "quadrupedThoracicRotation": "Brustwirbelrotation im Vierfüßlerstand"
     },
     "plans": {
-      "plan_1m": "Ohne Bindung",
-      "plan_3m": "3 Monate Bindung",
-      "plan_6m": "6 Monate Bindung"
+      "plan_1m": "Ohne Bindung"
     },
     "freeTrial": "Kostenlose Testphase",
     "contributorTitle": "EasyPhysio-Mitwirkende/r",
-    "followUpLine": "3 Monate · verlängert sich am 4. Februar",
+    "followUpLine": "Ohne Bindung · verlängert sich am 4. Februar",
     "backHome": "Start"
   },
   "invite": {

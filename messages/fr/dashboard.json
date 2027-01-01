@@ -408,7 +408,7 @@
     "subject": "Votre accès gratuit à EasyPhysio continue jusqu’au {date}",
     "hello": "Bonjour,",
     "helloName": "Bonjour {name},",
-    "body": "{greeting}\n\nVotre accès à EasyPhysio reste gratuit jusqu’au {date}. Vous n’avez rien à faire aujourd’hui, et aucune carte bancaire ne vous est demandée.\n\nSi vous souhaitez continuer après cette date, l’application vous proposera de choisir une formule et d’enregistrer une carte. Vous aurez alors encore un mois gratuit avant le premier paiement. L’accès coûte ensuite de {low} à {high} par mois. Le prix le plus bas demande un engagement de 6 mois. {kineFee}\n\nSi vous ne souhaitez pas continuer, ne faites rien : rien ne vous sera prélevé.\n\nVos séances :\n{url}\n\nUne question ? Répondez à cet e-mail.\n\nL’équipe EasyPhysio\nhttps://easyphysio.fr",
+    "body": "{greeting}\n\nVotre accès à EasyPhysio reste gratuit jusqu’au {date}. Vous n’avez rien à faire aujourd’hui, et aucune carte bancaire ne vous est demandée.\n\nSi vous souhaitez continuer après cette date, l’application vous proposera d’enregistrer une carte. Vous aurez alors encore un mois gratuit avant le premier paiement. L’accès coûte ensuite {access} par mois, sans engagement. {kineFee}\n\nSi vous ne souhaitez pas continuer, ne faites rien : rien ne vous sera prélevé.\n\nVos séances :\n{url}\n\nUne question ? Répondez à cet e-mail.\n\nL’équipe EasyPhysio\nhttps://easyphysio.fr",
     "kineFee": "Votre kiné facture en plus son programme, {fee}, seulement les mois où il travaille dessus.",
     "noKineFee": "Le programme de votre kiné est offert."
   },

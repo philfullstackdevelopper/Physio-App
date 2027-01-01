@@ -377,13 +377,11 @@
       "quadrupedThoracicRotation": "Thoracic rotation on all fours"
     },
     "plans": {
-      "plan_1m": "No commitment",
-      "plan_3m": "3-month commitment",
-      "plan_6m": "6-month commitment"
+      "plan_1m": "No commitment"
     },
     "freeTrial": "Free trial",
     "contributorTitle": "EasyPhysio Contributor",
-    "followUpLine": "3 months · renews on 4 February",
+    "followUpLine": "No commitment · renews on 4 February",
     "backHome": "Home"
   },
   "invite": {

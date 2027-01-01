@@ -28,7 +28,7 @@ import { nativeAppPlatform } from "@/lib/app/nativeAppServer";
 import { appStepAfterAccess, phoneFromUserAgent } from "@/lib/app/storeLinks";
 
 // « Mon suivi » côté patient : choisir, voir ou résilier sa formule
-// (modèle définitif du 2026-11-04 : accès 6,99 / 3,99 / 2,99 € selon l'engagement
+// (modèle définitif du 2026-11-04 : un seul prix depuis le 2027-01-01, accès 3,99 €
 // + 6 € du kiné, montants dans lib/billing/patientPlans.ts). C'est aussi l'écran où
 // app/patient/layout.tsx envoie un patient qui n'a pas encore accès.
 export default async function SuiviPage({

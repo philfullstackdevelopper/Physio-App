@@ -377,13 +377,11 @@
       "quadrupedThoracicRotation": "四つ這いでの胸椎回旋"
     },
     "plans": {
-      "plan_1m": "期間の縛りなし",
-      "plan_3m": "3か月の契約期間",
-      "plan_6m": "6か月の契約期間"
+      "plan_1m": "期間の縛りなし"
     },
     "freeTrial": "無料お試し",
     "contributorTitle": "EasyPhysio協力者",
-    "followUpLine": "3か月 · 2月4日に更新",
+    "followUpLine": "期間の縛りなし · 2月4日に更新",
     "backHome": "ホーム"
   },
   "invite": {

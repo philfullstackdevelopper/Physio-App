@@ -1,6 +1,6 @@
 import { siteConfig } from "@/lib/site";
 import { AUTHOR } from "@/lib/seo/author";
-import { KINE_FOLLOW_UP_CENTS, LOWEST_PLATFORM_CENTS, HIGHEST_PLATFORM_CENTS } from "@/lib/billing/patientPlans";
+import { KINE_FOLLOW_UP_CENTS, PLATFORM_CENTS } from "@/lib/billing/patientPlans";
 
 // Données structurées (schema.org, JSON-LD) lues par Google, Bing et les
 // assistants IA : qui est EasyPhysio, ce que fait l'appli, combien elle coûte.
@@ -30,14 +30,13 @@ function offers() {
       description: "Gratuit pour le kiné, sans abonnement, nombre de patients illimité.",
     },
     {
-      "@type": "AggregateOffer",
+      "@type": "Offer",
       name: "Accès du patient à l'application",
-      lowPrice: euros(LOWEST_PLATFORM_CENTS),
-      highPrice: euros(HIGHEST_PLATFORM_CENTS),
+      price: euros(PLATFORM_CENTS),
       priceCurrency: "EUR",
       // Même formulation que la FAQ et les guides : depuis le 2026-11-19 le
       // kiné fixe son prix (KINE_FOLLOW_UP_CENTS = prix par défaut).
-      description: `Abonnement mensuel du patient selon l'engagement, plus le prix du programme fixé par son kiné (${euros(KINE_FOLLOW_UP_CENTS)} € par mois par défaut), versé directement au kiné les mois où il met à jour le programme.`,
+      description: `Abonnement mensuel du patient, sans engagement, plus le prix du programme fixé par son kiné (${euros(KINE_FOLLOW_UP_CENTS)} € par mois par défaut), versé directement au kiné les mois où il met à jour le programme.`,
     },
   ];
 }

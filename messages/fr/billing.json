@@ -1,9 +1,7 @@
 {
   "print": "Imprimer ou enregistrer en PDF",
   "format": {
-    "eur": "{amount} €",
-    "eurRange": "{low} à {high} €",
-    "pct": "−{n} %"
+    "eur": "{amount} €"
   },
   "offers": {
     "plan_1m": "Sans engagement",
@@ -35,7 +33,7 @@
     "patientPaysTitle": "Ce que paie un patient",
     "patientPaysSummary": "{amount} pour vous",
     "rowProgramme": "Votre programme (vos honoraires, versés à vous)",
-    "rowAccess": "Accès à l'appli (payé à EasyPhysio, selon l'engagement)",
+    "rowAccess": "Accès à l'appli (payé à EasyPhysio)",
     "rowTotal": "Total pour le patient, par mois",
     "patientPaysNote": "Vos {amount} sont prélevés directement sur votre compte Stripe, avec la note d'honoraires à votre nom, seulement les mois où vous mettez à jour le programme ({net} après frais de carte). EasyPhysio ne prend rien sur vos honoraires. {days} jours offerts au patient. Acte non remboursé par l'Assurance Maladie.",
     "connect": {
@@ -215,24 +213,26 @@
     "preparedBy": "Préparé par {kineName}",
     "titleReady": "Votre programme est prêt.",
     "titleWith": "Votre suivi avec {kineName}.",
-    "trialSubtitle": "{days} jours offerts, puis la durée de votre choix.",
-    "chooseSubtitle": "Choisissez la durée qui vous convient.",
-    "refused": "Le dernier paiement a été refusé. Choisissez à nouveau une durée.",
+    "trialSubtitle": "Le premier mois est gratuit, puis un seul prix.",
+    "chooseSubtitle": "Un seul prix, au mois.",
+    "refused": "Le dernier paiement a été refusé. Enregistrez à nouveau une carte.",
     "perMonth": "/ mois",
-    "consent": "J'accepte ces deux montants, prélevés chaque mois par EasyPhysio et par mon kiné, l'engagement choisi et l'accès immédiat (en cas de rétractation, seule la période utilisée est due).",
+    "consent": "J'accepte ces deux montants, prélevés par EasyPhysio et par mon kiné, et l'accès immédiat (en cas de rétractation, seule la période utilisée est due).",
     "conditions": "Conditions",
     "redirecting": "Redirection…",
     "startFree": "Commencer gratuitement",
     "activate": "Activer mon suivi",
     "myData": "Mes données",
-    "consentFree": "J'accepte ce montant, prélevé chaque mois par EasyPhysio, l'engagement choisi et l'accès immédiat (en cas de rétractation, seule la période utilisée est due).",
-    "plansLegend": "Choisissez votre formule",
-    "planAccessFree": "Accès {access} / mois, résiliable à tout moment",
-    "planAccessCommit": "Accès {access} / mois, soit {total} sur {months} mois",
-    "origin": "Ce total réunit deux paiements séparés : l'accès à EasyPhysio ({platform} / mois) et le suivi de {kineName} ({kine}), versé à votre kiné seulement les mois où il met à jour votre programme.",
-    "originFree": "Ce total correspond à l'accès à EasyPhysio ({platform} / mois). {kineName} vous offre le suivi de votre programme.",
-    "afterCommitment": "L'engagement ne porte que sur l'accès ; ensuite, mois par mois, résiliable à tout moment.",
-    "trialLine": "Rien n'est prélevé pendant les {days} jours d'essai : rappel le {reminder}, premier paiement le {first}, annulable d'ici là."
+    "consentFree": "J'accepte ce montant, prélevé chaque mois par EasyPhysio, et l'accès immédiat (en cas de rétractation, seule la période utilisée est due).",
+    "trialLine": "Rien n'est prélevé pendant les {days} jours d'essai : rappel le {reminder}, premier paiement le {first}, annulable d'ici là.",
+    "trialSubtitleDays": "{days} jours gratuits, puis un seul prix.",
+    "todayFree": "0 € aujourd'hui",
+    "thenFrom": "puis, à partir du {first}",
+    "cancelAnytime": "Sans engagement : vous arrêtez quand vous voulez, depuis l'appli.",
+    "partPlatform": "L'appli EasyPhysio, chaque mois",
+    "partKine": "Le suivi de {kineName}, seulement les mois où votre programme change",
+    "partKineFree": "Le suivi de {kineName}, offert",
+    "twoPayments": "Deux paiements séparés sur la même carte."
   },
   "appAccess": {
     "emailLimited": "Vous avez déjà demandé plusieurs e-mails. Le dernier reçu reste valable.",
@@ -247,7 +247,7 @@
     "emailDone": "C’est fait",
     "openOffers": "Continuer",
     "mailSubject": "Votre programme EasyPhysio est prêt",
-    "mailBody": "Bonjour{name},\n\nVotre programme d’exercices est prêt. Pour l’ouvrir, choisissez votre formule sur cette page :\n{url}\n\n{trial}Connectez-vous avec le même e-mail et le même mot de passe que dans l’appli. Une fois la formule choisie, revenez dans l’appli : votre programme s’y affiche.\n\nL’équipe EasyPhysio\nhttps://easyphysio.fr",
+    "mailBody": "Bonjour{name},\n\nVotre programme d’exercices est prêt. Pour l’ouvrir, activez votre accès sur cette page :\n{url}\n\n{trial}Connectez-vous avec le même e-mail et le même mot de passe que dans l’appli. Une fois l’accès activé, revenez dans l’appli : votre programme s’y affiche.\n\nL’équipe EasyPhysio\nhttps://easyphysio.fr",
     "mailTrial": "Les {days} premiers jours sont gratuits. Votre carte est demandée, mais rien n’est prélevé avant la fin de l’essai, et vous pouvez l’arrêter à tout moment avant.",
     "activeTitle": "Votre accès est actif",
     "activeUntil": "Votre programme avec {kineName} reste accessible jusqu'au {date}.",
@@ -257,7 +257,6 @@
   },
   "suiviActions": {
     "patientNotFound": "Compte patient introuvable.",
-    "chooseOffer": "Choisissez une offre.",
     "consentRequired": "Cochez la case pour accepter les deux montants et le prélèvement mensuel.",
     "kineUnavailable": "Votre kinésithérapeute ne propose pas de suivi pour le moment.",
     "kineFallback": "votre kinésithérapeute",
@@ -271,7 +270,7 @@
     "reviewNotPayable": "Ce paiement n'est plus à régler.",
     "reviewKineUnavailable": "Votre kinésithérapeute ne peut pas recevoir de paiement en ligne pour le moment.",
     "reviewProductName": "Programme mensuel hors nomenclature — {period}",
-    "priceChanged": "Le tarif de votre kiné vient de changer : vérifiez le nouveau montant."
+    "priceChanged": "Le prix vient de changer : vérifiez-le et recommencez."
   },
   "reviewPayment": {
     "actionRequired": "Votre banque demande de confirmer le paiement des honoraires de {kineName} pour {period} ({amount}).",
@@ -342,9 +341,11 @@
     "title": "Accès gratuit pour les patients jusqu'au {date}",
     "freeTitle": "Votre accès est gratuit jusqu'au {date}",
     "freeBody": "Rien à payer d'ici là, aucune carte bancaire demandée. Votre programme, vos séances et la messagerie sont ouverts.",
-    "afterTitle": "Après le {date}, l'accès se poursuit avec l'une de ces offres :",
-    "afterNote": "Vous choisirez vous-même votre offre ; rien ne sera prélevé sans votre choix. Le détail des deux paiements (accès à l'appli et programme de votre kiné) vous sera montré à ce moment-là.",
+    "afterTitle": "Après le {date}, si vous continuez :",
+    "afterNote": "Sans engagement. Rien ne sera prélevé sans votre accord : les deux paiements (accès à l'appli et programme de votre kiné) vous seront montrés en détail à ce moment-là.",
     "bannerText": "Votre accès gratuit se termine le {date}.",
-    "bannerLink": "Voir les offres"
+    "bannerLink": "Voir les offres",
+    "price": "Accès et programme du kiné",
+    "priceFree": "Accès à l'appli"
   }
 }

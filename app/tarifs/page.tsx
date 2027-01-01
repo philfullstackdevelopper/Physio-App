@@ -8,14 +8,12 @@ import ProductPage, { Bullets, PRODUCT_PAGES_CHECKED, ProductFaq, ProductLink, P
 import type { Locale } from "@/i18n/locales";
 import {
   eurosFR,
-  HIGHEST_PLATFORM_CENTS,
   KINE_FOLLOW_UP_CENTS,
-  LOWEST_PLATFORM_CENTS,
-  monthlyTotalCents,
   firstMonthFreeLabel,
   firstMonthFreeActive,
-  PLATFORM_OFFERS,
   trialDays,
+  PLATFORM_CENTS,
+  MONTHLY_TOTAL_CENTS,
 } from "@/lib/billing/patientPlans";
 import { FILMED_EXERCISE_NAMES } from "@/lib/exercise/filmedExercises";
 import { bilingualAlternates, localizedHref } from "@/lib/i18n/localizedPaths";
@@ -41,12 +39,17 @@ export default async function PricingPage() {
   const locale = (await getLocale()) as Locale;
   const euros = (cents: number) => eurosFR(cents, locale);
   const kine = euros(KINE_FOLLOW_UP_CENTS);
-  const answer = t("answer", { low: euros(LOWEST_PLATFORM_CENTS), high: euros(HIGHEST_PLATFORM_CENTS), kine });
+  const answer = t("answer", { access: euros(PLATFORM_CENTS), kine });
   const url = bilingualAlternates("/tarifs", locale).canonical;
   const faq = FAQ.map((k) => ({ question: t(`faq.${k}.q`), answer: t(`faq.${k}.a`) }));
   const th = "py-3 pr-4 font-semibold text-slate-900 max-sm:pr-2";
   const td = "py-3 pr-4 tabular-nums max-sm:pr-2";
-  const totals = PLATFORM_OFFERS.map((o) => monthlyTotalCents(o));
+  // Ce que le patient paie selon le mois : gratuit, avec ou sans mise à jour.
+  const months = [
+    { key: "free", label: firstMonthFreeActive() ? t("table.rowFree") : t("table.rowTrial", { trial: trialDays() }), access: 0, programme: 0 },
+    { key: "update", label: t("table.rowUpdate"), access: PLATFORM_CENTS, programme: KINE_FOLLOW_UP_CENTS },
+    { key: "quiet", label: t("table.rowQuiet"), access: PLATFORM_CENTS, programme: 0 },
+  ];
 
   return (
     <ProductPage
@@ -71,7 +74,7 @@ export default async function PricingPage() {
       />
 
       <ProductSection title={t("table.title")}>
-        <p className="mt-4 leading-relaxed text-slate-700">{t("table.lead", { min: euros(Math.min(...totals)), max: euros(Math.max(...totals)) })}</p>
+        <p className="mt-4 leading-relaxed text-slate-700">{t("table.lead", { total: euros(MONTHLY_TOTAL_CENTS), access: euros(PLATFORM_CENTS) })}</p>
         <table className="mt-6 w-full border-collapse text-left leading-snug text-slate-700 max-sm:text-sm">
           <thead>
             <tr className="border-b border-slate-300 align-bottom">
@@ -82,14 +85,12 @@ export default async function PricingPage() {
             </tr>
           </thead>
           <tbody>
-            {PLATFORM_OFFERS.map((o) => (
-              <tr key={o.key} className="border-b border-slate-200 align-top">
-                <th scope="row" className="py-3 pr-4 font-medium text-slate-900 max-sm:pr-2">
-                  {o.commitmentMonths ? t("table.months", { months: o.commitmentMonths }) : t("table.none")}
-                </th>
-                <td className={td}>{t("table.amount", { value: euros(o.platformCents) })}</td>
-                <td className={td}>{t("table.amount", { value: kine })}</td>
-                <td className={`${td} font-semibold text-slate-900`}>{t("table.amount", { value: euros(monthlyTotalCents(o)) })}</td>
+            {months.map((m) => (
+              <tr key={m.key} className="border-b border-slate-200 align-top">
+                <th scope="row" className="py-3 pr-4 font-medium text-slate-900 max-sm:pr-2">{m.label}</th>
+                <td className={td}>{t("table.amount", { value: euros(m.access) })}</td>
+                <td className={td}>{t("table.amount", { value: euros(m.programme) })}</td>
+                <td className={`${td} font-semibold text-slate-900`}>{t("table.amount", { value: euros(m.access + m.programme) })}</td>
               </tr>
             ))}
           </tbody>

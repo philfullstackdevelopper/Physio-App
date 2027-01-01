@@ -139,9 +139,9 @@ export default async function KineTelephonePrototype({
         offerEnd={pilot ? firstMonthFreeLabel(i18n.locale) : null}
         monthlyCents={3 * KINE_FOLLOW_UP_CENTS}
         subscribers={[
-          { patientId: "p1", name: "Léa Martin", planLabel: t("plans.plan_3m"), status: "active", periodEnd: inDays(18) },
+          { patientId: "p1", name: "Léa Martin", planLabel: t("plans.plan_1m"), status: "active", periodEnd: inDays(18) },
           { patientId: "p2", name: "Thomas Bernard", planLabel: t("plans.plan_1m"), status: "active", periodEnd: inDays(9) },
-          { patientId: "p3", name: "Camille Dubois", planLabel: t("plans.plan_6m"), status: "active", periodEnd: inDays(26) },
+          { patientId: "p3", name: "Camille Dubois", planLabel: t("plans.plan_1m"), status: "active", periodEnd: inDays(26) },
           { patientId: "p4", name: "Julien Moreau", planLabel: t("freeTrial"), status: "active", periodEnd: inDays(6) },
           { patientId: "p5", name: "Sophie Laurent", planLabel: t("plans.plan_1m"), status: "cancelled", periodEnd: inDays(4) },
         ]}

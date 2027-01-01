@@ -15,13 +15,7 @@ import KineJourneyDemo from "@/components/KineJourneyDemo";
 import KinePhonePreview from "@/components/KinePhonePreview";
 import { INTL_TAGS, type Locale } from "@/i18n/locales";
 import { bilingualAlternates, localizedHref } from "@/lib/i18n/localizedPaths";
-import {
-  eurosFR,
-  HIGHEST_PLATFORM_CENTS,
-  LOWEST_PLATFORM_CENTS,
-  firstMonthFreeLabel,
-  firstMonthFreeActive,
-} from "@/lib/billing/patientPlans";
+import { eurosFR, firstMonthFreeLabel, firstMonthFreeActive, PLATFORM_CENTS } from "@/lib/billing/patientPlans";
 import { listTakenCallSlots } from "@/lib/db/admin";
 import { agendaBusy, agendaConnected } from "@/lib/googleAgenda";
 import { callDate, callSource, callTime, openDays, videoRoom, type Range } from "@/lib/kineCalls";
@@ -68,7 +62,7 @@ export default async function KineCallPage({ searchParams }: { searchParams: Pro
   const [days, connected] = await Promise.all([callDays(locale), agendaConnected()]);
   const pilot = firstMonthFreeActive();
   const date = firstMonthFreeLabel(locale);
-  const prices = { low: eurosFR(LOWEST_PLATFORM_CENTS, locale), high: eurosFR(HIGHEST_PLATFORM_CENTS, locale) };
+  const prices = { access: eurosFR(PLATFORM_CENTS, locale) };
   const legalGuide = localizedHref("/guides/acte-hors-nomenclature-kine", locale);
 
   const questions: { question: string; answer: React.ReactNode }[] = [

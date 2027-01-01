@@ -1,9 +1,7 @@
 {
   "print": "Print or save as PDF",
   "format": {
-    "eur": "€{amount}",
-    "eurRange": "€{low} to €{high}",
-    "pct": "−{n}%"
+    "eur": "€{amount}"
   },
   "offers": {
     "plan_1m": "No commitment",
@@ -36,7 +34,7 @@
     "patientPaysTitle": "What a patient pays",
     "patientPaysSummary": "{amount} for you",
     "rowProgramme": "Your programme (your fees, paid to you)",
-    "rowAccess": "App access (paid to EasyPhysio, depending on the commitment)",
+    "rowAccess": "App access (paid to EasyPhysio)",
     "rowTotal": "Total for the patient, per month",
     "patientPaysNote": "Your {amount} is paid directly into your Stripe account, with the fee note (note d'honoraires) in your name, only in months when you update the programme ({net} after card fees). EasyPhysio takes nothing from your fees. {days} days free for the patient. Not reimbursed by the French national health insurance (Assurance Maladie).",
     "connect": {
@@ -221,24 +219,26 @@
     "preparedBy": "Prepared by {kineName}",
     "titleReady": "Your programme is ready.",
     "titleWith": "Your follow-up with {kineName}.",
-    "trialSubtitle": "{days} days free, then the duration of your choice.",
-    "chooseSubtitle": "Choose the duration that suits you.",
-    "refused": "Your last payment was declined. Please choose a duration again.",
+    "trialSubtitle": "The first month is free, then there is one price.",
+    "chooseSubtitle": "One monthly price.",
+    "refused": "Your last payment was declined. Please save a card again.",
     "perMonth": "/ month",
-    "consent": "I accept these two amounts, charged every month by EasyPhysio and by my physio, the chosen commitment and immediate access (if I withdraw, only the period used is payable).",
+    "consent": "I accept these two amounts, charged by EasyPhysio and by my physio, and immediate access (if I withdraw, only the period used is payable).",
     "conditions": "Terms",
     "redirecting": "Redirecting…",
     "startFree": "Start for free",
     "activate": "Activate my follow-up",
     "myData": "My data",
-    "consentFree": "I accept this amount, charged every month by EasyPhysio, the chosen commitment and immediate access (if I withdraw, only the period used is payable).",
-    "plansLegend": "Choose your plan",
-    "planAccessFree": "Access {access} / month, cancel any time",
-    "planAccessCommit": "Access {access} / month, {total} over {months} months",
-    "origin": "This total is two separate payments: EasyPhysio access ({platform} / month) and {kineName}'s follow-up ({kine}), paid to your physio only in months when they update your programme.",
-    "originFree": "This total is EasyPhysio access ({platform} / month). {kineName} offers your programme follow-up for free.",
-    "afterCommitment": "The commitment only covers access; after it, month to month, cancel any time.",
-    "trialLine": "Nothing is charged during the {days}-day trial: reminder on {reminder}, first payment on {first}, cancel any time until then."
+    "consentFree": "I accept this amount, charged every month by EasyPhysio, and immediate access (if I withdraw, only the period used is payable).",
+    "trialLine": "Nothing is charged during the {days}-day trial: reminder on {reminder}, first payment on {first}, cancel any time until then.",
+    "trialSubtitleDays": "{days} days free, then one price.",
+    "todayFree": "€0 today",
+    "thenFrom": "then, from {first}",
+    "cancelAnytime": "No commitment: stop whenever you like, from the app.",
+    "partPlatform": "The EasyPhysio app, every month",
+    "partKine": "Follow-up by {kineName}, only in months when your programme changes",
+    "partKineFree": "Follow-up by {kineName}, free",
+    "twoPayments": "Two separate payments on the same card."
   },
   "appAccess": {
     "emailLimited": "You’ve already asked for several emails. The last one still works.",
@@ -253,7 +253,7 @@
     "emailDone": "I’ve done it",
     "openOffers": "Continue",
     "mailSubject": "Your EasyPhysio programme is ready",
-    "mailBody": "Hello{name},\n\nYour exercise programme is ready. To open it, choose your plan on this page:\n{url}\n\n{trial}Sign in with the same email and password as in the app. Once you’ve chosen a plan, go back to the app: your programme will be there.\n\nThe EasyPhysio team\nhttps://easyphysio.fr",
+    "mailBody": "Hello{name},\n\nYour exercise programme is ready. To open it, activate your access on this page:\n{url}\n\n{trial}Sign in with the same email and password as in the app. Once your access is active, go back to the app: your programme will be there.\n\nThe EasyPhysio team\nhttps://easyphysio.fr",
     "mailTrial": "The first {days} days are free. Your card is required, but nothing is charged before the trial ends, and you can stop it at any time before then.",
     "activeTitle": "Your access is active",
     "activeUntil": "Your programme with {kineName} stays available until {date}.",
@@ -263,7 +263,6 @@
   },
   "suiviActions": {
     "patientNotFound": "Patient account not found.",
-    "chooseOffer": "Choose a plan.",
     "consentRequired": "Tick the box to accept the two amounts and the monthly charge.",
     "kineUnavailable": "Your physiotherapist doesn't offer follow-up at the moment.",
     "kineFallback": "your physiotherapist",
@@ -277,7 +276,7 @@
     "reviewNotPayable": "This payment no longer needs to be made.",
     "reviewKineUnavailable": "Your physiotherapist can't receive online payments at the moment.",
     "reviewProductName": "Monthly programme (outside the French fee schedule) — {period}",
-    "priceChanged": "Your physio's fee has just changed: please check the new amount."
+    "priceChanged": "The price has just changed: check it and try again."
   },
   "reviewPayment": {
     "actionRequired": "Your bank asks you to confirm the payment of {kineName}'s fees for {period} ({amount}).",
@@ -348,9 +347,11 @@
     "title": "Free access for patients until {date}",
     "freeTitle": "Your access is free until {date}",
     "freeBody": "Nothing to pay until then, no bank card asked. Your programme, your sessions and messaging are open.",
-    "afterTitle": "After {date}, access continues with one of these offers:",
-    "afterNote": "You will choose your offer yourself; nothing is charged without your choice. The two payments (app access and your physio's programme) will be shown in detail at that point.",
+    "afterTitle": "After {date}, if you continue:",
+    "afterNote": "No commitment. Nothing is charged without your agreement: the two payments (app access and your physio's programme) will be shown in detail at that point.",
     "bannerText": "Your free access ends on {date}.",
-    "bannerLink": "See the offers"
+    "bannerLink": "See the offers",
+    "price": "Access and physio's programme",
+    "priceFree": "App access"
   }
 }

@@ -86,11 +86,10 @@
   "plans": {
     "_review": "Übersetzungsentwurf: Abrechnungsformulierungen müssen vor dem Start anwaltlich geprüft werden",
     "patientsFollowed": "Betreute Patienten",
-    "patientPays": "Jeder Patient zahlt nach {trialDays} kostenlosen Tagen je nach Bindung {low} bis {high} € pro Monat, in zwei Teilen:",
+    "patientPays": "Jeder Patient zahlt nach {trialDays} kostenlosen Tagen {total} € pro Monat, ohne Bindung, in zwei Teilen:",
     "kineShare": "Ihr Programm zu dem von Ihnen festgelegten Preis, an Sie gezahlt",
     "amount": "{value} €",
     "platformShare": "Zugang zur App, an EasyPhysio gezahlt",
-    "range": "{low} bis {high} €",
     "feesNote": "Ihr Honorar wird nur in Monaten berechnet, in denen Sie das Programm aktualisieren.",
     "handNote": "und die App ist kostenlos",
     "forYou": "Für Sie, jeden Monat",
@@ -99,7 +98,7 @@
     "joinWaitlist": "Auf die Warteliste",
     "footnote": "Kostenlose Registrierung, keine Bindung, unbegrenzt viele Patienten. Sie zahlen nie etwas an EasyPhysio.",
     "pilot": "1 Monat gratis für jeden Patienten, der bis {date} startet, jederzeit kündbar.",
-    "patientPaysAfterPilot": "Danach zahlt jeder Patient je nach Bindung {low} bis {high} € pro Monat, in zwei Teilen:"
+    "patientPaysAfterPilot": "Danach zahlt jeder Patient {total} € pro Monat, ohne Bindung, in zwei Teilen:"
   },
   "faq": {
     "_review": "Übersetzungsentwurf: anwaltliche Prüfung (Abrechnung) und Prüfung durch den Partner-Physio (Sicherheitsformulierungen) vor dem Start nötig",
@@ -114,11 +113,7 @@
     "q5": "Was passiert mit meinen Gesundheitsdaten?",
     "a5": "Sie werden nur für Ihre Betreuung verwendet: Ihre Einheiten und Ihr Befinden sehen Sie und Ihre Physiotherapeutin oder Ihr Physiotherapeut. Sie werden nie verkauft oder für Werbung genutzt. Sie werden in Frankreich bei Scalingo gehostet, einem für Gesundheitsdaten zertifizierten Anbieter (HDS).",
     "q6": "Was kostet mich die App als Patient?",
-    "a6": "Nach {trialDays} kostenlosen Tagen wählen Sie ein Monatsangebot: {offers}. Jeder Gesamtbetrag setzt sich zusammen aus dem Zugang zur App (je nach Bindung {low} bis {high} €), monatlich an EasyPhysio gezahlt, und dem Preis des Programms Ihres Physios, den Ihr Physio selbst festlegt (standardmäßig {kine} €, manchmal kostenlos), direkt an Ihren Physio gezahlt, nur in Monaten, in denen Ihr Programm aktualisiert wird. Sie erhalten zwei getrennte Rechnungen und können jederzeit in der App kündigen. Keine Erstattung durch die französische Krankenversicherung (Assurance Maladie).",
-    "offerNoCommitment": "{total} € ohne Bindung",
-    "offerCommitmentFirst": "{total} € bei {months} Monaten Bindung",
-    "offerCommitment": "{total} € bei {months} Monaten Bindung",
-    "offersJoin": "{head} oder {last}",
+    "a6": "Nach {trialDays} kostenlosen Tagen gilt ein einziger Preis: {total} € pro Monat, ohne Bindung. Er setzt sich zusammen aus dem Zugang zur App ({access} €), monatlich an EasyPhysio gezahlt, und dem Preis des Programms Ihres Physios, den Ihr Physio selbst festlegt (standardmäßig {kine} €, manchmal kostenlos), direkt an Ihren Physio gezahlt, nur in Monaten, in denen Ihr Programm aktualisiert wird. Sie erhalten zwei getrennte Rechnungen und können jederzeit in der App kündigen. Keine Erstattung durch die französische Krankenversicherung (Assurance Maladie).",
     "q7": "Ich bin Physio: Wie kann ich es mit meinen Patienten testen?",
     "a7Open": "Testen Sie zuerst die Demo, ohne Anmeldung. Erstellen Sie dann Ihr Physio-Konto, stellen Sie ein Programm zusammen und geben Sie dem Patienten seinen Link oder QR-Code: Er öffnet sich im Browser des Handys, ohne Installation. Damit Ihre Patienten Sie bezahlen können, verbinden Sie Ihr Stripe-Konto.",
     "a7Waitlist": "EasyPhysio wird gerade getestet: Tragen Sie sich unten auf dieser Seite in die Warteliste ein, wir schreiben Ihnen zum Start. Dann erstellen Sie Ihr Physio-Konto, bauen aus der Übungsbibliothek ein erstes Programm, verbinden Ihr Stripe-Konto, um direkt von Ihren Patienten bezahlt zu werden, und laden sie ein. Sie erhalten Zugang und müssen auf dem Handy nichts außer der App installieren.",
@@ -599,8 +594,8 @@
     "questions": {
       "pay": {
         "q": "Wer bezahlt?",
-        "aPilot": "Der erste Monat ist gratis für jeden Patienten, der bis {date} startet. Der Patient zahlt den Zugang zu EasyPhysio, je nach Bindung {low} bis {high} pro Monat. Den Preis Ihres Programms legen Sie frei fest, auch 0 €, und wir nehmen nichts davon.",
-        "a": "Der Patient zahlt den Zugang zu EasyPhysio, je nach Bindung {low} bis {high} pro Monat. Den Preis Ihres Programms legen Sie frei fest, auch 0 €, und wir nehmen nichts davon."
+        "aPilot": "Der erste Monat ist gratis für jeden Patienten, der bis {date} startet. Der Patient zahlt den Zugang zu EasyPhysio, {access} pro Monat, ohne Bindung. Den Preis Ihres Programms legen Sie frei fest, auch 0 €, und wir nehmen nichts davon.",
+        "a": "Der Patient zahlt den Zugang zu EasyPhysio, {access} pro Monat, ohne Bindung. Den Preis Ihres Programms legen Sie frei fest, auch 0 €, und wir nehmen nichts davon."
       },
       "legal": {
         "q": "Darf ich dafür Geld verlangen?",
@@ -716,25 +711,27 @@
   "productPricing": {
     "_review": "Übersetzungsentwurf: Abrechnungsformulierungen müssen geprüft werden",
     "metaTitle": "EasyPhysio Preise 2027: für Physios kostenlos",
-    "metaDescription": "0 € für Physios, kein Abonnement, unbegrenzt viele Patienten. Was der Patient je Angebot zahlt und was der Physio erhält. Aktuelle Preise 2027 in Euro.",
+    "metaDescription": "0 € für Physios, kein Abonnement, unbegrenzt viele Patienten. Was der Patient zahlt (ein Preis, ohne Bindung) und was der Physio erhält. Aktuelle Preise 2027 in Euro.",
     "title": "Was kostet EasyPhysio?",
-    "answer": "EasyPhysio ist für Physios kostenlos: 0 €, kein Abonnement, unbegrenzt viele Patienten. Der Patient zahlt den Zugang, je nach Bindung {low} bis {high} € pro Monat, plus das Programm seines Physios zu dem Preis, den dieser festlegt (standardmäßig {kine} €).",
+    "answer": "EasyPhysio ist für Physios kostenlos: 0 €, kein Abonnement, unbegrenzt viele Patienten. Der Patient zahlt den Zugang, {access} € pro Monat ohne Bindung, plus das Programm seines Physios zu dem Preis, den dieser festlegt (standardmäßig {kine} €).",
     "pilot": "Aktuelles Angebot: erster Monat gratis für jeden Patienten, der bis {date} startet, jederzeit kündbar. Die Preise unten gelten danach.",
     "demo": "Demo testen",
     "account": "Konto erstellen",
     "updated": "Preise geprüft am {date}",
     "table": {
       "title": "Was zahlt der Patient?",
-      "lead": "Zwischen {min} € und {max} € in einem Monat, in dem der Physio das Programm aktualisiert, je nach gewählter Bindung. In den anderen Monaten zahlt der Patient nur den App-Zugang.",
-      "offer": "Angebot",
+      "lead": "Ein Preis, ohne Bindung: {total} € in einem Monat, in dem der Physio das Programm aktualisiert, {access} € in den anderen Monaten.",
+      "offer": "Monat",
       "access": "App-Zugang",
       "programme": "Programm des Physios",
       "total": "Monatlich gesamt",
-      "none": "Ohne Bindung",
-      "months": "{months} Monate Bindung",
       "amount": "{value} €",
       "note": "Gesamtbetrag mit dem Standardpreis des Programms ({kine} €). Das Programm wird nur in Monaten berechnet, in denen der Physio es aktualisiert. {trial} Tage kostenlose Testphase. Keine Umsatzsteuer ausgewiesen (französische Kleinunternehmerregelung, Art. 293 B CGI).",
-      "countryNote": "Dies sind die Preise in Frankreich. Der Preis richtet sich nach dem Land der Physiotherapiepraxis: Wo die Durchschnittseinkommen niedriger sind, ist er niedriger. Patientinnen und Patienten sehen immer den genauen Betrag, bevor sie bezahlen."
+      "countryNote": "Dies sind die Preise in Frankreich. Der Preis richtet sich nach dem Land der Physiotherapiepraxis: Wo die Durchschnittseinkommen niedriger sind, ist er niedriger. Patientinnen und Patienten sehen immer den genauen Betrag, bevor sie bezahlen.",
+      "rowFree": "Erster Monat",
+      "rowTrial": "Erste {trial} Tage",
+      "rowUpdate": "Monat mit Programm-Aktualisierung",
+      "rowQuiet": "Monat ohne Aktualisierung"
     },
     "who": {
       "title": "Wohin fließt das Geld?",
@@ -764,7 +761,7 @@
       },
       "q2": {
         "q": "Kann der Patient jederzeit aufhören?",
-        "a": "Ja, in der App. Bei 3 oder 6 Monaten Bindung muss der Zugang bis zum Ende der gewählten Laufzeit bezahlt werden. Danach läuft er zum gleichen Preis Monat für Monat weiter."
+        "a": "Ja, jederzeit in der App und ohne Kosten. Der Zugang bleibt bis zum Ende des laufenden Monats offen, danach wird nichts mehr abgebucht."
       },
       "q3": {
         "q": "Erstattet die Krankenversicherung die Kosten?",
@@ -861,7 +858,7 @@
       "price": "Preis für Physios",
       "priceV": "0 €, ohne Abonnement, ohne Provision und ohne Patientenlimit.",
       "pricePatient": "Preis für Patienten",
-      "pricePatientV": "Je nach Bindung {low} bis {high} € pro Monat, plus das Programm des Physios zu dem Preis, den dieser festlegt (standardmäßig {kine} €). <link>Alle Preise</link>.",
+      "pricePatientV": "{access} € pro Monat, ohne Bindung, plus das Programm des Physios zu dem Preis, den dieser festlegt (standardmäßig {kine} €). <link>Alle Preise</link>.",
       "exercises": "Übungen",
       "exercisesV": "{count} gefilmte Übungen. Physios können auch eigene hinzufügen, mit eigenem Video.",
       "data": "Gesundheitsdaten",

@@ -377,13 +377,11 @@
       "quadrupedThoracicRotation": "Borstwervelrotatie op handen en knieën"
     },
     "plans": {
-      "plan_1m": "Zonder looptijd",
-      "plan_3m": "3 maanden looptijd",
-      "plan_6m": "6 maanden looptijd"
+      "plan_1m": "Zonder looptijd"
     },
     "freeTrial": "Gratis proefperiode",
     "contributorTitle": "EasyPhysio-bijdrager",
-    "followUpLine": "3 maanden · verlengt op 4 februari",
+    "followUpLine": "Zonder looptijd · verlengt op 4 februari",
     "backHome": "Home"
   },
   "invite": {

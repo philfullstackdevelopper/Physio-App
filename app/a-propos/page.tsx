@@ -5,7 +5,7 @@ import AuthorPhoto from "@/components/AuthorPhoto";
 import JsonLd from "@/components/JsonLd";
 import ProductPage, { Bullets, PRODUCT_PAGES_CHECKED, ProductFaq, ProductLink, ProductSection } from "@/components/ProductPage";
 import type { Locale } from "@/i18n/locales";
-import { eurosFR, HIGHEST_PLATFORM_CENTS, KINE_FOLLOW_UP_CENTS, LOWEST_PLATFORM_CENTS, firstMonthFreeLabel, firstMonthFreeActive } from "@/lib/billing/patientPlans";
+import { eurosFR, KINE_FOLLOW_UP_CENTS, firstMonthFreeLabel, firstMonthFreeActive, PLATFORM_CENTS } from "@/lib/billing/patientPlans";
 import { FILMED_EXERCISE_NAMES } from "@/lib/exercise/filmedExercises";
 import { bilingualAlternates, localizedHref } from "@/lib/i18n/localizedPaths";
 import { intlTag } from "@/lib/i18n/translator";
@@ -42,8 +42,7 @@ export default async function AboutPage() {
   const url = bilingualAlternates("/a-propos", locale).canonical;
   const values = {
     count: FILMED_EXERCISE_NAMES.size,
-    low: eurosFR(LOWEST_PLATFORM_CENTS, locale),
-    high: eurosFR(HIGHEST_PLATFORM_CENTS, locale),
+    access: eurosFR(PLATFORM_CENTS, locale),
     kine: eurosFR(KINE_FOLLOW_UP_CENTS, locale),
   };
   const faq = FAQ.map((k) => ({ question: t(`faq.${k}.q`), answer: t(`faq.${k}.a`) }));

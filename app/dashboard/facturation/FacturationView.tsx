@@ -5,16 +5,7 @@ import type { Locale } from "@/i18n/locales";
 import { Check, CheckCircle2, ChevronRight, Circle, ExternalLink, Tag, Users } from "lucide-react";
 import SubmitButton from "@/components/SubmitButton";
 import PhoneFold from "@/components/PhoneFold";
-import {
-  FRANCE_PRICING,
-  trialDays,
-  eurosFR,
-  moneyLabel,
-  monthlyTotalIn,
-  platformOffersIn,
-  stripeFeeCents,
-  type CountryPricing,
-} from "@/lib/billing/patientPlans";
+import { FRANCE_PRICING, trialDays, moneyLabel, monthlyTotalIn, soldOfferIn, stripeFeeCents, type CountryPricing } from "@/lib/billing/patientPlans";
 import AppConnectButton from "@/components/AppConnectButton";
 import { startConnectOnboarding } from "../connect/actions";
 import { setKinePrice } from "./actions";
@@ -87,16 +78,10 @@ export default function FacturationView({
   const tf = useTranslations("billing.format");
   const locale = useLocale() as Locale;
   const eur = (cents: number) => moneyLabel(cents, pricing.currency, locale, (amount) => tf("eur", { amount }));
-  // Fourchettes et net dans la monnaie du pays (en euros : mêmes chiffres qu'avant).
-  const offers = platformOffersIn(pricing);
+  // Montants et net dans la monnaie du pays (en euros : mêmes chiffres qu'avant).
+  const offer = soldOfferIn(pricing);
   const KINE_FOLLOW_UP_CENTS = pricing.kineFollowUp;
   const KINE_NET_CENTS = pricing.kineFollowUp - stripeFeeCents(pricing.kineFollowUp);
-  const LOWEST_PLATFORM_CENTS = Math.min(...offers.map((o) => o.platformCents));
-  const HIGHEST_PLATFORM_CENTS = Math.max(...offers.map((o) => o.platformCents));
-  const LOWEST_MONTHLY_TOTAL_CENTS = Math.min(...offers.map((o) => monthlyTotalIn(o, pricing)));
-  const HIGHEST_MONTHLY_TOTAL_CENTS = Math.max(...offers.map((o) => monthlyTotalIn(o, pricing)));
-  const range = (low: number, high: number) =>
-    pricing.currency === "eur" ? tf("eurRange", { low: eurosFR(low, locale), high: eurosFR(high, locale) }) : `${eur(low)} – ${eur(high)}`;
   const free = KINE_FOLLOW_UP_CENTS === 0;
   // « 500 € » / « CHF 500 » (montant rond, sans décimales) pour l'aide.
   const wholeMoney = (cents: number) =>
@@ -235,13 +220,13 @@ export default function FacturationView({
                   <tr>
                     <td className="py-1.5 text-ink">{t("rowAccess")}</td>
                     <td className="py-1.5 text-right tabular-nums text-ink">
-                      {range(LOWEST_PLATFORM_CENTS, HIGHEST_PLATFORM_CENTS)}
+                      {eur(offer.platformCents)}
                     </td>
                   </tr>
                   <tr>
                     <td className="py-1.5 font-medium text-ink">{t("rowTotal")}</td>
                     <td className="py-1.5 text-right font-medium tabular-nums text-ink">
-                      {range(LOWEST_MONTHLY_TOTAL_CENTS, HIGHEST_MONTHLY_TOTAL_CENTS)}
+                      {eur(monthlyTotalIn(offer, pricing))}
                     </td>
                   </tr>
                 </tbody>

@@ -408,7 +408,7 @@
     "subject": "Je gratis toegang tot EasyPhysio loopt door tot {date}",
     "hello": "Hallo,",
     "helloName": "Hallo {name},",
-    "body": "{greeting}\n\nJe toegang tot EasyPhysio blijft gratis tot {date}. Je hoeft vandaag niets te doen en we vragen geen kaart.\n\nWil je daarna doorgaan, dan kies je in de app een abonnement en sla je een kaart op. Je krijgt dan nog een gratis maand vóór de eerste betaling. Daarna kost de toegang {low} tot {high} per maand. De laagste prijs geldt bij een looptijd van 6 maanden. {kineFee}\n\nWil je niet doorgaan, dan hoef je niets te doen: er wordt niets afgeschreven.\n\nJe oefeningen:\n{url}\n\nVragen? Beantwoord gewoon deze e-mail.\n\nHet team van EasyPhysio\nhttps://easyphysio.fr",
+    "body": "{greeting}\n\nJe toegang tot EasyPhysio blijft gratis tot {date}. Je hoeft vandaag niets te doen en we vragen geen kaart.\n\nWil je daarna doorgaan, dan sla je in de app een kaart op. Je krijgt dan nog een gratis maand vóór de eerste betaling. Daarna kost de toegang {access} per maand, zonder looptijd. {kineFee}\n\nWil je niet doorgaan, dan hoef je niets te doen: er wordt niets afgeschreven.\n\nJe oefeningen:\n{url}\n\nVragen? Beantwoord gewoon deze e-mail.\n\nHet team van EasyPhysio\nhttps://easyphysio.fr",
     "kineFee": "Je fysiotherapeut rekent daarnaast {fee} voor het programma, alleen in maanden waarin eraan gewerkt wordt.",
     "noKineFee": "Het programma van je fysiotherapeut is gratis."
   },

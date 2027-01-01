@@ -6,7 +6,7 @@ import SignOutOrExitDemo from "@/components/SignOutOrExitDemo";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import type { Locale } from "@/i18n/locales";
 import { deleteMyAccount } from "./actions";
-import { FRANCE_PRICING, eurosFR, moneyLabel, type CountryPricing } from "@/lib/billing/patientPlans";
+import { FRANCE_PRICING, eurosFR, moneyLabel, soldOfferIn, type CountryPricing } from "@/lib/billing/patientPlans";
 
 // Affichage seul de « Paramètres » du patient (les données viennent de
 // page.tsx) — séparé pour pouvoir le prévisualiser avec des données fictives
@@ -56,15 +56,15 @@ export default function CompteView({
   const t = useTranslations("patient.compte");
   const tFormat = useTranslations("billing.format");
   const locale = useLocale() as Locale;
-  const lowestPlatform = Math.min(...Object.values(pricing.platform));
+  const accessCents = soldOfferIn(pricing).platformCents;
   // En euros : phrase et format d'origine ; autre monnaie : montants avec leur symbole.
   const twoPayments =
     pricing.kineFollowUp === 0
-      ? t("twoPaymentsFree", { platform: moneyLabel(lowestPlatform, pricing.currency, locale, (a) => tFormat("eur", { amount: a })) })
+      ? t("twoPaymentsFree", { platform: moneyLabel(accessCents, pricing.currency, locale, (a) => tFormat("eur", { amount: a })) })
       : pricing.currency === "eur"
-      ? t("twoPayments", { platform: eurosFR(lowestPlatform, locale), kine: eurosFR(pricing.kineFollowUp, locale) })
+      ? t("twoPayments", { platform: eurosFR(accessCents, locale), kine: eurosFR(pricing.kineFollowUp, locale) })
       : t("twoPaymentsAmounts", {
-          platform: moneyLabel(lowestPlatform, pricing.currency, locale, (a) => a),
+          platform: moneyLabel(accessCents, pricing.currency, locale, (a) => a),
           kine: moneyLabel(pricing.kineFollowUp, pricing.currency, locale, (a) => a),
         });
   const f = followUpText(followUp, t);

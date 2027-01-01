@@ -7,14 +7,15 @@
 //   1. ACCÈS À LA PLATEFORME — vendu par EasyPhysio, abonnement mensuel sur le
 //      compte d'EasyPhysio (sans TVA, facture EasyPhysio). Dû CHAQUE
 //      mois d'accès, que le kiné agisse ou non : c'est le prix de l'appli,
-//      jamais une part de l'acte du kiné. Trois offres (Philippe, 2026-11-04) :
-//      sans engagement 6,99 €, engagement 3 mois 3,99 €, engagement 6 mois
-//      2,99 € par mois. L'engagement ne porte QUE sur cet abonnement ; à sa fin,
-//      il continue au même prix, mois par mois, résiliable à tout moment.
-//      7 jours d'essai gratuit à la première souscription.
+//      jamais une part de l'acte du kiné. UN SEUL PRIX par pays, sans
+//      engagement (Philippe, 2027-01-01) : 3,99 € par mois en France, moins
+//      dans les pays aux revenus plus bas (priceLevels.ts). Il remplace les
+//      trois offres du 2026-11-04 (6,99 € / 3 mois 3,99 € / 6 mois 2,99 €),
+//      qui ne sont plus vendues mais restent reconnues.
+//      1 mois ou 7 jours d'essai gratuit à la première souscription.
 //
-//   2. PROGRAMME DU KINÉ — 6,00 € / mois, vendu par le kiné, identique dans les
-//      trois offres, jamais remisé ni payé d'avance. Paiement direct sur le
+//   2. PROGRAMME DU KINÉ — 6,00 € / mois, vendu par le kiné, jamais
+//      remisé ni payé d'avance. Paiement direct sur le
 //      compte Stripe du kiné, 0 % pour EasyPhysio, note d'honoraires à son nom,
 //      seulement les mois où il met à jour le programme (après l'essai).
 //
@@ -72,20 +73,21 @@ export interface PlatformOffer {
 }
 
 /**
- * Les trois offres d'accès. Les noms plan_1m / plan_3m / plan_6m sont déjà
+ * Les offres que l'appli RECONNAÎT. Une seule est vendue, SOLD_OFFER_KEY ; les
+ * deux offres avec engagement ne servent qu'aux abonnements déjà pris avant le
+ * 2027-01-01. Les noms plan_1m / plan_3m / plan_6m sont déjà
  * autorisés par la base (migration 0080) : aucun changement de base. Une
  * formule de ces noms qui vit sur le compte d'un KINÉ est l'ancien modèle du
  * 2026-11-02 (voir isLegacySubscription).
  */
 export const PLATFORM_OFFERS: readonly PlatformOffer[] = [
-  { key: "plan_1m", commitmentMonths: 0, label: "Sans engagement", platformCents: 699 },
+  { key: "plan_1m", commitmentMonths: 0, label: "Sans engagement", platformCents: 399 },
   { key: "plan_3m", commitmentMonths: 3, label: "Engagement 3 mois", platformCents: 399 },
   { key: "plan_6m", commitmentMonths: 6, label: "Engagement 6 mois", platformCents: 299 },
 ];
 
-/** Offre mise en avant (« Le plus avantageux ») et offre proposée par défaut. */
-export const BEST_OFFER_KEY: PlatformOfferKey = "plan_6m";
-export const DEFAULT_OFFER_KEY: PlatformOfferKey = "plan_3m";
+/** La seule offre vendue (2027-01-01) : au mois, sans engagement. */
+export const SOLD_OFFER_KEY: PlatformOfferKey = "plan_1m";
 
 /** Abonnement d'accès à 3,99 € sans engagement vendu le 2026-11-04 (commit d16f1b8) : toujours reconnu. */
 export const EARLY_ACCESS_PLAN_KEY = "patient_monthly";
@@ -103,11 +105,9 @@ export function monthlyTotalCents(offer: PlatformOffer): number {
   return offer.platformCents + KINE_FOLLOW_UP_CENTS;
 }
 
-/** Économie par rapport à l'offre sans engagement, en % arrondi (0 pour elle-même). */
-export function savingsPercent(offer: PlatformOffer): number {
-  const base = Math.max(...PLATFORM_OFFERS.map(monthlyTotalCents));
-  return Math.round((1 - monthlyTotalCents(offer) / base) * 100);
-}
+/** Prix public en France : accès à l'appli, et total avec le programme du kiné au tarif par défaut. */
+export const PLATFORM_CENTS = platformOffer(SOLD_OFFER_KEY).platformCents;
+export const MONTHLY_TOTAL_CENTS = PLATFORM_CENTS + KINE_FOLLOW_UP_CENTS;
 
 /** Frais Stripe estimés d'un paiement par carte européenne (1,5 % + 0,25 €). */
 export function stripeFeeCents(amountCents: number): number {
@@ -121,22 +121,6 @@ export function platformNetCents(offer: PlatformOffer): number {
 
 /** Ce que touche le kiné par patient et par mois de mise à jour, après frais de carte (estimation). */
 export const KINE_NET_CENTS = KINE_FOLLOW_UP_CENTS - stripeFeeCents(KINE_FOLLOW_UP_CENTS);
-
-/** Plus bas et plus haut total mensuel (textes « de … à … »). */
-export const LOWEST_MONTHLY_TOTAL_CENTS = Math.min(...PLATFORM_OFFERS.map(monthlyTotalCents));
-export const HIGHEST_MONTHLY_TOTAL_CENTS = Math.max(...PLATFORM_OFFERS.map(monthlyTotalCents));
-export const LOWEST_PLATFORM_CENTS = Math.min(...PLATFORM_OFFERS.map((o) => o.platformCents));
-export const HIGHEST_PLATFORM_CENTS = Math.max(...PLATFORM_OFFERS.map((o) => o.platformCents));
-
-/** « 12,99 € sans engagement, 9,99 € avec un engagement de 3 mois ou 8,99 € avec 6 mois » (textes du site). */
-export function offersSummaryFR(): string {
-  const parts = PLATFORM_OFFERS.map((o, i) => {
-    const total = `${eurosFR(monthlyTotalCents(o))} €`;
-    if (!o.commitmentMonths) return `${total} sans engagement`;
-    return i === 1 ? `${total} avec un engagement de ${o.commitmentMonths} mois` : `${total} avec ${o.commitmentMonths} mois`;
-  });
-  return `${parts.slice(0, -1).join(", ")} ou ${parts[parts.length - 1]}`;
-}
 
 /** Fin d'engagement d'un abonnement qui démarre après l'essai (ISO), ou null sans engagement. */
 export function commitmentEnd(offer: PlatformOffer, paidStart: Date): string | null {
@@ -268,20 +252,14 @@ export function pricingForCountry(country: string | null | undefined): CountryPr
 /** Montants France (euro) : valeur par défaut des écrans. */
 export const FRANCE_PRICING: CountryPricing = { ...CURRENCY_PRICES.eur!, currency: "eur", country: "FR" };
 
-/** Économie par rapport à l'offre sans engagement, dans la monnaie du pays (% arrondi). */
-export function savingsPercentIn(offer: PlatformOffer, prices: CurrencyPrices): number {
-  const base = Math.max(...PLATFORM_OFFERS.map((o) => monthlyTotalIn(platformOfferIn(o.key, prices), prices)));
-  return Math.round((1 - monthlyTotalIn(offer, prices) / base) * 100);
-}
-
 /** Offre d'accès dans la monnaie du pays (même clé, même engagement, autre montant). */
 export function platformOfferIn(key: PlatformOfferKey, prices: CurrencyPrices): PlatformOffer {
   return { ...platformOffer(key), platformCents: prices.platform[key] };
 }
 
-/** Les trois offres dans la monnaie du pays. */
-export function platformOffersIn(prices: CurrencyPrices): PlatformOffer[] {
-  return PLATFORM_OFFERS.map((o) => platformOfferIn(o.key, prices));
+/** L'offre vendue, au prix du pays. */
+export function soldOfferIn(prices: CurrencyPrices): PlatformOffer {
+  return platformOfferIn(SOLD_OFFER_KEY, prices);
 }
 
 /** Prix mensuel total dans la monnaie du pays (accès + programme du kiné). */
@@ -390,7 +368,7 @@ export function kineFollowUpChargeable(sub: SubscriptionRow | null, now: Date = 
  * les deux montants). Enregistrée avec son accord (migration 0089). À changer
  * à chaque modification des CGU ou du texte de la case.
  */
-export const BILLING_TERMS_VERSION = "2026-12-28";
+export const BILLING_TERMS_VERSION = "2027-01-01";
 
 /**
  * Le 1er avril 2027, le paragraphe « Offre de lancement » des CGU disparaît tout

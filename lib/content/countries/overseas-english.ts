@@ -2,7 +2,7 @@
 // (lib/content/countryPages.ts).
 // Chaque fait vient d'une page officielle ou d'un éditeur (sources en bas de
 // page) ; à faire relire par un juriste du pays avant publication.
-// Marqueurs {low} {high} {kine} {trial} {pilot} : lib/billing/patientPlans.ts.
+// Marqueurs {access} {kine} {trial} {pilot} : lib/billing/patientPlans.ts.
 
 import type { CountryPage } from "../countryPages";
 
@@ -58,7 +58,7 @@ export const OVERSEAS_ENGLISH_PAGES: readonly CountryPage[] = [
       },
     ],
     faq: [
-      { q: "Do patients pay to use it?", a: "The first month is free for patients who join by {pilot} ({trial} days free after that date), and they can cancel anytime. Then it is €{low} to €{high} a month depending on commitment, plus the price you set for your programme (€{kine} by default, and it can be €0)." },
+      { q: "Do patients pay to use it?", a: "The first month is free for patients who join by {pilot} ({trial} days free after that date), and they can cancel anytime. Then it is €{access} a month with no commitment, plus the price you set for your programme (€{kine} by default, and it can be €0)." },
       { q: "Will my patients pay in Australian dollars?", a: "Prices are set in euros. At checkout, Stripe can show the patient the amount in their own currency." },
       { q: "Do patients need to install anything?", a: "No. They open your link or QR code in their phone's browser." },
     ],
@@ -122,7 +122,7 @@ export const OVERSEAS_ENGLISH_PAGES: readonly CountryPage[] = [
       },
     ],
     faq: [
-      { q: "Do patients pay to use it?", a: "The first month is free for patients who join by {pilot} ({trial} days free after that date), and they can cancel anytime. Then it is €{low} to €{high} a month depending on commitment, plus the price you set for your programme (€{kine} by default, and it can be €0)." },
+      { q: "Do patients pay to use it?", a: "The first month is free for patients who join by {pilot} ({trial} days free after that date), and they can cancel anytime. Then it is €{access} a month with no commitment, plus the price you set for your programme (€{kine} by default, and it can be €0)." },
       { q: "Will my patients pay in Canadian dollars?", a: "Prices are set in euros. At checkout, Stripe can show the patient the amount in their own currency." },
       { q: "Do patients need to install anything?", a: "No. They open your link or QR code in their phone's browser." },
     ],
@@ -179,7 +179,7 @@ export const OVERSEAS_ENGLISH_PAGES: readonly CountryPage[] = [
       },
     ],
     faq: [
-      { q: "Do patients pay to use it?", a: "The first month is free for patients who join by {pilot} ({trial} days free after that date), and they can cancel anytime. Then it is €{low} to €{high} a month depending on commitment, plus the price you set for your programme (€{kine} by default, and it can be €0)." },
+      { q: "Do patients pay to use it?", a: "The first month is free for patients who join by {pilot} ({trial} days free after that date), and they can cancel anytime. Then it is €{access} a month with no commitment, plus the price you set for your programme (€{kine} by default, and it can be €0)." },
       { q: "Will my patients pay in New Zealand dollars?", a: "Prices are set in euros. At checkout, Stripe can show the patient the amount in their own currency." },
       { q: "Do patients need to install anything?", a: "No. They open your link or QR code in their phone's browser." },
     ],
