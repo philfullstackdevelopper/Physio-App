@@ -18,6 +18,7 @@ import { guideText } from "@/lib/content/guideText";
 import { CompareTable, GuideBullets, RichText } from "@/components/GuideText";
 import GuideVisual from "@/components/GuideVisual";
 import { GUIDE_CHARTS } from "@/lib/content/guideCharts";
+import { relatedGuides } from "@/lib/content/relatedGuides";
 import { GUIDE_VISUALS } from "@/lib/content/guideVisuals";
 import { outboundRel } from "@/lib/seo/links";
 import { articleLd, breadcrumbLd, faqLd, itemListLd, graph } from "@/lib/seo/structuredData";
@@ -76,15 +77,13 @@ export default async function GuidePage({ params }: Props) {
   const guidesHref = localizedHref("/guides", locale);
   const visuals = GUIDE_VISUALS[slug] ?? GUIDE_CHARTS[slug];
   const updated = new Date(guide.updated).toLocaleDateString(intlTag(locale), { day: "numeric", month: "long", year: "numeric" });
-  // « À lire aussi » : 3 guides du même public, en commençant juste après
-  // celui-ci dans la liste (en boucle) : chaque guide est ainsi cité par ses
-  // voisins, aucun ne reste sans lien (audit SEO du 2026-12-09).
-  const same = GUIDES.filter((g) => g.audience === guide.audience);
-  const start = same.findIndex((g) => g.slug === slug);
-  const rotated = [...same.slice(start + 1), ...same.slice(0, start)];
-  const others = [...rotated, ...GUIDES.filter((g) => g.audience !== guide.audience)]
-    .slice(0, 3)
+  // « À lire aussi » : des guides du même sujet (lib/content/relatedGuides.ts).
+  // Les 3 premiers en images, les autres en simples liens dessous.
+  const related = relatedGuides(slug)
+    .flatMap((r) => findGuide(r) ?? [])
     .map((g) => ({ slug: g.slug, ...guideText(g, locale) }));
+  const others = related.slice(0, 3);
+  const moreLinks = related.slice(3);
 
   // Pages où un kiné choisit son logiciel : liées depuis le corps de chaque guide
   // kiné, avec leur titre exact (2026-12-30). Elles ne l'étaient presque pas.
@@ -283,6 +282,15 @@ export default async function GuidePage({ params }: Props) {
               </li>
             ))}
           </ul>
+          {moreLinks.length > 0 && (
+            <ul className="mt-8 grid gap-x-10 gap-y-2.5 text-[0.95rem] sm:grid-cols-2">
+              {moreLinks.map((o) => (
+                <li key={o.slug}>
+                  <Link href={localizedHref(`/guides/${o.slug}`, locale)} className="text-blue-600 underline-offset-4 hover:underline">{o.title}</Link>
+                </li>
+              ))}
+            </ul>
+          )}
           <div className="mt-10 border-t border-line pt-6 text-[0.95rem]">
             {choose.length > 0 && (
               <>

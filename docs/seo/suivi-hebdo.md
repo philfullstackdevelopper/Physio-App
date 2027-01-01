@@ -347,3 +347,12 @@ Aucun guide n'avait d'image. Modèle suivi : Ahrefs (l'outil montré à chaque �
 - Aucun kiné n'a relu les textes : ne jamais écrire le contraire.
 - Liens vers les 12 fiches sur un seul guide patient : les mettre partout retirait 12 à 17 % de force aux guides de prix et de remboursement.
 - À vérifier : fiches indexées le 14 janvier, places et clics le 30 janvier. Pas de nouvelle série avant.
+
+## 01/01/2027 : tarifs 2027, liens par sujet
+- Google, 28 jours lus le 31/12 : 90 clics (80 la veille), 7 280 affichages, position 26. Au 14/12 : 18 clics. Pas de baisse. Chiffres du 1er janvier non lus (Chrome déconnecté).
+- Guide des cotations passé à 2027 (FR et EN) : rien ne change en janvier, +0,3 point prévu le 1er juillet. Le guide du prix disait le contraire, corrigé.
+- Bas de chaque guide : les articles proposés parlent maintenant du même sujet (`lib/content/relatedGuides.ts`). Avant, c'étaient les 3 suivants de la liste et 23 guides n'avaient que 3 liens. Calcul : Simpleset +96 %, Wibbi +60 %, Canada +41 %, cotisation à l'Ordre +26 %. En baisse : versions françaises de sujets irlandais, néo-zélandais et de Hong Kong, sans recherches en français.
+- 126 guides relus avec la liste du playbook : sources, images, liens vers le produit, longueur, tirets, tout est bon. Bouton tardif seulement sur les guides à calculateur (voulu).
+- Liens qui comptent : 3 (App'Ines, kine-web, Logiciel France).
+- Index : 298 pages dedans, 142 dehors, dont 69 pages département jamais lues par Google. Décision le 28 janvier.
+- À vérifier le 30 janvier : places de ces guides.
