@@ -8,9 +8,9 @@ date,site,contact,type,sujet,statut,date_relance,lien_obtenu
 2026-12-11,saasworthy.com,contact@easyphysio.fr,annuaire,Fiche gratuite (offre Standard),formulaire rempli sauf téléphone obligatoire : à compléter par Philippe,,
 2026-12-11,softwaresuggest.com,contact@easyphysio.fr,annuaire,Fiche gratuite (List Your Product),formulaire rempli sauf téléphone + ville du siège : à compléter par Philippe,,
 2026-12-11,crozdesk.com (Revleads),contact@easyphysio.fr,annuaire,Fiche gratuite (catégorie Healthcare ; budget « No Budget »),formulaire rempli sauf téléphone obligatoire : à compléter par Philippe,,
-2026-12-14,kine-web.com,contact@kine-web.com,correction / ajout,Lien mort MonKiné,lien EN LIGNE vérifié le 30/12 (normal) : pas de relance,,https://www.kine-web.com/application/
-2026-12-14,aide-sociale.fr,admin@aide-sociale.fr,correction / ajout,Erreur plafond franchise (100 € au lieu de 70 €),relance programmée le 22/12 à 9h,2026-12-22,
-2026-12-14,mojaconseils.com,rgherbi@mojaconseils.com,correction / ajout,FAMI incomplet,relance programmée le 22/12 à 9h,2026-12-22,
+2026-12-14,kine-web.com,contact@kine-web.com,correction / ajout,Lien mort MonKiné,lien EN LIGNE revérifié le 01/01/2027 (normal ; DR 15) ; à faire corriger avec l'accord de Philippe : la page dit encore gratuit pour le patient jusqu'au 31 mars 2027,,https://www.kine-web.com/application/
+2026-12-14,aide-sociale.fr,admin@aide-sociale.fr,correction / ajout,Erreur plafond franchise (100 € au lieu de 70 €),réponse du 21/12 : erreur corrigée ; refuse tout lien externe ; clos,,
+2026-12-14,mojaconseils.com,rgherbi@mojaconseils.com,correction / ajout,FAMI incomplet,source demandée et envoyée le 24/12 ; aucun lien promis ; page inchangée le 01/01/2027,,
 2026-12-14,serelyon.fr,secretariat@serelyon.fr,correction / ajout,FAMI daté de 2024,relance programmée le 22/12 à 9h,2026-12-22,
 2026-12-14,trimouv.com,contact@trimouv.com,correction / ajout,FAMI : montants manquants,relance programmée le 22/12 à 9h,2026-12-22,
 2026-12-14,sequoia-kine.fr,contact@sequoia-kine.fr,correction / ajout,Plafond franchise + podcast,échec de remise (18/12) : ne pas relancer,,
@@ -31,7 +31,7 @@ date,site,contact,type,sujet,statut,date_relance,lien_obtenu
 2026-12-14,enlargeyourparis.fr,redaction@eyp.fr,presse (chiffres kinés),Grand Paris,relance programmée le 22/12 à 9h,2026-12-22,
 2026-12-15,physioing.co.uk,formulaire /contact,annuaire,Ajout à « Exercise Handouts & Libraries »,envoyé (formulaire),2026-12-29,
 2026-12-15,goeuropean.org,formulaire /submit-an-alternative,annuaire,Alternative européenne à MedBridge,envoyé (formulaire),2026-12-29,
-2026-12-15,leblogdudirigeant.com,formulaire /formulaire-contact,correction,FAMI « jusqu'à 590 € » → 1 115 €  + lien calculateur,répondu le 15/12 : mettra à jour ; propose un article payant (499–599 € HT) ; à refuser,2026-12-29,
+2026-12-15,leblogdudirigeant.com,formulaire /formulaire-contact,correction,FAMI « jusqu'à 590 € » → 1 115 €  + lien calculateur,répondu le 15/12 : mettra à jour ; propose un article payant (499–599 € HT) ; à refuser ; page toujours à 590 € le 01/01/2027 ; aucun lien promis,,
 2026-12-15,europeanpurpose.com,formulaire /contact,annuaire,Catégorie Physiotherapy Practice Software,à envoyer par Philippe (case « robot »),,
 2026-12-15,physicaltherapyweb.com,—,correction,Lien Wellpepper → casino ; plus de formulaire (adresse postale seule),abandonné,,
 2026-12-20,gaugius.com,info@gaugius.com,ajout,Liste de logiciels (gratuit seulement : refuser tout paiement),envoyé,2026-12-29,
@@ -39,13 +39,13 @@ date,site,contact,type,sujet,statut,date_relance,lien_obtenu
 2026-12-20,wifitalents.com,info@wifitalents.com,ajout,Liste de logiciels (gratuit seulement : refuser tout paiement),envoyé,2026-12-29,
 2026-12-20,worldmetrics.org,info@worldmetrics.org,ajout,Liste de logiciels (gratuit seulement : refuser tout paiement),envoyé,2026-12-29,
 2026-12-21,g2.com,formulaire,annuaire,Fiche gratuite G2 + Capterra / GetApp / Software Advice,approuvée par G2 ; les trois autres en vérification,2026-12-28,
-2026-12-20,saashub.com,formulaire,annuaire,Fiche gratuite (envoyée par Philippe),en attente de validation,2026-12-28,
+2026-12-20,saashub.com,formulaire,annuaire,Fiche gratuite (envoyée par Philippe),e-mail du 27/12 : compléter catégories et prix et logo et concurrent avant validation,,
 2026-12-23,logiciel-kine.fr,contact@forum-des-professions-liberales.fr,ajout,Suggestion de logiciel (gratuit seulement : refuser tout paiement),envoyé,2027-01-06,
 2026-12-23,lejournaldelatech.fr,formulaire,ajout,Comparatif « Meilleur logiciel kiné 2026 » : catégorie exercices à domicile,envoyé,2027-01-06,
 2026-12-23,monrhumato.fr,julienschemoul@monrhumato.fr,ajout,Catalogue d'applications : proposer EasyPhysio à côté d'Axomove,envoyé,2027-01-06,
 2026-12-23,kinedarbois.fr,formulaire,ajout,Comparatif de logiciels kiné : liste « Exercices »,envoyé,2027-01-06,
 2026-12-30,physiosoftware.uk,corrections@physiosoftware.uk,ajout,Liste britannique des logiciels avec offre gratuite,fiche EN LIGNE vérifiée le 30/12 (nofollow) : pas de relance,,https://physiosoftware.uk/software/easyphysio/
-2026-12-30,appines.fr,lisa.bastanes@appines.fr,échange,Guide « logiciel kiné »,lien EN LIGNE vérifié le 30/12 (normal) ; liens retour dans /guides/application-kine,,https://appines.fr/guide/emploi/kinesitherapeutes/liberal/logiciel-kine
+2026-12-30,appines.fr,lisa.bastanes@appines.fr,échange,Guide « logiciel kiné »,lien EN LIGNE revérifié le 01/01/2027 (normal ; DR 52) ; liens retour dans /guides/application-kine,,https://appines.fr/guide/emploi/kinesitherapeutes/liberal/logiciel-kine
 2026-12-30,othalys.fr,contact@othalys.fr,ajout,Page « Remplacer Kobus » : ils n'ont pas de banque d'exercices,programmé dans Gmail le 05/01/2027 à 9h,2027-01-15,
-2026-12-30,logicielfrance.com,contact@logicielfrance.com,ajout,Annuaire des logiciels français,"fiche complète EN LIGNE, vérifiée le 01/01/2027 : lien normal, page indexable, pas de relance",,https://logicielfrance.com/logiciel/easyphysio
+2026-12-30,logicielfrance.com,contact@logicielfrance.com,ajout,Annuaire des logiciels français,"fiche complète EN LIGNE, vérifiée le 01/01/2027 : lien normal, DR 36, page indexable, pas de relance",,https://logicielfrance.com/logiciel/easyphysio
 2027-01-01,axxon.be (7 cercles kinés belges),formulaires,association,"EasyPhysio, exercices à domicile","envoyé, confirmation affichée sur les 7 formulaires",,
