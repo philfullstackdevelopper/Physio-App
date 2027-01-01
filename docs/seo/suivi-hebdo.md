@@ -349,10 +349,21 @@ Aucun guide n'avait d'image. Modèle suivi : Ahrefs (l'outil montré à chaque �
 - À vérifier : fiches indexées le 14 janvier, places et clics le 30 janvier. Pas de nouvelle série avant.
 
 ## 01/01/2027 : tarifs 2027, liens par sujet
-- Google, 28 jours lus le 31/12 : 90 clics (80 la veille), 7 280 affichages, position 26. Au 14/12 : 18 clics. Pas de baisse. Chiffres du 1er janvier non lus (Chrome déconnecté).
+- Google, 28 jours du 3 au 30/12 : 97 clics, 8 060 affichages, CTR 1,2 %, position 26,2 (90 la veille, 18 au 14/12). Sept derniers jours : 45 clics contre 29, 3 990 affichages contre 2 960. Pas de baisse : la position moyenne recule (30,7 contre 20,9) parce que de nouvelles pages apparaissent loin dans les résultats.
+- Pays : France 55 clics (position 26), Belgique 9 clics pour 320 affichages (position 8,7). La Belgique clique trois fois plus par affichage : c'est le premier pays à travailler après la France.
 - Guide des cotations passé à 2027 (FR et EN) : rien ne change en janvier, +0,3 point prévu le 1er juillet. Le guide du prix disait le contraire, corrigé.
 - Bas de chaque guide : les articles proposés parlent maintenant du même sujet (`lib/content/relatedGuides.ts`). Avant, c'étaient les 3 suivants de la liste et 23 guides n'avaient que 3 liens. Calcul : Simpleset +96 %, Wibbi +60 %, Canada +41 %, cotisation à l'Ordre +26 %. En baisse : versions françaises de sujets irlandais, néo-zélandais et de Hong Kong, sans recherches en français.
 - 126 guides relus avec la liste du playbook : sources, images, liens vers le produit, longueur, tirets, tout est bon. Bouton tardif seulement sur les guides à calculateur (voulu).
 - Liens qui comptent : 3 (App'Ines, kine-web, Logiciel France).
 - Index : 298 pages dedans, 142 dehors, dont 69 pages département jamais lues par Google. Décision le 28 janvier.
 - À vérifier le 30 janvier : places de ces guides.
+- Ahrefs : domaines qui pointent vers nous = 2 (tinylaunch.com et physiosoftware.uk), tous deux en nofollow, donc DR 0. Nos 3 liens qui comptent ne sont pas encore lus par Ahrefs.
+- Fausse alerte Ahrefs : 139 pages avec « JavaScript cassé ». Les 3 fichiers appartenaient à une version précédente du site, remplacée pendant la lecture (6 mises en ligne en 20 minutes). Lecture arrêtée puis relancée.
+- « Article page missing Article schema » (89 pages) : pages département, prix, contact. Ce ne sont pas des articles, rien à faire.
+- Pages néerlandaises : honoraire belge 2026 (31,64 €) corrigé en 32,27 € d'après la circulaire INAMI 2026/348.
+- Aussi en ligne : phrase avant les tableaux de /tarifs et /fonctionnalites, lien de l'accueil vers la page logiciel, dates vraies dans le plan du site.
+- Brouillon prêt, en attente de l'accord de Philippe : `docs/seo/brouillons/tarif-kine-2027-belgique.ts.txt`.
+
+### À regarder mi-janvier (pages gelées jusque-là)
+Titres et descriptions des pages vues mais peu cliquées : FAMI (511 affichages, position 13,1), ordonnance (402, 11,9), tiers payant (132, 11,7), cotisation à l'Ordre (100, 8,5), tarifs UK en anglais (164, 8,3).
+Vers le 20 janvier : si « logiciel kiné gratuit » affiche à la fois la page produit et le guide, retirer « gratuit » du titre de la page produit.

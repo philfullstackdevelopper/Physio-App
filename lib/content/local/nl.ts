@@ -23,7 +23,7 @@ const S = {
   igj: { label: `IGJ: vragen over NEN 7510 (${CHECKED})`, url: "https://www.igj.nl/documenten/vraag-en-antwoord/vragen-over-nen-7510" },
   big: { label: `BIG-register: beschermde titels (${CHECKED})`, url: "https://www.bigregister.nl/over-het-big-register" },
   telemonitoring: { label: `RIZIV: verstrekkingen voor telemonitoring door kinesitherapeuten (${CHECKED})`, url: "https://www.inami.fgov.be/nl/professionals/individuele-zorgverleners/kinesitherapeuten/kinesitherapeuten-verstrekkingen-voor-telemonitoring" },
-  rizivTarief: { label: `RIZIV: tarieven kinesitherapie vanaf 1 juli 2026 (${CHECKED})`, url: "https://www.inami.fgov.be/SiteCollectionDocuments/tarief_kinesitherapeuten_20260701.pdf" },
+  rizivTarief: { label: `RIZIV: tarieven kinesitherapie vanaf 1 januari 2027 (gecontroleerd 01-01-2027)`, url: "https://www.inami.fgov.be/SiteCollectionDocuments/tarief_kinesitherapeuten_20270101.pdf" },
   vrt: { label: `VRT NWS, 20-09-2025: zonder voorschrift naar de kinesist (${CHECKED})`, url: "https://www.vrt.be/vrtnws/nl/2025/09/20/kinesist-rugpijn-voorschrift-vandenbroucke/" },
   vlaanderen: { label: `Vlaanderen.be: aan de slag als kinesitherapeut (${CHECKED})`, url: "https://www.vlaanderen.be/werken/werken-in-de-zorgsector/aan-de-slag-als-kinesitherapeut" },
   software: { label: `Bedrijfssoftwaregids: software voor fysiotherapeuten 2026 (${CHECKED})`, url: "https://bedrijfssoftwaregids.nl/blog/beste-software-fysiotherapeuten-2026/" },
@@ -200,7 +200,7 @@ export const nl: LocalPage[] = [
       {
         heading: "België: hoe zit het met het RIZIV?",
         paragraphs: [
-          "Voor terugbetaalde kinesitherapie heb je een voorschrift van een arts nodig. Voor een individuele zitting M 24 in de praktijk (code 567011) is het honorarium vanaf 1 juli 2026 € 31,64. Een gewone verzekerde krijgt bij een geconventioneerde kinesitherapeut € 25,39 terug en betaalt dus € 6,25 zelf. Andere codes en statuten hebben andere bedragen.",
+          "Voor terugbetaalde kinesitherapie heb je een voorschrift van een arts nodig. Voor een individuele zitting M 24 in de praktijk (code 567011) is het honorarium vanaf 1 januari 2027 € 32,27. Een gewone verzekerde krijgt bij een geconventioneerde kinesitherapeut € 26,02 terug en betaalt dus € 6,25 zelf. Andere codes en statuten hebben andere bedragen.",
           "Sinds 1 juli 2026 bestaan er ook verstrekkingen op afstand en telemonitoring, met eigen voorwaarden.",
         ],
       },
@@ -222,7 +222,7 @@ export const nl: LocalPage[] = [
     metaTitle: "Wat kost een zitting fysiotherapie in 2026? NL en BE",
     description: "Wat kost een zitting fysiotherapie in 2026? Voorbeeldtarieven en het gemiddelde gecontracteerde tarief in Nederland, RIZIV-honorarium in België, met bronnen.",
     title: "Wat kost een zitting fysiotherapie in 2026?",
-    answer: "In Nederland bepaalt elke praktijk zelf het tarief voor wie niet verzekerd is; De Zorggroep rekent in 2026 € 46,20 voor 30 minuten. In België is het honorarium voor een gewone zitting bij een geconventioneerde kinesitherapeut € 31,64 vanaf 1 juli 2026.",
+    answer: "In Nederland bepaalt elke praktijk zelf het tarief voor wie niet verzekerd is; De Zorggroep rekent in 2026 € 46,20 voor 30 minuten. In België is het honorarium voor een gewone zitting bij een geconventioneerde kinesitherapeut € 32,27 vanaf 1 januari 2027.",
     sections: [
       {
         heading: "Nederland",
@@ -238,7 +238,7 @@ export const nl: LocalPage[] = [
       },
       {
         heading: "België",
-        paragraphs: ["Het honorarium van een geconventioneerde kinesitherapeut ligt vast. Voor een individuele zitting M 24 in de praktijk (code 567011) is dat € 31,64, waarvan een gewone verzekerde € 6,25 zelf betaalt. Niet-geconventioneerde kinesitherapeuten kunnen een supplement vragen en de terugbetaling is dan lager."],
+        paragraphs: ["Het honorarium van een geconventioneerde kinesitherapeut ligt vast. Voor een individuele zitting M 24 in de praktijk (code 567011) is dat € 32,27 vanaf 1 januari 2027, waarvan een gewone verzekerde € 6,25 zelf betaalt. Een niet-geconventioneerde kinesitherapeut kan meer vragen: vraag vooraf naar de prijs."],
       },
       {
         heading: "En de oefeningen thuis?",
@@ -247,7 +247,7 @@ export const nl: LocalPage[] = [
     ],
     faq: [
       { q: "Wat kost fysiotherapie zonder aanvullende verzekering?", a: "Dat verschilt per praktijk. Vraag vooraf de tarieflijst; De Zorggroep vraagt in 2026 bijvoorbeeld € 46,20 voor een zitting van 30 minuten." },
-      { q: "Wat betaal je in België bij de kinesist?", a: "Bij een geconventioneerde kinesitherapeut betaalt een gewone verzekerde voor een standaardzitting van € 31,64 zelf € 6,25, met een voorschrift." },
+      { q: "Wat betaal je in België bij de kinesist?", a: "Bij een geconventioneerde kinesitherapeut betaalt een gewone verzekerde voor een standaardzitting van € 32,27 zelf € 6,25, met een voorschrift." },
     ],
     sources: [S.tarief, S.zorggroep, S.abn, S.rizivTarief],
   },
