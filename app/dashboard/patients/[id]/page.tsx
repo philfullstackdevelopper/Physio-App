@@ -16,7 +16,7 @@ import { initials } from "@/lib/format/initials";
 import { STAGE_LABELS, stageLabel, doseFromRow, goalPartsFor, type InjuryStage } from "@/lib/exercise/prescription";
 import { ageFromDob } from "@/lib/exercise/patientProfile";
 import { equipmentLabels, type EquipmentId } from "@/lib/exercise/equipment";
-import { bodyPartLabel, mainBodyPartId } from "@/lib/exercise/category";
+import { bodyPartLabel, mainBodyPartId, seanceBodyPartIds } from "@/lib/exercise/category";
 import { conditionAreaByName } from "@/lib/exercise/conditionArea";
 import { dictionaryFor } from "@/lib/i18n/dbContent";
 import { getTranslations } from "next-intl/server";
@@ -267,6 +267,7 @@ export default async function PatientDetailPage({ params, searchParams }: { para
   // dans ce groupe qu'un kiné cherche une alternative neuf fois sur dix.
   const stageOrder = new Map(Object.keys(STAGE_LABELS).map((s, i) => [s, i]));
   const patientConditionName = conditionName(patient.condition_id) ?? null;
+  const areaByName = conditionAreaByName(await dictionaryFor(locale));
   const addableWorkouts: AddableWorkout[] = pool
     .filter((w) => isPickableSeance(w))
     .sort((a, b) => {
@@ -292,11 +293,12 @@ export default async function PatientDetailPage({ params, searchParams }: { para
       editHref: w.created_by === user.id ? `/dashboard/seances/${w.id}` : null,
       exerciseNames: seanceRows(w).map((we) => we.exercises?.name).filter((n): n is string => !!n),
       exercises: toModalExercises(w),
-      // Union of every one of this séance's exercises' tagged body parts —
-      // lets the picker filter a séance by area without forcing it into a
-      // single category (see lib/exercise/category.ts's primaryBodyPart,
-      // which does the opposite for a single exercise).
-      bodyPartIds: [...new Set(w.workout_exercises.flatMap((we) => (we.exercises?.exercise_body_parts ?? []).map((t) => t.body_part_id)))],
+      // La zone de sa pathologie, pas toutes celles que touchent ses exercices.
+      bodyPartIds: seanceBodyPartIds(
+        areaByName.get(conditionName(w.condition_id) ?? ""),
+        w.workout_exercises.filter((we) => !!we.exercises).map((we) => (we.exercises!.exercise_body_parts ?? []).map((tag) => tag.body_part_id)),
+        bodyParts ?? [],
+      ),
     }));
 
   // Séance → format des « changements recommandés » (lib/exercise/variants.ts).
@@ -315,7 +317,6 @@ export default async function PatientDetailPage({ params, searchParams }: { para
 
   // Choix de la pathologie par zone du corps (Philippe, 2026-12-31). Celles
   // créées par le kiné sont rangées d'après les exercices de leurs séances.
-  const areaByName = conditionAreaByName(await dictionaryFor(locale));
   const tagsById = new Map((allExercises ?? []).map((e) => [e.id as string, (e.exercise_body_parts ?? []).map((tag) => tag.body_part_id as string)]));
   const pickerConditions = (conditions ?? []).map((c) => {
     const tags = addableWorkouts.filter((w) => w.conditionId === c.id).flatMap((w) => w.exercises.map((e) => tagsById.get(e.id) ?? []));

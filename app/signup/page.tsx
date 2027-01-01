@@ -5,7 +5,7 @@ import SignupClosed from "@/components/SignupClosed";
 import { SIGNUPS_OPEN } from "@/lib/launchFlags";
 import { getTranslations } from "next-intl/server";
 import PatientAppOpening from "@/components/PatientAppOpening";
-import { nativeAppPlatform } from "@/lib/app/nativeAppServer";
+import { openingMode } from "@/lib/app/nativeAppServer";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 // Titre et description propres à la page (audit du 2026-11-10 : toutes les
 // pages publiques portaient le titre de l'accueil).
@@ -28,11 +28,11 @@ export default async function SignupChooserPage() {
   const t = await getTranslations("auth.signupChooser");
   const tShared = await getTranslations("auth.shared");
   const tMeta = await getTranslations("auth.meta");
-  const inApp = !!(await nativeAppPlatform());
+  const opening = await openingMode();
   return (
     <main className="own-safe-top relative min-h-dvh bg-slate-950">
       {/* Appli ouverte sans être connecté : même ouverture que dans les espaces. */}
-      {inApp && <PatientAppOpening inApp />}
+      {opening === "app" && <PatientAppOpening inApp />}
       {/* Titre principal pour les moteurs et les lecteurs d'écran ; rien ne change à l'œil. */}
       <h1 className="sr-only">{tMeta("signupTitle")}</h1>
       <Link

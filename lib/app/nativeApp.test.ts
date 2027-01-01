@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { isAppPath, nativePlatformFromUserAgent, printModeFromUserAgent } from "./nativeApp.ts";
+import { appPlaysOwnOpening, isAppPath, nativePlatformFromUserAgent, printModeFromUserAgent } from "./nativeApp.ts";
 
 test("reconnaît l'appli iPhone et Android", () => {
   const base = "Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148";
@@ -30,4 +30,11 @@ test("pages gardées dans l'appli, vitrine renvoyée vers l'espace", () => {
   assert.equal(isAppPath("/"), false);
   assert.equal(isAppPath("/demo"), false);
   assert.equal(isAppPath("/patientele"), false);
+});
+
+test("ouverture bleue jouée par l'appli à partir de la 1.0.2, par le site avant", () => {
+  assert.equal(appPlaysOwnOpening("Mozilla/5.0 (iPhone) Safari/604.1"), false);
+  assert.equal(appPlaysOwnOpening("EasyPhysioApp/1.0.1 (ios)"), false);
+  assert.equal(appPlaysOwnOpening("EasyPhysioApp/1.0.2 (ios)"), true);
+  assert.equal(appPlaysOwnOpening("EasyPhysioApp/1.1.0 (android)"), true);
 });

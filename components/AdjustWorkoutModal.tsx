@@ -66,9 +66,8 @@ export type AddableWorkout = {
   /** Les exercices eux-mêmes (avec leur dose) : la séance peut être modifiée
    *  pour ce patient avant d'être appliquée. */
   exercises: ModalExercise[];
-  /** Every body part any of this séance's exercises is tagged with (union,
-   *  not deduped to one) — lets the picker filter by area without forcing a
-   *  multi-area séance into a single category. */
+  /** Zone de la séance : celle de sa pathologie (lib/exercise/category.ts,
+   *  seanceBodyPartIds), pas toutes celles que touchent ses exercices. */
   bodyPartIds: string[];
 };
 
@@ -418,7 +417,9 @@ export default function AdjustWorkoutModal({
   // ses séances, puis la séance. Pathologie du patient connue, ou peu de
   // séances : la première page est sautée.
   const [phoneStep, setPhoneStep] = useState<"zone" | "list" | "session">("list");
-  const firstBodyPartId = bodyParts[0]?.id ?? null;
+  // Zones qui ont au moins une séance : les autres mèneraient à une liste vide.
+  const workoutZones = bodyParts.filter((bp) => addableWorkouts.some((w) => w.bodyPartIds.includes(bp.id)));
+  const firstBodyPartId = workoutZones[0]?.id ?? null;
   const [templateBodyPartId, setTemplateBodyPartId] = useState<string | null>(firstBodyPartId);
 
   // « Par pathologie » (proposition 1) : la pathologie du patient et sa phase
@@ -1211,10 +1212,10 @@ export default function AdjustWorkoutModal({
                         // Une case par zone, toutes de même largeur sur une seule
                         // ligne ; sur téléphone, la ligne défile.
                         <div
-                          style={{ gridTemplateColumns: `repeat(${bodyParts.length}, minmax(0, 1fr))` }}
+                          style={{ gridTemplateColumns: `repeat(${workoutZones.length}, minmax(0, 1fr))` }}
                           className="flex min-w-0 flex-1 basis-full gap-1.5 overflow-x-auto max-sm:-mx-4 max-sm:gap-2 max-sm:px-4 max-sm:[scrollbar-width:none] md:grid md:overflow-visible"
                         >
-                          {bodyParts.map((bp) => {
+                          {workoutZones.map((bp) => {
                             const active = !templateQuery && bp.id === templateBodyPartId;
                             const count = workoutCountByBodyPart.get(bp.id) ?? 0;
                             return (
@@ -1242,9 +1243,7 @@ export default function AdjustWorkoutModal({
                   {/* Téléphone, première page : la zone du corps, en grandes cases. */}
                   {phonePage === "zone" && (
                     <ul className="grid min-h-0 flex-1 auto-rows-min grid-cols-2 gap-3 overflow-y-auto p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:hidden">
-                      {bodyParts
-                        .filter((bp) => workoutCountByBodyPart.get(bp.id))
-                        .map((bp) => (
+                      {workoutZones.map((bp) => (
                           <li key={bp.id}>
                             <button
                               type="button"

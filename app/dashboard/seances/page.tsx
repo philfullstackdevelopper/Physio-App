@@ -5,7 +5,10 @@ import { fitsPatient } from "@/lib/exercise/kineExercises";
 import { STAGE_LABELS, stageLabel, type InjuryStage } from "@/lib/exercise/prescription";
 import { getLocale, getTranslations } from "next-intl/server";
 import SeancesTabs from "@/components/SeancesTabs";
-import { type BodyPart } from "@/lib/exercise/category";
+import { seanceBodyPartIds, type BodyPart } from "@/lib/exercise/category";
+import { conditionAreaByName } from "@/lib/exercise/conditionArea";
+import { dictionaryFor } from "@/lib/i18n/dbContent";
+import type { Locale } from "@/i18n/locales";
 import { createSeance, duplicateSeance, deleteSeance, hideTemplateWorkout, unhideTemplateWorkout } from "./actions";
 import { loadPlatformSeances } from "@/lib/dashboard/loadPlatformSeances";
 import { requireApprovedInstructor } from "@/lib/dashboard/requireApprovedInstructor";
@@ -106,30 +109,21 @@ export default async function SeancesPage({
     }));
   const conditionName = (cid: string | null) => conditions?.find((c) => c.id === cid)?.name;
 
-  // Zones du corps d'une séance (Philippe, 2026-10-10 : filtrer « Mes séances »
-  // par zone, comme « Mes exercices »). Une séance n'a pas de zone à elle : on
-  // la déduit des exercices qu'elle contient — la ou les zones que travaillent
-  // au moins la moitié de ses exercices, sinon la plus représentée. Une séance
-  // « genou » qui contient un seul exercice de hanche ne s'affiche donc pas
-  // sous « Hanche ».
+  // Zone du corps d'une séance (Philippe, 2026-10-10 : filtrer « Mes séances »
+  // par zone) : même règle que « Choisir une séance » (seanceBodyPartIds).
+  const areaByName = conditionAreaByName(await dictionaryFor((await getLocale()) as Locale));
   const bodyPartsByExercise = new Map<string, string[]>(
     (exerciseRows ?? []).map((ex) => [
       ex.id as string,
       ((ex.exercise_body_parts as { body_part_id: string }[] | null) ?? []).map((t) => t.body_part_id),
     ]),
   );
-  function seanceBodyPartIds(rows: WorkoutExerciseRow[] | null | undefined): string[] {
-    const counts = new Map<string, number>();
-    let total = 0;
-    for (const r of rows ?? []) {
-      if (!r.exercise) continue;
-      total += 1;
-      for (const bp of bodyPartsByExercise.get(r.exercise.id) ?? []) counts.set(bp, (counts.get(bp) ?? 0) + 1);
-    }
-    if (counts.size === 0) return [];
-    const max = Math.max(...counts.values());
-    return [...counts].filter(([, n]) => n * 2 >= total || n === max).map(([id]) => id);
-  }
+  const zonesOf = (w: { condition_id: string | null; workout_exercises: WorkoutExerciseRow[] | null }) =>
+    seanceBodyPartIds(
+      areaByName.get(conditionName(w.condition_id) ?? ""),
+      (w.workout_exercises ?? []).filter((r) => !!r.exercise).map((r) => bodyPartsByExercise.get(r.exercise!.id) ?? []),
+      bodyParts ?? [],
+    );
 
   const seances = (mine ?? []) as unknown as OwnSeance[];
   const seanceIds = seances.map((s) => s.id);
@@ -214,7 +208,7 @@ export default async function SeancesPage({
               leadExerciseName: leadExerciseName(s.workout_exercises),
               exerciseNames: exerciseNames(s.workout_exercises),
               exerciseCount: s.workout_exercises?.length ?? 0,
-              bodyPartIds: seanceBodyPartIds(s.workout_exercises),
+              bodyPartIds: zonesOf(s),
               blockedReason: inUseReason(s.id),
             }))}
             templates={templates.map((t) => ({
@@ -225,7 +219,7 @@ export default async function SeancesPage({
               stageLabel: t.stage ? stageLabel(t.stage as InjuryStage, tStage) : undefined,
               leadExerciseName: leadExerciseName(t.workout_exercises),
               exerciseNames: exerciseNames(t.workout_exercises),
-              bodyPartIds: seanceBodyPartIds(t.workout_exercises),
+              bodyPartIds: zonesOf(t),
               hidden: hiddenIds.has(t.id),
             }))}
             duplicateSeance={duplicateSeance}

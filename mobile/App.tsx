@@ -10,9 +10,10 @@ import NetInfo from "@react-native-community/netinfo";
 import { WebView, type WebViewMessageEvent, type WebViewNavigation } from "react-native-webview";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 import { START_URL, USER_AGENT_MARK } from "./src/config";
-import { isOpeningPage, opensInApp, toSiteUrl } from "./src/links";
+import { isOpeningPage, isPassingPage, opensInApp, toSiteUrl } from "./src/links";
 import { getPushToken, notificationUrl } from "./src/push";
 import { OfflineScreen } from "./src/Screens";
+import { Opening } from "./src/Opening";
 
 // Appli EasyPhysio : le site easyphysio.fr, mêmes écrans téléphone, dans une
 // vraie appli (voir src/config.ts et README.md).
@@ -32,6 +33,13 @@ function Shell() {
   const pushToken = useRef<string | null>(null);
   const askedPush = useRef(false);
   const [opening, setOpening] = useState(false);
+  // Écran bleu d'ouverture (src/Opening.tsx) : devant la page jusqu'à ce qu'elle soit prête.
+  const [launching, setLaunching] = useState(true);
+  const [pageReady, setPageReady] = useState(false);
+  const launched = useCallback(() => setLaunching(false), []);
+  const hideLaunchImage = useCallback(() => {
+    SplashScreen.hideAsync().catch(() => {});
+  }, []);
 
   const open = useCallback((raw: string | null | undefined) => {
     const target = toSiteUrl(raw);
@@ -141,7 +149,7 @@ function Shell() {
     // aucune page, même en défilant, ne passe dessous. En bas, sur iPhone, le
     // site s'en charge (sa barre d'onglets va jusqu'au bord).
     <View style={[styles.root, { paddingTop: insets.top, paddingBottom: Platform.OS === "android" ? insets.bottom : 0 }]}>
-      <StatusBar style={blue ? "light" : "dark"} />
+      {!launching && <StatusBar style={blue ? "light" : "dark"} />}
       {/* Écran d'ouverture (bleu en haut, vert en bas) : la couleur va jusqu'aux bords. */}
       {blue && <View style={[styles.strip, { top: 0, height: insets.top, backgroundColor: "#1c398e" }]} />}
       {blue && Platform.OS === "android" && <View style={[styles.strip, { bottom: 0, height: insets.bottom, backgroundColor: "#004f3b" }]} />}
@@ -161,13 +169,15 @@ function Shell() {
           setCanGoBack(s.canGoBack);
           setOpening(isOpeningPage(s.url));
         }}
-        onLoadEnd={() => SplashScreen.hideAsync().catch(() => {})}
+        // La page de passage « Connexion en cours » reste cachée derrière l'ouverture.
+        onLoadEnd={(e) => {
+          if (!isPassingPage(e.nativeEvent.url)) setPageReady(true);
+        }}
         onContentProcessDidTerminate={reload}
         onRenderProcessGone={() => setViewKey((k) => k + 1)}
         onError={() => {
           failed.current = true;
           setOffline(true);
-          SplashScreen.hideAsync().catch(() => {});
         }}
         // Session (Clerk) conservée entre deux ouvertures de l'appli.
         sharedCookiesEnabled
@@ -190,6 +200,7 @@ function Shell() {
         style={styles.web}
       />
       {offline && <OfflineScreen onRetry={retry} />}
+      {launching && <Opening ready={pageReady || offline} onShown={hideLaunchImage} onDone={launched} />}
     </View>
   );
 }

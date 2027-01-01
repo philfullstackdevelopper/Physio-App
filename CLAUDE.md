@@ -147,6 +147,10 @@ Environment variables live in `.env.local` locally and in the Scalingo app's env
 - **« L'appli arrive bientôt » bar (Philippe, 2026-11-19)**: on phone browsers only (touch screen < 640 px, never inside the app, not during a guided séance / admin / demo), a thin fixed bar at the top with « Me prévenir » (e-mail, prefilled for signed-in users) → the existing launch waiting list `internal.waitlist` (entries after 2026-11-19 = app-launch list, role kiné/patient from the page), and a close button (remembered on the device). It disappears by itself once `APP_STORE_URL` or `PLAY_STORE_URL` is set (`components/AppComingSoonBanner.tsx`, mounted in `app/layout.tsx`).
 - `mobile/` is excluded from the site's tsconfig, eslint and the Scalingo build (`.slugignore`). Launch steps for Philippe (company D-U-N-S, Apple/Google organisation accounts, `eas init`, builds, review accounts, privacy labels): `mobile/README.md`. Logo/icons are still Expo placeholders.
 
+**App 1.0.2 (2027-01-01, Philippe: « kick off with the blue screen and the letters appearing »)**: the phone's launch image is plain blue (`#0f2a5c`, `mobile/app.json`), then `mobile/src/Opening.tsx` makes the logo and name appear while the page loads behind it. From 1.0.2 the site no longer plays its own opening (`appPlaysOwnOpening` in `lib/app/nativeApp.ts`); older versions still get `components/PatientAppOpening.tsx`. 1.0.1 (build 10) stays in Apple's review queue; 1.0.2 is submitted as an update once 1.0.1 is approved.
+
+**Body part of a séance**: always `seanceBodyPartIds` (`lib/exercise/category.ts`) — the area of its condition, never every area its exercises touch.
+
 ## 9. Working conventions
 
 - Philippe is a complete beginner to coding. Before running any command or making any non-trivial change, briefly explain what it does and why in plain language.

@@ -11,7 +11,7 @@ import PatientWelcomeGate from "@/components/PatientWelcomeGate";
 import PatientNoRecordGate from "@/components/PatientNoRecordGate";
 import { createClient } from "@/lib/supabase/server";
 import { loadPatientGate } from "@/lib/patient/patientGate";
-import { nativeAppPlatform } from "@/lib/app/nativeAppServer";
+import { nativeAppPlatform, openingMode } from "@/lib/app/nativeAppServer";
 import ClerkShell from "@/components/ClerkShell";
 
 const ONBOARDING_PATH = "/patient/onboarding";
@@ -130,11 +130,12 @@ async function PatientLayoutInner({ children }: { children: React.ReactNode }) {
   const locale = (await getLocale()) as Locale;
   // Appli mobile : aucun lien vers des offres payantes (règles d'Apple / Google).
   const inApp = !!(await nativeAppPlatform());
+  const opening = await openingMode();
 
   return (
     <div className="flex min-h-screen flex-col bg-app-bg text-ink max-sm:bg-phone-bg sm:flex-row">
       {/* Téléphone : ouverture douce de l'appli, une fois par visite. */}
-      <PatientAppOpening inApp={inApp} />
+      {opening !== "none" && <PatientAppOpening inApp={inApp} />}
       <PatientNav patientName={gate.patientName} unreadCount={unreadCount ?? 0} />
       {/* Téléphone : la marge du bas suit la vraie hauteur de la barre d'onglets,
           zone de la « home bar » des iPhone comprise (env(safe-area-inset-bottom)). */}

@@ -70,3 +70,24 @@ export function mainBodyPartId(
   }
   return best?.id ?? null;
 }
+
+/**
+ * Zone(s) du corps d'une séance, pour la choisir par zone (Philippe,
+ * 2027-01-01 : « une fois la zone choisie, seulement les séances de cette
+ * zone »). Une séance est à la zone de SA PATHOLOGIE (conditionAreaByName) :
+ * un exercice de fessiers dans une séance « Lombalgie » ne la range pas à la
+ * hanche. Sans pathologie connue : la ou les zones que travaillent au moins la
+ * moitié de ses exercices, sinon la plus représentée.
+ */
+export function seanceBodyPartIds(
+  conditionArea: string | null | undefined,
+  exerciseTags: string[][],
+  bodyParts: Pick<BodyPart, "id" | "slug" | "position">[],
+): string[] {
+  const own = conditionArea && bodyParts.find((bp) => bp.slug === conditionArea);
+  if (own) return [own.id];
+  const half = bodyParts.filter((bp) => exerciseTags.filter((tags) => tags.includes(bp.id)).length * 2 >= exerciseTags.length);
+  if (exerciseTags.length > 0 && half.length > 0) return half.map((bp) => bp.id);
+  const main = mainBodyPartId(exerciseTags, bodyParts);
+  return main ? [main] : [];
+}

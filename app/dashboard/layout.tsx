@@ -13,7 +13,7 @@ import { setInstructorStatus } from "@/lib/db/admin";
 import ClerkShell from "@/components/ClerkShell";
 import MarkOwnDevice from "@/components/MarkOwnDevice";
 import PatientAppOpening from "@/components/PatientAppOpening";
-import { nativeAppPlatform } from "@/lib/app/nativeAppServer";
+import { openingMode } from "@/lib/app/nativeAppServer";
 import { isAdminEmail } from "@/lib/admin";
 
 // The one shared gate for every /dashboard/* route: not an instructor at all
@@ -105,12 +105,12 @@ async function DashboardLayoutInner({ children }: { children: React.ReactNode })
   // Lecture impossible (null) : on garde « Mon cabinet », sans rien proposer.
   const withoutCabinet = !!cabinetRows && !cabinetRows.some((m) => m.instructor_id === user.id);
 
-  const inApp = !!(await nativeAppPlatform());
+  const opening = await openingMode();
 
   return (
     <div className="flex min-h-screen flex-col bg-app-bg text-ink max-sm:bg-phone-bg sm:flex-row">
       {/* Ouverture « EasyPhysio », dans l'appli seulement. */}
-      {inApp && <PatientAppOpening inApp />}
+      {opening === "app" && <PatientAppOpening inApp />}
       {isAdminEmail(user.email) && <MarkOwnDevice />}
       <DashboardSidebar
         instructorName={instructor.full_name ?? null}

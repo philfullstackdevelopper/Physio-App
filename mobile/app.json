@@ -4,7 +4,7 @@
     "slug": "easyphysio",
     "owner": "easyphysio-app",
     "scheme": "easyphysio",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -57,10 +57,12 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/splash-icon.png",
-          "imageWidth": 160,
-          "resizeMode": "contain",
-          "backgroundColor": "#f5f7fb"
+          "backgroundColor": "#0f2a5c",
+          "android": {
+            "image": "./assets/splash-empty.png",
+            "imageWidth": 160,
+            "backgroundColor": "#0f2a5c"
+          }
         }
       ],
       [

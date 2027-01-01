@@ -37,3 +37,6 @@ const sitePath = (url: string) => /^https?:\/\/(?:www\.)?easyphysio\.fr(\/[^?#]*
 
 /** Écran d'ouverture « Je suis kinésithérapeute / Je suis patient » (fond bleu et vert). */
 export const isOpeningPage = (url: string) => /^\/signup\/?$/.test(sitePath(url));
+
+/** Page de passage « Connexion en cours », quittée toute seule aussitôt. */
+export const isPassingPage = (url: string) => /^\/apres-connexion\/?$/.test(sitePath(url));

@@ -20,10 +20,21 @@ export function nativePlatformFromUserAgent(ua: string | null | undefined): Nati
  *  l'appli qui ouvre l'impression du téléphone, depuis la version 1.0.1. */
 export function printModeFromUserAgent(ua: string | null | undefined): "browser" | "app" | "none" {
   if (!nativePlatformFromUserAgent(ua)) return "browser";
+  return appPatchAtLeast(ua, 1) ? "app" : "none";
+}
+
+/** Version de l'appli 1.0.<patch> ou plus récente ? */
+function appPatchAtLeast(ua: string | null | undefined, patch: number): boolean {
   const v = /EasyPhysioApp\/(\d+)\.(\d+)\.(\d+)/.exec(ua ?? "");
-  if (!v) return "none";
+  if (!v) return false;
   const [a, b, c] = v.slice(1).map(Number);
-  return a > 1 || (a === 1 && (b > 0 || c >= 1)) ? "app" : "none";
+  return a > 1 || (a === 1 && (b > 0 || c >= patch));
+}
+
+/** Depuis la 1.0.2, l'appli joue elle-même l'ouverture bleue « EasyPhysio »
+ *  (mobile/src/Opening.tsx) : le site ne la rejoue pas par-dessus. */
+export function appPlaysOwnOpening(ua: string | null | undefined): boolean {
+  return !!nativePlatformFromUserAgent(ua) && appPatchAtLeast(ua, 2);
 }
 
 /** Pages du site qui gardent tout leur sens dans l'appli ; les autres (accueil,
