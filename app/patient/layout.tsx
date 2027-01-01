@@ -134,7 +134,7 @@ async function PatientLayoutInner({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col bg-app-bg text-ink max-sm:bg-phone-bg sm:flex-row">
       {/* Téléphone : ouverture douce de l'appli, une fois par visite. */}
-      <PatientAppOpening />
+      <PatientAppOpening inApp={inApp} />
       <PatientNav patientName={gate.patientName} unreadCount={unreadCount ?? 0} />
       {/* Téléphone : la marge du bas suit la vraie hauteur de la barre d'onglets,
           zone de la « home bar » des iPhone comprise (env(safe-area-inset-bottom)). */}
