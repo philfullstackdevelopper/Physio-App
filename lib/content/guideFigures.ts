@@ -231,8 +231,8 @@ export const GUIDE_FIGURES: Record<string, { fr: KeyFigure[]; en: KeyFigure[] }>
     en: [["25 MB", "maximum per message"], ["150 MB", "five 30-second videos, in the example"]],
   },
   "logiciel-exercices-kine-gratuit": {
-    fr: [["0 à 500 €", "par mois, le prix que vous fixez pour votre programme"], ["3 patients", "au maximum dans les versions gratuites de FullPhysio et Kinedo"], ["19 à 50 €", "par mois, l'abonnement courant des logiciels payants"]],
-    en: [["€0 to €500", "a month, the price you set for your programme"], ["6 clients", "the limit of Rehab Guru's free plan"], ["€19 to €50", "a month, the usual subscription for paid software"]],
+    fr: [["0 €", "pour le kiné chez EasyPhysio, sans limite de patients"], ["3 patients", "au maximum dans les versions gratuites de FullPhysio et Kinedo"], ["19 à 50 €", "par mois, l'abonnement courant des logiciels payants"]],
+    en: [["€0", "for the physio at EasyPhysio, with no patient limit"], ["6 clients", "the limit of Rehab Guru's free plan"], ["€19 to €50", "a month, the usual subscription for paid software"]],
   },
   "application-kine": {
     fr: [["4,8", "la meilleure note : Rempleo, App'Ines et FullPhysio"], ["24 décembre 2026", "notes lues sur l'App Store français"], ["31 janvier 2027", "arrêt de Kobus, l'appli de bilans"]],
