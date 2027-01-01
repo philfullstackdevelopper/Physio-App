@@ -3227,7 +3227,7 @@ export const GUIDES: Guide[] = [
         faq: [
           {
             q: "MedBridge propose-t-il un essai gratuit ?",
-            a: "Pas de la création de programmes. Sa page indique qu'on peut parcourir la bibliothèque et suivre le premier chapitre des cours, mais pas essayer le reste avant l'achat. Une offre Elite ajoute 15 épisodes de suivi à distance par poste, jusqu'au 31 décembre.",
+            a: "Pas de la création de programmes. Sa page indique qu'on peut parcourir la bibliothèque et suivre le premier chapitre des cours, mais pas essayer le reste avant l'achat.",
           },
           {
             q: "Un kiné en France peut-il acheter MedBridge ?",
@@ -3395,7 +3395,7 @@ export const GUIDES: Guide[] = [
         faq: [
           {
             q: "Does MedBridge have a free trial?",
-            a: "Not of the program builder. Its page says you can browse the library and take the first chapter of courses, but the other features cannot be tried before buying. Elite buyers get 15 free remote monitoring episodes per seat in an offer ending 31 December.",
+            a: "Not of the program builder. Its page says you can browse the library and take the first chapter of courses, but the other features cannot be tried before buying.",
           },
           {
             q: "Can I buy MedBridge outside the United States?",
