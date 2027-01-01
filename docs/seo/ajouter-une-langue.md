@@ -55,3 +55,12 @@ The variable has no effect in production.
 5. Country rules are settled (Germany: § 393 SGB V and the C5 attestation).
 6. Add the code to `READY_LOCALES` in `i18n/locales.ts`: this one line makes it public
    (switcher, addresses, sitemap, hreflang).
+
+## Spanish (1 January 2027): complete, hidden
+
+Every text, exercise and guide is on the branch `langue/espagnol`, on top of the single-price branch.
+No Spanish speaker, lawyer or physiotherapist has read it. To open it: add `es` to `READY_LOCALES`, and
+change the test « langue du navigateur : non ouverte puis anglais » which uses Spanish as its closed
+language (take `it`). Italian and Portuguese are partial drafts. Cold e-mail without consent is not
+allowed in Spain or Italy.
+Still in English on `/es/funciones`: the captions of the two patient screenshots (same in German, Dutch, Japanese).
