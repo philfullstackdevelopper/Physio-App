@@ -46,6 +46,7 @@ export default async function PricingPage() {
   const faq = FAQ.map((k) => ({ question: t(`faq.${k}.q`), answer: t(`faq.${k}.a`) }));
   const th = "py-3 pr-4 font-semibold text-slate-900 max-sm:pr-2";
   const td = "py-3 pr-4 tabular-nums max-sm:pr-2";
+  const totals = PLATFORM_OFFERS.map((o) => monthlyTotalCents(o));
 
   return (
     <ProductPage
@@ -70,6 +71,7 @@ export default async function PricingPage() {
       />
 
       <ProductSection title={t("table.title")}>
+        <p className="mt-4 leading-relaxed text-slate-700">{t("table.lead", { min: euros(Math.min(...totals)), max: euros(Math.max(...totals)) })}</p>
         <table className="mt-6 w-full border-collapse text-left leading-snug text-slate-700 max-sm:text-sm">
           <thead>
             <tr className="border-b border-slate-300 align-bottom">

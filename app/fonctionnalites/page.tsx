@@ -83,6 +83,7 @@ export default async function FeaturesPage() {
       </ProductSection>
 
       <ProductSection title={t("facts.title")}>
+        <p className="mt-4 leading-relaxed text-slate-700">{t("facts.lead")}</p>
         <table className="mt-6 w-full border-collapse text-left leading-snug">
           <tbody>
             {FACTS.map((k) => (

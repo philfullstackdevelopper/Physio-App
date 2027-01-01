@@ -54,10 +54,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...bilingual("/", homePass, "monthly", 1),
     ...bilingual("/kine", new Date("2026-12-21"), "monthly", 0.9),
-    ...bilingual("/logiciel-exercices-kine", new Date("2026-12-30"), "monthly", 0.9),
-    ...bilingual("/fonctionnalites", new Date("2026-12-23"), "monthly", 0.9),
-    ...bilingual("/tarifs", new Date("2026-12-22"), "monthly", 0.9),
-    ...bilingual("/a-propos", new Date("2026-12-23"), "monthly", 0.9),
+    ...bilingual("/logiciel-exercices-kine", new Date("2027-01-01"), "monthly", 0.9),
+    ...bilingual("/fonctionnalites", new Date("2027-01-01"), "monthly", 0.9),
+    ...bilingual("/tarifs", new Date("2027-01-01"), "monthly", 0.9),
+    ...bilingual("/a-propos", new Date("2026-12-31"), "monthly", 0.9),
     ...bilingual("/fiches-patients", new Date("2026-12-24"), "monthly", 0.7),
     ...bilingual("/presse", homePass, "monthly", 0.5),
     ...bilingual("/guides", latestGuide, "weekly", 0.8),
@@ -104,8 +104,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
-    { url: `${base}/cgu`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${base}/confidentialite`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${base}/cgu`, lastModified: new Date("2026-12-28"), changeFrequency: "yearly", priority: 0.3 },
+    { url: `${base}/confidentialite`, lastModified: new Date("2026-12-24"), changeFrequency: "yearly", priority: 0.3 },
     { url: `${base}/mentions-legales`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
   ];
 }

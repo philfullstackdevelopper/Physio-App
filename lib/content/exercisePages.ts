@@ -414,7 +414,7 @@ export const EXERCISE_PAGES: ExercisePage[] = [
       { q: "Que faire si j'ai mal aux poignets ?", a: "Appuyez-vous sur les poings ou sur les avant-bras, avec un petit coussin si besoin." },
       { q: "Bird dog ou dead bug : quelle différence ?", a: "C'est presque le même mouvement, retourné. Le bird dog se fait à quatre pattes, le dead bug sur le dos, avec le sol pour vérifier que le dos ne se creuse pas." },
     ],
-    related: ["dead-bug", "planche", "pont-fessier"],
+    related: ["dead-bug", "planche", "double-menton"],
   },
   {
     slug: "dead-bug",
@@ -495,7 +495,7 @@ export const EXERCISE_PAGES: ExercisePage[] = [
       { q: "Pourquoi je ne sens rien ?", a: "Le pied arrière est souvent trop près du mur ou tourné vers l'extérieur. Reculez-le un peu et redressez-le." },
       { q: "Peut-on étirer un mollet douloureux ?", a: "Pas sans avis après une douleur soudaine, un claquement ou un gonflement. Une douleur au mollet avec une jambe gonflée, rouge ou chaude demande un avis médical rapide." },
     ],
-    related: ["etirement-psoas", "chaise", "squat"],
+    related: ["etirement-psoas", "chaise", "etirement-trapeze"],
   },
   {
     slug: "double-menton",

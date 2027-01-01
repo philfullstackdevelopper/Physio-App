@@ -658,6 +658,7 @@
     },
     "facts": {
       "title": "Die wichtigsten Fakten",
+      "lead": "EasyPhysio ist für Physios kostenlos, läuft im Browser und speichert Gesundheitsdaten in Frankreich. Die Tabelle zeigt Preis, Inhalt und verfügbare Länder.",
       "price": "Preis für Physios",
       "priceV": "0 €, kein Abonnement, unbegrenzt viele Patienten",
       "pricePatient": "Preis für Patienten",
@@ -714,8 +715,8 @@
   },
   "productPricing": {
     "_review": "Übersetzungsentwurf: Abrechnungsformulierungen müssen geprüft werden",
-    "metaTitle": "EasyPhysio Preise 2026: für Physios kostenlos",
-    "metaDescription": "0 € für Physios, kein Abonnement, unbegrenzt viele Patienten. Was der Patient je Angebot zahlt und was der Physio erhält. Aktuelle Preise 2026 in Euro.",
+    "metaTitle": "EasyPhysio Preise 2027: für Physios kostenlos",
+    "metaDescription": "0 € für Physios, kein Abonnement, unbegrenzt viele Patienten. Was der Patient je Angebot zahlt und was der Physio erhält. Aktuelle Preise 2027 in Euro.",
     "title": "Was kostet EasyPhysio?",
     "answer": "EasyPhysio ist für Physios kostenlos: 0 €, kein Abonnement, unbegrenzt viele Patienten. Der Patient zahlt den Zugang, je nach Bindung {low} bis {high} € pro Monat, plus das Programm seines Physios zu dem Preis, den dieser festlegt (standardmäßig {kine} €).",
     "pilot": "Aktuelles Angebot: erster Monat gratis für jeden Patienten, der bis {date} startet, jederzeit kündbar. Die Preise unten gelten danach.",
@@ -724,6 +725,7 @@
     "updated": "Preise geprüft am {date}",
     "table": {
       "title": "Was zahlt der Patient?",
+      "lead": "Zwischen {min} € und {max} € in einem Monat, in dem der Physio das Programm aktualisiert, je nach gewählter Bindung. In den anderen Monaten zahlt der Patient nur den App-Zugang.",
       "offer": "Angebot",
       "access": "App-Zugang",
       "programme": "Programm des Physios",

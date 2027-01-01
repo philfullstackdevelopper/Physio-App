@@ -653,6 +653,7 @@
     },
     "facts": {
       "title": "L'essentiel en un tableau",
+      "lead": "EasyPhysio est gratuit pour le kiné, marche dans le navigateur et garde les données de santé en France. Le tableau donne le prix, le contenu et les pays ouverts.",
       "price": "Prix pour le kiné",
       "priceV": "0 €, sans abonnement ni limite de patients",
       "pricePatient": "Prix pour le patient",
@@ -708,7 +709,7 @@
     }
   },
   "productPricing": {
-    "metaTitle": "Tarifs EasyPhysio 2026 : gratuit pour le kiné",
+    "metaTitle": "Tarifs EasyPhysio 2027 : gratuit pour le kiné",
     "metaDescription": "0 € pour le kiné, sans abonnement ni limite de patients. Ce que paie le patient, offre par offre, et ce que touche le kiné. Prix en euros, tenus à jour.",
     "title": "Combien coûte EasyPhysio ?",
     "answer": "EasyPhysio est gratuit pour le kiné : 0 €, sans abonnement ni limite de patients. Le patient paie son accès, {low} € à {high} € par mois selon l'engagement, plus le programme de son kiné, au prix que celui-ci fixe ({kine} € par défaut).",
@@ -718,6 +719,7 @@
     "updated": "Prix vérifiés le {date}",
     "table": {
       "title": "Que paie le patient ?",
+      "lead": "Entre {min} € et {max} € par mois les mois où le kiné met le programme à jour, selon la durée d'engagement choisie. Les autres mois, le patient paie seulement l'accès à l'appli.",
       "offer": "Offre",
       "access": "Accès à l'appli",
       "programme": "Programme du kiné",
@@ -961,7 +963,7 @@
     "free": {
       "title": "Pourquoi est-ce gratuit pour le kiné ?",
       "body": "Parce que c'est le patient qui paie. Après {trial} jours d'essai, il paie {low} € à {high} € par mois à EasyPhysio pour l'accès. Le programme du kiné s'ajoute les mois où vous le mettez à jour, au prix que vous fixez : {kine} € par défaut, zéro si vous préférez. Cette somme va sur votre compte, sans commission.",
-      "body2": "Ce choix ne convient pas à tous les cabinets. Si vos patients ne peuvent pas payer, un logiciel payé par le kiné sera plus adapté. Voir [le détail des tarifs](/tarifs)."
+      "body2": "Ce choix ne convient pas à tous les cabinets. Si vos patients ne peuvent pas payer, un logiciel payé par le kiné sera plus adapté. Voir [le détail des tarifs](/tarifs) et [les autres logiciels d'exercices gratuits](/guides/logiciel-exercices-kine-gratuit), avec leurs limites."
     },
     "compare": {
       "title": "EasyPhysio et les autres logiciels d'exercices",

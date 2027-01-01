@@ -123,7 +123,11 @@ export default async function Home() {
                 « page générée ». */}
             <div className="flex flex-col-reverse">
             <p className="mt-3 text-base font-medium text-slate-900 animate-[fadeInUp_0.6s_ease-out_both] max-sm:mt-2 max-sm:text-[15px] sm:mt-4 lg:short:mt-3 phone-land:mt-1.5 phone-land:text-xs">
-              {t("heroEyebrow")}
+              {/* Lien vers la page du logiciel (playbook, 2027-01-01) : l'accueil n'y
+                  menait que par le menu et le pied de page. Même apparence. */}
+              {locale === "fr" || locale === "en" ? (
+                <Link href={localizedHref("/logiciel-exercices-kine", locale)} className="underline-offset-4 hover:underline">{t("heroEyebrow")}</Link>
+              ) : t("heroEyebrow")}
             </p>
             <h1 className="font-display animate-[fadeInUp_0.6s_ease-out_both] text-3xl font-semibold leading-[1.1] tracking-tight text-slate-900 sm:text-[2.6rem] lg:text-[2.75rem] lg:short:text-[2.3rem] phone-land:text-[1.6rem]">
               {/* La réponse que tout kiné a entendue, puis ce que l'appli change. */}

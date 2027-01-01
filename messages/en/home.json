@@ -658,6 +658,7 @@
     },
     "facts": {
       "title": "Key facts",
+      "lead": "EasyPhysio is free for the therapist, runs in the browser and keeps health data in France. The table gives the price, the content and the countries covered.",
       "price": "Price for the therapist",
       "priceV": "€0, no subscription, unlimited patients",
       "pricePatient": "Price for the patient",
@@ -714,7 +715,7 @@
   },
   "productPricing": {
     "_review": "Draft translation: billing wording needs human review",
-    "metaTitle": "EasyPhysio pricing 2026: free for physiotherapists",
+    "metaTitle": "EasyPhysio pricing 2027: free for physiotherapists",
     "metaDescription": "€0 for the physio, no subscription, unlimited patients. What the patient pays under each plan, and what the physio receives. Up-to-date prices in euros.",
     "title": "How much does EasyPhysio cost?",
     "answer": "EasyPhysio is free for physiotherapists: €0, no subscription, unlimited patients. The patient pays for access, €{low} to €{high} a month depending on commitment, plus their physio's programme, at the price the physio sets (€{kine} by default).",
@@ -724,6 +725,7 @@
     "updated": "Prices checked on {date}",
     "table": {
       "title": "What does the patient pay?",
+      "lead": "Between €{min} and €{max} in a month when the physio updates the programme, depending on the commitment chosen. In other months the patient pays for app access only.",
       "offer": "Plan",
       "access": "App access",
       "programme": "Physio's programme",
@@ -969,7 +971,7 @@
     "free": {
       "title": "Why is it free for the therapist?",
       "body": "Because the patient pays. After a {trial}-day trial they pay EasyPhysio €{low} to €{high} a month for access. Your programme is added in the months when you update it, at the price you set: €{kine} by default, or zero. That money goes to your account with no commission.",
-      "body2": "This doesn't suit every practice. If your patients can't pay, software paid by the clinic is a better fit. See [full pricing](/tarifs). Prices are in euros and are lower in some countries."
+      "body2": "This doesn't suit every practice. If your patients can't pay, software paid by the clinic is a better fit. See [full pricing](/tarifs) and [other free exercise software](/guides/logiciel-exercices-kine-gratuit) with its limits. Prices are in euros and are lower in some countries."
     },
     "compare": {
       "title": "EasyPhysio and other exercise software",
