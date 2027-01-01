@@ -1,0 +1,387 @@
+{
+  "actionDisabled": "Anteprima: azione disattivata.",
+  "meta": {
+    "entry": "Prova la demo",
+    "entryDescription": "Prova EasyPhysio gratis, senza iscrizione: lo spazio fisioterapista e lo spazio paziente con pazienti fittizi. Non viene salvato nulla.",
+    "kine": "Demo · spazio fisioterapista",
+    "patient": "Demo · spazio paziente",
+    "previewHome": "Anteprima della home paziente",
+    "previewMessages": "Anteprima dei messaggi del paziente",
+    "previewKine": "Anteprima del pannello fisioterapista",
+    "previewPatient": "Anteprima delle schermate paziente"
+  },
+  "entry": {
+    "intro": "EasyPhysio è un'app per seguire gli esercizi di riabilitazione tra una seduta di fisioterapia e l'altra, gratuita per il fisioterapista. Questa demo funziona senza iscrizione: lo spazio del fisioterapista (elenco pazienti, cronologia del monitoraggio, adattamento di una seduta, messaggi) e lo spazio del paziente (programma della settimana, seduta guidata con video, dolore segnalato dopo la seduta). I pazienti sono fittizi e non viene salvato nulla.",
+    "homeAria": "Home di EasyPhysio",
+    "kineTitle": "fisioterapisti",
+    "kineText": "I tuoi pazienti, la cronologia di ciascuno, l'adattamento di una seduta e i messaggi.",
+    "patientTitle": "pazienti",
+    "patientText": "Il programma della settimana, la seduta guidata e i progressi.",
+    "footer": "Demo con pazienti fittizi: non serve un account, non viene salvato nulla.",
+    "back": "Torna alla home"
+  },
+  "shell": {
+    "toastIntro": "Demo con dati di esempio: non viene salvato nulla.",
+    "unavailable": "Questa schermata non è disponibile nella demo.",
+    "nothingSaved": "Nella demo non viene salvato nulla.",
+    "guideTitle": "Guida della demo",
+    "guideSubtitle": "Spazio {side, select, kine {fisioterapista} other {paziente}} · dati di esempio, non viene salvato nulla.",
+    "collapseGuide": "Riduci la guida",
+    "nextScreen": "Schermata successiva: {title}",
+    "seeOtherSide": "Vedi lo spazio {side, select, kine {fisioterapista} other {paziente}}",
+    "exit": "Esci dalla demo",
+    "closeGuide": "Chiudi la guida",
+    "guideButton": "Guida della demo · {side, select, kine {fisioterapista} other {paziente}}",
+    "tour": {
+      "kine": {
+        "accueil": {
+          "title": "Pannello",
+          "hint": "Chi sta andando bene, chi va controllato."
+        },
+        "patients": {
+          "title": "I miei pazienti",
+          "hint": "Tutti i tuoi pazienti, in ordine."
+        },
+        "fiche": {
+          "title": "La scheda di un paziente",
+          "hint": "La sua cronologia settimana per settimana. Prova «Adatta / cambia la seduta»."
+        },
+        "revenus": {
+          "title": "Monitoraggio e fatturazione",
+          "hint": "I tuoi pazienti abbonati e i tuoi onorari: 6 € per paziente al mese.",
+          "hintPilot": "Fase pilota: accesso gratuito per i tuoi pazienti; il tuo prezzo si applicherà dopo."
+        },
+        "seances": {
+          "title": "Le mie sedute",
+          "hint": "Le tue sedute e la libreria di esercizi."
+        },
+        "exercices": {
+          "title": "I miei esercizi",
+          "hint": "Gli esercizi filmati. Prova «Crea un esercizio»."
+        },
+        "messages": {
+          "title": "Messaggi",
+          "hint": "Le tue conversazioni con i pazienti."
+        }
+      },
+      "patient": {
+        "accueil": {
+          "title": "Home",
+          "hint": "Il programma della settimana in un colpo d'occhio."
+        },
+        "seance": {
+          "title": "La seduta guidata",
+          "hint": "Esercizi guidati, uno alla volta."
+        },
+        "progres": {
+          "title": "I miei progressi",
+          "hint": "La cronologia e l'andamento del dolore."
+        },
+        "messages": {
+          "title": "Messaggi",
+          "hint": "Scrivi al tuo fisioterapista."
+        },
+        "suivi": {
+          "title": "L'abbonamento",
+          "hint": "Una prova di 10 giorni, poi l'accesso all'app e il programma del tuo fisioterapista.",
+          "hintPilot": "Accesso gratuito durante la fase pilota, poi le offerte normali."
+        }
+      }
+    },
+    "signup": "Crea il mio account gratuito",
+    "guideShort": "Guida"
+  },
+  "kinePreview": {
+    "iframeTitle": "Demo dello spazio fisioterapista, provala",
+    "hint": "Tocca lo schermo per provare: non viene salvato nulla."
+  },
+  "phone": {
+    "tabHome": "Home",
+    "tabProgress": "Progressi",
+    "tabMessages": "Messaggi",
+    "tabSettings": "Impostazioni",
+    "hello": "Ciao {name}",
+    "homeDate": "Mercoledì 7 ottobre",
+    "week": "Settimana {n}",
+    "workoutName": "Rinforzo total body, livello 2",
+    "workoutSubtitle": "2 sedute da fare · circa 20 minuti",
+    "sessionsCount": "1/3 sedute",
+    "seeProgramme": "Vedi il mio programma",
+    "youAreHere": "Sei qui",
+    "weekRange": "(5 ott – 11 ott)",
+    "sessionsDone": "Sedute fatte",
+    "dayLetters": "LMMGVSD",
+    "weekShort": "Sett",
+    "nextWeekStart": "(12 ott",
+    "myProgramme": "Il mio programma",
+    "currentSession": "Seduta in corso",
+    "workoutNameShort": "Rinforzo total body, liv. 2",
+    "thisWeek": "1 / 3 questa settimana · 20 min",
+    "yourExercises": "I tuoi esercizi",
+    "startSession": "Inizia questa seduta",
+    "videoLabel": "Video dimostrativo: {name}",
+    "quit": "Esci",
+    "exerciseN": "Esercizio {n}",
+    "pallofInstructions": "Elastico fissato di lato: spingi le mani in avanti senza far ruotare il busto, poi riportale indietro.",
+    "setsReps": "3 serie · 12 ripetizioni",
+    "doneExercise": "Ho finito questo esercizio",
+    "exercises": {
+      "pallof": "Pallof press",
+      "bridge": "Ponte per i glutei",
+      "coreBracing": "Attivazione del core",
+      "quadruped": "Quadrupedia"
+    }
+  },
+  "journey": {
+    "captions": {
+      "list": "1. L'elenco dei pazienti.",
+      "fiche": "2. La scheda di Marc.",
+      "week": "3. La settimana, giorno per giorno.",
+      "adjust": "4. Adatta la seduta.",
+      "done": "Fatto.",
+      "painSignal": "Marc ha segnalato un dolore di 7/10 nell'ultima seduta.",
+      "opensMarc": "Il fisioterapista apre la scheda di Marc.",
+      "ficheIntro": "Dolore, aderenza, ultima seduta e il suo programma settimana per settimana.",
+      "weekRed": "La settimana corrente è in rosso: il fisioterapista la apre.",
+      "highPainWed": "Mercoledì: dolore forte durante la seduta.",
+      "clicksAdjust": "Il fisioterapista clicca su «Adatta / cambia la seduta».",
+      "adjustIntro": "Un esercizio da togliere, un altro da aggiungere, solo per Marc.",
+      "squatToRemove": "Lo squat assistito era troppo doloroso: clicca per toglierlo.",
+      "squatRemoved": "Lo squat assistito era troppo doloroso: tolto.",
+      "clickBridge": "Clicca su «Ponte per i glutei» per aggiungerlo al suo posto.",
+      "bridgeReplaces": "Il ponte per i glutei sostituisce lo squat assistito.",
+      "clickSave": "Il fisioterapista clicca su «Salva le modifiche».",
+      "notified": "Marc viene avvisato e vede la seduta aggiornata al prossimo accesso."
+    },
+    "exercises": {
+      "kneeExt": "Estensione del ginocchio da seduto",
+      "stepUp": "Step-up",
+      "squat": "Squat assistito",
+      "splitSquat": "Affondo statico",
+      "bridge": "Ponte per i glutei",
+      "hamCurl": "Curl dei femorali in piedi"
+    },
+    "rows": {
+      "gonarthrosis": "Artrosi del ginocchio",
+      "shoulderTendinopathy": "Tendinopatia della spalla",
+      "chronicLowBack": "Lombalgia cronica",
+      "ankleSprain": "Distorsione della caviglia",
+      "today": "Oggi",
+      "daysAgo4": "4 giorni fa",
+      "yesterday": "Ieri",
+      "pain7": "Dolore segnalato 7/10",
+      "lastSession4": "Ultima seduta fatta 4 giorni fa",
+      "upToDate": "In regola"
+    },
+    "sidebar": {
+      "dashboard": "Pannello",
+      "patients": "I miei pazienti",
+      "messages": "Messaggi",
+      "sessions": "Le mie sedute",
+      "exercises": "I miei esercizi",
+      "billing": "Monitoraggio e fatturazione"
+    },
+    "physiotherapist": "Fisioterapista",
+    "exitDemo": "Esci dalla demo",
+    "pain": "Dolore",
+    "painUp": "↑ 2 dalla seduta precedente",
+    "adherence": "Aderenza",
+    "good": "Buona",
+    "lastSession": "Ultima seduta",
+    "manage": "Gestisci",
+    "days": {
+      "mon": "Lunedì",
+      "tue": "Martedì",
+      "wed": "Mercoledì",
+      "thu": "Giovedì",
+      "fri": "Venerdì",
+      "sat": "Sabato",
+      "sun": "Domenica"
+    },
+    "dayLabels": {
+      "done": "Fatta",
+      "notDone": "Non fatta",
+      "highPain": "Dolore forte"
+    },
+    "weekRange": "{from} – {to} set",
+    "dateSept": "{d} set",
+    "bodyParts": {
+      "knee": "Ginocchio",
+      "hip": "Anca",
+      "ankle": "Caviglia",
+      "back": "Schiena",
+      "shoulder": "Spalla",
+      "neck": "Collo"
+    },
+    "thisWeek": "Questa settimana",
+    "weekN": "Settimana {n}",
+    "badge": "Demo interattiva",
+    "patientsSubtitle": "Segui tutti i tuoi pazienti e intervieni con pochi clic.",
+    "addPatient": "Aggiungi paziente",
+    "searchPatient": "Cerca un paziente…",
+    "segAll": "Tutti (4)",
+    "segWatch": "Da controllare (2)",
+    "segUpToDate": "In regola (2)",
+    "segLapsed": "Non pagano più (0)",
+    "filters": "Filtri",
+    "colPatient": "Paziente",
+    "colPhase": "Fase",
+    "colSignal": "Segnale",
+    "phaseN": "Fase {n}",
+    "colSessions": "Sedute",
+    "headerAdjust": "Adatta la seduta",
+    "headerWrite": "Scrivi a {name}",
+    "weekDoneOf": "/ {target} questa sett.",
+    "backToList": "Torna all'elenco",
+    "programmeTitle": "Programma, settimana per settimana",
+    "programmeHint": "Clicca su una settimana per vederla giorno per giorno e cambiare la seduta.",
+    "adjustedNotice": "Seduta adattata, il paziente è stato avvisato.",
+    "notifyWhatsapp": "Avvisa su WhatsApp",
+    "allWeeks": "Tutte le settimane",
+    "sessionThisWeek": "Seduta di questa settimana",
+    "seanceName": "Ginocchio, avvio",
+    "adjustOrChange": "Adatta / cambia la seduta",
+    "adjustTitle": "Adatta la seduta",
+    "adjustSubtitle": "{seance} · solo per {name}",
+    "changeSession": "Cambia seduta",
+    "currentSessionTitle": "Seduta in corso",
+    "exerciseCount": "{n} esercizi",
+    "clickToRemove": "Clicca su un esercizio per toglierlo.",
+    "toRemove": "Da togliere",
+    "added": "Aggiunto",
+    "addExercise": "Aggiungi un esercizio",
+    "searchExercise": "Cerca un esercizio…",
+    "removeSession": "Togli questa seduta",
+    "oneRemoved": "1 tolto",
+    "oneAdded": "1 aggiunto",
+    "cancel": "Annulla",
+    "saveChanges": "Salva le modifiche"
+  },
+  "patientMessages": {
+    "title": "Messaggi",
+    "subtitle": "Scrivi a {name}.",
+    "yourPhysio": "Il tuo fisioterapista",
+    "placeholder": "Scrivi a {name}…",
+    "m1": "Ciao Léa,\n\necco il tuo nuovo programma per questa settimana. Se hai domande, scrivimi pure!",
+    "m2": "Perfetto, grazie! Lo guardo subito.",
+    "m3": "Come ti senti dopo la seduta di ieri?",
+    "m4": "Molto bene, un po' di indolenzimento ma tutto a posto!",
+    "m5": "Ottimo, è normale! Manteniamo lo stesso ritmo questa settimana."
+  },
+  "samples": {
+    "_review": "Bozza di traduzione: le istruzioni degli esercizi di esempio vanno riviste dal fisioterapista partner prima del lancio",
+    "homeSubtitle": "2 sedute da fare · circa 20 minuti",
+    "homeCta": "Inizia la seduta di oggi",
+    "conditions": {
+      "lowBack": "Lombalgia cronica",
+      "kneeReplacement": "Protesi di ginocchio",
+      "painfulShoulder": "Spalla dolorosa"
+    },
+    "kineMessages": {
+      "m1": "Ciao, dopo la seduta di ieri il ginocchio mi faceva più male, è normale?",
+      "m2": "Ricordati di mettere il ghiaccio dopo ogni seduta.",
+      "m3": "Grazie per il nuovo programma!",
+      "m4": "Ricomincio domani, ero via.",
+      "m5": "Molto bene, continua così."
+    },
+    "bodyParts": {
+      "genou": "Ginocchio e gamba",
+      "dos": "Schiena e zona lombare",
+      "epaule": "Spalla",
+      "hanche": "Anca e glutei",
+      "cheville": "Caviglia e piede",
+      "cervicales": "Collo",
+      "poignet": "Polso, mano e gomito",
+      "tronc": "Core e addominali",
+      "equilibre": "Equilibrio e generale"
+    },
+    "exerciseInstructions": {
+      "quadSet": "Sdraiati sulla schiena, gambe distese e appoggiate a terra. Senza muovere la gamba, contrai con forza il muscolo della coscia premendo il retro del ginocchio contro il pavimento, mantieni qualche secondo, poi rilassa.",
+      "heelSlide": "Sdraiati sulla schiena, gambe distese. Fai scivolare lentamente il tallone verso il gluteo, piegando il ginocchio il più possibile senza dolore forte, poi distendi di nuovo la gamba.",
+      "straightLegRaise": "Sdraiati sulla schiena, appoggiato sugli avambracci. Blocca il ginocchio contraendo la coscia, solleva la gamba tesa fino a circa 45°, poi abbassala lentamente.",
+      "terminalKneeExt": "In piedi, elastico dietro il ginocchio anteriore, fissato davanti a te. Parti con il ginocchio leggermente piegato, poi distendilo completamente spingendo contro l'elastico.",
+      "bodyweightSquat": "In piedi, piedi alla larghezza delle anche. Scendi portando il bacino indietro, con le ginocchia in linea con i piedi, poi risali spingendo sui talloni.",
+      "wallSit": "Con la schiena contro il muro, scivola fino a un'altezza che resti comoda per il ginocchio e mantieni la posizione respirando con calma.",
+      "gluteBridge": "Sdraiati sulla schiena, ginocchia piegate, piedi a terra. Solleva il bacino contraendo i glutei, poi scendi lentamente.",
+      "bandedClamshell": "Sdraiati sul fianco, elastico appena sopra le ginocchia, ginocchia piegate e piedi uniti. Apri il ginocchio in alto senza ruotare il bacino, poi richiudilo lentamente.",
+      "deadBug": "Sdraiati sulla schiena, braccia tese verso il soffitto, anche e ginocchia a 90°. Distendi lentamente un braccio e la gamba opposta senza staccare la zona lombare, poi torna e cambia lato.",
+      "birdDog": "In quadrupedia, schiena piatta. Distendi un braccio in avanti e la gamba opposta indietro senza inarcare la schiena, poi torna e cambia lato.",
+      "catCow": "In quadrupedia. Incurva la schiena verso il soffitto portando il mento al petto, poi inarcala dolcemente sollevando la testa. Alterna lentamente.",
+      "codman": "Piegati in avanti con una mano su un tavolo, l'altro braccio lasciato andare. Lascialo oscillare dolcemente come un pendolo.",
+      "bandExternalRotation": "Gomito piegato a 90° e aderente al fianco, elastico in mano. Ruota l'avambraccio verso l'esterno senza staccare il gomito, poi torna lentamente.",
+      "wallSlides": "Di fronte al muro, avambracci appoggiati. Falli scivolare verso l'alto tenendo basse le spalle, poi abbassali.",
+      "chinTuck": "Siediti ben dritto. Ritrai il mento portando la testa dritta all'indietro, come per fare il doppio mento, e mantieni qualche secondo.",
+      "singleLegCalfRaise": "In piedi su una gamba, una mano appoggiata al muro. Sali sulla punta del piede il più in alto possibile, poi scendi lentamente.",
+      "plank": "Appoggiati sugli avambracci e sulle punte dei piedi, corpo allineato dalle caviglie alla testa. Mantieni la posizione respirando.",
+      "singleLegStance": "In piedi, mani sui fianchi. Solleva un piede e resta in equilibrio sull'altra gamba, con il ginocchio leggermente sbloccato."
+    },
+    "seances": {
+      "kneeGentle": "Ginocchio, rinforzo dolce",
+      "lowBackMorning": "Zona lombare, mobilità del mattino",
+      "shoulderReturn": "Spalla, ritorno al movimento",
+      "kneePhase1": "Ginocchio, fase 1",
+      "kneePhase2": "Ginocchio, fase 2",
+      "kneeReturnToSport": "Ginocchio, ritorno allo sport",
+      "lowBackCore": "Zona lombare, core dolce",
+      "lowBackPhase1": "Lombalgia, fase 1",
+      "lowBackPhase2": "Lombalgia, fase 2",
+      "kneePhase1B": "Ginocchio, fase 1 · B"
+    },
+    "painOnWaking": "Dolore al risveglio",
+    "lastNone": "Nessuna",
+    "today": "Oggi",
+    "yesterday": "Ieri",
+    "daysAgo": "{n} giorni fa",
+    "workoutDescription": "Rinforzo progressivo, senza dolore.",
+    "adherenceGood": "Buona",
+    "adherenceAverage": "Discreta",
+    "adherenceLow": "Bassa",
+    "lastSessionDetail": "20 min · 4 esercizi",
+    "exerciseCount": "{n} esercizi",
+    "myExercises": "I miei esercizi",
+    "highPain": "Dolore forte",
+    "highPainDetail": "Dolore {score}/10 segnalato di recente.",
+    "patientInstructions": {
+      "gluteBridge": "Sdraiati sulla schiena, ginocchia piegate, solleva il bacino contraendo i glutei, poi scendi lentamente.",
+      "bodyweightSquat": "In piedi, piedi alla larghezza delle anche, piega dolcemente le ginocchia senza farle superare le punte dei piedi.",
+      "straightLegRaise": "Sdraiati sulla schiena, appoggiato sugli avambracci, l'altra gamba distesa a terra. Contrai la coscia per bloccare il ginocchio, poi solleva la gamba tesa fino a circa 45° senza piegarlo. Abbassala lentamente.",
+      "terminalKneeExt": "In piedi, un piede davanti all'altro, elastico dietro il ginocchio anteriore e fissato davanti a te all'altezza del ginocchio. Parti con il ginocchio leggermente piegato, poi distendilo completamente spingendo contro l'elastico. Torna lentamente."
+    },
+    "kneeL2": "Rinforzo del ginocchio, livello 2",
+    "kneeL2Description": "Rinforzo dolce di quadricipiti e glutei.",
+    "kneeLeg": "Ginocchio / gamba",
+    "info": {
+      "zonesLabel": "Zone su cui lavori",
+      "zones": "Ginocchio / gamba, Anca / glutei",
+      "stageLabel": "Fase di recupero",
+      "stage": "Fase intermedia, ripresa graduale",
+      "progressLabel": "A che punto sei con la riabilitazione",
+      "progress": "Cammino senza stampelle da due settimane, ho ancora un po' di difficoltà sulle scale.",
+      "historyLabel": "Cosa è successo",
+      "history": "Protesi al ginocchio destro due mesi fa.",
+      "birthLabel": "Data di nascita",
+      "birth": "14 marzo 1962",
+      "sizeLabel": "Altezza / peso",
+      "activityLabel": "Livello di attività",
+      "activity": "Moderato (attività regolare)",
+      "equipmentLabel": "Attrezzatura disponibile",
+      "equipment": "Tappetino, elastico, sedia"
+    },
+    "historyDate": "Lunedì 28 settembre alle 18:15",
+    "historyNotes": "Un po' rigido all'inizio, meglio alla fine.",
+    "programmeTip": "Una seduta breve e regolare vale più di una lunga ogni tanto.",
+    "contribExercises": {
+      "lateralStepUp": "Step-up controllato",
+      "reverseLunge": "Affondo indietro controllato",
+      "singleLegBridgeBand": "Ponte per i glutei su una gamba con elastico",
+      "quadrupedThoracicRotation": "Rotazione toracica in quadrupedia"
+    },
+    "plans": {
+      "plan_1m": "Senza vincolo"
+    },
+    "freeTrial": "Prova gratuita",
+    "contributorTitle": "Collaboratore EasyPhysio",
+    "followUpLine": "3 mesi · si rinnova il 4 febbraio",
+    "backHome": "Home"
+  }
+}

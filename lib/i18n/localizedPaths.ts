@@ -126,6 +126,9 @@ const CORE_PAGES = ["/", "/fonctionnalites", "/tarifs", "/a-propos"];
 const LOCAL_SLUGS: Partial<Record<Locale, Record<string, string>>> = {
   de: { "/fonctionnalites": "/funktionen", "/tarifs": "/preise", "/a-propos": "/ueber-uns" },
   nl: { "/fonctionnalites": "/functies", "/tarifs": "/prijzen", "/a-propos": "/over-ons" },
+  es: { "/fonctionnalites": "/funciones", "/tarifs": "/precios", "/a-propos": "/quienes-somos", "/fiches-patients": "/hojas-para-pacientes-fisioterapia" },
+  it: { "/fonctionnalites": "/funzionalita", "/tarifs": "/prezzi", "/a-propos": "/chi-siamo", "/fiches-patients": "/schede-per-pazienti-fisioterapia" },
+  pt: { "/fonctionnalites": "/funcionalidades", "/tarifs": "/precos", "/a-propos": "/quem-somos", "/fiches-patients": "/fichas-para-pacientes-fisioterapia" },
 };
 
 /** Guide qu'une langue a écrit pour elle-même et qui remplace la version
@@ -133,6 +136,11 @@ const LOCAL_SLUGS: Partial<Record<Locale, Record<string, string>>> = {
 const LOCAL_EQUIVALENTS: Partial<Record<Locale, Record<string, string>>> = {
   ja: { "/guides/comparatif-logiciel-exercices-kine": "/jishutore-app-hikaku" },
 };
+
+/** Pages principales d'une langue : les fiches à imprimer n'en font partie que
+ *  là où elles ont été traduites (une adresse dans LOCAL_SLUGS). */
+const corePages = (locale: Locale) =>
+  LOCAL_SLUGS[locale]?.["/fiches-patients"] ? [...CORE_PAGES, "/fiches-patients"] : CORE_PAGES;
 
 const isExtra = (locale: string): locale is Locale =>
   locale !== "fr" && locale !== "en" && (VISIBLE_LOCALES as readonly string[]).includes(locale);
@@ -148,7 +156,7 @@ const localCoreHref = (frPath: string, locale: Locale) =>
 export function stripLocalPrefix(path: string): { locale: Locale; inner: string; core: boolean } | null {
   const [, locale, slug, ...rest] = path.split("/");
   if (!locale || !isExtra(locale) || rest.length > 0) return null;
-  const core = CORE_PAGES.find((p) => localCoreHref(p, locale) === path);
+  const core = corePages(locale).find((p) => localCoreHref(p, locale) === path);
   if (core) return { locale, inner: core, core: true };
   return slug ? { locale, inner: `/local/${locale}/${slug}`, core: false } : null;
 }
@@ -170,7 +178,7 @@ export function localizedHref(href: string, locale: Locale | string): string {
   if (!isLocalizablePath(path)) return href;
   // La démo n'a que deux adresses ; les autres langues y suivent le cookie.
   if (path === "/demo" && isExtra(locale)) return href;
-  if (isExtra(locale) && CORE_PAGES.includes(path)) return localCoreHref(path, locale) + hash;
+  if (isExtra(locale) && corePages(locale).includes(path)) return localCoreHref(path, locale) + hash;
   const own = isExtra(locale) ? LOCAL_EQUIVALENTS[locale]?.[path] : undefined;
   if (own) return `/${locale}${own}${hash}`;
   return (path === "/" ? EN_PREFIX : `${EN_PREFIX}${EN_SLUGS[path] ?? path}`) + hash;
@@ -187,7 +195,7 @@ export function switchLocalePath(currentPath: string, target: Locale): string | 
   if (!inner) return null;
   if (inner === "/demo" && isExtra(target)) return "/demo";
   // Guides, etc. n'existent pas dans les autres langues : leur accueil.
-  if (isExtra(target) && !CORE_PAGES.includes(inner)) return `/${target}`;
+  if (isExtra(target) && !corePages(target).includes(inner)) return `/${target}`;
   return localizedHref(inner, target);
 }
 
@@ -198,9 +206,11 @@ export function switchLocalePath(currentPath: string, target: Locale): string | 
 export function bilingualAlternates(frPath: string, locale: Locale | string) {
   const fr = `${siteConfig.url}${frPath === "/" ? "/" : frPath}`;
   const en = `${siteConfig.url}${localizedHref(frPath, "en")}`;
-  const extra = CORE_PAGES.includes(frPath)
-    ? Object.fromEntries(VISIBLE_LOCALES.filter(isExtra).map((l) => [l, `${siteConfig.url}${localCoreHref(frPath, l)}`]))
-    : {};
+  const extra = Object.fromEntries(
+    VISIBLE_LOCALES.filter(isExtra)
+      .filter((l) => corePages(l).includes(frPath))
+      .map((l) => [l, `${siteConfig.url}${localCoreHref(frPath, l)}`]),
+  );
   return {
     canonical: locale === "fr" ? fr : (extra[locale] ?? en),
     // Visiteur dont la langue n'est ni le français ni l'anglais : anglais.

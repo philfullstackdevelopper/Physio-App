@@ -80,6 +80,12 @@ const NL_CODE_HINT = "Voer de code uit je e-mail in. Niets ontvangen? Kijk in Re
 const DE_CODE_HINT = "Geben Sie den Code aus unserer E-Mail ein. Nichts erhalten? Sehen Sie unter \u201eWerbung\u201c oder im Spam-Ordner nach.";
 const de = official(deDE);
 
+// Ajoute le conseil « regardez dans les spams » à un pack officiel.
+const withCodeHint = (pack: Loc, hint: string): Loc => ({
+  ...pack,
+  signUp: { ...pack.signUp, emailCode: { ...pack.signUp?.emailCode, formSubtitle: hint } },
+  signIn: { ...pack.signIn, emailCode: { ...pack.signIn?.emailCode, subtitle: hint } },
+});
 export const easyPhysioOthers = {
   de: {
     ...de,
@@ -93,9 +99,9 @@ export const easyPhysioOthers = {
     signUp: { ...nl.signUp, emailCode: { ...nl.signUp?.emailCode, formSubtitle: NL_CODE_HINT } },
     signIn: { ...nl.signIn, emailCode: { ...nl.signIn?.emailCode, subtitle: NL_CODE_HINT } },
   },
-  es: official(esES),
-  it: official(itIT),
-  pt: official(ptPT),
+  es: withCodeHint(official(esES), "Introduce el código que te hemos enviado por correo. ¿No llega? Mira en «Promociones» o en spam."),
+  it: withCodeHint(official(itIT), "Inserisci il codice che ti abbiamo inviato via e-mail. Non arriva? Controlla «Promozioni» o lo spam."),
+  pt: withCodeHint(official(ptPT), "Introduza o código que enviámos por e-mail. Não chegou? Veja em «Promoções» ou no spam."),
   ja: easyPhysioJA,
   ko: official(koKR),
   zh: official(zhTW),

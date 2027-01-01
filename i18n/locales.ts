@@ -56,6 +56,7 @@ export const LOCALE_HINTS: Partial<Record<Locale, string>> = {
   en: "Read in English",
   de: "Auf Deutsch ansehen",
   nl: "Bekijk in het Nederlands",
+  es: "Ver en español",
   ja: "日本語で見る",
 };
 

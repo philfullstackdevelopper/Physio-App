@@ -1,0 +1,42 @@
+{
+  "site": {
+    "homeTitle": "EasyPhysio: app de ejercicios en casa, gratis para fisioterapeutas",
+    "tagline": "La rehabilitación que continúa entre citas",
+    "description": "Gratis para fisioterapeutas, sin suscripción ni límite de pacientes: programas de ejercicios en vídeo, sesiones guiadas en el móvil y seguimiento del dolor.",
+    "descriptionPilot": "Gratis para fisioterapeutas, sin suscripción ni límite de pacientes. 1 mes gratis para sus pacientes: ejercicios en vídeo, sesiones guiadas y seguimiento del dolor."
+  },
+  "language": {
+    "label": "Idioma",
+    "hint": "Idioma de la aplicación. Puedes cambiarlo cuando quieras.",
+    "saved": "Idioma guardado"
+  },
+  "error": {
+    "title": "Algo ha fallado",
+    "body": "No se pierde nada de lo que ya has guardado. Inténtalo de nuevo en un momento; si el problema continúa, recarga la página.",
+    "retry": "Reintentar",
+    "home": "Volver al inicio"
+  },
+  "reviewBanner": "Traducción en revisión: la versión en francés es la que prevalece.",
+  "webPush": {
+    "title": "Activa las notificaciones",
+    "text": "Recibe los mensajes de tu fisioterapeuta y el recordatorio de tu sesión, incluso con la app cerrada.",
+    "enable": "Activar",
+    "later": "Más tarde"
+  },
+  "appSoon": {
+    "label": "La app móvil llega pronto",
+    "text": "La app de EasyPhysio llegará pronto a iPhone y Android.",
+    "notify": "Avisarme",
+    "close": "Cerrar",
+    "emailLabel": "Tu correo electrónico",
+    "placeholder": "tu@correo.com",
+    "sending": "…",
+    "submit": "OK",
+    "thanks": "Anotado: te escribiremos en cuanto salga la app.",
+    "privacy": "Tu correo solo se usa para avisarte cuando salga la app."
+  },
+  "backToApp": {
+    "title": "Todo guardado",
+    "body": "Cierra esta ventana para volver a la app y pulsa «He terminado en Stripe»."
+  }
+}

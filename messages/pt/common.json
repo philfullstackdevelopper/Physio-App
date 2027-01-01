@@ -1,0 +1,37 @@
+{
+  "site": {
+    "homeTitle": "EasyPhysio: aplicação de exercícios em casa, grátis para fisioterapeutas",
+    "tagline": "A reabilitação que continua entre consultas",
+    "description": "Grátis para fisioterapeutas, sem subscrição nem limite de pacientes: programas de exercícios filmados, sessões guiadas no telemóvel, acompanhamento da dor."
+  },
+  "language": {
+    "label": "Idioma",
+    "hint": "Idioma da aplicação. Podes mudá-lo quando quiseres.",
+    "saved": "Idioma guardado"
+  },
+  "error": {
+    "title": "Ocorreu um erro",
+    "body": "Nada do que já guardaste se perdeu. Tenta novamente daqui a pouco; se o problema continuar, recarrega a página.",
+    "retry": "Tentar novamente",
+    "home": "Voltar ao início"
+  },
+  "reviewBanner": "Tradução em revisão: a versão francesa é a que faz fé.",
+  "webPush": {
+    "title": "Ativar as notificações",
+    "text": "Recebe as mensagens do teu fisioterapeuta e o lembrete da sessão, mesmo com a aplicação fechada.",
+    "enable": "Ativar",
+    "later": "Mais tarde"
+  },
+  "appSoon": {
+    "label": "Aplicação móvel em breve",
+    "text": "A aplicação EasyPhysio chega em breve ao iPhone e ao Android.",
+    "notify": "Avisar-me",
+    "close": "Fechar",
+    "emailLabel": "O teu endereço de e-mail",
+    "placeholder": "tu@email.com",
+    "sending": "…",
+    "submit": "OK",
+    "thanks": "Registado: enviamos-te um e-mail assim que a aplicação sair.",
+    "privacy": "O teu e-mail serve apenas para te avisar quando a aplicação sair."
+  }
+}

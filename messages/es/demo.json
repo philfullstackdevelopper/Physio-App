@@ -1,0 +1,457 @@
+{
+  "actionDisabled": "Vista previa: acción desactivada.",
+  "meta": {
+    "entry": "Probar la demo",
+    "entryDescription": "Prueba EasyPhysio gratis y sin registro: el espacio del fisioterapeuta y el del paciente con pacientes ficticios. No se guarda nada.",
+    "kine": "Demo · espacio del fisioterapeuta",
+    "patient": "Demo · espacio paciente",
+    "previewHome": "Vista previa del inicio del paciente",
+    "previewMessages": "Vista previa de mensajes del paciente",
+    "previewKine": "Vista previa del panel del fisioterapeuta",
+    "previewPatient": "Vista previa de pantallas del paciente"
+  },
+  "entry": {
+    "intro": "EasyPhysio es una app para seguir los ejercicios de rehabilitación entre sesiones de fisioterapia, gratis para el fisioterapeuta. Esta demo funciona sin registro: el espacio del fisioterapeuta (lista de pacientes, cronología del seguimiento, ajuste de una sesión, mensajería) y el del paciente (programa de la semana, sesión guiada con vídeos, dolor indicado tras la sesión). Los pacientes son ficticios y no se guarda nada.",
+    "homeAria": "Inicio de EasyPhysio",
+    "kineTitle": "Fisioterapeuta",
+    "kineText": "Sigue a tus pacientes y ajusta sus sesiones.",
+    "patientTitle": "Paciente",
+    "patientText": "Haz la sesión prevista, guiada en vídeo.",
+    "footer": "Demo con pacientes ficticios: sin cuenta, no se guarda nada.",
+    "back": "Volver al inicio"
+  },
+  "shell": {
+    "toastIntro": "Demo con datos de ejemplo: no se guarda nada.",
+    "unavailable": "Esta pantalla no está disponible en la demo.",
+    "nothingSaved": "En la demo no se guarda nada.",
+    "guideTitle": "Guía de la demo",
+    "guideSubtitle": "Espacio {side, select, kine {del fisioterapeuta} other {del paciente}} · datos de ejemplo, no se guarda nada.",
+    "collapseGuide": "Plegar la guía",
+    "nextScreen": "Siguiente pantalla: {title}",
+    "seeOtherSide": "Ver el espacio {side, select, kine {del fisioterapeuta} other {del paciente}}",
+    "exit": "Salir de la demo",
+    "closeGuide": "Cerrar la guía",
+    "guideButton": "Guía · {side, select, kine {fisio} other {paciente}}",
+    "tour": {
+      "kine": {
+        "accueil": {
+          "title": "Panel",
+          "hint": "Quién va bien y a quién vigilar."
+        },
+        "patients": {
+          "title": "Mis pacientes",
+          "hint": "Todos tus pacientes, ordenados."
+        },
+        "fiche": {
+          "title": "Ficha de un paciente",
+          "hint": "Su cronología semana a semana. Prueba «Ajustar / cambiar la sesión»."
+        },
+        "revenus": {
+          "title": "Seguimiento y facturación",
+          "hint": "Tus pacientes suscritos y tus honorarios: 6 € por paciente al mes.",
+          "hintPilot": "Primer mes gratis para tus pacientes; después se aplica tu precio."
+        },
+        "seances": {
+          "title": "Mis sesiones",
+          "hint": "Tus sesiones y la biblioteca de ejercicios."
+        },
+        "exercices": {
+          "title": "Mis ejercicios",
+          "hint": "Los ejercicios grabados. Prueba «Crear ejercicio»."
+        },
+        "messages": {
+          "title": "Mensajes",
+          "hint": "Tus conversaciones con los pacientes."
+        }
+      },
+      "patient": {
+        "accueil": {
+          "title": "Inicio",
+          "hint": "El programa de la semana de un vistazo."
+        },
+        "seance": {
+          "title": "La sesión guiada",
+          "hint": "Ejercicios guiados, uno a uno."
+        },
+        "progres": {
+          "title": "Mi progreso",
+          "hint": "La cronología y la evolución del dolor."
+        },
+        "messages": {
+          "title": "Mensajes",
+          "hint": "Escribe a tu fisioterapeuta."
+        },
+        "suivi": {
+          "title": "La suscripción",
+          "hint": "7 días de prueba y luego acceso a la app y al programa de tu fisioterapeuta.",
+          "hintPilot": "1 mes gratis, con cancelación en cualquier momento, y luego acceso a la app y al programa de tu fisioterapeuta."
+        }
+      }
+    },
+    "signup": "Crear mi cuenta gratis",
+    "guideShort": "Guía"
+  },
+  "kinePreview": {
+    "iframeTitle": "Demo del espacio del fisioterapeuta: pruébala",
+    "hint": "Toca la pantalla para probar: no se guarda nada."
+  },
+  "phone": {
+    "tabHome": "Inicio",
+    "tabProgress": "Progreso",
+    "tabMessages": "Mensajes",
+    "tabSettings": "Ajustes",
+    "hello": "Hola, {name}",
+    "homeDate": "Miércoles 7 de octubre",
+    "week": "Semana {n}",
+    "workoutName": "Fortalecimiento global, nivel 2",
+    "workoutSubtitle": "2 sesiones por hacer · unos 20 minutos",
+    "sessionsCount": "1/3 sesiones",
+    "seeProgramme": "Ver mi programa",
+    "youAreHere": "Estás aquí",
+    "weekRange": "(5 oct – 11 oct)",
+    "sessionsDone": "Sesiones hechas",
+    "dayLetters": "LMXJVSD",
+    "weekShort": "Sem.",
+    "nextWeekStart": "(12 oct",
+    "myProgramme": "Mi programa",
+    "currentSession": "Sesión actual",
+    "workoutNameShort": "Fortalecimiento global, niv. 2",
+    "thisWeek": "1 / 3 esta semana · 20 min",
+    "yourExercises": "Tus ejercicios",
+    "startSession": "Empezar sesión",
+    "videoLabel": "Demostración en vídeo: {name}",
+    "quit": "Salir",
+    "exerciseN": "Ejercicio {n}",
+    "pallofInstructions": "Banda anclada a un lado: empuja las manos al frente sin dejar que el tronco gire y vuelve.",
+    "setsReps": "3 series · 12 rep.",
+    "doneExercise": "He terminado este ejercicio",
+    "exercises": {
+      "pallof": "Press Pallof",
+      "bridge": "Puente de glúteos",
+      "coreBracing": "Activación del core",
+      "quadruped": "Cuadrupedia"
+    }
+  },
+  "journey": {
+    "captions": {
+      "list": "1. La lista de pacientes.",
+      "fiche": "2. La ficha de Marc.",
+      "week": "3. La semana, día a día.",
+      "adjust": "4. Ajustar la sesión.",
+      "done": "Listo.",
+      "painSignal": "Marc indicó un dolor de 7/10 en su última sesión.",
+      "opensMarc": "El fisioterapeuta abre la ficha de Marc.",
+      "ficheIntro": "Dolor, adherencia, última sesión y su programa semana a semana.",
+      "weekRed": "La semana actual está en rojo: el fisioterapeuta la abre.",
+      "highPainWed": "Miércoles: dolor alto durante la sesión.",
+      "clicksAdjust": "El fisioterapeuta pulsa «Ajustar / cambiar la sesión».",
+      "adjustIntro": "Quitar un ejercicio y añadir otro, solo para Marc.",
+      "squatToRemove": "La sentadilla asistida le dolió demasiado: pulsa para quitarla.",
+      "squatRemoved": "La sentadilla asistida le dolió demasiado: quitada.",
+      "clickBridge": "Pulsa «Puente de glúteos» para añadirlo en su lugar.",
+      "bridgeReplaces": "El puente de glúteos sustituye a la sentadilla asistida.",
+      "clickSave": "El fisioterapeuta pulsa «Guardar cambios».",
+      "notified": "Marc recibe el aviso y ve su sesión actualizada la próxima vez que entre."
+    },
+    "exercises": {
+      "kneeExt": "Extensión de rodilla sentado",
+      "stepUp": "Subida al escalón",
+      "squat": "Sentadilla asistida",
+      "splitSquat": "Zancada estática",
+      "bridge": "Puente de glúteos",
+      "hamCurl": "Curl femoral de pie"
+    },
+    "rows": {
+      "gonarthrosis": "Artrosis de rodilla",
+      "shoulderTendinopathy": "Tendinopatía del hombro",
+      "chronicLowBack": "Lumbalgia crónica",
+      "ankleSprain": "Esguince de tobillo",
+      "today": "Hoy",
+      "daysAgo4": "Hace 4 días",
+      "yesterday": "Ayer",
+      "pain7": "Dolor indicado 7/10",
+      "lastSession4": "Última sesión hace 4 días",
+      "upToDate": "Al día"
+    },
+    "sidebar": {
+      "dashboard": "Panel",
+      "patients": "Mis pacientes",
+      "messages": "Mensajes",
+      "sessions": "Mis sesiones",
+      "exercises": "Mis ejercicios",
+      "billing": "Seguimiento y facturación"
+    },
+    "physiotherapist": "Fisioterapeuta",
+    "exitDemo": "Salir de la demo",
+    "pain": "Dolor",
+    "painUp": "↑ 2 desde la sesión anterior",
+    "adherence": "Adherencia",
+    "good": "Buena",
+    "lastSession": "Última sesión",
+    "manage": "Gestionar",
+    "days": {
+      "mon": "Lunes",
+      "tue": "Martes",
+      "wed": "Miércoles",
+      "thu": "Jueves",
+      "fri": "Viernes",
+      "sat": "Sábado",
+      "sun": "Domingo"
+    },
+    "dayLabels": {
+      "done": "Hecha",
+      "notDone": "No hecha",
+      "highPain": "Dolor alto"
+    },
+    "weekRange": "{from} – {to} sept.",
+    "dateSept": "{d} sept.",
+    "bodyParts": {
+      "knee": "Rodilla",
+      "hip": "Cadera",
+      "ankle": "Tobillo",
+      "back": "Espalda",
+      "shoulder": "Hombro",
+      "neck": "Cuello"
+    },
+    "thisWeek": "Esta semana",
+    "weekN": "Semana {n}",
+    "badge": "Demo interactiva",
+    "patientsSubtitle": "Sigue a todos tus pacientes e interviene en pocos clics.",
+    "addPatient": "Añadir paciente",
+    "searchPatient": "Buscar paciente…",
+    "segAll": "Todos (4)",
+    "segWatch": "A vigilar (2)",
+    "segUpToDate": "Al día (2)",
+    "segLapsed": "Sin pago (0)",
+    "filters": "Filtros",
+    "colPatient": "Paciente",
+    "colPhase": "Fase",
+    "colSignal": "Aviso",
+    "phaseN": "Fase {n}",
+    "colSessions": "Sesiones",
+    "headerAdjust": "Ajustar la sesión",
+    "headerWrite": "Escribir a {name}",
+    "weekDoneOf": "/ {target} esta sem.",
+    "backToList": "Volver a la lista",
+    "programmeTitle": "Programa, semana a semana",
+    "programmeHint": "Pulsa una semana para verla día a día y cambiar la sesión.",
+    "adjustedNotice": "Sesión ajustada, se ha avisado al paciente por correo.",
+    "notifyWhatsapp": "Avisar por WhatsApp",
+    "allWeeks": "Todas las semanas",
+    "sessionThisWeek": "Sesión de la semana",
+    "seanceName": "Inicio de rodilla",
+    "adjustOrChange": "Ajustar / cambiar la sesión",
+    "adjustTitle": "Ajustar la sesión",
+    "adjustSubtitle": "{seance} · solo para {name}",
+    "changeSession": "Cambiar sesión",
+    "currentSessionTitle": "Sesión actual",
+    "exerciseCount": "{n} ejercicios",
+    "clickToRemove": "Pulsa un ejercicio para quitarlo.",
+    "toRemove": "A quitar",
+    "added": "Añadido",
+    "addExercise": "Añadir ejercicio",
+    "searchExercise": "Buscar un ejercicio…",
+    "removeSession": "Quitar esta sesión",
+    "oneRemoved": "1 quitado",
+    "oneAdded": "1 añadido",
+    "cancel": "Cancelar",
+    "saveChanges": "Guardar cambios"
+  },
+  "patientMessages": {
+    "title": "Mensajes",
+    "subtitle": "Habla con {name}.",
+    "yourPhysio": "Tu fisioterapeuta",
+    "placeholder": "Escribe a {name}…",
+    "m1": "Hola, Léa:\n\nAquí tienes tu nuevo programa para esta semana. ¡No dudes en preguntarme si tienes alguna duda!",
+    "m2": "¡Perfecto, gracias! Lo miro ahora mismo.",
+    "m3": "¿Cómo te encuentras tras la sesión de ayer?",
+    "m4": "Muy bien, algo de agujetas, ¡pero bien!",
+    "m5": "¡Genial, es normal! Mantenemos el mismo ritmo esta semana."
+  },
+  "samples": {
+    "_review": "Borrador de traducción: el fisioterapeuta colaborador debe revisar las instrucciones de ejemplo antes del lanzamiento",
+    "homeSubtitle": "2 sesiones por hacer · unos 20 minutos",
+    "homeCta": "Empezar la sesión de hoy",
+    "conditions": {
+      "lowBack": "Lumbalgia crónica",
+      "kneeReplacement": "Prótesis de rodilla",
+      "painfulShoulder": "Hombro doloroso"
+    },
+    "kineMessages": {
+      "m1": "Hola, la rodilla me dolió más tras la sesión de ayer, ¿es normal?",
+      "m2": "Recuerda ponerte hielo después de cada sesión.",
+      "m3": "¡Gracias por el nuevo programa!",
+      "m4": "Mañana retomo, he estado fuera.",
+      "m5": "Muy bien, sigue así."
+    },
+    "bodyParts": {
+      "genou": "Rodilla y pierna",
+      "dos": "Espalda y lumbares",
+      "epaule": "Hombro",
+      "hanche": "Cadera y glúteos",
+      "cheville": "Tobillo y pie",
+      "cervicales": "Cuello",
+      "poignet": "Muñeca, mano y codo",
+      "tronc": "Core y abdominales",
+      "equilibre": "Equilibrio y general"
+    },
+    "exerciseInstructions": {
+      "quadSet": "Túmbate boca arriba, piernas estiradas apoyadas en el suelo. Sin mover la pierna, contrae con fuerza el muslo presionando la corva contra el suelo, mantén unos segundos y relaja.",
+      "heelSlide": "Túmbate boca arriba con las piernas estiradas. Desliza despacio el talón hacia el glúteo, flexionando la rodilla todo lo que puedas sin dolor intenso, y vuelve a estirar la pierna.",
+      "straightLegRaise": "Túmbate boca arriba, apoyado en los antebrazos. Bloquea la rodilla contrayendo el muslo, sube la pierna estirada hasta unos 45° y bájala despacio.",
+      "terminalKneeExt": "De pie, con la banda detrás de la rodilla delantera, anclada delante de ti. Empieza con la rodilla algo flexionada y estírala del todo empujando contra la banda.",
+      "bodyweightSquat": "De pie, pies al ancho de la cadera. Baja llevando la cadera hacia atrás, con las rodillas alineadas con los pies, y sube empujando con los talones.",
+      "wallSit": "Con la espalda contra la pared, baja hasta una altura cómoda para la rodilla y mantén la posición respirando con calma.",
+      "gluteBridge": "Túmbate boca arriba, rodillas flexionadas y pies en el suelo. Sube la cadera apretando los glúteos y baja despacio.",
+      "bandedClamshell": "Túmbate de lado, con la banda justo encima de las rodillas, rodillas flexionadas y pies juntos. Abre la rodilla de arriba sin que ruede la pelvis y ciérrala despacio.",
+      "deadBug": "Túmbate boca arriba, brazos hacia el techo, cadera y rodillas a 90°. Estira despacio un brazo y la pierna contraria sin despegar las lumbares, vuelve y cambia de lado.",
+      "birdDog": "A cuatro patas, espalda plana. Estira un brazo al frente y la pierna contraria atrás sin arquear la espalda, vuelve y cambia de lado.",
+      "catCow": "A cuatro patas. Redondea la espalda hacia el techo metiendo la barbilla y después arquéala suavemente levantando la cabeza. Alterna despacio.",
+      "codman": "Inclínate hacia delante con una mano en una mesa y el otro brazo suelto. Deja que se balancee suavemente como un péndulo.",
+      "bandExternalRotation": "Codo flexionado a 90° y pegado al costado, con la banda en la mano. Gira el antebrazo hacia fuera sin levantar el codo y vuelve despacio.",
+      "wallSlides": "De cara a la pared, con los antebrazos apoyados. Deslízalos hacia arriba sin encoger los hombros y bájalos.",
+      "chinTuck": "Siéntate con la espalda recta. Mete la barbilla llevando la cabeza hacia atrás, como haciendo papada, y mantén unos segundos.",
+      "singleLegCalfRaise": "De pie sobre una pierna, con una mano en la pared. Ponte de puntillas lo más alto posible y baja despacio.",
+      "plank": "Apoyado en los antebrazos y las puntas de los pies, el cuerpo en línea de los tobillos a la cabeza. Mantén la posición respirando.",
+      "singleLegStance": "De pie, manos en la cadera. Levanta un pie y mantén el equilibrio sobre la otra pierna, con la rodilla algo flexionada."
+    },
+    "seances": {
+      "kneeGentle": "Rodilla, fortalecimiento suave",
+      "lowBackMorning": "Lumbares, movilidad matutina",
+      "shoulderReturn": "Hombro, vuelta al movimiento",
+      "kneePhase1": "Rodilla, fase 1",
+      "kneePhase2": "Rodilla, fase 2",
+      "kneeReturnToSport": "Rodilla, vuelta al deporte",
+      "lowBackCore": "Lumbares, core suave",
+      "lowBackPhase1": "Lumbalgia, fase 1",
+      "lowBackPhase2": "Lumbalgia, fase 2",
+      "kneePhase1B": "Rodilla, fase 1 · B"
+    },
+    "painOnWaking": "Dolor al despertar",
+    "lastNone": "Ninguna",
+    "today": "Hoy",
+    "yesterday": "Ayer",
+    "daysAgo": "Hace {n} días",
+    "workoutDescription": "Fortalecimiento progresivo y sin dolor.",
+    "adherenceGood": "Buena",
+    "adherenceAverage": "Regular",
+    "adherenceLow": "Baja",
+    "lastSessionDetail": "20 min · 4 ejercicios",
+    "exerciseCount": "{n} ejercicios",
+    "myExercises": "Mis ejercicios",
+    "highPain": "Dolor alto",
+    "highPainDetail": "Dolor {score}/10 indicado hace poco.",
+    "patientInstructions": {
+      "gluteBridge": "Túmbate boca arriba, rodillas flexionadas, sube la cadera apretando los glúteos y baja despacio.",
+      "bodyweightSquat": "De pie, pies al ancho de la cadera, flexiona suavemente las rodillas sin pasar la punta de los pies.",
+      "straightLegRaise": "Túmbate boca arriba, apoyado en los antebrazos, con la otra pierna estirada en el suelo. Contrae el muslo para bloquear la rodilla y sube la pierna estirada hasta unos 45° sin flexionarla. Bájala despacio.",
+      "terminalKneeExt": "De pie, un pie delante del otro, con la banda detrás de la rodilla delantera y anclada delante a la altura de la rodilla. Empieza con la rodilla algo flexionada y estírala del todo empujando contra la banda. Vuelve despacio."
+    },
+    "kneeL2": "Fortalecimiento de rodilla, nivel 2",
+    "kneeL2Description": "Fortalecimiento suave de cuádriceps y glúteos.",
+    "kneeLeg": "Rodilla / pierna",
+    "info": {
+      "zonesLabel": "Zonas trabajadas",
+      "zones": "Rodilla / pierna, cadera / glúteos",
+      "stageLabel": "Fase de recuperación",
+      "stage": "Fase intermedia, vuelta gradual",
+      "progressLabel": "Avance de la rehabilitación",
+      "progress": "Camino sin muletas desde hace dos semanas, aún con algo de molestia en las escaleras.",
+      "historyLabel": "Qué pasó",
+      "history": "Prótesis de rodilla derecha hace dos meses.",
+      "birthLabel": "Fecha de nacimiento",
+      "birth": "14 de marzo de 1962",
+      "sizeLabel": "Altura / peso",
+      "activityLabel": "Nivel de actividad",
+      "activity": "Moderado (actividad regular)",
+      "equipmentLabel": "Material disponible",
+      "equipment": "Esterilla, banda elástica, silla"
+    },
+    "historyDate": "Lunes 28 de septiembre a las 18:15",
+    "historyNotes": "Algo rígido al principio, mejor al final.",
+    "programmeTip": "Una sesión corta y regular vale más que una larga de vez en cuando.",
+    "contribExercises": {
+      "lateralStepUp": "Subida al escalón controlada",
+      "reverseLunge": "Zancada atrás controlada",
+      "singleLegBridgeBand": "Puente de glúteos a una pierna con banda",
+      "quadrupedThoracicRotation": "Rotación torácica a cuatro patas"
+    },
+    "plans": {
+      "plan_1m": "Sin permanencia"
+    },
+    "freeTrial": "Prueba gratuita",
+    "contributorTitle": "Colaborador de EasyPhysio",
+    "followUpLine": "Sin permanencia · se renueva el 4 de febrero",
+    "backHome": "Inicio"
+  },
+  "invite": {
+    "offerPilot": "Gratis para ti. 1 mes gratis para cada paciente que se una hasta el {date}, con cancelación en cualquier momento.",
+    "offer": "Gratis para ti, sin tarjeta bancaria.",
+    "notKept": "La demo no guarda nada. En tu cuenta todo queda guardado y tus pacientes siguen su programa en el móvil.",
+    "steps": "Tu cuenta, y después tu nombre y tu país.",
+    "continue": "Seguir con la demo",
+    "close": "Cerrar",
+    "cardAria": "Crear una cuenta",
+    "title": {
+      "seance": "Prepara esta sesión para un paciente real",
+      "patient": "Haz esto con uno de tus pacientes",
+      "exercice": "Crea tu propia lista de ejercicios",
+      "message": "Escribe a tus pacientes reales",
+      "revenus": "Fija el precio de tus programas",
+      "patientSide": "¿Eres fisioterapeuta? Ofrece esta app a tus pacientes",
+      "visite": "Pruébalo con uno de tus pacientes"
+    }
+  },
+  "guide": {
+    "count": "{n} de {total}",
+    "skip": "Saltar la visita",
+    "resume": "Continuar la visita",
+    "start": "Empezar la visita guiada",
+    "detour": "Ve por aquí para continuar.",
+    "explore": "Seguir explorando",
+    "kine": {
+      "patients": "Aquí están tus pacientes. Abre la lista.",
+      "fresh": "Hugo acaba de unirse. Todavía no tiene nada previsto. Abre su ficha.",
+      "week": "Su semana está vacía. Ábrela.",
+      "choose": "Elige una sesión para él.",
+      "workout": "Estas sesiones encajan con su caso. Elige esta, o cualquier otra, para ver sus ejercicios.",
+      "assign": "¿Te convence? Aplica la sesión a la semana de Hugo.",
+      "back": "Vuelve a tus pacientes.",
+      "watch": "El dolor de Thomas sube. Abre su ficha.",
+      "openWeek": "Esta es su semana. Ábrela.",
+      "adjust": "Aquí ves cómo va. Puedes cambiar su sesión.",
+      "remove": "Toca un ejercicio para quitarlo.",
+      "add": "Añade otro en su lugar.",
+      "save": "Guarda, y Thomas verá su nueva sesión.",
+      "invite": "Veamos cómo invitar a un paciente. Toca aquí.",
+      "send": "Bastan un nombre y un correo. Envía su invitación a Nina."
+    },
+    "patient": {
+      "start": "La sesión de hoy está lista. Empieza.",
+      "done": "Haz el ejercicio y luego márcalo.",
+      "next": "Bien, uno hecho. Sigue, o sal de la sesión para ver tu progreso.",
+      "progress": "Tu progreso está aquí.",
+      "messages": "¿Una pregunta? Escribe a tu fisioterapeuta."
+    },
+    "end": {
+      "kineFirst": {
+        "title": "Hugo tiene su primera sesión.",
+        "text": "La ve al momento, con un vídeo para cada ejercicio.",
+        "next": "Siguiente: ajustar una sesión"
+      },
+      "kineSecond": {
+        "title": "Thomas tiene su nueva sesión.",
+        "text": "Ya sabes asignar una sesión, detectar un dolor que sube y cambiar el programa.",
+        "next": "Siguiente: invitar a un paciente"
+      },
+      "kine": {
+        "title": "Nina está invitada.",
+        "text": "Esto es una demo, así que no se ha enviado ningún correo. En la realidad, tu paciente recibe un enlace para crear su cuenta. En la consulta también puede escanear tu código QR."
+      },
+      "patient": {
+        "title": "Esto es lo que ve tu paciente.",
+        "text": "Su sesión en vídeo, su progreso y un mensaje directo a su fisioterapeuta."
+      }
+    }
+  }
+}

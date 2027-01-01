@@ -1,0 +1,855 @@
+{
+  "header": {
+    "nav": {
+      "practitioners": "Per i fisioterapisti",
+      "comparison": "Confronto",
+      "pricing": "Prezzi",
+      "faq": "FAQ",
+      "guides": "Guide"
+    },
+    "mySpace": "Il mio account",
+    "signIn": "Accedi",
+    "createAccount": "Crea un account",
+    "waitlist": "Lista d'attesa",
+    "signingOut": "Uscita in corso",
+    "signOut": "Esci"
+  },
+  "footer": {
+    "tagline": "I programmi di riabilitazione del tuo fisioterapista, seguiti davvero a casa.",
+    "hosting": "I tuoi dati sono ospitati in Francia e non vengono mai venduti.",
+    "changelog": "<b>Dicembre 2026</b> · iscrizioni aperte ai fisioterapisti nella maggior parte dei Paesi.",
+    "columns": {
+      "product": "Prodotto",
+      "space": "Account",
+      "legal": "Informazioni legali"
+    },
+    "links": {
+      "comparison": "Confronto",
+      "pricing": "Prezzi",
+      "patientLogin": "Accesso pazienti",
+      "createKineAccount": "Crea un account fisioterapista",
+      "waitlist": "Lista d'attesa",
+      "faq": "FAQ",
+      "cgu": "Condizioni d'uso",
+      "privacy": "Informativa sulla privacy",
+      "legalNotice": "Note legali",
+      "guides": "Guide",
+      "demo": "Demo, senza registrazione",
+      "features": "Funzionalità",
+      "about": "Chi siamo",
+      "handouts": "Schede per i pazienti"
+    },
+    "copyright": "© 2026 EasyPhysio · fatto in Francia, tra una seduta di fisioterapia e l'altra",
+    "illustrations": "Alcune illustrazioni:"
+  },
+  "landing": {
+    "heroEyebrow": "Software di esercizi a casa per fisioterapisti, gratuito per il fisioterapista",
+    "heroTitle": "“Sì, sì, gli esercizi li ho fatti.”",
+    "heroTitleNow": "Ora",
+    "heroTitleSee": "lo puoi vedere.",
+    "heroShort": "I tuoi pazienti fanno a casa gli esercizi guidati. Tu vedi chi li ha fatti e chi ha avuto dolore.",
+    "tryDemo": "Prova la demo",
+    "createAccount": "Crea un account",
+    "notifyMe": "Avvisami",
+    "heroLong": "A casa i tuoi pazienti seguono il programma che hai scelto, guidati passo dopo passo. Vedi chi l'ha fatto, e chi ha avuto dolore, prima del prossimo appuntamento.",
+    "createKineAccount": "Crea un account fisioterapista",
+    "joinWaitlist": "Entra nella lista d'attesa",
+    "haveProgramme": "Ho già un programma",
+    "handNote": "quello che vede il tuo paziente",
+    "kineTitle": "Lunedì, ore 8: sai già chi ha lavorato.",
+    "kineBody": "Chi ha fatto le sedute, chi ha segnalato dolore, chi non ha aperto l'app. E due clic per modificare un programma.",
+    "comparisonTitle": "La scheda degli esercizi finisce spesso in fondo a un cassetto.",
+    "comparisonBody1": "Non mostra il movimento e non ti dice se fa male.",
+    "comparisonBody2": "Sul telefono il paziente vede l'esercizio e ti segnala il dolore.",
+    "showcaseTitle": "Esercizi che i tuoi pazienti capiscono al primo colpo.",
+    "testimonialsTitle1": "Usato in studio,",
+    "testimonialsTitle2": "e soprattutto a casa",
+    "pricingTitle": "“E io, come vengo pagato?”",
+    "faqTitle": "Domande frequenti",
+    "finalTitleOpen": "Provalo con un solo paziente.",
+    "finalTitleWaitlist": "Sappi per primo del lancio.",
+    "finalBodyOpen": "Crea il tuo account, prepara un primo programma, invita un paziente. Entro la prima settimana vedrai se cambia le tue visite.",
+    "finalBodyWaitlist": "EasyPhysio è in fase di test e aprirà presto. Lascia la tua e-mail: ti scriveremo appena potrai creare il tuo account e invitare i primi pazienti.",
+    "finalNote": "Il programma lo crei e lo modifichi tu; l'app non lo cambia mai al posto tuo.",
+    "signIn": "Accedi",
+    "haveAccount": "Hai già un account?"
+  },
+  "plans": {
+    "_review": "Traduzione in bozza: i testi di fatturazione devono essere rivisti da un avvocato prima del lancio",
+    "patientsFollowed": "Pazienti seguiti",
+    "kineShare": "Il tuo programma, al prezzo che decidi tu, pagato a te",
+    "amount": "{value} €",
+    "platformShare": "Accesso all'app, pagato a EasyPhysio",
+    "feesNote": "I tuoi onorari vengono addebitati solo nei mesi in cui aggiorni il programma.",
+    "handNote": "e l'app è gratuita",
+    "forYou": "Per te, ogni mese",
+    "calc": "Al prezzo predefinito: {patients} pazienti × {net} € ({fee} € meno le commissioni della carta). Decidi tu il prezzo, da 0 a 500 €. EasyPhysio non trattiene nulla dai tuoi onorari.",
+    "createFreeAccount": "Crea il mio account gratuito",
+    "joinWaitlist": "Entra nella lista d'attesa",
+    "footnote": "Iscrizione gratuita, senza vincolo, pazienti illimitati. A EasyPhysio non paghi mai nulla.",
+    "pilot": "Fase pilota: accesso gratuito per i tuoi pazienti fino al {date}, senza carta di pagamento. I tuoi onorari partono dopo."
+  },
+  "faq": {
+    "_review": "Traduzione in bozza: da rivedere da un avvocato (testi di fatturazione) e dal fisioterapista partner (testi sulla sicurezza) prima del lancio",
+    "q1": "Come faccio a tornare allo sport senza rischiare una ricaduta?",
+    "a1": "Il programma avanza per tappe stabilite dal tuo fisioterapista: passi alla successiva solo quando la precedente è acquisita. Se segnali dolore, il fisioterapista lo vede e può adattare il programma.",
+    "q2": "Posso fare gli esercizi da solo, in sicurezza?",
+    "a2": "Ogni esercizio è mostrato in video o con un disegno animato, con istruzioni scritte. Durante la seduta un promemoria ti dice di fermarti se senti un dolore acuto. Alla fine indichi il dolore e il fisioterapista lo vede.",
+    "q3": "Come può seguirmi a distanza il mio fisioterapista?",
+    "a3": "Vede la tua costanza, le sedute completate e le tue segnalazioni su dolore o difficoltà nel tempo, e modifica il programma tra un appuntamento in studio e l'altro.",
+    "q4": "Servono attrezzi o una telecamera a casa?",
+    "a4": "No, basta un telefono: segui gli esercizi sullo schermo, con il disegno e le istruzioni davanti. Niente telecamera né smartwatch. Se un esercizio richiede un oggetto (elastico, sedia), il fisioterapista lo sa da quello che hai dichiarato.",
+    "q5": "Che fine fanno i miei dati sanitari?",
+    "a5": "Servono solo per il tuo monitoraggio: le tue sedute e le tue sensazioni sono visibili a te e al tuo professionista, mai venduti né usati per pubblicità.",
+    "q6": "Quanto mi costa l'app come paziente?",
+    "q7": "Sono un fisioterapista: come posso provarla con i miei pazienti?",
+    "a7Open": "Crea il tuo account professionale, prepara un primo programma dalla libreria di esercizi, collega il tuo account Stripe per essere pagato direttamente dai pazienti, poi invitali. Accederanno senza installare nulla oltre all'app sul telefono.",
+    "a7Waitlist": "EasyPhysio è in fase di test: entra nella lista d'attesa in fondo a questa pagina e ti scriveremo all'apertura. Poi crea il tuo account professionale, prepara un primo programma dalla libreria di esercizi, collega il tuo account Stripe per essere pagato direttamente dai pazienti e invitali. Accederanno senza installare nulla oltre all'app sul telefono.",
+    "a6Pilot": "Accesso gratuito per i pazienti fino al {date}: niente da pagare, nessuna carta di pagamento richiesta. Dopo:"
+  },
+  "testimonials": {
+    "julien": {
+      "quote": "Vedo chi ha fatto gli esercizi prima ancora di aprire la scheda. Inizio la visita da quello che è successo a casa.",
+      "role": "Fisioterapista",
+      "highlight": "Meno tempo per ricostruire la settimana del paziente."
+    },
+    "claire": {
+      "quote": "Finalmente sapevo cosa fare la sera, e in che ordine. La dimostrazione mi evita di indovinare il movimento tra un appuntamento e l'altro.",
+      "role": "Paziente, riabilitazione della spalla",
+      "highlight": "Meno esitazioni tra un appuntamento e l'altro."
+    },
+    "nadia": {
+      "quote": "Le segnalazioni sul dolore cambiano tutto: modifico il programma il giorno stesso invece di aspettare il prossimo appuntamento.",
+      "role": "Fisioterapista",
+      "highlight": "Modifiche il giorno stesso, non la settimana dopo."
+    },
+    "trust1": "Dati ospitati in Francia",
+    "trust2": "Gratuito per il fisioterapista",
+    "trust3": "Dati mai venduti",
+    "portrait": "Ritratto di {name}",
+    "kines": "Fisioterapisti",
+    "patients": "Pazienti",
+    "illustrative": "Testimonianze illustrative",
+    "previous": "Testimonianza precedente",
+    "next": "Testimonianza successiva"
+  },
+  "comparison": {
+    "easySub": "con il tuo fisioterapista",
+    "fitness": "App di fitness generica",
+    "fitnessSub": "senza monitoraggio clinico",
+    "paper": "Scheda di carta",
+    "paperSub": "fotocopiata",
+    "rowDemos": "Dimostrazioni e istruzioni chiare",
+    "rowTracking": "Progressi seguiti dal fisioterapista",
+    "rowPain": "Segnalazione del dolore in tempo reale",
+    "rowRemote": "Modifica del programma a distanza"
+  },
+  "waitlist": {
+    "thanks": "Grazie, sei in lista. Ti scriveremo al lancio.",
+    "youAre": "Sei",
+    "iAmKine": "Sono un fisioterapista",
+    "iAmPatient": "Sono un paziente",
+    "emailLabel": "Il tuo indirizzo e-mail",
+    "placeholder": "tu@email.com",
+    "sending": "Invio in corso…",
+    "submit": "Avvisami al lancio",
+    "privacyNote": "La tua e-mail serve solo ad avvisarti del lancio. <link>Privacy</link>",
+    "errors": {
+      "invalidEmail": "Questo indirizzo e-mail non sembra valido.",
+      "tooMany": "Troppe iscrizioni in questo momento. Riprova tra un'ora.",
+      "failed": "Non è stato possibile salvare l'iscrizione. Riprova tra poco."
+    }
+  },
+  "showcase": {
+    "_review": "Traduzione in bozza: i nomi degli esercizi devono essere rivisti dal fisioterapista partner prima del lancio",
+    "label": "Dimostrazione filmata: {name}",
+    "gluteBridge": {
+      "name": "Ponte per i glutei",
+      "zone": "Zona lombare"
+    },
+    "pallofPress": {
+      "name": "Pallof press",
+      "zone": "Core"
+    },
+    "clamshell": {
+      "name": "Clamshell con elastico",
+      "zone": "Anca"
+    },
+    "shoulderRotation": {
+      "name": "Rotazione esterna della spalla",
+      "zone": "Spalla"
+    },
+    "straightLegRaise": {
+      "name": "Sollevamento a gamba tesa",
+      "zone": "Ginocchio"
+    },
+    "yBalance": {
+      "name": "Y balance",
+      "zone": "Ginocchio / caviglia"
+    }
+  },
+  "notFound": {
+    "metaTitle": "Pagina non trovata",
+    "title": "Questa pagina si è allungata un po' troppo.",
+    "body": "Non esiste, o non esiste più. Da parte tua non c'è niente di rotto: ripartiamo dall'inizio.",
+    "back": "Torna alla home"
+  },
+  "connectionError": {
+    "title": "Problema di connessione",
+    "body": "Al momento non riusciamo a verificare la tua sessione, probabilmente per un breve problema di rete. Quasi certamente hai ancora l'accesso e non si perde nulla di ciò che hai già salvato."
+  },
+  "cookies": {
+    "_review": "Traduzione in bozza: deve essere rivista da un avvocato prima del lancio",
+    "text": "Questo sito usa solo i cookie indispensabili per mantenerti connesso, nessun cookie pubblicitario o di misurazione del pubblico. <link>Scopri di più</link>.",
+    "gotIt": "Ho capito"
+  },
+  "logo": {
+    "homeAria": "EasyPhysio: home"
+  },
+  "guides": {
+    "metaTitle": "Guide per fisioterapisti e pazienti",
+    "metaDescription": "Guide EasyPhysio: software di esercizi gratuito per fisioterapisti, confronto dei prezzi, monitoraggio in fisioterapia sportiva, esercizi a casa, hosting HDS.",
+    "title": "Guide",
+    "intro": "Spiegazioni semplici su come seguire gli esercizi tra una seduta di fisioterapia e l'altra, per professionisti e pazienti.",
+    "forKine": "Per i fisioterapisti",
+    "forPatient": "Per i pazienti",
+    "kineTools": "Seguire i pazienti e scegliere uno strumento",
+    "kineRules": "Onorari, regole e gestione dello studio",
+    "read": "Leggi la guida",
+    "updated": "Aggiornata il {date}",
+    "byline": "Di <link>{name}</link>, fondatore di EasyPhysio",
+    "sources": "Fonti",
+    "authorTitle": "Chi scrive queste guide",
+    "authorBody": "{name} ha creato EasyPhysio dopo la propria riabilitazione del legamento crociato anteriore. Queste guide descrivono lo strumento e come si organizza il monitoraggio tra le sedute; non sostituiscono il parere del tuo fisioterapista.",
+    "authorMore": "Leggi la sua storia",
+    "more": "Da leggere anche",
+    "heading": "Seguire gli esercizi tra una seduta di fisioterapia e l'altra, spiegato in modo semplice",
+    "breadcrumb": "Percorso di navigazione",
+    "inlineKineButton": "Crea un account gratuito",
+    "inlinePatientButton": "Vedi il messaggio per il mio fisioterapista",
+    "patientCtaNotInvited": "Non hai ancora ricevuto un invito? Vedi il messaggio per il mio fisioterapista",
+    "openScreen": "Apri questa schermata nella demo",
+    "downloadPdf": "Scarica il PDF",
+    "downloadWord": "Versione Word, modificabile",
+    "downloadExcel": "Versione Excel, con totali",
+    "downloadLetter": "PDF formato US Letter",
+    "copyCard": {
+      "copy": "Copia",
+      "copied": "Copiato"
+    },
+    "onThisPage": "In questa pagina ({count} sezioni)",
+    "patientCtaTitle": "Il tuo fisioterapista ti ha invitato?",
+    "patientCtaBody": "Accedi per trovare il tuo programma e fare la seduta di oggi.",
+    "tools": {
+      "fami": {
+        "title": "Calcola il tuo FAMI",
+        "intro": "Spunta ciò che il tuo studio rispetta: l'importo compare in base alla tabella pubblicata dalla previdenza francese.",
+        "required": "I 5 indicatori obbligatori ({amount})",
+        "req": {
+          "dmp": "Software di studio compatibile con il DMP",
+          "sesam": "Specifiche SESAM-Vitale aggiornate al 31/12",
+          "scor": "Uso di SCOR",
+          "fse": "Almeno il 70% di fogli di cura elettronici",
+          "mss": "Messaggistica sanitaria sicura"
+        },
+        "optional": "Indicatori facoltativi",
+        "opt": {
+          "coord": "Cure coordinate (ESP, CPTS, MSP…)",
+          "devices": "Dispositivi medici connessi",
+          "video": "Attrezzature di videotrasmissione"
+        },
+        "total": "Il tuo FAMI stimato all'anno",
+        "missing": "I 5 indicatori obbligatori sono un prerequisito: senza di essi il contributo non viene versato.",
+        "disclaimer": "Stima indicativa basata su ameli.fr (verificata il 09/12/2026). Sull'importo fa fede la tua CPAM.",
+        "source": "ameli.fr, contributo FAMI (verificato il 09/12/2026)",
+        "howBase": "contributo base, 5 indicatori rispettati"
+      },
+      "refund": {
+        "title": "Calcola quanto paghi",
+        "intro": "Inserisci il prezzo delle sedute: lo strumento stima quanto pagano la previdenza, la tua assicurazione integrativa e tu.",
+        "price": "Tariffa della seduta (€)",
+        "extra": "Supplemento per seduta (€)",
+        "sessions": "Numero di sedute",
+        "full": "Ho la copertura al 100% (malattia di lunga durata, maternità, infortunio sul lavoro…)",
+        "mutuelle": "La mia assicurazione integrativa (mutuelle) copre il restante 40%",
+        "paid": "Totale pagato al fisioterapista",
+        "insurance": "Rimborsato dall'Assurance Maladie",
+        "topUp": "Rimborsato dalla tua mutuelle",
+        "left": "Quello che paghi tu",
+        "franchise": "Di cui {amount} di franchigia medica (1 € a seduta, al massimo 70 € l'anno), che la mutuelle non può coprire.",
+        "disclaimer": "Stima indicativa (aliquota del 60%, una seduta al giorno, supplementi non coperti dalla mutuelle). Fanno fede la tua CPAM e la tua mutuelle.",
+        "preset": "Tipo di seduta (tariffa 2026, Francia metropolitana)",
+        "presetCustom": "Altra tariffa (inserita sotto)",
+        "howInsurance": "Assicurazione sanitaria: {rate} × {price} × {n} sedute − {franchise} di franchigia = {amount}",
+        "howTopUp": "Assicurazione integrativa: {rate} × {price} × {n} sedute = {amount}",
+        "howLeft": "Da pagare: {paid} pagati − rimborsi = {amount}"
+      },
+      "cotation": {
+        "title": "Calcola un codice di fatturazione di fisioterapia",
+        "intro": "Scegli la prestazione: lo strumento dà l'importo della seduta secondo la NGAP francese 2026, con trasferta, maggiorazione e quota rimborsata.",
+        "act": "Prestazione (codice e coefficiente NGAP)",
+        "zone": "Luogo di esercizio",
+        "metro": "Francia metropolitana",
+        "dom": "Dipartimenti d'oltremare (Guadalupa, Martinica, Guyana francese, Riunione, Mayotte)",
+        "surcharge": "Maggiorazione",
+        "surchargeNone": "Nessuna",
+        "surchargeSunday": "Domenica o festivo ({amount})",
+        "surchargeNight": "Notte ({amount})",
+        "home": "Visita a domicilio",
+        "distance": "Chilometri andata e ritorno fuori dal comune",
+        "mountain": "Zona di montagna",
+        "full": "Copertura al 100% (malattia di lunga durata per questa riabilitazione, infortunio sul lavoro, maternità…)",
+        "exempt": "Paziente esente dalla franchigia (minorenne, CSS, AME, gravidanza dal 6º mese)",
+        "rowAct": "Seduta {code} {coef}",
+        "rowTravel": "Indennità di trasferta ({code})",
+        "rowIk": "Indennità chilometrica",
+        "rowSurcharge": "Maggiorazione",
+        "total": "Totale fatturato",
+        "insurance": "Quota dell'assicurazione sanitaria ({rate}%, franchigia trattenuta)",
+        "rest": "Resto (assicurazione integrativa o paziente)",
+        "disclaimer": "Stima indicativa basata sulla NGAP pubblicata da ameli.fr (versione in vigore al 06/11/2026, verificata il 15/12/2026). Nessun supplemento eccezionale; franchigia limitata a 4 € al giorno e 70 € l'anno. Fa fede la tua CPAM.",
+        "howAct": "Seduta: {coef} ({code}) × {key} (valore della lettera chiave) = {amount}",
+        "howIk": "Chilometri: ({km} km − {ded} km di detrazione) × {rate} al km = {amount}",
+        "howInsurance": "Assicurazione sanitaria: {rate} × {total} − {franchise} di franchigia = {amount}"
+      },
+      "carpimko": {
+        "title": "Calcola il tuo contributo CARPIMKO 2026",
+        "intro": "Inserisci il tuo reddito da fisioterapista libero professionista (utile netto): il contributo compare regime per regime, con le aliquote 2026 pubblicate da CARPIMKO.",
+        "income": "Reddito annuo da libero professionista (€)",
+        "conv": "Fisioterapista convenzionato (versa all'ASV)",
+        "base": "Regime pensionistico di base",
+        "compl": "Regime pensionistico complementare",
+        "asv": "ASV (la tua quota)",
+        "id": "Copertura invalidità e decesso",
+        "total": "Totale CARPIMKO stimato per l'anno",
+        "monthly": "Circa {amount} al mese.",
+        "howBase": "Base: 8,73% × {t1} + 1,87% × {t2} = {amount}",
+        "howCompl": "Complementare: 8,70% × {base} (base compresa tra 24.030 € e 144.180 €) = {amount}",
+        "howAsv": "ASV: 224 € (quota del fisioterapista sul forfait di 671 €) + 0,40% × {income} = {amount}",
+        "howAsvNo": "ASV: non dovuta se non sei convenzionato",
+        "howId": "Invalidità e decesso: forfait di 1.022 €",
+        "disclaimer": "Stima per un reddito stabile, basata sulla pagina di CARPIMKO (letta il 16/12/2026). La quota ASV dello 0,40% è indicata per intero: la pagina non dice quanto copre l'assicurazione sanitaria. I contributi Urssaf (sanità, CSG-CRDS, assegni familiari, CURPS) non sono inclusi. Fa fede il tuo avviso di contribuzione.",
+        "source": "carpimko.com, contributi in base al reddito (letto il 16/12/2026)"
+      },
+      "embed": {
+        "title": "Metti questa calcolatrice sul tuo sito",
+        "intro": "Gratis, senza registrazione: incolla questo codice in una pagina del tuo sito (studio, blog, associazione). La calcolatrice resta aggiornata quando cambiano le tariffe.",
+        "copy": "Copia il codice",
+        "copied": "Codice copiato",
+        "preview": "Vedi l'anteprima",
+        "poweredBy": "Calcolatrice di",
+        "credit": "Calcolatrice gratuita"
+      },
+      "share": {
+        "copy": "Copia il link a questo calcolo",
+        "copied": "Link copiato",
+        "how": "Come si calcola",
+        "source": "Fonte: {source}",
+        "ngap": "NGAP in vigore al 06/11/2026, ameli.fr (letta il 15/12/2026)"
+      },
+      "patientPrices": {
+        "title": "Prezzo di una seduta di fisioterapia in base al motivo",
+        "intro": "Tariffe 2026 nella Francia metropolitana con un fisioterapista convenzionato. Con un'assicurazione integrativa che copre il ticket modérateur, paghi 1 € in ogni caso.",
+        "colReason": "Motivo",
+        "colPrice": "Prezzo",
+        "colPaid": "Assicurazione sanitaria",
+        "colLeft": "A tuo carico senza integrativa",
+        "note": "Sedute prescritte, rimborsate al 60% meno la franchigia di 1 €. La copertura può arrivare al 100% per le malattie di lunga durata (ALD), la maternità o gli infortuni sul lavoro. Il tuo fisioterapista sceglie il codice in base alla tua situazione: il prezzo può variare di qualche centesimo. Fonte: NGAP in vigore il 6 novembre 2026, ameli.fr."
+      },
+      "ngapTable": {
+        "title": "Tabella completa dei codici di onorario dei fisioterapisti francesi (NGAP) 2026",
+        "intro": "Tutti i {count} codici del Titolo XIV della NGAP in vigore il 6 novembre 2026, con l'importo nella Francia metropolitana (lettera chiave a 2,21 €) e nei dipartimenti d'oltremare (2,43 €).",
+        "search": "Cerca: spalla, RAM, LCA…",
+        "colAct": "Prestazione",
+        "colCode": "Codice",
+        "colMetro": "Metropolitana",
+        "colDom": "Oltremare",
+        "colDap": "Autorizzazione preventiva",
+        "dapFrom": "dalla seduta {n}",
+        "dapBefore": "prima di iniziare",
+        "none": "-",
+        "noResult": "Nessun codice corrisponde.",
+        "note": "Descrizioni abbreviate. In caso di dubbio prevale il testo della NGAP su ameli.fr. L'autorizzazione preventiva è indicata per le situazioni coperte da un protocollo. Per lombalgia e cervicalgia è richiesta dalla 16ª seduta, o dalla 31ª se nei 12 mesi precedenti sono già state coperte 30 sedute."
+      }
+    },
+    "summary": "In breve",
+    "faq": "Domande frequenti",
+    "inlineKineCall": "Prenota una prima chiamata",
+    "tocTitle": "In questa pagina",
+    "ctaDemo": "Apri la demo",
+    "ctaPatientDemo": "Vedi l'app del paziente",
+    "cta": {
+      "software": {
+        "title": "Giudica tu",
+        "body": "L'intero spazio fisioterapista, con pazienti di fantasia. Senza registrazione."
+      },
+      "followUp": {
+        "title": "Guarda dentro una scheda paziente",
+        "body": "Sedute fatte e dolore valutato, settimana per settimana. Senza registrazione."
+      },
+      "video": {
+        "title": "Crea una seduta filmata",
+        "body": "Scegli gli esercizi e guarda cosa riceve il paziente. Senza registrazione."
+      },
+      "paid": {
+        "title": "Guarda come viene pagato il tuo monitoraggio",
+        "body": "Decidi il prezzo, guarda quanto paga il paziente. 0% di commissione. Senza registrazione."
+      },
+      "office": {
+        "title": "E gli esercizi a casa?",
+        "body": "EasyPhysio ti mostra chi li ha fatti. Gratuito per il fisioterapista, accanto al tuo software di fatturazione."
+      },
+      "patient": {
+        "title": "Il tuo programma, guidato sul telefono",
+        "body": "Il tuo fisioterapista ti invita. Il messaggio da inviargli è già scritto."
+      }
+    }
+  },
+  "kineStats": {
+    "metaTitle": "Quanti fisioterapisti ci sono in Francia? 2026 per dipartimento",
+    "metaDescription": "111.384 fisioterapisti in Francia al 1º gennaio 2026, cioè 161 ogni 100.000 abitanti. Mappa, tabella per dipartimento e dati da scaricare.",
+    "heading": "Quanti fisioterapisti ci sono in Francia? I numeri 2026 per dipartimento",
+    "intro": "Al 1º gennaio 2026 in Francia esercitavano 111.384 fisioterapisti, cioè 161 ogni 100.000 abitanti. Ma nella Francia metropolitana il rapporto varia di cinque volte, dalla Seine-Saint-Denis alle Hautes-Alpes.",
+    "updated": "Dati DREES pubblicati il 2 luglio 2026, popolazione Insee al 1º gennaio 2026. Pagina aggiornata il 14 dicembre 2026.",
+    "fact1Value": "111.384",
+    "fact1Label": "fisioterapisti in attività al 1º gennaio 2026",
+    "fact2Value": "+32%",
+    "fact2Label": "dal 2017 (84.449 fisioterapisti), cioè circa il 3% l'anno",
+    "fact3Value": "83%",
+    "fact3Label": "lavora in libera professione, del tutto o in parte",
+    "fact4Value": "40%",
+    "fact4Label": "ha meno di 35 anni; l'età media è di 40,2 anni",
+    "mapTitle": "Fisioterapisti ogni 100.000 abitanti, 1º gennaio 2026",
+    "mapHint": "Passa con il mouse o tocca un dipartimento per vederne i numeri.",
+    "mapActive": "{name}: {density} fisioterapisti ogni 100.000 abitanti ({count} fisioterapisti)",
+    "mapAlt": "Mappa della Francia che mostra i fisioterapisti ogni 100.000 abitanti per dipartimento nel 2026. I numeri sono ripetuti nella tabella sottostante.",
+    "legend": "Ogni 100.000 abitanti",
+    "bin1": "meno di 100",
+    "bin2": "da 100 a 130",
+    "bin3": "da 130 a 170",
+    "bin4": "da 170 a 220",
+    "bin5": "220 e oltre",
+    "overseas": "Oltremare",
+    "tableTitle": "Numeri per dipartimento",
+    "search": "Trova un dipartimento",
+    "noResult": "Nessun dipartimento corrisponde.",
+    "colDep": "Dipartimento",
+    "colCount": "Fisioterapisti",
+    "colDensity": "Ogni 100.000",
+    "colLib": "Di cui liberi professionisti o misti",
+    "colGrowth": "Dal 2017",
+    "readTitle": "Cosa mostrano i numeri",
+    "read1": "I dipartimenti meglio serviti sono le Hautes-Alpes (364,7 fisioterapisti ogni 100.000 abitanti), i Pyrénées-Orientales (324,2), i Pyrénées-Atlantiques (311,6) e l'Hérault (287,2). Le zone di montagna e la costa meridionale dominano la parte alta della classifica.",
+    "read2": "All'estremo opposto, 23 dipartimenti hanno meno di 100 fisioterapisti ogni 100.000 abitanti; vi vivono circa 13 milioni di persone. Nella Francia metropolitana i rapporti più bassi sono in Seine-Saint-Denis (69,5), Eure-et-Loir (70,9), Oise (72,6) e Aisne (73,6). Nei territori d'oltremare la Guyana francese (56,3) e Mayotte (22,5) sono ancora più in basso, mentre Martinica, Riunione e Guadalupa sono nettamente sopra la media.",
+    "read3": "Tra il 2017 e il 2026 il numero di fisioterapisti è aumentato quasi ovunque. Solo due dipartimenti ne hanno un po' meno che nel 2017: Nièvre (202, erano 206) e Oise (600, erano 611).",
+    "reuseTitle": "Riutilizza questi dati",
+    "reuseBody": "La mappa e la tabella sono riutilizzabili liberamente, anche in un articolo, una tesi o un rapporto sanitario regionale, secondo la Licence Ouverte 2.0 francese: basta citare le fonti.",
+    "dlCsv": "Tabella (CSV)",
+    "dlPng": "Mappa (PNG, in francese)",
+    "dlSvg": "Mappa (SVG, in francese)",
+    "citation": "Per citare: “Numero di fisioterapisti per dipartimento francese al 1º gennaio 2026”, DREES (RPPS) e Insee, calcoli EasyPhysio, {url}",
+    "methodTitle": "Metodo e limiti",
+    "method1": "Gli effettivi provengono dal file della DREES (ufficio statistico del ministero della Salute) basato sul registro RPPS: professionisti con almeno un'attività in corso, dipendenti o liberi professionisti, sostituti inclusi, contati nel dipartimento della loro attività più recente.",
+    "method2": "I rapporti li calcoliamo noi: effettivi al 1º gennaio 2026 divisi per la popolazione Insee alla stessa data. Nel file DREES scaricato il 14 dicembre 2026 la colonna della densità 2026 è identica a quella del 2025, quindi non l'abbiamo usata. Applicato al 2025, il nostro metodo coincide con le densità DREES entro lo 0,3%.",
+    "method3": "Gli effettivi dei dipendenti 2026 sono provvisori e saranno rivisti dalla DREES. La popolazione di Mayotte è una stima anteriore all'ultimo censimento. La Corsica è indicata come un'unica zona, come fa la DREES. Una densità non misura né i tempi di attesa né i bisogni di cura.",
+    "srcDrees": "DREES: demografia dei professionisti sanitari dal 2012 (file dei fisioterapisti, RPPS 2017-2026, in francese)",
+    "srcInsee": "Insee: stime della popolazione al 1º gennaio 2026, per dipartimento (in francese)",
+    "faqTitle": "Domande frequenti",
+    "q1": "Quanti fisioterapisti ci sono in Francia nel 2026?",
+    "a1": "Secondo la DREES, al 1º gennaio 2026 esercitavano 111.384 fisioterapisti, Francia metropolitana e oltremare inclusi. È il 32% in più rispetto al 2017.",
+    "q2": "Qual è la densità di fisioterapisti in Francia?",
+    "a2": "In media 161 fisioterapisti ogni 100.000 abitanti al 1º gennaio 2026, da 69,5 in Seine-Saint-Denis a 364,7 nelle Hautes-Alpes nella Francia metropolitana.",
+    "q3": "Quale dipartimento francese ha meno fisioterapisti?",
+    "a3": "In rapporto alla popolazione, Mayotte ha il valore più basso (22,5 ogni 100.000 abitanti), seguita dalla Guyana francese (56,3). Nella Francia metropolitana è la Seine-Saint-Denis (69,5), poi l'Eure-et-Loir (70,9).",
+    "q4": "Quanti fisioterapisti francesi lavorano in libera professione?",
+    "a4": "L'81% lavora solo in libera professione (90.084) e il 2,5% combina libera professione e lavoro dipendente (2.812). Gli altri sono dipendenti, in ospedale o altrove.",
+    "datasetDescription": "Numero e densità dei fisioterapisti per dipartimento francese al 1º gennaio 2026, con la variazione dal 2017. Fonti: DREES (RPPS) e Insee, calcoli EasyPhysio.",
+    "guidesTeaser": "Quanti fisioterapisti in ogni dipartimento francese? Mappa e numeri 2026",
+    "dep": {
+      "metaTitle": "Fisioterapisti in {name} ({code}): i numeri 2026",
+      "metaDescription": "{name} ({code}): {count} fisioterapisti al 1º gennaio 2026, {density} ogni 100.000 abitanti (Francia: {national}). Variazione dal 2017, confronto regionale.",
+      "breadcrumb": "Numeri sui fisioterapisti",
+      "heading": "Fisioterapisti in {name} ({code}): i numeri 2026",
+      "intro": "{name} ({code}, regione {region}): {count} fisioterapisti al 1º gennaio 2026, cioè {density} ogni 100.000 abitanti. La media francese è di {national} ogni 100.000.",
+      "updated": "Dati DREES (RPPS) e Insee al 1º gennaio 2026, pubblicati a luglio 2026.",
+      "factCount": "fisioterapisti al 1º gennaio 2026",
+      "factDensity": "ogni 100.000 abitanti (Francia: {national})",
+      "factLib": "fisioterapisti liberi professionisti ogni 100.000 (Francia: {national})",
+      "factGrowth": "dal 2017 (Francia: {national})",
+      "compareTitle": "Rispetto al resto della Francia",
+      "compareAbove": "Con {density} fisioterapisti ogni 100.000 abitanti, il dipartimento è del {gap}% sopra la media nazionale. È {rank}º su {total} per densità (1º = più fisioterapisti per abitante).",
+      "compareBelow": "Con {density} fisioterapisti ogni 100.000 abitanti, il dipartimento è del {gap}% sotto la media nazionale. È {rank}º su {total} per densità (1º = più fisioterapisti per abitante).",
+      "comparePop": "Su circa {pop} abitanti, è un fisioterapista ogni {per} persone (Francia: uno ogni {perNational}).",
+      "trendTitle": "Variazione dal 2017",
+      "trendUp": "Il dipartimento è passato da {n2017} fisioterapisti nel 2017 a {n2026} nel 2026, {growth}. Nello stesso periodo la Francia è cresciuta di {national}.",
+      "trendDown": "Il dipartimento è passato da {n2017} fisioterapisti nel 2017 a {n2026} nel 2026, {growth}: uno dei pochi dipartimenti che hanno perso fisioterapisti, mentre la Francia è cresciuta di {national}.",
+      "trendFaster": "È una crescita più rapida della media nazionale.",
+      "trendSlower": "È una crescita più lenta della media nazionale.",
+      "regionTitle": "Nella regione {region}",
+      "regionRank": "Nella regione, il dipartimento è {rank}º su {count} per densità di fisioterapisti.",
+      "regionAlone": "La regione {region} ha un solo dipartimento in questi dati.",
+      "mapAlt": "Mappa della regione {region}: densità di fisioterapisti per dipartimento, {name} in evidenza.",
+      "colDep": "Dipartimento",
+      "colCount": "Fisioterapisti 2026",
+      "colDensity": "Ogni 100.000",
+      "colGrowth": "Dal 2017",
+      "neighboursTitle": "Dipartimenti con densità simile",
+      "patientTitle": "Cosa significano questi numeri per i pazienti",
+      "patientLow": "Con meno di 100 fisioterapisti ogni 100.000 abitanti, il dipartimento è tra i meno serviti di Francia: per un primo appuntamento può volerci più tempo che altrove. In alcuni contesti (centri sanitari, CPTS aderenti) puoi consultare un fisioterapista senza prescrizione.",
+      "patientMid": "La densità è vicina alla media nazionale. I tempi di attesa variano soprattutto da un comune all'altro, e tra città e campagna.",
+      "patientHigh": "Il dipartimento ha nettamente più fisioterapisti per abitante della media. L'offerta resta comunque diversa tra città e zone rurali.",
+      "guidesTitle": "Guide utili",
+      "faq1q": "Quanti fisioterapisti ci sono in {name} ({code})?",
+      "faq1a": "{count} fisioterapisti al 1º gennaio 2026, secondo la DREES (registro RPPS), con {lib} liberi professionisti ogni 100.000 abitanti. Nel 2017 erano {n2017}.",
+      "faq2q": "C'è carenza di fisioterapisti in {name} ({code})?",
+      "faq2aBelow": "Con {density} fisioterapisti ogni 100.000 abitanti contro {national} in media, il dipartimento è del {gap}% sotto la media nazionale ({rank}º su {total}).",
+      "faq2aAbove": "In media no: con {density} fisioterapisti ogni 100.000 abitanti contro {national} in Francia, è del {gap}% sopra ({rank}º su {total}). L'offerta può comunque essere scarsa in alcuni comuni.",
+      "allDeps": "Vedi la mappa e la tabella di tutti i {total} dipartimenti",
+      "sourceNote": "Fonti: DREES, La démographie des professionnels de santé (RPPS, pubblicato il 2 luglio 2026, Licence Ouverte 2.0); stime della popolazione Insee al 1º gennaio 2026. Densità calcolate da EasyPhysio. Corsica raggruppata (2A e 2B).",
+      "reuse": "Questi numeri sono riutilizzabili liberamente citando la fonte: “DREES (RPPS) e Insee, calcolo EasyPhysio, easyphysio.fr”.",
+      "listTitle": "Numeri per dipartimento"
+    }
+  },
+  "kineCall": {
+    "metaTitle": "Prenota una prima chiamata di 10 minuti",
+    "metaDescription": "Scegli giorno e ora: in 10 minuti prepariamo insieme il programma di esercizi di un tuo paziente. Gratis per i fisioterapisti.",
+    "title": "Prenota una prima chiamata.",
+    "lead": "Philippe, il fondatore di EasyPhysio, prepara con te un programma per un tuo paziente. Quando chiudi la chiamata è pronto da inviare. È gratis.",
+    "form": {
+      "pickTitle": "Scegli un orario",
+      "dayAria": "Giorno della chiamata",
+      "timeAria": "Ora della chiamata, {date}",
+      "zone": "10 min, ora di Parigi",
+      "noSlots": "Tutti gli orari sono occupati. Scrivi a contact@easyphysio.fr e ne troveremo un altro.",
+      "change": "Cambia orario",
+      "detailsTitle": "{date} alle {time}, ora di Parigi",
+      "phone": "Il tuo telefono, con prefisso internazionale",
+      "phonePlaceholder": "+39 312 345 6789",
+      "email": "La tua e-mail",
+      "emailPlaceholder": "nome@studio.it",
+      "submit": "Prenota questa chiamata",
+      "sending": "Prenotazione in corso…",
+      "privacy": "Usati solo per questa chiamata. <link>Privacy</link>",
+      "bookedTitle": "Prenotata: {date} alle {time}, ora di Parigi.",
+      "calendarFile": "Apple o Outlook",
+      "eventTitle": "Chiamata EasyPhysio",
+      "bookedChange": "Un imprevisto? Scrivi a <mail>contact@easyphysio.fr</mail> da {email}.",
+      "errors": {
+        "email": "Controlla l'indirizzo: forse manca la @ o la parte finale (.com, .it).",
+        "phone": "Controlla il numero: servono almeno 8 cifre.",
+        "taken": "Quell'orario non è più libero. Scegline un altro, i tuoi dati restano.",
+        "busy": "Troppe prenotazioni in questo momento. Riprova tra un'ora o scrivi a contact@easyphysio.fr.",
+        "failed": "La chiamata non è stata prenotata. Riprova o scrivi a contact@easyphysio.fr."
+      },
+      "calendarGoogle": "Aggiungi a Google Calendar",
+      "zoneVideo": "Videochiamata, 10 min, ora di Parigi",
+      "phoneBackup": "Telefono, in caso di problemi con il video",
+      "bookedVideo": "Il link video sta arrivando a {email}. Non lo vedi? Controlla la posta indesiderata.",
+      "bookedVideoLink": "L'e-mail non è partita: conserva questo link, è quello della videochiamata.",
+      "videoLink": "Link della videochiamata",
+      "bookedPhoneMailed": "Philippe ti chiamerà al {phone}. La conferma sta arrivando a {email}.",
+      "bookedPhone": "Philippe ti chiamerà al {phone}.",
+      "bookedInvite": "L'invito sta arrivando a {email}, con il link di Google Meet. Non lo vedi? Controlla la posta indesiderata."
+    },
+    "questionsTitle": "Cosa ci chiedono i fisioterapisti",
+    "questions": {
+      "pay": {
+        "q": "Chi paga?"
+      },
+      "legal": {
+        "q": "Posso farlo pagare?",
+        "a": "In Francia è fuori dal tariffario della previdenza e il paziente deve conoscere il prezzo prima di accettare. Altrove, verifica le tue regole. Se preferisci non far pagare, metti il prezzo a 0 €. <link>Le regole francesi, testo per testo</link>"
+      },
+      "tool": {
+        "q": "Uso già Wibbi o Physitrack",
+        "a": "La loro libreria è molto più ampia della nostra. Se la usi ogni giorno, tienila. Vale la pena provare EasyPhysio se dai ancora gli esercizi su carta o a voce."
+      },
+      "data": {
+        "q": "Dove vanno i dati dei miei pazienti?",
+        "a": "In Francia, presso Scalingo, un hosting certificato per i dati sanitari (HDS). Non vengono mai venduti e nessun altro fisioterapista può vederli."
+      }
+    },
+    "endButton": "Prenota la mia chiamata",
+    "mail": {
+      "subject": "La tua chiamata EasyPhysio, {date} alle {time}",
+      "event": "Chiamata EasyPhysio",
+      "hello": "Ciao,",
+      "when": "La tua chiamata è prenotata: {date} alle {time}, ora di Parigi. Dura 10 minuti.",
+      "video": "Per raggiungermi in video:\n{link}",
+      "phone": "Ti chiamerò al {phone}.",
+      "prepare": "Pensa a un paziente a cui dai già degli esercizi: prepareremo insieme il suo programma. Non serve dirmi il suo nome.",
+      "change": "Un imprevisto? Rispondi a questa e-mail.",
+      "sign": "Philippe\nEasyPhysio",
+      "backup": "Telefono, in caso di problemi con il video: {phone}"
+    }
+  },
+  "productFeatures": {
+    "_review": "Traduzione in bozza: i testi su fatturazione e dati richiedono una revisione umana",
+    "metaTitle": "Software di esercizi a casa per fisioterapisti: funzionalità di EasyPhysio",
+    "metaDescription": "Crea programmi di esercizi in video, guida i pazienti sul telefono, vedi le sedute fatte e il dolore segnalato. Gratis per i fisioterapisti. Limiti inclusi.",
+    "title": "Cosa fa EasyPhysio?",
+    "answer": "EasyPhysio è un'app web di programmi di esercizi a casa per fisioterapisti. Crei un programma con video degli esercizi, il paziente lo segue sul telefono e tu vedi le sedute fatte e il dolore segnalato. È gratuita per il professionista e i dati sanitari sono ospitati in Francia presso un hosting certificato per i dati sanitari (HDS).",
+    "demo": "Prova la demo",
+    "account": "Crea un account",
+    "updated": "Pagina verificata il {date}",
+    "build": {
+      "title": "Come si crea un programma?",
+      "body": "Parti da una seduta pronta o da una pagina bianca, poi imposta ogni esercizio per quel paziente.",
+      "b1": "{count} esercizi in video, con istruzioni scritte",
+      "b2": "i tuoi esercizi, con il tuo video se ne hai uno",
+      "b3": "serie, ripetizioni e pause le decidi tu",
+      "b4": "modificare una seduta per un paziente non cambia nulla per gli altri",
+      "caption": "Il programma di Thomas, un paziente di fantasia nella demo."
+    },
+    "patient": {
+      "title": "Cosa vede il paziente?",
+      "body": "La seduta di oggi, un esercizio alla volta. Alla fine valuta il dolore. Non c'è niente da installare: l'app si apre nel browser del telefono."
+    },
+    "follow": {
+      "title": "Cosa vedi prima dell'appuntamento?",
+      "body": "Le sedute fatte, il dolore segnalato e quali pazienti hanno mollato. Modifichi il programma a distanza e un messaggio avvisa il paziente.",
+      "caption": "La pagina di un paziente di fantasia: le sedute e il dolore."
+    },
+    "facts": {
+      "title": "Informazioni principali",
+      "price": "Prezzo per il professionista",
+      "priceV": "0 €, nessun abbonamento, pazienti illimitati",
+      "pricePatient": "Prezzo per il paziente",
+      "pricePatientV": "Vedi la <link>pagina dei prezzi</link>",
+      "exercises": "Esercizi",
+      "exercisesV": "{count} in video, più i tuoi",
+      "languages": "Lingue",
+      "languagesV": "Italiano, inglese, francese, tedesco e olandese, a scelta di ogni utente",
+      "devices": "Dispositivi",
+      "devicesV": "Browser su computer, tablet o telefono",
+      "data": "Dati sanitari",
+      "dataV": "Conservati in Francia presso Scalingo, <link>certificato per i dati sanitari (HDS)</link>",
+      "countries": "Paesi",
+      "countriesV": "Iscrizioni aperte ai fisioterapisti nella maggior parte dei Paesi",
+      "publisher": "Realizzata da",
+      "publisherV": "EasyPhysio, un'azienda francese fondata nel 2026 da Philippe Maupain"
+    },
+    "limits": {
+      "title": "Cosa non fa EasyPhysio?",
+      "body": "Meglio saperlo prima di creare un account.",
+      "b1": "niente fatturazione o rimborsi assicurativi",
+      "b2": "niente agenda o prenotazione degli appuntamenti",
+      "b3": "niente videoconsulti né analisi del movimento tramite telecamera",
+      "b4": "nessuna decisione al posto tuo: gli esercizi li scegli e li modifichi tu",
+      "more": "Per il resto tieni il software del tuo studio. Per confrontarla con altri strumenti, vedi <link>il confronto tra software di esercizi a casa</link>."
+    },
+    "abroad": {
+      "title": "Posso usarla nel mio Paese?",
+      "body": "Molto probabilmente sì. Tutta l'app è in italiano, inglese, francese, tedesco e olandese, e i fisioterapisti della maggior parte dei Paesi possono iscriversi con il numero di iscrizione professionale.",
+      "b1": "In {payout} Paesi, tra cui Regno Unito, Irlanda, Stati Uniti, Canada, Australia e Nuova Zelanda, puoi ricevere il pagamento del tuo programma sul conto bancario.",
+      "b2": "Altrove l'app funziona allo stesso modo, ma il tuo programma è gratuito per il paziente.",
+      "b3": "I dati sono conservati in Francia secondo il GDPR. Non dichiariamo alcuna conformità HIPAA: verifica le regole sui dati sanitari del tuo Paese prima di invitare un paziente.",
+      "more": "Regole e prezzi locali:"
+    },
+    "faqTitle": "Domande frequenti",
+    "faq": {
+      "q1": {
+        "q": "Il paziente deve installare un'app?",
+        "a": "No. Apre il link o il codice QR del fisioterapista nel browser del telefono."
+      },
+      "q2": {
+        "q": "Posso aggiungere i miei esercizi?",
+        "a": "Sì. Scrivi le istruzioni e puoi allegare il tuo video. L'esercizio poi funziona come qualsiasi altro."
+      },
+      "q3": {
+        "q": "L'app cambia il programma da sola?",
+        "a": "Non sceglie mai gli esercizi al posto tuo. Se un paziente segnala dolore, può rallentare la progressione prevista, mai accelerarla."
+      },
+      "q4": {
+        "q": "Posso provarla senza account?",
+        "a": "Sì, la demo è aperta a tutti, con pazienti di fantasia."
+      }
+    }
+  },
+  "productPricing": {
+    "_review": "Traduzione in bozza: i testi di fatturazione richiedono una revisione umana",
+    "metaTitle": "Prezzi di EasyPhysio 2026: gratis per i fisioterapisti",
+    "metaDescription": "0 € per il fisioterapista, nessun abbonamento, pazienti illimitati. Quanto paga il paziente con ogni offerta e quanto riceve il fisioterapista. Prezzi aggiornati in euro.",
+    "title": "Quanto costa EasyPhysio?",
+    "pilot": "Fase pilota: fino al {date} l'accesso è gratuito per ogni paziente, senza carta di pagamento. I prezzi qui sotto valgono dopo.",
+    "demo": "Prova la demo",
+    "account": "Crea un account",
+    "updated": "Prezzi verificati il {date}",
+    "table": {
+      "title": "Cosa paga il paziente?",
+      "offer": "Offerta",
+      "access": "Accesso all'app",
+      "programme": "Programma del fisioterapista",
+      "total": "Totale mensile",
+      "amount": "{value} €",
+      "note": "Totale calcolato con il prezzo predefinito del programma ({kine} €). Il programma viene addebitato solo nei mesi in cui il fisioterapista lo aggiorna. Prova gratuita di {trial} giorni. IVA non applicata (regime francese di franchigia per le piccole imprese, art. 293 B CGI).",
+      "countryNote": "Questi sono i prezzi in Francia. L'importo dipende dal Paese del fisioterapista: è più basso dove i redditi medi sono più bassi. Il paziente vede sempre l'importo esatto prima di pagare."
+    },
+    "who": {
+      "title": "Dove vanno i soldi?",
+      "b1": "L'accesso all'app viene pagato a EasyPhysio.",
+      "b2": "Il programma viene pagato direttamente al fisioterapista. EasyPhysio non trattiene alcuna commissione; si detraggono solo le commissioni di carta di Stripe.",
+      "b3": "Il fisioterapista decide il prezzo, da 0 a 500 € al mese. A 0 €, il paziente paga solo l'accesso."
+    },
+    "abroad": "Anche fuori dalla Francia si paga in euro. L'app è in italiano, inglese, francese, tedesco e olandese. Prezzi e regole locali:",
+    "calcTitle": "E io quanto ricevo?",
+    "compare": "E gli altri software? <link>Confronta i prezzi, presi dal sito di ogni fornitore</link>.",
+    "faqTitle": "Domande frequenti",
+    "faq": {
+      "q1": {
+        "q": "Ci sono costi nascosti per il fisioterapista?",
+        "a": "No. Nessun abbonamento, nessun costo di attivazione, nessuna commissione. Quando un paziente paga il tuo programma, Stripe trattiene la sua commissione di carta da quel pagamento, circa 1,5% + 0,25 € per una carta europea. Per altre carte le commissioni possono essere più alte."
+      },
+      "q2": {
+        "q": "Il paziente può interrompere quando vuole?",
+        "a": "Sì, dall'app. Con un vincolo di 3 o 6 mesi, l'accesso resta dovuto fino alla fine del periodo scelto. Dopo continua allo stesso prezzo, mese per mese."
+      },
+      "q3": {
+        "q": "È rimborsato dall'assicurazione sanitaria?",
+        "a": "Non dalla previdenza francese (Assurance Maladie). Altrove, considera di no, salvo conferma dell'assicurazione del paziente."
+      },
+      "q4": {
+        "q": "In che valuta sono i prezzi?",
+        "a": "In euro, in tutti i Paesi. Al momento del pagamento, Stripe può mostrare al paziente l'importo nella sua valuta."
+      }
+    }
+  },
+  "handouts": {
+    "metaTitle": "Schede di fisioterapia per i pazienti da stampare: 4 PDF gratuiti per il tuo studio",
+    "metaDescription": "Prima visita, appunti di seduta, diario degli esercizi, diario del dolore: quattro PDF da stampare o mettere sul sito del tuo studio. Senza registrazione.",
+    "title": "Quattro schede per i pazienti da stampare o mettere sul sito del tuo studio",
+    "answer": "I tuoi pazienti si preparano alla prima visita, annotano cosa fare a casa e tornano con le loro domande. I quattro PDF sono gratuiti, non richiedono registrazione e possono stare sul tuo sito.",
+    "previewAlt": "Anteprima della scheda “{title}”",
+    "download": "Scarica il PDF",
+    "letter": "Formato US Letter",
+    "howTo": "Come compilarla",
+    "sheets": {
+      "rdv": {
+        "title": "La mia prima visita di fisioterapia",
+        "text": "Inviala con la conferma dell'appuntamento: cosa portare, il motivo della visita e cosa si vorrebbe recuperare per primo. C'è uno spazio per il timbro dello studio."
+      },
+      "seance": {
+        "title": "Cosa ricordare della mia seduta",
+        "text": "Compilatela insieme negli ultimi due minuti: cosa fare a casa, quante volte, in quali giorni. Due schede per pagina, da tagliare a metà, con uno spazio per il timbro."
+      },
+      "suivi": {
+        "title": "Diario degli esercizi, 4 settimane",
+        "text": "Sette esercizi, una casella da spuntare al giorno e una riga per il dolore. I pazienti lo tengono sul frigorifero e lo portano alla seduta successiva."
+      },
+      "douleur": {
+        "title": "Diario del dolore, 14 giorni",
+        "text": "Un punteggio da 0 a 10 al mattino, un altro alla sera, e cosa si stava facendo in quel momento. Una pagina copre due settimane."
+      }
+    },
+    "code": {
+      "title": "Aggiungile al tuo sito",
+      "s1": "Copia il codice qui sotto in una pagina del tuo sito. In WordPress aggiungi un blocco “HTML personalizzato”; in Wix usa “Incorpora codice”.",
+      "s2": "Una scheda non ti serve? Cancella la sua riga.",
+      "s3": "Senza codice: scarica i PDF e caricali sul sito come qualsiasi altro file.",
+      "label": "Codice da copiare",
+      "copy": "Copia il codice",
+      "copied": "Codice copiato",
+      "heading": "Schede da stampare",
+      "credit": "Schede realizzate da"
+    },
+    "faqTitle": "Prima di usarle",
+    "faq": {
+      "q1": {
+        "q": "Dobbiamo citare EasyPhysio?",
+        "a": "No. L'ultima riga del codice è un credito facoltativo: tienila se vuoi, cancellala se non ti serve. I PDF riportano una piccola menzione a piè di pagina."
+      },
+      "q2": {
+        "q": "Possiamo stampare molte copie o inviarle per e-mail?",
+        "a": "Sì, ai tuoi pazienti, quante ne vuoi. L'unica cosa che chiediamo è di non rivenderle."
+      },
+      "q3": {
+        "q": "Le schede contengono consigli medici?",
+        "a": "No. Sono vuote: le compili tu, o il paziente insieme a te."
+      },
+      "q4": {
+        "q": "Che fine fa quello che scrive il paziente?",
+        "a": "Resta sul suo foglio di carta. Questi PDF non inviano nulla a EasyPhysio né ad altri."
+      }
+    }
+  },
+  "productAbout": {
+    "_review": "Traduzione in bozza: i testi di fatturazione richiedono una revisione umana",
+    "metaTitle": "Cos'è EasyPhysio? Prezzi, recensioni e hosting dei dati",
+    "metaDescription": "App di esercizi a casa per fisioterapisti, aperta da novembre 2026. Prezzi, hosting dei dati sanitari in Francia, recensioni, editore e limiti, tutto in una pagina.",
+    "title": "Cos'è EasyPhysio?",
+    "answer": "EasyPhysio è un'app web francese che permette ai fisioterapisti di prescrivere esercizi in video e vedere cosa fanno i pazienti tra una seduta e l'altra. È gratuita per il fisioterapista, con pazienti illimitati, e i dati sanitari sono ospitati in Francia da un fornitore certificato per i dati sanitari (HDS).",
+    "pilot": "Fase pilota: fino al {date} l'accesso è gratuito per ogni paziente, senza carta di pagamento.",
+    "updated": "Informazioni verificate il {date}",
+    "demo": "Prova la demo",
+    "account": "Crea un account",
+    "facts": {
+      "title": "Informazioni principali",
+      "what": "Cos'è",
+      "whatV": "Un'app web per fisioterapisti e pazienti, su computer, tablet e telefono, in italiano, francese, inglese, tedesco e olandese. Niente da installare.",
+      "open": "È aperta?",
+      "openV": "Sì. I fisioterapisti possono creare un account da novembre 2026 in Francia e da dicembre 2026 nella maggior parte dei Paesi.",
+      "price": "Prezzo per il fisioterapista",
+      "priceV": "0 €, senza abbonamento, senza commissioni e senza limiti di pazienti.",
+      "pricePatient": "Prezzo per il paziente",
+      "exercises": "Esercizi",
+      "exercisesV": "{count} esercizi filmati. I fisioterapisti possono anche aggiungere i propri, con il proprio video.",
+      "data": "Dati sanitari",
+      "dataV": "Ospitati in Francia da Scalingo, certificato secondo lo schema francese HDS per i dati sanitari (certificato LNE n. 38436-2, valido fino all'11 settembre 2028). <link>Come verificare un hosting HDS</link>.",
+      "limits": "Cosa non fa",
+      "limitsV": "Niente fatturazione assicurativa, niente agenda, niente videoconsulti, niente analisi del movimento tramite telecamera. Nessun Business Associate Agreement (BAA) per gli studi statunitensi. <link>Tutte le funzionalità</link>.",
+      "publisher": "Editore",
+      "publisherV": "Philippe Maupain, impresa francese creata nel 2026, numero di registro (SIREN) 132 628 306. <link>Note legali</link>.",
+      "contact": "Contatto",
+      "contactV": "contact@easyphysio.fr"
+    },
+    "reviews": {
+      "title": "Cosa dicono le recensioni di EasyPhysio?",
+      "body": "Non è ancora stata pubblicata nessuna recensione: l'app ha aperto ai fisioterapisti a novembre 2026. Preferiamo dirlo piuttosto che mostrare testimonianze che nessuno può verificare. Per giudicare tu, apri la demo, senza account.",
+      "where": "Se la usi, la tua recensione, buona o cattiva, va su <g2>G2</g2>, <capterra>Capterra</capterra>, <getapp>GetApp</getapp> o <advice>Software Advice</advice>."
+    },
+    "who": {
+      "title": "Chi c'è dietro EasyPhysio?",
+      "body": "Philippe Maupain ha creato EasyPhysio dopo la propria riabilitazione del legamento crociato anteriore. Non è un fisioterapista: l'app non fa diagnosi e gli esercizi di ogni paziente li sceglie il fisioterapista.",
+      "names": "Diversi studi e società di formazione hanno nomi simili, in Francia e all'estero. Non hanno legami con questa app, il cui sito è easyphysio.fr."
+    },
+    "story": {
+      "title": "Perché ho creato EasyPhysio",
+      "p1": "La mia riabilitazione del legamento crociato è stata lunga e molto difficile.",
+      "p2": "Ho passato molto tempo a casa senza sapere cosa fare. Le sedute con il fisioterapista sono solo una parte della riabilitazione. Tra un appuntamento e l'altro sei solo con i tuoi esercizi.",
+      "p3": "Avrei voluto un'app che mi mostrasse cosa fare, con esercizi scelti dal mio fisioterapista. È questo che fa EasyPhysio: il fisioterapista prepara il programma, il paziente apre la seduta e segue i video.",
+      "signature": "Philippe Maupain, fondatore di EasyPhysio"
+    },
+    "fit": {
+      "abroad": "EasyPhysio è in italiano, inglese, francese, tedesco e olandese, con prezzi in euro. Pagine per Paese:",
+      "title": "Per chi è?",
+      "yes": "Fa per te se vuoi",
+      "y1": "inviare un programma di esercizi in video senza pagare un abbonamento;",
+      "y2": "sapere quali sedute sono state fatte e quanto hanno fatto male;",
+      "y3": "scrivere al paziente e modificare il programma tra un appuntamento e l'altro.",
+      "no": "Scegli un altro strumento se ti servono",
+      "n1": "fatturazione o rimborsi assicurativi;",
+      "n2": "un'agenda, cartelle cliniche complete o videochiamate;",
+      "n3": "una libreria di diverse migliaia di esercizi: la nostra ne ha {count} in video.",
+      "more": "Per le alternative, vedi <link>il nostro confronto tra software di esercizi per fisioterapisti</link>, con i prezzi che abbiamo trovato."
+    },
+    "faqTitle": "Domande frequenti",
+    "faq": {
+      "q1": {
+        "q": "EasyPhysio è davvero gratuita per il fisioterapista?",
+        "a": "Sì. Il fisioterapista non paga abbonamenti né commissioni. EasyPhysio si finanzia con il costo di accesso pagato dai pazienti. Quando un paziente paga il programma del suo fisioterapista si detraggono solo le commissioni di carta di Stripe."
+      },
+      "q2": {
+        "q": "EasyPhysio è già aperta?",
+        "a": "Sì, da novembre 2026. Il fisioterapista crea un account su easyphysio.fr e poi invita i pazienti. I pazienti non possono iscriversi da soli: serve un invito del loro fisioterapista."
+      },
+      "q3": {
+        "q": "Dove sono conservati i dati dei pazienti?",
+        "a": "In Francia, presso Scalingo, un hosting certificato secondo lo schema francese HDS per i dati sanitari. Non vengono mai venduti. I pazienti possono esportare i propri dati o eliminare l'account dall'app."
+      },
+      "q4": {
+        "q": "C'è un'app sull'App Store o su Google Play?",
+        "a": "Non ancora. EasyPhysio funziona nel browser del telefono. È in preparazione una versione per entrambi gli store."
+      }
+    }
+  }
+}
