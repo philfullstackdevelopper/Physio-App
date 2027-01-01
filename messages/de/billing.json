@@ -59,6 +59,7 @@
     "priceSave": "Speichern",
     "priceSaving": "…",
     "priceSaved": "Gespeichert",
+    "priceRange": "Empfohlen: {low} bis {high}.",
     "priceHelp": "Von 0 bis {max}. 0 = Programm kostenlos. Eine Erhöhung gilt für Ihre aktuellen Patienten, sobald sie zustimmen.",
     "priceInvalid": "Geben Sie 0 oder einen Betrag zwischen {min} und {max} ein.",
     "priceFree": "Kostenlos",

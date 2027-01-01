@@ -59,6 +59,7 @@
     "priceSave": "保存",
     "priceSaving": "…",
     "priceSaved": "保存しました",
+    "priceRange": "目安:{low}〜{high}。",
     "priceHelp": "0〜{max}。0はプログラム無料です。値上げは、現在の患者さんが同意した時点で適用されます。",
     "priceInvalid": "0、または{min}〜{max}の金額を入力してください。",
     "priceFree": "無料",

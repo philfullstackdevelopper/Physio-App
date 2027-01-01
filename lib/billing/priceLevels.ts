@@ -48,6 +48,15 @@ export const LEVEL_PRICES: Record<Exclude<PriceLevel, "standard">, { platform: {
   lowest: { platform: { plan_1m: 199, plan_3m: 199, plan_6m: 149 }, kineFollowUp: 200 },
 };
 
+/** Fourchette proposée au kiné pour son tarif (Philippe, 2027-01-01), en
+ *  centimes. Un conseil affiché sous le champ : il reste libre, 0 € compris. */
+export const KINE_PRICE_RANGE: Record<PriceLevel, readonly [number, number]> = {
+  standard: [500, 1500],
+  medium: [400, 1200],
+  low: [300, 800],
+  lowest: [200, 500],
+};
+
 const LEVEL_OF = new Map(Object.entries(COUNTRIES_BY_LEVEL).flatMap(([level, codes]) => codes.map((c) => [c, level as Exclude<PriceLevel, "standard">] as const)));
 
 export function priceLevel(country: string): PriceLevel {

@@ -59,6 +59,7 @@
     "priceSave": "Save",
     "priceSaving": "…",
     "priceSaved": "Saved",
+    "priceRange": "Suggested: {low} to {high}.",
     "priceHelp": "From 0 to {max}. 0 = programme free of charge. An increase applies to your current patients once they accept it.",
     "priceInvalid": "Enter 0 or an amount between {min} and {max}.",
     "priceFree": "Free",

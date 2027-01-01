@@ -1,3 +1,4 @@
+import { KINE_PRICE_RANGE, priceLevel } from "@/lib/billing/priceLevels";
 import Link from "@/components/AppLink";
 import { useLocale, useTranslations } from "next-intl";
 import { intlTag } from "@/lib/i18n/translator";
@@ -86,6 +87,7 @@ export default function FacturationView({
   // « 500 € » / « CHF 500 » (montant rond, sans décimales) pour l'aide.
   const wholeMoney = (cents: number) =>
     new Intl.NumberFormat(intlTag(locale), { style: "currency", currency: pricing.currency.toUpperCase(), maximumFractionDigits: 0 }).format(cents / 100);
+  const [rangeLow, rangeHigh] = KINE_PRICE_RANGE[priceLevel(pricing.country)];
   // Champ du tarif : « 6,00 » / « 6.00 » selon la langue, symbole à droite.
   const priceInput = (KINE_FOLLOW_UP_CENTS / 100).toLocaleString(intlTag(locale), { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false });
   const currencySymbol =
@@ -239,7 +241,7 @@ export default function FacturationView({
                     {t("priceSaved")} ·
                   </span>
                 )}
-                {payoutsAvailable ? t("priceHelp", { max: wholeMoney(KINE_PRICE_MAX_CENTS) }) : t("noPayoutsCountry")}
+                {payoutsAvailable ? `${t("priceRange", { low: wholeMoney(rangeLow), high: wholeMoney(rangeHigh) })} ${t("priceHelp", { max: wholeMoney(KINE_PRICE_MAX_CENTS) })}` : t("noPayoutsCountry")}
               </p>
               <p className="mt-1 text-[11px] leading-snug text-muted">
                 {offerEnd && <>{t("pricePilot", { date: offerEnd })} </>}

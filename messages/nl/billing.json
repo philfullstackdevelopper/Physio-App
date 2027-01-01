@@ -59,6 +59,7 @@
     "priceSave": "Opslaan",
     "priceSaving": "…",
     "priceSaved": "Opgeslagen",
+    "priceRange": "Aanbevolen: {low} tot {high}.",
     "priceHelp": "Van 0 tot {max}. 0 = programma gratis. Een verhoging geldt voor je huidige patiënten zodra ze die accepteren.",
     "priceInvalid": "Vul 0 in of een bedrag tussen {min} en {max}.",
     "priceFree": "Gratis",

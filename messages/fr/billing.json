@@ -58,6 +58,7 @@
     "priceSave": "Enregistrer",
     "priceSaving": "…",
     "priceSaved": "Enregistré",
+    "priceRange": "Conseillé : de {low} à {high}.",
     "priceHelp": "De 0 à {max}. 0 = programme offert. Une hausse s'applique à vos patients actuels après leur accord.",
     "priceInvalid": "Indiquez un montant de 0 ou entre {min} et {max}.",
     "priceFree": "Offert",
