@@ -158,6 +158,10 @@ export const GUIDE_FIGURES: Record<string, { fr: KeyFigure[]; en: KeyFigure[] }>
     fr: [["18 séances", "par an et par pathologie courante"], ["32,27 €", "la séance de 30 minutes au 1er janvier 2027"], ["6,25 €", "à charge du patient sans BIM"]],
     en: [["18 sessions", "a year for one common condition"], ["€32.27", "a 30-minute session from 1 January 2027"], ["€6.25", "patient share, ordinary rate"]],
   },
+  "tarif-kine-2027-belgique": {
+    fr: [["32,27 €", "la séance de 30 minutes au cabinet"], ["6,25 €", "à charge du patient sans BIM"], ["2,50 €", "à charge du patient avec BIM"]],
+    en: [["€32.27", "a 30-minute session at the practice"], ["€6.25", "patient share without BIM status"], ["€2.50", "patient share with BIM status"]],
+  },
   "kine-mycarenet-2027-belgique": {
     fr: [["1er janvier 2027", "début de l'obligation"], ["Quatre", "services MyCareNet à utiliser"], ["67 ans", "l'âge à partir duquel on est dispensé"]],
     en: [["1 January 2027", "start of the obligation"], ["Four", "MyCareNet services to use"], ["67", "the age from which you are exempt"]],

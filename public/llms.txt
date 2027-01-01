@@ -71,6 +71,7 @@ EasyPhysio is an app for following rehab exercises between physiotherapy session
 - Calculateurs gratuits à intégrer sur un autre site (cotation, FAMI, reste à charge, CARPIMKO) : code sous chaque calculateur, pages https://easyphysio.fr/embed/cotation, /embed/fami, /embed/refund
 - [Mentions légales](https://easyphysio.fr/mentions-legales)
 - [Kiné sans prescription en Belgique : où en est-on en 2027](https://easyphysio.fr/guides/kine-sans-prescription-belgique)
+- [Tarif kiné 2027 en Belgique : honoraires INAMI et part du patient](https://easyphysio.fr/guides/tarif-kine-2027-belgique)
 - [Nouveau tarif de la physiothérapie en Suisse en 2027](https://easyphysio.fr/guides/nouveau-tarif-physiotherapie-2027-suisse)
 - [Logiciel d'exercices pour kinés en Belgique](https://easyphysio.fr/logiciel-exercices-kine/belgique) : prix, tarifs INAMI 2026 et 2027, dossier patient
 - [Logiciel d'exercices pour physiothérapeutes en Suisse](https://easyphysio.fr/logiciel-exercices-kine/suisse) : prix, 9 séances par ordonnance, protection des données (LPD)

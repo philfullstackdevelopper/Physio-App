@@ -43,6 +43,7 @@ const DRAWINGS: Record<string, string> = {
   "lexique-kine-abreviations": "cervical-rotation",
   "nouveau-tarif-physiotherapie-2027-suisse": "hiking",
   "kine-sans-prescription-belgique": "cycling",
+  "tarif-kine-2027-belgique": "ankle-eversion-band",
   "kine-mycarenet-2027-belgique": "thumb-opposition",
   "nombre-physiotherapeutes-dans-le-monde": "jumping-jack",
   "remboursement-kine-australie-medicare": "swimming",

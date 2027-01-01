@@ -40,7 +40,7 @@ export const COUNTRY_PAGES_FR: readonly CountryPage[] = [
       },
       {
         heading: "Pourquoi suivre les exercices entre les séances ?",
-        paragraphs: ["Parce que le nombre de séances mieux remboursées est limité : 18 par pathologie, pour 3 pathologies par an au maximum, dans le cas courant. Une partie de la rééducation se fait donc à la maison, sans vous. Voici ce que vaut une séance de 30 minutes au cabinet (code 560011) :"],
+        paragraphs: ["Parce que le nombre de séances mieux remboursées est limité : 18 par pathologie, pour 3 pathologies par an au maximum, dans le cas courant. Une partie de la rééducation se fait donc à la maison, sans vous. Voici ce que vaut une séance de 30 minutes au cabinet (code 560011). Les autres codes sont dans [les tarifs kiné 2027 en Belgique](/guides/tarif-kine-2027-belgique) :"],
         table: {
           columns: ["Kiné conventionné, code 560011", "2026", "Dès le 1er janvier 2027"],
           rows: [

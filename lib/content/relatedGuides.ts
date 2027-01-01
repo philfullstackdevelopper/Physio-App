@@ -57,7 +57,7 @@ const GROUPS: { slugs: string[]; boost: string[] }[] = [
   {
     // Exercer dans les autres pays, rangés par région
     slugs: [
-      "kine-sans-prescription-belgique", "kine-mycarenet-2027-belgique", "nouveau-tarif-physiotherapie-2027-suisse",
+      "kine-sans-prescription-belgique", "tarif-kine-2027-belgique", "kine-mycarenet-2027-belgique", "nouveau-tarif-physiotherapie-2027-suisse",
       "nombre-physiotherapeutes-dans-le-monde", "cotisations-physiotherapeute-royaume-uni",
       "reconnaissance-assureurs-physiotherapeute-royaume-uni", "prix-logiciel-exercices-kine-royaume-uni",
       "envoyer-videos-patient-royaume-uni", "frais-coru-physiotherapeute-irlande", "donnees-patients-hors-canada",
