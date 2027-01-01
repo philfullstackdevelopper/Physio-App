@@ -13,15 +13,22 @@ import { LogoMark } from "@/components/Logo";
  * - Une fois par visite (sessionStorage) : le script en ligne marque
  *   <html data-app-open-seen> avant le premier affichage, donc en naviguant
  *   d'une page à l'autre on ne revoit jamais l'écran, même un instant.
+ * - Appli mobile (inApp) : l'image de lancement de l'iPhone reste devant la page
+ *   jusqu'à son chargement complet (mobile/App.tsx, onLoadEnd). L'ouverture
+ *   attend donc ce moment, sinon elle se jouait cachée derrière (01/01/2027).
+ *   Elle est montrée à tous dans l'appli : patient, kiné, et écran d'accueil.
  * - Un toucher le passe ; « réduire les animations » le supprime.
  */
 const KEY = "ep-app-open-seen";
 export const APP_OPEN_SEEN_SCRIPT = `try{if(sessionStorage.getItem("${KEY}")==="1")document.documentElement.dataset.appOpenSeen="1"}catch(e){}`;
 const TOTAL_MS = 1300;
+/** Page jamais « chargée » (image bloquée…) : on n'attend pas plus longtemps. */
+const MAX_WAIT_MS = 15000;
 
-export default function PatientAppOpening() {
+export default function PatientAppOpening({ inApp = false }: { inApp?: boolean }) {
   const [gone, setGone] = useState(false);
   const [leaving, setLeaving] = useState(false);
+  const [visible, setVisible] = useState(!inApp);
 
   useEffect(() => {
     if (document.documentElement.dataset.appOpenSeen === "1") {
@@ -32,13 +39,24 @@ export default function PatientAppOpening() {
     try {
       sessionStorage.setItem(KEY, "1");
     } catch {}
-    const leave = window.setTimeout(() => setLeaving(true), TOTAL_MS - 500);
-    const done = window.setTimeout(() => setGone(true), TOTAL_MS);
-    return () => {
-      window.clearTimeout(leave);
-      window.clearTimeout(done);
+    const timers: number[] = [];
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      setVisible(true);
+      timers.push(window.setTimeout(() => setLeaving(true), TOTAL_MS - 500), window.setTimeout(() => setGone(true), TOTAL_MS));
     };
-  }, []);
+    if (!inApp || document.readyState === "complete") start();
+    else {
+      window.addEventListener("load", start);
+      timers.push(window.setTimeout(start, MAX_WAIT_MS));
+    }
+    return () => {
+      window.removeEventListener("load", start);
+      timers.forEach((id) => window.clearTimeout(id));
+    };
+  }, [inApp]);
 
   if (gone) return null;
 
@@ -60,7 +78,7 @@ export default function PatientAppOpening() {
           leaving ? "opacity-0" : ""
         }`}
       >
-        <div className="flex items-center gap-3" style={{ animation: "ep-app-open-in .5s cubic-bezier(.2,.8,.2,1) both" }}>
+        <div className="flex items-center gap-3" style={visible ? { animation: "ep-app-open-in .5s cubic-bezier(.2,.8,.2,1) both" } : { opacity: 0 }}>
           <LogoMark size={52} />
           <p className="text-4xl tracking-[-0.02em] text-white" style={{ fontFamily: "var(--font-brand)" }}>
             <span className="font-extrabold">Easy</span>
