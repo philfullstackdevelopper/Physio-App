@@ -19,6 +19,7 @@
 import "server-only";
 import { clerkClient } from "@clerk/nextjs/server";
 import { isClerkAPIResponseError } from "@clerk/shared/error";
+import type { PriceLevel } from "@/lib/billing/priceLevels";
 import { inviteUrl } from "@/lib/app/inviteLink";
 import { requestOrigin } from "@/lib/requestOrigin";
 import { getTranslations } from "next-intl/server";
@@ -35,13 +36,14 @@ export const PATIENT_INVITATION_DAYS = 30;
  */
 export type InviteOutcome = "sent" | "pending" | "duplicate" | "failed";
 
-export async function invitePatient(email: string, fullName: string | null, context: string): Promise<InviteOutcome> {
+export async function invitePatient(email: string, fullName: string | null, context: string, priceLevel: PriceLevel | null = null): Promise<InviteOutcome> {
   try {
     const client = await clerkClient();
     const origin = await requestOrigin();
     const base = {
       emailAddress: email,
-      redirectUrl: `${origin}/invitation`,
+      // ?p= : niveau de prix (pas le pays ni le kiné), pour annoncer le prix dès cette page.
+      redirectUrl: `${origin}/invitation${priceLevel ? `?p=${priceLevel}` : ""}`,
       publicMetadata: { full_name: fullName },
       expiresInDays: PATIENT_INVITATION_DAYS,
     };

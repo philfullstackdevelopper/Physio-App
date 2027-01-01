@@ -12,6 +12,7 @@ import { canInvitePatients } from "@/lib/launch";
 import type { ThreadMessage } from "@/components/MessageThread";
 import { friendlyDbError } from "@/lib/format/dbError";
 import { discardReservedAppUser, joinLinkKine } from "@/lib/db/admin";
+import { patientPriceLevel } from "@/lib/billing/firstPagePrice";
 import { invitePatient } from "@/lib/patient/invitation";
 import { thisWeekStartDateKey } from "@/lib/patient/weeks";
 import { notifyNewMessage } from "@/lib/push/notify";
@@ -105,7 +106,8 @@ export async function addPatient(formData: FormData) {
   // chez un kiné, validité fixée à 30 jours). Le patient choisit son mot de
   // passe depuis l'e-mail. Le détail d'une erreur Clerk reste dans les
   // journaux du serveur : l'adresse de la page ne porte qu'un message choisi.
-  const outcome = await invitePatient(email, fullName, "addPatient");
+  const { data: kine } = await supabase.from("instructors").select("country").eq("id", user.id).maybeSingle();
+  const outcome = await invitePatient(email, fullName, "addPatient", kine ? patientPriceLevel(kine.country as string | null) : null);
   if (outcome !== "sent") {
     const message = outcome === "duplicate" ? t("cannotInvite") : outcome === "pending" ? t("pendingInvite") : t("inviteFailed");
     await discardReservedId();
@@ -188,7 +190,7 @@ export async function reactivatePatient(formData: FormData): Promise<{ ok: true 
 
   const { data: patient } = await supabase
     .from("patients")
-    .select("email, full_name, terms_accepted_at")
+    .select("email, full_name, terms_accepted_at, trial_ends_at")
     .eq("id", patientId)
     .eq("instructor_id", user.id)
     .maybeSingle();
@@ -197,7 +199,10 @@ export async function reactivatePatient(formData: FormData): Promise<{ ok: true 
   if (!patient.email) return { error: t("noEmail") };
 
 
-  const outcome = await invitePatient(patient.email as string, (patient.full_name as string | null) ?? null, "reactivatePatient");
+  // Accès déjà offert (trial_ends_at) : pas de prix annoncé, il ne serait pas le bon.
+  const { data: kine } = await supabase.from("instructors").select("country").eq("id", user.id).maybeSingle();
+  const level = kine && !patient.trial_ends_at ? patientPriceLevel(kine.country as string | null) : null;
+  const outcome = await invitePatient(patient.email as string, (patient.full_name as string | null) ?? null, "reactivatePatient", level);
   // Une invitation déjà en cours n'est pas une erreur : rien de plus à faire.
   if (outcome === "duplicate") return { error: t("hasAccount") };
   if (outcome === "failed") return { error: t("resendFailed") };

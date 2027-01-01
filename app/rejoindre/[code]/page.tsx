@@ -4,8 +4,10 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { AlertCircle, ArrowLeft, MailCheck } from "lucide-react";
 import SubmitButton from "@/components/SubmitButton";
 import LoginExerciseShowcase from "@/components/LoginExerciseShowcase";
-import { joinLinkKine } from "@/lib/db/admin";
+import { joinLinkCountry, joinLinkKine } from "@/lib/db/admin";
 import { instructorIdFromJoinCode } from "@/lib/patient/joinLink";
+import PatientPriceLine from "@/components/PatientPriceLine";
+import { patientPriceLevel } from "@/lib/billing/firstPagePrice";
 import { canInvitePatients } from "@/lib/launch";
 import { joinViaLink } from "./actions";
 import { JOIN_DRAFT_COOKIE, JOIN_EMAIL_COOKIE, JOIN_HONEYPOT_FIELD } from "./shared";
@@ -62,6 +64,7 @@ export default async function JoinPage({
   const kine = instructorId ? await joinLinkKine(instructorId).catch(() => null) : null;
   const available = !!kine && kine.status === "approved";
   const open = available && canInvitePatients(kine!.email);
+  const country = available && !sp.ok ? await joinLinkCountry(instructorId!).catch(() => undefined) : undefined;
   const kineName = kine?.full_name ?? null;
   const t = await getTranslations("auth.join");
   const tShared = await getTranslations("auth.shared");
@@ -82,8 +85,8 @@ export default async function JoinPage({
         <LanguageSwitcher />
       </div>
       <div className="relative mx-auto flex min-h-dvh max-w-6xl flex-col pt-[env(safe-area-inset-top)] lg:flex-row lg:items-stretch">
-        <div className="flex flex-1 justify-center px-5 pb-10 pt-6 sm:items-center sm:p-16">
-          <div className="w-full max-w-sm">
+        <div className="flex flex-1 justify-center px-5 pb-10 pt-6 sm:items-center sm:p-16 short:lg:py-3">
+          <div className="w-full max-w-sm short:lg:max-w-md">
             <Link href="/" className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-800">
               <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
               <span className="font-display font-semibold">
@@ -116,14 +119,15 @@ export default async function JoinPage({
                 <p className="mt-4 text-xs text-slate-400">{t("nothingReceived")}</p>
               </div>
             ) : (
-              <div className="mt-8">
+              <div className="mt-8 short:lg:mt-3">
                 <KineCard name={kineName} />
-                <h1 className="font-display mt-6 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+                <h1 className="font-display mt-6 short:lg:mt-4 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
                   {t("title")}
                 </h1>
                 <p className="mt-2 text-sm leading-relaxed text-slate-500">
                   {t("subtitle")}
                 </p>
+                <PatientPriceLine level={country === undefined ? null : patientPriceLevel(country)} className="mt-3 short:lg:mt-2" />
 
                 {!open && (
                   <p className="mt-5 flex items-start gap-2 rounded-xl border border-blue-100 bg-blue-50 p-3.5 text-sm text-slate-700">
@@ -138,7 +142,7 @@ export default async function JoinPage({
                   </p>
                 )}
 
-                <form action={joinViaLink.bind(null, code)} className="mt-5">
+                <form action={joinViaLink.bind(null, code)} className="mt-5 short:lg:mt-3">
                   {/* Champ piège : hors écran et ignoré par les lecteurs d'écran ;
                       seuls les robots le remplissent (actions.ts). */}
                   <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
@@ -158,13 +162,13 @@ export default async function JoinPage({
                     </label>
                     <SubmitButton
                       pendingText={t("sending")}
-                      className="!mt-5 w-full rounded-full bg-blue-600 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 active:scale-[0.98] disabled:opacity-60"
+                      className="!mt-5 short:lg:!mt-4 w-full rounded-full bg-blue-600 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 active:scale-[0.98] disabled:opacity-60"
                     >
                       {t("submit")}
                     </SubmitButton>
                   </fieldset>
                 </form>
-                <p className="mt-4 text-center text-sm text-slate-500">
+                <p className="mt-4 short:lg:mt-2 text-center text-sm text-slate-500">
                   {tShared("haveAccount")}{" "}
                   <Link href="/login" className="font-medium text-blue-700 hover:underline">
                     {tShared("signIn")}

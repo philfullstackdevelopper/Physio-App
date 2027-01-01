@@ -12,6 +12,8 @@ import { compactClerkElements, nativeAppClerkElements } from "@/lib/clerk/compac
 import { nativeAppPlatform } from "@/lib/app/nativeAppServer";
 import { auth, currentUser } from "@clerk/nextjs/server";
 import AfterHydration from "@/components/AfterHydration";
+import PatientPriceLine from "@/components/PatientPriceLine";
+import { asPriceLevel } from "@/lib/billing/firstPagePrice";
 import Spinner from "@/components/Spinner";
 import InvitationSignedInGate from "@/components/InvitationSignedInGate";
 import LoginExerciseShowcase from "@/components/LoginExerciseShowcase";
@@ -29,7 +31,7 @@ export const metadata = { robots: { index: false, follow: false } };
 export default async function PatientInvitationPage({
   searchParams,
 }: {
-  searchParams: Promise<{ invite?: string; kine?: string; __clerk_status?: string; __clerk_ticket?: string }>;
+  searchParams: Promise<{ invite?: string; kine?: string; p?: string; __clerk_status?: string; __clerk_ticket?: string }>;
 }) {
   const params = await searchParams;
   const native = await nativeAppPlatform();
@@ -94,6 +96,9 @@ export default async function PatientInvitationPage({
               {accountExists ? t("accountExistsShort") : t("choosePasswordShort")}
             </p>
 
+            {/* Le prix dès la première page (Philippe, 2027-01-01) ; absent des anciennes invitations. */}
+            {!userId && !accountExists && <PatientPriceLine level={asPriceLevel(params.p)} className="mb-4 text-center short:mb-2 lg:hidden" />}
+
             {/* Ticket-based invitation: Clerk reads __clerk_ticket from the URL
                 (appended to the invitation's redirectTo) and completes the
                 invited identity instead of offering a normal open sign-up. */}
@@ -141,6 +146,7 @@ export default async function PatientInvitationPage({
           <p className="mt-3 max-w-sm text-base leading-relaxed text-slate-600">
             {accountExists ? t("accountExistsLong") : t("choosePasswordLong")}
           </p>
+          {!userId && !accountExists && <PatientPriceLine level={asPriceLevel(params.p)} className="mt-3 max-w-sm" />}
           <div className="mt-8 min-h-0 flex-1">
             <LoginExerciseShowcase />
           </div>

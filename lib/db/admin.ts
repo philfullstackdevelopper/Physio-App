@@ -520,6 +520,12 @@ export async function joinLinkKine(instructorId: string): Promise<{ full_name: s
   return rows[0] ?? null;
 }
 
+/** Pays du kiné d'un lien /rejoindre (pour afficher le prix) ; undefined s'il est introuvable. */
+export async function joinLinkCountry(instructorId: string): Promise<string | null | undefined> {
+  const { rows } = await getPool().query<{ country: string | null }>("select country from internal.admin_instructor_countries() where id = $1", [instructorId]);
+  return rows[0] ? rows[0].country : undefined;
+}
+
 /** Crée la fiche du patient chez ce kiné : 'OK', 'KINE_UNAVAILABLE', 'IS_KINE',
  *  'EMAIL_TAKEN', et depuis 0087 'PENDING_SAME_KINE' (déjà patient de ce kiné,
  *  CGU jamais acceptées : rien n'est créé) ou 'RATE_LIMITED' (20 par 24 h). */
