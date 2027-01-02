@@ -387,10 +387,8 @@
     "offerPilot": "Gratuit pour vous. 1 mois gratuit pour chaque patient inscrit jusqu'au {date}, annulable à tout moment.",
     "offer": "Gratuit pour vous, sans carte bancaire.",
     "notKept": "La démo ne garde rien. Dans votre compte, tout est enregistré et vos patients suivent leur programme sur leur téléphone.",
-    "steps": "Votre compte, puis votre nom et votre pays.",
     "continue": "Continuer la démo",
     "close": "Fermer",
-    "cardAria": "Créer un compte",
     "title": {
       "seance": "Préparez cette séance pour un vrai patient",
       "patient": "Faites-le avec un de vos patients",
@@ -399,7 +397,9 @@
       "revenus": "Fixez le prix de vos programmes",
       "patientSide": "Kiné ? Proposez cette appli à vos patients",
       "visite": "Essayez avec un de vos patients"
-    }
+    },
+    "signedIn": "Vous êtes déjà connecté.",
+    "openSpace": "Ouvrir mon espace"
   },
   "guide": {
     "count": "{n} sur {total}",
@@ -407,7 +407,6 @@
     "resume": "Reprendre la visite",
     "start": "Lancer la visite guidée",
     "detour": "Passez par ici pour continuer.",
-    "explore": "Continuer à explorer",
     "kine": {
       "patients": "Vos patients sont ici. Ouvrez la liste.",
       "fresh": "Hugo vient d'arriver : rien n'est prévu pour lui. Ouvrez sa fiche.",
@@ -434,22 +433,13 @@
     },
     "end": {
       "kineFirst": {
-        "title": "Hugo a sa première séance.",
-        "text": "Il la voit tout de suite, avec une vidéo pour chaque exercice.",
-        "next": "La suite : ajuster une séance"
-      },
-      "kineSecond": {
-        "title": "Thomas a sa nouvelle séance.",
-        "text": "Vous savez assigner une séance, repérer une douleur qui monte et ajuster le programme.",
-        "next": "La suite : inviter un patient"
+        "title": "Hugo a sa séance.\nÀ vos patients maintenant."
       },
       "kine": {
-        "title": "Nina est invitée.",
-        "text": "C'est une démo : aucun e-mail n'est parti. En vrai, votre patient reçoit un lien pour créer son compte. Au cabinet, il peut aussi scanner votre QR code."
+        "title": "Nina est invitée."
       },
       "patient": {
-        "title": "Voilà ce que vit votre patient.",
-        "text": "Sa séance en vidéo, ses progrès et un message direct à son kiné."
+        "title": "Voilà ce que vit votre patient."
       }
     }
   }

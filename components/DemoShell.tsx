@@ -11,10 +11,9 @@
 //    est réécrit vers l'écran de démo correspondant ; un écran qui n'existe pas
 //    en démo affiche un petit message au lieu d'envoyer vers la connexion ;
 //  - bloque tout envoi de formulaire (rien n'est jamais enregistré) avec un
-//    message ; la première fois de la visite, c'est une fenêtre qui propose de
-//    créer son compte (Philippe, 2026-12-28, components/DemoSignupInvite.tsx) ;
-//  - après quelques écrans, si le guide est fermé, montre une petite carte avec
-//    la même offre, une seule fois ;
+//    message ; la première fois, et dans la visite guidée après la séance de
+//    Hugo puis à la fin, la page d'inscription s'ouvre en plein écran (Philippe,
+//    2027-01-02, lib/demo/signupExit.ts) ;
 //  - affiche un guide (Philippe, 2026-10-17 : « faciliter davantage
 //    l'utilisation de la démo ») : les écrans à visiter dans l'ordre, chacun
 //    cliquable, l'écran en cours en évidence, plus « passer côté kiné /
@@ -25,25 +24,22 @@
 // Aucune donnée réelle, aucune requête vers la base.
 // =============================================================================
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeftRight, Check, ListChecks, LogOut, Pointer, UserPlus, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { prefetchFull } from "@/lib/navigation/prefetchFull";
-import { DEMO_INTENT_KEY, isDemoIntent } from "@/lib/signup/demoIntent";
+import { demoSignupHref, leaveDemo, type DemoMoment } from "@/lib/demo/signupExit";
 import { applyDemoForm } from "@/lib/demo/programme";
 import { guideClick, guideServerState, guideState, guideSubmit, startGuide, subscribeGuide } from "@/lib/demo/guide";
 import DemoGuide from "@/components/DemoGuide";
 import { track } from "@/lib/analytics/track";
 import { firstMonthFreeActive } from "@/lib/billing/patientPlans";
 import { DemoHrefContext, DemoModeContext } from "@/components/DemoContext";
-import { DEMO_SIGNUP_HREF, DemoSignupCard, DemoSignupDialog, useDemoOffer, type InviteTopic } from "@/components/DemoSignupInvite";
+import { DEMO_SIGNUP_HREF, DemoSignupDialog, useDemoOffer, type InviteTopic } from "@/components/DemoSignupInvite";
 
 type Side = "kine" | "patient";
-
-/** Nombre d'écrans différents ouverts avant de montrer la carte d'invitation. */
-const SCREENS_BEFORE_CARD = 3;
 
 /** Titre de l'invitation selon l'écran où le visiteur vient d'agir. */
 function inviteTopic(side: Side, ecran: string): InviteTopic {
@@ -74,9 +70,11 @@ const visit = {
     }
   },
 };
-/** Vide, puis « 1 » (carte montrée), puis « action » (fenêtre montrée : plus rien ensuite). */
+/** Espaces déjà ouverts : au retour de l'inscription, ni recompter la visite ni
+ *  redire le message d'accueil. */
+const opened = new Set<Side>();
+/** Vide, puis « action » : invitation montrée, plus rien ensuite hors visite guidée. */
 const INVITED = "demo-invitation-vue";
-const SCREENS = "demo-ecrans-vus";
 
 // Parcours conseillé, dans l'ordre. `ecran` = paramètre de /demo/<side>.
 // Titre et phrase d'aide : demo.shell.tour.<side>.<ecran>.title / .hint.
@@ -158,14 +156,15 @@ export default function DemoShell({ side, children }: { side: Side; children: Re
   const current = useSearchParams().get("ecran") ?? "accueil";
   useEffect(() => {
     // « integre » : dans le petit téléphone de l'accueil, pas une vraie visite.
+    if (opened.has(side)) return;
+    opened.add(side);
     track("demo_ouverte", { espace: side, integre: window.self !== window.top });
   }, [side]);
-  const [toast, setToast] = useState<string | null>(() => t("toastIntro"));
+  const [toast, setToast] = useState<string | null>(() => (opened.has(side) ? null : t("toastIntro")));
   // Liste des écrans : seulement à la demande (pastille Guide). À l'arrivée,
   // c'est la visite « un bouton à la fois » qui commence (DemoGuide).
   const [menuOpen, setMenuOpen] = useState(false);
   const guide = useSyncExternalStore(subscribeGuide, () => guideState(side), guideServerState);
-  const guiding = guide.status === "on" || guide.status === "end";
   // Démo affichée DANS le téléphone de l'accueil (iframe, components/
   // KinePhonePreview.tsx, Philippe 2026-10-26 : « que la démo se fasse DANS
   // l'appli ») : pas de pastille Guide (trop petit), et aucun lien ne sort
@@ -177,7 +176,6 @@ export default function DemoShell({ side, children }: { side: Side; children: Re
   );
   const offer = useDemoOffer();
   const [dialog, setDialog] = useState<InviteTopic | null>(null);
-  const [card, setCard] = useState(false);
   const screen = useRef(current);
   useEffect(() => {
     screen.current = current;
@@ -190,22 +188,21 @@ export default function DemoShell({ side, children }: { side: Side; children: Re
     if (guideState(side).status === "new") startGuide(side);
   }, [side]);
 
-  // Carte d'invitation : au 3e écran différent, un court instant après son
-  // arrivée. Pendant la visite guidée ou liste ouverte : rien.
+  // L'inscription, en plein écran. Une seule fois hors visite guidée.
+  const openSignup = useCallback(
+    (moment: DemoMoment) => {
+      visit.set(INVITED, "action");
+      track("demo_invitation", { espace: side, moment, suite: "affichee" });
+      leaveDemo(moment);
+      router.push(demoSignupHref(moment));
+    },
+    [router, side],
+  );
+  // Préparée pendant la visite : elle s'ouvre sans attente.
+  const nearSignup = guide.status === "on" && (guide.step >= 3 || side === "patient");
   useEffect(() => {
-    if (window.self !== window.top) return;
-    const seen = new Set((visit.get(SCREENS) ?? "").split(",").filter(Boolean));
-    seen.add(`${side}-${current}`);
-    visit.set(SCREENS, [...seen].join(","));
-    if (menuOpen || guiding || seen.size < SCREENS_BEFORE_CARD || visit.get(INVITED)) return;
-    const wait = window.setTimeout(() => {
-      if (visit.get(INVITED)) return;
-      visit.set(INVITED, "1");
-      setCard(true);
-      track("demo_invitation", { espace: side, forme: "carte", suite: "affichee" });
-    }, 1500);
-    return () => window.clearTimeout(wait);
-  }, [side, current, menuOpen, guiding]);
+    if (nearSignup) for (const m of side === "kine" ? (["hugo", "fin"] as const) : (["finPatient"] as const)) prefetchFull(router, demoSignupHref(m));
+  }, [nearSignup, router, side]);
 
   const steps = TOUR[side].map((ecran) => ({
     ecran,
@@ -268,10 +265,12 @@ export default function DemoShell({ side, children }: { side: Side; children: Re
       const searching = (document.activeElement as HTMLInputElement | null)?.type === "search";
       if (searching || visit.get(INVITED) === "action") return show(t("nothingSaved"));
       visit.set(INVITED, "action");
-      setCard(false);
       setToast(null);
-      setDialog(inviteTopic(side, screen.current));
-      track("demo_invitation", { espace: side, forme: "fenetre", suite: "affichee" });
+      const topic = inviteTopic(side, screen.current);
+      if (window.self === window.top) return openSignup(topic);
+      // Petit téléphone de l'accueil : trop étroit pour s'inscrire dedans.
+      setDialog(topic);
+      track("demo_invitation", { espace: side, moment: topic, suite: "affichee" });
     };
     window.addEventListener("click", onClick, true);
     window.addEventListener("submit", onSubmit, true);
@@ -279,7 +278,7 @@ export default function DemoShell({ side, children }: { side: Side; children: Re
       window.removeEventListener("click", onClick, true);
       window.removeEventListener("submit", onSubmit, true);
     };
-  }, [router, side, t]);
+  }, [openSignup, router, side, t]);
 
   // Écrans de la démo préparés d'avance (vitesse, 2026-12-13) : ceux de la
   // visite guidée une fois la page au calme, les autres dès que le doigt ou la
@@ -412,16 +411,6 @@ export default function DemoShell({ side, children }: { side: Side; children: Re
             </div>
           </div>
         )}
-        {card && !menuOpen && !guiding && current !== "conversation" && (
-          <DemoSignupCard
-            side={side}
-            onSignup={() => track("demo_inscription", { espace: side, depuis: "carte" })}
-            onClose={() => {
-              setCard(false);
-              track("demo_invitation", { espace: side, forme: "carte", suite: "fermee" });
-            }}
-          />
-        )}
         {/* « Créer mon compte gratuit » toujours visible (audit du 2026-12-22 :
             13 visiteurs de la démo, aucun n'est allé jusqu'à l'inscription —
             rien n'y menait). Sur téléphone, le guide se réduit à « Guide ». */}
@@ -431,7 +420,7 @@ export default function DemoShell({ side, children }: { side: Side; children: Re
             rel="nofollow"
             prefetch
             onClick={() => track("demo_inscription", { espace: side, depuis: "pastille" })}
-            className={`flex items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-3.5 py-2 text-xs font-semibold text-white shadow-lg hover:bg-brand-dark ${current === "conversation" || guide.status === "on" ? "max-sm:hidden" : card && !menuOpen ? "hidden" : ""}`}
+            className={`flex items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-3.5 py-2 text-xs font-semibold text-white shadow-lg hover:bg-brand-dark ${current === "conversation" || guide.status === "on" ? "max-sm:hidden" : ""}`}
           >
             <UserPlus className="h-3.5 w-3.5" strokeWidth={2} />
             {t("signup")}
@@ -451,20 +440,18 @@ export default function DemoShell({ side, children }: { side: Side; children: Re
         </div>
       </div>
 
-      {!embedded && !dialog && <DemoGuide side={side} state={guide} />}
+      {!embedded && <DemoGuide side={side} state={guide} onSignup={openSignup} />}
 
       {dialog && (
         <DemoSignupDialog
           topic={dialog}
-          embedded={embedded}
           onSignup={() => {
-            // Après l'inscription, il arrive sur le même écran (lib/signup/demoIntent.ts).
-            if (isDemoIntent(dialog)) visit.set(DEMO_INTENT_KEY, dialog);
-            track("demo_inscription", { espace: side, depuis: "fenetre" });
+            leaveDemo(dialog);
+            track("demo_inscription", { espace: side, depuis: dialog });
           }}
           onClose={() => {
             setDialog(null);
-            track("demo_invitation", { espace: side, forme: "fenetre", suite: "fermee" });
+            track("demo_invitation", { espace: side, moment: dialog, suite: "fermee" });
           }}
         />
       )}

@@ -32,7 +32,5 @@ test("visite de la démo : un texte par étape, dans chaque langue", () => {
         assert.ok(guide[side][s.id], `${lang} ${side}.${s.id}`);
         if (s.detour) assert.ok(guide[side][s.detour], `${lang} ${side}.${s.detour}`);
       }
-    for (const card of ["kineFirst", "kineSecond"])
-      for (const k of ["title", "text", "next"]) assert.ok(guide.end[card][k], `${lang} ${card}.${k}`);
   }
 });

@@ -388,10 +388,8 @@
     "offerPilot": "Gratis voor jou. 1 maand gratis voor elke patiënt die start tot en met {date}, altijd opzegbaar.",
     "offer": "Gratis voor jou, zonder bankkaart.",
     "notKept": "De demo bewaart niets. In je account wordt alles opgeslagen en volgen je patiënten hun programma op hun telefoon.",
-    "steps": "Je account, daarna je naam en je land.",
     "continue": "Verder met de demo",
     "close": "Sluiten",
-    "cardAria": "Account maken",
     "title": {
       "seance": "Bereid deze sessie voor een echte patiënt voor",
       "patient": "Doe dit met een van je patiënten",
@@ -400,7 +398,9 @@
       "revenus": "Bepaal de prijs van je programma's",
       "patientSide": "Fysio? Bied deze app aan je patiënten aan",
       "visite": "Probeer het met een van je patiënten"
-    }
+    },
+    "signedIn": "Je bent al ingelogd.",
+    "openSpace": "Mijn omgeving openen"
   },
   "guide": {
     "count": "{n} van {total}",
@@ -408,7 +408,6 @@
     "resume": "Rondleiding hervatten",
     "start": "Rondleiding starten",
     "detour": "Ga hierlangs om verder te gaan.",
-    "explore": "Verder rondkijken",
     "kine": {
       "patients": "Hier vind je je patiënten. Open de lijst.",
       "fresh": "Hugo is nieuw. Voor hem is nog niets gepland. Open zijn dossier.",
@@ -435,22 +434,13 @@
     },
     "end": {
       "kineFirst": {
-        "title": "Hugo heeft zijn eerste sessie.",
-        "text": "Hij ziet die meteen, met een video bij elke oefening.",
-        "next": "Hierna: een sessie aanpassen"
-      },
-      "kineSecond": {
-        "title": "Thomas heeft zijn nieuwe sessie.",
-        "text": "Je kunt nu een sessie toewijzen, toenemende pijn opmerken en het programma aanpassen.",
-        "next": "Hierna: een patiënt uitnodigen"
+        "title": "Hugo heeft zijn sessie.\nNu jouw patiënten."
       },
       "kine": {
-        "title": "Nina is uitgenodigd.",
-        "text": "Dit is een demo, er is geen e-mail verstuurd. In het echt krijgt je patiënt een link om een account aan te maken. In de praktijk kan die ook je QR-code scannen."
+        "title": "Nina is uitgenodigd."
       },
       "patient": {
-        "title": "Dit ziet je patiënt.",
-        "text": "De sessie op video, de vooruitgang en een direct bericht aan de fysio."
+        "title": "Dit ziet je patiënt."
       }
     }
   }

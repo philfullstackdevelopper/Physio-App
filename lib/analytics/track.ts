@@ -9,8 +9,8 @@ import { withPosthog } from "./posthogClient.ts";
 export type TrackedEvent =
   | "liste_attente_inscription" // { role: "kine" | "patient" }
   | "demo_ouverte" // { espace: "kine" | "patient", integre: boolean } — integre = petit téléphone de l'accueil
-  | "demo_inscription" // « Créer mon compte » dans la démo { espace, depuis: "pastille" | "fin_visite" | "fenetre" | "carte" | "guide" }
-  | "demo_invitation" // invitation à créer un compte { espace, forme: "fenetre" | "carte", suite: "affichee" | "fermee" }
+  | "demo_inscription" // inscription depuis la démo { espace, depuis: "pastille" | "fin_visite" = lien cliqué, ou un moment de lib/demo/signupExit.ts = formulaire commencé }
+  | "demo_invitation" // inscription ouverte en plein écran par la démo { espace, moment: voir lib/demo/signupExit.ts, suite: "affichee" | "fermee" | "autre_espace" }
   | "demo_guide" // visite guidée { espace, etape, numero, action: "vue" | "passee" | "finie" } — étape par étape, pour voir où l'on décroche
   | "inscription_commencee" // /signup/kine : premier geste dans le formulaire { moyen: "email" | "google", source, site, page } (signupSource.ts)
   | "article_lu" // guide ou fiche d'exercice { page, vue, pourcent, secondes, partie, parties, video_secondes? } (components/ReadingTracker.tsx)

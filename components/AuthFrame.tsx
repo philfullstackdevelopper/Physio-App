@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import ExerciseRibbon from "@/components/ExerciseRibbon";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
@@ -12,13 +12,13 @@ import { LogoLockup } from "@/components/Logo";
 // à droite sur ordinateur, ruban au-dessus du formulaire sur téléphone. La
 // version à moitié bleu marine a été essayée et refusée (« two different
 // colours, kind of weird »).
-export default function AuthFrame({ title, subtitle, back = true, children }: { title?: string; subtitle?: string; back?: boolean; children: React.ReactNode }) {
+export default function AuthFrame({ title, subtitle, back = true, exit, children }: { title?: string; subtitle?: string; back?: boolean; /** Ouvert depuis la démo : une croix y ramène, à la place de la flèche et du choix de langue. */ exit?: { label: string; onClick: () => void }; children: React.ReactNode }) {
   const t = useTranslations("auth.shared");
   return (
-    <main className="flex min-h-dvh flex-col bg-[#f6f8fd] pt-[env(safe-area-inset-top)]">
+    <main className={`flex min-h-dvh flex-col bg-[#f6f8fd] pt-[env(safe-area-inset-top)] ${exit ? "demo-signup-screen" : ""}`}>
       <header className="flex h-14 shrink-0 items-center justify-between px-4 lg:px-8">
         <div className="flex items-center gap-1">
-          {back && (
+          {back && !exit && (
             <Link
               href="/"
               prefetch
@@ -31,14 +31,25 @@ export default function AuthFrame({ title, subtitle, back = true, children }: { 
           )}
           <LogoLockup height={28} />
         </div>
-        <LanguageSwitcher />
+        {exit ? (
+          <button
+            type="button"
+            onClick={exit.onClick}
+            className="relative z-10 flex h-10 items-center gap-2 rounded-full bg-white pl-4 pr-3 text-sm font-medium text-slate-600 shadow-sm ring-1 ring-slate-200/70 transition-colors hover:text-slate-900"
+          >
+            {exit.label}
+            <X aria-hidden className="h-[1.125rem] w-[1.125rem]" strokeWidth={1.75} />
+          </button>
+        ) : (
+          <LanguageSwitcher />
+        )}
       </header>
 
       <div className="grid flex-1 lg:grid-cols-2">
         <div className="flex min-w-0 flex-col lg:justify-center lg:px-12">
           <ExerciseRibbon />
           <div className="auth-in mx-auto w-full max-w-[22.5rem] px-5 pb-5 pt-5 short:pt-3 lg:px-0 lg:short:py-1">
-            {title && <h1 className="text-balance text-center text-[1.625rem] font-semibold leading-tight tracking-[-0.02em] text-slate-900">{title}</h1>}
+            {title && <h1 className="whitespace-pre-line text-balance text-center text-[1.625rem] font-semibold leading-tight tracking-[-0.02em] text-slate-900">{title}</h1>}
             {subtitle && <p className="mt-1.5 text-balance text-center text-[15px] leading-snug text-slate-600 short:mt-1 short:text-sm">{subtitle}</p>}
             {children}
           </div>

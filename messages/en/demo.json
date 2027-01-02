@@ -388,10 +388,8 @@
     "offerPilot": "Free for you. 1 month free for every patient who joins by {date}, cancel anytime.",
     "offer": "Free for you, no bank card.",
     "notKept": "The demo keeps nothing. In your account, everything is saved and your patients follow their programme on their phone.",
-    "steps": "Your account, then your name and country.",
     "continue": "Continue the demo",
     "close": "Close",
-    "cardAria": "Create an account",
     "title": {
       "seance": "Prepare this session for a real patient",
       "patient": "Do this with one of your patients",
@@ -400,7 +398,9 @@
       "revenus": "Set the price of your programmes",
       "patientSide": "A physio? Offer this app to your patients",
       "visite": "Try it with one of your patients"
-    }
+    },
+    "signedIn": "You are already signed in.",
+    "openSpace": "Open my space"
   },
   "guide": {
     "count": "{n} of {total}",
@@ -408,7 +408,6 @@
     "resume": "Continue the tour",
     "start": "Start the guided tour",
     "detour": "Go this way to continue.",
-    "explore": "Keep exploring",
     "kine": {
       "patients": "Your patients are here. Open the list.",
       "fresh": "Hugo has just joined. Nothing is planned for him yet. Open his file.",
@@ -435,22 +434,13 @@
     },
     "end": {
       "kineFirst": {
-        "title": "Hugo has his first session.",
-        "text": "He sees it straight away, with a video for each exercise.",
-        "next": "Next: adjust a session"
-      },
-      "kineSecond": {
-        "title": "Thomas has his new session.",
-        "text": "You can now assign a session, spot rising pain and change the programme.",
-        "next": "Next: invite a patient"
+        "title": "Hugo has his session.\nNow for your patients."
       },
       "kine": {
-        "title": "Nina is invited.",
-        "text": "This is a demo, so no email was sent. For real, your patient gets a link to create their account. At the practice, they can also scan your QR code."
+        "title": "Nina is invited."
       },
       "patient": {
-        "title": "This is what your patient sees.",
-        "text": "Their session on video, their progress, and a direct message to their physio."
+        "title": "This is what your patient sees."
       }
     }
   }

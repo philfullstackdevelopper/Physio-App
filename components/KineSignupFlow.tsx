@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, type SyntheticEvent } from "react";
+import { useEffect, useEffectEvent, useRef, useState, type SyntheticEvent } from "react";
 import { SignUp, useAuth } from "@clerk/nextjs";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { ShieldCheck } from "lucide-react";
 import AfterHydration, { useHydrated } from "@/components/AfterHydration";
@@ -14,6 +14,7 @@ import { track } from "@/lib/analytics/track";
 import { readSignupSource, type SignupSource } from "@/lib/analytics/signupSource";
 import { CABINET_INVITE_COOKIE, CABINET_INVITE_MAX_AGE } from "@/lib/cabinet/inviteCookie";
 import { firstMonthFreeLabel, firstMonthFreeActive } from "@/lib/billing/patientPlans";
+import { demoOtherSide, demoReturnHref, type DemoWelcome } from "@/lib/demo/signupExit";
 import type { Locale } from "@/i18n/locales";
 import type { CabinetInviteInfo } from "@/lib/db/cabinets";
 
@@ -31,9 +32,12 @@ import type { CabinetInviteInfo } from "@/lib/db/cabinets";
 // l'écran suivant.
 export default function KineSignupFlow({
   invite = null,
+  demo = null,
   inApp = false,
 }: {
   invite?: ({ token: string } & CabinetInviteInfo) | null;
+  /** Ouvert par un clic dans la démo (lib/demo/signupExit.ts). */
+  demo?: DemoWelcome | null;
   /** Dans l'appli mobile : pas de bouton « Google » (lib/clerk/compact.ts). */
   inApp?: boolean;
 }) {
@@ -57,11 +61,31 @@ export default function KineSignupFlow({
   // Retour de Google : la page se recharge ici le temps que Clerk ouvre le
   // compte. On le dit, au lieu de remontrer un formulaire vide (2026-12-28).
   const googleReturn = pathname.endsWith("/sso-callback");
+
+  // Venu de la démo : le bouton du haut et Échap y ramènent.
+  const router = useRouter();
+  const fromDemo = start ? demo : null;
+  const backToDemo = (other = false) => {
+    if (!demo) return;
+    const side = other ? demoOtherSide(demo.moment) : null;
+    const back = demoReturnHref(demo.moment);
+    track("demo_invitation", { espace: back.includes("/demo/patient") ? "patient" : "kine", moment: demo.moment, suite: side ? "autre_espace" : "fermee" });
+    router.push(side ? back.replace(/\/demo\/.*/, `/demo/${side}`) : back);
+  };
+  const escape = useEffectEvent((e: KeyboardEvent) => {
+    if (e.key === "Escape" && !e.defaultPrevented && fromDemo) backToDemo();
+  });
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => escape(e);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   // Déjà connecté (arrivé par un lien du site) : Clerk n'affiche plus rien et
   // renvoie vers l'espace ; on montre l'attente au lieu d'un titre sans formulaire.
   const hydrated = useHydrated();
   const isSignedIn = !!useAuth().isSignedIn && hydrated;
-  const leaving = googleReturn || (start && isSignedIn);
+  const leaving = googleReturn || (start && isSignedIn && !fromDemo?.signedIn);
   // L'offre, redite au moment de s'inscrire (Philippe, 2026-12-28) : même
   // promesse que dans la démo. Disparaît seule à la fin de l'offre de lancement.
   const locale = useLocale() as Locale;
@@ -73,7 +97,8 @@ export default function KineSignupFlow({
   const begin = (moyen: "email" | "google") => {
     if (started.current || !start) return;
     started.current = true;
-    track("inscription_commencee", { moyen, ...readSignupSource() });
+    track("inscription_commencee", { moyen, ...readSignupSource(), demo: demo?.moment ?? "non" });
+    if (demo) track("demo_inscription", { espace: demo.moment === "finPatient" || demo.moment === "patientSide" ? "patient" : "kine", depuis: demo.moment });
   };
 
   // « Je certifie être kinésithérapeute » (Philippe, 2026-12-29) : à cocher avant
@@ -97,9 +122,24 @@ export default function KineSignupFlow({
 
   const waiting = start ? <FormSkeleton label={tKine("loading")} google={!inApp} /> : <Spinner label={tKine("loading")} />;
 
+  if (fromDemo?.signedIn)
+    return (
+      <AuthFrame title={fromDemo.title} subtitle={fromDemo.signedIn.text} exit={{ label: fromDemo.close, onClick: () => backToDemo() }}>
+        <Link href="/apres-connexion" className="mt-6 flex h-12 items-center justify-center rounded-xl bg-brand px-4 text-base font-semibold text-white hover:bg-brand-dark">
+          {fromDemo.signedIn.open}
+        </Link>
+        {fromDemo.more && (
+          <button type="button" onClick={() => backToDemo(true)} className="mx-auto mt-3 block py-2 text-[15px] font-medium text-blue-700 hover:underline">
+            {fromDemo.more}
+          </button>
+        )}
+      </AuthFrame>
+    );
+
   return (
     <AuthFrame
-      title={leaving ? tRedirect("preparing") : start ? (invite ? t("joinTitle", { name: invite.name }) : tKine("title")) : undefined}
+      exit={fromDemo && !leaving ? { label: fromDemo.close, onClick: () => backToDemo() } : undefined}
+      title={leaving ? tRedirect("preparing") : start ? (invite ? t("joinTitle", { name: invite.name }) : (fromDemo?.title ?? tKine("title"))) : undefined}
       subtitle={start && !leaving ? (invite ? t("joinInvitedHelp") : offer) : undefined}
     >
       {start && !leaving && (
@@ -156,7 +196,12 @@ export default function KineSignupFlow({
         </p>
       )}
       {/* Un patient arrivé ici par erreur : même ligne que sur /login. */}
-      {start && !leaving && (
+      {fromDemo?.more && !leaving && (
+        <button type="button" onClick={() => backToDemo(true)} className="mx-auto mt-2 block py-1.5 text-sm font-medium text-blue-700 hover:underline short:mt-0.5 short:py-1">
+          {fromDemo.more}
+        </button>
+      )}
+      {start && !leaving && !fromDemo && (
         <p className="mt-2 text-center text-xs leading-snug text-slate-500 lg:short:hidden">
           {tShared("patientHere")}{" "}
           <Link href="/signup/patient" className="font-medium text-blue-700 hover:underline">

@@ -8,16 +8,13 @@
 // Présentation reprise de driver.js (licence MIT, © Kamran Ahmed) : lumière qui
 // glisse d'un bouton au suivant, bulle blanche avec une flèche.
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { X } from "lucide-react";
 import { GUIDE, closeGuideEnd, guideCount, guideHasNext, guideLeaving, nextChapter, setAside, skipGuide, type GuideSide, type GuideState } from "@/lib/demo/guide";
-import { DEMO_SIGNUP_HREF, useDemoOffer } from "@/components/DemoSignupInvite";
-import { DEMO_INTENT_KEY } from "@/lib/signup/demoIntent";
-import { track } from "@/lib/analytics/track";
+import type { DemoMoment } from "@/lib/demo/signupExit";
 import { PAD, placeBubble, reachable } from "@/lib/ui/pointer";
 
 /** Avant de montrer un chemin de repli, puis « Reprendre » (ms). */
@@ -191,57 +188,31 @@ function GuidePointer({ side, step, aside }: { side: GuideSide; step: number; as
   );
 }
 
-function GuideEnd({ side, step }: { side: GuideSide; step: number }) {
-  const t = useTranslations("demo.guide");
-  const tShell = useTranslations("demo.shell");
-  const offer = useDemoOffer();
-  const other: GuideSide = side === "kine" ? "patient" : "kine";
-  const more = guideHasNext(side, step);
-  const card = !more ? side : GUIDE[side][step].chapter === 1 ? "kineFirst" : "kineSecond";
-  return (
-    <div
-      role="region"
-      aria-label={t(`end.${card}.title`)}
-      className="demo-guide-end fixed bottom-5 right-5 z-[80] w-[22rem] rounded-2xl bg-surface p-5 shadow-2xl ring-1 ring-line max-sm:inset-x-3 max-sm:bottom-[calc(5.5rem+env(safe-area-inset-bottom))] max-sm:w-auto"
-    >
-      <p role="status" className="text-lg font-semibold leading-snug text-ink">{t(`end.${card}.title`)}</p>
-      <p className="mt-1.5 text-sm leading-relaxed text-muted">{t(`end.${card}.text`)}</p>
-      <Link
-        href={DEMO_SIGNUP_HREF}
-        rel="nofollow"
-        prefetch
-        onClick={() => {
-          try {
-            if (side === "kine") sessionStorage.setItem(DEMO_INTENT_KEY, "patient");
-          } catch {
-            /* stockage indisponible */
-          }
-          track("demo_inscription", { espace: side, depuis: "guide" });
-        }}
-        className="mt-4 flex w-full items-center justify-center rounded-full bg-brand py-3 text-[15px] font-semibold text-white hover:bg-brand-dark"
-      >
-        {tShell("signup")}
-      </Link>
-      <p className="mt-2 text-center text-xs text-muted">{offer}</p>
-      {more && (
-        <button type="button" onClick={() => nextChapter(side)} className="mt-3 flex w-full items-center justify-center rounded-full py-2.5 text-sm font-semibold text-ink ring-1 ring-line hover:bg-app-bg">
-          {t(`end.${card}.next`)}
-        </button>
-      )}
-      <div className="mt-3 flex items-center justify-between gap-3 border-t border-line pt-3 text-sm font-medium">
-        <Link href={`/demo/${other}`} onClick={() => closeGuideEnd(side)} className="text-brand hover:underline">
-          {tShell("seeOtherSide", { side: other })}
-        </Link>
-        <button type="button" onClick={() => closeGuideEnd(side)} className="text-muted hover:text-ink">
-          {t("explore")}
-        </button>
-      </div>
-    </div>
-  );
+/** Le temps de voir le résultat à l'écran (semaine remplie, messages ouverts)
+ *  avant la suite (ms). */
+const END_AFTER: Record<GuideSide, number> = { kine: 1400, patient: 2600 };
+
+/** Fin d'un chapitre. Après la séance de Hugo et à la toute fin, l'inscription
+ *  s'ouvre en plein écran ; entre les deux, la visite continue sans interrompre
+ *  (Philippe, 2027-01-02). Le chapitre suivant est lancé AVANT de partir : au
+ *  retour, par la croix ou par le bouton du navigateur, la visite est déjà là. */
+function GuideEnd({ side, step, onSignup }: { side: GuideSide; step: number; onSignup: (moment: DemoMoment) => void }) {
+  const open = useEffectEvent(() => {
+    const more = guideHasNext(side, step);
+    if (more) nextChapter(side);
+    else closeGuideEnd(side);
+    if (!more) onSignup(side === "kine" ? "fin" : "finPatient");
+    else if (GUIDE[side][step].chapter === 1) onSignup("hugo");
+  });
+  useEffect(() => {
+    const wait = window.setTimeout(() => open(), END_AFTER[side]);
+    return () => window.clearTimeout(wait);
+  }, [side]);
+  return null;
 }
 
-export default function DemoGuide({ side, state }: { side: GuideSide; state: GuideState }) {
+export default function DemoGuide({ side, state, onSignup }: { side: GuideSide; state: GuideState; onSignup: (moment: DemoMoment) => void }) {
   if (state.status === "on") return createPortal(<GuidePointer key={`${side}-${state.step}`} side={side} step={state.step} aside={!!state.aside} />, document.body);
-  if (state.status === "end") return createPortal(<GuideEnd side={side} step={state.step} />, document.body);
+  if (state.status === "end") return <GuideEnd key={`${side}-${state.step}`} side={side} step={state.step} onSignup={onSignup} />;
   return null;
 }
