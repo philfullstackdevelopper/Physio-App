@@ -11,6 +11,7 @@ import CotationTable from "@/components/CotationTable";
 import PatientPriceTable from "@/components/PatientPriceTable";
 import AuthorPhoto from "@/components/AuthorPhoto";
 import JsonLd from "@/components/JsonLd";
+import ReadingTracker from "@/components/ReadingTracker";
 import { EXERCISE_PAGES } from "@/lib/content/exercisePages";
 import { AUTHOR } from "@/lib/seo/author";
 import { GUIDES, findGuide } from "@/lib/content/guides";
@@ -218,6 +219,7 @@ export default async function GuidePage({ params }: Props) {
                 </div>
               </section>
             )}
+            <ReadingTracker />
             {text.sources && text.sources.length > 0 && (
               <section className="mt-14 max-w-[42rem]">
                 <h2 className="font-display text-lg font-semibold text-slate-900">{t("sources")}</h2>

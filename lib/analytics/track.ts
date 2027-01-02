@@ -3,6 +3,7 @@
 // d'e-mail ni d'identifiant dans les propriétés : seulement des catégories.
 // Sans clé PostHog (posthog non chargé), ne fait rien.
 
+import type { CaptureOptions } from "posthog-js";
 import { withPosthog } from "./posthogClient.ts";
 
 export type TrackedEvent =
@@ -12,12 +13,13 @@ export type TrackedEvent =
   | "demo_invitation" // invitation à créer un compte { espace, forme: "fenetre" | "carte", suite: "affichee" | "fermee" }
   | "demo_guide" // visite guidée { espace, etape, numero, action: "vue" | "passee" | "finie" } — étape par étape, pour voir où l'on décroche
   | "inscription_commencee" // /signup/kine : premier geste dans le formulaire { moyen: "email" | "google", source, site, page } (signupSource.ts)
+  | "article_lu" // guide ou fiche d'exercice { page, vue, pourcent, secondes, partie, parties, video_secondes? } (components/ReadingTracker.tsx)
   | "seance_creee"
   | "seance_modifiee"
   | "seance_ajustee_patient"
   | "calculateur_utilise"; // { outil: "fami" | "refund" | "cotation" | "carpimko", integre: boolean }
 
-export function track(event: TrackedEvent, props: Record<string, string | number | boolean> = {}) {
+export function track(event: TrackedEvent, props: Record<string, string | number | boolean> = {}, options?: CaptureOptions) {
   const demo = /^(\/en)?\/demo(\/|$)/.test(window.location.pathname);
-  withPosthog((posthog) => posthog.capture(event, { ...props, demo }));
+  withPosthog((posthog) => posthog.capture(event, { ...props, demo }, options));
 }

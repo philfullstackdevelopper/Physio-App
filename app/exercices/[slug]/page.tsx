@@ -8,6 +8,7 @@ import ExerciseCard from "@/components/ExerciseCard";
 import GuidesShell, { GuideCta, GuideTopicCta } from "@/components/GuidesShell";
 import { CompareTable, RichText } from "@/components/GuideText";
 import JsonLd from "@/components/JsonLd";
+import ReadingTracker from "@/components/ReadingTracker";
 import LoopVideo from "@/components/LoopVideo";
 import { ACSM_SOURCE, DOSE, EXERCISES_HUB, EXERCISES_PUBLISHED, EXERCISE_PAGES, findExercise, LABELS, nb } from "@/lib/content/exercisePages";
 import { AUTHOR } from "@/lib/seo/author";
@@ -155,6 +156,7 @@ export default async function ExercisePage({ params }: Props) {
               <p className={P}><RichText text={LABELS.forKine} locale="fr" /></p>
             </section>
 
+            <ReadingTracker />
             {e.kind !== "control" && (
               <section className="mt-12 max-w-[42rem]">
                 <h2 className="font-display text-lg font-semibold text-slate-900">{t("sources")}</h2>

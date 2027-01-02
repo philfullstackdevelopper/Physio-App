@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { CompareTable, RichText } from "@/components/GuideText";
 import JsonLd from "@/components/JsonLd";
+import ReadingTracker from "@/components/ReadingTracker";
 import ProductPage, { PRODUCT_PAGES_CHECKED, ProductSection } from "@/components/ProductPage";
 import { INTL_TAGS, type Locale } from "@/i18n/locales";
 import { eurosFR, FRANCE_PRICING, firstMonthFreeLabel, STANDARD_TRIAL_DAYS, SOLD_OFFER_KEY } from "@/lib/billing/patientPlans";
@@ -97,6 +98,7 @@ export default async function CountryPageView({ page, url, locale }: { page: Cou
           ))}
         </div>
       </ProductSection>
+      <ReadingTracker />
       <ProductSection title={tg("more")}>
         <ul className="mt-5 grid gap-x-12 gap-y-3 sm:grid-cols-2">
           {related.map((r) => (
