@@ -2835,7 +2835,7 @@ export const GUIDES: Guide[] = [
     slug: "alternative-physitrack",
     audience: "kine",
     published: "2026-12-09",
-    updated: "2026-12-30",
+    updated: "2027-01-02",
     text: {
       fr: {
         title:
@@ -2982,7 +2982,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Combien coûte le DPI Physitrack ?",
             paragraphs: [
-              "Le dossier patient (EMR) est une formule distincte et récente. En France, un praticien seul se voit proposer 20,99 € par mois au tarif fondateur, pour les cabinets inscrits avant le 1er janvier 2027 ; ce tarif vaut jusqu'au 31 décembre 2027, au lieu de 29,99 € en tarif normal. Après la date d'inscription limite, comptez sur le tarif normal et vérifiez la page de l'éditeur.",
+              "Le dossier patient (EMR) est une formule distincte et récente. En France, un praticien seul paie 29,99 € par mois, prix lu sur la page de l'éditeur le 2 janvier 2027. Le tarif fondateur de 20,99 € était réservé aux cabinets inscrits avant le 1er janvier 2027.",
             ],
           },
           {
@@ -3167,7 +3167,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "What is the Physitrack EMR price?",
             paragraphs: [
-              "The EMR is a separate, newer plan. In France and most of the euro area, a single practitioner is shown €20.99 a month as a founder rate for practices joining before 1 January 2027, held until 31 December 2027, against a standard €29.99. After the joining deadline, expect the standard price. Some euro countries have other EMR prices, so check yours.",
+              "The EMR is a separate, newer plan. In France, a single practitioner pays €29.99 a month, read on the vendor's page on 2 January 2027. The €20.99 founder rate was for practices that joined before 1 January 2027. Some euro countries have other EMR prices, so check yours.",
             ],
           },
           {
@@ -7646,18 +7646,18 @@ export const GUIDES: Guide[] = [
     slug: "logiciel-facturation-kine-prix",
     audience: "kine",
     published: "2026-12-15",
-    updated: "2026-12-27",
+    updated: "2027-01-02",
     text: {
       fr: {
         title: "Logiciel de facturation kiné : prix 2026 (Vega, Topaze, Milo, Maiia…)",
         seoTitle:
           "Logiciel de facturation kiné : prix 2026 comparés, 5 outils",
         summary:
-          "En décembre 2026, deux logiciels de facturation kiné sur cinq affichent un prix : Topaze Air Kiné, à 35 € TTC par mois après l'offre de départ, et Vega, à partir de 45 € par mois. Milo Kiné, Maiia Kiné et Kiné+4000 n'en publient pas. Le forfait FAMI de l'Assurance Maladie rapporte au moins 490 € par an au kiné équipé qui remplit ses conditions.",
+          "Deux logiciels de facturation kiné sur cinq affichent un prix, relevé le 2 janvier 2027 : Topaze Air Kiné, à 35 € TTC par mois après l'offre de départ, et Vega, à partir de 45 € par mois. Milo Kiné, Maiia Kiné et Kiné+4000 n'en publient pas. Le forfait FAMI de l'Assurance Maladie rapporte au moins 490 € par an au kiné équipé qui remplit ses conditions.",
         faq: [
           {
             q: "Quel est le prix de Vega pour un kiné ?",
-            a: "À partir de 45 € par mois, selon la page de Vega lue le 27 décembre 2026. Le tarif baisse dès le deuxième praticien.",
+            a: "À partir de 45 € par mois, selon la page de Vega lue le 2 janvier 2027. Le tarif baisse dès le deuxième praticien.",
           },
           {
             q: "Quel est le logiciel de facturation kiné le moins cher ?",
@@ -7679,7 +7679,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Les prix affichés par cinq logiciels",
             paragraphs: [
-              "Nous avons relu les pages de Vega, Topaze et Milo le 27 décembre 2026. Celles de Cegedim, qui édite Maiia Kiné et Kiné+4000, datent de notre lecture du 15 décembre.",
+              "Nous avons relu les pages de Vega, Topaze et Milo le 2 janvier 2027. Celles de Cegedim, qui édite Maiia Kiné et Kiné+4000, datent de notre lecture du 15 décembre.",
             ],
             table: {
               columns: ["Logiciel", "Prix affiché", "Fonctionne sur"],
@@ -7696,8 +7696,8 @@ export const GUIDES: Guide[] = [
             heading: "Ce que le prix comprend, et ce qui s'ajoute",
             paragraphs: [
               "Chez Vega, toutes les fonctions du logiciel sont comprises. Les lecteurs de carte et l'agenda CLICKDOC se paient en plus. La page ne dit rien de la durée d'engagement.",
-              "Chez Topaze, l'offre du moment donne 12 mois gratuits et une carte cadeau de 50 € contre 12 mois d'engagement. La page indique deux dates de fin : le 31 décembre 2026 et le 15 janvier 2027. Faites-vous confirmer la bonne.",
-              "Milo offre 6 mois sans engagement jusqu'au 31 décembre 2026. Le lecteur de carte est inclus dans ses formules.",
+              "Topaze a prolongé son offre de Noël jusqu'au 15 janvier 2027 inclus : 12 mois gratuits et une carte cadeau de 50 € pour les nouveaux clients, contre 12 mois d'engagement. Ensuite, comptez 35 € TTC par mois. Un passage de ses conditions cite encore le 31 décembre 2026 : faites confirmer la date avant de signer.",
+              "L'offre de 6 mois gratuits de Milo s'est terminée le 31 décembre 2026. Aucune nouvelle offre de départ ne figurait sur sa page le 2 janvier 2027 : demandez le prix à l'éditeur. Le lecteur de carte est inclus dans ses formules.",
               "Sur un an, hors offre, Topaze revient à 420 € TTC et Vega à 540 € au minimum pour un kiné seul.",
             ],
           },
@@ -7755,15 +7755,15 @@ export const GUIDES: Guide[] = [
         ],
         sources: [
           {
-            label: "Vega : logiciel kinésithérapeute (page officielle, consultée le 27/12/2026)",
+            label: "Vega : logiciel kinésithérapeute (page officielle, consultée le 02/01/2027)",
             url: "https://www.vega-logiciel.fr/kinesitherapeute/",
           },
           {
-            label: "Topaze : conditions des offres (page officielle, consultée le 27/12/2026)",
+            label: "Topaze : conditions des offres (page officielle, consultée le 02/01/2027)",
             url: "https://www.topaze.com/conditions-des-offres/",
           },
           {
-            label: "Milo Kiné : offres (page officielle, consultée le 27/12/2026)",
+            label: "Milo Kiné : offres (page officielle, consultée le 02/01/2027)",
             url: "https://www.milo-kine.fr/nos-offres/",
           },
           {
@@ -7785,11 +7785,11 @@ export const GUIDES: Guide[] = [
         seoTitle:
           "Physio billing software in France: 2026 prices compared",
         summary:
-          "In December 2026, two out of five French physio billing programs publish a price: Topaze Air Kiné, at €35 a month including VAT once the opening offer ends, and Vega, from €45 a month. Milo Kiné, Maiia Kiné and Kiné+4000 publish none. The health insurance's FAMI allowance pays at least €490 a year to an equipped physio who meets its conditions.",
+          "Two out of five French physio billing programs publish a price, read on 2 January 2027: Topaze Air Kiné, at €35 a month including VAT once the opening offer ends, and Vega, from €45 a month. Milo Kiné, Maiia Kiné and Kiné+4000 publish none. The health insurance's FAMI allowance pays at least €490 a year to an equipped physio who meets its conditions.",
         faq: [
           {
             q: "How much does Vega cost for a physio?",
-            a: "From €45 a month, according to the Vega page read on 27 December 2026. The price drops from the second practitioner.",
+            a: "From €45 a month, according to the Vega page read on 2 January 2027. The price drops from the second practitioner.",
           },
           {
             q: "What is the cheapest physio billing software in France?",
@@ -7811,7 +7811,7 @@ export const GUIDES: Guide[] = [
           {
             heading: "Prices published by five programs",
             paragraphs: [
-              "We reread the Vega, Topaze and Milo pages on 27 December 2026. The Cegedim pages, for Maiia Kiné and Kiné+4000, date from our reading of 15 December.",
+              "We reread the Vega, Topaze and Milo pages on 2 January 2027. The Cegedim pages, for Maiia Kiné and Kiné+4000, date from our reading of 15 December.",
             ],
             table: {
               columns: ["Program", "Published price", "Runs on"],
@@ -7828,8 +7828,8 @@ export const GUIDES: Guide[] = [
             heading: "What the price includes, and what is extra",
             paragraphs: [
               "With Vega, every software feature is included. Card readers and the CLICKDOC diary cost extra. The page says nothing about a minimum term.",
-              "Topaze currently gives 12 free months and a €50 gift card in return for a 12-month commitment. The page shows two end dates: 31 December 2026 and 15 January 2027. Ask which one is right.",
-              "Milo offers 6 months with no commitment until 31 December 2026. Its plans include the card reader.",
+              "Topaze has extended its Christmas offer to 15 January 2027 inclusive: 12 free months and a €50 gift card for new customers, in return for a 12-month commitment. After that, the price is €35 a month including VAT. One passage of its terms still says 31 December 2026, so have the date confirmed before you sign.",
+              "Milo's offer of 6 free months ended on 31 December 2026. Its page showed no new opening offer on 2 January 2027, so ask the publisher for the price. Its plans include the card reader.",
               "Over a year, without any offer, Topaze comes to €420 including VAT and Vega to at least €540 for one physio.",
             ],
           },
@@ -7887,15 +7887,15 @@ export const GUIDES: Guide[] = [
         ],
         sources: [
           {
-            label: "Vega: physiotherapist software (official page, checked 27/12/2026)",
+            label: "Vega: physiotherapist software (official page, checked 02/01/2027)",
             url: "https://www.vega-logiciel.fr/kinesitherapeute/",
           },
           {
-            label: "Topaze: offer conditions (official page, checked 27/12/2026)",
+            label: "Topaze: offer conditions (official page, checked 02/01/2027)",
             url: "https://www.topaze.com/conditions-des-offres/",
           },
           {
-            label: "Milo Kiné: plans (official page, checked 27/12/2026)",
+            label: "Milo Kiné: plans (official page, checked 02/01/2027)",
             url: "https://www.milo-kine.fr/nos-offres/",
           },
           {
